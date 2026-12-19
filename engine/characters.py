@@ -224,6 +224,7 @@ def check_terms(db, action):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
     fields(action,required,("advantage","disadvantage"))
     actor=load(db,action["actor"])
+    require(actor.get("life","alive")!="dead","true death is irreversible")
     known_skill(db,action["skill"],actor["aptitude"])
     progress=actor["skills"].get(action["skill"],{"allocated":0,"earned_units":0})
     return {**{k:v for k,v in action.items() if k not in ("actor","op")},"op":"check","kind":"skill",

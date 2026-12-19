@@ -422,6 +422,8 @@ def physical(db,a,rolls,consume=True):
     label(a["reason"],2000)
     if consume: consume_turn(db,ident)
     if op=="decisive":
+        actor["rest_until"]=None
+        save(db,ident,actor)
         require(all(a[key] is True for key in ("defenseless","feasible","unprotected")),"decisive preconditions unmet")
         require(a["outcome"] in ("stable","dying","dead"),"invalid decisive outcome")
         uncertain=boolean(a["uncertainty"])
@@ -475,6 +477,7 @@ def physical(db,a,rolls,consume=True):
                     if defense=="shield_block": dc+=2*c.record(db,item,{"shield"})["defense"]
                     elif defense=="parry" and "defensive" in c.record(db,item,{"weapon"})["properties"]: reaction_cost=1
                 require(other["resources"]["sp"]>=reaction_cost,"insufficient reaction stamina")
+                other["rest_until"]=None
                 other["resources"]["sp"]-=reaction_cost
                 if defense=="dodge": dis=True
                 elif defense=="parry": dc+=3
@@ -482,6 +485,7 @@ def physical(db,a,rolls,consume=True):
             require(maneuver in ("standard","heavy","called") or (not consume and maneuver=="offhand"),"unsupported maneuver")
             cost={"standard":0,"heavy":2,"called":3,"offhand":0}[maneuver]
             require(actor["resources"]["sp"]>=cost,"insufficient stamina")
+            actor["rest_until"]=None
             actor["resources"]["sp"]-=cost
             mod=integer(a["modifier"],-100,100)
             dice=weapon["damage"]; channel=weapon["damage_type"]

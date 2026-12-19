@@ -56,3 +56,11 @@ Python 3.12.14, SQLite 3.53.1, Linux-6.18.64-x86_64-with-glibc2.41. Both databas
 | learned_mend | 150 | 3.968 / 8.192 | 2.320 / 3.859 |
 | spell_attack | 150 | 4.521 / 8.834 | 2.319 / 4.290 |
 | fresh_cli_mend | 24 | 69.935 / 87.155 | 67.805 / 81.158 |
+
+## Development after the M3 review tag
+
+Physical attacks and defensive reactions interrupt continuous safe rest even on a miss. A decisive attempt also interrupts the acting character’s rest. A dead character’s sheet remains readable and an attempted sheet-based skill check fails before dice or a state revision. The 58-test suite passes. See evidence/m3-followup-tests.txt and evidence/m3-followup-benchmark.json.
+
+- standard_attack p95 was 4.149 ms over 150 commits with 10,000 unrelated actors.
+- learned_mend p95 was 4.518 ms over 150 commits with 10,000 unrelated actors.
+- spell_attack p95 was 4.387 ms over 150 commits with 10,000 unrelated actors.

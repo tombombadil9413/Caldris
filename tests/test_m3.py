@@ -425,3 +425,32 @@ class M3(unittest.TestCase):
             diff=(after[field][key]-before[field][key]) if field=="maxima" else after[field]-before[field]
             self.assertEqual(diff,value,source)
             self.assertEqual(before["resources"],after["resources"])
+
+    def test_missed_attack_and_defensive_reaction_interrupt_rest(self):
+        self.make()
+        self.make("npc")
+        attack = dict(op="attack", actor="pc", target="npc", reason="Synthetic contest",
+                      weapon=None, skill="Unarmed", attribute="STR", modifier=0,
+                      advantage=False, disadvantage=False, harm=HARM, public=False, reaction="parry")
+        for ident in ("pc", "npc"):
+            with self.subTest(actor=ident):
+                self.spend("hp", 5, ident)
+                self.op(dict(op="rest", actor=ident, seconds=28799, safe=True))
+                before = self.actor(ident)["resources"]["hp"]
+                self.op(attack, [1])
+                self.op(dict(op="rest", actor=ident, seconds=1, safe=True))
+                self.assertEqual(self.actor(ident)["resources"]["hp"], before)
+                self.assertEqual(self.actor(ident)["rest_seconds"], 1)
+
+    def test_dead_actor_check_refuses_before_rng_and_preserves_revision(self):
+        self.make()
+        self.make("npc")
+        self.op(dict(op="decisive", actor="pc", target="npc", reason="Synthetic resolution",
+                     defenseless=True, feasible=True, unprotected=True, uncertainty=False,
+                     outcome="dead", public=False))
+        previous = k.state(self.db)["revision"]
+        with self.assertRaisesRegex(ValueError, "true death"):
+            self.op(dict(op="character_check", actor="npc", attribute="INT", skill="Lore",
+                         modifier=0, dc=15, stakes="Synthetic investigation", public=True))
+        self.assertEqual(k.state(self.db)["revision"], previous)
+        self.assertEqual(c.sheet(self.db, "npc")["life"], "dead")
