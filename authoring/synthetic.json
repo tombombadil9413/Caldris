@@ -64,7 +64,7 @@
         "STR": 0
       },
       "prerequisites": [],
-      "point_cost": 0,
+      "point_cost": 1,
       "trigger": "Synthetic fixture field"
     }
   },

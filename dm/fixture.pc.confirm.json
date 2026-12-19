@@ -1,0 +1,12 @@
+{
+  "id": "confirm-fixture.pc",
+  "expected_revision": 1,
+  "actions": [
+    {
+      "op": "confirm_draft",
+      "actor": "fixture.pc",
+      "confirm": true,
+      "draft_revision": 1
+    }
+  ]
+}

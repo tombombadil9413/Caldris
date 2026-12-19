@@ -1,0 +1,2242 @@
+[
+  {
+    "id": "arcane.force_dart",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.mage_hand",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.detect_magic",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.shield",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.alarm",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.comprehend_script",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_disk",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.arcane_seal",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.identify",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_push",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.blink",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_lance",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.counterspell",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.dispel",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_cage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.mana_transfer",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.anchor_point",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.arcane_probe",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.telekinesis",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_barrier",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.spatial_satchel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.arcane_snare",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.spell_matrix",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.spatial_sense",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.teleport",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.greater_dispel",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_bastion",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.ley_survey",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.gateway",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "arcane.force_cataclysm",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.firebolt",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.kindle",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.warmth",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.quench",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.heat_sense",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.forgehand",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.cauterizing_spark",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.fire_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.ember_trail",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.smoke_vent",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.fire_lash",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.heat_metal",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.fire_shield",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.thermal_lens",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.firebreak",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.smelt",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.flare",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.heat_sink",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.fireball",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.wall_of_flame",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.tempered_steel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.furnace_heart",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.thermal_refuge",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.combustion_pulse",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.inferno",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.glassworks",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.firestorm",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.thermal_sanctuary",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.solar_furnace",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "flame.ashen_boundary",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.ice_shard",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.shape_water",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.rime_slick",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.chill",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.fog_veil",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.frost_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.ice_hook",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.condense",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.thaw",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.cold_trace",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.breathe_water",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.ice_lance",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.freeze_lock",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.water_cushion",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.ice_bridge",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.water_jet",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.preserve",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.mistform_screen",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.ice_prison",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.glacial_spear",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.waterway",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.ice_bastion",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.whiteout",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.deep_freeze",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.avalanche",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.glacial_harbor",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.cryostasis",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.water_dominion",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.winter_citadel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "frost.glacial_silence",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "hybrid.twilight_lantern",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.mirage_ember",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.ghost_mist",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.hidden_masonry",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.false_footsteps",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.wild_camouflage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.phantom_sentinel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.sterile_hearth",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.preservation_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.sanctified_threshold",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.signal_of_dawn",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.accelerated_regeneration",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.ward_relay",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.thermal_exchange",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.magma_channel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.fire_vortex",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.controlled_burn",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.bound_furnace",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.glacial_bastion",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.hail_squall",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.wintering",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.cold_vault",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.sandstorm",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.living_foundations",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.suspended_masonry",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.scentless_passage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.vector_gate",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.living_instrument",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.veil_of_mercy",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.grand_masquerade",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.sealed_memory_theater",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.restorative_garden",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.forge_of_embers",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.northern_gale",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.floating_platform",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.clear_air_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.sanctuary_of_renewal",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.crown_of_tempests",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.suspended_citadel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "hybrid.the_unseen_procession",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "hybrid"
+  },
+  {
+    "id": "minor.umbra.dimwick",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.umbra.shadow_doodle",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.umbra.soft_outline",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.umbra.paper_silhouette",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.umbra.dusk_tint",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.radiance.soothe",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.radiance.glow",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.radiance.greeting_spark",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.radiance.clear_speck",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.radiance.sun_dot",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.flame.candlelight",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.flame.warm_sip",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.flame.ember_color",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.flame.cool_trinket",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.flame.wax_softener",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.frost.cool_sip",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.frost.ice_bead",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.frost.dew_drop",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.frost.frost_pattern",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.frost.mist_puff",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.stone.dust_sweep",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.stone.pebble_polish",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.stone.sand_script",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.stone.clay_pinch",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.stone.mineral_glint",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.storm.gentle_breeze",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.storm.paper_flutter",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.storm.soft_chime",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.storm.dry_fingertips",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.storm.air_ribbon",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.verdance.freshen_leaf",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.verdance.bud_opening",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.verdance.leaf_curl",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.verdance.garden_scent",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.verdance.seed_turn",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.arcane.feather_lift",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.arcane.tiny_orbit",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.arcane.force_tap",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.arcane.static_align",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "minor.arcane.arcane_glimmer",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "minor"
+  },
+  {
+    "id": "radiance.mend",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.light",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.bless",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.comfort",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.sanitary_seal",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.glimmer_trace",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.beacon",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.radiant_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.clear_mind",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.sun_dart",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.purify",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.cleanse_object",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.guiding_light",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.courage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.spirit_lantern",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.luminous_shroud",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.rebuke",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.shared_mend",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.greater_mend",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.circle_of_sanctuary",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.unbinding",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.radiant_lance",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.light_of_witness",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.respite",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.restoration",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.consecrated_bastion",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.dawn_chorus",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.sever_malediction",
+    "revision": 1,
+    "resolution": "opposed_magic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.regenerate",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "radiance.hallowed_refuge",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_dart",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.shape_earth",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_sense",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.gravel_grip",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_brace",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.sharpen",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.dust_screen",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.mason_s_touch",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.ore_appraisal",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stoneskin",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_fist",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.metal_bend",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.earthen_ramp",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.seismic_listen",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_snare",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.repair_masonry",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.mineral_filter",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_wall",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.earth_tremor",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.metal_weave",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.tunnel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.crystal_prism",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.bulwark",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.fault_strike",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.stone_sentinel",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.fortify_structure",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.mountain_passage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.citadel_raising",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "stone.earthshatter",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.spark",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.gust",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.leap",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.whisper",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.wind_ward",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.echo_locate",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.dry",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.sound_mask",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.breath_of_air",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.wind_compass",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.thunderclap",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.featherfall",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.wind_step",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.silence",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.lightning_chain",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.wind_sail",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.vacuum_pocket",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.sonic_probe",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.lightning_bolt",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.flight",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.cyclone",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.wind_wall",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.voice_carry",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.storm_shelter",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.tempest",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.thunder_barrier",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.weather_turn",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.air_passage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.skybreaker",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "storm.great_wind_road",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.shade",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.veil",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.disguise_self",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.false_image",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.shadow_sight",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.dread",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.blur",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.shade_mark",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.mask_presence",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.afterimage",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.invisibility",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.moving_mirage",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.phantom_pain",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.blindfold",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.shadow_screen",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.borrowed_eyes",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.false_trail",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.mirror_double",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.deep_veil",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.dreamweave",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.terror_field",
+    "revision": 1,
+    "resolution": "hostile_area",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.unseen_sanctuary",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.nightmare_prison",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.revelation_of_shadows",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.hall_of_reflections",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.eclipse",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.phantom_legion",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.misdirection",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.city_of_phantoms",
+    "revision": 1,
+    "resolution": "illusion",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "umbra.night_without_stars",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.thorn_dart",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "living-target program",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.plant_sense",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.root_grip",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.calm_animal",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.sprout",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.herbal_insight",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.natural_splint",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.bark_guard",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.scent_trail",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.pollinate",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.vine_lash",
+    "revision": 1,
+    "resolution": "spell_attack_physical",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.beast_rapport",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.barkskin",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.accelerate_recovery",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.living_ladder",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.pollen_screen",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.animal_vigor",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.graft",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.briar_maze",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.natural_adaptation",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.entangling_grove",
+    "revision": 1,
+    "resolution": "hostile",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.orchard_bloom",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.animal_scout",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.tissue_renewal",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.ancient_ent",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.harvest_covenant",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.beast_form",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.living_bridge",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.forest_awakening",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  },
+  {
+    "id": "verdance.great_metamorphosis",
+    "revision": 1,
+    "resolution": "automatic",
+    "status": "staged for mapping",
+    "source_group": "core"
+  }
+]

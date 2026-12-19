@@ -1,0 +1,30 @@
+{
+  "source_bundle": "Caldris-6.0-master-M2-staging.zip",
+  "verified_m2_sha256": "8f352e5e3cd099bcb8bd57866a8e9bd5509f68bd7e596292f3ae5707d8435120",
+  "source_database_unchanged": true,
+  "matching_resume": true,
+  "new_checkpoint_sha256": "41dbf19702579b7b9bf7aa14e4caeb6570308193106e5f90eb4d3940e0851268",
+  "staging_revision": 0,
+  "actors": 0,
+  "spell_import": {
+    "accepted": 320,
+    "groups": {
+      "core": 240,
+      "hybrid": 40,
+      "minor": 40
+    },
+    "living_target_programs": 8,
+    "staged_without_program": 312,
+    "visibility": "dm_only"
+  },
+  "perk_import": {
+    "accepted": 150,
+    "attribute_tree": 120,
+    "hybrid": 30,
+    "numeric_candidate_mappings": 6,
+    "selectable": 0,
+    "status": "player_review"
+  },
+  "populated_m2_source_unchanged": true,
+  "previously_allocated_and_earned_sxp": 28
+}

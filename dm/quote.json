@@ -1,0 +1,13 @@
+{
+  "actor": "fixture.pc",
+  "spell": {
+    "id": "radiance.mend",
+    "version": 1
+  },
+  "requirements": [
+    "somatic",
+    "mental",
+    "authored target and limitations satisfied"
+  ],
+  "distance_m": 0
+}

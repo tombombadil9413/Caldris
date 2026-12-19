@@ -13,6 +13,7 @@ def examples():
     records=[]
     for kind,types in TYPES.items():
         d={k:sample(v) for k,v in {**(MECH if kind in MECHANICAL else {}),**types}.items()}
+        if kind=="perk": d["point_cost"]=1
         if kind=="calendar": d["day_seconds"]=86400
         if kind=="spell": d.update(int_gate=-1,mp=2)
         if kind=="route": d.update(distance_m=2000,modes=["walk"])

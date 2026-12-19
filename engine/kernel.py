@@ -19,7 +19,7 @@ def connect(path):
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
     version=db.execute("pragma user_version").fetchone()[0]
-    require(version==2 and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
+    require(version==3 and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
     return db
 
 
@@ -31,6 +31,7 @@ def init(path, synthetic=False):
     try:
         db.executescript((ROOT/"engine/schema.sql").read_text())
         db.executescript((ROOT/"engine/character-schema.sql").read_text())
+        db.executescript((ROOT/"engine/combat-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -61,6 +62,8 @@ def advance(db,duration):
                 waiting=e["id"]
                 end=e["due"]
                 break
+            from . import encounter
+            encounter.on_due(db,e["id"])
             db.execute("update scheduled set resolved=1 where id=?",(e["id"],))
     db.execute("update state set seconds=?,waiting=?",(end,waiting))
     return {"seconds":end,"notices":fired,"decision_required":waiting is not None}
@@ -68,7 +71,9 @@ def advance(db,duration):
 
 def act(db,a,aid,slot,rev,rng):
     op=a["op"]
-    from . import characters
+    from . import characters, encounter
+    if op in encounter.ACTIONS:
+        return encounter.dispatch(db,a,aid,slot,rng)
     if op in characters.ACTIONS:
         return characters.dispatch(db,a,rev,rng,aid,slot)
     if op=="character_check":
@@ -104,6 +109,7 @@ def act(db,a,aid,slot,rev,rng):
         fields(a,("op","id","choice"))
         require(state(db)["waiting"]==label(a["id"]),"no matching decision")
         label(a["choice"])
+        encounter.resolve_deadline(db,a["id"],a["choice"])
         db.execute("update scheduled set resolved=1 where id=?",(a["id"],))
         db.execute("update state set waiting=null")
         return {"answered":True}
@@ -136,7 +142,7 @@ def transact(db,q,rng=None):
             require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
             require(expected==s["revision"],"stale revision")
             require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
-            require(all(a["op"] not in ("advance","rest","train") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             result={"revision":rev,"outcomes":[act(db,a,aid,i,rev,rng) for i,a in enumerate(actions)]}

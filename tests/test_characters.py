@@ -107,15 +107,15 @@ class Characters(unittest.TestCase):
             c.known_skill(self.db,name,"Kindled")
             self.assertRaises(ValueError,c.known_skill,self.db,name,"Unkindled")
 
-    def test_trained_rank_pending_d14_and_character_dice(self):
+    def test_trained_rank_at_exact_threshold_and_character_dice(self):
         self.create()
         terms=dict(attribute="AGI",skill="Medicine",modifier=0,dc=10,stakes="Synthetic task",public=True)
         roll=self.tx("character_check",**terms)
         self.assertEqual(roll["bonus"],1)
         self.tx("award_skill",skill="Medicine",difficulty="routine",source="a",reason="Meaningful fixture")
-        self.assertEqual(c.sheet(self.db,"test")["skills"]["Medicine"]["rank_range"],(1,2))
-        self.assertRaisesRegex(ValueError,"D14",self.tx,"character_check",**terms)
-        self.assertEqual(self.db.execute("select count(*) from dice").fetchone()[0],1)
+        self.assertEqual(c.sheet(self.db,"test")["skills"]["Medicine"]["rank_range"],(1,1))
+        self.assertEqual(self.tx("character_check",**terms)["bonus"],1)
+        self.assertEqual(self.db.execute("select count(*) from dice").fetchone()[0],2)
 
     def test_effective_modifiers_and_perk_dependencies(self):
         self.create(perks=[],stats=dict.fromkeys(ATTRIBUTES,0))
@@ -182,7 +182,9 @@ class Characters(unittest.TestCase):
         s=self.create(aptitude="Unkindled",affinities=[],spells=[])
         self.assertIsNone(s["resources"]["mp"])
         self.assertRaises(ValueError,self.tx,"spend_resource",pool="mp",amount=1,reason="Synthetic")
-        self.assertRaisesRegex(ValueError,"D03",self.tx,"fixture_modifier",source="synthetic",adjustment={"VIT":-2})
+        self.tx("fixture_modifier",source="synthetic",adjustment={"VIT":-2})
+        self.assertEqual(c.load(self.db,"test")["resources"]["hp"],16)
+        self.tx("fixture_modifier",source="synthetic",adjustment={})
         self.assertEqual(c.load(self.db,"test")["modifiers"],{})
         self.assertRaises(ValueError,self.tx,"spend_resource",pool="hp",amount=24,reason="M3 boundary")
 

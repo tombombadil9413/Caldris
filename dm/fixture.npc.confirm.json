@@ -1,0 +1,12 @@
+{
+  "id": "confirm-fixture.npc",
+  "expected_revision": 3,
+  "actions": [
+    {
+      "op": "confirm_draft",
+      "actor": "fixture.npc",
+      "confirm": true,
+      "draft_revision": 3
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+"""Closed spell operation vocabulary and lossless import of the DM authoring draft."""
+import copy
+import hashlib
+import json
+import re
+from collections import Counter
+from zipfile import ZipFile
+from .resolution import CURRENTS, fields, integer, require, label, boolean
+
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic"}
+STAGES=("refined","mastered")
+CHANNELS=("automatic","physical","magical")
+
+
+def validate_effect(e):
+    fields(e,("op","count","sides","flat","spi","seconds","channel"))
+    require(e["op"] in KINDS,"unknown spell operation")
+    integer(e["count"],0,100)
+    integer(e["sides"],2,100)
+    integer(e["flat"],0,10000)
+    integer(e["seconds"],0)
+    boolean(e["spi"])
+    label(e["channel"])
+    if e["op"] in ("damage","heal","mend","cosmetic"):
+        require(e["seconds"]==0,"instantaneous operation has duration")
+    else:
+        require(e["seconds"]>0,"persistent operation requires duration")
+
+
+def validate_program(p,tier,concentration=False):
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications"))
+    require(p["resolve"] in CHANNELS,"unsupported spell defense")
+    integer(p["range_m"])
+    require(isinstance(p["requirements"],list) and len(set(p["requirements"]))==len(p["requirements"]),"invalid requirements")
+    for name in p["requirements"]: label(name)
+    effects=[p["effect"]]
+    for stage,delta in p.get("stages",{}).items():
+        require(stage in STAGES,"invalid mastery stage")
+        fields(delta,(),("range_m","accuracy","effect"))
+        for k in ("range_m","accuracy"):
+            if k in delta: integer(delta[k])
+        if "effect" in delta: effects.append(delta["effect"])
+    for intensity,entry in p.get("overcast",{}).items():
+        require(intensity in ("enhanced","greater","extreme"),"unknown Overcast intensity")
+        fields(entry,("perk","effect"),("dc","failure_mp"))
+        require(tier>0,"minor techniques cannot be Overcast")
+        fields(entry["perk"],("id","version"))
+        if "dc" in entry:
+            integer(entry["dc"],1);require(entry.get("failure_mp") in ("none","quoted"),"declare extreme failure settlement")
+        effects.append(entry["effect"])
+    for name,entry in p.get("modifications",{}).items():
+        label(name)
+        fields(entry,("degree","effect","failure_mp"),("dc","surcharge"))
+        require(entry["degree"] in ("cosmetic","minor","moderate","major","fundamental"),"invalid modification degree")
+        require(entry["failure_mp"] in ("none","quoted"),"explicit failure settlement required")
+        if entry["degree"]=="fundamental":
+            integer(entry["dc"],26);integer(entry["surcharge"])
+        if entry["degree"]=="cosmetic":
+            require(entry["effect"]==p["effect"],"cosmetic modification changes mechanics")
+        effects.append(entry["effect"])
+    for e in effects:
+        validate_effect(e)
+        if tier==0: require(e["op"]=="cosmetic" and not e["count"] and not e["flat"] and not e["spi"],"minor exceeds scope")
+        if concentration: require(e["seconds"]>0,"concentration requires persistent operation")
+
+
+def program_effect(op,count=0,sides=6,flat=0,spi=False,seconds=0,channel="ordinary"):
+    return dict(op=op,count=count,sides=sides,flat=flat,spi=spi,seconds=seconds,channel=channel)
+
+
+def translate(r):
+    """Reviewed single living-target implementations. Preserve other applications for later adapters."""
+    standard={"arcane.force_dart":"force","flame.firebolt":"fire","frost.ice_shard":"cold",
+              "storm.spark":"lightning","radiance.sun_dart":"radiant","stone.stone_dart":"bludgeoning",
+              "verdance.thorn_dart":"piercing"}
+    if r["id"] not in standard and r["id"]!="radiance.mend": return None
+    mend=r["id"]=="radiance.mend"
+    size=6 if r["id"]=="radiance.sun_dart" else 8
+    base=program_effect("mend" if mend else "damage",1,size,spi=True,channel=standard.get(r["id"],"acute"))
+    larger={**base,"sides":size+2}
+    stages={"refined":{"effect":larger},"mastered":{"range_m":5}} if mend else {"refined":{"accuracy":1},"mastered":{"effect":larger}}
+    return {"resolve":"automatic" if mend else "physical","range_m":r["range_m"],
+            "requirements":[s.strip() for s in r["requirements"].split(",")]+["authored target and limitations satisfied"],
+            "effect":base,"stages":stages}
+
+
+def import_dm(db,path):
+    from .author import author_import
+    from .kernel import encode
+    core={c.upper()+"_core.json" for c in CURRENTS}
+    libraries=core|{"MINOR.json","HYBRID.json"}
+    names=libraries|{"MANIFEST.json","VALIDATION_REPORT.json","README_DM.md"}
+    records=[]
+    with ZipFile(path) as z:
+        require(set(z.namelist())==names and len(z.namelist())==len(names),"unexpected catalogue layout")
+        manifest=json.loads(z.read("MANIFEST.json"))
+        require(set(manifest)==names-{"MANIFEST.json"},"invalid catalogue manifest")
+        for name,digest in manifest.items():
+            require(hashlib.sha256(z.read(name)).hexdigest()==digest,"catalogue digest mismatch")
+        for name in sorted(libraries):
+            rows=json.loads(z.read(name))["spells"]
+            require(len(rows)==(30 if name in core else 40),"wrong catalogue group count")
+            for r in rows:
+                tier=integer(r["tier"],0,5)
+                currents=r["currents"]
+                require(r["visibility"]=="dm_only" and r["mastery_thresholds"]==[0,20,60],"invalid authored visibility/mastery")
+                require(re.fullmatch(r"[a-z][a-z0-9_.]+",r["id"]),"invalid spell ID")
+                require(isinstance(currents,list) and currents and all(c in CURRENTS for c in currents) and len(currents)==len(set(currents)),"unknown or repeated current")
+                if name in core: require(len(currents)==1 and name==currents[0].upper()+"_core.json","invalid core membership")
+                if name=="HYBRID.json": require(len(currents)>=2,"hybrid current mismatch")
+                require((name=="MINOR.json")==(tier==0),"minor tier mismatch")
+                integer(r["base_mp"],0 if tier==0 else 1)
+                if not tier: require(r["base_mp"]==0,"paid minor")
+                integer(r["range_m"]); integer(r["learning_hours"],1); integer(r["learning_dc"],1);integer(r["channeling_mp"])
+                refs=[{"id":ident,"version":1} for ident in r["prerequisites"]]
+                data=dict(currents=currents,tier=tier,int_gate=r["min_int"],mp=r["base_mp"],target=r["target"],
+                    range=str(r["range_m"]),area=r["target"],potency=r["spi_scaling"],casting_time=r["casting_time"],
+                    manifestation=r["manifestation"],concentration=r["concentration"],learning=str(r["learning_hours"]),
+                    refined=r["refined"],mastered=r["mastered"],defense=r["resolution"],limits=r["limitations"],
+                    requirements=[],costs=[],effects=[r["effect"]],conditions=[],activation=r["casting_time"],
+                    duration=r["duration"],scaling=r["spi_scaling"],rounding="entry-specific",stacking="strongest identical",
+                    test_cases=[],authored=copy.deepcopy(r))
+                p=translate(r)
+                if p: data["program"]=p
+                records.append(dict(id=r["id"],version=r["revision"],kind="spell",name=r["name"],tags=r["tags"],dependencies=refs,data=data))
+    require(len({r["id"] for r in records})==320 and len({r["name"].casefold() for r in records})==320,"duplicate catalogue identity")
+    # The v0.2 adapter only attaches reviewed programs to the exact reviewed source rows.
+    from .catalogue_pins import REVIEWED
+    for r in records:
+        if "program" in r["data"]:
+            require(hashlib.sha256(encode(r["data"]["authored"]).encode()).hexdigest()==REVIEWED[r["id"]],"source revision needs adapter review")
+    result=author_import(db,records)
+    ready=sum("program" in r["data"] for r in records)
+    return {**result,"living_target_programs":ready,"staged_without_program":len(records)-ready,
+            "groups":{"core":240,"hybrid":40,"minor":40},"visibility":"dm_only"}

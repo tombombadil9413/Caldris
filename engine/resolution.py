@@ -22,6 +22,12 @@ def label(s, limit=240):
     return s
 
 
+def identifier(value):
+    label(value)
+    require(value==value.strip() and all(char.isprintable() for char in value),"invalid identifier")
+    return value
+
+
 def fields(obj, required, optional=()):
     require(isinstance(obj,dict) and set(required) <= obj.keys() <= set(required)|set(optional), "missing or unexpected fields")
 

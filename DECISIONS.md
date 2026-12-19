@@ -1,6 +1,6 @@
-# Caldris 6.0 decision register
+# Caldris 6.0 decision register · M3 review
 
-The numbered entries follow System XX. The first sentence of each entry identifies the approved boundary. Suggestions are for review before the affected handler becomes authoritative. Partial fixture support is described in AUDIT.md.
+The M2 review rulings below are binding. Unresolved proposals elsewhere are suggestions for player review. The numbered entries follow System XX. The first sentence of each entry identifies the approved boundary. Suggestions are for review before the affected handler becomes authoritative. Partial fixture support is described in AUDIT.md.
 
 ### D01 · Degree and binary outcomes
 
@@ -10,9 +10,9 @@ Opposed ties favor the defender. A natural 20 on an attack doubles base damage d
 
 Mend inherently stabilizes a living dying patient and true death is irreversible. I recommend one wound record per injury with an immediate threat, a structural consequence, and a reassessment time. Start the three-round survival deadline at the lethal injury timestamp. Stabilization clears immediate danger and the finite healing roll restores HP up to the current ceiling. A fracture can survive successful stabilization. Confirm further-damage shortening, the meaning of catastrophic overkill at the threshold, and authored bleed intervals before implementing them.
 
-### D03 · Mana, vitality and recovery
+### D03 · Resources and vitality — binding M2 ruling
 
-Any Kindled caster may spend 2 HP per missing MP. I recommend displaying the selected reservoir draws, remaining personal MP payment, HP payment and new recoverable ceiling together before commitment. Apply the cost and ceiling before resolving healing. A spell paid down to zero can finish, with self-healing still bounded by the reduced ceiling. Confirm when incapacitation/death is evaluated in that case. Use safe eight-hour rest as proper rest, release the vitality ceiling before its ordinary healing, and cap current resources when maxima fall without awarding free resources when maxima rise. Decide whether an Unkindled sheet stores inaccessible MP or displays zero spendable MP.
+A reduction in HP, MP or SP maximum clamps the current value. Increasing a maximum preserves the current amount. Adjustment emits no damage, expenditure or injury event. Unkindled has no usable personal mana. Any Kindled caster may explicitly authorize 2 HP per missing MP after the chosen reservoir and personal MP draws. The sacrifice reduces the recoverable HP ceiling. Magical healing respects that ceiling. Eight continuous hours of safe rest clears the restriction before ordinary healing. A last-HP cast can finish. Adjudicate its survival outcome before the roll under D02. The actual payment and new ceiling are available in cast-quote.
 
 ### D04 · Spell cost and potency
 
@@ -50,13 +50,13 @@ Retain scheduled work, material limits, projects that pause/resume, and choices 
 
 Preserve integer copper, 100:1 denominations, finite cash/demand and the published pricing bands. Recommend pricing each quote from fixed local conditions with exact intermediate arithmetic, then rounding once to copper at settlement. Show the final price before acceptance. Record counterparties and apply their stock, cash and obligation changes atomically. Define market refresh triggers, period anchors, taxes and rounding for buy/sell lots. Verify that splitting and recombining a sale cannot generate free money while genuine production can earn a profit.
 
-### D13 · Respecialization
+### D13 · Dependent perks — binding M2 ruling
 
-The approved prices imply that a complete perk reset is cheaper than reassigning one perk at levels 1–14. At level 14 the comparison is 4,900c against 5,000c. At level 15 it is 5,625c against 5,000c. I recommend keeping the published prices and showing both quotes. For dependent perks, preview all invalidated purchases and returned points before a single confirmation. Keep known spells and gear, mark currently inaccessible abilities, and derive available points from ordinary levels plus unique bonus awards minus valid purchases. Confirm treatment of dependent prices.
+Compute prerequisite closure until no invalid perk remains. Quote the complete removed set, points refunded and copper charge. On individual reassignment charge only the deliberately selected removals at 5,000c each. Confirm the entire quote before committing any cascading removal. Return all invalidated points, recalculate derived values and apply D03. A cheaper full perk reset price appears in the individual quote. Approved full perk, attribute and complete respec prices remain 25c, 50c and 75c respectively multiplied by level squared.
 
-### D14 · Creation
+### D14 · Starting SXP — binding M2 ruling
 
-XV explicitly retains unspent attribute and perk points. This resolves that portion of the register. Recommend treating an allocated starting rank as exactly its cumulative SXP floor, with no extra progress. Enforce the starting level's exact XP floor, the aptitude budget, 50s inclusive of gear, and the cap on starting natural attributes. Separate an ancestry's innate capabilities from culture and background. Approve the final trade registry, starting spell access and individually exceptional inherited assets/liabilities before character confirmation.
+Allocated ranks start at cumulative SXP 0, 25, 75, 175, 375, 775 and 1,575. Creation caps allocated ranks at Journeyman. Total SXP is the threshold for the stored starting rank plus subsequent earnings. The existing 3,600-unit-per-SXP representation keeps partial hours exact. M2 migration preserves earned progress and does not need a guessed opening balance. Ancestry traits, exceptional starting assets and accessible starting spell offers still come from authored content.
 
 ### D15 · World and cosmology
 
@@ -66,10 +66,18 @@ The eight currents are fixed; ancestry roster, calendar names and other cosmolog
 
 Keep the 33/16/17 narrative tranches, a fixed underlying truth, two editorial passes, and observed-only player journals. Recommend interpreting approval before activation per tranche. Save authorship stage, pinned dependencies, review notes and unresolved contradictions before pausing. Let a major change of occupation, allegiance or commitment prompt a new authoring checkpoint. Confirm who accepts each tranche. A successful structural import verifies references; ChatGPT must still judge whether clues, agency, voices and consequences work together.
 
-### D17 · Catalogues
+### D17 · Catalogue integration — partial
 
-Final content is ChatGPT-authored. Recommend one representative authored batch spanning routine, hybrid, restoration, sustained, equipment and professional interactions after the relevant handler contracts exist. Validate each entry and test build interactions before scaling up. Treat illustrative spell and perk examples as fixtures until the author and balance pass approve them. Material design changes return to the player.
+All 320 DM-authored v0.2 entries have been imported with original metadata, stable IDs and pinned revisions. Eight reviewed living-target programs execute. Remaining entries are staged for effect translation or adjudication. Unsupported conditions, exact geometry, non-creature targets, ritual inputs, trigger windows, detection, area exposure, secondary effects and mixed damage each need their own handling. Preserve the original entry while adding a tested mapping. Final balance approval remains outstanding.
 
 ### D18 · Persistence and performance
 
 The implemented engineering convention uses schema 1, canonical JSON, per-member SHA-256, a whole-archive receipt, stable save identity/revision and explicit restore into a fresh directory. Local snapshot round trips and host timings are in evidence/. The player can provide a downloaded bundle when a later session lacks the original storage. Re-run fresh transfer and UI checks in the intended ChatGPT session before release, and test migrations when a successor schema exists. Engine timings exclude the assistant's reasoning, narration and transport latency.
+
+## M3 implementation notes
+
+D01 and D02 affect binary consequences, injury and decisive outcomes. The case-specific terms must be declared before RNG. D04 remains open when applying an affinity discount before versus after Overcast changes MP. The engine declines that quote. D05 remains open for multiple concentration effects and anti-magic contests. D06 exceptional learning awards are recorded for later SXP settlement. D07 multi-die Heavy and D08 simultaneous susceptibility or mixed damage lack final defaults. M3-REVIEW.md describes the supported paths and remaining work. D09–D12 and D15–D16 retain their previous status. D18 now has M3 benchmarks and a verified copy migration.
+
+## Perk review v0.1
+
+The 150 proposed perks are staged for review. Dual Focus and Triple Focus propose separate checks per maintained effect, a possible D05 ruling. Blood Channel proposes a specific vitality-efficiency exception. Overcast unlocks defer D04 pricing order. Six straightforward resource/capacity passives have numeric candidate mappings. None of the draft entries are purchasable. See review/PERK-REVIEW.md.
