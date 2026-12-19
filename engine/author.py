@@ -72,7 +72,31 @@ def validate_record(r,refs):
     label(r["name"]);validate_value("texts",r["tags"],refs);validate_value("refs",r["dependencies"],refs)
     shape={**(MECH if kind in MECHANICAL else {}),**TYPES[kind]}
     options=("aptitude","bonuses","review_source") if kind=="perk" else ("price_c","charge_seconds_per_mp") if kind=="focus" else ("authored","program") if kind=="spell" else ()
-    fields(r["data"],shape,options)
+    from .characters import GEAR
+    from .professions import validate_contract
+    data=r["data"]
+    if kind in GEAR: options+=("profile","base_durability","volume_ml")
+    if kind=="equipment": options+=("container",)
+    extras={"recipe":"production","consumable":"use","enchantment":"binding","equipment":"workshop"}
+    if kind in extras: options+=(extras[kind],)
+    fields(data,shape,options)
+    if "volume_ml" in data: integer(data["volume_ml"],1)
+    if "container" in data:
+        caps=data["container"]
+        fields(caps,("mass_g","volume_ml","spatial"))
+        integer(caps["mass_g"],1);integer(caps["volume_ml"],1)
+        require(type(caps["spatial"]) is bool,"invalid container type")
+    if "base_durability" in data: integer(data["base_durability"],1)
+    if "profile" in data:
+        profile=data["profile"]
+        require(profile["id"]==ident and profile["revision"]==ver and profile["name"]==r["name"],"equipment profile identity mismatch")
+        if profile.get("base_durability") is not None: integer(profile["base_durability"],1)
+        if "hands" in profile: integer(profile["hands"],0,2)
+        if kind=="material": integer(profile["item_capacity_adjustment"],-24,100)
+        for field,target in (("default_material_id","material"),("ammunition_id","equipment")):
+            if profile.get(field): refs.append((identifier(profile[field]),1,target))
+    if kind in ("armor","shield") and data["min_str"] is None: shape=dict(shape);del shape["min_str"]
+
     if kind=="focus" and "charge_seconds_per_mp" in r["data"]: integer(r["data"]["charge_seconds_per_mp"],1)
     if kind=="focus" and "price_c" in r["data"]: integer(r["data"]["price_c"])
     if kind=="perk":
@@ -84,6 +108,7 @@ def validate_record(r,refs):
         fields(bonuses,(),("hp","mp","sp","capacity","carry_kg","defense","magic_resistance","extra_concentration"))
         for value in bonuses.values(): integer(value,0,1000)
     for field,typ in shape.items(): validate_value(typ,r["data"][field],refs)
+    validate_contract(kind,data,refs)
     if kind=="perk":
         require(len({p["id"] for p in r["data"]["prerequisites"]})==len(r["data"]["prerequisites"]),"duplicate perk prerequisite")
         integer(r["data"]["point_cost"],1)
@@ -96,6 +121,8 @@ def validate_record(r,refs):
         require((data["tier"]==0)==(data["mp"]==0),"invalid tier cost")
         if "program" in data:
             validate_program(data["program"],data["tier"],data["concentration"])
+            for discount in data["program"].get("discounts",[]):
+                if discount["kind"]!="mastery": refs.append((identifier(discount["source"]["id"]),integer(discount["source"]["version"],1),discount["kind"]))
             for variant in data["program"].get("overcast",{}).values():
                 ref=variant["perk"]
                 refs.append((label(ref["id"]),integer(ref["version"],1),"perk"))
@@ -134,6 +161,7 @@ def author_import(db,records):
             require(kind is None or target["kind"]==kind,"wrong reference kind")
         for origin in origins: validate_origin(db,origin)
         for r in records:
+            validate_production_refs(db,r)
             if r["kind"]=="perk": validate_perk_graph(db,r)
         db.commit()
     except BaseException:
@@ -161,6 +189,7 @@ def audit_content(db):
     for row in db.execute("select id,version,kind,body from content"):
         entry=json.loads(row["body"])
         require(validate_record(entry,refs)==tuple(row[:3]),"content identity mismatch")
+        validate_production_refs(db,entry)
         if entry["kind"]=="perk": validate_perk_graph(db,entry)
         if entry["kind"]=="origin": validate_origin(db,entry["data"])
     for ident,version,kind in set(refs):
@@ -177,3 +206,15 @@ def validate_origin(db,origin):
     distinct(origin["innate_minors"])
     for ref in origin["innate_minors"]:
         require(ref in origin["spells"] and record(db,ref,{"spell"})["tier"]==0,"invalid innate minor")
+
+def validate_production_refs(db,entry):
+    from .characters import GEAR,record
+    data=entry["data"]
+    if "production" not in data: return
+    plan=data["production"]
+    for line in data["inputs"]+data["outputs"]: record(db,line["entry"],GEAR)
+    if plan["type"]=="alchemy":
+        for line in data["outputs"]: record(db,line["entry"],{"consumable"})
+    if plan["type"]=="enchant":
+        binding=record(db,plan["binding"],{"enchantment"})
+        require("binding" in binding and binding["tier"]==plan["tier"],"invalid recipe binding")

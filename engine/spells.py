@@ -7,7 +7,7 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release"}
 STAGES=("refined","mastered")
 CHANNELS=("automatic","physical","magical")
 
@@ -21,18 +21,25 @@ def validate_effect(e):
     integer(e["seconds"],0)
     boolean(e["spi"])
     label(e["channel"])
-    if e["op"] in ("damage","heal","mend","cosmetic"):
+    if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
+    if e["op"] in ("damage","heal","mend","cosmetic","release"):
         require(e["seconds"]==0,"instantaneous operation has duration")
     else:
         require(e["seconds"]>0,"persistent operation requires duration")
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts"))
     require(p["resolve"] in CHANNELS,"unsupported spell defense")
     integer(p["range_m"])
     require(isinstance(p["requirements"],list) and len(set(p["requirements"]))==len(p["requirements"]),"invalid requirements")
     for name in p["requirements"]: label(name)
+    for discount in p.get("discounts",[]):
+        fields(discount,("kind","amount","group","source"))
+        require(discount["kind"] in ("mastery","perk","focus"),"unknown discount source")
+        integer(discount["amount"],1);label(discount["group"])
+        if discount["kind"]=="mastery": require(discount["source"] in ("Refined","Mastered"),"invalid mastery eligibility")
+        else: fields(discount["source"],("id","version"))
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
@@ -50,9 +57,9 @@ def validate_program(p,tier,concentration=False):
         effects.append(entry["effect"])
     for name,entry in p.get("modifications",{}).items():
         label(name)
-        fields(entry,("degree","effect","failure_mp"),("dc","surcharge"))
+        fields(entry,("degree","effect"),("dc","surcharge","failure_mp"))
         require(entry["degree"] in ("cosmetic","minor","moderate","major","fundamental"),"invalid modification degree")
-        require(entry["failure_mp"] in ("none","quoted"),"explicit failure settlement required")
+        require(entry.get("failure_mp","quoted") in ("none","quoted"),"explicit failure settlement required")
         if entry["degree"]=="fundamental":
             integer(entry["dc"],26);integer(entry["surcharge"])
         if entry["degree"]=="cosmetic":

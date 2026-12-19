@@ -77,6 +77,9 @@ def derived(db, actor):
     for adjustment in actor["modifiers"].values():
         for key,value in adjustment.items():
             effective[key]+=value
+    from .equipment import effects, load_band
+    attributes,load=effects(db,actor)
+    for key,value in attributes.items(): effective[key]+=value
     base.update(resource_formulas(effective,stats["SPI"]))
     bonus = {}
     for ref in actor["perks"]:
@@ -84,9 +87,13 @@ def derived(db, actor):
             bonus[key] = bonus.get(key,0)+value
     maxima = {"hp":base["hp_max"]+bonus.get("hp",0),"sp":base["sp_max"]+bonus.get("sp",0),
               "mp":base["kindled_mp_max"]+bonus.get("mp",0) if actor["aptitude"]=="Kindled" else None}
-    return {"effective":effective,"level":base["level"],"xp_in_level":base["xp_in_level"],"maxima":maxima,
+    capacity=base["base_arcane_capacity"]+bonus.get("capacity",0)
+    arcane=load_band(load,capacity,(100,125,150,200),("stable","strained","unstable","overloaded","critical"))
+    carry=base["capacity_kg"]+bonus.get("carry_kg",0)
+    encumbrance=load_band(actor["carried_g"],carry*1000,(75,100,125,150),("unencumbered","loaded","burdened","heavily burdened","immobile"))
+    return {"arcane_load":load,"arcane_status":arcane,"encumbrance":encumbrance,"effective":effective,"level":base["level"],"xp_in_level":base["xp_in_level"],"maxima":maxima,
             "physical_defense":base["physical_defense"]+bonus.get("defense",0),
-            "magical_resistance":base["magical_resistance"]+bonus.get("magic_resistance",0),
+            "magical_resistance":base["magical_resistance"]+bonus.get("magic_resistance",0)-2*(arcane=="strained"),
             "carry_kg":base["capacity_kg"]+bonus.get("carry_kg",0),
             "arcane_capacity":base["base_arcane_capacity"]+bonus.get("capacity",0),
             "attribute_points":base["level"]+1-sum(stats.values()),
@@ -192,7 +199,8 @@ def rank_range(progress):
 
 def sheet(db, ident):
     actor=load(db,ident)
-    return {**actor,**derived(db,actor),"recoverable_hp":max(0,derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)),"id":ident,"skills":{
+    conditions=[dict(row) for row in db.execute("select id,kind,cause,source,expiry from condition_instance where target=?",(ident,))]
+    return {**actor,"conditions":conditions,**derived(db,actor),"recoverable_hp":max(0,derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)),"id":ident,"skills":{
         name:{**progress,"total_sxp_units":SKILL_THRESHOLDS[progress["allocated"]]*3600+progress["earned_units"],"rank_range":rank_range(progress)} for name,progress in actor["skills"].items()},
         "spellbook":spellbook(db,actor)}
 
@@ -202,16 +210,20 @@ def mastery_stage(actor,ref):
     return "Mastered" if units>=60*3600 else "Refined" if units>=20*3600 else "Learned"
 
 
-def clamp(db,actor):
+def clamp(db,actor,ident):
+    previous_hp=actor["resources"]["hp"]
     maxima=derived(db,actor)["maxima"]
     maxima["hp"]=max(0,maxima["hp"]-actor.get("vitality",0))
     for pool,cap in maxima.items():
         actor["resources"][pool]=None if cap is None else min(actor["resources"][pool],cap)
+    if previous_hp>0 and actor["resources"]["hp"]==0:
+        from .encounter import set_life
+        set_life(db,ident,actor,"stable")
 
 
 def spellbook(db,actor):
     natural=actor["stats"]["INT"]
-    effective=natural+sum(mod.get("INT",0) for mod in actor["modifiers"].values())
+    effective=derived(db,actor)["effective"]["INT"]
     result=[]
     for ref in actor["spells"]:
         gate=record(db,ref,{"spell"})["int_gate"]
@@ -222,12 +234,15 @@ def spellbook(db,actor):
 
 def check_terms(db, action):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage"))
+    fields(action,required,("advantage","disadvantage","strenuous"))
+    if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     require(actor.get("life","alive")!="dead","true death is irreversible")
     known_skill(db,action["skill"],actor["aptitude"])
     progress=actor["skills"].get(action["skill"],{"allocated":0,"earned_units":0})
-    return {**{k:v for k,v in action.items() if k not in ("actor","op")},"op":"check","kind":"skill",
+    from .equipment import impaired_check
+    armor_bonus,dis=impaired_check(db,actor,action)
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous")},"modifier":action["modifier"]+armor_bonus,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
 
@@ -429,7 +444,7 @@ def dispatch(db,a,rev,rng,aid,slot):
         if pools["hp"]>0: actor["life"]="alive"
         actor.update(rest_seconds=duration,rest_until=result["seconds"])
         result["resources"]=dict(pools)
-    clamp(db,actor)
+    clamp(db,actor,ident)
     validate_actor(db,ident,actor)
     db.execute("update actor set document=? where id=?",(kernel.encode(actor),ident))
     return result
@@ -452,17 +467,22 @@ def migrate(source, destination, expected=1):
             new=sqlite3.connect(copy)
             try:
                 old.backup(new)
+                new.execute("pragma foreign_keys=on")
                 new.row_factory=sqlite3.Row
                 require(new.execute("pragma application_id").fetchone()[0]==0x434C4631 and
                         new.execute("pragma user_version").fetchone()[0]==expected,"incorrect migration source schema")
                 original=validate(new)
                 if expected==1: new.executescript((kernel.ROOT/"engine/character-schema.sql").read_text())
-                new.executescript((kernel.ROOT/"engine/combat-schema.sql").read_text())
+                if expected<=2: new.executescript((kernel.ROOT/"engine/combat-schema.sql").read_text())
+                from .adjudication import upgrade
+                upgrade(new);new.commit()
+                if original["waiting"] and kernel.state(new)["waiting"] is None:
+                    original={**original,"waiting":None}
                 require(original==validate(new),"migration altered resume state")
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":3,"resume":original}
+    return {"schema":4,"resume":original}
 
 
 def validate_saved_characters(db):
@@ -504,21 +524,28 @@ def validate_actor(db,ident,actor):
     require(isinstance(aff,list) and all(a in CURRENTS for a in aff) and len(set(aff))==len(aff),"invalid affinities")
     require((actor["aptitude"]=="Kindled" and aff) or (actor["aptitude"]=="Unkindled" and not aff and not actor["spells"]),"aptitude conflict")
     distinct(actor["spells"])
-    distinct([line["entry"] for line in actor["gear"]])
+    from . import equipment,professions
+    equipment.validate(db,actor)
+    professions.validate_projects(db,actor)
+    if "assigned_work" in actor:
+        work=actor["assigned_work"]
+        scheduled=db.execute("select due,decision,visible,resolved from scheduled where id=?",(professions.queue_id(ident,work["project"]),)).fetchone()
+        require(scheduled and tuple(scheduled)==(work["due"],0,0,0),"missing scheduled production interval")
     integer(actor["rest_seconds"])
     if actor["rest_until"] is not None:
         integer(actor["rest_until"],actor["rest_seconds"],kernel.state(db)["seconds"])
     fields(actor["resources"],("hp","mp","sp"))
     integer(actor.get("vitality",0))
     for name,amount in actor.get("charges",{}).items():
-        matches=[g for g in actor["gear"] if g["entry"]["id"]==name]
+        matches=[g for g in actor["gear"] if equipment.identity(g)==name]
         require(len(matches)==1 and matches[0]["count"]==1,"reservoir requires individual ownership")
         integer(amount,0,record(db,matches[0]["entry"],{"focus"})["reservoir_mp"])
     for name,val in actor.get("mastery",{}).items():
         require(any(r["id"]==name for r in actor["spells"]),"unknown mastered spell")
         integer(val)
     require(actor.get("life","alive") in ("alive","stable","dying","dead"),"invalid life state")
-    require(actor.get("life","alive")=="alive" or actor["resources"]["hp"]==0,"invalid life state for HP")
+    from .adjudication import validate_life
+    validate_life(db,ident,actor)
     for pending in actor.get("pending_learning_awards",[]):
         require(pending["spell"] in actor["spells"] and pending["degree"] in ("exceptional success","extraordinary success"),"invalid learning award")
     for name,item in actor.get("study",{}).items():
@@ -530,7 +557,13 @@ def validate_actor(db,ident,actor):
         if key=="age": integer(value)
         else: label(value,4000)
     for wound in actor.get("wounds",[]): require(wound in ("acute","hemorrhage","structural","catastrophic"),"invalid wound")
-    require(len(set(actor.get("wounds",[])))==len(actor.get("wounds",[])),"duplicate wound type")
+    if db.execute("pragma user_version").fetchone()[0]>=4:
+        injuries=actor.get("injuries",[])
+        require(len({x["id"] for x in injuries})==len(injuries),"duplicate injury id")
+        for injury in injuries:
+            fields(injury,("id","type","location","severity","threat","structural"))
+            for value in injury.values(): label(value)
+        require(actor.get("wounds",[])==[i["type"] for i in injuries],"injury record mismatch")
     integer(actor.get("mana_seconds",0),0,3599)
     view=derived(db,actor)
     require(view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
@@ -542,7 +575,8 @@ def validate_actor(db,ident,actor):
         if maximum is None: require(current is None,"unavailable resource")
         else: integer(current,0,maximum)
     for name,progress in actor["skills"].items():
-        fields(progress,("allocated","earned_units"))
+        fields(progress,("allocated","earned_units"),("sevenths",))
+        integer(progress.get("sevenths",0),0,6)
         known_skill(db,name,actor["aptitude"])
         integer(progress["allocated"],0,3)
         integer(progress["earned_units"])
@@ -556,6 +590,4 @@ def validate_actor(db,ident,actor):
         for ref in kernel.lookup(db,spell["id"],spell["version"])["dependencies"]:
             if kernel.lookup(db,ref["id"],ref["version"])["kind"]=="spell":
                 require(ref in actor["spells"],"missing learned prerequisite")
-    weight=sum(record(db,line["entry"],GEAR)["mass_g"]*integer(line["count"],1) for line in actor["gear"])
-    require(weight==actor["carried_g"],"saved inventory mass mismatch")
     require(actor["resources"]["hp"]<=max(0,view["maxima"]["hp"]-actor.get("vitality",0)),"violated vitality ceiling")

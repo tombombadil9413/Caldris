@@ -1,0 +1,41 @@
+{
+  "source_build": "6.0-master-M3.1",
+  "source_sha256": "41dbf19702579b7b9bf7aa14e4caeb6570308193106e5f90eb4d3940e0851268",
+  "source_database_unchanged": true,
+  "retained_records_byte_identical": 470,
+  "equipment": {
+    "accepted": 330
+  },
+  "build": "6.0-master-M4.0",
+  "schema": 4,
+  "checkpoint_sha256": "26609fe4f7bfc1946c354413be289b5e4a5501a01baa03e9132a3ecb6f6ce763",
+  "counts": {
+    "actor": 0,
+    "battle": 0,
+    "condition_instance": 0,
+    "effect": 0,
+    "survival": 0,
+    "creator_draft": 0,
+    "transaction_log": 0,
+    "scheduled": 0
+  },
+  "catalogue_by_kind": {
+    "armor": 22,
+    "equipment": 150,
+    "focus": 30,
+    "material": 80,
+    "perk": 150,
+    "shield": 8,
+    "spell": 320,
+    "weapon": 40
+  },
+  "resume": {
+    "mode": "staging",
+    "revision": 0,
+    "seconds": 0,
+    "scene": null,
+    "waiting": null,
+    "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0"
+  },
+  "verified_fresh_restore": true
+}

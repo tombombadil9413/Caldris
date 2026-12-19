@@ -173,15 +173,14 @@ class M3(unittest.TestCase):
     def test_sacrificial_cast_on_other_and_retry(self):
         self.make();self.make("npc");self.spend("mp",12);self.spend("hp",20);self.spend("hp",3,"npc")
         rev=k.state(self.db)["revision"]
-        self.assertRaises(ValueError,self.cast,MEND,"npc")
-        result=self.cast(MEND,"npc",faces=[5],sacrificial_outcome="dying")
-        self.assertEqual((result["healed"],self.actor()["life"]),(3,"dying"))
+        self.assertRaises(ValueError,self.cast,MEND,"npc",sacrificial_outcome="dying")
+        result=self.cast(MEND,"npc",faces=[5])
+        self.assertEqual((result["healed"],self.actor()["life"]),(3,"stable"))
         request=json.loads(self.db.execute("select request from transaction_log where revision=?",(rev+1,)).fetchone()[0])
         self.assertEqual(k.transact(self.db,request,Faces([]))["outcomes"][0],result)
         stop=self.op(dict(op="advance",seconds=300))
-        self.assertTrue(stop["decision_required"]);self.assertEqual(stop["seconds"],18)
-        self.op(dict(op="answer",id=k.state(self.db)["waiting"],choice="confirmed death"))
-        self.assertEqual(self.actor()["life"],"dead")
+        self.assertFalse(stop["decision_required"]);self.assertEqual(stop["seconds"],300)
+        self.assertEqual(self.actor()["life"],"stable")
 
     def test_attack_action_economy_critical_reaction_and_clock(self):
         self.make();self.make("npc")
@@ -354,7 +353,7 @@ class M3(unittest.TestCase):
         terms=dict(attribute="STR",skill="Athletics",modifier=0)
         result=self.op(dict(op="maneuver",actor="npc",name="grapple",target="pc",opposition=dict(attacker=terms,defender=terms,binary="threshold"),outcome="restrained",public=True),[19,5])
         self.assertTrue(result["applied"])
-        self.assertEqual(self.actor()["combat_conditions"]["restrained"],"npc")
+        self.assertEqual(c.sheet(self.db,"pc")["conditions"][0]["source"],"npc")
 
     def test_semantic_validation_does_not_scan_other_actors_per_turn(self):
         self.make();self.make("npc")

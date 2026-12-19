@@ -63,7 +63,7 @@ def fixture(directory,n):
         for key,sql,args in [("actor","select document from actor where id=?",("pc",)),
                               ("active_concentration","select id from effect where caster=? and concentration=1",("pc",)),
                               ("typed_protection","select max(power) from effect where target=? and channel=? group by spell",("npc","defense")),
-                              ("due","select * from scheduled where resolved=0 and due<=? order by due,id limit 64",(60,))]:
+                              ("due","select * from scheduled where resolved=0 and due<=? order by due,decision,id limit 64",(60,))]:
             plans[key]=[r[3] for r in db.execute("explain query plan "+sql,args)]
         assert db.execute("select count(*) from actor where id like 'inactive-%' and document=?",(encoded,)).fetchone()[0]==n
         assert db.execute("select count(*) from scheduled where resolved=0 and id like 'later-%'").fetchone()[0]==n

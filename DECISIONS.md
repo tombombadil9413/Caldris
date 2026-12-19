@@ -1,38 +1,38 @@
-# Caldris 6.0 decision register · M3 review
+# Caldris 6.0 decision register · M4 engineering review
 
-The M2 review rulings below are binding. Unresolved proposals elsewhere are suggestions for player review. The numbered entries follow System XX. The first sentence of each entry identifies the approved boundary. Suggestions are for review before the affected handler becomes authoritative. Partial fixture support is described in AUDIT.md.
+The player approved section 3 of the M3 corrective directive during M4. Its D01, D02 and D04–D08 rulings are binding. The full wording and eligibility exceptions are in `spec/M3-CORRECTIVE-DIRECTIVE.md`. D03, D13 and D14 retain the earlier binding M2 rulings. Catalogue drafts and synthetic acceptance fixtures carry no independent design authority.
 
-### D01 · Degree and binary outcomes
+### D01 · Binary outcomes · binding M3 ruling
 
-Opposed ties favor the defender. A natural 20 on an attack doubles base damage dice only on a hit. I recommend that a genuinely binary opposed, concentration or resistance test use the unshifted threshold for its yes/no answer, with the shifted degree describing consequences. For learning, the published degree-specific table should govern because it explicitly defines what each degree does. Decide this first to avoid conflicting interpretations across handlers. Test a natural 20 one point short, a natural 1 exactly at DC and an opposed tie.
+Use actual opposed totals, with ties to the defender. Concentration and resistance succeed on meeting DC. Natural 1 and 20 shift degree only. Standard attack criticals double base dice only on a hit. Learning retains its degree table.
 
-### D02 · Injury and survival
+### D02 · Survival and injuries · binding M3 ruling
 
-Mend inherently stabilizes a living dying patient and true death is irreversible. I recommend one wound record per injury with an immediate threat, a structural consequence, and a reassessment time. Start the three-round survival deadline at the lethal injury timestamp. Stabilization clears immediate danger and the finite healing roll restores HP up to the current ceiling. A fracture can survive successful stabilization. Confirm further-damage shortening, the meaning of catastrophic overkill at the threshold, and authored bleed intervals before implementing them.
+Lethal zero HP starts an 18-second deadline. Further damaging hits shorten it by six seconds, with immediate resolution when due. Feasible nonlethal zero HP is stable. An exceptional hit declared eligible for catastrophic death must have excess damage of at least half maximum HP. Last-HP vitality casting completes and leaves the caster stable absent an independent lethal condition. Individual injuries retain anatomical information, immediate threats and structural consequences. Mend treats acute injuries and hemorrhage, stabilizes and heals within the recoverable ceiling. Death is terminal. Authored bleed intervals and simultaneous exceptional threats still need source rules.
 
 ### D03 · Resources and vitality — binding M2 ruling
 
-A reduction in HP, MP or SP maximum clamps the current value. Increasing a maximum preserves the current amount. Adjustment emits no damage, expenditure or injury event. Unkindled has no usable personal mana. Any Kindled caster may explicitly authorize 2 HP per missing MP after the chosen reservoir and personal MP draws. The sacrifice reduces the recoverable HP ceiling. Magical healing respects that ceiling. Eight continuous hours of safe rest clears the restriction before ordinary healing. A last-HP cast can finish. Adjudicate its survival outcome before the roll under D02. The actual payment and new ceiling are available in cast-quote.
+A reduction in HP, MP or SP maximum clamps the current value. Increasing a maximum preserves the current amount. Adjustment emits no damage, expenditure or injury event. Unkindled has no usable personal mana. Any Kindled caster may explicitly authorize 2 HP per missing MP after the chosen reservoir and personal MP draws. The sacrifice reduces the recoverable HP ceiling. Magical healing respects that ceiling. Eight continuous hours of safe rest clears the restriction before ordinary healing. A last-HP cast completes under the binding D02 ruling. The actual payment and new ceiling are available in cast-quote.
 
-### D04 · Spell cost and potency
+### D04 · Cost, modification and Overcast · binding M3 ruling
 
-Tier, listed base MP, affinity reduction and Overcast intensities are fixed. Suggested order for review: start with entry cost, add functional modification surcharges, apply explicit discounts, then Overcast multiplier and one final ceiling, retaining the paid-spell minimum of 1 and free minor baseline. Choose one named quantity per spell for scaling and define dice/flat/area and multi-target behavior in its entry. Declare experimental costs and risk before the roll. Confirm which costs failure consumes and which extreme attempts require a check. Test discounted tier I and a hybrid with one missing affinity.
+Apply functional surcharges, then eligible affinity and explicit mastery/perk/focus discounts. For a paid spell apply the minimum of one, multiply by intensity and round upward once. All hybrid currents must qualify for one affinity discount. Base minor techniques remain free. Failed modifications spend the quote unless an explicit preparation rule provides an exception. Extreme control and effect scaling are source-specific. Percentage discounts and incompatible combined effect programs await authored ordering or mapping.
 
-### D05 · Concentration and anti-magic
+### D05 · Concentration and anti-magic · binding M3 ruling
 
-Damage uses SPI + Concentration against max(10, floor(final damage/2)). At capacity the player chooses dismissals. Recommend one check per damaging event for the baseline, and on failure with multiple maintained spells let the player choose one loss unless an approved source specifies more. Counterspell, dispel and temporary suppression each need a named contest, eligible targets and duration. Confirm attributes, defender, outcomes and whether one disruption can break several effects.
+After each damaging event roll separately for every maintained effect against max(10, floor(final damage / 2)), using SPI and Concentration. Each failure ends its own effect. The player chooses a dismissal at capacity. Mana regeneration resumes after the last effect ends. Counterspell interrupts a cast, dispel ends an eligible effect, and suppression temporarily disables an effect while its underlying duration elapses. Each requires specific eligibility, timing, costs and contests.
 
-### D06 · Learning and research
+### D06 · Learning and hybrid SXP · binding M3 ruling
 
-Retain accumulated study, the five research stages, lowest hybrid proficiency, and one affinity benefit only when all currents qualify. Recommend storing integer elapsed seconds and exact accumulated study credit, applying rounding only at award boundaries. Have each experiment declare its test, progress and costs before the roll. Set exceptional/extraordinary learning SXP bonuses explicitly; determine whether to split one current award among hybrid participants or credit each. Do not multiply XP simply because a spell names more currents.
+Exceptional learning awards three additional current SXP and extraordinary learning awards five. Ordinary successful learning has zero bonus. Split each hybrid award equally with lossless fractional credit. Individual mastery retains separate qualifying events and 0/20/60 thresholds. Preserve study, extra work, research stages, declared experimental terms and eligibility. The copy upgrade settles previously deferred learning awards once.
 
-### D07 · Combat action timing
+### D07 · Attack timing · binding M3 ruling
 
-Keep six-second rounds, the stated SP costs, the hit test and reaction limit. Recommend the added Heavy die use one die of the weapon's base size (2d6 becomes 3d6 before other modifiers), with versatile dice stated per weapon. Declare an eligible defense reaction before the incoming roll. Retain negative offhand damage modifiers while suppressing positives. Define timing for shield techniques, movement through reach and reload, and identify penalties that can combine with encumbrance. Include multi-die criticals and interrupted movement in acceptance cases.
+Heavy adds one die of base size before critical doubling. Flats are applied once. Declare reactions before incoming RNG and refresh reaction budgets at each round start. Offhand damage retains negative attributes and suppresses positive attributes. Sprint uses an action and the published stamina cost. Crossing reach creates no automatic attack. Detailed shield techniques, weapon-specific reload timing and overlapping movement penalties still require authored terms.
 
-### D08 · Armor Handling and mitigation
+### D08 · Mitigation and armor · binding M3 ruling
 
-Cumulative rank benefits are approved. Recommend the rank-two +2 replace the rank-one +1 on the same impaired check; retain the other distinct benefits. Apply that circumstance benefit once alongside the underlying action skill. Resolve mixed damage by typed component with a specified allocation of shared DR. Proposed matching resistance and vulnerability cancel; immunity takes precedence. Confirm precedence, DR allocation, rounding and shield training.
+Apply raw typed damage, penetration, shared DR, susceptibility, final component floors and total HP loss in order. Immunity prevails. Matching resistance and vulnerability cancel and duplicates do not stack. Apply the single shared DR pool proportionally across eligible components. Rank 1 or 2 Armor Handling adds one or two once on an armor-impaired check. Other rank benefits accumulate separately. For review the engine apportions residual DR points by largest fractional remainder, breaking equal remainders by the predeclared component order. With two equal physical components and one DR, the first loses one. Shield-training edge cases still await source rules.
 
 ### D09 · Personal and item capacity
 
@@ -74,10 +74,11 @@ All 320 DM-authored v0.2 entries have been imported with original metadata, stab
 
 The implemented engineering convention uses schema 1, canonical JSON, per-member SHA-256, a whole-archive receipt, stable save identity/revision and explicit restore into a fresh directory. Local snapshot round trips and host timings are in evidence/. The player can provide a downloaded bundle when a later session lacks the original storage. Re-run fresh transfer and UI checks in the intended ChatGPT session before release, and test migrations when a successor schema exists. Engine timings exclude the assistant's reasoning, narration and transport latency.
 
-## M3 implementation notes
+## M4 open decisions
 
-D01 and D02 affect binary consequences, injury and decisive outcomes. The case-specific terms must be declared before RNG. D04 remains open when applying an affinity discount before versus after Overcast changes MP. The engine declines that quote. D05 remains open for multiple concentration effects and anti-magic contests. D06 exceptional learning awards are recorded for later SXP settlement. D07 multi-die Heavy and D08 simultaneous susceptibility or mixed damage lack final defaults. M3-REVIEW.md describes the supported paths and remaining work. D09–D12 and D15–D16 retain their previous status. D18 now has M3 benchmarks and a verified copy migration.
+- **D09.** A weapon with an intrinsic two-point binding and a separate two-point wearer binding uses four item capacity and two personal capacity. If two equipped items have the same wearer effect, should both reserve load, or only the stronger one? That ambiguous activation is blocked. Exact overload bands work. The system needs timing, severity and recovery rules for backlash, damage or suppression.
+- **D10.** Exceeding a standard vessel’s capacity of six by adding a fourth two-point binding needs a declared instability or destruction outcome. Choose an authored risk program or a designer-supplied case ruling. The current handler refuses that binding before spending inputs. Entry-specific recharge rates and specialty consumable effects require sources.
+- **D11.** Recipes can specify their facility, work time, inputs, yields, quality ceiling, and failure outcomes. A real composite substitution still needs component quantities. Partial salvage and spatial nesting exceptions need explicit definitions. Workshop access beyond portable fixtures needs world facilities. A normal repair preserves the durability maximum.
+- **D12.** Market refresh, taxes and commercial rounding remain open for M5. Receipt of an item or completion of a project incurs no market transaction.
 
-## Perk review v0.1
-
-The 150 proposed perks are staged for review. Dual Focus and Triple Focus propose separate checks per maintained effect, a possible D05 ruling. Blood Channel proposes a specific vitality-efficiency exception. Overcast unlocks defer D04 pricing order. Six straightforward resource/capacity passives have numeric candidate mappings. None of the draft entries are purchasable. See review/PERK-REVIEW.md.
+See `M4-REVIEW.md` for the implementation ledger and remaining dependencies. The earlier M3 review and independent corrective directive remain available as historical records.

@@ -1,0 +1,335 @@
+"""Owned lots, item condition and capacity. Quantities use authored sale units."""
+import hashlib
+import json
+import re
+from decimal import Decimal
+from zipfile import ZipFile
+from . import characters as c
+from .resolution import ATTRIBUTES, fields, identifier, integer, require
+
+QUALITIES = ("crude", "poor", "standard", "fine", "superior", "masterwork")
+CAPACITY = (1, 3, 6, 10, 16, 24)
+DURABILITY_PERCENT = (50, 75, 100, 125, 150, 200)
+WORN = {"head","neck","shoulders","back","torso","wrists","gloves","fingers","waist","legs","feet"}
+HAND = {"left","right","both"}
+ON_BODY = HAND | WORN | {"carried","pouch","backpack"}
+FILES = {"weapons":"weapon","armor":"armor","shields":"shield","focuses":"focus",
+         "mundane_items":"equipment","materials":"material"}
+
+
+def import_equipment(db, path):
+    from .author import MECH, author_import
+    records = []
+    with ZipFile(path) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        names = {key+".json" for key in FILES} | {"README.md","validation.json"}
+        require(set(manifest["sha256"]) == names and len(archive.namelist()) == len(names)+1, "unexpected equipment package")
+        for name in names:
+            require(hashlib.sha256(archive.read(name)).hexdigest() == manifest["sha256"][name], "equipment checksum mismatch")
+        for file,kind in FILES.items():
+            for src in json.loads(archive.read(file+".json")):
+                grams = Decimal(str(src.get("unit_weight_kg",src.get("weight_kg"))))*1000
+                require(grams == int(grams),"sub-gram mass requires adjudication")
+                data = {k:([] if t=="texts" else "See authored equipment profile") for k,t in MECH.items()}
+                data.update(mass_g=int(grams),price_c=src["base_price_copper"],profile=src)
+                deps = [{"id":src[k],"version":1} for k in ("ammunition_id","default_material_id") if src.get(k)]
+                if kind in ("weapon","equipment","material","armor"):
+                    data["properties"] = [p.replace("_","-") for p in src.get("properties",[])]
+                if kind=="weapon":
+                    match = re.fullmatch(r"(\d+)d(\d+)",src["damage_dice"])
+                    require(match,"invalid weapon dice")
+                    data.update(damage=dict(count=int(match[1]),sides=int(match[2])),damage_type=src["damage_type"])
+                if kind in ("armor","shield"):
+                    data["min_str"] = src["minimum_strength"]
+                    if kind=="armor": data["dr"] = src["base_dr"]
+                    else: data["defense"] = src["defense_bonus"]
+                if kind=="focus":
+                    data.update(function=src["quality_check_function"],reservoir_mp=src["reservoir_capacity"])
+                records.append(dict(id=src["id"],version=src["revision"],name=src["name"],kind=kind,
+                                    tags=["dm-equipment-draft"],dependencies=deps,data=data))
+    require(len({r["id"] for r in records}) == len(records), "duplicate equipment id")
+    return author_import(db,records)
+
+
+def identity(line):
+    return line.get("lot",line["entry"]["id"])
+
+
+def lot(actor, key):
+    matches = [line for line in actor["gear"] if identity(line)==key]
+    require(len(matches)==1,"unknown inventory lot")
+    return matches[0]
+
+
+def where(line):
+    return line.get("location","carried")
+
+
+def storage(location):
+    if location in ON_BODY: return
+    group,sep,name = location.partition("/")
+    require(group in {"residence","warehouse","vehicle","mount","ground","inside"} and sep and identifier(name),"invalid inventory location")
+
+
+def active(line):
+    return where(line) in HAND | WORN and line.get("condition",1)>0
+
+
+def item_info(db,line):
+    data = c.record(db,line["entry"],c.GEAR)
+    quality = line.get("quality","standard")
+    require(quality in QUALITIES,"unknown item quality")
+    tier = QUALITIES.index(quality)
+    profile = data.get("profile",{})
+    base = profile.get("base_durability",data.get("base_durability"))
+    # Exact hundredths of a durability point avoid inventing a rounding rule.
+    maximum = None if base is None else base*DURABILITY_PERCENT[tier]
+    hp = line.get("condition",maximum)
+    if hp is not None:
+        require(maximum is not None,"untracked durability")
+        integer(hp,0,maximum)
+    band = "untracked" if hp is None else "broken" if hp==0 else "severe" if 4*hp<=maximum else "damaged" if 2*hp<=maximum else "worn" if 4*hp<=3*maximum else "excellent"
+    adjustment = 0
+    if profile.get("default_material_id"):
+        mat = c.record(db,{"id":profile["default_material_id"],"version":1},{"material"})
+        adjustment = mat["profile"]["item_capacity_adjustment"]
+    return dict(quality=quality,maximum=maximum,condition=hp,band=band,penalty={"severe":-2,"damaged":-1}.get(band,0),
+                capacity=CAPACITY[tier]+adjustment)
+
+
+def held(actor,ref):
+    lines=[g for g in actor["gear"] if g["entry"]==ref and where(g) in HAND and active(g)]
+    require(lines,"usable held item required")
+    return lines[0]
+
+
+def load_band(load,capacity,thresholds,names):
+    for threshold,name in zip(thresholds,names):
+        if 100*load <= threshold*capacity: return name
+    return names[-1]
+
+
+def effects(db,actor):
+    bonuses = {}
+    load = 0
+    seen = set()
+    for line in actor["gear"]:
+        if not active(line): continue
+        for ref in line.get("enchants",[]):
+            data=c.record(db,ref,{"enchantment"})
+            effect=data["binding"]
+            if effect["scope"]=="intrinsic": continue
+            key=effect["group"]
+            require(key not in seen or not data["wearer_load"],"D09: duplicate active wearer load needs a ruling")
+            seen.add(key)
+            load+=data["wearer_load"]
+            if "attribute" in effect:
+                attr=effect["attribute"]
+                bonuses[attr]=bonuses.get(attr,0)+effect["bonus"]
+    return bonuses,load
+
+
+def mass(db,actor):
+    if not any(where(g).startswith("inside/") for g in actor["gear"]):
+        return sum(c.record(db,g["entry"],c.GEAR)["mass_g"]*g["count"] for g in actor["gear"] if where(g) in ON_BODY)
+    by_key={identity(g):g for g in actor["gear"]}
+    weights={};volumes={};total=0
+    for g in actor["gear"]:
+        data=c.record(db,g["entry"],c.GEAR)
+        weight=data["mass_g"]*g["count"]
+        volume=data.get("volume_ml")
+        if volume is not None: volume*=g["count"]
+        loc=where(g);visited={identity(g)}
+        spatial=bool(data.get("container",{}).get("spatial"))
+        while loc.startswith("inside/"):
+            parent=loc[7:]
+            require(parent in by_key and parent not in visited,"missing container or containment cycle")
+            visited.add(parent)
+            bag=by_key[parent]
+            limits=c.record(db,bag["entry"],c.GEAR).get("container")
+            require(limits and bag["count"]==1,"individual container required")
+            require(not (spatial and limits["spatial"]),"nested spatial storage unsupported")
+            spatial=spatial or limits["spatial"]
+            weights[parent]=weights.get(parent,0)+weight
+            require(weights[parent]<=limits["mass_g"],"container weight exceeded")
+            if volume is not None:
+                volumes[parent]=volumes.get(parent,0)+volume
+                require(volumes[parent]<=limits["volume_ml"],"container volume exceeded")
+            elif len(visited)==2: raise ValueError("authored volume required for stowage")
+            volume=None  # Outer container already accounts for the inner vessel's exterior.
+            if limits["spatial"]: weight=0
+            loc=where(bag)
+        if loc in ON_BODY: total+=weight
+    return total
+
+
+def inventory(db,actor):
+    view=c.derived(db,actor)
+    return dict(carried_g=actor["carried_g"],capacity_g=view["carry_kg"]*1000,
+                encumbrance=view["encumbrance"],arcane_load=view["arcane_load"],arcane_capacity=view["arcane_capacity"],
+                arcane_status=view["arcane_status"],lots=[{**g,"lot":identity(g),"location":where(g),**item_info(db,g)} for g in actor["gear"]])
+
+
+def validate(db,actor):
+    keys=set()
+    hands=set()
+    for g in actor["gear"]:
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants"))
+        key=identifier(identity(g))
+        require(key not in keys,"duplicate inventory lot")
+        keys.add(key)
+        loc=where(g)
+        storage(loc)
+        count=integer(g["count"],1)
+        info=item_info(db,g)
+        data=c.record(db,g["entry"],c.GEAR)
+        if loc in WORN | HAND or "condition" in g or g.get("enchants"):
+            require(count==1,"individual item required")
+        if loc in HAND:
+            occupied={"left","right"} if loc=="both" else {loc}
+            require(not hands & occupied,"hands occupied")
+            required=data.get("profile",{}).get("hands",2 if "two-handed" in data.get("properties",[]) else 1)
+            require(len(occupied)>=required,"two hands required")
+            hands.update(occupied)
+        if loc in WORN:
+            kind=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]
+            require(kind not in {"weapon","shield","material","consumable"},"item must be held or stored")
+            if kind=="armor": require(loc=="torso","primary armor belongs on torso")
+        used=0
+        for ref in g.get("enchants",[]):
+            spell=c.record(db,ref,{"enchantment"})
+            require("binding" in spell,"missing executable binding")
+            if spell["binding"]["scope"]=="intrinsic":
+                require(c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="weapon","intrinsic weapon binding needs weapon")
+            used+=spell["item_capacity"]
+        require(used<=info["capacity"],"D10: item overcapacity outcome unresolved")
+    require(sum(where(g)=="torso" and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="armor" for g in actor["gear"])<=1,"only one primary armor")
+    require(mass(db,actor)==actor["carried_g"],"saved inventory mass mismatch")
+
+
+def take(actor,line,count):
+    integer(count,1,line["count"])
+    if count==line["count"]: actor["gear"].remove(line)
+    else: line["count"]-=count
+
+
+def move(db,actor,a):
+    line=lot(actor,a["lot"])
+    count=integer(a["count"],1,line["count"])
+    dest=a["location"]
+    storage(dest)
+    require(dest!=where(line),"already at location")
+    if count<line["count"]:
+        key=identifier(a.get("new_lot"))
+        require(not any(identity(g)==key for g in actor["gear"]),"lot id in use")
+        line["count"]-=count
+        line={**line,"count":count,"lot":key}
+        actor["gear"].append(line)
+    else: require("new_lot" not in a,"split requires partial quantity")
+    line["location"]=dest
+
+
+def condition(db,line,a):
+    info=item_info(db,line)
+    require(info["maximum"] is not None and line["count"]==1,"individual item with tracked durability required")
+    amount=integer(a["points"],1)*100
+    if a["op"]=="wear_item":
+        bounds={"ordinary":(1,3),"demanding":(3,6),"impact":(5,15),"exposure":(5,20),"deliberate":(1,10**10)}
+        require(a["event"] in bounds,"unknown wear event")
+        integer(a["points"],*bounds[a["event"]])
+        line["condition"]=max(0,info["condition"]-amount)
+    else:
+        require(info["condition"]>0,"broken item requires reconstruction")
+        line["condition"]=min(info["maximum"],info["condition"]+amount)
+    after=item_info(db,line)
+    return {"condition":after["condition"],"band":after["band"],"threshold_crossed":after["band"]!=info["band"]}
+
+
+def primary_armor(db,actor):
+    for g in actor["gear"]:
+        if where(g)=="torso" and active(g):
+            entry=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])
+            if entry["kind"]=="armor":
+                data=entry["data"]; info=item_info(db,g)
+                return data,max(0,data["dr"]+QUALITIES.index(info["quality"])-2+info["penalty"])
+    return {},0
+
+
+def movement(db,actor,base):
+    view=c.derived(db,actor)
+    armor,_=primary_armor(db,actor)
+    rank=c.skill_rank(actor["skills"].get("Armor Handling",{"allocated":0,"earned_units":0}))
+    if armor.get("dr",0)>=5: base-=0 if rank>=5 else 1 if rank>=3 else 2
+    for g in actor["gear"]:
+        if where(g) in HAND and active(g):
+            base-=c.record(db,g["entry"],c.GEAR).get("profile",{}).get("movement_penalty_m",0)
+    if armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"]: base//=2
+    band=view["encumbrance"]
+    if band=="loaded": base-=2
+    if band=="burdened": base//=2
+    if band=="heavily burdened": base//=4
+    if band=="immobile": base=0
+    return max(0,base)
+
+
+def ammunition(db,actor,profile):
+    name=profile.get("ammunition_id")
+    if not name: return
+    line=next((g for g in actor["gear"] if g["entry"]["id"]==name and where(g) in {"carried","pouch"}),None)
+    require(line,"no accessible ammunition")
+    take(actor,line,1)
+    actor["carried_g"]=mass(db,actor)
+
+
+def weapon_bonus(db,g):
+    info=item_info(db,g)
+    strongest={}
+    for ref in g.get("enchants",[]):
+        b=c.record(db,ref,{"enchantment"})["binding"]
+        if b["scope"]=="intrinsic": strongest[b["group"]]=max(strongest.get(b["group"],0),b["damage_flat"])
+    return QUALITIES.index(info["quality"])-2+info["penalty"],sum(strongest.values())
+
+
+def outer_location(actor,line):
+    loc=where(line)
+    while loc.startswith("inside/"): loc=where(lot(actor,loc[7:]))
+    return loc
+
+
+def focus_bonus(db,actor,function,currents=()):
+    if actor["aptitude"]!="Kindled": return 0
+    choices=[]
+    for g in actor["gear"]:
+        if not active(g): continue
+        entry=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])
+        profile=entry["data"].get("profile",{})
+        if entry["kind"]!="focus" or profile.get("quality_check_function")!=function: continue
+        if profile.get("requires_active_use") and where(g) not in HAND: continue
+        permitted=profile.get("compatible_currents",[])
+        if "any" not in permitted and (not currents or not set(currents)<=set(permitted)): continue
+        info=item_info(db,g)
+        choices.append(QUALITIES.index(info["quality"])-2+info["penalty"])
+    return max(choices,default=0)
+
+
+def impaired_check(db,actor,action):
+    armor,_=primary_armor(db,actor)
+    view=c.derived(db,actor)
+    rank=c.skill_rank(actor["skills"].get("Armor Handling",{"allocated":0,"earned_units":0}))
+    skill=action["skill"]
+    demanding=action.get("strenuous",False) or skill in ("Stealth","Swimming","Athletics","Acrobatics")
+    weight=armor.get("dr",0)
+    stealth=skill in ("Stealth","Swimming")
+    dis=bool(armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] and demanding or weight>=5 and stealth)
+    penalty=-2 if 3<=weight<=4 and stealth else 0
+    if dis or penalty:
+        penalty+=min(rank,2)
+        if dis and rank>=6: penalty-=2;dis=False
+    return penalty,dis or demanding and view["encumbrance"]=="heavily burdened"
+
+
+def strenuous_cost(db,actor):
+    armor,_=primary_armor(db,actor)
+    rank=c.skill_rank(actor["skills"].get("Armor Handling",{"allocated":0,"earned_units":0}))
+    encumbrance=c.derived(db,actor)["encumbrance"]
+    return int(armor.get("dr",0)>=5 and rank<4)+int(encumbrance=="burdened")

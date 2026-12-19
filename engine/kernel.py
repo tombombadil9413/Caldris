@@ -14,12 +14,12 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path):
+def connect(path,version_required=4):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
     version=db.execute("pragma user_version").fetchone()[0]
-    require(version==3 and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
+    require(version==version_required and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
     return db
 
 
@@ -32,6 +32,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/schema.sql").read_text())
         db.executescript((ROOT/"engine/character-schema.sql").read_text())
         db.executescript((ROOT/"engine/combat-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m4-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -47,35 +48,61 @@ def touch(db,scope,rev):
     db.execute("insert into scope_version values(?,?) on conflict(scope) do update set rev=excluded.rev",(scope,rev))
 
 
-def advance(db,duration):
+def advance(db,duration,*,round_transition=False):
+    require(round_transition or not db.execute("select active from encounter_guard").fetchone()[0],"encounter controls time")
     s=state(db)
     require(s["waiting"] is None,"resolve pending decision first")
     end=integer(s["seconds"]+integer(duration))
     fired=[]
     waiting=None
     while waiting is None:
-        batch=db.execute("select * from scheduled where resolved=0 and due<=? order by due,id limit 64",(end,)).fetchall()
+        batch=db.execute("select * from scheduled where resolved=0 and due<=? order by due,decision,id limit 64",(end,)).fetchall()
         if not batch: break
         for e in batch:
+            if db.execute("select resolved from scheduled where id=?",(e["id"],)).fetchone()[0]: continue
+            db.execute("update state set seconds=?",(e["due"],))
             if e["visible"]: fired.append({"id":e["id"],"at":e["due"],"notice":e["prompt"]})
             if e["decision"]:
                 waiting=e["id"]
                 end=e["due"]
                 break
             from . import encounter
-            encounter.on_due(db,e["id"])
+            from .professions import QUEUE_PREFIX,settle_due
+            if e["id"].startswith(QUEUE_PREFIX): settle_due(db,e["id"])
+            else: encounter.on_due(db,e["id"])
             db.execute("update scheduled set resolved=1 where id=?",(e["id"],))
     db.execute("update state set seconds=?,waiting=?",(end,waiting))
     return {"seconds":end,"notices":fired,"decision_required":waiting is not None}
 
 
-def act(db,a,aid,slot,rev,rng):
+def act(db,a,aid,slot,rev,rng,dm=False):
     op=a["op"]
     from . import characters, encounter
+    from . import professions,adjudication
+    if op=="dm_condition":
+        require(dm,"DM adjudication required")
+        fields(a,("op","condition_id","reason"))
+        label(a["reason"])
+        row=db.execute("select * from condition_instance where id=?",(label(a["condition_id"]),)).fetchone()
+        require(row,"unknown condition")
+        adjudication.remove_condition(db,row)
+        return {"concealed":True}
+    if op not in ("end_turn","answer"):
+        require(not db.execute("select 1 from battle where singleton=1 and boundary_pending=1").fetchone(),"finish interrupted round first")
+    if op in adjudication.DOWNTIME:
+        require(not db.execute("select active from encounter_guard").fetchone()[0],"downtime unavailable during encounter")
+    if a.get("actor") and op!="pause_project":
+        row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
+        require(not row or row[0] is None,"pause assigned production before another action")
+    if op in professions.ACTIONS:
+        return professions.dispatch(db,a,aid,slot,rng)
     if op in encounter.ACTIONS:
         return encounter.dispatch(db,a,aid,slot,rng)
     if op in characters.ACTIONS:
         return characters.dispatch(db,a,rev,rng,aid,slot)
+    visibility=None
+    if op in ("character_check","check","dice") and "roll_visibility" in a:
+        a=dict(a);visibility=a.pop("roll_visibility")
     if op=="character_check":
         a=characters.check_terms(db,a)
         op="check"
@@ -91,7 +118,10 @@ def act(db,a,aid,slot,rev,rng):
             faces=[rng.randint(1,sides) for _ in range(count)]
             result={"faces":faces,"sides":sides,"flat":flat,"total":sum(faces)+flat}
         db.execute("insert into dice values(?,?,?,?)",(aid,slot,encode(a),encode(result)))
-        return result if a["public"] else {"concealed":True}
+        if not a["public"]: return {"concealed":True}
+        if visibility is not None:
+            return {"rolls":adjudication.projection([{"result":result,"flat":a.get("flat",0)}],visibility)}
+        return result
     if op=="observe":
         fields(a,("op","id","scope","body","source","certainty","public"))
         require(a["certainty"] in ("firsthand","reported","rumored","inferred","unknown"),"invalid knowledge source")
@@ -101,6 +131,7 @@ def act(db,a,aid,slot,rev,rng):
         return {"recorded":True}
     if op=="schedule":
         fields(a,("op","id","due","notice","decision","public"))
+        require(not a["id"].startswith(professions.QUEUE_PREFIX),"reserved scheduler identifier")
         require(not a["decision"] or a["public"],"a player decision needs a player-facing prompt")
         db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,?,?)",
                    (label(a["id"]),integer(a["due"],state(db)["seconds"]),label(a["notice"]),boolean(a["decision"]),boolean(a["public"])))
@@ -109,7 +140,7 @@ def act(db,a,aid,slot,rev,rng):
         fields(a,("op","id","choice"))
         require(state(db)["waiting"]==label(a["id"]),"no matching decision")
         label(a["choice"])
-        encounter.resolve_deadline(db,a["id"],a["choice"])
+
         db.execute("update scheduled set resolved=1 where id=?",(a["id"],))
         db.execute("update state set waiting=null")
         return {"answered":True}
@@ -124,12 +155,13 @@ def act(db,a,aid,slot,rev,rng):
     raise ValueError("unknown operation")
 
 
-def transact(db,q,rng=None):
+def transact(db,q,rng=None,*,dm=False):
     fields(q,("id","expected_revision","actions"))
     aid=label(q["id"])
     expected=integer(q["expected_revision"])
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
+    require(dm or all(a.get("op")!="dm_condition" for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")
     try:
@@ -142,10 +174,10 @@ def transact(db,q,rng=None):
             require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
             require(expected==s["revision"],"stale revision")
             require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
-            require(all(a["op"] not in ("advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
-            result={"revision":rev,"outcomes":[act(db,a,aid,i,rev,rng) for i,a in enumerate(actions)]}
+            result={"revision":rev,"outcomes":[act(db,a,aid,i,rev,rng,dm) for i,a in enumerate(actions)]}
             db.execute("insert into transaction_log values(?,?,?,?)",(aid,rev,payload,encode(result)))
             db.execute("update state set revision=?",(rev,))
         db.commit()

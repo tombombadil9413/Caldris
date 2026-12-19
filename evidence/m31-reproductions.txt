@@ -1,0 +1,54 @@
+test_01_clock (test_directive.Directive.test_01_clock) ... FAIL
+test_02_practice (test_directive.Directive.test_02_practice) ... FAIL
+test_03_zero_alive (test_directive.Directive.test_03_zero_alive) ... FAIL
+test_04_free_release (test_directive.Directive.test_04_free_release) ... FAIL
+test_05_public_dice (test_directive.Directive.test_05_public_dice) ... FAIL
+
+======================================================================
+FAIL: test_01_clock (test_directive.Directive.test_01_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/caldris-m31-repro/tests/test_directive.py", line 21, in test_01_clock
+    with self.assertRaises(ValueError): self.op(dict(op="advance",seconds=3600))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_02_practice (test_directive.Directive.test_02_practice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/caldris-m31-repro/tests/test_directive.py", line 27, in test_02_practice
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_03_zero_alive (test_directive.Directive.test_03_zero_alive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/caldris-m31-repro/tests/test_directive.py", line 34, in test_03_zero_alive
+    with self.assertRaises(ValueError): portable.validate(self.db)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_04_free_release (test_directive.Directive.test_04_free_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/caldris-m31-repro/tests/test_directive.py", line 41, in test_04_free_release
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_05_public_dice (test_directive.Directive.test_05_public_dice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/caldris-m31-repro/tests/test_directive.py", line 48, in test_05_public_dice
+    self.assertIn("rolls",outcome)
+AssertionError: 'rolls' not found in {'applied': True, 'payment': {'mp': 2, 'hp': 0}, 'healed': 0}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.465s
+
+FAILED (failures=5)

@@ -1,6 +1,6 @@
 # Development issue backlog
 
-Prepared for the shared GitHub tracker. D03, D13 and the starting-SXP portion of D14 are binding. Their independent verification is tracked separately below.
+Historical M3 tracking draft. M4 resolves the approved parts of D01, D02 and D04–D08. Consult DECISIONS.md and the M4 coverage matrix for current disposition before creating issues. Prepared for the shared GitHub tracker. D03, D13 and the starting-SXP portion of D14 are binding. Their independent verification is tracked separately below.
 
 ## D01 · Degree and binary outcomes
 
