@@ -5,23 +5,28 @@ import sqlite3
 import sys
 from pathlib import Path
 from zipfile import BadZipFile
-from engine import author,kernel,portable,resolution,geography
+from engine import author,kernel,portable,resolution,geography,characters
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts"))
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","migrate-m1","draft-view","sheet","respec-quote","creator-contract","creator-choices"))
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}
+    if cmd=="migrate-m1": return characters.migrate(args.db,args.args[0])
+    if cmd=="creator-contract": return {"fields":characters.DRAFT,"profile_fields":characters.PROFILE,
+        "skills":characters.SKILLS,"currents":resolution.CURRENTS,"actions":sorted(characters.ACTIONS),
+        "flow":["edit_draft","draft-view","confirm_draft","sheet"],"visibility":"synthetic only",
+        "optional_catalogue_fields":{"perk":["aptitude","bonuses"],"focus":["price_c"]}}
     if cmd=="restore": return portable.restore(*args.args)
     if cmd=="contracts": return {k:{**(author.MECH if k in author.MECHANICAL else {}),**v} for k,v in author.TYPES.items()}
-    if cmd in ("transact","context","import","preview","draft","route"):
+    if cmd in ("transact","context","import","preview","draft","route","respec-quote"):
         source=args.args[0]
         q=json.loads(sys.stdin.read() if source=="-" else Path(source[1:]).read_text() if source.startswith("@") else source)
         if cmd=="draft": return resolution.creation_budget(**q)
@@ -32,6 +37,12 @@ def main():
         if cmd=="import": return author.author_import(db,q)
         if cmd=="export": return portable.export(db,args.args[0])
         db.execute("pragma query_only=on");db.execute("begin")
+        if cmd=="creator-choices": return characters.creator_choices(db,args.args[0])
+        if cmd=="sheet": return characters.sheet(db,args.args[0])
+        if cmd=="draft-view": return characters.draft_view(db,args.args[0])
+        if cmd=="respec-quote":
+            resolution.fields(q,("actor","plan"))
+            return characters.respec_plan(db,characters.load(db,q["actor"]),q["plan"])
         if cmd=="status": return kernel.state(db)
         if cmd=="context": return kernel.context(db,q)
         if cmd=="route": return geography.preview(db,q)
@@ -44,11 +55,37 @@ def main():
     finally: db.close()
 
 
+def text_view(result):
+    if "spellbook" in result and "effective" in result:
+        maxima=result["maxima"]
+        pools="  ".join(f"{k.upper()} {v}/{maxima[k]}" if v is not None else f"{k.upper()} unavailable" for k,v in result["resources"].items())
+        stats="  ".join(f"{k} {result['stats'][k]:+d} ({result['effective'][k]:+d})" for k in resolution.ATTRIBUTES)
+        lines=[f"{result['profile']['name']} · Level {result['level']} · {result['aptitude']}",
+               f"{result['xp']} lifetime XP · {result['copper']} copper",pools,stats,
+               f"Unspent: {result['attribute_points']} attribute, {result['perk_points']} perk",
+               f"Defense {result['physical_defense']} · Magical resistance {result['magical_resistance']} · Arcane Capacity {result['arcane_capacity']}",
+               f"Carried {result['carried_g']} g · Capacity {result['carry_kg']} kg"]
+        for name,data in result["skills"].items():
+            low,high=data["rank_range"]
+            lines.append(f"{name} · rank {low}" if low==high else f"{name} · rank {low}–{high} pending D14")
+        lines.extend(f"{spell['entry']['id']} · {spell['mastery']}" for spell in result["spellbook"])
+        return "\n".join(lines)
+    if "draft_revision" in result and "confirmable" in result:
+        summary=[f"Draft revision {result['draft_revision']}"]
+        if result["missing"]: summary.append("Still needed: "+", ".join(result["missing"]))
+        if "invalid" in result: summary.append("Needs correction: "+result["invalid"])
+        if result["confirmable"]: summary.append("Ready for explicit confirmation")
+        summary.extend(f"{k.replace('_',' ')} — {json.dumps(v,ensure_ascii=False)}" for k,v in result["document"].items())
+        if "review" in result: summary.append(json.dumps(result["review"],indent=2,ensure_ascii=False))
+        return "\n".join(summary)
+    return "\n".join(f"{key.replace('_',' ')} — {value if isinstance(value,str) else json.dumps(value,ensure_ascii=False)}" for key,value in result.items())
+
+
 if __name__=="__main__":
     try:
         result=main()
         if "--text" in sys.argv[1:] and isinstance(result,dict):
-            print("\n".join(f"{key.replace('_',' ')} — {value if isinstance(value,str) else json.dumps(value,ensure_ascii=False)}" for key,value in result.items()))
+            print(text_view(result))
         else:
             print(kernel.encode(result))
     except (ValueError,KeyError,IndexError,TypeError,sqlite3.Error,OSError,BadZipFile) as exc:

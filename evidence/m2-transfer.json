@@ -1,0 +1,16 @@
+{
+  "m1_bundle": "Caldris-6.0-master-M1-staging.zip",
+  "m1_bundle_sha256": "30323c5c4581992b824d4bcaf425d789c28db897b83b77e309d2804cc32f8317",
+  "source_database_unchanged": true,
+  "m2_bundle": "Caldris-6.0-master-M2-staging.zip",
+  "m2_bundle_sha256": "8f352e5e3cd099bcb8bd57866a8e9bd5509f68bd7e596292f3ae5707d8435120",
+  "same_resume_after_migration_and_restore": true,
+  "resume": {
+    "mode": "staging",
+    "revision": 0,
+    "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+    "scene": null,
+    "seconds": 0,
+    "waiting": null
+  }
+}

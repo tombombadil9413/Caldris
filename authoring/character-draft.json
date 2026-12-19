@@ -1,0 +1,85 @@
+{
+  "id": "edit-1",
+  "expected_revision": 0,
+  "actions": [
+    {
+      "op": "edit_draft",
+      "actor": "fixture.actor",
+      "changes": {
+        "profile": {
+          "name": "Synthetic name",
+          "age": 25,
+          "gender": "Synthetic gender",
+          "appearance": "Synthetic appearance",
+          "culture": "Synthetic culture",
+          "upbringing": "Synthetic upbringing",
+          "status": "Synthetic status",
+          "background": "Synthetic background",
+          "education": "Synthetic education",
+          "occupation": "Synthetic occupation",
+          "history": "Synthetic history",
+          "ambitions": "Synthetic ambitions",
+          "circumstances": "Synthetic circumstances"
+        },
+        "ancestry": {
+          "id": "fixture.ancestry",
+          "version": 1
+        },
+        "origin": {
+          "id": "fixture.origin",
+          "version": 1
+        },
+        "place": {
+          "id": "fixture.place",
+          "version": 1
+        },
+        "relationships": [
+          {
+            "npc": {
+              "id": "fixture.npc",
+              "version": 1
+            },
+            "connection": "Synthetic acquaintance"
+          }
+        ],
+        "level": 1,
+        "stats": {
+          "STR": 0,
+          "AGI": 0,
+          "VIT": 0,
+          "INT": 2,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Kindled",
+        "affinities": [
+          "Arcane"
+        ],
+        "skill_ranks": {
+          "Medicine": 1
+        },
+        "spells": [
+          {
+            "id": "fixture.spell",
+            "version": 1
+          }
+        ],
+        "perks": [
+          {
+            "id": "fixture.perk",
+            "version": 1
+          }
+        ],
+        "gear": [
+          {
+            "entry": {
+              "id": "fixture.equipment",
+              "version": 1
+            },
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -19,7 +19,7 @@ def connect(path):
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
     version=db.execute("pragma user_version").fetchone()[0]
-    require(version==1 and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
+    require(version==2 and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
     return db
 
 
@@ -30,6 +30,7 @@ def init(path, synthetic=False):
     db=sqlite3.connect(path)
     try:
         db.executescript((ROOT/"engine/schema.sql").read_text())
+        db.executescript((ROOT/"engine/character-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -67,6 +68,12 @@ def advance(db,duration):
 
 def act(db,a,aid,slot,rev,rng):
     op=a["op"]
+    from . import characters
+    if op in characters.ACTIONS:
+        return characters.dispatch(db,a,rev,rng,aid,slot)
+    if op=="character_check":
+        a=characters.check_terms(db,a)
+        op="check"
     if op in ("check","dice"):
         if op=="check":
             result=check(a,rng)
@@ -129,7 +136,7 @@ def transact(db,q,rng=None):
             require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
             require(expected==s["revision"],"stale revision")
             require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
-            require(all(a["op"]!="advance" for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("advance","rest","train") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             result={"revision":rev,"outcomes":[act(db,a,aid,i,rev,rng) for i,a in enumerate(actions)]}

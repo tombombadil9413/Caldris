@@ -1,0 +1,35 @@
+test_attribute_only_and_full_perk_reassignments (test_characters.Characters.test_attribute_only_and_full_perk_reassignments) ... ok
+test_bonus_source_is_single_use_across_characters (test_characters.Characters.test_bonus_source_is_single_use_across_characters) ... ok
+test_corrupt_saved_character_blocks_export (test_characters.Characters.test_corrupt_saved_character_blocks_export) ... ok
+test_edit_review_confirm_cli_and_restore (test_characters.Characters.test_edit_review_confirm_cli_and_restore) ... ok
+test_effective_modifiers_and_perk_dependencies (test_characters.Characters.test_effective_modifiers_and_perk_dependencies) ... ok
+test_guard_dependent_perks_and_atomic_payment (test_characters.Characters.test_guard_dependent_perks_and_atomic_payment) ... ok
+test_individual_and_attribute_reassignment (test_characters.Characters.test_individual_and_attribute_reassignment) ... ok
+test_innate_minor_and_selective_randomization (test_characters.Characters.test_innate_minor_and_selective_randomization) ... ok
+test_level_thresholds_multi_level_and_unique_awards (test_characters.Characters.test_level_thresholds_multi_level_and_unique_awards) ... ok
+test_migration_keeps_m1_and_rejects_wrong_input (test_characters.Characters.test_migration_keeps_m1_and_rejects_wrong_input) ... ok
+test_respec_quotes_preservation_and_encounter (test_characters.Characters.test_respec_quotes_preservation_and_encounter) ... ok
+test_rest_split_boundary_and_interrupt_training (test_characters.Characters.test_rest_split_boundary_and_interrupt_training) ... ok
+test_skill_awards_and_exact_time (test_characters.Characters.test_skill_awards_and_exact_time) ... ok
+test_starting_content_constraints (test_characters.Characters.test_starting_content_constraints) ... ok
+test_trained_rank_pending_d14_and_character_dice (test_characters.Characters.test_trained_rank_pending_d14_and_character_dice) ... ok
+test_unsettled_resource_edges_and_unkindled (test_characters.Characters.test_unsettled_resource_edges_and_unkindled) ... ok
+test_approved_formula_previews (test_foundation.Foundation.test_approved_formula_previews) ... ok
+test_authoring_revision_and_map (test_foundation.Foundation.test_authoring_revision_and_map) ... ok
+test_concurrent_retry (test_foundation.Foundation.test_concurrent_retry) ... ok
+test_creation_budget_amendment (test_foundation.Foundation.test_creation_budget_amendment) ... ok
+test_degree_boundaries_and_naturals (test_foundation.Foundation.test_degree_boundaries_and_naturals) ... ok
+test_dice_replay_and_audit (test_foundation.Foundation.test_dice_replay_and_audit) ... ok
+test_due_batches_across_page_boundary (test_foundation.Foundation.test_due_batches_across_page_boundary) ... ok
+test_generic_dice_and_stale_retry (test_foundation.Foundation.test_generic_dice_and_stale_retry) ... ok
+test_manifest_identity_and_unavailable_storage (test_foundation.Foundation.test_manifest_identity_and_unavailable_storage) ... ok
+test_rollback_including_dice (test_foundation.Foundation.test_rollback_including_dice) ... ok
+test_scheduled_skip_and_decision (test_foundation.Foundation.test_scheduled_skip_and_decision) ... ok
+test_scope_cache_and_secrecy (test_foundation.Foundation.test_scope_cache_and_secrecy) ... ok
+test_snapshot_is_portable_and_rejects_corruption (test_foundation.Foundation.test_snapshot_is_portable_and_rejects_corruption) ... ok
+test_staging_guard (test_foundation.Foundation.test_staging_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.850s
+
+OK

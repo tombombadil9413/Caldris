@@ -61,11 +61,15 @@ def preview(stats, xp, sxp):
     for n in stats.values(): integer(n,-3,7)
     integer(xp); integer(sxp)
     level = max(i for i in range(1,31) if 250*i*(i-1) <= xp)
-    vit, spi = stats["VIT"], stats["SPI"]
     return {"level":level,"xp_in_level":xp-250*level*(level-1),"sxp_rank":bisect_right(SKILL_THRESHOLDS,sxp)-1,
-            "hp_max":max(8,24+4*vit),"kindled_mp_max":max(0,12+4*spi),"sp_max":max(3,12+3*vit),
-            "physical_defense":10+stats["AGI"],"magical_resistance":10+spi,"capacity_kg":max(10,40+10*stats["STR"]),
-            "base_arcane_capacity":max(2,10+3*spi),"perk_points_from_levels":level+2}
+            **resource_formulas(stats,stats["SPI"]),"perk_points_from_levels":level+2}
+
+
+def resource_formulas(effective, natural_spi):
+    vit, spi = effective["VIT"], effective["SPI"]
+    return {"hp_max":max(8,24+4*vit),"kindled_mp_max":max(0,12+4*spi),"sp_max":max(3,12+3*vit),
+            "physical_defense":10+effective["AGI"],"magical_resistance":10+spi,
+            "capacity_kg":max(10,40+10*effective["STR"]),"base_arcane_capacity":max(2,10+3*natural_spi)}
 
 
 def creation_budget(level, stats, aptitude, affinities, skill_ranks, spent_c):

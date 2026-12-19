@@ -1,0 +1,447 @@
+"""M2 character sheets and fixture-only state changes inside the central transaction."""
+import json
+from bisect import bisect_right
+from . import kernel
+from .resolution import (
+    ATTRIBUTES, CURRENTS, SKILL_THRESHOLDS, boolean, creation_budget, fields,
+    integer, label, preview, require, resource_formulas,
+)
+
+SKILLS = (
+    "Bladed Weapons", "Blunt Weapons", "Polearms", "Unarmed", "Athletics", "Archery",
+    "Stealth", "Sleight of Hand", "Lockpicking", "Acrobatics", "Endurance", "Survival",
+    "Swimming", "Medicine", "Investigation", "Lore", "Spellcraft", "Alchemy", "Enchanting",
+    "Smithing", "Artifice", "Meditation", "Concentration", "Spiritual Attunement",
+    "Persuasion", "Deception", "Intimidation", "Performance", "Commerce", "Leadership",
+    "Armor Handling", "Woodworking", "Tailoring", "Cooking", "Jewelcraft",
+)
+PROFILE = ("name", "age", "gender", "appearance", "culture", "upbringing", "status",
+           "background", "education", "occupation", "history", "ambitions", "circumstances")
+DRAFT = ("profile", "ancestry", "origin", "place", "relationships", "level", "stats",
+         "aptitude", "affinities", "skill_ranks", "spells", "perks", "gear")
+ACTIONS = {"edit_draft","confirm_draft","award_xp","award_skill","train","bonus_perk",
+           "raise_attribute","buy_perk","respec","encounter","spend_resource","rest","fixture_modifier","suggest_start"}
+GEAR = {"weapon","armor","shield","focus","equipment","consumable","material"}
+AWARDS = {"routine":1,"challenging":3,"difficult":5,"exceptional":10}
+TRAINING = {"practice":2,"study":3,"instruction":4}
+BONUSES = {"insight":1,"instructor":1,"breakthrough":1,"professional":1,"milestone":2,
+           "trial":2,"discovery":2,"legendary":3,"tome_insight":1,"tome_enlightenment":2,
+           "tome_ascension":3}
+
+
+def record(db, ref, kinds):
+    fields(ref, ("id","version"))
+    entry = kernel.lookup(db, label(ref["id"]), integer(ref["version"],1))
+    require(entry["kind"] in kinds, "wrong authored record type")
+    return entry["data"]
+
+
+def distinct(refs):
+    require(isinstance(refs,list), "list required")
+    ids = [r["id"] for r in refs]
+    require(len(ids)==len(set(ids)), "duplicate selection")
+
+
+def known_skill(db, name, aptitude):
+    label(name)
+    if name in CURRENTS:
+        require(aptitude=="Kindled", "current requires channeling aptitude")
+    elif name not in SKILLS:
+        require(kernel.lookup(db,name)["kind"]=="trade", "unregistered skill")
+
+
+def perk_cost(db, refs, stats, aptitude):
+    distinct(refs)
+    total = 0
+    available = []
+    # Resolve prerequisites in dependency order, independent of UI ordering.
+    pending = [(r,record(db,r,{"perk"})) for r in refs]
+    while pending:
+        eligible = [(r,p) for r,p in pending if all(dep in available for dep in p["prerequisites"])]
+        require(eligible, "missing or circular perk prerequisite")
+        for ref, perk in eligible:
+            require(all(stats[k]>=v for k,v in perk["natural_minima"].items()), "natural prerequisite unmet")
+            require(perk.get("aptitude",aptitude)==aptitude, "perk aptitude unmet")
+            require(not perk["requirements"], "unresolved authored perk requirements")
+            total += integer(perk["point_cost"],1)
+            available.append(ref)
+            pending.remove((ref,perk))
+    return total
+
+
+def derived(db, actor):
+    stats = actor["stats"]
+    base = preview(stats,actor["xp"],0)
+    effective=dict(stats)
+    for adjustment in actor["modifiers"].values():
+        for key,value in adjustment.items():
+            effective[key]+=value
+    base.update(resource_formulas(effective,stats["SPI"]))
+    bonus = {}
+    for ref in actor["perks"]:
+        for key,value in record(db,ref,{"perk"}).get("bonuses",{}).items():
+            bonus[key] = bonus.get(key,0)+value
+    maxima = {"hp":base["hp_max"]+bonus.get("hp",0),"sp":base["sp_max"]+bonus.get("sp",0),
+              "mp":base["kindled_mp_max"]+bonus.get("mp",0) if actor["aptitude"]=="Kindled" else None}
+    return {"effective":effective,"level":base["level"],"xp_in_level":base["xp_in_level"],"maxima":maxima,
+            "physical_defense":base["physical_defense"]+bonus.get("defense",0),
+            "magical_resistance":base["magical_resistance"]+bonus.get("magic_resistance",0),
+            "carry_kg":base["capacity_kg"]+bonus.get("carry_kg",0),
+            "arcane_capacity":base["base_arcane_capacity"]+bonus.get("capacity",0),
+            "attribute_points":base["level"]+1-sum(stats.values()),
+            "perk_points":base["level"]+2+actor["bonus_points"]-perk_cost(db,actor["perks"],stats,actor["aptitude"])}
+
+
+def starting_actor(db, doc):
+    fields(doc,DRAFT)
+    fields(doc["profile"],PROFILE)
+    for field,value in doc["profile"].items():
+        if field=="age": integer(value)
+        else: label(value,4000)
+    origin = record(db,doc["origin"],{"origin"})
+    for key,kind,allowed in (("place","place","places"),("ancestry","ancestry","ancestries")):
+        record(db,doc[key],{kind})
+        require(doc[key] in origin[allowed], f"ineligible starting {key}")
+    require(isinstance(doc["relationships"],list), "relationships list required")
+    for rel in doc["relationships"]:
+        fields(rel,("npc","connection"))
+        record(db,rel["npc"],{"npc"})
+        label(rel["connection"])
+    for skill in doc["skill_ranks"]:
+        known_skill(db,skill,doc["aptitude"])
+    spent = mass = 0
+    require(isinstance(doc["gear"],list),"gear list required")
+    distinct([line["entry"] for line in doc["gear"]])
+    for line in doc["gear"]:
+        fields(line,("entry","count"))
+        data = record(db,line["entry"],GEAR)
+        require(line["entry"] in origin["gear"] and "price_c" in data,"unpriced or inaccessible starting gear")
+        count = integer(line["count"],1)
+        spent += data["price_c"]*count
+        mass += data["mass_g"]*count
+    budget = creation_budget(doc["level"],doc["stats"],doc["aptitude"],doc["affinities"],doc["skill_ranks"],spent)
+    distinct(doc["spells"])
+    spell_refs=list(doc["spells"])
+    for ref in origin["innate_minors"]:
+        data=record(db,ref,{"spell"})
+        require(data["tier"]==0 and ref in origin["spells"],"invalid origin innate technique")
+        if doc["aptitude"]=="Kindled" and set(data["currents"])<=set(doc["affinities"]) and ref not in spell_refs:
+            spell_refs.append(ref)
+    points = 0
+    for ref in spell_refs:
+        data = record(db,ref,{"spell"})
+        require(doc["aptitude"]=="Kindled" and doc["stats"]["INT"]>=data["int_gate"], "ineligible starting spell")
+        require(ref in origin["spells"] and data["tier"]<=3 and not data["requirements"],"inaccessible spell or unresolved requirement")
+        innate = data["tier"]==0 and ref in origin["innate_minors"] and all(c in doc["affinities"] for c in data["currents"])
+        points += 0 if innate else max(1,data["tier"])
+    require(points<=budget["spell_points_available"],"starting spell budget exceeded")
+    actor = {k:doc[k] for k in ("profile","origin","ancestry","place","relationships","stats","aptitude","affinities","perks","gear","spells")}
+    actor.update(spells=spell_refs,xp=budget["lifetime_xp"], bonus_points=0, copper=budget["remaining_copper"],
+                 skills={k:{"allocated":r,"earned_units":0} for k,r in doc["skill_ranks"].items() if r},
+                 carried_g=mass, modifiers={}, rest_seconds=0, rest_until=None)
+    view = derived(db,actor)
+    require(view["perk_points"]>=0,"starting perk budget exceeded")
+    actor["resources"]=dict(view["maxima"])
+    return actor, {**budget,"spell_points_remaining":budget["spell_points_available"]-points,
+                   "derived":view,"resources":dict(actor["resources"]),"learned_spells":spell_refs,"carried_g":mass,"currency_c":actor["copper"]}
+
+
+def draft_view(db, ident):
+    row=db.execute("select document,draft_revision from creator_draft where id=?",(label(ident),)).fetchone()
+    require(row,"unknown draft")
+    doc=json.loads(row[0])
+    result={"document":doc,"draft_revision":row[1],"missing":[k for k in DRAFT if k not in doc]}
+    if not result["missing"]:
+        try: result["review"]=starting_actor(db,doc)[1]
+        except (ValueError,KeyError,TypeError) as exc: result["invalid"]=str(exc)
+    result["confirmable"]="review" in result
+    return result
+
+
+def creator_choices(db, ident):
+    doc=draft_view(db,ident)["document"]
+    origin=record(db,doc["origin"],{"origin"}) if "origin" in doc else {}
+    return {"level":[1,2,3,4],"attributes":ATTRIBUTES,"aptitudes":["Kindled","Unkindled"],
+            "currents":CURRENTS if doc.get("aptitude")=="Kindled" else [],
+            "ancestry":origin.get("ancestries",[]),"place":origin.get("places",[]),
+            "starting_gear":origin.get("gear",[]),"background_spell_pool":origin.get("spells",[])}
+
+
+def load(db, ident):
+    row=db.execute("select document from actor where id=?",(label(ident),)).fetchone()
+    require(row,"unknown character")
+    return json.loads(row[0])
+
+
+def skill_rank(progress):
+    floor=SKILL_THRESHOLDS[progress["allocated"]]*3600
+    return bisect_right(SKILL_THRESHOLDS,(floor+progress["earned_units"])//3600)-1
+
+
+def rank_range(progress):
+    allocated=progress["allocated"]
+    low=skill_rank(progress)
+    if not allocated or allocated==6: return low,low
+    ceiling=SKILL_THRESHOLDS[allocated+1]*3600-1
+    high=bisect_right(SKILL_THRESHOLDS,(ceiling+progress["earned_units"])//3600)-1
+    return low,high
+
+
+def sheet(db, ident):
+    actor=load(db,ident)
+    return {**actor,**derived(db,actor),"id":ident,"skills":{
+        name:{**progress,"rank_range":rank_range(progress)} for name,progress in actor["skills"].items()},
+        "spellbook":spellbook(db,actor)}
+
+
+def spellbook(db,actor):
+    natural=actor["stats"]["INT"]
+    effective=natural+sum(mod.get("INT",0) for mod in actor["modifiers"].values())
+    result=[]
+    for ref in actor["spells"]:
+        gate=record(db,ref,{"spell"})["int_gate"]
+        result.append({"entry":ref,"mastery":"Learned","int_gate":gate,
+                       "natural_int_eligible":natural>=gate,"effective_int_eligible":effective>=gate})
+    return result
+
+
+def check_terms(db, action):
+    required=("op","actor","attribute","skill","modifier","dc","stakes","public")
+    fields(action,required,("advantage","disadvantage"))
+    actor=load(db,action["actor"])
+    known_skill(db,action["skill"],actor["aptitude"])
+    progress=actor["skills"].get(action["skill"],{"allocated":0,"earned_units":0})
+    low,high=rank_range(progress)
+    require(low==high, "D14: starting SXP unsettled for this trained skill")
+    return {**{k:v for k,v in action.items() if k not in ("actor","op")},"op":"check","kind":"skill",
+            "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
+
+
+def unique_award(db, ident, source, track):
+    db.execute("insert into character_award values(?,?,?)",(ident,label(source),track))
+
+
+def respec_plan(db, actor, q):
+    mode=q["mode"]
+    require(mode in ("individual","perks","attributes","complete"),"unknown respec type")
+    required=["mode"]
+    if mode=="individual": required.append("remove")
+    if mode in ("attributes","complete"): required.append("stats")
+    fields(q,required)
+    level=derived(db,actor)["level"]
+    perks=list(actor["perks"])
+    if mode=="individual":
+        remove=q["remove"]
+        distinct(remove)
+        require(remove and all(r in perks for r in remove),"choose owned perks")
+        perks=[r for r in perks if r not in remove]
+        cost=5000*len(remove)
+    else:
+        cost={"perks":25,"attributes":50,"complete":75}[mode]*level**2
+        if mode in ("perks","complete"): perks=[]
+    stats=q.get("stats",actor["stats"])
+    test={**actor,"stats":stats,"perks":perks}
+    updated=derived(db,test)
+    require(updated["attribute_points"]>=0,"attribute budget exceeded")
+    require(all(v is None or v<=updated["maxima"][k] for k,v in actor["resources"].items()),
+            "D03: current resources would exceed the new maximum")
+    return {"price_c":cost,"affordable":actor["copper"]>=cost,"stats":stats,"perks":perks,
+            "attribute_points":updated["attribute_points"],"perk_points":updated["perk_points"]}
+
+
+def dispatch(db,a,rev,rng,aid,slot):
+    op=a["op"]
+    ident=label(a["actor"])
+    if op=="suggest_start":
+        fields(a,("op","actor","field"))
+        choices=creator_choices(db,ident)
+        key=a["field"]
+        require(key in ("ancestry","place","level"),"unsupported random selection")
+        options=choices[key]
+        require(options,"no eligible choices")
+        face=rng.randint(1,len(options))
+        result={"field":key,"suggestion":options[face-1],"faces":[face],"sides":len(options)}
+        db.execute("insert into dice values(?,?,?,?)",(aid,slot,kernel.encode({"field":key,"options":options}),kernel.encode(result)))
+        return result
+    if op=="edit_draft":
+        fields(a,("op","actor","changes"))
+        fields(a["changes"],(),DRAFT)
+        require(not db.execute("select 1 from actor where id=?",(ident,)).fetchone(),"already confirmed")
+        row=db.execute("select document from creator_draft where id=?",(ident,)).fetchone()
+        doc=json.loads(row[0]) if row else {}
+        doc.update(a["changes"])
+        db.execute("insert into creator_draft values(?,?,?) on conflict(id) do update set document=excluded.document,draft_revision=excluded.draft_revision",
+                   (ident,kernel.encode(doc),rev))
+        return {"draft_revision":rev}
+    if op=="confirm_draft":
+        fields(a,("op","actor","draft_revision","confirm"))
+        require(a["confirm"] is True,"explicit confirmation required")
+        result=draft_view(db,ident)
+        require(result["confirmable"] and result["draft_revision"]<rev and result["draft_revision"]==integer(a["draft_revision"]),
+                "draft changed, incomplete or invalid")
+        actor,_=starting_actor(db,result["document"])
+        db.execute("insert into actor values(?,?)",(ident,kernel.encode(actor)))
+        db.execute("delete from creator_draft where id=?",(ident,))
+        return {"created":ident}
+    if op=="encounter":
+        fields(a,("op","actor","active"))
+        actor=load(db,ident)
+        actor["rest_until"]=None
+        db.execute("update actor set document=? where id=?",(kernel.encode(actor),ident))
+        db.execute("update encounter_guard set active=?",(boolean(a["active"]),))
+        return {"encounter_active":a["active"]}
+    actor=load(db,ident)
+    before=derived(db,actor)
+    result={}
+    if op=="award_xp":
+        fields(a,("op","actor","amount","source","reason"))
+        label(a["reason"])
+        unique_award(db,ident,a["source"],"xp")
+        actor["xp"]=integer(actor["xp"]+integer(a["amount"],1))
+        result["level"]=derived(db,actor)["level"]
+    elif op=="bonus_perk":
+        fields(a,("op","actor","source","category","points"))
+        maximum=BONUSES[a["category"]]
+        n=integer(a["points"],maximum if a["category"].startswith("tome_") else 1,maximum)
+        unique_award(db,ident,a["source"],"bonus_perk")
+        actor["bonus_points"]+=n
+        result["awarded"]=n
+    elif op in ("award_skill","train"):
+        timed=op=="train"
+        fields(a,("op","actor","skill","source","reason","method","seconds") if timed else
+                 ("op","actor","skill","source","reason","difficulty"))
+        name=a["skill"]
+        known_skill(db,name,actor["aptitude"])
+        label(a["reason"])
+        unique_award(db,ident,a["source"],"skill:"+name)
+        if timed:
+            seconds=integer(a["seconds"],1)
+            start=kernel.state(db)["seconds"]
+            result=kernel.advance(db,seconds)
+            units=(result["seconds"]-start)*TRAINING[a["method"]]
+            actor["rest_until"]=None
+        else: units=3600*AWARDS[a["difficulty"]]
+        progress=actor["skills"].setdefault(name,{"allocated":0,"earned_units":0})
+        old=skill_rank(progress)
+        progress["earned_units"]+=units
+        if skill_rank(progress)>old: result["rank"]=skill_rank(progress)
+    elif op=="raise_attribute":
+        fields(a,("op","actor","attribute","points"))
+        points=integer(a["points"],1,before["attribute_points"])
+        name=a["attribute"]
+        actor["stats"][name]=integer(actor["stats"][name]+points,-3,7)
+        result["natural"]=actor["stats"][name]
+    elif op=="fixture_modifier":
+        fields(a,("op","actor","source","adjustment"))
+        source=label(a["source"])
+        fields(a["adjustment"],(),ATTRIBUTES)
+        if a["adjustment"]:
+            actor["modifiers"][source]={k:integer(v,-99,99) for k,v in a["adjustment"].items()}
+        else:
+            require(source in actor["modifiers"],"unknown fixture modifier")
+            del actor["modifiers"][source]
+        updated=derived(db,actor)
+        require(all(v is None or v<=updated["maxima"][k] for k,v in actor["resources"].items()),
+                "D03: current resources would exceed the new maximum")
+        result["effective"]=updated["effective"]
+    elif op=="buy_perk":
+        fields(a,("op","actor","entry"))
+        actor["perks"].append(a["entry"])
+        remaining=derived(db,actor)["perk_points"]
+        require(remaining>=0,"insufficient perk points")
+        result["perk_points"]=remaining
+    elif op=="respec":
+        fields(a,("op","actor","plan","accept_price_c"))
+        require(not db.execute("select active from encounter_guard").fetchone()[0],"encounter unresolved")
+        plan=respec_plan(db,actor,a["plan"])
+        require(plan["affordable"] and integer(a["accept_price_c"])==plan["price_c"],"insufficient funds or unaccepted quote")
+        actor.update(stats=plan["stats"],perks=plan["perks"],copper=actor["copper"]-plan["price_c"])
+        result={"charged_c":plan["price_c"],"remaining_c":actor["copper"]}
+    elif op=="spend_resource":
+        fields(a,("op","actor","pool","amount","reason"))
+        label(a["reason"])
+        pool=a["pool"]
+        current=actor["resources"][pool]
+        require(current is not None,"pool unavailable")
+        amount=integer(a["amount"],1,current)
+        require(pool!="hp" or current>amount,"zero HP requires injury handler M3")
+        actor["resources"][pool]-=amount
+        actor["rest_until"]=None
+        result={"pool":pool,"remaining":current-amount}
+    elif op=="rest":
+        fields(a,("op","actor","seconds","safe"))
+        require(a["safe"] is True and not db.execute("select active from encounter_guard").fetchone()[0],"safe rest required")
+        start=kernel.state(db)["seconds"]
+        previous=actor["rest_seconds"] if start==actor["rest_until"] else 0
+        result=kernel.advance(db,integer(a["seconds"],1))
+        duration=previous+result["seconds"]-start
+        pools=actor["resources"]
+        maxima=before["maxima"]
+        if duration>=600: pools["sp"]=maxima["sp"]
+        blocks=duration//28800-previous//28800
+        pools["hp"]=min(maxima["hp"],pools["hp"]+blocks*((maxima["hp"]+1)//2))
+        if pools["mp"] is not None:
+            hourly=2+2*(max(0,before["effective"]["SPI"])//2)
+            hours=duration//3600-previous//3600
+            pools["mp"]=maxima["mp"] if blocks else min(maxima["mp"],pools["mp"]+hourly*hours)
+        actor.update(rest_seconds=duration,rest_until=result["seconds"])
+        result["resources"]=dict(pools)
+    db.execute("update actor set document=? where id=?",(kernel.encode(actor),ident))
+    return result
+
+
+def migrate(source, destination):
+    """Copy a verified M1 database, then apply the additive M2 schema."""
+    import os
+    import sqlite3
+    import tempfile
+    from pathlib import Path
+    from .portable import validate
+    src=Path(source).resolve()
+    dst=Path(destination).resolve()
+    require(not dst.exists(),"migration requires a fresh destination")
+    old=sqlite3.connect(src.as_uri()+"?mode=ro",uri=True)
+    try:
+        with tempfile.TemporaryDirectory(dir=dst.parent) as scratch:
+            copy=Path(scratch)/"state.sqlite"
+            new=sqlite3.connect(copy)
+            try:
+                old.backup(new)
+                new.row_factory=sqlite3.Row
+                require(new.execute("pragma application_id").fetchone()[0]==0x434C4631 and
+                        new.execute("pragma user_version").fetchone()[0]==1,"expected M1 database")
+                original=validate(new)
+                new.executescript((kernel.ROOT/"engine/character-schema.sql").read_text())
+                require(original==validate(new),"migration altered resume state")
+            finally: new.close()
+            os.link(copy,dst)
+    finally: old.close()
+    return {"schema":2,"resume":original}
+
+
+def validate_saved_characters(db):
+    """Full checks at transfer boundaries. Ordinary turns load only the actor involved."""
+    for row in db.execute("select id,document from actor"):
+        actor=json.loads(row["document"])
+        view=derived(db,actor)
+        require(view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
+        require(actor["aptitude"] in ("Kindled","Unkindled"),"invalid saved aptitude")
+        integer(actor["copper"])
+        integer(actor["bonus_points"])
+        for key,maximum in view["maxima"].items():
+            current=actor["resources"][key]
+            if maximum is None: require(current is None,"unavailable resource")
+            else: integer(current,0,maximum)
+        for name,progress in actor["skills"].items():
+            known_skill(db,name,actor["aptitude"])
+            integer(progress["allocated"],0,3)
+            integer(progress["earned_units"])
+        record(db,actor["origin"],{"origin"})
+        record(db,actor["ancestry"],{"ancestry"})
+        record(db,actor["place"],{"place"})
+        for rel in actor["relationships"]: record(db,rel["npc"],{"npc"})
+        for spell in actor["spells"]: record(db,spell,{"spell"})
+        weight=sum(record(db,line["entry"],GEAR)["mass_g"]*integer(line["count"],1) for line in actor["gear"])
+        require(weight==actor["carried_g"],"saved inventory mass mismatch")
+    for row in db.execute("select document from creator_draft"):
+        fields(json.loads(row[0]),(),DRAFT)

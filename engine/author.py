@@ -26,6 +26,8 @@ TYPES={
     "quest":{"tier":"narrative_tier","truth":"text","motives":"texts","clues":"texts","alternatives":"texts","developments":"texts","consequences":"texts","reviews":"texts"},
     "secret":{"truth":"text","discovery_conditions":"texts"},
     "knowledge":{"subject":"ref","source":"text","certainty":"certainty","fact":"text"},
+    "origin":{"spells":"refs","innate_minors":"refs","gear":"refs","places":"refs","ancestries":"refs"},
+    "trade":{"description":"text"},
     "world":{"calendar":"calendar","regions":"refs","history":"texts","cultures":"texts","editorial_stage":"text"},
 }
 MECHANICAL=set(list(TYPES)[:13])
@@ -66,6 +68,7 @@ def validate_value(t,v,refs):
 def author_import(db,records):
     require(isinstance(records,list) and 0<len(records)<=10000,"invalid import batch")
     refs=[]
+    origins=[]
     with_transaction=db.in_transaction
     require(not with_transaction,"import requires its own transaction")
     db.execute("begin immediate")
@@ -76,10 +79,18 @@ def author_import(db,records):
             require(kind in TYPES,"unknown authoring kind")
             label(r["name"]);validate_value("texts",r["tags"],refs);validate_value("refs",r["dependencies"],refs)
             shape={**(MECH if kind in MECHANICAL else {}),**TYPES[kind]}
-            fields(r["data"],shape)
+            options=("aptitude","bonuses") if kind=="perk" else ("price_c",) if kind=="focus" else ()
+            fields(r["data"],shape,options)
+            if kind=="focus" and "price_c" in r["data"]: integer(r["data"]["price_c"])
+            if kind=="perk":
+                if "aptitude" in r["data"]: require(r["data"]["aptitude"] in ("Kindled","Unkindled"),"invalid perk aptitude")
+                bonuses=r["data"].get("bonuses",{})
+                fields(bonuses,(),("hp","mp","sp","capacity","carry_kg","defense","magic_resistance"))
+                for value in bonuses.values(): integer(value,0,1000)
             for field,typ in shape.items(): validate_value(typ,r["data"][field],refs)
             if kind=="spell":
                 require(r["data"]["int_gate"]==(-3,-1,1,3,5,7)[r["data"]["tier"]],"tier INT gate mismatch")
+            if kind=="origin": origins.append(r["data"])
             if kind=="calendar": require(r["data"]["day_seconds"]==86400,"24-hour day required")
             body=encode(r)
             old=db.execute("select body from content where id=? and version=?",(ident,ver)).fetchone()
@@ -93,6 +104,14 @@ def author_import(db,records):
         for ident,ver,kind in set(refs):
             target=lookup(db,ident,ver)
             require(kind is None or target["kind"]==kind,"wrong reference kind")
+        from .characters import GEAR, distinct, record
+        for origin in origins:
+            for field,kinds in (("spells",{"spell"}),("gear",GEAR),("places",{"place"}),("ancestries",{"ancestry"})):
+                distinct(origin[field])
+                for ref in origin[field]: record(db,ref,kinds)
+            distinct(origin["innate_minors"])
+            for ref in origin["innate_minors"]:
+                require(ref in origin["spells"] and record(db,ref,{"spell"})["tier"]==0,"invalid innate minor")
         db.commit()
     except BaseException:
         db.rollback()

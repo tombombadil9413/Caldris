@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M1.1"
+BUILD="6.0-master-M2.1"
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -21,6 +21,9 @@ def validate(db):
     require(s["revision"]==n==last,"transaction revision mismatch")
     if s["waiting"]:
         require(db.execute("select 1 from scheduled where id=? and decision=1 and resolved=0 and due=?",(s["waiting"],s["seconds"])).fetchone(),"invalid pending decision")
+    if db.execute("pragma user_version").fetchone()[0]==2:
+        from .characters import validate_saved_characters
+        validate_saved_characters(db)
     return s
 
 
@@ -34,9 +37,9 @@ def restore(src,destination):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require(manifest["build"]==BUILD and manifest["schema"]==1,"incompatible version")
+            require(manifest["build"]==BUILD and manifest["schema"]==2,"incompatible version")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
-            required={"state.sqlite","resume.json","caldris.py","README.md","engine/schema.sql","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
+            required={"state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
             require(set(manifest["digests"])==required,"unexpected bundle layout")
             for name,digest in manifest["digests"].items():
                 data=z.read(name)
@@ -64,9 +67,9 @@ def export(db,path):
         try: db.backup(snap);snap.row_factory=sqlite3.Row;s=validate(snap)
         finally: snap.close()
         files={p.relative_to(ROOT).as_posix():p.read_bytes() for p in (ROOT/"engine").glob("*.py")}
-        for name in ("README.md","caldris.py","engine/schema.sql"): files[name]=(ROOT/name).read_bytes()
+        for name in ("README.md","M2-REVIEW.md","caldris.py","engine/schema.sql","engine/character-schema.sql"): files[name]=(ROOT/name).read_bytes()
         files.update({"state.sqlite":(temp/"state.sqlite").read_bytes(),"resume.json":encode(s).encode()})
-        manifest={"build":BUILD,"schema":1,"save_uid":s["save_uid"],"revision":s["revision"],"digests":{k:sha(v) for k,v in files.items()}}
+        manifest={"build":BUILD,"schema":2,"save_uid":s["save_uid"],"revision":s["revision"],"digests":{k:sha(v) for k,v in files.items()}}
         with ZipFile(temp/"save.zip","x",ZIP_DEFLATED) as z:
             for k,v in files.items(): z.writestr(k,v)
             z.writestr("manifest.json",encode(manifest))

@@ -539,6 +539,36 @@
     }
   },
   {
+    "id": "fixture.origin",
+    "version": 1,
+    "kind": "origin",
+    "name": "Synthetic origin",
+    "tags": [
+      "synthetic"
+    ],
+    "dependencies": [],
+    "data": {
+      "spells": [],
+      "innate_minors": [],
+      "gear": [],
+      "places": [],
+      "ancestries": []
+    }
+  },
+  {
+    "id": "fixture.trade",
+    "version": 1,
+    "kind": "trade",
+    "name": "Synthetic trade",
+    "tags": [
+      "synthetic"
+    ],
+    "dependencies": [],
+    "data": {
+      "description": "Synthetic fixture field"
+    }
+  },
+  {
     "id": "fixture.world",
     "version": 1,
     "kind": "world",

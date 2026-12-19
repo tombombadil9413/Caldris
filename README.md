@@ -1,6 +1,26 @@
-# Caldris 6.0 · Master foundation M0–M1
+# Caldris 6.0 · M2 character mechanics
 
-Build **6.0-master-M1.1**, schema 1, Python standard library, SQLite. This is an engine-development checkpoint. New databases start in staging with no protagonist, world, clock origin or active campaign. No activation command exists in this milestone.
+Build **6.0-master-M2.1**, schema 2, Python standard library, SQLite. This is an engine-development checkpoint. New databases start in staging with no protagonist, world, clock origin or active campaign. No activation command exists in this milestone.
+
+## Character gate
+
+The character flow is enabled in synthetic databases. Staging protects the campaign approval gate. The development kit includes a runnable example, test and benchmark reports, and the M0 audit and M1 evidence as historical baselines. The current scope and open rulings are in M2-REVIEW.md.
+
+From a newly extracted development kit:
+
+```sh
+python3 caldris.py --db example.sqlite init-fixture
+python3 caldris.py --db example.sqlite import @authoring/character-content.json
+python3 caldris.py --db example.sqlite transact @authoring/character-draft.json
+python3 caldris.py --db example.sqlite --text draft-view fixture.actor
+python3 caldris.py --db example.sqlite creator-choices fixture.actor
+python3 caldris.py --db example.sqlite transact '{"id":"confirm-1","expected_revision":1,"actions":[{"op":"confirm_draft","actor":"fixture.actor","draft_revision":1,"confirm":true}]}'
+python3 caldris.py --db example.sqlite --text sheet fixture.actor
+```
+
+A second edit can replace any top-level draft field, including earlier selections. Use the revision of the draft actually reviewed. Invalid or incomplete drafts can be saved and repaired. Confirmation revalidates pinned content, prerequisite dependencies, budgets and the revision. An optional suggest_start action suggests an eligible level, ancestry or place and audits the die. It leaves the draft editable. For a player-facing explanation of controls and the operation fields, see M2-REVIEW.md.
+
+M1 transfer: restore with the M1 reader. From this build run `python3 caldris.py --db old/state.sqlite migrate-m1 new.sqlite`. A fresh destination is required. This creates a verified copy and preserves the original. An M2 portable snapshot includes the updated reader and migration schema. Resource and eligibility edge cases that depend on pending rulings are documented in M2-REVIEW.md.
 
 ## Try the normal entry points
 From this directory in a file-capable ChatGPT session or a local terminal:
@@ -19,7 +39,7 @@ python3 caldris.py --db fixture.sqlite init-fixture
 python3 caldris.py --db fixture.sqlite transact '{"id":"example","expected_revision":0,"actions":[{"op":"check","kind":"skill","attribute":"AGI","attribute_modifier":1,"proficiency":2,"modifier":0,"skill":"Medicine","dc":15,"stakes":"Keep or lose the sample","public":true}]}'
 python3 caldris.py --db fixture.sqlite audit example
 ```
-Retry the exact request after interruption. Identical IDs return the recorded outcome; conflicting payloads or stale revisions fail. A transaction includes validation, rolls and all listed effects. This milestone accepts DM-declared modifiers in fixtures. Authoritative character-sheet and combat integration are later milestones. Skill checks report threshold comparison and shifted degree separately pending D01. Standard attacks report binary hit and critical base-dice flag.
+Retry the exact request after interruption. Identical IDs return the recorded outcome; conflicting payloads or stale revisions fail. A transaction includes validation, rolls and all listed effects. This milestone accepts DM-declared modifiers in fixtures. Use character_check for a sheet-backed roll. Combat integration is M3. Skill checks report threshold comparison and shifted degree separately pending D01. Standard attacks report binary hit and critical base-dice flag.
 
 ## Turn and authoring contract
 
