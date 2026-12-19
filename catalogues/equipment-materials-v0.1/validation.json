@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "weapons": 40,
+    "armor": 22,
+    "shields": 8,
+    "focuses": 30,
+    "mundane_items": 150,
+    "materials": 80
+  },
+  "checks": {
+    "catalogue_counts": true,
+    "unique_ids": true,
+    "material_references": true,
+    "ammunition_references": true,
+    "positive_prices": true,
+    "positive_masses": true,
+    "weapon_dice": true,
+    "weapon_properties": true,
+    "armor_profiles": true,
+    "shield_profiles": true,
+    "mundane_focuses": true,
+    "material_fields": true,
+    "approved_armor": true,
+    "approved_weapon_dice": true
+  },
+  "scope": "Structural authoring checks only; not engine validation, recipes, pricing or balance testing."
+}

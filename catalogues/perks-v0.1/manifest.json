@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Caldris_6.0_Perk_Trees_v0.1.md": "f3b4d6c93130c26501561127bd0a05b30b9b504f36fee6e9d8d642202e486fdf",
+    "Caldris_6.0_Perk_Catalogue_v0.1.json": "d42238b43e4b5f80337f9ad26ad27861df82c645021795f7e51f9b203a0033c4"
+  },
+  "validated_records": 150,
+  "validation": "structural only",
+  "engine_tested": false
+}

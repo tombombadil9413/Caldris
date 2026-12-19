@@ -1,0 +1,1822 @@
+{
+  "status": "DM-only authoring draft; schema and combat balance pending Codex implementation and rule decisions.",
+  "catalogue": "Hybrid spells",
+  "rules": "Use lowest participating current proficiency; affinity applies only when all participating currents are affinities; no stacking.",
+  "resolution_notes": {
+    "automatic": "No universal casting check. Engine rolls damage/healing dice where applicable.",
+    "spell_attack_physical": "Attack per eligible target against physical defense, subject to spell-specific protections and D01/D08. Recurring effects use stated exposure and SPI limit.",
+    "hostile": "Provisional hostile application; appropriate physical/mental resistance or attack as defined by final D01 and entry-specific circumstances. Explicitly fix defense before roll. No redundant cast check.",
+    "opposed_magic": "Anti-magic opposition or appropriate examination; eligibility and checks pending D05.",
+    "illusion": "Observer-specific investigation, no repeat roll absent new evidence; final D01/D05 pending."
+  },
+  "spells": [
+    {
+      "id": "hybrid.twilight_lantern",
+      "name": "Twilight Lantern",
+      "current": [
+        "Umbra",
+        "Radiance"
+      ],
+      "currents": [
+        "Umbra",
+        "Radiance"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 10,
+      "target": "point or object",
+      "casting_time": "action",
+      "duration": "1h",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Project light visible only to designated willing observers within 5 m of source.",
+      "spi_scaling": "radius max(1,5+SPI) m",
+      "limitations": "No illumination for others; detection may reveal magic.",
+      "refined": "Radius +3 m.",
+      "mastered": "Duration 8h.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.mirage_ember",
+      "name": "Mirage Ember",
+      "current": [
+        "Umbra",
+        "Flame"
+      ],
+      "currents": [
+        "Umbra",
+        "Flame"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 20,
+      "target": "point; 3 m radius",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Create a visual mirage with matching warmth, making a false ordinary fire convincingly visible and warm.",
+      "spi_scaling": "radius max(1,3+SPI) m",
+      "limitations": "No actual combustion, damage or illusion of sound.",
+      "refined": "Range 30 m.",
+      "mastered": "May animate moving flames within area.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.ghost_mist",
+      "name": "Ghost Mist",
+      "current": [
+        "Umbra",
+        "Frost"
+      ],
+      "currents": [
+        "Umbra",
+        "Frost"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 15,
+      "target": "point; 4 m radius",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Combine physical mist with false silhouettes that obscure actual movement.",
+      "spi_scaling": "radius max(2,4+SPI) m",
+      "limitations": "Requires moisture; silhouettes intangible; no immunity to detection.",
+      "refined": "Radius +2 m.",
+      "mastered": "May direct silhouettes along simple paths.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.hidden_masonry",
+      "name": "Hidden Masonry",
+      "current": [
+        "Umbra",
+        "Stone"
+      ],
+      "currents": [
+        "Umbra",
+        "Stone"
+      ],
+      "tier": 2,
+      "rarity": "rare",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 0,
+      "target": "one existing door or wall up to 4 square m",
+      "casting_time": "action",
+      "duration": "8h",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Rearrange minor surface mineral detail and mask seams with visual illusion.",
+      "spi_scaling": "area max(1,4+SPI) square m",
+      "limitations": "No lock, structural reinforcement or physical disappearance.",
+      "refined": "Duration 24h.",
+      "mastered": "Area doubles.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.false_footsteps",
+      "name": "False Footsteps",
+      "current": [
+        "Umbra",
+        "Storm"
+      ],
+      "currents": [
+        "Umbra",
+        "Storm"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 20,
+      "target": "one mobile point",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Project a visual moving silhouette with synchronized ordinary footstep sounds.",
+      "spi_scaling": "fixed",
+      "limitations": "No physical actor or complex dialogue; observer can investigate.",
+      "refined": "Range 40 m.",
+      "mastered": "May use two coordinated paths.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.wild_camouflage",
+      "name": "Wild Camouflage",
+      "current": [
+        "Umbra",
+        "Verdance"
+      ],
+      "currents": [
+        "Umbra",
+        "Verdance"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 0,
+      "target": "one willing creature touched",
+      "casting_time": "action",
+      "duration": "1h",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Adjust apparent color and temporarily mute ordinary biological scent to match local vegetation; +3 relevant concealment checks.",
+      "spi_scaling": "fixed",
+      "limitations": "No invisibility or silence; change of habitat may negate.",
+      "refined": "May affect ally within 5 m.",
+      "mastered": "Duration 8h.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.phantom_sentinel",
+      "name": "Phantom Sentinel",
+      "current": [
+        "Umbra",
+        "Arcane"
+      ],
+      "currents": [
+        "Umbra",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "prepared point",
+      "casting_time": "30m ritual",
+      "duration": "24h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Bind an intangible visual guardian to a proximity trigger; send alert within 100 m and display predefined image.",
+      "spi_scaling": "fixed",
+      "limitations": "No damage, reasoning or autonomous magic; must be within alert range.",
+      "refined": "Alert range 300 m.",
+      "mastered": "Duration 7d.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.sterile_hearth",
+      "name": "Sterile Hearth",
+      "current": [
+        "Radiance",
+        "Flame"
+      ],
+      "currents": [
+        "Radiance",
+        "Flame"
+      ],
+      "tier": 2,
+      "rarity": "rare",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 0,
+      "target": "prepared work surface or instrument batch",
+      "casting_time": "10m ritual",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Use heat and purification to remove ordinary biological contamination from heat-safe items; +2 linked sterile preparation check.",
+      "spi_scaling": "fixed",
+      "limitations": "No treatment of living tissues or chemical toxins; appropriate equipment required.",
+      "refined": "Time 5m.",
+      "mastered": "Linked bonus +3.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.preservation_ward",
+      "name": "Preservation Ward",
+      "current": [
+        "Radiance",
+        "Frost"
+      ],
+      "currents": [
+        "Radiance",
+        "Frost"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "casting_time": "30m ritual",
+      "duration": "8h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Maintain controlled cooling and purifying protection to slow deterioration during medically suitable care.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not heal HP, stabilize bleeding or cure disease; cannot reverse death.",
+      "refined": "Duration 24h.",
+      "mastered": "May ward two patients within same prepared area.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.sanctified_threshold",
+      "name": "Sanctified Threshold",
+      "current": [
+        "Radiance",
+        "Stone"
+      ],
+      "currents": [
+        "Radiance",
+        "Stone"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "prepared mineral doorway",
+      "casting_time": "1h ritual",
+      "duration": "24h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "opposed_magic",
+      "effect": "Bind a protective luminous threshold; eligible supernatural hostile effects crossing must overcome opposition.",
+      "spi_scaling": "fixed",
+      "limitations": "Not a physical lock or universal creature ban; D05 governs opposition.",
+      "refined": "Duration 7d.",
+      "mastered": "May encompass two adjacent entrances.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "opposition"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.signal_of_dawn",
+      "name": "Signal of Dawn",
+      "current": [
+        "Radiance",
+        "Storm"
+      ],
+      "currents": [
+        "Radiance",
+        "Storm"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 30,
+      "target": "visible point",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Generate synchronized luminous and audible signal visible/heard along unobstructed paths.",
+      "spi_scaling": "fixed",
+      "limitations": "No compulsion or damage.",
+      "refined": "Duration 1h.",
+      "mastered": "May program up to three distinct patterns.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.accelerated_regeneration",
+      "name": "Accelerated Regeneration",
+      "current": [
+        "Radiance",
+        "Verdance"
+      ],
+      "currents": [
+        "Radiance",
+        "Verdance"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "casting_time": "1h ritual",
+      "duration": "8h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Restore 2d6+SPI HP immediately through acute restoration and enhance ordinary recovery by 1d6 at next qualifying rest.",
+      "spi_scaling": "healing SPI on immediate heal only",
+      "limitations": "No restoration of sacrificed vitality, missing anatomy or disease cure; cannot trigger extra recovery without actual rest.",
+      "refined": "Time 30m.",
+      "mastered": "Immediate healing 3d6+SPI.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.ward_relay",
+      "name": "Ward Relay",
+      "current": [
+        "Radiance",
+        "Arcane"
+      ],
+      "currents": [
+        "Radiance",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "one prepared focus or seal",
+      "casting_time": "1h ritual",
+      "duration": "8h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Prepay a known eligible Radiance ward of tier I or II; store a single activation on a willing subject's focus.",
+      "spi_scaling": "fixed",
+      "limitations": "Pay full ward cost in addition; one activation only; expiry does not refund mana.",
+      "refined": "Duration 24h.",
+      "mastered": "May store Tier III ward, paying its full cost.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.thermal_exchange",
+      "name": "Thermal Exchange",
+      "current": [
+        "Flame",
+        "Frost"
+      ],
+      "currents": [
+        "Flame",
+        "Frost"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 10,
+      "target": "two unattended objects within range",
+      "casting_time": "action",
+      "duration": "1m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Transfer ordinary heat between objects up to a useful workshop temperature difference.",
+      "spi_scaling": "mass max(1,10+2*SPI) kg each",
+      "limitations": "No mana generation, living targets or energy duplication.",
+      "refined": "Range 20 m.",
+      "mastered": "Mass doubles.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.magma_channel",
+      "name": "Magma Channel",
+      "current": [
+        "Flame",
+        "Stone"
+      ],
+      "currents": [
+        "Flame",
+        "Stone"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 15,
+      "target": "existing mineral material up to 0.5 cubic m",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Heat and shape suitable mineral material for casting or glasswork.",
+      "spi_scaling": "volume max(0.1,0.5+0.1*SPI) cubic m",
+      "limitations": "Workshop use; cannot create rock or target occupants; cooling hazards contextual.",
+      "refined": "Time 5m for comparable batch.",
+      "mastered": "Volume doubles.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.fire_vortex",
+      "name": "Fire Vortex",
+      "current": [
+        "Flame",
+        "Storm"
+      ],
+      "currents": [
+        "Flame",
+        "Storm"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 25,
+      "target": "point; 4 m radius",
+      "casting_time": "action",
+      "duration": "1m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "overt",
+      "resolution": "spell_attack_physical",
+      "effect": "Maintain rotating flame; first hit per target per round 2d6 fire, +SPI on first hit per cast; weak loose debris displaced.",
+      "spi_scaling": "initial damage",
+      "limitations": "No repeated SPI, allies affected, no automatic flight or restraint.",
+      "refined": "Radius 6 m.",
+      "mastered": "May shift center 3 m per action.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "offense"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.controlled_burn",
+      "name": "Controlled Burn",
+      "current": [
+        "Flame",
+        "Verdance"
+      ],
+      "currents": [
+        "Flame",
+        "Verdance"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 0,
+      "target": "prepared agricultural plot up to 25 square m",
+      "casting_time": "30m ritual",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Guide combustion of selected dead plant matter while preserving marked viable plants where conditions permit.",
+      "spi_scaling": "area max(5,25+5*SPI) square m",
+      "limitations": "No immunity to spreading fire outside boundary; no living creature targets.",
+      "refined": "Area doubles.",
+      "mastered": "Time 15m.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.bound_furnace",
+      "name": "Bound Furnace",
+      "current": [
+        "Flame",
+        "Arcane"
+      ],
+      "currents": [
+        "Flame",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "prepared insulated container",
+      "casting_time": "1h ritual",
+      "duration": "8h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Bind a self-contained heat source to an Arcane force housing for workshop transport.",
+      "spi_scaling": "fixed",
+      "limitations": "No fuel or MP generation, no pressure weapon; capacity limited to suitable vessel.",
+      "refined": "Duration 24h.",
+      "mastered": "May regulate two distinct temperature settings.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.glacial_bastion",
+      "name": "Glacial Bastion",
+      "current": [
+        "Frost",
+        "Stone"
+      ],
+      "currents": [
+        "Frost",
+        "Stone"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 20,
+      "target": "line up to 10 m; 2 m high",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Build composite barrier from available water and minerals; sections 22 HP DR3.",
+      "spi_scaling": "HP max(8,22+SPI)",
+      "limitations": "No entombment, requires both resources; vulnerable to appropriate structural damage.",
+      "refined": "Length 14 m.",
+      "mastered": "DR4.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.hail_squall",
+      "name": "Hail Squall",
+      "current": [
+        "Frost",
+        "Storm"
+      ],
+      "currents": [
+        "Frost",
+        "Storm"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 30,
+      "target": "point; 5 m radius",
+      "casting_time": "action",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "overt",
+      "resolution": "spell_attack_physical",
+      "effect": "Drive hail through area dealing 3d6+SPI cold damage to hit targets.",
+      "spi_scaling": "damage",
+      "limitations": "Moisture required; cover applies; no guaranteed injury status.",
+      "refined": "Radius 7 m.",
+      "mastered": "May choose cone instead of circle.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "offense"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.wintering",
+      "name": "Wintering",
+      "current": [
+        "Frost",
+        "Verdance"
+      ],
+      "currents": [
+        "Frost",
+        "Verdance"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 0,
+      "target": "prepared viable plant bed up to 20 square m",
+      "casting_time": "30m ritual",
+      "duration": "24h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Induce reversible dormancy protecting plants from ordinary seasonal cold.",
+      "spi_scaling": "area max(5,20+5*SPI) square m",
+      "limitations": "No animal targets, food creation or protection from severe magical frost.",
+      "refined": "Duration 7d.",
+      "mastered": "Area doubles.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.cold_vault",
+      "name": "Cold Vault",
+      "current": [
+        "Frost",
+        "Arcane"
+      ],
+      "currents": [
+        "Frost",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "prepared container",
+      "casting_time": "1h ritual",
+      "duration": "24h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Maintain a cold extradimensional compartment for up to 25 kg of eligible nonliving cargo.",
+      "spi_scaling": "capacity max(5,25+5*SPI) kg",
+      "limitations": "No living storage or nesting; expired storage ejects contents safely where feasible; no restoration of spoilage.",
+      "refined": "Duration 72h.",
+      "mastered": "Capacity +25 kg.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.sandstorm",
+      "name": "Sandstorm",
+      "current": [
+        "Stone",
+        "Storm"
+      ],
+      "currents": [
+        "Stone",
+        "Storm"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 25,
+      "target": "point; 5 m radius with loose grit",
+      "casting_time": "action",
+      "duration": "1m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "overt",
+      "resolution": "spell_attack_physical",
+      "effect": "Drive sand in area; first hit per target per round 2d6 bludgeoning, +SPI first hit per cast; obscures sight.",
+      "spi_scaling": "initial damage",
+      "limitations": "Requires material; allies affected; no earth creation.",
+      "refined": "Radius 7 m.",
+      "mastered": "May exclude a fixed 2 m clear zone.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "offense"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.living_foundations",
+      "name": "Living Foundations",
+      "current": [
+        "Stone",
+        "Verdance"
+      ],
+      "currents": [
+        "Stone",
+        "Verdance"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "prepared soil, roots and masonry up to 20 square m",
+      "casting_time": "2h ritual",
+      "duration": "30d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Integrate existing roots and mineral structure to reduce erosion and reinforce foundation; +2 linked structural DR.",
+      "spi_scaling": "area max(5,20+5*SPI) square m",
+      "limitations": "Engineering and healthy plants required; no restoration of absent material.",
+      "refined": "Duration 90d.",
+      "mastered": "Area doubles.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.suspended_masonry",
+      "name": "Suspended Masonry",
+      "current": [
+        "Stone",
+        "Arcane"
+      ],
+      "currents": [
+        "Stone",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 10,
+      "target": "unattended mineral blocks up to 100 kg",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Support and precisely position heavy stone with force while shaping joints.",
+      "spi_scaling": "mass max(20,100+20*SPI) kg",
+      "limitations": "Workshop use only; no direct attack, creation or permanent suspension.",
+      "refined": "Mass +100 kg.",
+      "mastered": "Duration 1h.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.scentless_passage",
+      "name": "Scentless Passage",
+      "current": [
+        "Storm",
+        "Verdance"
+      ],
+      "currents": [
+        "Storm",
+        "Verdance"
+      ],
+      "tier": 2,
+      "rarity": "uncommon",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "range_m": 0,
+      "target": "one willing creature touched",
+      "casting_time": "action",
+      "duration": "1h",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Redirect airflow and reduce emitted scent; +3 to checks against ordinary scent tracking.",
+      "spi_scaling": "fixed",
+      "limitations": "No visual or sound concealment; powerful trackers may oppose.",
+      "refined": "Range 5 m.",
+      "mastered": "Duration 8h.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "standard",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.vector_gate",
+      "name": "Vector Gate",
+      "current": [
+        "Storm",
+        "Arcane"
+      ],
+      "currents": [
+        "Storm",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "rare",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 10,
+      "target": "one willing creature or unattended object",
+      "casting_time": "reaction",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Redirect existing momentum by up to 90 degrees while preserving speed; usable when aware of incoming fall or collision.",
+      "spi_scaling": "fixed",
+      "limitations": "No speed creation, teleportation or direct hostile target; resulting trajectory must be feasible.",
+      "refined": "Range 20 m.",
+      "mastered": "May redirect up to 180 degrees where safe.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "reaction",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.living_instrument",
+      "name": "Living Instrument",
+      "current": [
+        "Verdance",
+        "Arcane"
+      ],
+      "currents": [
+        "Verdance",
+        "Arcane"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 0,
+      "target": "prepared plant-based device",
+      "casting_time": "2h ritual",
+      "duration": "7d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Bind limited automatic force movement to a viable plant mechanism for one specified repetitive task.",
+      "spi_scaling": "fixed",
+      "limitations": "No autonomous intelligence, infinite production or mana generation; ordinary inputs required.",
+      "refined": "Duration 30d.",
+      "mastered": "May support two compatible motions.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.veil_of_mercy",
+      "name": "Veil of Mercy",
+      "current": [
+        "Umbra",
+        "Radiance"
+      ],
+      "currents": [
+        "Umbra",
+        "Radiance"
+      ],
+      "tier": 4,
+      "rarity": "rare",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 20,
+      "target": "point; 5 m radius",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "hostile",
+      "effect": "Conceal visible signs of a warded shelter from hostile observers while illuminating it to designated willing occupants.",
+      "spi_scaling": "radius max(2,5+SPI) m",
+      "limitations": "No physical barrier or healing; observer-specific opposition, not mind control.",
+      "refined": "Radius +3 m.",
+      "mastered": "Duration 1h.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "opposition"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.grand_masquerade",
+      "name": "Grand Masquerade",
+      "current": [
+        "Umbra",
+        "Storm"
+      ],
+      "currents": [
+        "Umbra",
+        "Storm"
+      ],
+      "tier": 4,
+      "rarity": "rare",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 30,
+      "target": "point; 8 m radius",
+      "casting_time": "action",
+      "duration": "1h",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Project complex visual and audible scene with coordinated figures and ambient sounds.",
+      "spi_scaling": "radius max(3,8+SPI) m",
+      "limitations": "No physical sensation or genuine actors; investigation may reveal illusion.",
+      "refined": "Radius +5 m.",
+      "mastered": "Duration 3h.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.sealed_memory_theater",
+      "name": "Sealed Memory Theater",
+      "current": [
+        "Umbra",
+        "Arcane"
+      ],
+      "currents": [
+        "Umbra",
+        "Arcane"
+      ],
+      "tier": 4,
+      "rarity": "uncommon",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 0,
+      "target": "prepared surface or focus",
+      "casting_time": "4h ritual",
+      "duration": "7d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Record caster-provided visual recollections as replayable illusion; authorized viewers activate playback.",
+      "spi_scaling": "fixed",
+      "limitations": "Subjective depiction only, no mind reading, factual verification or real memory extraction from others.",
+      "refined": "Duration 30d.",
+      "mastered": "May record up to three separate scenes.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.restorative_garden",
+      "name": "Restorative Garden",
+      "current": [
+        "Radiance",
+        "Verdance"
+      ],
+      "currents": [
+        "Radiance",
+        "Verdance"
+      ],
+      "tier": 4,
+      "rarity": "rare",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 0,
+      "target": "prepared living garden up to 25 square m",
+      "casting_time": "4h ritual",
+      "duration": "7d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Create supportive recovery environment; eligible creatures resting there gain 1d6 additional HP recovery per qualifying long rest.",
+      "spi_scaling": "fixed",
+      "limitations": "No immediate stabilization, vitality-lockout bypass or repeated gains without actual rest.",
+      "refined": "Duration 30d.",
+      "mastered": "Bonus die 1d8.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.forge_of_embers",
+      "name": "Forge of Embers",
+      "current": [
+        "Flame",
+        "Stone"
+      ],
+      "currents": [
+        "Flame",
+        "Stone"
+      ],
+      "tier": 4,
+      "rarity": "rare",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 0,
+      "target": "prepared professional forge",
+      "casting_time": "4h ritual",
+      "duration": "7d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Maintain precise thermal cycles and mineral handling in facility; +3 to eligible Smithing checks without stacking identical workshop bonus.",
+      "spi_scaling": "fixed",
+      "limitations": "Materials, work time and expertise still required; no automatic masterwork.",
+      "refined": "Duration 30d.",
+      "mastered": "Supports two compatible simultaneous stations.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.northern_gale",
+      "name": "Northern Gale",
+      "current": [
+        "Frost",
+        "Storm"
+      ],
+      "currents": [
+        "Frost",
+        "Storm"
+      ],
+      "tier": 4,
+      "rarity": "rare",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 40,
+      "target": "point; 8 m radius",
+      "casting_time": "action",
+      "duration": "1m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "overt",
+      "resolution": "spell_attack_physical",
+      "effect": "Drive wind and ice through area; 3d6 cold per hit per round plus SPI first hit per cast, difficult movement.",
+      "spi_scaling": "initial damage",
+      "limitations": "Requires moisture; allies affected; no automatic lethal exposure.",
+      "refined": "Radius 10 m.",
+      "mastered": "May shift center 5 m per action.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "offense"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.floating_platform",
+      "name": "Floating Platform",
+      "current": [
+        "Stone",
+        "Arcane"
+      ],
+      "currents": [
+        "Stone",
+        "Arcane"
+      ],
+      "tier": 4,
+      "rarity": "uncommon",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "range_m": 0,
+      "target": "prepared mineral platform",
+      "casting_time": "1h ritual",
+      "duration": "1h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Support a platform carrying up to 300 kg using force, move 5 m/round under caster direction within 20 m.",
+      "spi_scaling": "capacity max(100,300+50*SPI) kg",
+      "limitations": "No unlimited altitude; max 10 m above supporting terrain, danger on expiration.",
+      "refined": "Duration 3h.",
+      "mastered": "Capacity +200 kg.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.clear_air_ward",
+      "name": "Clear Air Ward",
+      "current": [
+        "Storm",
+        "Radiance"
+      ],
+      "currents": [
+        "Storm",
+        "Radiance"
+      ],
+      "tier": 3,
+      "rarity": "uncommon",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "range_m": 10,
+      "target": "point; 5 m radius",
+      "casting_time": "action",
+      "duration": "10m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Circulate accessible air and purify ordinary airborne biological contamination.",
+      "spi_scaling": "radius max(2,5+SPI) m",
+      "limitations": "Does not create oxygen, neutralize all gases, or protect from supernatural attack.",
+      "refined": "Duration 1h.",
+      "mastered": "Radius +5 m.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.sanctuary_of_renewal",
+      "name": "Sanctuary of Renewal",
+      "current": [
+        "Verdance",
+        "Frost",
+        "Radiance"
+      ],
+      "currents": [
+        "Verdance",
+        "Frost",
+        "Radiance"
+      ],
+      "tier": 5,
+      "rarity": "legendary",
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "range_m": 0,
+      "target": "prepared clinical garden or chamber",
+      "casting_time": "8h ritual",
+      "duration": "7d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Maintain optimal environment for natural healing and purification; +3 to linked clinical recovery checks and 2d6 extra HP recovery once per qualifying long rest.",
+      "spi_scaling": "fixed",
+      "limitations": "No resurrection, instantaneous recovery, vitality lockout bypass or disease cure without separate appropriate treatment.",
+      "refined": "Duration 30d.",
+      "mastered": "Recovery dice 2d8.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.crown_of_tempests",
+      "name": "Crown of Tempests",
+      "current": [
+        "Flame",
+        "Storm",
+        "Arcane"
+      ],
+      "currents": [
+        "Flame",
+        "Storm",
+        "Arcane"
+      ],
+      "tier": 5,
+      "rarity": "rare",
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "range_m": 60,
+      "target": "point; 10 m radius",
+      "casting_time": "action",
+      "duration": "1m",
+      "concentration": true,
+      "requirements": "somatic, mental",
+      "manifestation": "spectacular",
+      "resolution": "spell_attack_physical",
+      "effect": "Contain rotating heated electrical storm; first hit per target per round 4d6 mixed fire/lightning split evenly, +SPI once on first hit per cast.",
+      "spi_scaling": "initial damage split per D08",
+      "limitations": "No duplicate SPI, friendly fire, no automatic stun; final mixed component rules pending.",
+      "refined": "Radius 13 m.",
+      "mastered": "May create two fixed clear zones of 2 m radius.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "sustained",
+        "offense"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.suspended_citadel",
+      "name": "Suspended Citadel",
+      "current": [
+        "Stone",
+        "Frost",
+        "Arcane"
+      ],
+      "currents": [
+        "Stone",
+        "Frost",
+        "Arcane"
+      ],
+      "tier": 5,
+      "rarity": "legendary",
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "range_m": 0,
+      "target": "prepared engineering site with water and minerals",
+      "casting_time": "12h ritual",
+      "duration": "7d",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Support a designed composite structure over difficult terrain using limited force anchors, up to 100 cubic m of existing construction.",
+      "spi_scaling": "volume max(20,100+10*SPI) cubic m",
+      "limitations": "Requires engineering and resources; no unlimited altitude or permanent unsupported structure; safe expiration plan required.",
+      "refined": "Duration 30d.",
+      "mastered": "Volume +100 cubic m.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "id": "hybrid.the_unseen_procession",
+      "name": "The Unseen Procession",
+      "current": [
+        "Umbra",
+        "Storm",
+        "Arcane"
+      ],
+      "currents": [
+        "Umbra",
+        "Storm",
+        "Arcane"
+      ],
+      "tier": 5,
+      "rarity": "rare",
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "range_m": 0,
+      "target": "up to six willing creatures touched",
+      "casting_time": "30m ritual",
+      "duration": "1h",
+      "concentration": false,
+      "requirements": "somatic, mental, prepared site and appropriate materials",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Coordinate visual concealment, sound dampening and force-stabilized movement; +4 to relevant group concealment checks.",
+      "spi_scaling": "fixed",
+      "limitations": "No invisibility to all senses, teleportation or protection when openly attacking; observers may oppose.",
+      "refined": "Duration 3h.",
+      "mastered": "Up to ten willing creatures.",
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "tags": [
+        "hybrid",
+        "ritual",
+        "utility"
+      ],
+      "visibility": "dm_only"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "status": "DM-only draft",
+  "sha256": {
+    "README.md": "9d01d4fc2edbdc1334d3dedafeec7664a1083141e6296a105af0f6d31569e724",
+    "armor.json": "c95044cee4e5c666fb363f898a2fa9862323b18727035ea1061722efea742403",
+    "focuses.json": "c205360f66aebb0473dbf048450c7afe1a8be5ee1a60ae5bdad00af27fa23028",
+    "materials.json": "81a5797b99fbe83e58da5812129e233e35f6356a4d02102bc5cb39c0215f972a",
+    "mundane_items.json": "4b3292eb3209b11805386bced33a8a45f5fcc24ebcdb321034c17879c1833e11",
+    "shields.json": "11ae05f3078c02f8d5d466a716633de6d48117f76f5959fb983eb3888fed20ef",
+    "validation.json": "1a5f9dea1af0218653c3f478e2461857e9dc3deabf10092f749d38f005c8f6df",
+    "weapons.json": "41b169adcee81a52067d9284455f118fd9274c7e6e96438654ed614cb630d884"
+  }
+}

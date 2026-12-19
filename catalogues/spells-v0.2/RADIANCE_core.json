@@ -1,0 +1,1221 @@
+{
+  "status": "DM-only authoring draft; schema and combat balance pending Codex implementation and rule decisions.",
+  "catalogue": "Radiance core",
+  "schema_note": "Provisional authoring schema aligned to Umbra draft; convert to final Codex schema after audit.",
+  "resolution_notes": {
+    "automatic": "Known eligible spell executes after resource payment; no routine casting check. Healing dice engine rolled.",
+    "spell_attack_physical": "Standard magical attack against physical defense, subject to appropriate damage defenses.",
+    "hostile": "Proposed spell attack against magical resistance for hostile nondamage effects (D01).",
+    "opposed_magic": "Use final anti-magic rules; D05 remains unresolved."
+  },
+  "general_limits": [
+    "Radiance restores, purifies, illuminates and protects against spiritual threats; no resurrection, mind control, general force or unrelated current effects.",
+    "Mend includes stabilization and acute life-threat treatment; exact finite healing versus catastrophic injury adjudication remains D02.",
+    "No restorative spell can recover sacrificed vitality before proper rest.",
+    "Refined and Mastered cumulative unless explicitly replaced; proposed convention.",
+    "No automatic Overcast of fixed effects; scalable axes subject to D04.",
+    "No separate Stabilize spell. Minor magic is separate. All numerical entries are authoring proposals pending engine testing."
+  ],
+  "spells": [
+    {
+      "name": "Mend",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one living creature touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Restore 1d8 + SPI HP (minimum 0); repair acute wounds and control immediately life-threatening bleeding; stabilize a dying living target as part of this cast.",
+      "spi_scaling": "healing + SPI once",
+      "limitations": "No resurrection; no regeneration of missing anatomy, no removal of disease, no restoration of vitality sacrificed before rest. Scope of simultaneous catastrophic injuries and finite healing remains D02.",
+      "refined": "Healing die becomes 1d10.",
+      "mastered": "May cast at 5 m instead of touch.",
+      "id": "radiance.mend",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Light",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "one object or point",
+      "duration": "1 h",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "overt",
+      "resolution": "automatic",
+      "effect": "Create visible light with radius max(1,5+SPI) m; attached light follows object.",
+      "spi_scaling": "radius 5+SPI m minimum 1",
+      "limitations": "No heat, damage or automatic detection of concealed creatures.",
+      "refined": "May choose light color and intensity.",
+      "mastered": "Duration 8 h.",
+      "id": "radiance.light",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Bless",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 10,
+      "target": "one willing creature",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "verbal, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Grant +1 to next consequential resistance check during duration; expends benefit on use.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not improve attack accuracy; identical blessings do not stack.",
+      "refined": "Range 20 m.",
+      "mastered": "Benefit +2 instead of +1.",
+      "id": "radiance.bless",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Comfort",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "1 h",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Suppress minor pain and reduce pain-related check penalty by 1.",
+      "spi_scaling": "fixed",
+      "limitations": "No HP restoration, cure, or concealment of injury from medical examination.",
+      "refined": "Reduce pain-related penalty by 2.",
+      "mastered": "Duration 8 h.",
+      "id": "radiance.comfort",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Sanitary Seal",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one cleaned inanimate object up to 1 cubic m",
+      "duration": "8 h",
+      "concentration": false,
+      "requirements": "somatic",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Protect already cleaned surfaces from ordinary biological contamination until seal expires or surface is grossly soiled.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not sterilize living tissue, remove established contamination or neutralize chemical hazards.",
+      "refined": "May affect two small objects within volume.",
+      "mastered": "Duration 24 h.",
+      "id": "radiance.sanitary_seal",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Glimmer Trace",
+      "tier": 1,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 10,
+      "target": "one visible surface up to 2 square m",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Illuminate traces of recent Radiance workings that remain on the selected surface, if any.",
+      "spi_scaling": "fixed",
+      "limitations": "No other current detection, historical reconstruction or identification of caster.",
+      "refined": "Area up to 4 square m.",
+      "mastered": "Distinguish restorative, luminous and protective signatures when present.",
+      "id": "radiance.glimmer_trace",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Beacon",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "one point in line of sight",
+      "duration": "1 min",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "overt",
+      "resolution": "automatic",
+      "effect": "Create a conspicuous stationary light signal visible along unobstructed sightlines.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not pierce terrain, magical darkness or dense obstruction.",
+      "refined": "Duration 10 min.",
+      "mastered": "May program a simple repeating signal pattern.",
+      "id": "radiance.beacon",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Radiant Ward",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "reaction",
+      "range_m": 0,
+      "target": "self",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "When aware of an incoming supernatural attack dealing damage, absorb up to max(0,1d4+SPI) of that magical damage.",
+      "spi_scaling": "absorption + SPI once",
+      "limitations": "One triggering attack only; no protection against ordinary weapon damage or non-damage effects.",
+      "refined": "Absorption die becomes 1d6.",
+      "mastered": "May protect a willing creature within 5 m instead of self.",
+      "id": "radiance.radiant_ward",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Clear Mind",
+      "tier": 1,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one willing creature touched",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Grant +2 on next resistance check specifically against fear; benefit expended on use.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not end existing effects or change beliefs. Identical resistance blessings do not stack.",
+      "refined": "Range 10 m.",
+      "mastered": "Duration 1 h.",
+      "id": "radiance.clear_mind",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Sun Dart",
+      "tier": 1,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 20,
+      "target": "one creature",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "overt",
+      "resolution": "spell_attack_physical",
+      "effect": "Deal max(0,1d6+SPI) radiant damage to hit target.",
+      "spi_scaling": "damage + SPI once",
+      "limitations": "Not fire; applicable radiant defenses apply. No automatic special damage against undead.",
+      "refined": "+1 spell attack accuracy.",
+      "mastered": "Damage die becomes 1d8.",
+      "id": "radiance.sun_dart",
+      "current": "Radiance",
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Purify",
+      "tier": 2,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Remove one identified ordinary infection, toxin or disease susceptible to Tier II purification.",
+      "spi_scaling": "fixed",
+      "limitations": "No structural repair or HP restoration; cannot cure complex magical or severe resistant pathology absent explicit susceptibility.",
+      "refined": "May treat two compatible identified conditions in one cast.",
+      "mastered": "Range 5 m.",
+      "id": "radiance.purify",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Cleanse Object",
+      "tier": 2,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "inanimate object or water volume up to 10 L touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Remove ordinary biological contamination from selected material.",
+      "spi_scaling": "volume max(1,10+2*SPI) L when applicable",
+      "limitations": "No chemical neutralization, repair, desalination or effect on living creatures.",
+      "refined": "Double maximum object surface area if using surface mode.",
+      "mastered": "Eligible volume doubles.",
+      "id": "radiance.cleanse_object",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Guiding Light",
+      "tier": 2,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 20,
+      "target": "one mobile light within 20 m",
+      "duration": "1 h",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Create a light that follows simple mental direction, illuminating a radius max(1,5+SPI) m.",
+      "spi_scaling": "light radius + SPI",
+      "limitations": "No independent scouting senses or movement beyond caster range.",
+      "refined": "Control range 40 m.",
+      "mastered": "Duration 8 h while maintained.",
+      "id": "radiance.guiding_light",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Courage",
+      "tier": 2,
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 10,
+      "target": "one willing creature",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "verbal, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Grant advantage against ordinary fear effects for duration.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not compel bravery, override decisions or remove existing fear.",
+      "refined": "Range 20 m.",
+      "mastered": "May include one additional willing creature.",
+      "id": "radiance.courage",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Spirit Lantern",
+      "tier": 2,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one handheld object touched",
+      "duration": "1 h",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Lantern glows when an explicitly supernatural undead presence enters 5 m; signals presence but not exact location.",
+      "spi_scaling": "detection radius max(1,5+SPI) m",
+      "limitations": "Cannot detect ordinary living creatures or prove an area safe; concealment and wards may interfere.",
+      "refined": "Distinguish one presence from several.",
+      "mastered": "Duration 8 h.",
+      "id": "radiance.spirit_lantern",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Luminous Shroud",
+      "tier": 2,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 10,
+      "target": "one willing creature",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "overt",
+      "resolution": "automatic",
+      "effect": "Outline creature in radiant light and grant resistance-check bonus +2 against hostile supernatural concealment of its immediate surroundings.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not automatically reveal invisible creatures or remove illusions.",
+      "refined": "Target may dim its own visible glow without removing benefit.",
+      "mastered": "Duration 1 h.",
+      "id": "radiance.luminous_shroud",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Rebuke",
+      "tier": 2,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "one supernatural undead creature",
+      "duration": "1 round",
+      "concentration": false,
+      "requirements": "verbal, mental",
+      "manifestation": "overt",
+      "resolution": "hostile",
+      "effect": "On hit against magical resistance, target cannot voluntarily approach caster for one round.",
+      "spi_scaling": "fixed",
+      "limitations": "No control over other movement or action; explicit supernatural undead tag required.",
+      "refined": "Range 25 m.",
+      "mastered": "Duration 2 rounds.",
+      "id": "radiance.rebuke",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Shared Mend",
+      "tier": 2,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 5,
+      "target": "up to two willing living creatures",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Restore max(0,1d6+SPI) HP to each target; control immediate threats and stabilize as Mend does.",
+      "spi_scaling": "SPI once per target",
+      "limitations": "Same limitations as Mend; each distinct target only once.",
+      "refined": "Range 10 m.",
+      "mastered": "Healing die becomes 1d8.",
+      "id": "radiance.shared_mend",
+      "current": "Radiance",
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Greater Mend",
+      "tier": 3,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Restore max(0,3d6+SPI) HP; stabilize and repair one identified complex structural injury such as a fracture or extensive tissue wound within scope.",
+      "spi_scaling": "healing + SPI once",
+      "limitations": "No missing anatomy regrowth, no disease cure, no reversal of true death or sacrificed vitality. Exact injury interaction D02.",
+      "refined": "Range 5 m.",
+      "mastered": "Healing dice become 3d8.",
+      "id": "radiance.greater_mend",
+      "current": "Radiance",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Circle of Sanctuary",
+      "tier": 3,
+      "rarity": "uncommon",
+      "casting_time": "ritual 10 min",
+      "range_m": 0,
+      "target": "stationary circle centered at caster",
+      "duration": "8 h",
+      "concentration": false,
+      "requirements": "verbal, somatic, marked boundary",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Willing occupants within radius max(1,3+SPI) m gain +2 against hostile supernatural fear and possession attempts.",
+      "spi_scaling": "radius + SPI",
+      "limitations": "No barrier to physical entry, no immunity, no removal of possession.",
+      "refined": "Ritual time 5 min.",
+      "mastered": "Duration 24 h.",
+      "id": "radiance.circle_of_sanctuary",
+      "current": "Radiance",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Unbinding",
+      "tier": 3,
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "verbal, somatic",
+      "manifestation": "overt",
+      "resolution": "opposed_magic",
+      "effect": "Attempt to end one identified hostile spiritual binding or supernatural fear effect of Tier III or lower using applicable anti-magic opposition.",
+      "spi_scaling": "fixed",
+      "limitations": "No generic dispel, no mundane coercion removal, no alteration of voluntary beliefs; D05 opposition.",
+      "refined": "Range 5 m.",
+      "mastered": "+2 to applicable opposition check.",
+      "id": "radiance.unbinding",
+      "current": "Radiance",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Radiant Lance",
+      "tier": 3,
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "one creature",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "somatic, mental",
+      "manifestation": "overt",
+      "resolution": "spell_attack_physical",
+      "effect": "Deal max(0,3d6+SPI) radiant damage.",
+      "spi_scaling": "damage + SPI once",
+      "limitations": "No physical penetration benefit unless specified by target defenses.",
+      "refined": "Range 50 m.",
+      "mastered": "Damage dice become 3d8.",
+      "id": "radiance.radiant_lance",
+      "current": "Radiance",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Light of Witness",
+      "tier": 3,
+      "rarity": "rare",
+      "casting_time": "ritual 10 min",
+      "range_m": 0,
+      "target": "one room or bounded area up to 20 square m",
+      "duration": "1 h",
+      "concentration": false,
+      "requirements": "verbal, somatic, marked boundary",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Make disturbances to established supernatural spiritual wards in the area visibly apparent while the spell persists.",
+      "spi_scaling": "fixed",
+      "limitations": "No recording of ordinary activity, truth detection, or omniscient reconstruction.",
+      "refined": "Area up to 40 square m.",
+      "mastered": "Duration 8 h.",
+      "id": "radiance.light_of_witness",
+      "current": "Radiance",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Respite",
+      "tier": 3,
+      "rarity": "uncommon",
+      "casting_time": "ritual 10 min",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "1 h",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Suppress functional penalties from one identified non-catastrophic injury for duration, without repairing injury.",
+      "spi_scaling": "fixed",
+      "limitations": "No HP recovery, no protection against worsening injury, no replacement of missing anatomy.",
+      "refined": "Ritual 5 min.",
+      "mastered": "Duration 8 h.",
+      "id": "radiance.respite",
+      "current": "Radiance",
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Restoration",
+      "tier": 4,
+      "rarity": "rare",
+      "casting_time": "ritual 1 h",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "verbal, somatic, appropriate restorative focus",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Restore max(0,5d6+SPI) HP and repair one identified severe anatomical or functional injury where tissue remains reconstructible.",
+      "spi_scaling": "healing + SPI once",
+      "limitations": "No true resurrection, no regrowth of absent organs or limbs, no vitality-cap restoration. Clinical diagnosis useful; D02.",
+      "refined": "Ritual time 30 min.",
+      "mastered": "May address a second related functional impairment caused by the same injury.",
+      "id": "radiance.restoration",
+      "current": "Radiance",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Consecrated Bastion",
+      "tier": 4,
+      "rarity": "rare",
+      "casting_time": "ritual 1 h",
+      "range_m": 0,
+      "target": "stationary boundary radius max(1,8+SPI) m",
+      "duration": "24 h",
+      "concentration": false,
+      "requirements": "verbal, somatic, ritual focus, marked boundary",
+      "manifestation": "overt",
+      "resolution": "opposed_magic",
+      "effect": "Hostile supernatural undead or spiritual entities attempting entry must overcome caster established magical resistance opposition; a failed attempt is blocked while conditions persist.",
+      "spi_scaling": "radius + SPI",
+      "limitations": "No ordinary physical barrier; no repeated attempts without meaningful changed circumstances; D05.",
+      "refined": "Ritual 30 min.",
+      "mastered": "Duration 72 h.",
+      "id": "radiance.consecrated_bastion",
+      "current": "Radiance",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Dawn Chorus",
+      "tier": 4,
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "up to 4 distinct willing living creatures within range",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "verbal, somatic",
+      "manifestation": "overt",
+      "resolution": "automatic",
+      "effect": "Restore max(0,2d6+SPI) HP per target and apply Mend stabilization to each.",
+      "spi_scaling": "SPI once per target",
+      "limitations": "No structural reconstruction beyond Mend; no vitality-cap restoration.",
+      "refined": "Range 25 m.",
+      "mastered": "Maximum targets 6.",
+      "id": "radiance.dawn_chorus",
+      "current": "Radiance",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Sever Malediction",
+      "tier": 4,
+      "rarity": "rare",
+      "casting_time": "ritual 30 min",
+      "range_m": 0,
+      "target": "one willing creature or one object touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "verbal, somatic, appropriate focus",
+      "manifestation": "apparent",
+      "resolution": "opposed_magic",
+      "effect": "Attempt to permanently remove one identified ongoing spiritual curse or possession of Tier IV or lower using anti-magic opposition.",
+      "spi_scaling": "fixed",
+      "limitations": "Not generic enchantment removal or a cure for nonmagical conditions; legendary curses need appropriate specialized techniques; D05.",
+      "refined": "Ritual 15 min.",
+      "mastered": "+2 to opposition check.",
+      "id": "radiance.sever_malediction",
+      "current": "Radiance",
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Regenerate",
+      "tier": 5,
+      "rarity": "legendary",
+      "casting_time": "ritual 4 h",
+      "range_m": 0,
+      "target": "one willing living creature touched",
+      "duration": "instantaneous",
+      "concentration": false,
+      "requirements": "verbal, somatic, restorative ritual focus",
+      "manifestation": "spectacular",
+      "resolution": "automatic",
+      "effect": "Reconstruct one identified missing limb, organ or extensively destroyed anatomical structure in a living patient; restore max(0,8d6+SPI) HP.",
+      "spi_scaling": "healing + SPI once",
+      "limitations": "True death irreversible. No restoration of sacrificed vitality. One defined anatomical region per ritual; no creation of a separate creature.",
+      "refined": "Ritual 2 h.",
+      "mastered": "Can restore two closely related anatomical structures in one region.",
+      "id": "radiance.regenerate",
+      "current": "Radiance",
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Hallowed Refuge",
+      "tier": 5,
+      "rarity": "legendary",
+      "casting_time": "ritual 8 h",
+      "range_m": 0,
+      "target": "bounded stationary sanctuary radius max(1,20+SPI) m",
+      "duration": "7 days",
+      "concentration": false,
+      "requirements": "verbal, somatic, ritual focus, consecrated boundary",
+      "manifestation": "spectacular",
+      "resolution": "automatic",
+      "effect": "Create a sanctuary whose willing occupants receive +3 on resistance against supernatural fear, curses and possession; hostile spiritual presences attempting entry face appropriate magical opposition.",
+      "spi_scaling": "radius + SPI",
+      "limitations": "No invulnerability or physical barrier; does not cure injuries, restore mana, remove existing curses or prevent mundane attacks. D05.",
+      "refined": "Ritual 4 h.",
+      "mastered": "Duration 30 days.",
+      "id": "radiance.hallowed_refuge",
+      "current": "Radiance",
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Radiance"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    }
+  ]
+}

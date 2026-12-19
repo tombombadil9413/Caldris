@@ -1,0 +1,1221 @@
+{
+  "status": "DM-only authoring draft; schema and combat balance pending Codex implementation and rule decisions.",
+  "catalogue": "Umbra core",
+  "schema_note": "Interim authoring schema; map to Codex approved schema once available. Textual effects require mechanical encoding and tests.",
+  "resolution_notes": {
+    "automatic": "Known eligible spell executes with resource payment; no universal casting check.",
+    "hostile": "Proposed single spell attack vs target magical resistance; non-damage effect on hit.",
+    "hostile_area": "Proposed same hostile resolution separately for each eligible target, once on first exposure per cast.",
+    "illusion": "Creation automatic; an observer with meaningful grounds to investigate may make an opposed INT + Investigation check against caster INT + Umbra proficiency + applicable affinity and modifiers. Discovery is observer-specific and does not dispel illusion. Avoid repeat rolls without changed evidence. This is a catalogue proposal pending D01/D05."
+  },
+  "general_limits": [
+    "Umbra manipulates shadow and visual perception, illusion, concealment and fear; no physical damage, teleportation, actual sound creation, mind reading or memory rewriting in these core entries.",
+    "Refined and Mastered effects are cumulative unless explicitly replaced; this is a proposed catalogue convention.",
+    "No blanket Overcast on fixed effects; listed SPI-scalable dimensions are candidate amplification axes pending D04.",
+    "Unspecified spell-specific material/focus details and implementation edge cases remain for validation.",
+    "All entries use standard tier learning requirements, no additional prerequisites in this draft.",
+    "This draft is independent of Sophia and does not contain campaign secrets."
+  ],
+  "spells": [
+    {
+      "name": "Shade",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "point; 2 m radius",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Dim existing visible light in the area to twilight; does not extinguish sources.",
+      "spi_scaling": "radius + max(0,SPI) m",
+      "limitations": "Does not create total darkness or stop light outside area.",
+      "refined": "Range 25 m.",
+      "mastered": "Duration 30 min.",
+      "id": "umbra.shade",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Veil",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Gain +2 on Stealth checks relying on visual concealment in dim light or shadow.",
+      "spi_scaling": "fixed",
+      "limitations": "Not invisibility; no bonus to sound, tracks or scent.",
+      "refined": "Also applies in ordinary light when partially concealed.",
+      "mastered": "Duration 1 hour.",
+      "id": "umbra.veil",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Disguise Self",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self",
+      "duration": "1 hour",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "illusion",
+      "effect": "Alter apparent face, hair, clothing and superficial appearance.",
+      "spi_scaling": "fixed",
+      "limitations": "No physical change, voice alteration or changes to functional anatomy; touch may expose illusion.",
+      "refined": "May alter apparent height by up to 15 cm.",
+      "mastered": "Duration 8 hours.",
+      "id": "umbra.disguise_self",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "False Image",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "point; visual object within 1 m cube",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "illusion",
+      "effect": "Create a stationary silent visual illusion.",
+      "spi_scaling": "cube side + 0.25×max(0,SPI) m",
+      "limitations": "No physical substance or actual illumination; direct interaction may reveal.",
+      "refined": "Range 30 m.",
+      "mastered": "May include simple repeating visual motion within its bounds.",
+      "id": "umbra.false_image",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Shadow Sight",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self",
+      "duration": "1 hour",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "See in mundane dim light and darkness to 15 m in grayscale.",
+      "spi_scaling": "range + 2×max(0,SPI) m",
+      "limitations": "Does not penetrate solid barriers, fog, magical concealment or invisibility.",
+      "refined": "Perception in darkness retains ordinary visual detail.",
+      "mastered": "Duration 8 hours.",
+      "id": "umbra.shadow_sight",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Dread",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "one aware creature",
+      "duration": "1 round",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "hostile",
+      "effect": "On success, target has disadvantage on its next attack before expiration.",
+      "spi_scaling": "fixed",
+      "limitations": "Fear-immune targets unaffected; no compulsory movement.",
+      "refined": "Range 30 m.",
+      "mastered": "Also imposes disadvantage on the next intimidation resistance check before expiration.",
+      "id": "umbra.dread",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Blur",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self",
+      "duration": "1 min",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "First sight-dependent attack against caster in each round has disadvantage.",
+      "spi_scaling": "fixed",
+      "limitations": "No effect on attacks not relying on visual location.",
+      "refined": "May target willing touched creature instead.",
+      "mastered": "Applies to first two eligible attacks per round.",
+      "id": "umbra.blur",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Shade Mark",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 1,
+      "target": "surface or object",
+      "duration": "24 hours",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Leave a small visual symbol concealed from ordinary sight; caster and named recipients using Shadow Sight can read it.",
+      "spi_scaling": "up to 1+max(0,SPI) named recipients",
+      "limitations": "Cannot transmit remotely or track movement.",
+      "refined": "Duration 7 days.",
+      "mastered": "Mark can hold up to 30 words instead of a symbol.",
+      "id": "umbra.shade_mark",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Mask Presence",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Gain +2 on checks to pass unnoticed among observers who have no specific reason to watch caster.",
+      "spi_scaling": "fixed",
+      "limitations": "Not invisibility, memory alteration or compulsory inattention; no stacking with Veil for the same check.",
+      "refined": "May be used on a willing touched target.",
+      "mastered": "Duration 1 hour.",
+      "id": "umbra.mask_presence",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Afterimage",
+      "rarity": "uncommon",
+      "casting_time": "reaction",
+      "range_m": 0,
+      "target": "self",
+      "duration": "instant",
+      "concentration": false,
+      "requirements": "mental",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "When aware of a sight-dependent incoming attack, impose disadvantage by briefly projecting a misleading image.",
+      "spi_scaling": "fixed",
+      "limitations": "Declare before attack roll; requires available reaction; does not stack disadvantage.",
+      "refined": "May protect willing creature within 3 m instead.",
+      "mastered": "Protection range for another creature becomes 10 m.",
+      "id": "umbra.afterimage",
+      "current": "Umbra",
+      "tier": 1,
+      "min_int": -1,
+      "base_mp": 2,
+      "learning_dc": 10,
+      "learning_hours": 2,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Invisibility",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 1,
+      "target": "self or willing touched creature",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Conceal target and carried equipment from ordinary sight.",
+      "spi_scaling": "fixed",
+      "limitations": "Does not silence, hide tracks or defeat special senses; ends on target attacking or casting hostile magic.",
+      "refined": "Duration 30 min.",
+      "mastered": "Duration 1 hour.",
+      "id": "umbra.invisibility",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Moving Mirage",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "point; 3 m cube",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "apparent",
+      "resolution": "illusion",
+      "effect": "Create and direct a moving visual illusion; reposition within range using an action in combat.",
+      "spi_scaling": "cube side + max(0,SPI) m",
+      "limitations": "Silent, intangible, no direct damage or physical obstruction.",
+      "refined": "Range 50 m.",
+      "mastered": "Reposition with movement instead of action once per round.",
+      "id": "umbra.moving_mirage",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Phantom Pain",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "one creature",
+      "duration": "1 min",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "hostile",
+      "effect": "Induce false pain; target has −2 on physically demanding checks and attack rolls.",
+      "spi_scaling": "fixed",
+      "limitations": "No HP damage or bodily injury; targets incapable of experiencing pain immune.",
+      "refined": "Range 30 m.",
+      "mastered": "Penalty becomes −3.",
+      "id": "umbra.phantom_pain",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Blindfold",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "one sighted creature",
+      "duration": "1 round",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "hostile",
+      "effect": "Suppress ordinary visual perception; target is unable to see during effect.",
+      "spi_scaling": "fixed",
+      "limitations": "Other senses and special nonvisual perception remain functional.",
+      "refined": "Range 30 m.",
+      "mastered": "Duration 2 rounds.",
+      "id": "umbra.blindfold",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Shadow Screen",
+      "rarity": "common",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "point; 4 m wide × 3 m high plane",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Create a visually opaque plane of shadow blocking ordinary sight through it.",
+      "spi_scaling": "width + max(0,SPI) m",
+      "limitations": "Intangible; does not stop attacks, sound or movement.",
+      "refined": "Range 50 m.",
+      "mastered": "May curve screen within same total width.",
+      "id": "umbra.shadow_screen",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Borrowed Eyes",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "one willing sighted creature",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "View through target’s ordinary vision while suspending caster’s own visual input; connection ends if separation exceeds range.",
+      "spi_scaling": "range + 10×max(0,SPI) m",
+      "limitations": "No thoughts, memories, sound or control; target may end link.",
+      "refined": "Caster can alternate between own and borrowed sight freely.",
+      "mastered": "Base range becomes 100 m.",
+      "id": "umbra.borrowed_eyes",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "False Trail",
+      "rarity": "uncommon",
+      "casting_time": "ritual 10 min",
+      "range_m": 5,
+      "target": "up to 20 m route",
+      "duration": "8 hours",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "illusion",
+      "effect": "Create misleading visual footprints and conceal existing visual tracks along chosen route.",
+      "spi_scaling": "route length + 5×max(0,SPI) m",
+      "limitations": "Does not alter real tracks, scent, terrain or physical evidence.",
+      "refined": "Ritual takes 5 min.",
+      "mastered": "Base route length 50 m.",
+      "id": "umbra.false_trail",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Mirror Double",
+      "rarity": "uncommon",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self",
+      "duration": "1 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "apparent",
+      "resolution": "automatic",
+      "effect": "Create one visual duplicate within 2 m of caster. The next sight-dependent attack against caster has disadvantage; duplicate then vanishes.",
+      "spi_scaling": "fixed",
+      "limitations": "Duplicate cannot attack or interact; effect does not stack with Blur for same attack.",
+      "refined": "Duplicate can be up to 5 m away.",
+      "mastered": "Duplicate withstands two eligible attacks before vanishing.",
+      "id": "umbra.mirror_double",
+      "current": "Umbra",
+      "tier": 2,
+      "min_int": 1,
+      "base_mp": 4,
+      "learning_dc": 14,
+      "learning_hours": 6,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Deep Veil",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 1,
+      "target": "self or willing touched creature",
+      "duration": "1 hour",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Conceal target and carried equipment from ordinary sight even while attacking or casting.",
+      "spi_scaling": "fixed",
+      "limitations": "Other senses, tracks, magical detection remain; observers can target suspected position under applicable concealment rules.",
+      "refined": "Duration 2 hours.",
+      "mastered": "May affect one additional willing touched creature; both must remain within 10 m of caster.",
+      "id": "umbra.deep_veil",
+      "current": "Umbra",
+      "tier": 3,
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Dreamweave",
+      "rarity": "rare",
+      "casting_time": "ritual 10 min",
+      "range_m": 1,
+      "target": "one willing sleeping creature",
+      "duration": "up to 1 hour",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Shape visual imagery in target’s dream; dreamer retains agency.",
+      "spi_scaling": "fixed",
+      "limitations": "No reading memories, mind control, actual communication at distance, or guaranteed sleep quality.",
+      "refined": "May include two willing adjacent sleepers in shared visual dream.",
+      "mastered": "Duration 2 hours.",
+      "id": "umbra.dreamweave",
+      "current": "Umbra",
+      "tier": 3,
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Terror Field",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "point; 4 m radius",
+      "duration": "1 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "apparent",
+      "resolution": "hostile_area",
+      "effect": "Affected creatures have disadvantage on attacks while within area; roll once per creature on first exposure per casting.",
+      "spi_scaling": "radius + max(0,SPI) m",
+      "limitations": "Fear-immune creatures unaffected; no compelled flight; leaving area suspends effect.",
+      "refined": "Caster may exclude up to 2 visible creatures at cast.",
+      "mastered": "May exclude up to 1+max(0,SPI) visible creatures instead.",
+      "id": "umbra.terror_field",
+      "current": "Umbra",
+      "tier": 3,
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Unseen Sanctuary",
+      "rarity": "rare",
+      "casting_time": "ritual 30 min",
+      "range_m": 5,
+      "target": "stationary area; 5 m radius",
+      "duration": "8 hours",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "subtle",
+      "resolution": "illusion",
+      "effect": "Conceal visual evidence of occupants and contents behind a plausible static image of empty surroundings.",
+      "spi_scaling": "radius + max(0,SPI) m",
+      "limitations": "Physical entry, sound, scent and interaction can expose it; does not make interior invisible to occupants.",
+      "refined": "Ritual takes 15 min.",
+      "mastered": "Duration 24 hours.",
+      "id": "umbra.unseen_sanctuary",
+      "current": "Umbra",
+      "tier": 3,
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Nightmare Prison",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 15,
+      "target": "one creature",
+      "duration": "1 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "apparent",
+      "resolution": "hostile",
+      "effect": "Trap target’s visual perception in a frightening illusion; target cannot see real surroundings and has disadvantage on attacks. Target can spend action to attempt escape.",
+      "spi_scaling": "fixed",
+      "limitations": "Escape uses SPI + relevant resistance skill opposed by caster INT + Umbra + affinity; no bodily restraint or HP damage; fear-immune targets unaffected.",
+      "refined": "Range 30 m.",
+      "mastered": "Caster may instead create a non-frightening visual prison, which is not blocked by fear immunity but does not impose attack disadvantage beyond inability to see.",
+      "id": "umbra.nightmare_prison",
+      "current": "Umbra",
+      "tier": 3,
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Revelation of Shadows",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 0,
+      "target": "self; 15 m perception radius",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "automatic",
+      "effect": "Perceive visual inconsistencies caused by active concealment and illusion; locate their approximate extent.",
+      "spi_scaling": "radius + 2×max(0,SPI) m",
+      "limitations": "Does not automatically dispel, identify caster, detect all magic or reveal underlying physical appearance.",
+      "refined": "Distinguish visual illusion from concealment.",
+      "mastered": "Ordinary visual concealment magic of Tier I–II becomes transparent to caster; stronger effects require normal investigation.",
+      "id": "umbra.revelation_of_shadows",
+      "current": "Umbra",
+      "tier": 3,
+      "min_int": 3,
+      "base_mp": 7,
+      "learning_dc": 18,
+      "learning_hours": 16,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Hall of Reflections",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "point; 6 m radius",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "apparent",
+      "resolution": "illusion",
+      "effect": "Construct a dynamic visual scene with up to 6 distinct moving figures or objects. Direct scene with an action in combat.",
+      "spi_scaling": "figure count + max(0,SPI)",
+      "limitations": "No physical substance, actual sound, temperature or touch; cannot override known world facts.",
+      "refined": "Range 60 m.",
+      "mastered": "Direct scene with movement instead of action once per round.",
+      "id": "umbra.hall_of_reflections",
+      "current": "Umbra",
+      "tier": 4,
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Eclipse",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 60,
+      "target": "point; 10 m radius",
+      "duration": "10 min",
+      "concentration": false,
+      "requirements": "mental, somatic",
+      "manifestation": "overt",
+      "resolution": "automatic",
+      "effect": "Suppress ordinary visible light in an area, producing magical darkness.",
+      "spi_scaling": "radius + 2×max(0,SPI) m",
+      "limitations": "Does not extinguish heat or fire, block sound, or affect special nonvisual senses; opposing magical light follows anti-magic rules.",
+      "refined": "Caster may designate a clear 2 m radius zone inside effect.",
+      "mastered": "Duration 1 hour.",
+      "id": "umbra.eclipse",
+      "current": "Umbra",
+      "tier": 4,
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Phantom Legion",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 60,
+      "target": "point; 15 m radius",
+      "duration": "10 min",
+      "concentration": true,
+      "requirements": "mental, somatic",
+      "manifestation": "overt",
+      "resolution": "illusion",
+      "effect": "Project up to 20 coordinated visual figures that can move within the area and mimic formation changes.",
+      "spi_scaling": "figure count + 5×max(0,SPI)",
+      "limitations": "No attacks, collision, sound or actual force. Cannot simulate physical consequences.",
+      "refined": "Base radius 25 m.",
+      "mastered": "Duration 30 min.",
+      "id": "umbra.phantom_legion",
+      "current": "Umbra",
+      "tier": 4,
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Misdirection",
+      "rarity": "rare",
+      "casting_time": "action",
+      "range_m": 30,
+      "target": "one creature",
+      "duration": "1 min",
+      "concentration": true,
+      "requirements": "mental",
+      "manifestation": "subtle",
+      "resolution": "hostile",
+      "effect": "Distort visual spatial judgment; target has disadvantage on sight-dependent attacks, navigation and attempts to locate creatures.",
+      "spi_scaling": "fixed",
+      "limitations": "Cannot dictate thoughts, movement or decisions. Target can spend action to attempt escape using SPI + applicable resistance skill opposed by caster INT + Umbra + affinity.",
+      "refined": "Range 60 m.",
+      "mastered": "May target a second creature within range; resolve separately.",
+      "id": "umbra.misdirection",
+      "current": "Umbra",
+      "tier": 4,
+      "min_int": 5,
+      "base_mp": 11,
+      "learning_dc": 22,
+      "learning_hours": 40,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "sustained"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "City of Phantoms",
+      "rarity": "legendary",
+      "casting_time": "ritual 4 hours",
+      "range_m": 10,
+      "target": "stationary area; 50 m radius",
+      "duration": "24 hours",
+      "concentration": false,
+      "requirements": "mental, somatic, focus",
+      "manifestation": "spectacular",
+      "resolution": "illusion",
+      "effect": "Establish an extensive visual overlay of buildings, streets, crowds and scripted movement patterns.",
+      "spi_scaling": "radius + 10×max(0,SPI) m",
+      "limitations": "No matter, actual sound or physical occupancy; observation and interaction can reveal discrepancies; no autonomous intelligent agents.",
+      "refined": "Ritual takes 2 hours.",
+      "mastered": "Duration 72 hours.",
+      "id": "umbra.city_of_phantoms",
+      "current": "Umbra",
+      "tier": 5,
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    },
+    {
+      "name": "Night Without Stars",
+      "rarity": "legendary",
+      "casting_time": "ritual 1 hour",
+      "range_m": 30,
+      "target": "stationary area; 100 m radius",
+      "duration": "8 hours",
+      "concentration": false,
+      "requirements": "mental, somatic, focus",
+      "manifestation": "spectacular",
+      "resolution": "automatic",
+      "effect": "Envelop region in magical darkness that blocks ordinary visual perception and ordinary darkvision.",
+      "spi_scaling": "radius + 20×max(0,SPI) m",
+      "limitations": "No suppression of heat, sound, nonvisual senses or independent magic; anti-magic and compatible higher magical sight may overcome effect.",
+      "refined": "May designate up to 5 separate 3 m clear zones.",
+      "mastered": "Duration 24 hours.",
+      "id": "umbra.night_without_stars",
+      "current": "Umbra",
+      "tier": 5,
+      "min_int": 7,
+      "base_mp": 16,
+      "learning_dc": 26,
+      "learning_hours": 100,
+      "prerequisites": [],
+      "mastery_thresholds": [
+        0,
+        20,
+        60
+      ],
+      "channeling_mp": 0,
+      "revision": 1,
+      "currents": [
+        "Umbra"
+      ],
+      "tags": [
+        "core",
+        "standard"
+      ],
+      "visibility": "dm_only"
+    }
+  ]
+}

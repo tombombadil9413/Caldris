@@ -26,3 +26,9 @@ Read-only commands include sheet, cast-quote, concentration, draft-view, creator
 Production catalogue data and narrative prompts never execute as Python or SQL. The mechanical program uses a closed set of typed operations with bounded dice and explicit specialization. An authored record without an executable mapping is a valid staging record. A cast against such an entry fails before payment. M3-REVIEW.md and dm/EFFECT-CONTRACT.md describe the interface and limitations. Source-only tools, tests and the raw archive reside in the development kit. Portable checkpoints store all imported records in state.sqlite and include the runtime.
 
 Run `python3 -m unittest discover -s tests -v`, `python3 benchmark_combat.py` and `python3 benchmark.py` to reproduce the regression and timing workloads.
+
+## Shared development
+
+The milestone tags are m0-audit, m1-foundation, m2-characters and m3-review. They reconstruct the milestones from the verified handoff archives. The checkpoint directory includes the corresponding staging saves. Commits after m3-review continue M3 development.
+
+Use topic branches and pull requests for proposed engine changes, independent reviews, authored catalogues, and design amendments. Reference the relevant decision IDs and include executable evidence for mechanical changes. The player approves material rule changes and campaign activation. See spec/ for the master design and catalogues/ for editable authoring sources. The development issue backlog is in review/ISSUE-BACKLOG.md.

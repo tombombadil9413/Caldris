@@ -1,0 +1,93 @@
+{
+  "status": "STRUCTURAL PASS ONLY; not mechanically executed, simulated, or validated against Codex final schema",
+  "counts": {
+    "core": 240,
+    "hybrid": 40,
+    "minor": 40,
+    "total": 320,
+    "by_current": {
+      "Umbra": 30,
+      "Radiance": 30,
+      "Flame": 30,
+      "Frost": 30,
+      "Stone": 30,
+      "Storm": 30,
+      "Verdance": 30,
+      "Arcane": 30
+    }
+  },
+  "checks": [
+    {
+      "check": "Exactly 30 core entries for each of eight currents",
+      "passed": true
+    },
+    {
+      "check": "Core tier distribution 10/8/6/4/2 per current",
+      "passed": true
+    },
+    {
+      "check": "Exactly 40 hybrid and 40 minor entries",
+      "passed": true
+    },
+    {
+      "check": "Total 320 records",
+      "passed": true
+    },
+    {
+      "check": "Unique stable IDs",
+      "passed": true
+    },
+    {
+      "check": "Unique display names ignoring case",
+      "passed": true
+    },
+    {
+      "check": "All required authoring fields exist and effect texts nonempty",
+      "passed": true
+    },
+    {
+      "check": "Only approved currents; hybrid entries contain distinct multiple currents",
+      "passed": true
+    },
+    {
+      "check": "INT gates and learning defaults",
+      "passed": true
+    },
+    {
+      "check": "Mana costs nonnegative; minor free and paid positive",
+      "passed": true
+    },
+    {
+      "check": "Mastery thresholds 0/20/60",
+      "passed": true
+    },
+    {
+      "check": "Prerequisites refer to existing IDs",
+      "passed": true
+    },
+    {
+      "check": "Player visibility DM-only on all records",
+      "passed": true
+    },
+    {
+      "check": "All 28 unordered two-current pairings represented",
+      "passed": true
+    },
+    {
+      "check": "Five minor techniques per current",
+      "passed": true
+    }
+  ],
+  "remaining": [
+    "D01 hostile resolution and degrees",
+    "D02 injury/healing limits",
+    "D03 resource accounting",
+    "D04 Overcast and modifier ordering",
+    "D05 anti-magic/concentration resolution",
+    "D06 hybrid advancement/learning",
+    "D08 mixed damage and armor interactions",
+    "D17 executable effect schema and build tests",
+    "Provisional ritual components, exact geometry, trigger timings, and spell-specific edge cases require translation and review.",
+    "Existing Umbra and Radiance source drafts preserved; common metadata normalized in package."
+  ]
+}
