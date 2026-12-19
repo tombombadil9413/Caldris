@@ -189,7 +189,7 @@ class Accounting(Fixture):
         self.assertEqual(accounts.finances(self.db, "npc", "bank")["balance"], 125)
         self.restore()
         self.tx("answer", actor=None, public=None, id=kernel.state(self.db)["waiting"], choice="review")
-        self.dm("resolve_default", id="secret-rent", resolution="Arrears adjudicated")
+        self.dm("resolve_default", id="secret-rent", disposition="forgive", authority="npc", resolution="Arrears adjudicated")
         self.assertFalse(accounts.finances(self.db, "pc", "workshop")["obligations"])
 
     def test_intervening_deadline_and_automatic_payment_priority(self):
@@ -279,7 +279,7 @@ class Society(Fixture):
         with self.assertRaises((ValueError, sqlite3.IntegrityError)):
             self.batch(self.memory(event="b"), self.change(event="b"))
         self.assertIsNone(social.dm_context(self.db, dict(observer="witness", event="b"))["memory"])
-        self.batch(self.memory(observer="other", certainty="reported", from_observer="witness", from_event="a"))
+        self.batch(self.memory(observer="other", certainty="reported", from_observer="witness", from_event="a", transmission=dict(mode="quotation", opportunity="meeting", source_fact="private conversation")))
         with self.assertRaises(ValueError):
             self.batch(self.memory(event="c", observer="other", certainty="rumored", from_observer="hero", from_event="a"))
         portable.validate(self.db)
@@ -303,7 +303,7 @@ class Society(Fixture):
         self.assertEqual(self.db.execute("SELECT count(*) FROM dice").fetchone()[0], 1)
 
     def test_bounds_and_corruption(self):
-        for change in (dict(delta={"fear":-3}), dict(delta={"trust":7}), dict(delta={"trust":True})):
+        for change in (dict(delta={"fear":-6}), dict(delta={"trust":7}), dict(delta={"trust":True})):
             with self.assertRaises(ValueError):
                 self.batch(self.memory(), self.change(**change))
         self.batch(self.memory(), self.change())
@@ -341,7 +341,7 @@ class Transfer(Fixture):
         destination = self.root/"upgraded"
         step = subprocess.check_output([sys.executable, str(ROOT/"caldris.py"), "--db", str(source),
                                         "migrate-m41", str(destination)], text=True)
-        self.assertEqual(json.loads(step)["schema"], 6)
+        self.assertEqual(json.loads(step)["schema"], 7)
         self.assertEqual(source.read_bytes(), original)
         self.db = kernel.connect(destination)
         self.addCleanup(self.db.close)

@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=6):
+def connect(path,version_required=7):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -35,6 +35,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/m4-schema.sql").read_text())
         db.executescript((ROOT/"engine/settlement-schema.sql").read_text())
         db.executescript((ROOT/"engine/m5-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m6-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -72,7 +73,10 @@ def advance(db,duration,*,round_transition=False):
             break
         from . import accounts, encounter, professions, overload
         key = event["id"]
-        if key.startswith(overload.PREFIX):
+        if key.startswith("world/"):
+            from . import stories
+            stories.due(db,key)
+        elif key.startswith(overload.PREFIX):
             if overload.on_due(db, key):
                 end = event["due"]
         elif key.startswith(accounts.PREFIX):
@@ -116,10 +120,16 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         require(not db.execute("select 1 from battle where singleton=1 and boundary_pending=1").fetchone(),"finish interrupted round first")
     if op in adjudication.DOWNTIME:
         require(not db.execute("select active from encounter_guard").fetchone()[0],"downtime unavailable during encounter")
+    if a.get("actor") and op in ("work_project","rest","train","study_spell","practice_spell","research","activity"):
+        require(not db.execute("SELECT 1 FROM journey WHERE actor=?", (a["actor"],)).fetchone(), "travelling actor")
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
     from . import accounts, commerce, social, overload
+    from . import stories
+    if op in stories.ACTIONS:
+        require(dm,"world adjudication required")
+        return stories.dispatch(db,a,aid,slot)
     if op in social.DM_ACTIONS:
         require(dm, "DM adjudication required")
         return social.dispatch(db, a, aid, slot, rev, rng)
@@ -142,7 +152,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in ("character_check","check","dice") and "roll_visibility" in a:
         a=dict(a);visibility=a.pop("roll_visibility")
     if op=="character_check":
-        a=characters.check_terms(db,a)
+        a=characters.check_terms(db,a,dm)
         op="check"
     if op in ("check","dice"):
         if op=="check":
@@ -169,7 +179,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         return {"recorded":True}
     if op=="schedule":
         fields(a,("op","id","due","notice","decision","public"))
-        require(not a["id"].startswith((professions.QUEUE_PREFIX, accounts.PREFIX, overload.PREFIX)),"reserved scheduler identifier")
+        require(not a["id"].startswith((professions.QUEUE_PREFIX, accounts.PREFIX, overload.PREFIX, stories.PREFIX)),"reserved scheduler identifier")
         require(not a["decision"] or a["public"],"a player decision needs a player-facing prompt")
         db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,?,?)",
                    (label(a["id"]),integer(a["due"],state(db)["seconds"]),label(a["notice"]),boolean(a["decision"]),boolean(a["public"])))
@@ -194,8 +204,8 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, social
-    return accounts.DM_ACTIONS | social.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item"}
+    from . import accounts, social, stories
+    return stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item"}
 
 
 def transact(db,q,rng=None,*,dm=False):
@@ -204,7 +214,7 @@ def transact(db,q,rng=None,*,dm=False):
     expected=integer(q["expected_revision"])
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
-    require(dm or all(a.get("op") not in dm_actions() for a in actions),"DM adjudication required")
+    require(dm or all(a.get("op") not in dm_actions() and not (a.get("op")=="character_check" and "context" in a) for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")
     try:
@@ -217,7 +227,7 @@ def transact(db,q,rng=None,*,dm=False):
             require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
             require(expected==s["revision"],"stale revision")
             require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
-            require(all(a["op"] not in ("advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

@@ -95,3 +95,22 @@ def audit(db):
         if limit:
             label(row["authority"])
     require(not any(any(pair) for pair in expected.values()), "unreserved exposure")
+
+
+def position(db, kind, party, cash):
+    debt, _, limit = totals(db, kind, party)
+    return cash, debt, max(0, debt - (cash + limit) * SCALE)
+
+
+def guard(db, before, cash, *, settlement=False):
+    """Compare exact shortfalls, including changes too small to change rounded reserves."""
+    for (kind, key), (start, payable, deficit) in before.items():
+        end, debt, gap = position(db, kind, key, cash(kind, key))
+        require(end >= 0, "negative cash")
+        if not deficit:
+            require(not gap, "insufficient cash after reserving liabilities")
+        elif (end, debt) != (start, payable):
+            # A bilateral settlement may use reserved coins to discharge the same debt.
+            require(debt <= payable and (end >= start or settlement and debt < payable)
+                    and (gap < deficit or settlement and gap == deficit and debt < payable),
+                    "legacy shortfall must improve without new borrowing")

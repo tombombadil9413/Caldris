@@ -9,7 +9,7 @@ PROPERTY = {"residential", "commercial", "industrial", "agricultural", "undevelo
 EXPENSES = {"materials", "wages", "rent", "overhead", "taxes", "fees", "dues", "tolls", "permits", "interest"}
 CAPITAL = {"investment", "withdrawal", "transfer", "principal", "property", "escrow"}
 CATEGORIES = EXPENSES | CAPITAL | {"sale", "service"}
-DM_ACTIONS = {"authorize_credit", "close_account", "open_account", "assign_manager", "book_transfer", "contract", "resolve_default",
+DM_ACTIONS = {"final_settlement", "authorize_credit", "close_account", "open_account", "assign_manager", "book_transfer", "contract", "resolve_default",
               "register_property", "transfer_title", "lease_property", "end_lease"}
 
 
@@ -44,7 +44,7 @@ def authority(db, key, actor):
     return row
 
 
-def post(db, payer, payee, debit, credit, amount, category, source, periods=1):
+def post(db, payer, payee, debit, credit, amount, category, source, periods=1, *, settlement=False):
     """Account balances change here. The caller handles physical purse and inventory mutations."""
     money(amount, 1)
     require(category in CATEGORIES and (debit != credit or debit is None and payer != payee), "invalid transfer")
@@ -55,15 +55,27 @@ def post(db, payer, payee, debit, credit, amount, category, source, periods=1):
         require(row["owner"] == owner, "account owner mismatch")
         balance = stored(row["balance"]) + delta
         require(balance >= 0, "insufficient account balance")
-        if delta < 0:
+        if delta < 0 and not settlement:
             require(liabilities.available(db, key, balance, "account") >= 0, "insufficient account reserve")
         db.execute("UPDATE account SET balance=? WHERE id=?", (str(balance), key))
-    db.execute("INSERT INTO posting(at,payer,payee,debit,credit,amount,category,periods,source) VALUES(?,?,?,?,?,?,?,?,?)",
+    leg = db.execute("INSERT INTO posting(at,payer,payee,debit,credit,amount,category,periods,source) VALUES(?,?,?,?,?,?,?,?,?)",
                (kernel.state(db)["seconds"], payer, payee, debit, credit, str(amount), category, periods, source))
+    for side, key in (("debit", debit), ("credit", credit)):
+        if key is not None:
+            accumulate(db, key, side, category, amount)
+    return leg.lastrowid
+
+
+def accumulate(db, key, side, category, amount):
+    args = (key, side, category)
+    row = db.execute("SELECT amount FROM cashflow WHERE book=? AND side=? AND category=?", args).fetchone()
+    total = amount + (stored(row[0]) if row else 0)
+    db.execute("INSERT INTO cashflow VALUES(?,?,?,?) ON CONFLICT(book,side,category) DO UPDATE SET amount=excluded.amount",
+               (*args, str(total)))
 
 
 def transfer(db, debit, credit, amount, category, source, periods=1):
-    post(db, account(db, debit)["owner"], account(db, credit)["owner"],
+    return post(db, account(db, debit)["owner"], account(db, credit)["owner"],
          debit, credit, amount, category, source, periods)
 
 
@@ -224,16 +236,15 @@ def dispatch(db, a):
     elif op == "contract":
         new_contract(db, a)
     elif op == "resolve_default":
-        fields(a, ("op", "id", "resolution"))
-        label(a["resolution"])
-        changed = db.execute("UPDATE obligation SET status='settled' WHERE id=? AND status='default'", (a["id"],))
-        require(changed.rowcount == 1, "no default to adjudicate")
+        resolve(db, a)
+    elif op == "final_settlement":
+        reconcile(db, a)
     else:
         property_action(db, a)
     return {"concealed": True}
 
 
-def finances(db, viewer, key=None):
+def finances(db, viewer, key=None, *, after=None, before=None, limit=20, period=None):
     if key is None:
         amount = characters.load(db, viewer)["copper"]
         accounts = [dict(id=r["id"], kind=r["kind"], balance=stored(r["balance"])) for r in
@@ -244,16 +255,55 @@ def finances(db, viewer, key=None):
     row = account(db, key)
     require(row["owner"] == viewer, "private books")
     income, expenses, capital = {}, {}, {}
-    for side, sign in (("debit", -1), ("credit", 1)):
-        for entry in db.execute(f"SELECT category,amount FROM posting WHERE {side}=?", (key,)):
-            category = entry["category"]
-            amount = stored(entry["amount"])
-            book = capital if category in CAPITAL else income if sign == 1 else expenses
-            book[category] = book.get(category, 0) + (sign * amount if book is capital else amount)
+    integer(limit, 1, 100)
+    if period is None:
+        entries = db.execute("SELECT side,category,amount FROM cashflow WHERE book=?", (key,))
+    else:
+        start, end = period
+        integer(end,integer(start)+1)
+        entries = period_entries(db,key,start,end)
+    for side, category, amount in entries:
+        book = capital if category in CAPITAL else income if side == "credit" else expenses
+        sign = -1 if book is capital and side == "debit" else 1
+        book[category] = book.get(category, 0) + sign * stored(amount)
+    due, ident = after or (0, "")
     dues = [dict(id=r["id"], due=r["due"], amount=stored(r["amount"]), status=r["status"], remaining=r["remaining"])
-            for r in db.execute("SELECT * FROM obligation WHERE debit=? AND status IN ('active','default') ORDER BY due", (key,))]
+            for r in db.execute("SELECT * FROM obligation WHERE debit=? AND status IN ('active','default') "
+                                "AND (due,id)>(?,?) ORDER BY due,id LIMIT ?", (key, integer(due), ident, limit+1))]
+    history = []
+    if before is not None:
+        for side in ("credit", "debit"):
+            history.extend(dict(r, side=side) for r in db.execute(
+                f"SELECT seq,at,amount,category,periods FROM posting WHERE {side}=? AND seq<? ORDER BY seq DESC LIMIT ?",
+                (key, integer(before) or 2**63-1, limit+1)))
+        history.sort(key=lambda r: -r["seq"])
     return dict(balance=stored(row["balance"]), **liabilities.summary(db, key, stored(row["balance"]), "account"), revenue=income, expenses=expenses, capital=capital,
-                net=sum(income.values()) - sum(expenses.values()), obligations=dues)
+                net=sum(income.values()) - sum(expenses.values()), basis="cashflow", period=period, money_owner=row["owner"], stock_owner=row["owner"],
+                obligations=dues[:limit], next_due=[dues[limit-1]["due"],dues[limit-1]["id"]] if len(dues)>limit else None,
+                history=history[:limit], next_before=history[limit-1]["seq"] if len(history)>limit else None)
+
+
+def period_entries(db, key, start, end):
+    """Optional half-open window. The only earlier leg that can span start is the last
+    posting on each side, since scheduled aggregation stops at intervening events."""
+    for side in ("debit","credit"):
+        seen = db.execute(f"SELECT * FROM posting WHERE {side}=? AND at<? ORDER BY at DESC,seq DESC LIMIT 1",
+                          (key,start)).fetchone()
+        rows = db.execute(f"SELECT * FROM posting WHERE {side}=? AND at>=? AND at<? ORDER BY at,seq",
+                          (key,start,end))
+        from itertools import chain
+        for entry in chain([seen] if seen else [], rows):
+            n = entry["periods"]
+            amount = stored(entry["amount"])
+            if n > 1 and not db.execute("SELECT 1 FROM disposition WHERE leg=?", (entry["seq"],)).fetchone():
+                step = db.execute("SELECT interval FROM obligation WHERE id=?", (entry["source"],)).fetchone()[0]
+                first = max(0,(start-entry["at"]+step-1)//step)
+                last = min(n,(end-entry["at"]+step-1)//step)
+                amount = amount//n * max(0,last-first)
+            elif entry["at"] < start:
+                continue
+            if amount:
+                yield side, entry["category"], str(amount)
 
 
 def audit(db):
@@ -310,3 +360,138 @@ def audit(db):
             lease = db.execute("SELECT * FROM obligation WHERE id=?", (row["lease"],)).fetchone()
             require(lease["category"] == "rent" and db.execute("SELECT owner FROM account WHERE id=?", (lease["debit"],)).fetchone()[0] == row["tenant"]
                     and db.execute("SELECT owner FROM account WHERE id=?", (lease["credit"],)).fetchone()[0] == row["owner"] != row["tenant"], "invalid rent")
+
+def preview_settlement(db, customer, kind, counterparty, method="nearest"):
+    """Signed from the customer's perspective. Ties go away from zero."""
+    identifier(customer)
+    identifier(counterparty)
+    require(method in ("nearest", "forgive"), "unknown settlement method")
+    if kind == "actor":
+        low, high = sorted((customer, counterparty))
+        row = db.execute("SELECT microcopper,fraction FROM settlement_remainder WHERE low_id=? AND high_id=?",
+                         (low, high)).fetchone()
+        value = (row[0]*liabilities.FACTOR + row[1]) * (1 if customer == low else -1) if row else 0
+    else:
+        require(kind == "account", "unknown counterparty")
+        account(db, counterparty)
+        row = db.execute("SELECT residual FROM account_carry WHERE account=? AND customer=?",
+                         (counterparty, customer)).fetchone()
+        value = row[0] if row else 0
+    require(value, "no outstanding balance")
+    coins = 0 if method == "forgive" else (1 if value > 0 else -1) * int(2*abs(value) >= liabilities.SCALE)
+    return dict(customer=customer, kind=kind, counterparty=counterparty, method=method,
+                residual=value, coins=coins, adjustment=coins*liabilities.SCALE-value,
+                outstanding_copper=("-" if value < 0 else "") + liabilities.decimal_copper(abs(value)))
+
+
+def reconcile(db, a):
+    fields(a, ("op", "preview", "customer_consent", "counterparty_consent", "agreement"))
+    require(a["customer_consent"] is True and a["counterparty_consent"] is True, "bilateral agreement required")
+    q = a["preview"]
+    first, kind, second = q["customer"], q["kind"], q["counterparty"]
+    plan = preview_settlement(db, first, kind, second, q["method"])
+    require(kernel.encode(plan) == kernel.encode(q), "stale settlement terms")
+    business = kind == "account"
+    other = account(db, second)["owner"] if business else second
+    wallets = {key: characters.load(db, key) for key in {first, other}}
+    def cash_at(k, party):
+        return int(account(db, party)["balance"]) if k == "account" else wallets[party]["copper"]
+    before = {(k, key): liabilities.position(db, k, key, cash_at(k, key))
+              for k, key in (("actor", first), (kind, second))}
+    liabilities.update_pair(db, first, second, q["residual"], 0, business)
+    if business:
+        db.execute("UPDATE account_carry SET residual=0 WHERE account=? AND customer=?", (second, first))
+    else:
+        db.execute("UPDATE settlement_remainder SET microcopper=0,fraction=0 WHERE low_id=? AND high_id=?",
+                   sorted((first, second)))
+    coins = q["coins"]
+    leg = None
+    if coins:
+        wallets[first]["copper"] -= coins
+        if not business:
+            wallets[other]["copper"] += coins
+        book = second if business else None
+        args = (first, other, None, book) if coins > 0 else (other, first, book, None)
+        leg = post(db, *args, abs(coins), "sale", "final settlement", settlement=True)
+    liabilities.guard(db, before, cash_at, settlement=True)
+    for key, sheet in wallets.items():
+        encounter.save(db, key, sheet)
+    db.execute("INSERT INTO reconciliation VALUES(NULL,?,?,?,?,?,?,?,?,?)",
+               (kernel.state(db)["seconds"], first, kind, second, q["residual"], coins, q["adjustment"],
+                label(a["agreement"]), leg))
+
+
+def resolve(db, a):
+    fields(a, ("op", "id", "disposition", "authority", "resolution"), ("periods", "replacement"))
+    row = db.execute("SELECT * FROM obligation WHERE id=? AND status='default'", (identifier(a["id"]),)).fetchone()
+    require(row, "no default to adjudicate")
+    prior = left = row["remaining"]
+    now = kernel.state(db)["seconds"]
+    kind = a["disposition"]
+    authority_id = identifier(a["authority"])
+    replacement = leg = None
+    due = row["due"]
+    status, event = "settled", None
+    require(("periods" in a) == (kind == "payment") and ("replacement" in a) == (kind == "renegotiate"),
+            "incorrect disposition terms")
+    if kind == "payment":
+        authority(db, row["debit"], authority_id)
+        step = row["interval"]
+        overdue = min(left, 1 + (now - due)//step) if step else 1
+        count = integer(a["periods"], 1, overdue)
+        leg = transfer(db, row["debit"], row["credit"], stored(row["amount"])*count, row["category"], a["id"], count)
+        left -= count
+        due += (count if left else count-1)*step
+        status = "paid" if not left else "default" if due <= now else "active"
+        if status == "active":
+            event = schedule(db, a["id"], due)
+    elif kind in ("forgive", "renegotiate"):
+        authority(db, row["credit"], authority_id)
+        if kind == "renegotiate":
+            terms = a["replacement"]
+            require(terms["op"] == "contract" and all(terms[k] == row[k] for k in ("debit","credit")),
+                    "replacement parties mismatch")
+            new_contract(db, terms)
+            replacement = terms["id"]
+            if db.execute("SELECT 1 FROM property WHERE lease=?", (a["id"],)).fetchone():
+                require(terms["category"] == "rent", "replacement rent required")
+                db.execute("UPDATE property SET lease=? WHERE lease=?", (replacement, a["id"]))
+    else:
+        require(kind == "enforced_discharge", "explicit default disposition required")
+    db.execute("UPDATE obligation SET remaining=?,due=?,status=?,event=? WHERE id=?", (left,due,status,event,a["id"]))
+    db.execute("INSERT INTO disposition VALUES(NULL,?,?,?,?,?,?,?,?,?)",
+               (a["id"], now, prior, left, kind, authority_id, label(a["resolution"]), replacement, leg))
+
+
+def audit_projections(db):
+    expected = {}
+    for entry in db.execute("SELECT debit,credit,category,amount FROM posting"):
+        for side in ("debit", "credit"):
+            if entry[side] is not None:
+                key = entry[side], side, entry["category"]
+                expected[key] = expected.get(key, 0) + stored(entry["amount"])
+    require({tuple(r[:3]): stored(r[3]) for r in db.execute("SELECT * FROM cashflow")} == expected,
+            "cashflow projection mismatch")
+    for row in db.execute("SELECT * FROM reconciliation"):
+        value, coins = row["residual"], row["coins"]
+        label(row["agreement"])
+        require(0 < abs(value) <= liabilities.SCALE//2 and row["adjustment"] == coins*liabilities.SCALE-value
+                and (not coins or coins*liabilities.SCALE == 2*value) and bool(coins) == bool(row["leg"]),
+                "unbalanced final settlement")
+        if coins:
+            leg = db.execute("SELECT * FROM posting WHERE seq=?", (row["leg"],)).fetchone()
+            require(leg["source"] == "final settlement" and stored(leg["amount"]) == abs(coins)
+                    and leg["payer" if coins>0 else "payee"] == row["customer"], "wrong settlement posting")
+    for row in db.execute("SELECT * FROM disposition"):
+        label(row["reason"])
+        identifier(row["authority"])
+        kind = row["kind"]
+        require(kind in ("payment","forgive","enforced_discharge","renegotiate")
+                and (kind == "renegotiate") == bool(row["replacement"])
+                and (kind == "payment") == bool(row["leg"]), "invalid default outcome")
+        if row["leg"]:
+            leg = db.execute("SELECT * FROM posting WHERE seq=?", (row["leg"],)).fetchone()
+            require(leg["source"] == row["contract"] and leg["periods"] == row["prior"] - row["unpaid"],
+                    "missing arrears payment")
+        else:
+            require(row["prior"] == row["unpaid"], "unpaid periods lost")

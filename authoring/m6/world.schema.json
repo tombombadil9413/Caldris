@@ -1,0 +1,1859 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "enum": [
+        "caldris.m6.1"
+      ]
+    },
+    "world": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "reviewed"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "authorship": {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "notes": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            }
+          },
+          "required": [
+            "by",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "critical": {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "notes": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            }
+          },
+          "required": [
+            "by",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "authorship",
+        "critical"
+      ],
+      "additionalProperties": false
+    },
+    "concept": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "tone": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "technology": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "magic": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "contemporary": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "overview": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "clock": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+      "x-target": "calendar"
+    },
+    "calendar": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "epoch_year": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "day_seconds": {
+            "type": "integer",
+            "minimum": 86400,
+            "maximum": 86400
+          },
+          "months": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "season": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                }
+              },
+              "required": [
+                "name",
+                "days",
+                "season"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "festivals": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "month": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "name",
+                "month",
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "epoch_year",
+          "day_seconds",
+          "months",
+          "festivals"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "layer": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "km"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "axes": {
+            "type": "string",
+            "enum": [
+              "east-north",
+              "east-south"
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "unit",
+          "origin",
+          "axes"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "region": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "layer": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "layer"
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "region"
+          },
+          "geography": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "climate": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "resources": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "boundary": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 10000,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "uniqueItems": false
+            },
+            "uniqueItems": true
+          },
+          "danger": {
+            "type": "string",
+            "enum": [
+              "secure",
+              "ordinary",
+              "dangerous",
+              "hostile",
+              "extreme",
+              "legendary"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "layer",
+          "geography",
+          "climate",
+          "resources",
+          "boundary",
+          "danger"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "place": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "region": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "region"
+          },
+          "layer": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "layer"
+          },
+          "point": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "uniqueItems": false
+          },
+          "terrain": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "description": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "features": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "resources": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "region",
+          "layer",
+          "point",
+          "terrain",
+          "description",
+          "features",
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "route": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          },
+          "destination": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "forward",
+              "both"
+            ]
+          },
+          "distance_m": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "terrain": {
+            "type": "string",
+            "enum": [
+              "road",
+              "open",
+              "forest",
+              "hills",
+              "swamp",
+              "mountains"
+            ]
+          },
+          "modes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "enum": [
+                "walk",
+                "forced",
+                "horse",
+                "remount",
+                "wagon",
+                "river",
+                "sail"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "geometry": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10000,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": -1000000000,
+                "maximum": 1000000000
+              },
+              "uniqueItems": false
+            },
+            "uniqueItems": true
+          },
+          "conditions": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "origin",
+          "destination",
+          "direction",
+          "distance_m",
+          "terrain",
+          "modes",
+          "conditions"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "culture": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "regions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "region"
+            },
+            "uniqueItems": true
+          },
+          "customs": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "ancestries": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+            },
+            "uniqueItems": true
+          },
+          "social_order": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "tensions": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "regions",
+          "customs",
+          "languages",
+          "ancestries",
+          "social_order",
+          "tensions"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "religion": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "cultures": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "culture"
+            },
+            "uniqueItems": true
+          },
+          "beliefs": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "institutions": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "practices": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "cultures",
+          "beliefs",
+          "institutions",
+          "practices"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "state": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "seat": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          },
+          "territory": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "region"
+            },
+            "uniqueItems": true
+          },
+          "cultures": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "culture"
+            },
+            "uniqueItems": true
+          },
+          "government": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "law": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "politics": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "economy": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "diplomacy": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "seat",
+          "territory",
+          "cultures",
+          "government",
+          "law",
+          "politics",
+          "economy",
+          "diplomacy"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "era": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "start": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "history": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "start",
+          "end",
+          "history"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "history": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "year": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "era": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "era"
+          },
+          "participants": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "*"
+            },
+            "uniqueItems": true
+          },
+          "causes": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "event": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "consequences": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "known_accounts": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "year",
+          "era",
+          "participants",
+          "causes",
+          "event",
+          "consequences",
+          "known_accounts"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "trade": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "routes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "route"
+            },
+            "uniqueItems": true
+          },
+          "goods": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "constraints": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "routes",
+          "goods",
+          "constraints"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "faction": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "seat": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          },
+          "leadership": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "territory": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "region"
+            },
+            "uniqueItems": true
+          },
+          "resources": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "entry": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "objectives": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "divisions": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "values": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "policies": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "allies": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "faction"
+            },
+            "uniqueItems": true
+          },
+          "rivals": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "faction"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "seat",
+          "leadership",
+          "territory",
+          "resources",
+          "entry",
+          "objectives",
+          "divisions",
+          "values",
+          "policies",
+          "allies",
+          "rivals"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "npc": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "home": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          },
+          "ancestry": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "occupation": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "background": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "personality": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "voice": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "motivations": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "values": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "capabilities": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "routine": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "secrets": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "boundaries": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "preferences": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "commitments": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "factions": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "faction"
+            },
+            "uniqueItems": true
+          },
+          "relationships": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "x-target": "npc"
+                },
+                "basis": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                }
+              },
+              "required": [
+                "subject",
+                "basis"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "knowledge": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "fact": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "certainty": {
+                  "type": "string",
+                  "enum": [
+                    "firsthand",
+                    "reported",
+                    "rumored",
+                    "inferred",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "fact",
+                "source",
+                "certainty"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "home",
+          "ancestry",
+          "age",
+          "occupation",
+          "background",
+          "personality",
+          "voice",
+          "motivations",
+          "values",
+          "capabilities",
+          "routine",
+          "secrets",
+          "boundaries",
+          "preferences",
+          "commitments",
+          "factions",
+          "relationships",
+          "knowledge"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "quest": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "tranche": {
+            "type": "string",
+            "enum": [
+              "world",
+              "character",
+              "adaptive"
+            ]
+          },
+          "driver": {
+            "type": "string",
+            "enum": [
+              "world",
+              "character",
+              "emergent"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "premise": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "history": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "truth": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "themes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "stakes": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "cast": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "npc": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "x-target": "npc"
+                },
+                "motive": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "limits": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                }
+              },
+              "required": [
+                "npc",
+                "motive",
+                "limits"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "secrets": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "clues": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+                },
+                "revelation": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "condition": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "x-target": "*"
+                }
+              },
+              "required": [
+                "id",
+                "revelation",
+                "condition",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "developments": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+                },
+                "condition": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "event": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "consequences": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                }
+              },
+              "required": [
+                "id",
+                "condition",
+                "event",
+                "consequences"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "activation": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "alternatives": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "rewards": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "endings": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "completed",
+                    "partial",
+                    "alternative",
+                    "failed",
+                    "abandoned",
+                    "expired",
+                    "superseded"
+                  ]
+                },
+                "condition": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                },
+                "consequences": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 8000
+                }
+              },
+              "required": [
+                "id",
+                "outcome",
+                "condition",
+                "consequences"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "deadline": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fixed",
+                  "flexible",
+                  "conditional",
+                  "immediate"
+                ]
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "condition": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 8000
+              },
+              "ending": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "dependencies": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "quest": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "x-target": "quest"
+                },
+                "ending": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+                }
+              },
+              "required": [
+                "quest",
+                "ending"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "links": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "quest"
+            },
+            "uniqueItems": true
+          },
+          "locations": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10000,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "place"
+            },
+            "uniqueItems": true
+          },
+          "checkpoint": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "authorship": {
+                "type": "object",
+                "properties": {
+                  "by": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 8000
+                  },
+                  "notes": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 8000
+                  }
+                },
+                "required": [
+                  "by",
+                  "notes"
+                ],
+                "additionalProperties": false
+              },
+              "critical": {
+                "type": "object",
+                "properties": {
+                  "by": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 8000
+                  },
+                  "notes": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 8000
+                  }
+                },
+                "required": [
+                  "by",
+                  "notes"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "authorship",
+              "critical"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "tier",
+          "tranche",
+          "driver",
+          "category",
+          "premise",
+          "history",
+          "truth",
+          "themes",
+          "stakes",
+          "cast",
+          "secrets",
+          "clues",
+          "developments",
+          "activation",
+          "alternatives",
+          "rewards",
+          "endings",
+          "deadline",
+          "dependencies",
+          "links",
+          "locations"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    },
+    "milestone": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "*"
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "condition": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "development": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "consequences": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "subject",
+          "at",
+          "condition",
+          "development",
+          "consequences",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "format",
+    "world",
+    "revision",
+    "stage",
+    "synthetic",
+    "concept",
+    "tone",
+    "technology",
+    "magic",
+    "contemporary",
+    "overview",
+    "clock",
+    "calendar",
+    "layer",
+    "region",
+    "place",
+    "route",
+    "culture",
+    "religion",
+    "state",
+    "era",
+    "history",
+    "trade",
+    "faction",
+    "npc",
+    "quest",
+    "milestone"
+  ],
+  "additionalProperties": false
+}

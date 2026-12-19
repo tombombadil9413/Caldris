@@ -8,7 +8,8 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M5.0"
+BUILD="6.0-master-M6.0"
+M5_BUILD="6.0-master-M5.0"
 M41_BUILD="6.0-master-M4.1"
 M4_BUILD="6.0-master-M4.0"
 PREVIOUS_BUILD="6.0-master-M3.1"
@@ -46,6 +47,10 @@ def validate(db):
         commerce.audit(db)
         social.audit(db)
         overload.audit(db)
+        if db.execute("pragma user_version").fetchone()[0] >= 7:
+            accounts.audit_projections(db)
+            from . import world
+            world.audit(db)
     return s
 
 
@@ -59,9 +64,11 @@ def restore(src,destination):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(BUILD,6)),"incompatible version")
+            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(BUILD,7)),"incompatible version")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
             required={"DECISIONS.md","M3-REVIEW.md","state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/encounter.py","engine/spells.py","engine/catalogue_pins.py","engine/perk_review.py","engine/combat-schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
+            if manifest["schema"] >= 7:
+                required.update({"catalogues/m6-pins.json","engine/m6-schema.sql","engine/world.py","engine/atlas.py","engine/stories.py"})
             if manifest["schema"] >= 6:
                 required.update({"engine/accounts.py", "engine/liabilities.py", "engine/overload.py", "engine/bindings.py", "catalogues/reference-prices-v2.json", "engine/social.py", "engine/m5-schema.sql", "M5-REVIEW.md"})
             if manifest["schema"] >= 5: required.update({"CATALOGUE-INTEGRATION.md","engine/quantities.py","engine/catalogue_integration.py","engine/settlement-schema.sql","engine/commerce.py"})
@@ -93,9 +100,9 @@ def export(db,path):
         try: db.backup(snap);snap.row_factory=sqlite3.Row;s=validate(snap)
         finally: snap.close()
         files={p.relative_to(ROOT).as_posix():p.read_bytes() for p in (ROOT/"engine").glob("*.py")}
-        for name in ("README.md","DECISIONS.md","M2-REVIEW.md","caldris.py","engine/schema.sql","engine/character-schema.sql","engine/combat-schema.sql","engine/m4-schema.sql","M3-REVIEW.md","M4-REVIEW.md","engine/settlement-schema.sql","CATALOGUE-INTEGRATION.md","engine/m5-schema.sql","catalogues/reference-prices-v2.json","M5-REVIEW.md"): files[name]=(ROOT/name).read_bytes()
+        for name in ("README.md","DECISIONS.md","M2-REVIEW.md","caldris.py","engine/schema.sql","engine/character-schema.sql","engine/combat-schema.sql","engine/m4-schema.sql","M3-REVIEW.md","M4-REVIEW.md","engine/settlement-schema.sql","CATALOGUE-INTEGRATION.md","engine/m5-schema.sql","catalogues/reference-prices-v2.json","M5-REVIEW.md","catalogues/m6-pins.json","engine/m6-schema.sql"): files[name]=(ROOT/name).read_bytes()
         files.update({"state.sqlite":(temp/"state.sqlite").read_bytes(),"resume.json":encode(s).encode()})
-        manifest={"build":BUILD,"schema":6,"save_uid":s["save_uid"],"revision":s["revision"],"digests":{k:sha(v) for k,v in files.items()}}
+        manifest={"build":BUILD,"schema":7,"save_uid":s["save_uid"],"revision":s["revision"],"digests":{k:sha(v) for k,v in files.items()}}
         with ZipFile(temp/"save.zip","x",ZIP_DEFLATED) as z:
             for k,v in files.items(): z.writestr(k,v)
             z.writestr("manifest.json",encode(manifest))

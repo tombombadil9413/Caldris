@@ -82,7 +82,10 @@ def offer(db, a):
         require(result.rowcount, "unknown offer")
         return {"concealed": True}
     fields(a, ("op", "id", "merchant", "entry", "quality", "side", "channel", "availability", "conditions",
-               "modifier", "limit", "reason"), ("account", "appraisal", "fee_account", "fee"))
+               "modifier", "limit", "reason"), ("account", "appraisal", "fee_account", "fee", "operator"))
+    if "operator" in a:
+        require(a.get("account"), "delegation requires a business")
+        accounts.authority(db, a["account"], a["operator"])
     merchant = c.load(db, a["merchant"])
     fields(a["entry"], ("id", "version"))
     fields(a["limit"], ("count",), ("micros",))
@@ -119,10 +122,11 @@ def market_price(row, record, seller_id, line, lot):
     return base * row["availability"] * row["conditions"] * row["modifier"]
 
 
-def calculate(db, buyer_id, seller_id, lines, customer=None, commit=False):
+def calculate(db, buyer_id, seller_id, lines, customer=None, commit=False, before=None):
     require(buyer_id != seller_id, "distinct counterparties required")
     buyer, seller = c.load(db, buyer_id), c.load(db, seller_id)
-    require(buyer["place"] == seller["place"], "counterparties must be present")
+    require(buyer["place"] == seller["place"] and not db.execute(
+        "SELECT 1 FROM journey WHERE actor IN (?,?)", (buyer_id,seller_id)).fetchone(), "counterparties must be present")
     require(isinstance(lines, list) and 0 < len(lines) <= 64, "invalid invoice")
     if customer is None:
         require(not db.execute("SELECT 1 FROM offer WHERE merchant IN (?,?) LIMIT 1", (buyer_id, seller_id)).fetchone(),
@@ -169,6 +173,11 @@ def calculate(db, buyer_id, seller_id, lines, customer=None, commit=False):
             require(record["kind"] == "material" and lot.get("quality", "standard") == "standard"
                     and not lot.get("enchants") and "condition" not in lot, "standard material required")
             gross += units * integer(record["data"]["price_c"]) * FACTOR
+    if before is not None:
+        for party, sheet in ((buyer_id, buyer), (seller_id, seller)):
+            before["actor", party] = liabilities.position(db, "actor", party, sheet["copper"])
+        for key in {book, *(k for k, _ in fees.values())} - {None}:
+            before["account", key] = liabilities.position(db, "account", key, int(accounts.account(db, key)["balance"]))
     due, micro, fraction = settlement(db, buyer_id, seller_id, gross, book, customer, commit)
     if customer:
         fee_total = sum(amount for _, amount in fees.values())
@@ -176,7 +185,7 @@ def calculate(db, buyer_id, seller_id, lines, customer=None, commit=False):
         quote = dict(settled_copper=due, denominations=accounts.denominations(due), fees_copper=fee_total,
                      customer_pays=max(0, customer_cost), customer_receives=max(0, -customer_cost),
                      exact_copper=liabilities.decimal_copper(gross), buyer=buyer_id, seller=seller_id,
-                     terms=[dict(db.execute("SELECT id,item,revision,price_version,quality,availability,conditions,modifier "
+                     stock_owner=merchant, cash_account=book, terms=[dict(db.execute("SELECT id,item,revision,price_version,quality,availability,conditions,modifier "
                                             "FROM offer WHERE id=?", (key,)).fetchone()) for key in reserved])
     else:
         quote = dict(gross_microcopper=gross // FACTOR, settled_copper=due, remainder_microcopper=micro)
@@ -207,7 +216,8 @@ def purchase(db, a):
     buyer_id = identifier(a["buyer"] if market else a["actor"])
     seller_id = identifier(a["seller"])
     customer = identifier(a["actor"]) if market else None
-    buyer, seller, quote, book = calculate(db, buyer_id, seller_id, a["lines"], customer, True)
+    before = {}
+    buyer, seller, quote, book = calculate(db, buyer_id, seller_id, a["lines"], customer, True, before)
     encounter.living(buyer, True)
     encounter.living(seller, True)
     coins = quote["settled_copper"]
@@ -233,11 +243,10 @@ def purchase(db, a):
         lot = eq.lot(seller, line["lot"])
         units = qty.amount(line)
         eq.transfer_tree(db, seller, buyer, lot, line["new_lot"], units)
-    if book:
-        require(liabilities.available(db, book, int(accounts.account(db, book)["balance"]), "account") >= 0,
-                "insufficient business reserve")
+    wallets = {buyer_id: buyer, seller_id: seller}
+    liabilities.guard(db, before, lambda kind, key: wallets[key]["copper"] if kind == "actor"
+                      else int(accounts.account(db, key)["balance"]))
     for key, actor in ((buyer_id, buyer), (seller_id, seller)):
-        require(liabilities.available(db, key, actor["copper"]) >= 0, "insufficient cash after reserving liabilities")
         actor["carried_g"] = eq.mass(db, actor)
         encounter.save(db, key, actor)
     quote["balance"] = liabilities.summary(db, customer or buyer_id, (seller if customer == seller_id else buyer)["copper"])
