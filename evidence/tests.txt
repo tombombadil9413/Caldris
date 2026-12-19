@@ -1,0 +1,19 @@
+test_approved_formula_previews (test_foundation.Foundation.test_approved_formula_previews) ... ok
+test_authoring_revision_and_map (test_foundation.Foundation.test_authoring_revision_and_map) ... ok
+test_concurrent_retry (test_foundation.Foundation.test_concurrent_retry) ... ok
+test_creation_budget_amendment (test_foundation.Foundation.test_creation_budget_amendment) ... ok
+test_degree_boundaries_and_naturals (test_foundation.Foundation.test_degree_boundaries_and_naturals) ... ok
+test_dice_replay_and_audit (test_foundation.Foundation.test_dice_replay_and_audit) ... ok
+test_due_batches_across_page_boundary (test_foundation.Foundation.test_due_batches_across_page_boundary) ... ok
+test_generic_dice_and_stale_retry (test_foundation.Foundation.test_generic_dice_and_stale_retry) ... ok
+test_manifest_identity_and_unavailable_storage (test_foundation.Foundation.test_manifest_identity_and_unavailable_storage) ... ok
+test_rollback_including_dice (test_foundation.Foundation.test_rollback_including_dice) ... ok
+test_scheduled_skip_and_decision (test_foundation.Foundation.test_scheduled_skip_and_decision) ... ok
+test_scope_cache_and_secrecy (test_foundation.Foundation.test_scope_cache_and_secrecy) ... ok
+test_snapshot_is_portable_and_rejects_corruption (test_foundation.Foundation.test_snapshot_is_portable_and_rejects_corruption) ... ok
+test_staging_guard (test_foundation.Foundation.test_staging_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.675s
+
+OK

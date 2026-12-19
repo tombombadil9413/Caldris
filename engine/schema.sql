@@ -1,0 +1,12 @@
+PRAGMA user_version=1;
+CREATE TABLE state(singleton INTEGER PRIMARY KEY CHECK(singleton=1), mode TEXT NOT NULL CHECK(mode IN ('staging','synthetic')), revision INTEGER NOT NULL, seconds INTEGER NOT NULL, scene TEXT, waiting TEXT, save_uid TEXT NOT NULL);
+CREATE TABLE transaction_log(id TEXT PRIMARY KEY, revision INTEGER UNIQUE NOT NULL, request TEXT NOT NULL, result TEXT NOT NULL);
+CREATE TABLE dice(action TEXT NOT NULL REFERENCES transaction_log(id) DEFERRABLE INITIALLY DEFERRED, slot INTEGER NOT NULL, terms TEXT NOT NULL, result TEXT NOT NULL, PRIMARY KEY(action,slot));
+CREATE TABLE scheduled(id TEXT PRIMARY KEY, due INTEGER NOT NULL, prompt TEXT NOT NULL, decision INTEGER NOT NULL, visible INTEGER NOT NULL, resolved INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX due_queue ON scheduled(due,id) WHERE resolved=0;
+CREATE TABLE observation(id TEXT PRIMARY KEY, scope TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, certainty TEXT NOT NULL, visible INTEGER NOT NULL, rev INTEGER NOT NULL);
+CREATE INDEX observations_by_scope ON observation(scope,rev DESC,id);
+CREATE INDEX public_observations ON observation(scope,rev DESC,id) WHERE visible=1;
+CREATE TABLE scope_version(scope TEXT PRIMARY KEY,rev INTEGER NOT NULL);
+CREATE TABLE content(id TEXT NOT NULL, version INTEGER NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY(id,version));
+CREATE TABLE head(id TEXT PRIMARY KEY, version INTEGER NOT NULL, FOREIGN KEY(id,version) REFERENCES content);

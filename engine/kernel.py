@@ -1,0 +1,168 @@
+"""One synchronous dispatcher. One immediate transaction per batch."""
+import json
+import os
+from pathlib import Path
+import secrets
+import sqlite3
+import uuid
+from .resolution import boolean, check, fields, integer, label, require
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def encode(v):
+    return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+
+
+def connect(path):
+    db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
+    db.row_factory=sqlite3.Row
+    db.execute("pragma foreign_keys=on")
+    version=db.execute("pragma user_version").fetchone()[0]
+    require(version==1 and db.execute("pragma application_id").fetchone()[0]==0x434C4631,"incompatible foundation database")
+    return db
+
+
+def init(path, synthetic=False):
+    path=Path(path)
+    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+    os.close(fd)
+    db=sqlite3.connect(path)
+    try:
+        db.executescript((ROOT/"engine/schema.sql").read_text())
+        db.execute("pragma application_id=1129072177")
+        db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
+        db.commit()
+    finally:
+        db.close()
+
+
+def state(db):
+    return dict(db.execute("select mode,revision,seconds,scene,waiting,save_uid from state where singleton=1").fetchone())
+
+
+def touch(db,scope,rev):
+    db.execute("insert into scope_version values(?,?) on conflict(scope) do update set rev=excluded.rev",(scope,rev))
+
+
+def advance(db,duration):
+    s=state(db)
+    require(s["waiting"] is None,"resolve pending decision first")
+    end=integer(s["seconds"]+integer(duration))
+    fired=[]
+    waiting=None
+    while waiting is None:
+        batch=db.execute("select * from scheduled where resolved=0 and due<=? order by due,id limit 64",(end,)).fetchall()
+        if not batch: break
+        for e in batch:
+            if e["visible"]: fired.append({"id":e["id"],"at":e["due"],"notice":e["prompt"]})
+            if e["decision"]:
+                waiting=e["id"]
+                end=e["due"]
+                break
+            db.execute("update scheduled set resolved=1 where id=?",(e["id"],))
+    db.execute("update state set seconds=?,waiting=?",(end,waiting))
+    return {"seconds":end,"notices":fired,"decision_required":waiting is not None}
+
+
+def act(db,a,aid,slot,rev,rng):
+    op=a["op"]
+    if op in ("check","dice"):
+        if op=="check":
+            result=check(a,rng)
+        else:
+            fields(a,("op","count","sides","flat","reason","public"))
+            count=integer(a["count"],1,100)
+            sides=integer(a["sides"],2,1000)
+            flat=integer(a["flat"],-1000,1000)
+            label(a["reason"]);boolean(a["public"])
+            faces=[rng.randint(1,sides) for _ in range(count)]
+            result={"faces":faces,"sides":sides,"flat":flat,"total":sum(faces)+flat}
+        db.execute("insert into dice values(?,?,?,?)",(aid,slot,encode(a),encode(result)))
+        return result if a["public"] else {"concealed":True}
+    if op=="observe":
+        fields(a,("op","id","scope","body","source","certainty","public"))
+        require(a["certainty"] in ("firsthand","reported","rumored","inferred","unknown"),"invalid knowledge source")
+        scope=label(a["scope"])
+        db.execute("insert into observation values(?,?,?,?,?,?,?)",(label(a["id"]),scope,label(a["body"],800),label(a["source"]),a["certainty"],boolean(a["public"]),rev))
+        touch(db,scope,rev)
+        return {"recorded":True}
+    if op=="schedule":
+        fields(a,("op","id","due","notice","decision","public"))
+        require(not a["decision"] or a["public"],"a player decision needs a player-facing prompt")
+        db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,?,?)",
+                   (label(a["id"]),integer(a["due"],state(db)["seconds"]),label(a["notice"]),boolean(a["decision"]),boolean(a["public"])))
+        return {"scheduled":True}
+    if op=="answer":
+        fields(a,("op","id","choice"))
+        require(state(db)["waiting"]==label(a["id"]),"no matching decision")
+        label(a["choice"])
+        db.execute("update scheduled set resolved=1 where id=?",(a["id"],))
+        db.execute("update state set waiting=null")
+        return {"answered":True}
+    if op=="advance":
+        fields(a,("op","seconds"))
+        return advance(db,a["seconds"])
+    if op=="enter":
+        fields(a,("op","place"))
+        require(db.execute("select 1 from head h join content c using(id,version) where id=? and kind='place'",(label(a["place"]),)).fetchone(),"missing authored place")
+        db.execute("update state set scene=?",(a["place"],))
+        return {"scene":a["place"]}
+    raise ValueError("unknown operation")
+
+
+def transact(db,q,rng=None):
+    fields(q,("id","expected_revision","actions"))
+    aid=label(q["id"])
+    expected=integer(q["expected_revision"])
+    actions=q["actions"]
+    require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
+    payload=encode(q)
+    db.execute("begin immediate")
+    try:
+        old=db.execute("select request,result from transaction_log where id=?",(aid,)).fetchone()
+        if old:
+            require(old["request"]==payload,"conflicting retry")
+            result=json.loads(old["result"])
+        else:
+            s=state(db)
+            require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
+            require(expected==s["revision"],"stale revision")
+            require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
+            require(all(a["op"]!="advance" for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            rev=expected+1
+            rng=rng or secrets.SystemRandom()
+            result={"revision":rev,"outcomes":[act(db,a,aid,i,rev,rng) for i,a in enumerate(actions)]}
+            db.execute("insert into transaction_log values(?,?,?,?)",(aid,rev,payload,encode(result)))
+            db.execute("update state set revision=?",(rev,))
+        db.commit()
+        return result
+    except BaseException:
+        db.rollback()
+        raise
+
+
+def context(db,q):
+    fields(q,("scope",),("cached","after","audience"))
+    scope=label(q["scope"])
+    audience=q.get("audience","player")
+    require(audience in ("player","dm"),"invalid projection")
+    row=db.execute("select rev from scope_version where scope=?",(scope,)).fetchone()
+    version=row[0] if row else 0
+    place=db.execute("select c.body,c.version from head h join content c using(id,version) where id=? and kind='place'",(scope,)).fetchone() if audience=="dm" or state(db)["scene"]==scope else None
+    token=[state(db)["save_uid"],scope,version,audience,place["version"] if place else None]
+    if q.get("cached")==token and "after" not in q:
+        return {"cache":token,"unchanged":True}
+    page=integer(q.get("after",0))
+    clause=" and visible=1" if audience=="player" else ""
+    data=[dict(r) for r in db.execute("select id,body,source,certainty from observation where scope=?"+clause+" order by rev desc,id limit 5 offset ?",(scope,page))]
+    return {"cache":token,"location":json.loads(place["body"])["data"]["public_description"] if place else None,"observations":data[:4],"next":page+4 if len(data)>4 else None}
+
+
+def lookup(db,id,version=None):
+    if version is None:
+        row=db.execute("select body from head join content using(id,version) where id=?",(id,)).fetchone()
+    else:
+        row=db.execute("select body from content where id=? and version=?",(id,version)).fetchone()
+    require(row,"unknown entry")
+    return json.loads(row[0])

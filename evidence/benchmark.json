@@ -1,0 +1,205 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixture_sizes": [
+    {
+      "unrelated_observations": 32,
+      "unrelated_future_events": 32,
+      "prior_history_batches": 10,
+      "metrics": {
+        "skill_check_compute_only": {
+          "n": 120,
+          "median_ms": 0.004,
+          "p95_ms": 0.006,
+          "max_ms": 0.022,
+          "max_result_bytes": 116
+        },
+        "context": {
+          "n": 120,
+          "median_ms": 0.02,
+          "p95_ms": 0.025,
+          "max_ms": 0.053,
+          "max_result_bytes": 217
+        },
+        "cache_hit": {
+          "n": 120,
+          "median_ms": 0.014,
+          "p95_ms": 0.016,
+          "max_ms": 0.018,
+          "max_result_bytes": 88
+        },
+        "check_including_sqlite_commit": {
+          "n": 120,
+          "median_ms": 1.343,
+          "p95_ms": 2.069,
+          "max_ms": 5.137,
+          "max_result_bytes": 146
+        },
+        "six_days": {
+          "n": 60,
+          "median_ms": 1.177,
+          "p95_ms": 2.082,
+          "max_ms": 3.468,
+          "max_result_bytes": 89
+        },
+        "json_packet_encode_decode": {
+          "n": 120,
+          "median_ms": 0.005,
+          "p95_ms": 0.006,
+          "max_ms": 0.057,
+          "max_result_bytes": 217
+        },
+        "cold_cli_context": {
+          "n": 24,
+          "median_ms": 60.659,
+          "p95_ms": 70.706,
+          "max_ms": 93.916,
+          "max_result_bytes": 217
+        },
+        "cold_cli_check": {
+          "n": 24,
+          "median_ms": 62.392,
+          "p95_ms": 78.946,
+          "max_ms": 90.008,
+          "max_result_bytes": 143
+        },
+        "six_days_three_due_notices": {
+          "n": 30,
+          "median_ms": 2.294,
+          "p95_ms": 4.238,
+          "max_ms": 5.732,
+          "max_result_bytes": 280
+        },
+        "export_including_verify": {
+          "n": 1,
+          "median_ms": 18.5,
+          "p95_ms": 18.5,
+          "max_ms": 18.5,
+          "max_result_bytes": 263
+        },
+        "fresh_restore": {
+          "n": 3,
+          "median_ms": 4.476,
+          "p95_ms": 4.637,
+          "max_ms": 4.637,
+          "max_result_bytes": 1047
+        }
+      },
+      "query_plans": {
+        "scheduler": [
+          "SEARCH scheduled USING INDEX due_queue (due<?)"
+        ],
+        "context": [
+          "SEARCH observation USING INDEX public_observations (scope=?)"
+        ]
+      },
+      "unchanged_future_events": 32,
+      "committed_batches": 275,
+      "roundtrips": {
+        "cached_pure_dialogue": 0,
+        "context_only": 1,
+        "context_and_transaction": 2
+      }
+    },
+    {
+      "unrelated_observations": 25000,
+      "unrelated_future_events": 25000,
+      "prior_history_batches": 500,
+      "metrics": {
+        "skill_check_compute_only": {
+          "n": 120,
+          "median_ms": 0.004,
+          "p95_ms": 0.006,
+          "max_ms": 0.033,
+          "max_result_bytes": 116
+        },
+        "context": {
+          "n": 120,
+          "median_ms": 0.02,
+          "p95_ms": 0.043,
+          "max_ms": 0.114,
+          "max_result_bytes": 217
+        },
+        "cache_hit": {
+          "n": 120,
+          "median_ms": 0.015,
+          "p95_ms": 0.017,
+          "max_ms": 0.04,
+          "max_result_bytes": 88
+        },
+        "check_including_sqlite_commit": {
+          "n": 120,
+          "median_ms": 1.399,
+          "p95_ms": 2.519,
+          "max_ms": 3.535,
+          "max_result_bytes": 146
+        },
+        "six_days": {
+          "n": 60,
+          "median_ms": 1.304,
+          "p95_ms": 2.091,
+          "max_ms": 2.392,
+          "max_result_bytes": 89
+        },
+        "json_packet_encode_decode": {
+          "n": 120,
+          "median_ms": 0.005,
+          "p95_ms": 0.005,
+          "max_ms": 0.041,
+          "max_result_bytes": 217
+        },
+        "cold_cli_context": {
+          "n": 24,
+          "median_ms": 60.369,
+          "p95_ms": 68.347,
+          "max_ms": 99.643,
+          "max_result_bytes": 217
+        },
+        "cold_cli_check": {
+          "n": 24,
+          "median_ms": 62.614,
+          "p95_ms": 76.456,
+          "max_ms": 78.929,
+          "max_result_bytes": 143
+        },
+        "six_days_three_due_notices": {
+          "n": 30,
+          "median_ms": 1.539,
+          "p95_ms": 3.026,
+          "max_ms": 3.346,
+          "max_result_bytes": 280
+        },
+        "export_including_verify": {
+          "n": 1,
+          "median_ms": 350.206,
+          "p95_ms": 350.206,
+          "max_ms": 350.206,
+          "max_result_bytes": 266
+        },
+        "fresh_restore": {
+          "n": 3,
+          "median_ms": 71.853,
+          "p95_ms": 75.921,
+          "max_ms": 75.921,
+          "max_result_bytes": 1047
+        }
+      },
+      "query_plans": {
+        "scheduler": [
+          "SEARCH scheduled USING INDEX due_queue (due<?)"
+        ],
+        "context": [
+          "SEARCH observation USING INDEX public_observations (scope=?)"
+        ]
+      },
+      "unchanged_future_events": 25000,
+      "committed_batches": 765,
+      "roundtrips": {
+        "cached_pure_dialogue": 0,
+        "context_only": 1,
+        "context_and_transaction": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+"""Atomic snapshot publication, internal consistency checks, fresh restore."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+from zipfile import ZipFile, ZIP_DEFLATED
+from .kernel import ROOT,connect,encode,state,require
+
+BUILD="6.0-master-M1.1"
+
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+
+def validate(db):
+    require(db.execute("pragma integrity_check").fetchone()[0]=="ok" and not db.execute("pragma foreign_key_check").fetchone(),"invalid database")
+    s=state(db)
+    n,last=db.execute("select count(*),coalesce(max(revision),0) from transaction_log").fetchone()
+    require(s["revision"]==n==last,"transaction revision mismatch")
+    if s["waiting"]:
+        require(db.execute("select 1 from scheduled where id=? and decision=1 and resolved=0 and due=?",(s["waiting"],s["seconds"])).fetchone(),"invalid pending decision")
+    return s
+
+
+def restore(src,destination):
+    destination=Path(destination)
+    require(not destination.exists(),"restore needs new directory")
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        stage=Path(tmp)/"restored"
+        stage.mkdir()
+        with ZipFile(src) as z:
+            names=z.namelist()
+            require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
+            manifest=json.loads(z.read("manifest.json"))
+            require(manifest["build"]==BUILD and manifest["schema"]==1,"incompatible version")
+            require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
+            required={"state.sqlite","resume.json","caldris.py","README.md","engine/schema.sql","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
+            require(set(manifest["digests"])==required,"unexpected bundle layout")
+            for name,digest in manifest["digests"].items():
+                data=z.read(name)
+                require(sha(data)==digest,"file checksum mismatch")
+                f=stage/name
+                f.parent.mkdir(exist_ok=True)
+                f.write_bytes(data)
+        db=connect(stage/"state.sqlite")
+        try:
+            s=validate(db)
+            require(s==json.loads((stage/"resume.json").read_text()),"resume mismatch")
+            require(manifest["save_uid"]==s["save_uid"] and manifest["revision"]==s["revision"],"save identity mismatch")
+        finally: db.close()
+        os.rename(stage,destination)
+    return manifest
+
+
+def export(db,path):
+    path=Path(path)
+    receipt=path.with_suffix(".receipt.json")
+    require(not path.exists() and not receipt.exists(),"export path already used")
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        temp=Path(tmp)
+        snap=sqlite3.connect(temp/"state.sqlite")
+        try: db.backup(snap);snap.row_factory=sqlite3.Row;s=validate(snap)
+        finally: snap.close()
+        files={p.relative_to(ROOT).as_posix():p.read_bytes() for p in (ROOT/"engine").glob("*.py")}
+        for name in ("README.md","caldris.py","engine/schema.sql"): files[name]=(ROOT/name).read_bytes()
+        files.update({"state.sqlite":(temp/"state.sqlite").read_bytes(),"resume.json":encode(s).encode()})
+        manifest={"build":BUILD,"schema":1,"save_uid":s["save_uid"],"revision":s["revision"],"digests":{k:sha(v) for k,v in files.items()}}
+        with ZipFile(temp/"save.zip","x",ZIP_DEFLATED) as z:
+            for k,v in files.items(): z.writestr(k,v)
+            z.writestr("manifest.json",encode(manifest))
+        restore(temp/"save.zip",temp/"verified")
+        info={"build":BUILD,"file":path.name,"sha256":sha((temp/"save.zip").read_bytes()),"resume":s}
+        (temp/"receipt").write_text(encode(info)+"\n")
+        os.link(temp/"save.zip",path)
+        try: os.link(temp/"receipt",receipt)
+        except BaseException: path.unlink();raise
+    return info
