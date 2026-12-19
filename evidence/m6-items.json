@@ -1,0 +1,119 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixtures": [
+    {
+      "unrelated_actors": 20,
+      "unrelated_future_events": 20,
+      "verified_untouched": true,
+      "metrics": {
+        "inventory_move": {
+          "n": 100,
+          "median_ms": 3.932,
+          "p95_ms": 6.675,
+          "max_ms": 9.338,
+          "max_result_bytes": 2
+        },
+        "start_batch": {
+          "n": 100,
+          "median_ms": 2.938,
+          "p95_ms": 5.961,
+          "max_ms": 10.448,
+          "max_result_bytes": 52
+        },
+        "work_batch": {
+          "n": 100,
+          "median_ms": 3.571,
+          "p95_ms": 6.275,
+          "max_ms": 8.812,
+          "max_result_bytes": 87
+        },
+        "day_with_one_due_worker": {
+          "n": 100,
+          "median_ms": 4.278,
+          "p95_ms": 8.548,
+          "max_ms": 12.655,
+          "max_result_bytes": 58
+        },
+        "fractional_purchase": {
+          "n": 100,
+          "median_ms": 5.599,
+          "p95_ms": 9.559,
+          "max_ms": 15.286,
+          "max_result_bytes": 199
+        }
+      },
+      "plans": {
+        "settle": [
+          "SEARCH settlement_remainder USING INDEX sqlite_autoindex_settlement_remainder_1 (low_id=? AND high_id=?)"
+        ],
+        "due": [
+          "SEARCH scheduled USING COVERING INDEX due_by_priority (due<?)"
+        ],
+        "condition_loss": [
+          "SEARCH condition_instance USING INDEX condition_source (source=? AND cause=?)"
+        ],
+        "load_worker": [
+          "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+        ]
+      }
+    },
+    {
+      "unrelated_actors": 10000,
+      "unrelated_future_events": 10000,
+      "verified_untouched": true,
+      "metrics": {
+        "inventory_move": {
+          "n": 100,
+          "median_ms": 4.038,
+          "p95_ms": 7.717,
+          "max_ms": 9.756,
+          "max_result_bytes": 2
+        },
+        "start_batch": {
+          "n": 100,
+          "median_ms": 3.185,
+          "p95_ms": 6.28,
+          "max_ms": 12.08,
+          "max_result_bytes": 52
+        },
+        "work_batch": {
+          "n": 100,
+          "median_ms": 2.723,
+          "p95_ms": 7.153,
+          "max_ms": 8.832,
+          "max_result_bytes": 87
+        },
+        "day_with_one_due_worker": {
+          "n": 100,
+          "median_ms": 2.564,
+          "p95_ms": 5.724,
+          "max_ms": 9.816,
+          "max_result_bytes": 58
+        },
+        "fractional_purchase": {
+          "n": 100,
+          "median_ms": 3.519,
+          "p95_ms": 9.537,
+          "max_ms": 11.863,
+          "max_result_bytes": 199
+        }
+      },
+      "plans": {
+        "settle": [
+          "SEARCH settlement_remainder USING INDEX sqlite_autoindex_settlement_remainder_1 (low_id=? AND high_id=?)"
+        ],
+        "due": [
+          "SEARCH scheduled USING COVERING INDEX due_by_priority (due<?)"
+        ],
+        "condition_loss": [
+          "SEARCH condition_instance USING INDEX condition_source (source=? AND cause=?)"
+        ],
+        "load_worker": [
+          "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+        ]
+      }
+    }
+  ]
+}

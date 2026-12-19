@@ -1,0 +1,97 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixtures": [
+    {
+      "unrelated_actors": 20,
+      "unchanged": 20,
+      "database_bytes": 798720,
+      "metrics": {
+        "sheet": {
+          "n": 120,
+          "median_ms": 0.141,
+          "p95_ms": 0.292,
+          "max_ms": 1.879,
+          "max_result_bytes": 1812
+        },
+        "check_including_commit": {
+          "n": 120,
+          "median_ms": 3.843,
+          "p95_ms": 8.348,
+          "max_ms": 10.091,
+          "max_result_bytes": 144
+        },
+        "award_including_commit": {
+          "n": 120,
+          "median_ms": 3.775,
+          "p95_ms": 7.425,
+          "max_ms": 14.674,
+          "max_result_bytes": 40
+        },
+        "quote": {
+          "n": 120,
+          "median_ms": 0.081,
+          "p95_ms": 0.594,
+          "max_ms": 2.338,
+          "max_result_bytes": 251
+        },
+        "cold_cli_sheet": {
+          "n": 24,
+          "median_ms": 78.081,
+          "p95_ms": 112.549,
+          "max_ms": 119.948,
+          "max_result_bytes": 1901
+        }
+      },
+      "sheet_plan": [
+        "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+      ]
+    },
+    {
+      "unrelated_actors": 10000,
+      "unchanged": 10000,
+      "database_bytes": 14626816,
+      "metrics": {
+        "sheet": {
+          "n": 120,
+          "median_ms": 0.148,
+          "p95_ms": 0.724,
+          "max_ms": 2.545,
+          "max_result_bytes": 1812
+        },
+        "check_including_commit": {
+          "n": 120,
+          "median_ms": 2.829,
+          "p95_ms": 5.15,
+          "max_ms": 10.111,
+          "max_result_bytes": 145
+        },
+        "award_including_commit": {
+          "n": 120,
+          "median_ms": 3.254,
+          "p95_ms": 5.755,
+          "max_ms": 9.475,
+          "max_result_bytes": 40
+        },
+        "quote": {
+          "n": 120,
+          "median_ms": 0.076,
+          "p95_ms": 0.192,
+          "max_ms": 2.197,
+          "max_result_bytes": 251
+        },
+        "cold_cli_sheet": {
+          "n": 24,
+          "median_ms": 64.439,
+          "p95_ms": 89.465,
+          "max_ms": 95.305,
+          "max_result_bytes": 1901
+        }
+      },
+      "sheet_plan": [
+        "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+      ]
+    }
+  ]
+}

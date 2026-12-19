@@ -1,6 +1,18 @@
-# Caldris 6.0 · M5 engineering review
+# Caldris 6.0 · M6 engineering review
 
-Build **6.0-master-M5.0**, schema 6, Python standard library and SQLite. See [M5-REVIEW.md](M5-REVIEW.md) for this build, CATALOGUE-INTEGRATION.md for M4.1 and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
+Build **6.0-master-M6.0**, schema 7, Python standard library and SQLite. See [M6-REVIEW.md](M6-REVIEW.md) for this build, CATALOGUE-INTEGRATION.md for M4.1 and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
+
+## M6 handoff
+
+[Start with the ChatGPT authoring guide](authoring/m6/README.md) and the [field dictionary](authoring/m6/DICTIONARY.md). The synthetic example is isolated from the checkpoint. The reviewed staging database includes 1,420 distinct IDs and 1,426 revisions, including ten ancestry definitions and 100 creature archetypes awaiting effect mapping. No campaign is active.
+
+```sh
+python caldris.py world-check @authoring/m6/synthetic.json
+python caldris.py restore checkpoint/Caldris-6.0-master-M6-staging.zip fresh
+python fresh/caldris.py --db fresh/state.sqlite verify
+```
+
+Use `python caldris.py --db old/state.sqlite migrate-m5 copy.sqlite` with a restored M5 source. The old file remains intact. Reproduce the new scaling workload with `python benchmark_m6.py`. The full review kit includes authoring files and reports. The compact save contains the reader, engine and authoritative snapshot.
 
 ## Start in staging
 
@@ -29,6 +41,6 @@ Run `python3 -m unittest discover -s tests -v`, `python3 benchmark_combat.py` `p
 
 ## Shared development
 
-The milestone tags are m0-audit, m1-foundation, m2-characters, m3-review, m4-review, m4.1-catalogue-review and m5-review. They reconstruct the milestones from the verified handoff archives. The checkpoint directory includes the corresponding staging saves. The M4 checkpoint incorporates the approved M3 corrections.
+The milestone tags are m0-audit, m1-foundation, m2-characters, m3-review, m4-review, m4.1-catalogue-review m5-review and m6-review. They reconstruct the milestones from the verified handoff archives. The checkpoint directory includes the corresponding staging saves. The M4 checkpoint incorporates the approved M3 corrections.
 
 Use topic branches and pull requests for proposed engine changes, independent reviews, authored catalogues, and design amendments. Reference the relevant decision IDs and include executable evidence for mechanical changes. The player approves material rule changes and campaign activation. See spec/ for the master design and catalogues/ for editable authoring sources. The development issue backlog is in review/ISSUE-BACKLOG.md.
