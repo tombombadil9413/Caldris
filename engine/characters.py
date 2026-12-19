@@ -1,7 +1,7 @@
 """M2 character sheets and fixture-only state changes inside the central transaction."""
 import json
 from bisect import bisect_right
-from . import kernel
+from . import kernel, liabilities
 from .resolution import (
     ATTRIBUTES, CURRENTS, SKILL_THRESHOLDS, boolean, creation_budget, fields,
     integer, identifier, label, preview, require, resource_formulas,
@@ -93,7 +93,7 @@ def derived(db, actor):
     encumbrance=load_band(actor["carried_g"],carry*1000,(75,100,125,150),("unencumbered","loaded","burdened","heavily burdened","immobile"))
     return {"arcane_load":load,"arcane_status":arcane,"encumbrance":encumbrance,"effective":effective,"level":base["level"],"xp_in_level":base["xp_in_level"],"maxima":maxima,
             "physical_defense":base["physical_defense"]+bonus.get("defense",0),
-            "magical_resistance":base["magical_resistance"]+bonus.get("magic_resistance",0)-2*(arcane=="strained"),
+            "magical_resistance":base["magical_resistance"]+bonus.get("magic_resistance",0)-2*(arcane!="stable"),
             "carry_kg":base["capacity_kg"]+bonus.get("carry_kg",0),
             "arcane_capacity":base["base_arcane_capacity"]+bonus.get("capacity",0),
             "attribute_points":base["level"]+1-sum(stats.values()),
@@ -126,6 +126,10 @@ def starting_actor(db, doc):
         data = record(db,line["entry"],GEAR)
         require(line["entry"] in origin["gear"] and "price_c" in data,"unpriced or inaccessible starting gear")
         units=qty.validate(line,kernel.lookup(db,**line["entry"]))
+        latest = kernel.lookup(db, line["entry"]["id"])
+        # Keep the chosen item revision, while applying the published retail correction to new acquisitions.
+        if latest["version"] > line["entry"]["version"] and "profile" in data:
+            data = dict(data, price_c=latest["data"]["price_c"])
         cost_microcopper+=data["price_c"]*units
         mass_micrograms+=data["mass_g"]*units
     spent=(cost_microcopper+qty.SCALE//2)//qty.SCALE
@@ -203,7 +207,7 @@ def rank_range(progress):
 def sheet(db, ident):
     actor=load(db,ident)
     conditions=[dict(row) for row in db.execute("select id,kind,cause,source,expiry from condition_instance where target=?",(ident,))]
-    return {**actor,"conditions":conditions,**derived(db,actor),"recoverable_hp":max(0,derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)),"id":ident,"skills":{
+    return {**actor, "cash_position":liabilities.summary(db, ident, actor["copper"]), "conditions":conditions,**derived(db,actor),"recoverable_hp":max(0,derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)),"id":ident,"skills":{
         name:{**progress,"total_sxp_units":SKILL_THRESHOLDS[progress["allocated"]]*3600+progress["earned_units"],"rank_range":rank_range(progress)} for name,progress in actor["skills"].items()},
         "spellbook":spellbook(db,actor)}
 
@@ -245,6 +249,8 @@ def check_terms(db, action):
     progress=actor["skills"].get(action["skill"],{"allocated":0,"earned_units":0})
     from .equipment import impaired_check
     armor_bonus,dis=impaired_check(db,actor,action)
+    if action["skill"] == "Concentration" and derived(db, actor)["arcane_status"] != "stable":
+        armor_bonus -= 2
     return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous")},"modifier":action["modifier"]+armor_bonus,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
@@ -253,7 +259,7 @@ def unique_award(db, ident, source, track):
     db.execute("insert into character_award values(?,?,?)",(ident,label(source),track))
 
 
-def respec_plan(db, actor, q):
+def respec_plan(db, actor, q, ident=None):
     mode=q["mode"]
     require(mode in ("individual","perks","attributes","complete"),"unknown respec type")
     required=["mode"]
@@ -288,7 +294,7 @@ def respec_plan(db, actor, q):
     require(updated["attribute_points"]>=0,"attribute budget exceeded")
     return {"removed":removed,"selected":selected,"refunded_points":refund,
             "cheaper_full_perk_reset_c":25*level**2 if mode=="individual" and 25*level**2<cost else None,
-            "price_c":cost,"affordable":actor["copper"]>=cost,"stats":stats,"perks":perks,
+            "price_c":cost,"affordable":liabilities.available(db, ident, actor["copper"])>=cost,"stats":stats,"perks":perks,
             "attribute_points":updated["attribute_points"],"perk_points":updated["perk_points"]}
 
 
@@ -401,7 +407,7 @@ def dispatch(db,a,rev,rng,aid,slot):
     elif op=="respec":
         fields(a,("op","actor","plan","accept_price_c"),("confirmed_quote",))
         require(not db.execute("select active from encounter_guard").fetchone()[0],"encounter unresolved")
-        plan=respec_plan(db,actor,a["plan"])
+        plan=respec_plan(db,actor,a["plan"],ident)
         require(plan["affordable"] and integer(a["accept_price_c"])==plan["price_c"],"insufficient funds or unaccepted quote")
         if a["plan"]["mode"] in ("individual","attributes") and any(r not in plan["selected"] for r in plan["removed"]):
             require(a.get("confirmed_quote")==plan,"review and confirm the complete cascade quote")
@@ -449,12 +455,14 @@ def dispatch(db,a,rev,rng,aid,slot):
         result["resources"]=dict(pools)
     clamp(db,actor,ident)
     validate_actor(db,ident,actor)
+    from .overload import sync
+    sync(db, ident, actor)
     db.execute("update actor set document=? where id=?",(kernel.encode(actor),ident))
     return result
 
 
 def migrate(source, destination, expected=1):
-    """Copy a verified M1 database, then apply the additive M2 schema."""
+    """Upgrade a verified legacy snapshot in a fresh destination."""
     import os
     import sqlite3
     import tempfile
@@ -479,14 +487,23 @@ def migrate(source, destination, expected=1):
                 if expected<=2: new.executescript((kernel.ROOT/"engine/combat-schema.sql").read_text())
                 from .adjudication import upgrade
                 if expected<4: upgrade(new)
-                new.executescript((kernel.ROOT/"engine/settlement-schema.sql").read_text());new.commit()
+                if expected < 5:
+                    new.executescript((kernel.ROOT/"engine/settlement-schema.sql").read_text())
+                new.executescript((kernel.ROOT/"engine/m5-schema.sql").read_text())
+                liabilities.migrate(new)
+                from .overload import sync
+                for who, document in new.execute("SELECT id,document FROM actor"):
+                    sync(new, who, json.loads(document))
+                new.commit()
+                from .equipment import apply_prices
+                apply_prices(new)
                 if original["waiting"] and kernel.state(new)["waiting"] is None:
                     original={**original,"waiting":None}
                 require(original==validate(new),"migration altered resume state")
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":5,"resume":original}
+    return {"schema":6,"resume":original}
 
 
 def validate_saved_characters(db):
@@ -532,6 +549,7 @@ def validate_actor(db,ident,actor):
     equipment.validate(db,actor)
     professions.validate_projects(db,actor)
     if "assigned_work" in actor:
+        require(actor.get("life","alive") == "alive" and actor["resources"]["hp"] > 0, "incapable worker assigned")
         work=actor["assigned_work"]
         scheduled=db.execute("select due,decision,visible,resolved from scheduled where id=?",(professions.queue_id(ident,work["project"]),)).fetchone()
         require(scheduled and tuple(scheduled)==(work["due"],0,0,0),"missing scheduled production interval")
@@ -572,7 +590,7 @@ def validate_actor(db,ident,actor):
     view=derived(db,actor)
     require(view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
     require(actor["aptitude"] in ("Kindled","Unkindled"),"invalid saved aptitude")
-    integer(actor["copper"])
+    require(type(actor["copper"]) is int and actor["copper"] >= 0, "invalid copper")
     integer(actor["bonus_points"])
     for key,maximum in view["maxima"].items():
         current=actor["resources"][key]

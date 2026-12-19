@@ -1,0 +1,134 @@
+"""Executable binding energy and reviewed, vessel-specific experimental procedures."""
+from . import characters as c, equipment as eq, encounter, kernel
+from .resolution import boolean, fields, identifier, integer, label, require
+
+
+def validate_energy(spec):
+    mode = spec["type"]
+    common = ("type", "requires_personal_mp")
+    require(boolean(spec["requires_personal_mp"]) == (mode == "personal_mana"), "invalid energy source")
+    if mode == "charges":
+        fields(spec, common + ("max_charges", "cost_per_activation", "initial_charges", "recharge_method",
+                               "hours_per_charge", "recharge_sequential", "recharge_while_intact_and_inactive"))
+        integer(spec["cost_per_activation"], 1, integer(spec["max_charges"], 1))
+        integer(spec["hours_per_charge"], 1)
+        require(integer(spec["initial_charges"]) == 0 and spec["recharge_method"] == "natural"
+                and boolean(spec["recharge_sequential"]) and boolean(spec["recharge_while_intact_and_inactive"]),
+                "invalid sequential recharge")
+    elif mode == "personal_mana":
+        fields(spec, common + ("activation_mp", "vitality_substitution", "reservoir_substitution"))
+        integer(spec["activation_mp"], 1)
+        require(spec["vitality_substitution"] is False and spec["reservoir_substitution"] is False,
+                "personal MP required")
+    else:
+        require(mode == "self_sustaining", "unmapped energy mode")
+        fields(spec, common)
+
+
+def new_state(db):
+    return dict(at=kernel.state(db)["seconds"], charges=0, elapsed=0, active=False)
+
+
+def validate_state(db, item):
+    state = item.get("energy", {})
+    require(isinstance(state, dict), "invalid binding energy")
+    expected = set()
+    for ref in item.get("enchants", []):
+        spec = c.record(db, ref, {"enchantment"})["binding"].get("energy")
+        if not spec:
+            continue
+        key = ref["id"]
+        expected.add(key)
+        entry = state[key]
+        fields(entry, ("at", "charges", "elapsed", "active"))
+        integer(entry["at"], 0, kernel.state(db)["seconds"])
+        limit = spec.get("max_charges", 0)
+        integer(entry["charges"], 0, limit)
+        integer(entry["elapsed"], 0, spec.get("hours_per_charge", 1) * 3600 - 1)
+        require(entry["charges"] < limit or not entry["elapsed"], "stored excess recharge")
+        if boolean(entry["active"]):
+            require(key not in item.get("disabled", {}) and item.get("condition", 1) > 0, "disabled energy use")
+    require(state.keys() == expected, "unbound charges")
+
+
+def energy_at(db, item, ref):
+    data = c.record(db, ref, {"enchantment"})["binding"]["energy"]
+    state = dict(item["energy"][ref["id"]])
+    now = kernel.state(db)["seconds"]
+    if data["type"] == "charges" and item.get("condition", 1) > 0 and not state["active"]:
+        seconds = state["elapsed"] + now - state["at"]
+        count, partial = divmod(seconds, data["hours_per_charge"] * 3600)
+        state["charges"] = min(data["max_charges"], state["charges"] + count)
+        state["elapsed"] = partial if state["charges"] < data["max_charges"] else 0
+    state["at"] = now
+    return state
+
+
+def stop(db, item, key):
+    if key in item.get("energy", {}):
+        ref = next(r for r in item["enchants"] if r["id"] == key)
+        state = energy_at(db, item, ref)
+        state["active"] = False
+        item["energy"][key] = state
+
+
+def activate(db, actor, item, ref, rolls):
+    key = ref["id"]
+    require(eq.active(item) and ref in item.get("enchants", []) and key in item.get("energy", {}),
+            "no available activation")
+    binding = c.record(db, ref, {"enchantment"})["binding"]
+    require(not binding.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled effect")
+    state = energy_at(db, item, ref)
+    require(not state["active"], "already active")
+    energy = binding["energy"]
+    if energy["type"] == "charges":
+        require(state["charges"] >= energy["cost_per_activation"], "insufficient charges")
+        state["charges"] -= energy["cost_per_activation"]
+    if energy["type"] == "personal_mana":
+        cost = energy["activation_mp"]
+        require(actor["aptitude"] == "Kindled" and actor["resources"]["mp"] >= cost, "insufficient personal mana")
+        actor["resources"]["mp"] -= cost
+    success = True
+    if "control_dc" in binding:
+        view = c.derived(db, actor)
+        test = rolls.check("Binding control", "SPI", view["effective"]["SPI"],
+                           encounter.rank(actor, "Spiritual Attunement"), 0, binding["control_dc"],
+                           dis=view["arcane_status"] in ("unstable", "overloaded", "critical"))
+        success = test["met_dc"]
+    if success:
+        item.get("disabled", {}).pop(key, None)
+        state["active"] = True
+    item["energy"][key] = state
+    return dict(activated=success, charges=state["charges"])
+
+
+def validate_risk(program, refs):
+    fields(program, ("review", "vessel", "excess", "severe", "instability"))
+    label(program["review"])
+    fields(program["vessel"], ("id", "version"))
+    refs.append((identifier(program["vessel"]["id"]), integer(program["vessel"]["version"], 1), None))
+    integer(program["excess"], 1)
+    require(program["severe"] in ("destroy", "ruin_binding"), "missing severe risk result")
+    label(program["instability"])
+
+
+def experiment(db, item, plan, excess, consent):
+    risk = plan.get("risk")
+    require(risk and item["entry"] == risk["vessel"] and risk["excess"] == excess and not item.get("experiment"),
+            "no reviewed overbinding procedure for this vessel")
+    require(consent is True, "explicit overbinding consent required")
+    require(not item.get("container") and not c.record(db, item["entry"], c.GEAR).get("container"),
+            "container experiments require a contents procedure")
+
+
+def validate_experiment(db, item, excess):
+    if "experiment" not in item:
+        require(excess <= 0, "unreviewed overcapacity")
+        return
+    state = item["experiment"]
+    fields(state, ("recipe", "instability", "result"))
+    plan = c.record(db, state["recipe"], {"recipe"})["production"]
+    risk = plan["risk"]
+    require(risk["vessel"] == item["entry"] and state["instability"] == risk["instability"]
+            and state["result"] == "bound" and plan["binding"] in item["enchants"] and 0 < excess == risk["excess"],
+            "invalid experimental result")

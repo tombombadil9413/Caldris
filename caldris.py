@@ -12,13 +12,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4"))
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social"))
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}
+    if cmd=="migrate-m41": return characters.migrate(args.db,args.args[0],5)
     if cmd=="migrate-m4": return characters.migrate(args.db,args.args[0],4)
     if cmd=="migrate-m3": return characters.migrate(args.db,args.args[0],3)
     if cmd=="migrate-m2": return characters.migrate(args.db,args.args[0],2)
@@ -29,7 +30,7 @@ def main():
         "optional_catalogue_fields":{"perk":["aptitude","bonuses"],"focus":["price_c"]}}
     if cmd=="restore": return portable.restore(*args.args)
     if cmd=="contracts": return {k:{**(author.MECH if k in author.MECHANICAL else {}),**v} for k,v in author.TYPES.items()}
-    if cmd in ("transact","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
+    if cmd in ("transact","market-quote","dm-social","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
         source=args.args[0]
         q=json.loads(sys.stdin.read() if source=="-" else Path(source[1:]).read_text() if source.startswith("@") else source)
         if cmd=="draft": return resolution.creation_budget(**q)
@@ -52,7 +53,7 @@ def main():
             from engine.spells import import_dm
             return import_dm(db,args.args[0])
         if cmd=="adjudicate":
-            resolution.require(all(a.get("op")=="dm_condition" for a in q["actions"]),"expected scoped DM adjudication")
+            resolution.require(all(a.get("op") in kernel.dm_actions() for a in q["actions"]),"expected scoped DM adjudication")
             return kernel.transact(db,q,dm=True)
         if cmd=="transact": return kernel.transact(db,q)
         if cmd=="import": return author.author_import(db,q)
@@ -61,6 +62,18 @@ def main():
         if cmd=="binding-review":
             from engine.catalogue_integration import binding_review,ref
             return binding_review(db,args.args[0],args.args[1],ref(args.args[2]))
+        if cmd == "market-quote":
+            from engine.commerce import market_quote
+            return market_quote(db, q)
+        if cmd == "dm-social":
+            from engine.social import dm_context
+            return dm_context(db, q)
+        if cmd == "relationships":
+            from engine.social import relationships
+            return relationships(db, args.args[0], int(args.args[1]) if len(args.args) > 1 else 0)
+        if cmd == "finances":
+            from engine.accounts import finances
+            return finances(db, *args.args)
         if cmd=="material-quote":
             from engine.commerce import invoice
             resolution.fields(q,("buyer","seller","lines"))
@@ -75,7 +88,7 @@ def main():
         if cmd=="draft-view": return characters.draft_view(db,args.args[0])
         if cmd=="respec-quote":
             resolution.fields(q,("actor","plan"))
-            return characters.respec_plan(db,characters.load(db,q["actor"]),q["plan"])
+            return characters.respec_plan(db,characters.load(db,q["actor"]),q["plan"],q["actor"])
         if cmd=="status": return kernel.state(db)
         if cmd=="context": return kernel.context(db,q)
         if cmd=="route": return geography.preview(db,q)
@@ -83,7 +96,9 @@ def main():
         if cmd=="audit":
             row=db.execute("select request,result from transaction_log where id=?",(args.args[0],)).fetchone()
             kernel.require(row,"unknown action")
-            return {"transaction":{k:json.loads(v) for k,v in dict(row).items()},
+            return {"overload":[dict(at=r[0], actor=r[1], result=json.loads(r[2])) for r in
+                                db.execute("SELECT at,actor,result FROM overload_history WHERE action=? ORDER BY at,rowid", (args.args[0],))],
+                    "transaction":{k:json.loads(v) for k,v in dict(row).items()},
                     "dice":[{"slot":r[0],"terms":json.loads(r[1]),"result":json.loads(r[2])} for r in db.execute("select slot,terms,result from dice where action=? order by slot",(args.args[0],))]}
     finally: db.close()
 

@@ -1,0 +1,8 @@
+{
+  "focus.smokestone_sphere": {"prior": 1100, "approved": 2700},
+  "focus.aquamarine_sphere": {"prior": 1300, "approved": 4580},
+  "focus.resonant_sphere": {"prior": 1500, "approved": 3920},
+  "focus.arcane_lens_sphere": {"prior": 1700, "approved": 3560},
+  "focus.crystal_binding_lattice": {"prior": 2200, "approved": 7190},
+  "item.barrel": {"prior": 100, "approved": 460}
+}

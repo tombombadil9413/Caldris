@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=5):
+def connect(path,version_required=6):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -34,6 +34,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/combat-schema.sql").read_text())
         db.executescript((ROOT/"engine/m4-schema.sql").read_text())
         db.executescript((ROOT/"engine/settlement-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m5-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -57,21 +58,30 @@ def advance(db,duration,*,round_transition=False):
     fired=[]
     waiting=None
     while waiting is None:
-        batch=db.execute("select * from scheduled where resolved=0 and due<=? order by due,decision,id limit 64",(end,)).fetchall()
-        if not batch: break
-        for e in batch:
-            if db.execute("select resolved from scheduled where id=?",(e["id"],)).fetchone()[0]: continue
-            db.execute("update state set seconds=?",(e["due"],))
-            if e["visible"]: fired.append({"id":e["id"],"at":e["due"],"notice":e["prompt"]})
-            if e["decision"]:
-                waiting=e["id"]
-                end=e["due"]
-                break
-            from . import encounter
-            from .professions import QUEUE_PREFIX,settle_due
-            if e["id"].startswith(QUEUE_PREFIX): settle_due(db,e["id"])
-            else: encounter.on_due(db,e["id"])
-            db.execute("update scheduled set resolved=1 where id=?",(e["id"],))
+        # Re-read the head after every callback. A payment can schedule an earlier default.
+        event = db.execute("SELECT * FROM scheduled WHERE resolved=0 AND due<=? "
+                           "ORDER BY due,decision,id LIMIT 1", (end,)).fetchone()
+        if event is None:
+            break
+        db.execute("UPDATE state SET seconds=?", (event["due"],))
+        if event["visible"]:
+            fired.append({"id":event["id"], "at":event["due"], "notice":event["prompt"]})
+        if event["decision"]:
+            waiting = event["id"]
+            end = event["due"]
+            break
+        from . import accounts, encounter, professions, overload
+        key = event["id"]
+        if key.startswith(overload.PREFIX):
+            if overload.on_due(db, key):
+                end = event["due"]
+        elif key.startswith(accounts.PREFIX):
+            accounts.settle_due(db, key, end)
+        elif key.startswith(professions.QUEUE_PREFIX):
+            professions.settle_due(db, key)
+        else:
+            encounter.on_due(db, key)
+        db.execute("UPDATE scheduled SET resolved=1 WHERE id=?", (key,))
     db.execute("update state set seconds=?,waiting=?",(end,waiting))
     return {"seconds":end,"notices":fired,"decision_required":waiting is not None}
 
@@ -80,6 +90,20 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     op=a["op"]
     from . import characters, encounter
     from . import professions,adjudication
+    if op == "damage_item":
+        require(dm, "DM adjudication required")
+        fields(a, ("op", "owner", "lot", "points", "event"))
+        from . import equipment
+        actor = characters.load(db, a["owner"])
+        item = equipment.lot(actor, a["lot"])
+        equipment.condition(db, item, dict(a, op="wear_item"))
+        if "assigned_work" in actor and not item["condition"]:
+            project = actor["projects"][actor["assigned_work"]["project"]]
+            if a["lot"] in (project["station"], project["vessel"]):
+                encounter.interrupt_work(db, a["owner"], actor)
+        characters.clamp(db, actor, a["owner"])
+        encounter.save(db, a["owner"], actor)
+        return {"concealed": True}
     if op=="dm_condition":
         require(dm,"DM adjudication required")
         fields(a,("op","condition_id","reason"))
@@ -95,10 +119,19 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
-    if op=="purchase_materials":
-        from .commerce import purchase
-        require(not db.execute("select active from encounter_guard").fetchone()[0],"commerce unavailable during encounter")
-        return purchase(db,a)
+    from . import accounts, commerce, social, overload
+    if op in social.DM_ACTIONS:
+        require(dm, "DM adjudication required")
+        return social.dispatch(db, a, aid, slot, rev, rng)
+    if op in accounts.DM_ACTIONS or op in ("purchase_materials", "trade", "open_offer", "close_offer", "deposit", "withdraw"):
+        require(not db.execute("select active from encounter_guard").fetchone()[0], "commerce unavailable during encounter")
+        if op in ("purchase_materials", "trade"):
+            return commerce.purchase(db, a)
+        if op in ("open_offer", "close_offer"):
+            require(dm, "DM adjudication required")
+            return commerce.offer(db, a)
+        require(dm or op in ("deposit", "withdraw"), "DM adjudication required")
+        return accounts.dispatch(db, a)
     if op in professions.ACTIONS:
         return professions.dispatch(db,a,aid,slot,rng)
     if op in encounter.ACTIONS:
@@ -136,7 +169,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         return {"recorded":True}
     if op=="schedule":
         fields(a,("op","id","due","notice","decision","public"))
-        require(not a["id"].startswith(professions.QUEUE_PREFIX),"reserved scheduler identifier")
+        require(not a["id"].startswith((professions.QUEUE_PREFIX, accounts.PREFIX, overload.PREFIX)),"reserved scheduler identifier")
         require(not a["decision"] or a["public"],"a player decision needs a player-facing prompt")
         db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,?,?)",
                    (label(a["id"]),integer(a["due"],state(db)["seconds"]),label(a["notice"]),boolean(a["decision"]),boolean(a["public"])))
@@ -160,13 +193,18 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     raise ValueError("unknown operation")
 
 
+def dm_actions():
+    from . import accounts, social
+    return accounts.DM_ACTIONS | social.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item"}
+
+
 def transact(db,q,rng=None,*,dm=False):
     fields(q,("id","expected_revision","actions"))
     aid=label(q["id"])
     expected=integer(q["expected_revision"])
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
-    require(dm or all(a.get("op")!="dm_condition" for a in actions),"DM adjudication required")
+    require(dm or all(a.get("op") not in dm_actions() for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")
     try:
@@ -182,7 +220,8 @@ def transact(db,q,rng=None,*,dm=False):
             require(all(a["op"] not in ("advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
-            result={"revision":rev,"outcomes":[act(db,a,aid,i,rev,rng,dm) for i,a in enumerate(actions)]}
+            from . import overload
+            result={"revision":rev,"outcomes":[overload.run(db,a,aid,i,rev,rng,dm) for i,a in enumerate(actions)]}
             db.execute("insert into transaction_log values(?,?,?,?)",(aid,rev,payload,encode(result)))
             db.execute("update state set revision=?",(rev,))
         db.commit()

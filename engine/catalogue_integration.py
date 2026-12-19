@@ -77,7 +77,8 @@ def validate_enchantment(src):
     require(work>=ENCHANT_SECONDS[tier] and (tier==5 or (work==ENCHANT_SECONDS[tier] and dc==TIER_DC[tier])),"invalid tier work/DC")
     require(b["check_attribute"]=="INT" and b["check_skill"]=="Enchanting" and b["requires_enchanting_proficiency"] is True and
             b["vessel_consumed"] is False and b["mana_cost_is_total_project_not_hourly"] is True,"invalid binding terms")
-    integer(b["mana_cost_provisional"],1)
+    from .professions import BINDING_MP
+    require(integer(b["mana_cost_provisional"],1) == BINDING_MP[tier], "incorrect project mana")
     require(b["materials_provisional"],"binding requires materials")
     require(energy["requires_personal_mp"] is (mode=="mana_activated"),"wrong power source")
     use=src["unkindled_use"]
@@ -90,6 +91,9 @@ def validate_enchantment(src):
         integer(energy["storage_mp"],1);integer(energy["transfer_minutes_per_mp"],1)
     else:
         require(use=="yes" or (use=="no" and vessel=="focus"),"invalid Unkindled access")
+    if energy["type"] in ("charges", "personal_mana"):
+        from .bindings import validate_energy
+        validate_energy(energy)
     if energy["type"]=="charges":
         integer(energy["cost_per_activation"],1,integer(energy["max_charges"],1))
         integer(energy["hours_per_charge"],1)

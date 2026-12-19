@@ -1,0 +1,39 @@
+{
+  "build": "6.0-master-M5.0",
+  "schema": 6,
+  "source_sha256": "b9b4bdbd67df69d1bb3382876f670e7e272c799a72a57d5c45cba52f159103ee",
+  "source_unchanged": true,
+  "prior_records_unchanged": 1310,
+  "retail_v2": {
+    "focus.smokestone_sphere": 2700,
+    "focus.aquamarine_sphere": 4580,
+    "focus.resonant_sphere": 3920,
+    "focus.arcane_lens_sphere": 3560,
+    "focus.crystal_binding_lattice": 7190,
+    "item.barrel": 460
+  },
+  "distinct_ids": 1310,
+  "revision_rows": 1316,
+  "counts": {
+    "actor": 0,
+    "battle": 0,
+    "scheduled": 0,
+    "transaction_log": 0,
+    "account": 0,
+    "overload": 0,
+    "persona": 0,
+    "faction_state": 0,
+    "posting": 0,
+    "creator_draft": 0,
+    "settlement_remainder": 0
+  },
+  "checkpoint_sha256": "94b2100c664db4e0f195bfce4a332fb16be43e2caac5bcfd92990f9561b092f6",
+  "resume": {
+    "mode": "staging",
+    "revision": 0,
+    "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+    "scene": null,
+    "seconds": 0,
+    "waiting": null
+  }
+}

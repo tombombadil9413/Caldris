@@ -20,6 +20,8 @@ def living(actor,able=False):
 
 def save(db,ident,actor):
     c.validate_actor(db,ident,actor)
+    from .overload import sync
+    sync(db, ident, actor)
     db.execute("update actor set document=? where id=?",(k.encode(actor),ident))
 
 
@@ -82,10 +84,17 @@ def cancel_deadline(db,ident):
         db.execute("delete from survival where actor=?",(ident,))
 
 
+def interrupt_work(db, ident, actor):
+    if "assigned_work" in actor:
+        from .professions import queue_work
+        queue_work(db, actor, ident, {"op":"pause_project", "project":actor["assigned_work"]["project"]})
+
+
 def set_life(db,ident,actor,status):
     require(actor.get("life")!="dead" or status=="dead","true death is irreversible")
     actor["life"]=status
     if status in ("dying","dead","stable"):
+        interrupt_work(db, ident, actor)
         actor["resources"]["hp"]=0
         stop_concentration(db,ident)
         for link in db.execute("select * from condition_instance where source=? and cause='grapple'",(ident,)).fetchall():
@@ -127,9 +136,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False):
         amount=adj.mitigation([dict(type=channel,raw=raw,armor=True,traits=traits)],terms["dr"]+shield,terms["penetration"])[0]
     if not amount: return 0
     info=c.derived(db,actor)
-    if "assigned_work" in actor:
-        from .professions import queue_work
-        queue_work(db,actor,ident,{"op":"pause_project","project":actor["assigned_work"]["project"]})
+    interrupt_work(db, ident, actor)
     prior=actor["resources"]["hp"]
     actor["resources"]["hp"]=max(0,prior-amount)
     actor["rest_until"]=None
@@ -150,7 +157,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False):
     else:
         active=maintained(db,ident)
         for key in active:
-            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),eq.focus_bonus(db,actor,"concentration")-2*(info["arcane_status"]=="strained"),max(10,amount//2))
+            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),eq.focus_bonus(db,actor,"concentration")-2*(info["arcane_status"]!="stable"),max(10,amount//2))
             if not roll["met_dc"]: stop_effect(db,key)
     return amount
 
@@ -278,7 +285,7 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
 
 def cast(db,a,rolls):
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -307,9 +314,13 @@ def cast(db,a,rolls):
     consume_turn(db,ident)
     if e["op"]=="damage": harm_terms(a["harm"])
     succeeds=True
+    backlash = boolean(a.get("backlash", False))
+    if backlash:
+        require(plan.get("control_dc") and c.derived(db,caster)["arcane_status"] in ("unstable","overloaded","critical"),
+                "backlash requires unstable control")
     if plan.get("control_dc"):
         require(a.get("binary") in ("threshold","degree"),"declare control outcome policy")
-        test=rolls.check("Spell modification or Overcast control","INT",plan["stat"]["INT"],plan["prof"],2*plan["affinity"],plan["control_dc"],dis=c.derived(db,caster)["arcane_status"]=="unstable")
+        test=rolls.check("Spell modification or Overcast control","INT",plan["stat"]["INT"],plan["prof"],2*plan["affinity"],plan["control_dc"],dis=c.derived(db,caster)["arcane_status"] in ("unstable", "overloaded", "critical"))
         succeeds=binary(test,a["binary"])
     if succeeds and "dismiss" in a:
         require(a["dismiss"] in maintained(db,ident),"cannot dismiss another caster's effect")
@@ -326,6 +337,9 @@ def cast(db,a,rolls):
         roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"]),dc,"attack")
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
+    if backlash and not test["met_dc"]:
+        from .overload import harm
+        result["backlash"] = harm(db, ident, caster, rolls.dice("Failed control", 1, 4), rolls)
     if succeeds and other.get("life")!="dead":
         raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+(plan["stat"]["SPI"] if e["spi"] else 0))) if e["count"] else max(0,e["flat"]+(plan["stat"]["SPI"] if e["spi"] else 0))
         if e["op"]=="damage": result["damage"]=damage(db,target,other,raw,e["channel"],a["harm"],rolls)

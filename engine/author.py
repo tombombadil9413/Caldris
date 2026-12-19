@@ -226,6 +226,17 @@ def validate_production_refs(db,entry):
             quantities.validate(line,lookup(db,line["entry"]["id"],line["entry"]["version"]))
     if "production" not in data: return
     plan=data["production"]
+    if "composite" in plan:
+        for line in [plan["composite"]["replaces"], *plan["composite"]["components"]]:
+            material = lookup(db, **line["entry"])
+            require(material["kind"] == "material", "expected composite material")
+            quantities.validate(line, material)
+    for line in plan.get("salvage", []):
+        material = lookup(db, **line["entry"])
+        require(material["kind"] == "material", "salvage only material")
+        quantities.validate(line, material)
+    if "risk" in plan:
+        record(db, plan["risk"]["vessel"], GEAR)
     for line in data["outputs"]: require_available_output(record(db,line["entry"],GEAR))
     for line in data["inputs"]+data["outputs"]: record(db,line["entry"],GEAR)
     if plan["type"]=="alchemy":

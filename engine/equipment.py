@@ -52,7 +52,34 @@ def import_equipment(db, path):
                 records.append(dict(id=src["id"],version=src["revision"],name=src["name"],kind=kind,
                                     tags=["dm-equipment-draft"],dependencies=deps,data=data))
     require(len({r["id"] for r in records}) == len(records), "duplicate equipment id")
-    return author_import(db,records)
+    author_import(db, records + price_revisions(records))
+    return {"accepted": len(records)}
+
+
+def price_revisions(records):
+    from copy import deepcopy
+    prices = json.loads((c.kernel.ROOT / "catalogues/reference-prices-v2.json").read_text())
+    revisions = []
+    for record in records:
+        key = record["id"]
+        if key not in prices:
+            continue
+        require(record["version"] == 1 and record["data"]["price_c"] == prices[key]["prior"], "reference price conflict")
+        updated = deepcopy(record)
+        updated["version"] = 2
+        updated["data"]["price_c"] = prices[key]["approved"]
+        updated["data"]["profile"].update(revision=2, base_price_copper=prices[key]["approved"])
+        revisions.append(updated)
+    return revisions
+
+
+def apply_prices(db):
+    from .author import author_import
+    prices = json.loads((c.kernel.ROOT / "catalogues/reference-prices-v2.json").read_text())
+    old = [c.kernel.lookup(db, key, 1) for key in prices if
+           db.execute("SELECT 1 FROM head WHERE id=?", (key,)).fetchone()]
+    if old:
+        author_import(db, price_revisions(old))
 
 
 def identity(line):
@@ -113,24 +140,36 @@ def load_band(load,capacity,thresholds,names):
     return names[-1]
 
 
-def effects(db,actor):
-    bonuses = {}
-    load = 0
-    seen = set()
+def energized(db, actor):
     for line in actor["gear"]:
-        if not active(line): continue
-        for ref in line.get("enchants",[]):
-            data=c.record(db,ref,{"enchantment"})
-            effect=data["binding"]
-            if effect["scope"]=="intrinsic": continue
-            key=effect["group"]
-            require(key not in seen or not data["wearer_load"],"D09: duplicate active wearer load needs a ruling")
-            seen.add(key)
-            load+=data["wearer_load"]
-            if "attribute" in effect:
-                attr=effect["attribute"]
-                bonuses[attr]=bonuses.get(attr,0)+effect["bonus"]
-    return bonuses,load
+        if not active(line):
+            continue
+        for ref in line.get("enchants", []):
+            if ref["id"] in line.get("disabled", {}):
+                continue
+            data = c.record(db, ref, {"enchantment"})
+            binding = data["binding"]
+            if binding.get("kindled_only") and actor["aptitude"] != "Kindled":
+                continue
+            if binding.get("energy") and not line.get("energy", {}).get(ref["id"], {}).get("active"):
+                continue
+            yield line, ref, data
+
+
+def effects(db, actor):
+    strongest = {}
+    load = 0
+    for line, ref, data in energized(db, actor):
+        effect = data["binding"]
+        if effect["scope"] != "wearer":
+            continue
+        load += data["wearer_load"]
+        family = (effect["attribute"], effect["group"])
+        strongest[family] = max(strongest.get(family, 0), effect["bonus"])
+    bonuses = {}
+    for (attribute, _), value in strongest.items():
+        bonuses[attribute] = bonuses.get(attribute, 0) + value
+    return bonuses, load
 
 
 def mass_micrograms(db,actor):
@@ -172,18 +211,26 @@ def mass(db,actor):
     return (mass_micrograms(db,actor)+qty.SCALE-1)//qty.SCALE
 
 
+def visible_lot(db, line):
+    from .bindings import energy_at
+    result = {**line, "lot":identity(line), "location":where(line), **item_info(db, line)}
+    if line.get("energy"):
+        result["energy"] = {r["id"]:energy_at(db, line, r) for r in line["enchants"] if r["id"] in line["energy"]}
+    return result
+
+
 def inventory(db,actor):
     view=c.derived(db,actor)
     return dict(carried_micrograms=mass_micrograms(db,actor),carried_g=actor["carried_g"],capacity_g=view["carry_kg"]*1000,
                 encumbrance=view["encumbrance"],arcane_load=view["arcane_load"],arcane_capacity=view["arcane_capacity"],
-                arcane_status=view["arcane_status"],lots=[{**g,"lot":identity(g),"location":where(g),**item_info(db,g)} for g in actor["gear"]])
+                arcane_status=view["arcane_status"],lots=[visible_lot(db, g) for g in actor["gear"]])
 
 
 def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -206,13 +253,25 @@ def validate(db,actor):
             if kind=="armor": require(loc=="torso","primary armor belongs on torso")
         used=0
         c.distinct(g.get("enchants",[]))
+        disabled = g.get("disabled", {})
+        require(isinstance(disabled, dict) and disabled.keys() <= {ref["id"] for ref in g.get("enchants", [])}
+                and all(reason in ("manual", "overload") for reason in disabled.values()), "invalid suppression")
+        families = set()
         for ref in g.get("enchants",[]):
             spell=c.record(db,ref,{"enchantment"})
             require("binding" in spell,"missing executable binding")
+            effect = spell["binding"]
+            family = (effect["scope"], effect["group"], effect.get("attribute"))
+            require(family not in families, "overlapping binding on one vessel")
+            families.add(family)
+            if ref["id"] in disabled and disabled[ref["id"]] == "manual":
+                require(effect.get("toggle"), "passive binding cannot switch off")
             if spell["binding"]["scope"]=="intrinsic":
                 require(c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="weapon","intrinsic weapon binding needs weapon")
             used+=spell["item_capacity"]
-        require(used<=info["capacity"],"D10: item overcapacity outcome unresolved")
+        from . import bindings
+        bindings.validate_experiment(db, g, used - info["capacity"])
+        bindings.validate_state(db, g)
     require(sum(where(g)=="torso" and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="armor" for g in actor["gear"])<=1,"only one primary armor")
     require(mass(db,actor)==actor["carried_g"],"saved inventory mass mismatch")
 
@@ -243,13 +302,58 @@ def move(db,actor,a):
         line=qty.put({**line,"lot":key},count)
         actor["gear"].append(line)
     else: require("new_lot" not in a,"split requires partial quantity")
+    if line.get("energy") and dest not in HAND | WORN:
+        from .bindings import stop
+        for key in line["energy"]:
+            stop(db, line, key)
     line["location"]=dest
+
+
+def transfer_tree(db, source, target, root, name, units):
+    """Move a whole container and all descendants without reparenting unrelated lots."""
+    old = identity(root)
+    contents = {old}
+    children = []
+    while True:
+        added = [g for g in source["gear"] if where(g).startswith("inside/")
+                 and where(g)[7:] in contents and identity(g) not in contents]
+        if not added:
+            break
+        children.extend(added)
+        contents.update(map(identity, added))
+    require(not children or units == qty.amount(root), "whole container required")
+    require(not any(p["vessel"] in contents and p["status"] in ("working","choice")
+                    for p in source.get("projects", {}).values()), "committed project vessel")
+    occupied = {identity(g) for g in target["gear"]}
+    for line in [root] + children:
+        key = identity(line)
+        new = name if line is root else key
+        require(new not in occupied, "destination lot already exists")
+        occupied.add(new)
+        location = "carried" if line is root else where(line)
+        if location == "inside/" + old:
+            location = "inside/" + name
+        amount = units if line is root else qty.amount(line)
+        if line.get("energy"):
+            from .bindings import stop
+            for binding in line["energy"]:
+                stop(db, line, binding)
+        if key in source.get("charges", {}):
+            require(amount == qty.amount(line) and new not in target.get("charges", {}), "ambiguous reservoir")
+            target.setdefault("charges", {})[new] = source["charges"].pop(key)
+        target["gear"].append(qty.put({**line, "lot":new, "location":location}, amount))
+        take_subunits(source, line, amount)
 
 
 def condition(db,line,a):
     info=item_info(db,line)
     require(info["maximum"] is not None and qty.amount(line)==qty.SCALE,"individual item with tracked durability required")
     amount=integer(a["points"],1)*100
+    if line.get("energy"):
+        from .bindings import energy_at
+        for ref in line["enchants"]:
+            if ref["id"] in line["energy"]:
+                line["energy"][ref["id"]] = energy_at(db, line, ref)
     if a["op"]=="wear_item":
         bounds={"ordinary":(1,3),"demanding":(3,6),"impact":(5,15),"exposure":(5,20),"deliberate":(1,10**10)}
         require(a["event"] in bounds,"unknown wear event")
@@ -258,6 +362,10 @@ def condition(db,line,a):
     else:
         require(info["condition"]>0,"broken item requires reconstruction")
         line["condition"]=min(info["maximum"],info["condition"]+amount)
+    if line.get("energy") and not line["condition"]:
+        from .bindings import stop
+        for key in line["energy"]:
+            stop(db, line, key)
     after=item_info(db,line)
     return {"condition":after["condition"],"band":after["band"],"threshold_crossed":after["band"]!=info["band"]}
 
@@ -302,6 +410,7 @@ def weapon_bonus(db,g):
     info=item_info(db,g)
     strongest={}
     for ref in g.get("enchants",[]):
+        if ref["id"] in g.get("disabled", {}): continue
         b=c.record(db,ref,{"enchantment"})["binding"]
         if b["scope"]=="intrinsic": strongest[b["group"]]=max(strongest.get(b["group"],0),b["damage_flat"])
     return QUALITIES.index(info["quality"])-2+info["penalty"],sum(strongest.values())
@@ -340,7 +449,8 @@ def impaired_check(db,actor,action):
     dis=bool(armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] and demanding or weight>=5 and stealth)
     penalty=-2 if 3<=weight<=4 and stealth else 0
     if dis or penalty:
-        penalty+=min(rank,2)
+        if skill != "Armor Handling":
+            penalty += min(rank, 2)
         if dis and rank>=6: penalty-=2;dis=False
     return penalty,dis or demanding and view["encumbrance"]=="heavily burdened"
 

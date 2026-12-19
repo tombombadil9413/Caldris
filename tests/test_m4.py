@@ -29,7 +29,7 @@ def records():
         r=copy.deepcopy(by["recipe"]);r["id"]=ref(kind)["id"];d=r["data"];p=d["production"]
         p.update(type=kind);d.update(skill=skill,work_seconds=seconds)
         if kind=="alchemy": p["base_dc"]=5
-        if kind=="enchant": p.update(tier=1,mp=3,binding=ref("enchantment"));d["outputs"]=[]
+        if kind=="enchant": p.update(tier=1,mp=2,binding=ref("enchantment"));d["outputs"]=[]
         if kind=="repair": p.update(repair_points=25,vessel_entry=ref("weapon"));d["outputs"]=[]
         pack.append(r)
     by["origin"]["data"]["gear"]=[ref(x) for x in ("equipment","material","weapon","shield")]
@@ -139,7 +139,7 @@ class M4(unittest.TestCase):
     def test_enchant_capacity_natural_spi_and_removal(self):
         before=c.sheet(self.db,"pc")
         self.begin("enchant",vessel="fixture.weapon")
-        self.assertEqual(self.worker()["resources"]["mp"],before["resources"]["mp"]-3)
+        self.assertEqual(self.worker()["resources"]["mp"],before["resources"]["mp"]-2)
         self.finish(7200)
         self.assertEqual(c.sheet(self.db,"pc")["arcane_load"],0)
         self.move("weapon","both")

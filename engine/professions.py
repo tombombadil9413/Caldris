@@ -1,10 +1,11 @@
 """Pinned production recipes, material expenditure and persistent work."""
 from . import characters as c, equipment as eq, encounter as combat, kernel
-from . import quantities as qty
+from . import quantities as qty, bindings
 from .resolution import ATTRIBUTES, boolean, fields, identifier, integer, label, require
 
 ACTIONS={"move_item","transfer_item","wear_item","learn_recipe","start_project","work_project",
-         "finish_project","resolve_project","use_item","unbind_item"}
+         "finish_project","resolve_project","use_item","unbind_item","set_binding","activate_binding"}
+BINDING_MP = (1, 2, 4, 7, 11, 16)
 QUALITY_DC=(-4,-2,0,3,6,9)
 ALCHEMY_SECONDS=(900,1800,7200,21600,57600,144000)
 ENCHANT_SECONDS=(1800,7200,21600,57600,144000,360000)
@@ -27,7 +28,15 @@ def validate_contract(kind,data,refs):
         require(data["uses"]==1,"only single-use consumables mapped")
     if "binding" in data:
         b=data["binding"]
-        fields(b,("scope","group"),("attribute","bonus","damage_flat"))
+        fields(b,("scope","group"),("attribute","bonus","damage_flat","toggle","kindled_only","protected","energy","control_dc"))
+        if "energy" in b:
+            require(b["scope"] == "wearer" and b.get("toggle") is True, "activation needs switchable wearer effect")
+            bindings.validate_energy(b["energy"])
+        if "control_dc" in b:
+            require("energy" in b, "activation required")
+            integer(b["control_dc"], 1, 100)
+        for flag in ("toggle", "kindled_only", "protected"):
+            if flag in b: boolean(b[flag])
         require(b["scope"] in ("wearer","intrinsic"),"unknown binding scope")
         identifier(b["group"])
         cost=ITEM_COST[data["tier"]]
@@ -40,7 +49,7 @@ def validate_contract(kind,data,refs):
             integer(b["damage_flat"],1,1000)
     if "production" not in data: return
     p=data["production"]
-    fields(p,("type","attribute","base_dc","quality_limit","mp","tier","severe","exceptional","extraordinary"),("binding","repair_points","vessel_entry"))
+    fields(p,("type","attribute","base_dc","quality_limit","mp","tier","severe","exceptional","extraordinary"),("binding","repair_points","vessel_entry","risk","salvage","composite"))
     typ=p["type"];tier=integer(p["tier"],0,5)
     require(typ in ("craft","alchemy","enchant","repair") and p["attribute"] in ATTRIBUTES and p["quality_limit"] in eq.QUALITIES,"invalid production terms")
     integer(p["mp"]);integer(p["base_dc"],1,100)
@@ -48,6 +57,34 @@ def validate_contract(kind,data,refs):
     require(data["inputs"] and bool(data["outputs"])==(typ in ("alchemy","craft")),"missing inputs or invalid outputs")
     for key in ("inputs","outputs"):
         c.distinct([q["entry"] for q in data[key]])
+    if "composite" in p:
+        spec = p["composite"]
+        fields(spec, ("replaces", "components", "properties", "quality_limit"))
+        require(typ == "craft" and "salvage" not in p, "requires a separate salvage bill")
+        require(spec["replaces"] in data["inputs"], "provide the exact equivalent input")
+        require(spec["quality_limit"] in eq.QUALITIES and eq.QUALITIES.index(spec["quality_limit"]) <=
+                eq.QUALITIES.index(p["quality_limit"]), "invalid composite quality")
+        require(isinstance(spec["properties"], list) and spec["properties"], "declare composite properties")
+        for prop in spec["properties"]:
+            label(prop)
+        require(isinstance(spec["components"], list) and len(spec["components"]) >= 2, "missing components")
+        c.distinct([x["entry"] for x in spec["components"]])
+        for component in spec["components"]:
+            fields(component, ("entry", "count"), ("micros",))
+            fields(component["entry"], ("id", "version"))
+            require(component["entry"] != spec["replaces"]["entry"], "circular substitution")
+            qty.amount(component)
+            refs.append((identifier(component["entry"]["id"]), integer(component["entry"]["version"], 1), "material"))
+    if "risk" in p:
+        require(typ == "enchant", "risk must specify an enchantment")
+        bindings.validate_risk(p["risk"], refs)
+    if "salvage" in p:
+        require(isinstance(p["salvage"], list) and p["salvage"], "salvage schedule required")
+        c.distinct([x["entry"] for x in p["salvage"]])
+        for line in p["salvage"]:
+            fields(line, ("entry","count"), ("micros",))
+            require(any(x["entry"] == line["entry"] and qty.amount(line) <= qty.amount(x) for x in data["inputs"]),
+                    "salvage exceeds consumed materials")
     require(("binding" in p)==(typ=="enchant"),"unexpected binding")
     require(("repair_points" in p)==(typ=="repair") and ("vessel_entry" in p)==(typ=="repair"),"invalid repair terms")
     if typ=="repair":
@@ -79,6 +116,14 @@ def station(db,actor,key,data,batch):
     return w
 
 
+def resources_for_work(db, actor, project, data):
+    workshop = station(db, actor, project["station"], data, project["batch"])
+    if project["vessel"] is not None:
+        vessel = eq.lot(actor, project["vessel"])
+        require(eq.where(vessel) in eq.ON_BODY and vessel.get("condition", 1) > 0, "vessel unavailable")
+    return workshop
+
+
 def duration(data,batch):
     if data["production"]["type"]=="alchemy":
         return ((data["work_seconds"]*(5+3*(batch-1))+299)//300)*60
@@ -90,14 +135,19 @@ def debit(db,actor,data,batch,station_id,vessel):
         remaining=qty.amount(needed)*batch
         for g in list(actor["gear"]):
             if g["entry"]!=needed["entry"] or eq.where(g) not in {"carried","pouch","backpack"}: continue
+            if any(p["status"] in ("working", "choice") and eq.identity(g) in (p["station"], p["vessel"])
+                   for p in actor.get("projects", {}).values()):
+                continue
             if eq.identity(g) in (station_id,vessel) or g.get("enchants") or eq.identity(g) in actor.get("charges",{}): continue
             n=min(remaining,qty.amount(g))
             eq.take_subunits(actor,g,n);remaining-=n
             if not remaining: break
         require(remaining==0,"insufficient usable ingredients")
-    mp=data["production"]["mp"]*batch
+    plan = data["production"]
+    mp = BINDING_MP[plan["tier"]] if plan["type"] == "enchant" else plan["mp"] * batch
     require(not mp or mp<=(actor["resources"]["mp"] or 0),"insufficient personal mana")
     if mp: actor["resources"]["mp"]-=mp
+    return mp
 
 
 def start(db,actor,a):
@@ -120,7 +170,15 @@ def start(db,actor,a):
             c.record(db,item["entry"],{"weapon"})
         require(all(ref["id"]!=p["binding"]["id"] for ref in item.get("enchants",[])),"binding already present on vessel")
         used=sum(c.record(db,ref,{"enchantment"})["item_capacity"] for ref in item.get("enchants",[]))
-        require(used+binding["item_capacity"]<=eq.item_info(db,item)["capacity"],"D10: overcapacity needs an authored risk outcome")
+        for ref in item.get("enchants", []):
+            prior = c.record(db, ref, {"enchantment"})["binding"]
+            require(any(prior.get(field) != binding["binding"].get(field) for field in ("group","scope","attribute")),
+                    "same family already bound")
+        excess = used + binding["item_capacity"] - eq.item_info(db,item)["capacity"]
+        if excess > 0:
+            bindings.experiment(db, item, p, excess, a.get("accept_risk"))
+        else:
+            require("risk" not in p, "wrong procedure for this capacity")
         require(quality==item.get("quality","standard"),"use existing vessel quality")
     elif p["type"]=="repair":
         item=eq.lot(actor,vessel)
@@ -130,11 +188,21 @@ def start(db,actor,a):
     else: require(vessel is None,"unexpected vessel")
     if vessel is not None:
         require(not any(proj["vessel"]==vessel and proj["status"] in ("working","choice") for proj in projects.values()),"vessel already committed")
-    debit(db,actor,data,batch,a["station"],vessel)
+    composite = boolean(a.get("composite", False))
+    if composite:
+        spec = p.get("composite")
+        require(spec and eq.QUALITIES.index(quality) <= eq.QUALITIES.index(spec["quality_limit"]), "unavailable composite")
+        inputs = [line for line in data["inputs"] if line != spec["replaces"]] + spec["components"]
+        data = dict(data, inputs=inputs)
+    spent = debit(db,actor,data,batch,a["station"],vessel)
     project=dict(recipe=a["recipe"],station=a["station"],batch=batch,quality=quality,vessel=vessel,
                  required=duration(data,batch),worked=0,status="working")
+    if composite:
+        project["composite"] = True
+    if "risk" in p:
+        project["risk_consent"] = True
     projects[key]=project
-    return dict(project=key,required_seconds=project["required"],spent_mp=p["mp"]*batch)
+    return dict(project=key,required_seconds=project["required"],spent_mp=spent)
 
 
 def complete(db,actor,key,project,data,quality):
@@ -144,7 +212,15 @@ def complete(db,actor,key,project,data,quality):
         if data["production"]["type"]=="repair":
             require(g["entry"]==data["production"]["vessel_entry"],"repair vessel mismatch")
             eq.condition(db,g,{"op":"repair","points":data["production"]["repair_points"]})
-        else: g.setdefault("enchants",[]).append(data["production"]["binding"])
+        else:
+            plan = data["production"]
+            binding = plan["binding"]
+            g.setdefault("enchants", []).append(binding)
+            if c.record(db, binding, {"enchantment"})["binding"].get("energy"):
+                g.setdefault("energy", {})[binding["id"]] = bindings.new_state(db)
+            if "risk" in plan:
+                g["experiment"] = dict(recipe=project["recipe"], result="bound", instability=plan["risk"]["instability"])
+                project["risk_result"] = "bound"
     else:
         for i,output in enumerate(data["outputs"]):
             actor["gear"].append(qty.put(dict(lot="output/"+key+"/"+str(i),entry=output["entry"],quality=quality),qty.amount(output)*project["batch"]))
@@ -155,7 +231,7 @@ def project_action(db,actor,a,rolls):
     key=identifier(a["project"]);project=actor.get("projects",{}).get(key)
     require(project,"unknown project")
     data=recipe(db,project["recipe"]);p=data["production"]
-    w=station(db,actor,project["station"],data,project["batch"])
+    w=resources_for_work(db, actor, project, data)
     if a["op"]=="work_project":
         require(project["status"]=="working" and project["worked"]<project["required"],"project has no work due")
         requested=integer(a["seconds"],1)
@@ -181,12 +257,22 @@ def project_action(db,actor,a,rolls):
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
                           WORKSHOP[w["grade"]],p["base_dc"]+(QUALITY_DC[q] if p["type"]=="craft" else 0))
         degree=check["degree"]
-        if degree=="severe failure": project["status"]="failed"
+        if degree=="severe failure":
+            project["status"] = "failed"
+            for i, line in enumerate(p.get("salvage", [])):
+                recovered = dict(lot=f"salvage/{key}/{i}", entry=line["entry"])
+                actor["gear"].append(qty.put(recovered, qty.amount(line) * project["batch"]))
+            if "risk" in p:
+                project["risk_result"] = p["risk"]["severe"]
+                if project["risk_result"] == "destroy":
+                    actor["gear"].remove(eq.lot(actor, project["vessel"]))
+                    actor.get("charges", {}).pop(project["vessel"], None)
         elif degree in ("near success","failure"):
             project.update(status="choice",extension_percent=10 if degree=="near success" else 25)
         else:
             improve=degree in ("extraordinary success","exceptional success") and p[degree.split()[0]]=="improve"
-            target=min(q+int(improve),eq.QUALITIES.index(p["quality_limit"]))
+            ceiling = p["composite"]["quality_limit"] if project.get("composite") else p["quality_limit"]
+            target=min(q+int(improve),eq.QUALITIES.index(ceiling))
             complete(db,actor,key,project,data,eq.QUALITIES[target])
         project["last_degree"]=degree
     return dict(project)
@@ -201,13 +287,23 @@ def validate_projects(db,actor):
         fields(assignment,("project","since","due"))
         proj=actor["projects"].get(assignment["project"])
         require(proj and proj["status"]=="working","missing assigned project")
+        resources_for_work(db, actor, proj, recipe(db, proj["recipe"]))
         since=integer(assignment["since"],0,kernel.state(db)["seconds"])
-        integer(assignment["due"],since+1,since+proj["required"]-proj["worked"])
+        integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent"))
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite"))
         require(proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
+        if boolean(proj.get("composite", False)):
+            spec = data["production"].get("composite")
+            require(spec and eq.QUALITIES.index(proj["quality"]) <= eq.QUALITIES.index(spec["quality_limit"]), "invalid composite")
+        risk = data["production"].get("risk")
+        require(("risk_consent" in proj) == bool(risk) and (not risk or proj["risk_consent"] is True), "invalid risk consent")
+        if risk and proj["status"] in ("failed", "complete"):
+            require(proj.get("risk_result") == ("bound" if proj["status"] == "complete" else risk["severe"]), "invalid risk result")
+        else:
+            require("risk_result" not in proj, "unexpected experimental result")
         batch=integer(proj["batch"],1,10000)
         label(proj["station"])
         if proj["vessel"] is not None: identifier(proj["vessel"])
@@ -226,8 +322,8 @@ def dispatch(db,a,aid,slot,rng):
     params={"move_item":("lot","count","location"),"transfer_item":("lot","count","target","new_lot"),"wear_item":("lot","points","event"),
             "learn_recipe":("recipe","source"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
-            "use_item":("lot",),"unbind_item":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel",),"move_item":("new_lot","micros"),"transfer_item":("micros",)}
+            "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite"),"move_item":("new_lot","micros"),"transfer_item":("micros",)}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     public=boolean(a["public"])
     ident=a["actor"];actor=c.load(db,ident)
@@ -264,23 +360,41 @@ def dispatch(db,a,aid,slot,rng):
         require(target["place"]==actor["place"],"recipient not at same place")
         line=eq.lot(actor,a["lot"]);n=qty.validate(a,kernel.lookup(db,line["entry"]["id"],line["entry"]["version"]))
         require(eq.where(line) in eq.ON_BODY,"item not present")
-        require(not any(proj["vessel"]==eq.identity(line) and proj["status"] in ("working","choice") for proj in actor.get("projects",{}).values()),"vessel committed to ongoing work")
-        key=identifier(a["new_lot"])
-        target["gear"].append(qty.put({**line,"lot":key,"location":"carried"},n))
-        name=eq.identity(line)
-        if name in actor.get("charges",{}):
-            require(key not in target.get("charges",{}),"ambiguous reservoir")
-            target.setdefault("charges",{})[key]=actor["charges"].pop(name)
-        eq.take_subunits(actor,line,n)
+        eq.transfer_tree(db, actor, target, line, identifier(a["new_lot"]), n)
         target["carried_g"]=eq.mass(db,target);c.clamp(db,target,a["target"]);combat.save(db,a["target"],target)
     elif op=="wear_item": result=eq.condition(db,eq.lot(actor,a["lot"]),a)
     elif op=="start_project": result=start(db,actor,a)
     elif op in ("work_project","finish_project","resolve_project"): result=project_action(db,actor,a,rolls)
+    elif op=="activate_binding":
+        result = bindings.activate(db, actor, eq.lot(actor, a["lot"]), a["binding"], rolls)
+    elif op=="set_binding":
+        g = eq.lot(actor, a["lot"])
+        require(eq.active(g) and a["binding"] in g.get("enchants", []), "binding not worn")
+        effect = c.record(db, a["binding"], {"enchantment"})["binding"]
+        require(not effect.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled use only")
+        key = a["binding"]["id"]
+        disabled = g.setdefault("disabled", {})
+        if boolean(a["enabled"]):
+            require("energy" not in effect and key in disabled, "already energized or requires activation")
+            del disabled[key]
+        else:
+            require(effect.get("toggle") and key not in disabled, "manual deactivation unavailable")
+            bindings.stop(db, g, key)
+            disabled[key] = "manual"
+        result = dict(enabled=a["enabled"])
     elif op=="unbind_item":
         require(combat.rank(actor,"Enchanting")>0,"trained enchanter required")
         g=eq.lot(actor,a["lot"])
         require(eq.where(g) in eq.ON_BODY and a["binding"] in g.get("enchants",[]),"binding unavailable")
+        require(not any(p["vessel"] == a["lot"] and p["status"] in ("working", "choice")
+                        for p in actor.get("projects", {}).values()), "committed vessel")
+        if "experiment" in g:
+            plan = recipe(db, g["experiment"]["recipe"])["production"]
+            require(plan["binding"] == a["binding"], "remove experimental effect first")
+            del g["experiment"]
         g["enchants"].remove(a["binding"])
+        g.get("disabled", {}).pop(a["binding"]["id"], None)
+        g.get("energy", {}).pop(a["binding"]["id"], None)
     else:
         g=eq.lot(actor,a["lot"])
         require(eq.where(g) in {"carried","pouch"}|eq.HAND,"consumable not accessible")
@@ -316,7 +430,7 @@ def queue_work(db,actor,ident,a):
     clock=kernel.state(db)["seconds"]
     if a["op"]=="queue_project":
         require("assigned_work" not in actor and p["status"]=="working","worker or project unavailable")
-        data=recipe(db,p["recipe"]);station(db,actor,p["station"],data,p["batch"])
+        data=recipe(db,p["recipe"]);resources_for_work(db, actor, p, data)
         seconds=integer(a["seconds"],1,p["required"]-p["worked"])
         actor["assigned_work"]={"project":key,"since":clock,"due":integer(clock+seconds)}
         db.execute("insert into scheduled(id,due,prompt,decision,visible,resolved) values(?,?,?,0,0,0) on conflict(id) do update set due=excluded.due,resolved=0",
@@ -335,7 +449,11 @@ def settle_due(db,event):
     import json
     ident,key=json.loads(event[len(QUEUE_PREFIX):])
     actor=c.load(db,ident)
+    combat.living(actor, True)
+    project = actor["projects"][key]
+    resources_for_work(db, actor, project, recipe(db, project["recipe"]))
     assignment=actor.pop("assigned_work")
+    require(assignment["due"] == kernel.state(db)["seconds"], "production interval mismatch")
     require(assignment["project"]==key,"production assignment mismatch")
     actor["projects"][key]["worked"]+=assignment["due"]-assignment["since"]
     combat.save(db,ident,actor)

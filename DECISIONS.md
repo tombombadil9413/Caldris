@@ -1,4 +1,4 @@
-# Caldris 6.0 decision register · M4 engineering review
+# Caldris 6.0 decision register · M5 engineering review
 
 The player approved section 3 of the M3 corrective directive during M4. Its D01, D02 and D04–D08 rulings are binding. The full wording and eligibility exceptions are in `spec/M3-CORRECTIVE-DIRECTIVE.md`. D03, D13 and D14 retain the earlier binding M2 rulings. Catalogue drafts and synthetic acceptance fixtures carry no independent design authority.
 
@@ -32,23 +32,27 @@ Heavy adds one die of base size before critical doubling. Flats are applied once
 
 ### D08 · Mitigation and armor · binding M3 ruling
 
-Apply raw typed damage, penetration, shared DR, susceptibility, final component floors and total HP loss in order. Immunity prevails. Matching resistance and vulnerability cancel and duplicates do not stack. Apply the single shared DR pool proportionally across eligible components. Rank 1 or 2 Armor Handling adds one or two once on an armor-impaired check. Other rank benefits accumulate separately. For review the engine apportions residual DR points by largest fractional remainder, breaking equal remainders by the predeclared component order. With two equal physical components and one DR, the first loses one. Shield-training edge cases still await source rules.
+Apply raw typed damage, penetration, shared DR, susceptibility, final component floors and total HP loss in order. Immunity prevails. Matching resistance and vulnerability cancel and duplicates do not stack. Apply the single shared DR pool proportionally across eligible components. Rank 1 or 2 Armor Handling adds one or two once on an armor-impaired check. Other rank benefits accumulate separately. The approved convention apportions residual DR points by largest fractional remainder, breaking equal remainders by the predeclared component order. With two equal physical components and one DR, the first loses one. Shield-training edge cases still await source rules.
 
-### D09 · Personal and item capacity
+### D09 · Energized load and overload · binding M4.1 ruling
 
-Intrinsic weapon enchantments consume item capacity. Continuous alterations to the wearer count personally under the accepted explanation. For a blade with a fire edge and +STR to its holder, recommend recording the two effects independently. Classify exact percentages with integer cross-products and the inclusive upper boundaries in VIII.5. Test 100/125/150/200 percent and the first value above each. Decide whether duplicates impose load when suppressed, how overload events are scheduled, and damage/suppression/recovery order. Overload remains available as a risk.
+Every energized personal binding reserves its full load, including weaker duplicates. Within the same scope, capability, activation condition and stacking group, apply only the strongest eligible benefit. Use stable binding and lot IDs for ties. Intrinsic weapons, stationary fixtures and storage-only MP use no personal capacity. A continuous wearer alteration on a weapon does. Nonenergized bindings retain their vessel cost. Unkindled wearers can benefit where the energy terms allow.
 
-### D10 · Enchanting and consumables
+Apply cumulative penalties above each exact threshold. Above 100% subtract two from concentration and magical resistance. Above 125% give disadvantage on actual magical-control tests, with 1d4 internal damage on a failed test when backlash was declared. Above 150% check SPI plus Spiritual Attunement at entry and every 600 seconds, DC16 and 2d6 on failure. Above 200% use DC20 and 4d6. Apply magical protection and ordinary consequences, then disable the highest-load eligible binding on failure. No automatic reactivation. Warn before voluntary increases into hazardous bands.
 
-Keep item capacity, personal load, stored charge, and available personal mana distinct. Recommend explicit typed requirement, input, transfer and duration records per item or recipe. Record the source and sink of every recharge. Ask authors for rates, MP/material costs, quality scaling and failure outcomes; adjudicate overloaded items and temporary attribute eligibility before activating these entries.
+### D10 · Binding energy and experiments · binding M4.1 ruling
 
-### D11 · Crafting and logistics
+Total project MP by tier is 1/2/4/7/11/16, paid once. Preserve initial zero charges, authored sequential recharge over intact inactive intervals, donor-funded reservoir transfers and item-specific restrictions on activation. Personal-only item modes cannot use vitality or a reservoir. D03 still governs spellcasting. Above vessel capacity require an item-specific reviewed risk procedure, predetermined outcomes and explicit consent before payment or dice. Record instability separately from normal capacity. Full effect programs and reviewed compatibility are required for the authored catalogue.
 
-Retain scheduled work, material limits, projects that pause/resume, and choices offered by partial failure. Recommend tracking actual consumed/reserved quantities, seconds of work, and affected batch units. Let recipes state material caps, yields, permissible quality gains, repair requirements and workshop limits. Compare durability ratios before rounding for display. Approve volume/container capacity and what a failed batch can salvage before using either mechanically.
+### D11 · Production and logistics · binding M4.1 ruling
 
-### D12 · Market and accounts
+Measure divisible quantities exactly. Preserve indivisible goods, measured mass and external volume, ordinary nesting where supported and the prohibition on nested spatial containers. Recheck station and vessel access and interrupt assignments upon incapacity or loss of access. Preserve elapsed eligible work and material debits. Composite bills require pinned components, equivalent quantities, properties and quality limits. Return salvage only under a reviewed schedule bounded by actual recoverable inputs. Ordinary repairs preserve maximum durability. Award deliberate practice once per eligible source.
 
-Preserve integer copper, 100:1 denominations, finite cash/demand and the published pricing bands. Recommend pricing each quote from fixed local conditions with exact intermediate arithmetic, then rounding once to copper at settlement. Show the final price before acceptance. Record counterparties and apply their stock, cash and obligation changes atomically. Define market refresh triggers, period anchors, taxes and rounding for buy/sell lots. Verify that splitting and recombining a sale cannot generate free money while genuine production can earn a profit.
+### D12 · Settlement, liquidity and markets · binding M4.1 ruling
+
+Retain signed bilateral residuals. Compute each purse or account's payable sum over creditors separately from receivables. Reserve the ceiling in copper, reduced only by an explicitly authorized credit facility. Evaluate post-invoice cash and the resulting reserve together. Applies to all spending, including deposits, withdrawals, fees, recurring charges and respecs. Closure requires settlement. Debt transfer, bankruptcy or write-off requires a separately authorized, logged procedure.
+
+Keep finite stock, money and demand. Pin regional conditions, offer terms, counterparty and price revision. Requote through an explicit local market event. Apply each authorized charge at its due date, aggregate compatible intervals and pause at consequential decisions. Wages, taxes, interest, rent and penalties require specific terms.
 
 ### D13 · Dependent perks — binding M2 ruling
 
@@ -72,20 +76,12 @@ All 320 DM-authored v0.2 entries have been imported with original metadata, stab
 
 ### D18 · Persistence and performance
 
-The implemented engineering convention uses schema 1, canonical JSON, per-member SHA-256, a whole-archive receipt, stable save identity/revision and explicit restore into a fresh directory. Local snapshot round trips and host timings are in evidence/. The player can provide a downloaded bundle when a later session lacks the original storage. Re-run fresh transfer and UI checks in the intended ChatGPT session before release, and test migrations when a successor schema exists. Engine timings exclude the assistant's reasoning, narration and transport latency.
+The M5 engineering convention uses schema 6, canonical JSON, per-member SHA-256, a whole-archive receipt, stable save identity/revision and explicit restore into a fresh directory. Local snapshot round trips and host timings are in evidence/. The player can provide a downloaded bundle when a later session lacks the original storage. Re-run fresh transfer and UI checks in the intended ChatGPT session before release, and test migrations when a successor schema exists. Engine timings exclude the assistant's reasoning, narration and transport latency.
 
-## M4 open decisions
+## M5 review disposition
 
-- **D09.** A weapon with an intrinsic two-point binding and a separate two-point wearer binding uses four item capacity and two personal capacity. If two equipped items have the same wearer effect, should both reserve load, or only the stronger one? That ambiguous activation is blocked. Exact overload bands work. The system needs timing, severity and recovery rules for backlash, damage or suppression.
-- **D10.** Exceeding a standard vessel’s capacity of six by adding a fourth two-point binding needs a declared instability or destruction outcome. Choose an authored risk program or a designer-supplied case ruling. The current handler refuses that binding before spending inputs. Entry-specific recharge rates and specialty consumable effects require sources.
-- **D11.** Recipes can specify their facility, work time, inputs, yields, quality ceiling, and failure outcomes. A real composite substitution still needs component quantities. Partial salvage and spatial nesting exceptions need explicit definitions. Workshop access beyond portable fixtures needs world facilities. A normal repair preserves the durability maximum.
-- **D12.** Market refresh, taxes and commercial rounding remain open for M5. Receipt of an item or completion of a project incurs no market transaction.
+The player approved the complete M4.1 corrective directive including all six retail revisions. See `spec/M4.1-CORRECTIVE-DIRECTIVE.md` for the original review, `catalogues/reference-prices-v2.json` for approved copper amounts, and `M5-REVIEW.md` for implementation boundaries. The M4.1 price analysis remains the historical calibration. Its wage, overhead and wholesale assumptions are illustrative.
 
-See `M4-REVIEW.md` for the implementation ledger and remaining dependencies. The earlier M3 review and independent corrective directive remain available as historical records.
+M4.1-01 requires interruption on every transition to incapacity, including decisive wounds and zero recoverable maximum HP. M4.1-02 counts primary Armor Handling proficiency once and keeps separate rank benefits. M4.1-03 applies D12 across all counterparties. D08 fixes equal DR remainders by predeclared component order.
 
-## Binding catalogue integration rulings · M4.1
-
-1. Divisible materials use fixed-point integers throughout possession, transfer, container checks, crafting, alchemy, enchanting and settlement. An indivisible catalogue piece, sheet, vial or bundle remains whole. Purchase price is quoted per commercial sale unit. Recipe work consumes the exact quantity without changing cash. Split and combined material sales retain the same aggregate payable amount between counterparties. Existing quantities and copper survive copy migration.
-2. All six identified below-material retail prices are retained pending explicit designer review. The reconciliation uses approved wage and wholesale bands and states its assumptions about skill, overhead and margin. Viable ordinary production is a design goal. Local conditions, failed batches and poor sale terms can cause losses. See review/PRODUCTION-PRICE-RECONCILIATION.md.
-3. Keep all three authored scrolls and their original revision-pinned spells. Gameplay requires the full spell effect, creator terms and activation mapping. A placeholder use effect is prohibited.
-4. Import the 100 enchantment definitions for DM review. Keep intrinsic weapon and stationary effects, storage-only MP and personal alterations distinct. Binding knowledge is independent of spell inspiration. Validate form, item capacity, personal load, proposed energy supply and activation mode separately. D09 duplicate wearer load and effect-family compatibility, and D10 payment/recharge timing and source-specific potency are still open where the catalogue describes provisional values.
+Keep all three original scrolls, their revision-pinned spells and distinct creator and activation terms staged for reviewed mappings. Preserve all original creative sources including 100 creature and 10 ancestry drafts in the intake archive. Spell geometry, reactions, anti-magic, rituals, nonliving targets, recurring effects and remaining perk and equipment mappings carry forward. Regional sources must specify workshop access, credit contracts, legal consequences and market conditions. No campaign activation is authorized.
