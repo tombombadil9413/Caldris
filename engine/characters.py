@@ -117,16 +117,19 @@ def starting_actor(db, doc):
         label(rel["connection"])
     for skill in doc["skill_ranks"]:
         known_skill(db,skill,doc["aptitude"])
-    spent = mass = 0
+    from . import quantities as qty
+    cost_microcopper = mass_micrograms = 0
     require(isinstance(doc["gear"],list),"gear list required")
     distinct([line["entry"] for line in doc["gear"]])
     for line in doc["gear"]:
-        fields(line,("entry","count"))
+        fields(line,("entry","count"),("micros",))
         data = record(db,line["entry"],GEAR)
         require(line["entry"] in origin["gear"] and "price_c" in data,"unpriced or inaccessible starting gear")
-        count = integer(line["count"],1)
-        spent += data["price_c"]*count
-        mass += data["mass_g"]*count
+        units=qty.validate(line,kernel.lookup(db,**line["entry"]))
+        cost_microcopper+=data["price_c"]*units
+        mass_micrograms+=data["mass_g"]*units
+    spent=(cost_microcopper+qty.SCALE//2)//qty.SCALE
+    mass=(mass_micrograms+qty.SCALE-1)//qty.SCALE
     budget = creation_budget(doc["level"],doc["stats"],doc["aptitude"],doc["affinities"],doc["skill_ranks"],spent)
     distinct(doc["spells"])
     spell_refs=list(doc["spells"])
@@ -475,14 +478,15 @@ def migrate(source, destination, expected=1):
                 if expected==1: new.executescript((kernel.ROOT/"engine/character-schema.sql").read_text())
                 if expected<=2: new.executescript((kernel.ROOT/"engine/combat-schema.sql").read_text())
                 from .adjudication import upgrade
-                upgrade(new);new.commit()
+                if expected<4: upgrade(new)
+                new.executescript((kernel.ROOT/"engine/settlement-schema.sql").read_text());new.commit()
                 if original["waiting"] and kernel.state(new)["waiting"] is None:
                     original={**original,"waiting":None}
                 require(original==validate(new),"migration altered resume state")
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":4,"resume":original}
+    return {"schema":5,"resume":original}
 
 
 def validate_saved_characters(db):

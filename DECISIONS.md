@@ -82,3 +82,10 @@ The implemented engineering convention uses schema 1, canonical JSON, per-member
 - **D12.** Market refresh, taxes and commercial rounding remain open for M5. Receipt of an item or completion of a project incurs no market transaction.
 
 See `M4-REVIEW.md` for the implementation ledger and remaining dependencies. The earlier M3 review and independent corrective directive remain available as historical records.
+
+## Binding catalogue integration rulings · M4.1
+
+1. Divisible materials use fixed-point integers throughout possession, transfer, container checks, crafting, alchemy, enchanting and settlement. An indivisible catalogue piece, sheet, vial or bundle remains whole. Purchase price is quoted per commercial sale unit. Recipe work consumes the exact quantity without changing cash. Split and combined material sales retain the same aggregate payable amount between counterparties. Existing quantities and copper survive copy migration.
+2. All six identified below-material retail prices are retained pending explicit designer review. The reconciliation uses approved wage and wholesale bands and states its assumptions about skill, overhead and margin. Viable ordinary production is a design goal. Local conditions, failed batches and poor sale terms can cause losses. See review/PRODUCTION-PRICE-RECONCILIATION.md.
+3. Keep all three authored scrolls and their original revision-pinned spells. Gameplay requires the full spell effect, creator terms and activation mapping. A placeholder use effect is prohibited.
+4. Import the 100 enchantment definitions for DM review. Keep intrinsic weapon and stationary effects, storage-only MP and personal alterations distinct. Binding knowledge is independent of spell inspiration. Validate form, item capacity, personal load, proposed energy supply and activation mode separately. D09 duplicate wearer load and effect-family compatibility, and D10 payment/recharge timing and source-specific potency are still open where the catalogue describes provisional values.

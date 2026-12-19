@@ -1,6 +1,6 @@
 # Caldris 6.0 · M4 engineering review
 
-Build **6.0-master-M4.0**, schema 4, Python standard library and SQLite. See M4-REVIEW.md for scope and measured evidence and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
+Build **6.0-master-M4.1**, schema 5, Python standard library and SQLite. See CATALOGUE-INTEGRATION.md for this build and M4-REVIEW.md for the preceding gate and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
 
 ## Start in staging
 
@@ -13,9 +13,9 @@ python3 caldris.py restore saved.zip restored
 python3 restored/caldris.py --db restored/state.sqlite status
 ```
 
-The delivered checkpoint already contains the DM-only authored catalogue and all 150 review-only perks plus the 330 draft equipment/material records. To stage perks on a fresh database run python3 caldris.py --db staging.sqlite import-perk-review review/Caldris-Perks-v0.1.zip. Staging refuses gameplay and has no protagonist, world or scene. There is no activation command. Use the development kit in an authorized private workspace. The owner can inspect the archive; the runtime limits what goes into player narration. Imports, entry lookups, audit records and catalogue mappings are privileged DM tools. Public scene context and an individual character's discovered spellbook are separate projections.
+The delivered checkpoint already contains the DM-only authored catalogue and all 150 review-only perks plus the 330 draft equipment/material records. The M4.1 checkpoint adds 100 enchantments, 100 independent binding patterns, 150 manufacturing recipes, 80 consumables and 80 alchemy formulas. To stage perks on a fresh database run python3 caldris.py --db staging.sqlite import-perk-review review/Caldris-Perks-v0.1.zip. Staging refuses gameplay and has no protagonist, world or scene. There is no activation command. Use the development kit in an authorized private workspace. The owner can inspect the archive; the runtime limits what goes into player narration. Imports, entry lookups, audit records and catalogue mappings are privileged DM tools. Public scene context and an individual character's discovered spellbook are separate projections.
 
-To copy an M2 save forward, restore it with its M2 reader first. Then run `python3 caldris.py --db old/state.sqlite migrate-m2 new.sqlite`. Source and destination must differ. The reader verifies content and character state before publication. An invalid source remains available for repair. M1 sources use migrate-m1. For M3, restore the archived checkpoint into a new directory and run the current kit’s `python3 caldris.py --db restored/state.sqlite migrate-m3 new.sqlite`. The restored M3 runtime continues to read its original database. Check the archive SHA-256 against the independent receipt before executing transferred code.
+To copy an M2 save forward, restore it with its M2 reader first. Then run `python3 caldris.py --db old/state.sqlite migrate-m2 new.sqlite`. For an M4.0 source use migrate-m4. Source and destination must differ. The reader verifies content and character state before publication. An invalid source remains available for repair. M1 sources use migrate-m1. For M3, restore the archived checkpoint into a new directory and run the current kit’s `python3 caldris.py --db restored/state.sqlite migrate-m3 new.sqlite`. The restored M3 runtime continues to read its original database. Check the archive SHA-256 against the independent receipt before executing transferred code.
 
 ## Exercise the synthetic entry points
 

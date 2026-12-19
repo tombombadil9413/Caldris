@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=4):
+def connect(path,version_required=5):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -33,6 +33,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/character-schema.sql").read_text())
         db.executescript((ROOT/"engine/combat-schema.sql").read_text())
         db.executescript((ROOT/"engine/m4-schema.sql").read_text())
+        db.executescript((ROOT/"engine/settlement-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -94,6 +95,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
+    if op=="purchase_materials":
+        from .commerce import purchase
+        require(not db.execute("select active from encounter_guard").fetchone()[0],"commerce unavailable during encounter")
+        return purchase(db,a)
     if op in professions.ACTIONS:
         return professions.dispatch(db,a,aid,slot,rng)
     if op in encounter.ACTIONS:

@@ -724,7 +724,7 @@ def audit_world(db):
         dying=json.loads(row["document"]).get("life")=="dying"
         require(dying==(row["deadline"] is not None),"survival/life mismatch")
         if dying: require(row["decision"]==int(db.execute("pragma user_version").fetchone()[0]==3) and row["resolved"]==0 and row["due"]>=now,"invalid survival deadline")
-    if db.execute("pragma user_version").fetchone()[0]==4:
+    if db.execute("pragma user_version").fetchone()[0]>=4:
         require(not db.execute("select 1 from scheduled q left join survival s on s.deadline=q.id where q.prompt='Survival deadline' and q.resolved=0 and s.actor is null limit 1").fetchone(),"orphan survival deadline")
         for cond in db.execute("select c.*,s.resolved,s.due from condition_instance c left join scheduled s on c.expiry=s.id"):
             require(adj.CAUSE.get(cond["kind"])==cond["cause"] and cond["target"]!=cond["source"],"invalid condition provenance")

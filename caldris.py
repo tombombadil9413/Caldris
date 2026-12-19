@@ -12,13 +12,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate"))
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4"))
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}
+    if cmd=="migrate-m4": return characters.migrate(args.db,args.args[0],4)
     if cmd=="migrate-m3": return characters.migrate(args.db,args.args[0],3)
     if cmd=="migrate-m2": return characters.migrate(args.db,args.args[0],2)
     if cmd=="migrate-m1": return characters.migrate(args.db,args.args[0])
@@ -28,13 +29,19 @@ def main():
         "optional_catalogue_fields":{"perk":["aptitude","bonuses"],"focus":["price_c"]}}
     if cmd=="restore": return portable.restore(*args.args)
     if cmd=="contracts": return {k:{**(author.MECH if k in author.MECHANICAL else {}),**v} for k,v in author.TYPES.items()}
-    if cmd in ("transact","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
+    if cmd in ("transact","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
         source=args.args[0]
         q=json.loads(sys.stdin.read() if source=="-" else Path(source[1:]).read_text() if source.startswith("@") else source)
         if cmd=="draft": return resolution.creation_budget(**q)
         if cmd=="preview": return resolution.preview(**q)
     db=kernel.connect(args.db)
     try:
+        if cmd=="import-enchantments":
+            from engine.catalogue_integration import import_enchantments
+            return import_enchantments(db,args.args[0])
+        if cmd=="import-production":
+            from engine.catalogue_integration import import_production
+            return import_production(db,args.args[0])
         if cmd=="import-equipment":
             from engine.equipment import import_equipment
             return import_equipment(db,args.args[0])
@@ -51,6 +58,13 @@ def main():
         if cmd=="import": return author.author_import(db,q)
         if cmd=="export": return portable.export(db,args.args[0])
         db.execute("pragma query_only=on");db.execute("begin")
+        if cmd=="binding-review":
+            from engine.catalogue_integration import binding_review,ref
+            return binding_review(db,args.args[0],args.args[1],ref(args.args[2]))
+        if cmd=="material-quote":
+            from engine.commerce import invoice
+            resolution.fields(q,("buyer","seller","lines"))
+            return invoice(db,q["buyer"],q["seller"],q["lines"])[2]
         if cmd=="creator-choices": return characters.creator_choices(db,args.args[0])
         if cmd=="cast-quote": return encounter.cast_quote(db,q)
         if cmd=="concentration": return encounter.concentration_view(db,args.args[0])

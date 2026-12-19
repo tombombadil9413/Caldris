@@ -61,7 +61,7 @@ def validate_life(db,ident,actor):
     if row:
         now=k.state(db)["seconds"]
         require(row["resolved"]==0 and row["due"]>=now and row["decision"]==int(version==3),"invalid active survival deadline")
-        if version==4: require(row["prompt"]=="Survival deadline" and row["due"]>now,"expired or invalid survival linkage")
+        if version>=4: require(row["prompt"]=="Survival deadline" and row["due"]>now,"expired or invalid survival linkage")
 
 
 def learning_bonus(db,actor,ref,degree):

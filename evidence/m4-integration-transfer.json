@@ -1,0 +1,36 @@
+{
+  "build": "6.0-master-M4.1",
+  "schema": 5,
+  "source_sha256": "26609fe4f7bfc1946c354413be289b5e4a5501a01baa03e9132a3ecb6f6ce763",
+  "source_unchanged": true,
+  "prior_records_unchanged": 800,
+  "total_records": 1310,
+  "production": {
+    "recipes": 150,
+    "alchemical_formulas": 80,
+    "consumables": 80,
+    "scrolls_staged": 3
+  },
+  "enchantments": {
+    "enchantments": 100,
+    "independent_techniques": 100,
+    "gameplay_enabled": 0
+  },
+  "checkpoint_sha256": "b9b4bdbd67df69d1bb3382876f670e7e272c799a72a57d5c45cba52f159103ee",
+  "resume": {
+    "mode": "staging",
+    "revision": 0,
+    "seconds": 0,
+    "scene": null,
+    "waiting": null,
+    "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0"
+  },
+  "counts": {
+    "actor": 0,
+    "battle": 0,
+    "scheduled": 0,
+    "creator_draft": 0,
+    "transaction_log": 0,
+    "settlement_remainder": 0
+  }
+}

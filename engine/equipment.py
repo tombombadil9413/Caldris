@@ -4,6 +4,7 @@ import json
 import re
 from decimal import Decimal
 from zipfile import ZipFile
+from . import quantities as qty
 from . import characters as c
 from .resolution import ATTRIBUTES, fields, identifier, integer, require
 
@@ -27,8 +28,11 @@ def import_equipment(db, path):
         for name in names:
             require(hashlib.sha256(archive.read(name)).hexdigest() == manifest["sha256"][name], "equipment checksum mismatch")
         for file,kind in FILES.items():
-            for src in json.loads(archive.read(file+".json")):
-                grams = Decimal(str(src.get("unit_weight_kg",src.get("weight_kg"))))*1000
+            raw=archive.read(file+".json")
+            profiles=json.loads(raw)
+            exact=json.loads(raw,parse_float=Decimal)
+            for src,terms in zip(profiles,exact,strict=True):
+                grams = terms.get("unit_weight_kg",terms.get("weight_kg"))*1000
                 require(grams == int(grams),"sub-gram mass requires adjudication")
                 data = {k:([] if t=="texts" else "See authored equipment profile") for k,t in MECH.items()}
                 data.update(mass_g=int(grams),price_c=src["base_price_copper"],profile=src)
@@ -129,16 +133,17 @@ def effects(db,actor):
     return bonuses,load
 
 
-def mass(db,actor):
+def mass_micrograms(db,actor):
     if not any(where(g).startswith("inside/") for g in actor["gear"]):
-        return sum(c.record(db,g["entry"],c.GEAR)["mass_g"]*g["count"] for g in actor["gear"] if where(g) in ON_BODY)
+        return sum(c.record(db,g["entry"],c.GEAR)["mass_g"]*qty.amount(g) for g in actor["gear"] if where(g) in ON_BODY)
     by_key={identity(g):g for g in actor["gear"]}
     weights={};volumes={};total=0
     for g in actor["gear"]:
         data=c.record(db,g["entry"],c.GEAR)
-        weight=data["mass_g"]*g["count"]
-        volume=data.get("volume_ml")
-        if volume is not None: volume*=g["count"]
+        weight=data["mass_g"]*qty.amount(g)
+        unit=data.get("sale_unit",data.get("profile",{}).get("unit"))
+        volume=data.get("volume_ml",{"liter":1000,"m3":1000000}.get(unit))
+        if volume is not None: volume*=qty.amount(g)
         loc=where(g);visited={identity(g)}
         spatial=bool(data.get("container",{}).get("spatial"))
         while loc.startswith("inside/"):
@@ -151,10 +156,10 @@ def mass(db,actor):
             require(not (spatial and limits["spatial"]),"nested spatial storage unsupported")
             spatial=spatial or limits["spatial"]
             weights[parent]=weights.get(parent,0)+weight
-            require(weights[parent]<=limits["mass_g"],"container weight exceeded")
+            require(weights[parent]<=limits["mass_g"]*qty.SCALE,"container weight exceeded")
             if volume is not None:
                 volumes[parent]=volumes.get(parent,0)+volume
-                require(volumes[parent]<=limits["volume_ml"],"container volume exceeded")
+                require(volumes[parent]<=limits["volume_ml"]*qty.SCALE,"container volume exceeded")
             elif len(visited)==2: raise ValueError("authored volume required for stowage")
             volume=None  # Outer container already accounts for the inner vessel's exterior.
             if limits["spatial"]: weight=0
@@ -163,9 +168,13 @@ def mass(db,actor):
     return total
 
 
+def mass(db,actor):
+    return (mass_micrograms(db,actor)+qty.SCALE-1)//qty.SCALE
+
+
 def inventory(db,actor):
     view=c.derived(db,actor)
-    return dict(carried_g=actor["carried_g"],capacity_g=view["carry_kg"]*1000,
+    return dict(carried_micrograms=mass_micrograms(db,actor),carried_g=actor["carried_g"],capacity_g=view["carry_kg"]*1000,
                 encumbrance=view["encumbrance"],arcane_load=view["arcane_load"],arcane_capacity=view["arcane_capacity"],
                 arcane_status=view["arcane_status"],lots=[{**g,"lot":identity(g),"location":where(g),**item_info(db,g)} for g in actor["gear"]])
 
@@ -174,17 +183,17 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
         loc=where(g)
         storage(loc)
-        count=integer(g["count"],1)
+        total=qty.validate(g,c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"]))
         info=item_info(db,g)
         data=c.record(db,g["entry"],c.GEAR)
         if loc in WORN | HAND or "condition" in g or g.get("enchants"):
-            require(count==1,"individual item required")
+            require(total==qty.SCALE,"individual item required")
         if loc in HAND:
             occupied={"left","right"} if loc=="both" else {loc}
             require(not hands & occupied,"hands occupied")
@@ -196,6 +205,7 @@ def validate(db,actor):
             require(kind not in {"weapon","shield","material","consumable"},"item must be held or stored")
             if kind=="armor": require(loc=="torso","primary armor belongs on torso")
         used=0
+        c.distinct(g.get("enchants",[]))
         for ref in g.get("enchants",[]):
             spell=c.record(db,ref,{"enchantment"})
             require("binding" in spell,"missing executable binding")
@@ -208,22 +218,29 @@ def validate(db,actor):
 
 
 def take(actor,line,count):
-    integer(count,1,line["count"])
-    if count==line["count"]: actor["gear"].remove(line)
-    else: line["count"]-=count
+    take_subunits(actor,line,integer(count,1)*qty.SCALE)
+
+
+def take_subunits(actor,line,total):
+    available=qty.amount(line)
+    require(type(total) is int and 0<total<=available,"insufficient lot quantity")
+    if total==available: actor["gear"].remove(line)
+    else: qty.put(line,available-total)
 
 
 def move(db,actor,a):
     line=lot(actor,a["lot"])
-    count=integer(a["count"],1,line["count"])
+    count=qty.validate(a,c.kernel.lookup(db,line["entry"]["id"],line["entry"]["version"]))
+    available=qty.amount(line)
+    require(count<=available,"insufficient lot quantity")
     dest=a["location"]
     storage(dest)
     require(dest!=where(line),"already at location")
-    if count<line["count"]:
+    if count<available:
         key=identifier(a.get("new_lot"))
         require(not any(identity(g)==key for g in actor["gear"]),"lot id in use")
-        line["count"]-=count
-        line={**line,"count":count,"lot":key}
+        qty.put(line,available-count)
+        line=qty.put({**line,"lot":key},count)
         actor["gear"].append(line)
     else: require("new_lot" not in a,"split requires partial quantity")
     line["location"]=dest
@@ -231,7 +248,7 @@ def move(db,actor,a):
 
 def condition(db,line,a):
     info=item_info(db,line)
-    require(info["maximum"] is not None and line["count"]==1,"individual item with tracked durability required")
+    require(info["maximum"] is not None and qty.amount(line)==qty.SCALE,"individual item with tracked durability required")
     amount=integer(a["points"],1)*100
     if a["op"]=="wear_item":
         bounds={"ordinary":(1,3),"demanding":(3,6),"impact":(5,15),"exposure":(5,20),"deliberate":(1,10**10)}

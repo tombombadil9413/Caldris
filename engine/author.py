@@ -1,5 +1,6 @@
 """Versioned staging format. Authored effects are data, never executed as code."""
 import math
+from . import quantities
 from .kernel import encode,label,fields,integer,require,lookup
 from .resolution import CURRENTS, identifier
 
@@ -60,7 +61,7 @@ def validate_value(t,v,refs):
         if t=="places": require(len(v)==2 and v[0]!=v[1],"route requires two different endpoints")
         for entry in v:
             if t=="quantities":
-                fields(entry,("entry","count"));integer(entry["count"],1);validate_value("ref",entry["entry"],refs)
+                fields(entry,("entry","count"),("micros",));quantities.amount(entry);validate_value("ref",entry["entry"],refs)
             else: validate_value("ref" if t=="refs" else "place",entry,refs)
     else: raise ValueError("unknown field type")
 
@@ -76,10 +77,15 @@ def validate_record(r,refs):
     from .professions import validate_contract
     data=r["data"]
     if kind in GEAR: options+=("profile","base_durability","volume_ml")
+    if kind in ("enchantment","recipe","consumable"): options+=("catalogue_source",)
+    if kind=="recipe": options+=("binding_source","formula_source")
+    if kind=="material": options+=("sale_unit",)
     if kind=="equipment": options+=("container",)
     extras={"recipe":"production","consumable":"use","enchantment":"binding","equipment":"workshop"}
     if kind in extras: options+=(extras[kind],)
     fields(data,shape,options)
+    if "sale_unit" in data:
+        label(data["sale_unit"]);require(data.get("profile",{}).get("unit",data["sale_unit"])==data["sale_unit"],"conflicting material unit")
     if "volume_ml" in data: integer(data["volume_ml"],1)
     if "container" in data:
         caps=data["container"]
@@ -202,7 +208,9 @@ def validate_origin(db,origin):
     from .characters import GEAR, distinct, record
     for field,kinds in (("spells",{"spell"}),("gear",GEAR),("places",{"place"}),("ancestries",{"ancestry"})):
         distinct(origin[field])
-        for ref in origin[field]: record(db,ref,kinds)
+        for ref in origin[field]:
+            data=record(db,ref,kinds)
+            if field=="gear": require_available_output(data)
     distinct(origin["innate_minors"])
     for ref in origin["innate_minors"]:
         require(ref in origin["spells"] and record(db,ref,{"spell"})["tier"]==0,"invalid innate minor")
@@ -210,11 +218,23 @@ def validate_origin(db,origin):
 def validate_production_refs(db,entry):
     from .characters import GEAR,record
     data=entry["data"]
+    if any(key in data for key in ("catalogue_source","formula_source","binding_source")):
+        from .catalogue_integration import validate_source
+        validate_source(db,entry)
+    if entry["kind"]=="recipe":
+        for line in data["inputs"]+data["outputs"]:
+            quantities.validate(line,lookup(db,line["entry"]["id"],line["entry"]["version"]))
     if "production" not in data: return
     plan=data["production"]
+    for line in data["outputs"]: require_available_output(record(db,line["entry"],GEAR))
     for line in data["inputs"]+data["outputs"]: record(db,line["entry"],GEAR)
     if plan["type"]=="alchemy":
         for line in data["outputs"]: record(db,line["entry"],{"consumable"})
     if plan["type"]=="enchant":
         binding=record(db,plan["binding"],{"enchantment"})
         require("binding" in binding and binding["tier"]==plan["tier"],"invalid recipe binding")
+
+def require_available_output(data):
+    if "catalogue_source" in data and "uses" in data:
+        import json
+        require(not json.loads(data["catalogue_source"]).get("scroll_spell_id"),"stored spell requires reviewed scroll execution mapping")

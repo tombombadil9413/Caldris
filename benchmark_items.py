@@ -5,7 +5,7 @@ import sqlite3
 import sys
 from pathlib import Path
 from benchmark import sample
-from engine import kernel as k
+from engine import author,encounter,equipment,kernel as k
 sys.path.insert(0,str(Path(__file__).resolve().parent/"tests"))
 from test_m4 import M4,ref
 
@@ -34,10 +34,22 @@ def fixture(n):
             f.tx("queue_project",project="a",seconds=1980)
             return lambda:f.tx("advance",actor=None,public=None,seconds=86400)
         metrics["day_with_one_due_worker"]=sample(scheduled,100,True)
+        f.make("seller")
+        mat=k.lookup(db,"fixture.material");mat["version"]=2;mat["data"]["sale_unit"]="kg"
+        author.author_import(db,[mat])
+        seller=f.worker("seller");seller["gear"].append(dict(lot="bulk",entry=dict(id=mat["id"],version=2),count=5))
+        seller["carried_g"]=equipment.mass(db,seller);encounter.save(db,"seller",seller)
+        seller_doc=k.encode(seller)
+        def invoice(i):
+            db.execute("update actor set document=? where id='seller'",(seller_doc,))
+            db.execute("update actor set document=? where id='pc'",(original,))
+            return lambda:f.tx("purchase_materials",seller="seller",lines=[dict(lot="bulk",count=0,micros=500000,new_lot="delivery")],accepted_copper=1)
+        metrics["fractional_purchase"]=sample(invoice,100,True)
         assert db.execute("select count(*) from actor where id like 'background-%' and document=?",(original,)).fetchone()[0]==n
         assert db.execute("select count(*) from scheduled where id like 'later-%' and resolved=0").fetchone()[0]==n
         plans={}
-        for name,query in {"due":"select id from scheduled where resolved=0 and due<=1000 order by due,decision,id limit 64",
+        for name,query in {"settle":"select microcopper from settlement_remainder where low_id='pc' and high_id='seller'",
+                           "due":"select id from scheduled where resolved=0 and due<=1000 order by due,decision,id limit 64",
                            "condition_loss":"select id from condition_instance where source='pc' and cause='grapple'",
                            "load_worker":"select document from actor where id='pc'"}.items():
             plans[name]=[r[3] for r in db.execute("explain query plan "+query)]
