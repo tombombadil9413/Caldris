@@ -1,0 +1,425 @@
+{
+  "balance": {
+    "cheaper_full_reset_through_level": {
+      "1": 14,
+      "2": 19,
+      "3": 24,
+      "4": 28,
+      "5": 30
+    },
+    "concentration": [
+      {
+        "all_pct": 80.0,
+        "any_pct": 80.0,
+        "expected_effects": 0.8,
+        "hits": 1,
+        "initial": 1,
+        "priority_pct": 80.0
+      },
+      {
+        "all_pct": 64.0,
+        "any_pct": 96.0,
+        "expected_effects": 1.6,
+        "hits": 1,
+        "initial": 2,
+        "priority_pct": 80.0
+      },
+      {
+        "all_pct": 51.2,
+        "any_pct": 99.2,
+        "expected_effects": 2.4,
+        "hits": 1,
+        "initial": 3,
+        "priority_pct": 80.0
+      },
+      {
+        "all_pct": 51.2,
+        "any_pct": 51.2,
+        "expected_effects": 0.512,
+        "hits": 3,
+        "initial": 1,
+        "priority_pct": 51.2
+      },
+      {
+        "all_pct": 26.2144,
+        "any_pct": 76.1856,
+        "expected_effects": 1.024,
+        "hits": 3,
+        "initial": 2,
+        "priority_pct": 51.2
+      },
+      {
+        "all_pct": 13.42177,
+        "any_pct": 88.37857,
+        "expected_effects": 1.536,
+        "hits": 3,
+        "initial": 3,
+        "priority_pct": 51.2
+      }
+    ],
+    "modification": [
+      {
+        "affinity": false,
+        "control_success_pct": 70.0,
+        "cost": 5,
+        "dc": 12,
+        "expected_mp_per_control_success": "50/7",
+        "success_in_12mp_pct": 91.0
+      },
+      {
+        "affinity": true,
+        "control_success_pct": 80.0,
+        "cost": 4,
+        "dc": 12,
+        "expected_mp_per_control_success": "5",
+        "success_in_12mp_pct": 99.2
+      },
+      {
+        "affinity": false,
+        "control_success_pct": 50.0,
+        "cost": 6,
+        "dc": 16,
+        "expected_mp_per_control_success": "12",
+        "success_in_12mp_pct": 75.0
+      },
+      {
+        "affinity": true,
+        "control_success_pct": 60.0,
+        "cost": 5,
+        "dc": 16,
+        "expected_mp_per_control_success": "25/3",
+        "success_in_12mp_pct": 84.0
+      },
+      {
+        "affinity": false,
+        "control_success_pct": 30.0,
+        "cost": 8,
+        "dc": 20,
+        "expected_mp_per_control_success": "80/3",
+        "success_in_12mp_pct": 30.0
+      },
+      {
+        "affinity": true,
+        "control_success_pct": 40.0,
+        "cost": 7,
+        "dc": 20,
+        "expected_mp_per_control_success": "35/2",
+        "success_in_12mp_pct": 40.0
+      }
+    ],
+    "one_suppression_at_entry": {
+      "checks": 1,
+      "hp": 17,
+      "load": 12
+    },
+    "overload": [
+      {
+        "bonus": 0,
+        "by_minute_50_pct": 99.97559,
+        "by_minute_60_pct": 99.9939,
+        "dc": 16,
+        "entry_failure_pct": 75.0
+      },
+      {
+        "bonus": 0,
+        "by_minute_50_pct": 100.0,
+        "by_minute_60_pct": 100.0,
+        "dc": 20,
+        "entry_failure_pct": 95.0
+      },
+      {
+        "bonus": 5,
+        "by_minute_50_pct": 98.4375,
+        "by_minute_60_pct": 99.21875,
+        "dc": 16,
+        "entry_failure_pct": 50.0
+      },
+      {
+        "bonus": 5,
+        "by_minute_50_pct": 99.9271,
+        "by_minute_60_pct": 99.97813,
+        "dc": 20,
+        "entry_failure_pct": 70.0
+      },
+      {
+        "bonus": 10,
+        "by_minute_50_pct": 82.20215,
+        "by_minute_60_pct": 86.65161,
+        "dc": 16,
+        "entry_failure_pct": 25.0
+      },
+      {
+        "bonus": 10,
+        "by_minute_50_pct": 97.23194,
+        "by_minute_60_pct": 98.47756,
+        "dc": 20,
+        "entry_failure_pct": 45.0
+      },
+      {
+        "bonus": 13,
+        "by_minute_50_pct": 46.8559,
+        "by_minute_60_pct": 52.17031,
+        "dc": 16,
+        "entry_failure_pct": 10.0
+      },
+      {
+        "bonus": 13,
+        "by_minute_50_pct": 88.2351,
+        "by_minute_60_pct": 91.76457,
+        "dc": 20,
+        "entry_failure_pct": 30.0
+      }
+    ],
+    "successful_check_seconds": [
+      0,
+      600,
+      1200,
+      1800,
+      2400,
+      3000,
+      3600
+    ]
+  },
+  "damage": {
+    "2_parts": {
+      "adjacent_dr_comparisons": 16848,
+      "affected_by_reversal": 566,
+      "changed_by_exact_component_floors": 9216,
+      "changed_by_exact_single_floor": 3466,
+      "damage_increased": 0,
+      "exact_component_floor_increases": 0,
+      "exact_single_floor_increases": 0,
+      "max_part": 12,
+      "ordered_cases": 18144
+    },
+    "3_parts": {
+      "adjacent_dr_comparisons": 61236,
+      "affected_by_reversal": 5550,
+      "changed_by_exact_component_floors": 38835,
+      "changed_by_exact_single_floor": 18702,
+      "damage_increased": 56,
+      "exact_component_floor_increases": 0,
+      "exact_single_floor_increases": 0,
+      "max_part": 6,
+      "ordered_cases": 67068
+    },
+    "immune_share_probe": {
+      "with_immune": [
+        3,
+        0
+      ],
+      "without_immune": [
+        2
+      ]
+    },
+    "more_armor": [
+      {
+        "dr": 3,
+        "loss": 2,
+        "restored_hp": 1,
+        "restored_life": "alive",
+        "reverse": false,
+        "survival_events": 0
+      },
+      {
+        "dr": 4,
+        "loss": 3,
+        "restored_hp": 0,
+        "restored_life": "dying",
+        "reverse": false,
+        "survival_events": 1
+      }
+    ],
+    "order": [
+      {
+        "dr": 1,
+        "loss": 3,
+        "restored_hp": 0,
+        "restored_life": "dying",
+        "reverse": false,
+        "survival_events": 1
+      },
+      {
+        "dr": 1,
+        "loss": 2,
+        "restored_hp": 1,
+        "restored_life": "alive",
+        "reverse": true,
+        "survival_events": 0
+      }
+    ],
+    "strict_remainders": [
+      {
+        "dr": 7,
+        "loss_by_type": [
+          0,
+          1,
+          2
+        ],
+        "remainder_numerators": [
+          7,
+          5,
+          3
+        ]
+      },
+      {
+        "dr": 8,
+        "loss_by_type": [
+          1,
+          1,
+          2
+        ],
+        "remainder_numerators": [
+          8,
+          10,
+          12
+        ]
+      }
+    ],
+    "zero_dr_two_resisted_ones": {
+      "current": 0,
+      "single_floor": 1
+    }
+  },
+  "python": "3.12.14",
+  "settlement": {
+    "agreed_adjustment": {
+      "closed": true,
+      "coins_conserved": true,
+      "customer_signed_quotes": [
+        -1,
+        -1
+      ],
+      "legs": [
+        {
+          "customer": "third",
+          "signed_adjustment_c": "1/2",
+          "signed_coins": 0
+        },
+        {
+          "customer": "pc",
+          "signed_adjustment_c": "-1/2",
+          "signed_coins": -1
+        }
+      ],
+      "pay_then_forgive": "insufficient cash after reserving liabilities",
+      "restored": {
+        "balance": 1,
+        "payable_copper": "1",
+        "reserved_copper": 1,
+        "spendable_copper": 0
+      },
+      "retry_identical": true
+    },
+    "funded": {
+      "closed": true,
+      "coins_conserved": true,
+      "customer_signed_quotes": [
+        -1,
+        -1
+      ],
+      "legs": [
+        {
+          "customer": "third",
+          "signed_adjustment_c": "-1/2",
+          "signed_coins": -1
+        },
+        {
+          "customer": "pc",
+          "signed_adjustment_c": "-1/2",
+          "signed_coins": -1
+        }
+      ],
+      "restored": {
+        "balance": 1,
+        "payable_copper": "1",
+        "reserved_copper": 1,
+        "spendable_copper": 0
+      },
+      "retry_identical": true
+    },
+    "separate": {
+      "both_rolled_back": true,
+      "coins_conserved": true,
+      "customer_signed_quotes": [
+        -1,
+        -1
+      ],
+      "first_blocked": "insufficient cash after reserving liabilities",
+      "restored": {
+        "balance": 1,
+        "payable_copper": "1",
+        "reserved_copper": 1,
+        "spendable_copper": 0
+      },
+      "second_blocked": "insufficient cash after reserving liabilities"
+    }
+  },
+  "sqlite": "3.53.1",
+  "usability": {
+    "excerpt_rejection": "unrelated source fact",
+    "full": {
+      "request_bytes": 34,
+      "response_bytes": 497
+    },
+    "lengths": {
+      "excerpt": 160,
+      "fact": 193
+    },
+    "player_relationship_observations": 0,
+    "recent": {
+      "request_bytes": 22,
+      "response_bytes": 357
+    },
+    "record": {
+      "request_bytes": 656,
+      "response_bytes": 65
+    },
+    "trade_accept": {
+      "request_bytes": 222,
+      "response_bytes": 532
+    },
+    "trade_quote": {
+      "request_bytes": 126,
+      "response_bytes": 379
+    },
+    "transmit": {
+      "request_bytes": 621,
+      "response_bytes": 46
+    },
+    "unchanged": {
+      "request_bytes": 90,
+      "response_bytes": 85
+    }
+  },
+  "ward": {
+    "absent": [
+      {
+        "damage": 5,
+        "hp": 19,
+        "typed": false,
+        "ward": 0
+      },
+      {
+        "damage": 5,
+        "hp": 19,
+        "typed": true,
+        "ward": 0
+      }
+    ],
+    "active": [
+      {
+        "damage": 2,
+        "hp": 22,
+        "typed": false,
+        "ward": 3
+      },
+      {
+        "damage": 5,
+        "hp": 19,
+        "typed": true,
+        "ward": 3
+      }
+    ]
+  }
+}

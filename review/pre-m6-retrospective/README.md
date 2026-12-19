@@ -2,6 +2,8 @@
 
 **For player and ChatGPT review** · Opening assessment of M2 through M5, evaluated against [M6.0, schema 7](https://github.com/tombombadil9413/Caldris/tree/407766596830afaad87b57cad218b4b506538afb).
 
+[First findings and recommendations](FIRST-PASS.md) · [Reproduction script](observe.py) · [Raw measurements](observations.json)
+
 **Recommendation.** Retain the approved foundations. Revisit how mixed damage is rounded and how a fully reserved debt can be closed. Test the balance of overload and respec pricing before repricing or changing risk. Measure how much work a turn requires of ChatGPT alongside mechanical execution time.
 
 Two examples below were reproduced against the current engine. They demonstrate consequences of the approved rules and implementation choices. The proposed alternatives remain open for review. Nothing in this report changes the [decision register](../../DECISIONS.md), authorizes M6.1 or M7, or activates a campaign. The [separate M6 architectural review](../m6-assessment/README.md) and [ChatGPT response](../m6-assessment/CHATGPT-RECOMMENDATION.md) concern a different set of six findings.
