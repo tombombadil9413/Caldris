@@ -1,0 +1,86 @@
+{
+  "transcripts": {
+    "check": {
+      "full_commit_bytes": 182,
+      "short_commit_bytes": 182,
+      "referenced_fields": [],
+      "reconstructed_identical": true
+    },
+    "walk": {
+      "full_commit_bytes": 105,
+      "short_commit_bytes": 105,
+      "referenced_fields": [],
+      "reconstructed_identical": true
+    },
+    "combat": {
+      "full_commit_bytes": 410,
+      "short_commit_bytes": 327,
+      "referenced_fields": [
+        "harm"
+      ],
+      "reconstructed_identical": true
+    },
+    "modified": {
+      "full_commit_bytes": 367,
+      "short_commit_bytes": 284,
+      "referenced_fields": [
+        "harm"
+      ],
+      "reconstructed_identical": true
+    },
+    "spell": {
+      "full_commit_bytes": 324,
+      "short_commit_bytes": 241,
+      "referenced_fields": [
+        "harm"
+      ],
+      "reconstructed_identical": true
+    },
+    "memory": {
+      "full_commit_bytes": 607,
+      "short_commit_bytes": 440,
+      "referenced_fields": [
+        "source_fact"
+      ],
+      "reconstructed_identical": true
+    },
+    "trade": {
+      "full_commit_bytes": 223,
+      "short_commit_bytes": 182,
+      "referenced_fields": [
+        "lines"
+      ],
+      "reconstructed_identical": true
+    }
+  },
+  "synthetic": {
+    "archive_bytes": 176582,
+    "export_with_verification": {
+      "n": 20,
+      "p50_ms": 80.997,
+      "p95_ms": 97.267,
+      "max_ms": 108.933
+    },
+    "separate_restore": {
+      "n": 20,
+      "p50_ms": 31.261,
+      "p95_ms": 36.002,
+      "max_ms": 37.233
+    }
+  },
+  "inactive_staging": {
+    "archive_bytes": 450973,
+    "export_with_verification": {
+      "n": 20,
+      "p50_ms": 1035.578,
+      "p95_ms": 1091.858,
+      "max_ms": 1159.64
+    },
+    "separate_restore": {
+      "n": 20,
+      "p50_ms": 469.31,
+      "p95_ms": 547.444,
+      "max_ms": 556.742
+    }
+  }
+}

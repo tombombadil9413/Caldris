@@ -1,0 +1,1953 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "trials": {
+    "dialogue": {
+      "prepared": {
+        "calls": 0,
+        "steps": [],
+        "fields": 0,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "context_bytes": 0,
+        "changed_rows": {}
+      },
+      "lookup": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "dm-social",
+            "fields": [
+              "observer"
+            ],
+            "input_bytes": 22,
+            "output_bytes": 337
+          }
+        ],
+        "fields": 1,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 22,
+        "output_bytes": 337,
+        "context_bytes": 337,
+        "changed_rows": {},
+        "warm": {
+          "n": 30,
+          "p50_ms": 1.704,
+          "p95_ms": 3.33,
+          "max_ms": 7.443
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 165.295,
+          "p95_ms": 335.369,
+          "max_ms": 350.095
+        }
+      },
+      "identical_final_rows": true
+    },
+    "new_npc": {
+      "prepared": {
+        "calls": 2,
+        "steps": [
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 507
+          },
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].id"
+            ],
+            "input_bytes": 77,
+            "output_bytes": 47
+          }
+        ],
+        "fields": 5,
+        "repeated_string_values": 1,
+        "retry_calls": 0,
+        "input_bytes": 88,
+        "output_bytes": 554,
+        "context_bytes": 507,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "persona": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 7.706,
+          "p95_ms": 24.341,
+          "max_ms": 51.039
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 390.048,
+          "p95_ms": 578.551,
+          "max_ms": 1123.555
+        }
+      },
+      "lookup": {
+        "calls": 4,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 211
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 507
+          },
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].id"
+            ],
+            "input_bytes": 77,
+            "output_bytes": 47
+          }
+        ],
+        "fields": 6,
+        "repeated_string_values": 1,
+        "retry_calls": 0,
+        "input_bytes": 99,
+        "output_bytes": 885,
+        "context_bytes": 838,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "persona": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 10.539,
+          "p95_ms": 14.322,
+          "max_ms": 14.877
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 568.383,
+          "p95_ms": 629.711,
+          "max_ms": 639.527
+        }
+      },
+      "identical_final_rows": true
+    },
+    "walk": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].route",
+              "actions[0].mode"
+            ],
+            "input_bytes": 105,
+            "output_bytes": 98
+          }
+        ],
+        "fields": 6,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 105,
+        "output_bytes": 98,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 1,
+          "actor": 1,
+          "chronicle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 7.703,
+          "p95_ms": 10.924,
+          "max_ms": 10.984
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 208.948,
+          "p95_ms": 267.329,
+          "max_ms": 302.386
+        }
+      },
+      "lookup": {
+        "calls": 5,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "routes",
+            "fields": [
+              "origin",
+              "viewer"
+            ],
+            "input_bytes": 28,
+            "output_bytes": 134
+          },
+          {
+            "command": "dm-travel-quote",
+            "fields": [
+              "actor",
+              "route",
+              "mode"
+            ],
+            "input_bytes": 41,
+            "output_bytes": 50
+          },
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].route",
+              "actions[0].mode"
+            ],
+            "input_bytes": 105,
+            "output_bytes": 98
+          }
+        ],
+        "fields": 12,
+        "repeated_string_values": 5,
+        "retry_calls": 0,
+        "input_bytes": 176,
+        "output_bytes": 2372,
+        "context_bytes": 2274,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 1,
+          "actor": 1,
+          "chronicle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 16.282,
+          "p95_ms": 24.667,
+          "max_ms": 24.778
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 671.419,
+          "p95_ms": 920.97,
+          "max_ms": 1537.103
+        }
+      },
+      "identical_final_rows": true
+    },
+    "transition": {
+      "prepared": {
+        "calls": 2,
+        "steps": [
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].route",
+              "actions[0].mode"
+            ],
+            "input_bytes": 105,
+            "output_bytes": 98
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 285
+          }
+        ],
+        "fields": 7,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 116,
+        "output_bytes": 383,
+        "context_bytes": 285,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 1,
+          "actor": 1,
+          "chronicle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 9.14,
+          "p95_ms": 14.623,
+          "max_ms": 24.754
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 300.939,
+          "p95_ms": 396.268,
+          "max_ms": 404.325
+        }
+      },
+      "lookup": {
+        "calls": 6,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "routes",
+            "fields": [
+              "origin",
+              "viewer"
+            ],
+            "input_bytes": 28,
+            "output_bytes": 134
+          },
+          {
+            "command": "dm-travel-quote",
+            "fields": [
+              "actor",
+              "route",
+              "mode"
+            ],
+            "input_bytes": 41,
+            "output_bytes": 50
+          },
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].route",
+              "actions[0].mode"
+            ],
+            "input_bytes": 105,
+            "output_bytes": 98
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 285
+          }
+        ],
+        "fields": 13,
+        "repeated_string_values": 5,
+        "retry_calls": 0,
+        "input_bytes": 187,
+        "output_bytes": 2657,
+        "context_bytes": 2559,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 1,
+          "actor": 1,
+          "chronicle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 15.181,
+          "p95_ms": 23.809,
+          "max_ms": 33.249
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 809.999,
+          "p95_ms": 928.047,
+          "max_ms": 954.607
+        }
+      },
+      "identical_final_rows": true
+    },
+    "check": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].attribute",
+              "actions[0].skill",
+              "actions[0].modifier",
+              "actions[0].dc",
+              "actions[0].stakes",
+              "actions[0].public"
+            ],
+            "input_bytes": 182,
+            "output_bytes": 137
+          }
+        ],
+        "fields": 10,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 182,
+        "output_bytes": 137,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "dice": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 5.53,
+          "p95_ms": 8.364,
+          "max_ms": 8.383
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 141.467,
+          "p95_ms": 226.881,
+          "max_ms": 231.647
+        }
+      },
+      "lookup": {
+        "calls": 3,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].attribute",
+              "actions[0].skill",
+              "actions[0].modifier",
+              "actions[0].dc",
+              "actions[0].stakes",
+              "actions[0].public"
+            ],
+            "input_bytes": 182,
+            "output_bytes": 137
+          }
+        ],
+        "fields": 11,
+        "repeated_string_values": 1,
+        "retry_calls": 0,
+        "input_bytes": 184,
+        "output_bytes": 2227,
+        "context_bytes": 2090,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "dice": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 8.341,
+          "p95_ms": 12.934,
+          "max_ms": 13.101
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 404.697,
+          "p95_ms": 443.672,
+          "max_ms": 446.249
+        }
+      },
+      "identical_final_rows": true
+    },
+    "spell": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].target",
+              "actions[0].spell.id",
+              "actions[0].spell.version",
+              "actions[0].distance_m",
+              "actions[0].requirements",
+              "actions[0].vitality",
+              "actions[0].public",
+              "actions[0].harm.dr",
+              "actions[0].harm.penetration",
+              "actions[0].harm.susceptibility",
+              "actions[0].harm.wound",
+              "actions[0].harm.lethal",
+              "actions[0].harm.injury_dc",
+              "actions[0].harm.binary"
+            ],
+            "input_bytes": 324,
+            "output_bytes": 82
+          }
+        ],
+        "fields": 18,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 324,
+        "output_bytes": 82,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "actor": 2
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 7.082,
+          "p95_ms": 9.303,
+          "max_ms": 10.791
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 218.962,
+          "p95_ms": 638.939,
+          "max_ms": 747.312
+        }
+      },
+      "lookup": {
+        "calls": 5,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "entry",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 13,
+            "output_bytes": 1187
+          },
+          {
+            "command": "cast-quote",
+            "fields": [
+              "actor",
+              "spell.id",
+              "spell.version",
+              "distance_m",
+              "requirements"
+            ],
+            "input_bytes": 90,
+            "output_bytes": 325
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].target",
+              "actions[0].spell.id",
+              "actions[0].spell.version",
+              "actions[0].distance_m",
+              "actions[0].requirements",
+              "actions[0].vitality",
+              "actions[0].public",
+              "actions[0].harm.dr",
+              "actions[0].harm.penetration",
+              "actions[0].harm.susceptibility",
+              "actions[0].harm.wound",
+              "actions[0].harm.lethal",
+              "actions[0].harm.injury_dc",
+              "actions[0].harm.binary"
+            ],
+            "input_bytes": 324,
+            "output_bytes": 82
+          }
+        ],
+        "fields": 25,
+        "repeated_string_values": 4,
+        "retry_calls": 0,
+        "input_bytes": 429,
+        "output_bytes": 3684,
+        "context_bytes": 3602,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "actor": 2
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 20.362,
+          "p95_ms": 30.624,
+          "max_ms": 31.217
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 666.73,
+          "p95_ms": 1100.944,
+          "max_ms": 1391.973
+        }
+      },
+      "identical_final_rows": true
+    },
+    "modified": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].target",
+              "actions[0].spell.id",
+              "actions[0].spell.version",
+              "actions[0].distance_m",
+              "actions[0].requirements",
+              "actions[0].vitality",
+              "actions[0].public",
+              "actions[0].harm.dr",
+              "actions[0].harm.penetration",
+              "actions[0].harm.susceptibility",
+              "actions[0].harm.wound",
+              "actions[0].harm.lethal",
+              "actions[0].harm.injury_dc",
+              "actions[0].harm.binary",
+              "actions[0].modification",
+              "actions[0].binary"
+            ],
+            "input_bytes": 367,
+            "output_bytes": 231
+          }
+        ],
+        "fields": 20,
+        "repeated_string_values": 1,
+        "retry_calls": 0,
+        "input_bytes": 367,
+        "output_bytes": 231,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "dice": 1,
+          "actor": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 6.347,
+          "p95_ms": 11.653,
+          "max_ms": 20.213
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 177.829,
+          "p95_ms": 319.555,
+          "max_ms": 337.068
+        }
+      },
+      "lookup": {
+        "calls": 5,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "entry",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 13,
+            "output_bytes": 1187
+          },
+          {
+            "command": "cast-quote",
+            "fields": [
+              "actor",
+              "spell.id",
+              "spell.version",
+              "distance_m",
+              "requirements",
+              "modification"
+            ],
+            "input_bytes": 112,
+            "output_bytes": 323
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].target",
+              "actions[0].spell.id",
+              "actions[0].spell.version",
+              "actions[0].distance_m",
+              "actions[0].requirements",
+              "actions[0].vitality",
+              "actions[0].public",
+              "actions[0].harm.dr",
+              "actions[0].harm.penetration",
+              "actions[0].harm.susceptibility",
+              "actions[0].harm.wound",
+              "actions[0].harm.lethal",
+              "actions[0].harm.injury_dc",
+              "actions[0].harm.binary",
+              "actions[0].modification",
+              "actions[0].binary"
+            ],
+            "input_bytes": 367,
+            "output_bytes": 231
+          }
+        ],
+        "fields": 28,
+        "repeated_string_values": 6,
+        "retry_calls": 0,
+        "input_bytes": 494,
+        "output_bytes": 3831,
+        "context_bytes": 3600,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "dice": 1,
+          "actor": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 15.59,
+          "p95_ms": 22.096,
+          "max_ms": 26.988
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 637.779,
+          "p95_ms": 674.558,
+          "max_ms": 745.168
+        }
+      },
+      "identical_final_rows": true
+    },
+    "combat": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].target",
+              "actions[0].reason",
+              "actions[0].weapon",
+              "actions[0].skill",
+              "actions[0].attribute",
+              "actions[0].modifier",
+              "actions[0].advantage",
+              "actions[0].disadvantage",
+              "actions[0].harm.dr",
+              "actions[0].harm.penetration",
+              "actions[0].harm.susceptibility",
+              "actions[0].harm.wound",
+              "actions[0].harm.lethal",
+              "actions[0].harm.injury_dc",
+              "actions[0].harm.binary",
+              "actions[0].public",
+              "actions[1].op",
+              "actions[1].actor",
+              "actions[1].public"
+            ],
+            "input_bytes": 410,
+            "output_bytes": 263
+          }
+        ],
+        "fields": 23,
+        "repeated_string_values": 1,
+        "retry_calls": 0,
+        "input_bytes": 410,
+        "output_bytes": 263,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "dice": 1,
+          "actor": 1,
+          "combatant": 1,
+          "battle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 6.6,
+          "p95_ms": 8.003,
+          "max_ms": 9.014
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 127.967,
+          "p95_ms": 237.504,
+          "max_ms": 240.194
+        }
+      },
+      "lookup": {
+        "calls": 4,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 3,
+            "output_bytes": 1971
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].target",
+              "actions[0].reason",
+              "actions[0].weapon",
+              "actions[0].skill",
+              "actions[0].attribute",
+              "actions[0].modifier",
+              "actions[0].advantage",
+              "actions[0].disadvantage",
+              "actions[0].harm.dr",
+              "actions[0].harm.penetration",
+              "actions[0].harm.susceptibility",
+              "actions[0].harm.wound",
+              "actions[0].harm.lethal",
+              "actions[0].harm.injury_dc",
+              "actions[0].harm.binary",
+              "actions[0].public",
+              "actions[1].op",
+              "actions[1].actor",
+              "actions[1].public"
+            ],
+            "input_bytes": 410,
+            "output_bytes": 263
+          }
+        ],
+        "fields": 25,
+        "repeated_string_values": 3,
+        "retry_calls": 0,
+        "input_bytes": 415,
+        "output_bytes": 4324,
+        "context_bytes": 4061,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "dice": 1,
+          "actor": 1,
+          "combatant": 1,
+          "battle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 11.219,
+          "p95_ms": 13.714,
+          "max_ms": 14.454
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 502.555,
+          "p95_ms": 539.35,
+          "max_ms": 566.584
+        }
+      },
+      "identical_final_rows": true
+    },
+    "trade": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].buyer",
+              "actions[0].seller",
+              "actions[0].lines[0].lot",
+              "actions[0].lines[0].new_lot",
+              "actions[0].lines[0].count",
+              "actions[0].lines[0].offer",
+              "actions[0].accepted_copper",
+              "actions[0].public"
+            ],
+            "input_bytes": 223,
+            "output_bytes": 533
+          }
+        ],
+        "fields": 12,
+        "repeated_string_values": 1,
+        "retry_calls": 0,
+        "input_bytes": 223,
+        "output_bytes": 533,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "actor": 2,
+          "settlement_remainder": 1,
+          "posting": 1,
+          "offer": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 4.382,
+          "p95_ms": 7.134,
+          "max_ms": 10.406
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 189.502,
+          "p95_ms": 242.949,
+          "max_ms": 311.244
+        }
+      },
+      "lookup": {
+        "calls": 4,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "inventory",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 3,
+            "output_bytes": 970
+          },
+          {
+            "command": "market-quote",
+            "fields": [
+              "actor",
+              "buyer",
+              "seller",
+              "lines[0].lot",
+              "lines[0].new_lot",
+              "lines[0].count",
+              "lines[0].offer"
+            ],
+            "input_bytes": 126,
+            "output_bytes": 379
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].buyer",
+              "actions[0].seller",
+              "actions[0].lines[0].lot",
+              "actions[0].lines[0].new_lot",
+              "actions[0].lines[0].count",
+              "actions[0].lines[0].offer",
+              "actions[0].accepted_copper",
+              "actions[0].public"
+            ],
+            "input_bytes": 223,
+            "output_bytes": 533
+          }
+        ],
+        "fields": 20,
+        "repeated_string_values": 8,
+        "retry_calls": 0,
+        "input_bytes": 352,
+        "output_bytes": 2002,
+        "context_bytes": 1469,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "actor": 2,
+          "settlement_remainder": 1,
+          "posting": 1,
+          "offer": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 10.174,
+          "p95_ms": 14.192,
+          "max_ms": 14.403
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 592.292,
+          "p95_ms": 1177.921,
+          "max_ms": 1210.909
+        }
+      },
+      "identical_final_rows": true
+    },
+    "memory": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].observer",
+              "actions[0].event",
+              "actions[0].memory.participants[0]",
+              "actions[0].memory.participants[1]",
+              "actions[0].memory.fact",
+              "actions[0].memory.certainty",
+              "actions[0].memory.source",
+              "actions[0].memory.significance",
+              "actions[0].memory.consequences",
+              "actions[0].memory.confidential",
+              "actions[0].memory.from_observer",
+              "actions[0].memory.from_event",
+              "actions[0].memory.transmission.mode",
+              "actions[0].memory.transmission.opportunity",
+              "actions[0].memory.transmission.source_fact"
+            ],
+            "input_bytes": 607,
+            "output_bytes": 47
+          }
+        ],
+        "fields": 18,
+        "repeated_string_values": 3,
+        "retry_calls": 0,
+        "input_bytes": 607,
+        "output_bytes": 47,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "persona": 1,
+          "memory": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 7.573,
+          "p95_ms": 11.329,
+          "max_ms": 19.297
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 231.347,
+          "p95_ms": 353.094,
+          "max_ms": 829.84
+        }
+      },
+      "lookup": {
+        "calls": 4,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "dm-social",
+            "fields": [
+              "observer"
+            ],
+            "input_bytes": 22,
+            "output_bytes": 337
+          },
+          {
+            "command": "dm-social",
+            "fields": [
+              "observer",
+              "event"
+            ],
+            "input_bytes": 34,
+            "output_bytes": 465
+          },
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].observer",
+              "actions[0].event",
+              "actions[0].memory.participants[0]",
+              "actions[0].memory.participants[1]",
+              "actions[0].memory.fact",
+              "actions[0].memory.certainty",
+              "actions[0].memory.source",
+              "actions[0].memory.significance",
+              "actions[0].memory.consequences",
+              "actions[0].memory.confidential",
+              "actions[0].memory.from_observer",
+              "actions[0].memory.from_event",
+              "actions[0].memory.transmission.mode",
+              "actions[0].memory.transmission.opportunity",
+              "actions[0].memory.transmission.source_fact"
+            ],
+            "input_bytes": 607,
+            "output_bytes": 47
+          }
+        ],
+        "fields": 21,
+        "repeated_string_values": 6,
+        "retry_calls": 0,
+        "input_bytes": 663,
+        "output_bytes": 969,
+        "context_bytes": 922,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "persona": 1,
+          "memory": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 14.019,
+          "p95_ms": 18.299,
+          "max_ms": 21.703
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 506.882,
+          "p95_ms": 802.968,
+          "max_ms": 849.662
+        }
+      },
+      "identical_final_rows": true
+    },
+    "day": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].seconds"
+            ],
+            "input_bytes": 82,
+            "output_bytes": 85
+          }
+        ],
+        "fields": 4,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 82,
+        "output_bytes": 85,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 3.116,
+          "p95_ms": 5.087,
+          "max_ms": 7.462
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 180.618,
+          "p95_ms": 200.059,
+          "max_ms": 209.237
+        }
+      },
+      "lookup": {
+        "calls": 2,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].seconds"
+            ],
+            "input_bytes": 82,
+            "output_bytes": 85
+          }
+        ],
+        "fields": 4,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 82,
+        "output_bytes": 205,
+        "context_bytes": 120,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 3.494,
+          "p95_ms": 4.989,
+          "max_ms": 5.797
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 315.844,
+          "p95_ms": 353.919,
+          "max_ms": 383.302
+        }
+      },
+      "identical_final_rows": true
+    },
+    "week": {
+      "prepared": {
+        "calls": 1,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].seconds"
+            ],
+            "input_bytes": 83,
+            "output_bytes": 86
+          }
+        ],
+        "fields": 4,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 83,
+        "output_bytes": 86,
+        "context_bytes": 0,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 2.715,
+          "p95_ms": 3.587,
+          "max_ms": 6.157
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 181.331,
+          "p95_ms": 211.003,
+          "max_ms": 211.231
+        }
+      },
+      "lookup": {
+        "calls": 2,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].seconds"
+            ],
+            "input_bytes": 83,
+            "output_bytes": 86
+          }
+        ],
+        "fields": 4,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 83,
+        "output_bytes": 206,
+        "context_bytes": 120,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 3.552,
+          "p95_ms": 4.749,
+          "max_ms": 4.918
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 308.396,
+          "p95_ms": 322.934,
+          "max_ms": 334.473
+        }
+      },
+      "identical_final_rows": true
+    },
+    "busy_week": {
+      "prepared": {
+        "calls": 4,
+        "steps": [
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].seconds"
+            ],
+            "input_bytes": 83,
+            "output_bytes": 86
+          },
+          {
+            "command": "finances",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 268
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 1205
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 607
+          }
+        ],
+        "fields": 7,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 107,
+        "output_bytes": 2166,
+        "context_bytes": 2080,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 3,
+          "account": 2,
+          "posting": 1,
+          "obligation": 1,
+          "cashflow": 2,
+          "arc": 1,
+          "chronicle": 2
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 6.555,
+          "p95_ms": 8.917,
+          "max_ms": 9.314
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 640.252,
+          "p95_ms": 1314.886,
+          "max_ms": 1322.423
+        }
+      },
+      "lookup": {
+        "calls": 5,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].seconds"
+            ],
+            "input_bytes": 83,
+            "output_bytes": 86
+          },
+          {
+            "command": "finances",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 268
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 1205
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 607
+          }
+        ],
+        "fields": 7,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 107,
+        "output_bytes": 2286,
+        "context_bytes": 2200,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 3,
+          "account": 2,
+          "posting": 1,
+          "obligation": 1,
+          "cashflow": 2,
+          "arc": 1,
+          "chronicle": 2
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 8.253,
+          "p95_ms": 11.634,
+          "max_ms": 12.898
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 1242.683,
+          "p95_ms": 1348.639,
+          "max_ms": 1371.726
+        }
+      },
+      "identical_final_rows": true
+    },
+    "interrupted": {
+      "prepared": {
+        "calls": 2,
+        "steps": [
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].route",
+              "actions[0].mode"
+            ],
+            "input_bytes": 105,
+            "output_bytes": 210
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 628
+          }
+        ],
+        "fields": 7,
+        "repeated_string_values": 0,
+        "retry_calls": 0,
+        "input_bytes": 116,
+        "output_bytes": 838,
+        "context_bytes": 628,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 3,
+          "journey": 1,
+          "chronicle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 5.133,
+          "p95_ms": 7.83,
+          "max_ms": 8.609
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 305.321,
+          "p95_ms": 543.72,
+          "max_ms": 551.919
+        }
+      },
+      "lookup": {
+        "calls": 6,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "routes",
+            "fields": [
+              "origin",
+              "viewer"
+            ],
+            "input_bytes": 28,
+            "output_bytes": 134
+          },
+          {
+            "command": "dm-travel-quote",
+            "fields": [
+              "actor",
+              "route",
+              "mode"
+            ],
+            "input_bytes": 41,
+            "output_bytes": 50
+          },
+          {
+            "command": "adjudicate",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].route",
+              "actions[0].mode"
+            ],
+            "input_bytes": 105,
+            "output_bytes": 210
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 628
+          }
+        ],
+        "fields": 13,
+        "repeated_string_values": 5,
+        "retry_calls": 0,
+        "input_bytes": 187,
+        "output_bytes": 3112,
+        "context_bytes": 2902,
+        "changed_rows": {
+          "state": 1,
+          "transaction_log": 1,
+          "scheduled": 3,
+          "journey": 1,
+          "chronicle": 1
+        },
+        "warm": {
+          "n": 30,
+          "p50_ms": 8.495,
+          "p95_ms": 10.721,
+          "max_ms": 12.408
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 777.004,
+          "p95_ms": 940.26,
+          "max_ms": 1223.39
+        }
+      },
+      "identical_final_rows": true
+    },
+    "retry": {
+      "prepared": {
+        "calls": 2,
+        "steps": [
+          {
+            "command": "restore",
+            "fields": [
+              "[0]",
+              "[1]"
+            ],
+            "input_bytes": 14,
+            "output_bytes": 4006
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].attribute",
+              "actions[0].skill",
+              "actions[0].modifier",
+              "actions[0].dc",
+              "actions[0].stakes",
+              "actions[0].public"
+            ],
+            "input_bytes": 182,
+            "output_bytes": 137
+          }
+        ],
+        "fields": 12,
+        "repeated_string_values": 0,
+        "retry_calls": 1,
+        "input_bytes": 196,
+        "output_bytes": 4143,
+        "context_bytes": 0,
+        "changed_rows": {},
+        "warm": {
+          "n": 30,
+          "p50_ms": 28.974,
+          "p95_ms": 33.838,
+          "max_ms": 34.723
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 308.343,
+          "p95_ms": 347.981,
+          "max_ms": 359.837
+        }
+      },
+      "lookup": {
+        "calls": 4,
+        "steps": [
+          {
+            "command": "restore",
+            "fields": [
+              "[0]",
+              "[1]"
+            ],
+            "input_bytes": 14,
+            "output_bytes": 4006
+          },
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "transact",
+            "fields": [
+              "id",
+              "expected_revision",
+              "actions[0].op",
+              "actions[0].actor",
+              "actions[0].attribute",
+              "actions[0].skill",
+              "actions[0].modifier",
+              "actions[0].dc",
+              "actions[0].stakes",
+              "actions[0].public"
+            ],
+            "input_bytes": 182,
+            "output_bytes": 137
+          },
+          {
+            "command": "audit",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 5,
+            "output_bytes": 702
+          }
+        ],
+        "fields": 13,
+        "repeated_string_values": 1,
+        "retry_calls": 1,
+        "input_bytes": 201,
+        "output_bytes": 4965,
+        "context_bytes": 822,
+        "changed_rows": {},
+        "warm": {
+          "n": 30,
+          "p50_ms": 25.22,
+          "p95_ms": 38.185,
+          "max_ms": 39.46
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 575.42,
+          "p95_ms": 633.983,
+          "max_ms": 634.454
+        }
+      },
+      "identical_final_rows": true
+    },
+    "reconstruct": {
+      "prepared": {
+        "calls": 6,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 211
+          },
+          {
+            "command": "dm-social",
+            "fields": [
+              "observer"
+            ],
+            "input_bytes": 22,
+            "output_bytes": 337
+          },
+          {
+            "command": "journal",
+            "fields": [
+              "viewer"
+            ],
+            "input_bytes": 15,
+            "output_bytes": 2
+          },
+          {
+            "command": "routes",
+            "fields": [
+              "origin",
+              "viewer"
+            ],
+            "input_bytes": 28,
+            "output_bytes": 134
+          }
+        ],
+        "fields": 6,
+        "repeated_string_values": 3,
+        "retry_calls": 0,
+        "input_bytes": 78,
+        "output_bytes": 2774,
+        "context_bytes": 2774,
+        "changed_rows": {},
+        "warm": {
+          "n": 30,
+          "p50_ms": 7.402,
+          "p95_ms": 9.597,
+          "max_ms": 10.378
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 1376.051,
+          "p95_ms": 1471.431,
+          "max_ms": 1503.364
+        }
+      },
+      "lookup": {
+        "calls": 6,
+        "steps": [
+          {
+            "command": "status",
+            "fields": [],
+            "input_bytes": 0,
+            "output_bytes": 120
+          },
+          {
+            "command": "sheet",
+            "fields": [
+              ""
+            ],
+            "input_bytes": 2,
+            "output_bytes": 1970
+          },
+          {
+            "command": "dm-world",
+            "fields": [
+              "key"
+            ],
+            "input_bytes": 11,
+            "output_bytes": 211
+          },
+          {
+            "command": "dm-social",
+            "fields": [
+              "observer"
+            ],
+            "input_bytes": 22,
+            "output_bytes": 337
+          },
+          {
+            "command": "journal",
+            "fields": [
+              "viewer"
+            ],
+            "input_bytes": 15,
+            "output_bytes": 2
+          },
+          {
+            "command": "routes",
+            "fields": [
+              "origin",
+              "viewer"
+            ],
+            "input_bytes": 28,
+            "output_bytes": 134
+          }
+        ],
+        "fields": 6,
+        "repeated_string_values": 3,
+        "retry_calls": 0,
+        "input_bytes": 78,
+        "output_bytes": 2774,
+        "context_bytes": 2774,
+        "changed_rows": {},
+        "warm": {
+          "n": 30,
+          "p50_ms": 6.166,
+          "p95_ms": 8.484,
+          "max_ms": 12.742
+        },
+        "fresh_process": {
+          "n": 20,
+          "p50_ms": 790.369,
+          "p95_ms": 894.268,
+          "max_ms": 907.762
+        }
+      },
+      "identical_final_rows": true
+    }
+  }
+}

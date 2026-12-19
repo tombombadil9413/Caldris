@@ -1,0 +1,93 @@
+{
+  "rewind": {
+    "claims": [
+      "Accepted",
+      "Refused"
+    ],
+    "equal_tokens": true,
+    "stale_social_accepted": true,
+    "stale_player_accepted": true
+  },
+  "damage": {
+    "equipped_0_declared_0": {
+      "single": 4,
+      "typed": 4,
+      "attack": 4,
+      "spell": 5
+    },
+    "equipped_0_declared_3": {
+      "single": 1,
+      "typed": 1,
+      "attack": 1,
+      "spell": 2
+    },
+    "equipped_3_declared_0": {
+      "single": 4,
+      "typed": 1,
+      "attack": 1,
+      "spell": 5
+    },
+    "equipped_3_declared_3": {
+      "single": 1,
+      "typed": 1,
+      "attack": 1,
+      "spell": 2
+    }
+  },
+  "integration": {
+    "unprompted": {
+      "seconds": 288,
+      "notices": [],
+      "decision_required": false,
+      "arrived": true
+    },
+    "public_prompt": "TEST MARKER",
+    "restored_waiting": true,
+    "journey_with_production": {
+      "location": "b",
+      "worked": 200,
+      "material": 13,
+      "bank": 15,
+      "paid_periods": 3,
+      "time": 300
+    },
+    "same_canon_place_legacy_offer": "invalid local offer"
+  },
+  "settlements": {
+    "2": {
+      "available": 1,
+      "explicit_waivers": 1,
+      "pay_first_rollback": true,
+      "waive_first_closes_claims": true,
+      "restored_retry_unchanged": true
+    },
+    "3": {
+      "available": 2,
+      "explicit_waivers": 1,
+      "pay_first_rollback": true,
+      "waive_first_closes_claims": true,
+      "restored_retry_unchanged": true
+    },
+    "4": {
+      "available": 2,
+      "explicit_waivers": 2,
+      "pay_first_rollback": true,
+      "waive_first_closes_claims": true,
+      "restored_retry_unchanged": true
+    },
+    "5": {
+      "available": 3,
+      "explicit_waivers": 2,
+      "pay_first_rollback": true,
+      "waive_first_closes_claims": true,
+      "restored_retry_unchanged": true
+    },
+    "8": {
+      "available": 4,
+      "explicit_waivers": 4,
+      "pay_first_rollback": true,
+      "waive_first_closes_claims": true,
+      "restored_retry_unchanged": true
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 **For player and ChatGPT review** · Opening assessment of M2 through M5, evaluated against [M6.0, schema 7](https://github.com/tombombadil9413/Caldris/tree/407766596830afaad87b57cad218b4b506538afb).
 
+[Response to ChatGPT and second-pass results](SECOND-PASS.md) · [Host trial protocol](HOST-TRIAL.md) · [Synthetic trial kit](Caldris-M6-synthetic-host-trial.zip)
+
 [First findings and recommendations](FIRST-PASS.md) · [Reproduction script](observe.py) · [Raw measurements](observations.json)
 
 **Recommendation.** Retain the approved foundations. Revisit how mixed damage is rounded and how a fully reserved debt can be closed. Test the balance of overload and respec pricing before repricing or changing risk. Measure how much work a turn requires of ChatGPT alongside mechanical execution time.
