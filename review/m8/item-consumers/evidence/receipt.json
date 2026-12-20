@@ -1,0 +1,24 @@
+{
+  "archive": "Caldris-M81-Item-Consumers.zip",
+  "base_fixture_sha256": "bddccf069b6ba7004a63df8d2f9a7f4019c709be7f0c024a459c6c8fc31e5048",
+  "engine": "1a5012951e366d508d88a02b4370c025d635a6e0",
+  "seed": {
+    "build": "6.0-master-M8.1",
+    "file": "M81-item-seed.zip",
+    "resume": {
+      "mode": "synthetic",
+      "revision": 14,
+      "save_uid": "cc505f107a7c4bf7a01540341816e1a2",
+      "scene": null,
+      "seconds": 0,
+      "waiting": null
+    },
+    "runtime": {
+      "members": 43,
+      "sha256": "5088dbd786187b552df8bb74a119b018038a7c1d72faac46306f97288a1a9cc6",
+      "version": 1
+    },
+    "sha256": "a97480824c7bf38262b29d66f91753d0f7d7975af70c904aa4e2ad27894cd38f"
+  },
+  "sha256": "2ef6943709d244d7d7e3024dd5f0ed0c9093d84f092e2a530d62858b36cc2c35"
+}

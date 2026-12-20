@@ -1,0 +1,25 @@
+{
+  "deflection": {
+    "binding": {
+      "id": "enchant.deflection_band",
+      "version": 1
+    },
+    "charge": 1,
+    "defense": 2,
+    "lot": "item-consumer-courier"
+  },
+  "exact_retry": true,
+  "fear_delta": 2,
+  "innate_magical_refused": true,
+  "natural_deflection": 2,
+  "python": "3.12.14",
+  "runtime": {
+    "members": 43,
+    "sha256": "5088dbd786187b552df8bb74a119b018038a7c1d72faac46306f97288a1a9cc6",
+    "version": 1
+  },
+  "sha256": "2ef6943709d244d7d7e3024dd5f0ed0c9093d84f092e2a530d62858b36cc2c35",
+  "ward_charges": 0,
+  "ward_hp": 0,
+  "ward_life": "stable"
+}

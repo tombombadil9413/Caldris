@@ -1,0 +1,3888 @@
+[
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.adaptation_cloak",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4c8c829d0fd00896277d0a394073583170d8b8487d11054ff61cba95d7cecdae",
+  "dependencies": [
+   "verdance.natural_adaptation@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.beacon_lens",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a0ccbbc135a48032af48050344890602feda4714fd8dfc4329a67eaf1b2189aa",
+  "dependencies": [
+   "radiance.beacon@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.briar_guard",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "cb8149cade3f8bd0b60cea86c727e17f908a7e2097ec196e0ee3f691cece15c1",
+  "dependencies": [
+   "verdance.bark_guard@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.calm_rein",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "75e3a2b554f4019e79a9a0abca8064e1222e975d5fd54e369f32cd24e1d3141f",
+  "dependencies": [
+   "verdance.calm_animal@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.cinder_compass",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "7cd61b2e43902ba2aca97d4e3445c3b81fdabc4e85b3d3dadf2caf51e3b74a48",
+  "dependencies": [
+   "flame.heat_sense@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.clear_condenser",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9a23a6ac5357599788762d70994a8b25f2f8676fea91e29c176a70aef6157514",
+  "dependencies": [
+   "frost.condense@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.clear_thought",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "008b437072e7dbacd6439ba474b1624258309c93d012a50cdd066aca9b5ee32b",
+  "dependencies": [
+   "radiance.clear_mind@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.cold_archive",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "cea5c1206f9865a364eb99d5b8fb5e69c6a2b455348bba9873d3f1c1ccf038d8",
+  "dependencies": [
+   "frost.preserve@1",
+   "arcane.force_barrier@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.consecrated_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2160823795e96a61f1f25ffcd88161949445e6a44b53133fa3dbd691449aa59f",
+  "dependencies": [
+   "radiance.rebuke@1"
+  ],
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-undead-radiant",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.cool_cup",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "16998ed586156c1087a8139cbfa2ad635cfe5436bcffa16dccf9b1c776e9674d",
+  "dependencies": [
+   "frost.chill@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.darkglass",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9582dcf1d5f44b508cae0e6749d849e0b2307b7c4ca1678750ae448f51d9bb45",
+  "dependencies": [
+   "umbra.shadow_sight@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.deepwork_frame",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "5626e2a92886c8c85e5e11013909b44a54a8fcd071ec2ff720cb3e878505820b",
+  "dependencies": [
+   "stone.tunnel@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.deflection_band",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4d39b372395a67ba5da6b9f0bb104c4633a2d5d62a18f60f8959cc6098731ec4",
+  "dependencies": [
+   "arcane.shield@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.physical-defense-reaction",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m81_item_consumers.py::Consumers.test_deflection_recharges_spends_on_miss_and_replays_exactly"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.disjunction_rod",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "39b1ac49d4febe3c6bae4afb5a5c9e43bdd06e108784faf7256077c2690d88a3",
+  "dependencies": [
+   "arcane.dispel@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.draught_fan",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "0dba5d4f34b446e008e85a3e180baed271ce2aa77cb3c71269b77e09f9914054",
+  "dependencies": [
+   "storm.gust@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.dread_seal",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "30ce5f17ddc4cfe63f4b081e770165479f7eba896bde91498da5680046ca3d44",
+  "dependencies": [
+   "umbra.dread@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.dryweave",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "7cab7c7f8d35263f1fe31210082558df0552faea55f1aae89bbd81b9f0fdf773",
+  "dependencies": [
+   "storm.dry@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.duskweave",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "d6c6b57198e3e0943caec9ab3a07f43dc5238c3d6d4a1a3a3cf5d085223b0918",
+  "dependencies": [
+   "umbra.veil@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.echo_chamber",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "fc793a58cdf6338bbff534073c8c852e129a578e726c6b6a79c3f45414adb0a1",
+  "dependencies": [
+   "storm.echo_locate@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.ember_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "fa80db3c86d84a6585b62d5891e54316eea437f8742afa0a99f966704f1c3024",
+  "dependencies": [
+   "flame.fire_lash@1"
+  ],
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-fire-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.ember_key",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2b478cb5bc383e3ff9391ae59c93875d7fa12960c658c2cb4a1696c061ac70d8",
+  "dependencies": [
+   "flame.kindle@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.everglow",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "bd49333dcfb35bdf45c5c7d742e369ce7a94f4cdd097b3e4fd8dda017c114cff",
+  "dependencies": [
+   "radiance.light@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.fallcatch_ring",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f94cf71e7042f85bc9fe63944bf851b06f2c74ced767827832208da7ccc06622",
+  "dependencies": [
+   "storm.featherfall@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.false_face_brooch",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a266a4dd3ed454a060fc9319d1470647e0c2c86fa173506fb19824c4f9ea710a",
+  "dependencies": [
+   "umbra.disguise_self@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.firesafe_apron",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6a4a893cc44367190fa17f31e7d49442fa41177a5386281852a3efc4998c23f9",
+  "dependencies": [
+   "flame.fire_ward@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.force_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a2bac309189c45bc9b5008ef0082ce6445811aa7eb74211eafb9b16704583270",
+  "dependencies": [
+   "arcane.force_dart@1"
+  ],
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-force-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.force_grip",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c35977756ed39ddacefa1c3feabb4e20fc24e0ac8695d0d07ab1d9c2277aa89f",
+  "dependencies": [
+   "arcane.mage_hand@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.forged_memory",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a8bf9434e01f4dd98d5aeef910e902c2cc38bb527e2d4a35b9ea9cb1eccc84bc",
+  "dependencies": [
+   "flame.tempered_steel@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.foundation_rune",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "da45a3ec697fc781e76df40a778b03803a0cdba118569e620a57c7761e390fce",
+  "dependencies": [
+   "stone.fortify_structure@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.furnace_scepter",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4576046ca8fffca1b3566b1abc669f9cb08de9c8d1e6352a521bf51e1be6ed27",
+  "dependencies": [
+   "flame.furnace_heart@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.ghost_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "d5f6dbab1c64e04185e7cb308a8427d207ec1fe8b139eb72f18e1965d577af4a",
+  "dependencies": [
+   "umbra.false_image@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.gill_pendant",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4ac707f976869858fa80f9e0dd1a6468c897aaa503101a6adc0bc7f6031c991b",
+  "dependencies": [
+   "frost.breathe_water@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.glacial_plate",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a2b943d0c7e0fdb32ecc690eb36b31e29b6fa859656340ca0684d7f4c16cab22",
+  "dependencies": [
+   "frost.ice_bastion@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.resist-cold",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.graft_knife",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6ac177dff8a36af00670e0ffff24d54f3363d9550dde806703e7bb3ee7448ea5",
+  "dependencies": [
+   "verdance.graft@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.hallowed_threshold",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9633a37cecd1d0953cb8419d9b431ce1af84c22cdf33b7c148b2682953b8a92e",
+  "dependencies": [
+   "radiance.hallowed_refuge@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.harbor_anchor",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f9d24a55664160615ef95bd0210a102c00e2c69e0db542952185fc0e3decf2f0",
+  "dependencies": [
+   "frost.glacial_harbor@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.hearthstone",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "ec292e7f07459383470784063254f23b94728e6ff367b17f6409316f18df46dc",
+  "dependencies": [
+   "flame.warmth@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.herbal_lens",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a8ebe465bd57b001be882511b7937457c173860ad11d9603ed7fccb45077cb78",
+  "dependencies": [
+   "verdance.herbal_insight@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.hidden_compartment",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "60f28e0e31a54331a2f6b0bb23480007d49c8f412e886e4a84a4c0e22d329642",
+  "dependencies": [
+   "umbra.shadow_screen@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.huntsman_s_point",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "35da279f438a6e8ddb4f0f89f7ba105641c8b94d58d55d1f8d76a13d1549e51a",
+  "dependencies": [
+   "verdance.thorn_dart@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-natural-beast-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_huntsman_edge_uses_pinned_target_and_actual_weapon_lot"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.keen_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9d60852555d4a14505beaaccb1e7b15bfe711bfb1d5863dfa030c481a836ddc1",
+  "dependencies": [
+   "stone.sharpen@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.edged-weapon-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_vessel_review_exempts_only_matching_form_and_keeps_drafts_gated",
+   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.kiln_heart",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "1b0f4d44b1a24c668b4ec4b14b8ea6341d510d899f344dedec3d89800845bcad",
+  "dependencies": [
+   "flame.smelt@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.lens_of_appraisal",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b10a4d1d1c70493004ab20c93a84af4cf4b2e31c7efb5dd6dbeea835792206da",
+  "dependencies": [
+   "arcane.identify@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.living_span",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f93d195cdd4e511157a3d94b9442ab4e382d7ab5a3a22e495bf94373194858d6",
+  "dependencies": [
+   "verdance.living_bridge@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.mason_s_measure",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f09e3b886d975099617df049e8adae68d4787954581e24d7a1c8c786dfa152d0",
+  "dependencies": [
+   "stone.mason_s_touch@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.merciful_band",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4a285080dd4c5f594508d209108b5d15054ff4cc2e2b30044ac51119c7880287",
+  "dependencies": [
+   "radiance.mend@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.mineral_sieve",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "aaea1fd52c38f5ea8daf81cd6295c81f8b1f7a8677bcec036869b453774c0067",
+  "dependencies": [
+   "stone.mineral_filter@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.mirror_guard",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "87532060c66a97d8e48b8c787e084261c754bc1e95519cf31fd865da24f99eee",
+  "dependencies": [
+   "umbra.afterimage@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.mist_cloak",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c6373afda8d33f8edd9aedc25b4da57dcce1ee0b717cbf83e8e69ed4d1fc56c3",
+  "dependencies": [
+   "frost.fog_veil@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.night_ink",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "e21ee68004cb1af1b16f38648eb418a67c5455f7ecab90d61cd8d1646a5fe045",
+  "dependencies": [
+   "umbra.shade_mark@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.orchard_covenant",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "5075a51cd34dc451376f8bd2b65833782531212c9c63a7e945a84cf9f60c7cb4",
+  "dependencies": [
+   "verdance.orchard_bloom@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.ore_needle",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c9a400eaa609bd9affc57a9976cc5e7603d0e6bca53452dd44d950b2c8fab154",
+  "dependencies": [
+   "stone.ore_appraisal@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.physician_s_rest",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "796fe2c1eeba78cc89a79ace1bc354490b608877e2e36b6b8748a490fe477543",
+  "dependencies": [
+   "radiance.greater_mend@1",
+   "verdance.accelerate_recovery@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.piercing_point",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "98e15eda6a24b06140351cdd3654e03d89bac91183f3b4db7cafa999d5639dfc",
+  "dependencies": [
+   "stone.metal_bend@1"
+  ],
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-penetration",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.plumb_charm",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9b1d1500e6778f834cf68bc45dac0f136f09174d99cee060668ab02b759b06b9",
+  "dependencies": [
+   "stone.stone_brace@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.pollinator_frame",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "89bb7e8b5d0f2f1e698753d24fc7c6f78a8e28416f9e5cb11ffaacced6f49a25",
+  "dependencies": [
+   "verdance.pollinate@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.preserver_chest",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "8ffd1a0b12517648e0c0f60407a9ec5846441ef977a345da01f41c479a195e6e",
+  "dependencies": [
+   "frost.preserve@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.procession_of_echoes",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "936512830befda00836b72246ef23cb0fd05ac4b33ff6f357bcf3cd40f1c598b",
+  "dependencies": [
+   "umbra.phantom_legion@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.purity_basin",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "601b22ea72f70c139779e75bbc74531a8775e9d653444688fc6b7a2f9da23be2",
+  "dependencies": [
+   "radiance.purify@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.quiet_sole",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "0c687102978c531ab7473badd0ee29ee14bb9b649836ae6196bf47bb3fe5299d",
+  "dependencies": [
+   "storm.sound_mask@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.reinforced_harness",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "176cd031d202a5c27881496e314cf77c32cc71bdce1f7dfb6f29c3ec97c55979",
+  "dependencies": [
+   "stone.stoneskin@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.armor-dr",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.reservoir_i",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "51be676e3bc668e0851196b0daa520c2a633d909254f0d1222a1d86960c3a831",
+  "dependencies": [
+   "arcane.mana_transfer@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.reservoir_ii",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "76d901c9fb48e1f9e1e414a87d0d0fe250880baae4b3658857e79de508e4e13b",
+  "dependencies": [
+   "arcane.mana_transfer@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.restorative_reliquary",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "585830a912a7fa1f2e592743d43c6530bb23a34383e641f1d43f3efce3fd17dc",
+  "dependencies": [
+   "radiance.greater_mend@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.rime_treads",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "e8dd26c481a3c574607bf9a380f9272116559c9d2c1992d53f5e4a1142e58717",
+  "dependencies": [
+   "frost.rime_slick@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.root_hook",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "03343f181fb0fd740f45b85675f3f764326e52b537a6b94ae37de993d4e8b9b3",
+  "dependencies": [
+   "verdance.root_grip@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.sailkeeper",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "32e7d50b429d9916f92e0a7e3cebbad4dd47222a7d7d225262e33c96d9a4b3dc",
+  "dependencies": [
+   "storm.wind_sail@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.sanitary_vessel",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "21893bc8da66f94d858c45ca9cc411d138992c3b7972156e854050dfa501b2cb",
+  "dependencies": [
+   "radiance.sanitary_seal@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.seed_keeper",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f43259b7a3b8f57a25879317f3a4c69d8e7b12aac1490dda8c39310104d2ab9f",
+  "dependencies": [
+   "verdance.sprout@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.seismic_plate",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "8a130f2f0e485e6154570b9d5c170ed95a0cdfccf29503c68ab0fa8209a97fa4",
+  "dependencies": [
+   "stone.seismic_listen@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.sentinel_chime",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c4a3e1b160a2316c3f7573b098120c9dc2b4f82bb09b2112979e6b4aa6c5285b",
+  "dependencies": [
+   "arcane.alarm@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.silent_screen",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "1844ceede7fd48f7a5655a0840dce188fa7ed4178e8f1d2b2854242545ecfe03",
+  "dependencies": [
+   "umbra.shadow_screen@1",
+   "storm.silence@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.sky_harness",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "05c5b9dcf2431058842b3fa17bb3534ce8de6266fede651be693d8fe6bf3bec8",
+  "dependencies": [
+   "storm.flight@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.smith_s_hand",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "daddd8ef293d93f9f90013a85ee07c39cdf0e88747945e46962c80d50530d892",
+  "dependencies": [
+   "flame.forgehand@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.smoke_draw",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a56f6297b97b5dc1d4648872247646beace256e35430d3735c50ec8eb2ff720a",
+  "dependencies": [
+   "flame.smoke_vent@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.solar_crucible",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "0b522f681b8918ee84e5d79229bbb35de7e824a10dcb01c1e681e3b7295b6ddd",
+  "dependencies": [
+   "flame.solar_furnace@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.spatial_coffer",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "7f0e5ed20aa8df9b2a70f62d668e8ffba3e1ad6397263e5b5c510e9806553c39",
+  "dependencies": [
+   "arcane.spatial_satchel@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.spatial_pouch",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "afafe4c4ee2ce11324b255158d77f356e95e5f7e5ca39af2f5cd5c148c7f578f",
+  "dependencies": [
+   "arcane.spatial_satchel@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.speaking_horn",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4902d0f21199a60a362dca8173b5a5c14e469cc3edffd13e612f6651a7dcb47b",
+  "dependencies": [
+   "storm.whisper@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.stasis_casket",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "85143661996a5abadb19f5f5df254b83a07763d63005013e0a0cdb23018d5bce",
+  "dependencies": [
+   "frost.cryostasis@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.steady_heart",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "e64ed40220261a45edfe753e81ef7e8381c50a26a0699c2453c3e39a7c1ddb45",
+  "dependencies": [
+   "radiance.courage@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.supernatural-fear",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m81_item_consumers.py::Consumers.test_steady_heart_native_fear_and_duplicate_lots",
+   "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
+   "test_m8d_candidates.py::ItemIntents.test_scope_binding_refusals_and_original_record"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.surefoot_sole",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "aef84689ca500b97e37e511fe1e107581e16a790c4bf48153e908b721f1f0d91",
+  "dependencies": [
+   "stone.gravel_grip@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.tempering_frame",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "72bbc8fd14ba5507e2c6aab6090d554cc3575996d8223f0165f6db80a829c094",
+  "dependencies": [
+   "flame.tempered_steel@1",
+   "stone.metal_weave@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.tempest_bell",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2fc246b4c0ec83bf0865ee9e3b8d2a64c1460fa4c1d175bd12f0b9372a8bd803",
+  "dependencies": [
+   "storm.weather_turn@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.thawing_clasp",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9d9c296be31cd1fb32eed6fb27c43885cbe4badcb6c006b3a5d8d43ff07ad16d",
+  "dependencies": [
+   "frost.thaw@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.thermal_shunt",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "ea060f9d2dfd24032e7fa0ef604d16540d98fb4f8eaae07fae482ca2b0df1f59",
+  "dependencies": [
+   "flame.heat_sink@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.threshold_gate",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "ad7791cd067b2eb4eac41f3a8424c09099750602f557c3a9c30d4b6d1aea03f7",
+  "dependencies": [
+   "arcane.gateway@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.thunder_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "06b661fc4fd5e22199541eb309b5e96ebfef13cb06a82213da524885323ed899",
+  "dependencies": [
+   "storm.lightning_chain@1"
+  ],
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-lightning-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.trail_locket",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "5996db94b89411c22fec325e8bc63c289caa3ac57e29cce55075bea47ca8cbd6",
+  "dependencies": [
+   "verdance.scent_trail@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.true_mark",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "98ff2b6d2c3379fa1cf77cf648ed1ca31b356776a54b9f19e14ffc39d3491c90",
+  "dependencies": [
+   "arcane.arcane_seal@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.unremarkable_finish",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6993a6b45d4fe45663012fb4b0be2fdd399ee4580b9bc8593a476243b5efa603",
+  "dependencies": [
+   "umbra.mask_presence@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.unseen_pavilion",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a1f2c586ca8a56783068edabd948b4cd54c3ef909e85e6fc6e0bb25a79b4099f",
+  "dependencies": [
+   "umbra.unseen_sanctuary@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.unyielding_shield",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "da4817b333d86bb507d595075e016f04cf45b6f2f3e2528764c31d7950f13c3f",
+  "dependencies": [
+   "stone.bulwark@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.vanishing_mantle",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "5230d1007a50d153b1c298e590141c88472bcecd0be7261cbb0d1acffb06fc80",
+  "dependencies": [
+   "umbra.invisibility@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.ward_of_the_last_breath",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "0ddec66413e544aeaaa556bfaf3c8caf38c679d974347ddbd2a700249a688668",
+  "dependencies": [
+   "radiance.mend@1"
+  ],
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.enter-dying",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m81_item_consumers.py::Consumers.test_ward_uses_one_charge_on_lethal_transition_without_healing_or_reaction"
+  ]
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.wind_vane",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "23f2e060431b1eaab5e30ab8e0c15fd8216e036e700ece840c0e3eb2c87bf7b2",
+  "dependencies": [
+   "storm.wind_compass@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.windstep_boots",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "7f3a23c85148ef1cd41c476752f0701a5ee366a41c7befaa48071eb0256ff659",
+  "dependencies": [
+   "storm.wind_step@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.winter_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "589038f6ff7ad585f2c6afa21cd24c07f90e1fe74bf75974e54aec49d0f6b7f0",
+  "dependencies": [
+   "frost.ice_lance@1"
+  ],
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-cold-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.winter_lining",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "3768e939a34a6a0915ce5ef8e16741bd865b44944c66ae25784de94d5db36acc",
+  "dependencies": [
+   "frost.frost_ward@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "enchantment",
+  "origin": "authored",
+  "kind": "enchantment",
+  "id": "enchant.witness_lamp",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "96fb93a5ab0db1add5c10a538f5607379e235776cc77abebb61598f79ad90379",
+  "dependencies": [
+   "radiance.guiding_light@1"
+  ],
+  "status": "staged",
+  "work_group": "enchantment: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.adaptation_cloak",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a064bc3fa990fb2527b4ddd1bab481c4fd9a4d0b68eff2bb67b00af7ec265c26",
+  "dependencies": [
+   "enchant.adaptation_cloak@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.beacon_lens",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "ee85ef6504680cb6a83b9e74bc5964bbf9229cd0969438428bbfb81dbf97f8e9",
+  "dependencies": [
+   "enchant.beacon_lens@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.briar_guard",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "dd6cc0e6d1eec2db48fe968f9a26198def259dc458f00da28b4355e97a3d89e8",
+  "dependencies": [
+   "enchant.briar_guard@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.calm_rein",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9e740ca8d2aab67d4006c48e73698c95f8aa1eaa3dc43440c1d21e1bdd182285",
+  "dependencies": [
+   "enchant.calm_rein@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.cinder_compass",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2735e8a916aa8f07b89c64353682e5bfc581c295e1175804ba76cbbd579a153a",
+  "dependencies": [
+   "enchant.cinder_compass@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.clear_condenser",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b39853610802cd02c8dc0c48bf621cdaca29f5e4023b86c616791e7cc7be066e",
+  "dependencies": [
+   "enchant.clear_condenser@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.clear_thought",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "256a8867d6c55e5805b59b14b10461f339bc7895b2824830031b3f7c9756acab",
+  "dependencies": [
+   "enchant.clear_thought@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.cold_archive",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c61e23ab636fed0511926bc7e856c1e42fd1edca8ae5d8e64fe572c85b38c2f8",
+  "dependencies": [
+   "enchant.cold_archive@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.consecrated_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "80cb077cc45c0f0fa88df5a983365aa2a125341b2d2313cc0afce647fb3260c0",
+  "dependencies": [
+   "enchant.consecrated_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.cool_cup",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b99fdda41e50071bc6d71e3a5facddbcc0e89a1f4ea22770af7c24366b8e3df3",
+  "dependencies": [
+   "enchant.cool_cup@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.darkglass",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c2f166fb403807bd37f6872d0d6713e70eea25b38bce36989d2207a86a06e870",
+  "dependencies": [
+   "enchant.darkglass@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.deepwork_frame",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c033d4c2b1f28ef25ca515ee46f7f4040e280d845b7f18514b3dab9f5e3ca82b",
+  "dependencies": [
+   "enchant.deepwork_frame@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.deflection_band",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "15e82af335e86107db417723adaecc3f140f78628fbfe8a217fb107e1aecfb2d",
+  "dependencies": [
+   "enchant.deflection_band@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.disjunction_rod",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2cf15b37ba1586eae5f0ecad2fcca02ee258425628cde1f9d4227a886fbf999c",
+  "dependencies": [
+   "enchant.disjunction_rod@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.draught_fan",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "21cb9f44de5f8b6a3fe311c34ac967714d489c962de03b20828ca39b6d6dec38",
+  "dependencies": [
+   "enchant.draught_fan@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.dread_seal",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "26237152271ce1944d95331c9bc81c1f38f648f8e61faf5dd627b4dfa43e4a1c",
+  "dependencies": [
+   "enchant.dread_seal@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.dryweave",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f988218296d290424eab7fdd01122569bbedbd7e5cdb515e7005b90799adb2ca",
+  "dependencies": [
+   "enchant.dryweave@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.duskweave",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "bc3259da575a4c6cebf9d82b439835cfb37e325ba91fb5bc9dcce411b9d2e46e",
+  "dependencies": [
+   "enchant.duskweave@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.echo_chamber",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c06b6911f19b3e3eee1862d253438dde3b4f682b115a35cda20b0229d73b48b1",
+  "dependencies": [
+   "enchant.echo_chamber@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.ember_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "eabef4025e9c64f3c5ea29b6d0ed1e347133584e257d70ec9e29b3351b59dbae",
+  "dependencies": [
+   "enchant.ember_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.ember_key",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "ef5aca03491e0be149fddae586b31ad3b8454cf29571c21ad8f50dfb0c697a21",
+  "dependencies": [
+   "enchant.ember_key@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.everglow",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "61d905d8e712f204c500f13f2610666ad3eba4129fe3045072e87ea699b84deb",
+  "dependencies": [
+   "enchant.everglow@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.fallcatch_ring",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "5436fbf0d073d379cee039618d76251c00719c84764965fcb1d247fb02041726",
+  "dependencies": [
+   "enchant.fallcatch_ring@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.false_face_brooch",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "efc5ea56692203432f2b0842957976d645fb9a2527d5eefd666c040bd9548b2c",
+  "dependencies": [
+   "enchant.false_face_brooch@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.firesafe_apron",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c4167b49916fe7104f379d22ac88d5ae1be2a28a228e32d6bce4cf62c813d9d6",
+  "dependencies": [
+   "enchant.firesafe_apron@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.force_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "86be36280bd3e0a1f5f12b6b8752c1ed1fc979f408121b52fac6fdfad086dc0c",
+  "dependencies": [
+   "enchant.force_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.force_grip",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6a8e5c460259c722728aa9cd090cb491dd62c73b8e19584b4e398391b90306fa",
+  "dependencies": [
+   "enchant.force_grip@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.forged_memory",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "238727ee4222f9ab5cd05b9b0900a30dd41d6dc024fb5f195311d3cf3076ee1d",
+  "dependencies": [
+   "enchant.forged_memory@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.foundation_rune",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "e435874ee280e3d1d5a6d73e8cdbb6ebbb30baea9461dca0897c44c56e77bb59",
+  "dependencies": [
+   "enchant.foundation_rune@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.furnace_scepter",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "44685988790f5dc65e3069a950a234b54cee834804010e4cc4e4c67ddc28a73a",
+  "dependencies": [
+   "enchant.furnace_scepter@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.ghost_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "3f089e36f2baf4d83473d99dace3d7a7fbce5988e1736cbbb96069d864dc732e",
+  "dependencies": [
+   "enchant.ghost_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.gill_pendant",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "20fb0d2c06c0282ef52dafdf7464160fbed02692d2842e45bdf0d2a8b42175cd",
+  "dependencies": [
+   "enchant.gill_pendant@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.glacial_plate",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6b38dc2a010e4a09ef637380d57bc3e38274fe082888134977fdec17c29b9d9d",
+  "dependencies": [
+   "enchant.glacial_plate@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.graft_knife",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6432e291cc486d735b2b7a1b7f88564b21a8ff80b61b4d4c609ba012cf8e9b1f",
+  "dependencies": [
+   "enchant.graft_knife@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.hallowed_threshold",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "334aead0d6f91a6a7a9581c2ecb5c9229202c808c78b0c3d394df0a2f5324823",
+  "dependencies": [
+   "enchant.hallowed_threshold@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.harbor_anchor",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "00858187ce8d028c0ac471ca52efb7c7428beaf5a8cf78b07d494a9024b227e6",
+  "dependencies": [
+   "enchant.harbor_anchor@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.hearthstone",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "0921f625e295d2ab5e30e7ec6c461f91515fbb4c65f13d74782132549e307425",
+  "dependencies": [
+   "enchant.hearthstone@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.herbal_lens",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "33a7a231b35f48f82b68676ea356cace8009a5423644dcd75bf00c71d280fcd4",
+  "dependencies": [
+   "enchant.herbal_lens@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.hidden_compartment",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "51db6528fc671d7ef755316733765d28dcf09f017119959861737809e55ae155",
+  "dependencies": [
+   "enchant.hidden_compartment@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.huntsman_s_point",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "73bcd988b1394e1838d0e797842a25b57907d6ac26c24f70692766fc9232e18f",
+  "dependencies": [
+   "enchant.huntsman_s_point@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.keen_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "da482206234ab6ad4d151cb13709be5883e001999aa54992bd8b0b69ef94367c",
+  "dependencies": [
+   "enchant.keen_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.kiln_heart",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "3ab9c95a92b15988c868f5744c4ea54bdbd0856c19d8e6c546e1e7bfcb17802d",
+  "dependencies": [
+   "enchant.kiln_heart@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.lens_of_appraisal",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "e77ec99ec6e4f56426d5492e9ff0efd7bffc3e57fab130c0b72e008e50ee2d11",
+  "dependencies": [
+   "enchant.lens_of_appraisal@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.living_span",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "8628250c2d2a080f37ba4a992727dc957e76d9da77e80bc29eb8b4fe04e93e6e",
+  "dependencies": [
+   "enchant.living_span@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.mason_s_measure",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "adca485bf21136669b6dc17b5998a92f9d9da27106ea9671f2a76cfd9ed48ade",
+  "dependencies": [
+   "enchant.mason_s_measure@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.merciful_band",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "14f0a6207b4bac9b7992537cfda486f2172458603652efe98b9586320513f4e0",
+  "dependencies": [
+   "enchant.merciful_band@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.mineral_sieve",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "d943218e10bb669a021b1b4f9687dc959b1ba2593e4521c5bcb889b6ad2603d7",
+  "dependencies": [
+   "enchant.mineral_sieve@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.mirror_guard",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c05cf5b75d1422558f9b510b1d873f962bf7221f29fde8b1b401ad2964ed1122",
+  "dependencies": [
+   "enchant.mirror_guard@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.mist_cloak",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "cb2f85035752c8467fe49f6dbf422a3b34d65c09c99441be0a25bdb44adc84c2",
+  "dependencies": [
+   "enchant.mist_cloak@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.night_ink",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "8c360eb710e30e33520026c4d31ad0e7b08b53db57d2b6ced360cce68fd8f2f9",
+  "dependencies": [
+   "enchant.night_ink@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.orchard_covenant",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "fd629259a4b1c6872f89f509676d544266f3ea2613f71bdc0408c8ada2f54892",
+  "dependencies": [
+   "enchant.orchard_covenant@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.ore_needle",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4aeda842af7f2aef1d9879bce7643ca40a5feb6a6aa4b8dd6a425626f4e81f8c",
+  "dependencies": [
+   "enchant.ore_needle@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.physician_s_rest",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "3a205e335dccb2a2ed96d5d7113a8b2f23a755b3b0a665dff1b129db3870e2bd",
+  "dependencies": [
+   "enchant.physician_s_rest@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.piercing_point",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "5c35048195e618b93e7f48072586d804fc9eff91ec9583ed2b8401f4fbbc074f",
+  "dependencies": [
+   "enchant.piercing_point@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.plumb_charm",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b191e4fb6a680d46cb0a372934db8fe793faab5c3aa4b40524b1368d3fd5f27d",
+  "dependencies": [
+   "enchant.plumb_charm@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.pollinator_frame",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "874f01aa8b8cfa2d7663217fecad077d1dc90ddbf61eb49a9cb6ab15f32c57b0",
+  "dependencies": [
+   "enchant.pollinator_frame@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.preserver_chest",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a0308e42d5547eda41f1f44ce6dfc543e16cce760feb5aba521d4a0b85686ddf",
+  "dependencies": [
+   "enchant.preserver_chest@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.procession_of_echoes",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9f242357d7c23c3b9b13845ec36426d1fd1a853b7a70d87a2b88680eb8da8c12",
+  "dependencies": [
+   "enchant.procession_of_echoes@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.purity_basin",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b7d0020d656f2b79046c2386117dea7c3a7dcc23c03106be8d19da51731fa31a",
+  "dependencies": [
+   "enchant.purity_basin@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.quiet_sole",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f56ca89bb1e9d21e321d0753faff2b51241be9f0d817bd4e9d0c82b341787415",
+  "dependencies": [
+   "enchant.quiet_sole@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.reinforced_harness",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c2ef52591c66045d5f75bb898227905aa44994addecca99aaf83cab0cc9ef278",
+  "dependencies": [
+   "enchant.reinforced_harness@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.reservoir_i",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "7fdd151f22d228d052cce8d904697dbc562ac4e78f89226a76d06447416d132a",
+  "dependencies": [
+   "enchant.reservoir_i@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.reservoir_ii",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "809bb7e5a74cf4f1fa36919a59619cf6f5bea35da7f1434760c746aa3fe43130",
+  "dependencies": [
+   "enchant.reservoir_ii@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.restorative_reliquary",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b65c5e84a531520722a3f33fe6f5fd5793e4373d05d7384d3322b3c1b9380d21",
+  "dependencies": [
+   "enchant.restorative_reliquary@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.rime_treads",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "adbc2a2c40b29c9bf6c22bd54dfe1bfe79778535b30b78d4649ce6a83ac56b00",
+  "dependencies": [
+   "enchant.rime_treads@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.root_hook",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f3f35e2d05f7edcd0d76b0835e3a6ea81350d926a0b1a38b93a7a4f00272dfdd",
+  "dependencies": [
+   "enchant.root_hook@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.sailkeeper",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4103fad1a777719e17197e81dc7285adb2029533def16b723a8ec63449712659",
+  "dependencies": [
+   "enchant.sailkeeper@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.sanitary_vessel",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2838a1a5e15c27456cbcb79aed714fc638f386408ff17d14068f57fa3f96d83b",
+  "dependencies": [
+   "enchant.sanitary_vessel@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.seed_keeper",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a714debe5e023cdec2ff91428a01d40f849de4e0811ae0a8a66f703ae3fd47ee",
+  "dependencies": [
+   "enchant.seed_keeper@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.seismic_plate",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "c170be94b0b0ffb16c0878b74519c05de9ce5cf5d4a703b2b0c58e92120fa99d",
+  "dependencies": [
+   "enchant.seismic_plate@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.sentinel_chime",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "1eb52dba81ea7bf3bde7fa0baceb45401b8631099fe231d4f4ba5aa2091a0e21",
+  "dependencies": [
+   "enchant.sentinel_chime@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.silent_screen",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6f44a67cf85f697edf5640f05434bb7fcc32f6571a39982eca797cb6797dfc8b",
+  "dependencies": [
+   "enchant.silent_screen@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.sky_harness",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "91753fb3c3d6e1aa22686a6dcc5ac517d31a9bad2c7aa8b7614934bde78fd319",
+  "dependencies": [
+   "enchant.sky_harness@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.smith_s_hand",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a1be863f12b577f0d9b8d7c35f580b757eda7bbaf989843f8e013220e5cc4e97",
+  "dependencies": [
+   "enchant.smith_s_hand@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.smoke_draw",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f2147dcca1b1be473e2ec0f4b13db97c8fd1b02b8d831e9443f09a306cb89b71",
+  "dependencies": [
+   "enchant.smoke_draw@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.solar_crucible",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "4a3c6047e7bbe3b96490fb647e0d4e48f0215af8ed318277bbe81c7f8a4ac276",
+  "dependencies": [
+   "enchant.solar_crucible@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.spatial_coffer",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "f029cfe2192461fb491344cb176cadc50372539e1283feaa07b5a231282c5014",
+  "dependencies": [
+   "enchant.spatial_coffer@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.spatial_pouch",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "98f32b2c4fb4bc6ec3a87e6f24eaeac77e2223e299493d755989b3181871a263",
+  "dependencies": [
+   "enchant.spatial_pouch@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.speaking_horn",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "389e55ac9ddde05b11ef0cec77ea31fb7722f43aa702f82987dd1c7b068139fb",
+  "dependencies": [
+   "enchant.speaking_horn@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.stasis_casket",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "737b2bab3b8a6afe53a7d65fa0a382aae39d89304cabb2d8cb3bc75e11cf6853",
+  "dependencies": [
+   "enchant.stasis_casket@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.steady_heart",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2fb4c8abc1063533795720aee3a7d3438aa39721a44b0f4befdc003877587335",
+  "dependencies": [
+   "enchant.steady_heart@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.surefoot_sole",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "2f4637f181c3511ee0c9af2c62cdd906abc80e0ef6e464c78721958f61e6202a",
+  "dependencies": [
+   "enchant.surefoot_sole@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.tempering_frame",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "054cf79e6912b5e1e2667c970b846bdc26b24e432e90e26cbf8ec57ca7c65e71",
+  "dependencies": [
+   "enchant.tempering_frame@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.tempest_bell",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "d715390097c580c2fe8e924b3f85e2da86901910db9e90e30fff859b3352d90c",
+  "dependencies": [
+   "enchant.tempest_bell@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.thawing_clasp",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "d9ba790e79b4ec1ca25aacb57e81b1f2ebb97ae372fb2735412666e2a90d3a5a",
+  "dependencies": [
+   "enchant.thawing_clasp@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.thermal_shunt",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "21f87216210c2945715a8c13ce6c20806ca01dd1eaf76635da46f8483307f6f7",
+  "dependencies": [
+   "enchant.thermal_shunt@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.threshold_gate",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9fa7cbce4f9b0edb19c56a9a8f92da9a33036a83ad17ea932edd9a73306558cb",
+  "dependencies": [
+   "enchant.threshold_gate@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.thunder_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "19bea0d22fd3de25a497a6a886ce945e8ec2f4a06c9528e5fc180039af3997c6",
+  "dependencies": [
+   "enchant.thunder_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.trail_locket",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "604b27116fa54c23e81882ba31c2a6aff365e6a5b679c60e4585e578be8e0897",
+  "dependencies": [
+   "enchant.trail_locket@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.true_mark",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9f43ad5d0a78fd9f48e932a7715a9e188ac13a9859e4b83e4a19bc97e39f0f73",
+  "dependencies": [
+   "enchant.true_mark@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.unremarkable_finish",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9c54e355d072a64fc9df77c769018c4d90b8edd953aa7aad2facbe35c2128a8d",
+  "dependencies": [
+   "enchant.unremarkable_finish@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.unseen_pavilion",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "454e5b43023bea32501c7c17688f7f07d0e236c75300674b325ce10feeebc205",
+  "dependencies": [
+   "enchant.unseen_pavilion@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.unyielding_shield",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "3586d943768c517db2afca763535313e02ecdccbb736324ee439133f43cbc3ed",
+  "dependencies": [
+   "enchant.unyielding_shield@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.vanishing_mantle",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "6b5f6fcdee749fb2be1d49475c7bae9f1ef94a4a9aad4ef0eeba37d40bd18bc1",
+  "dependencies": [
+   "enchant.vanishing_mantle@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.ward_of_the_last_breath",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "d107206dd6e66450b1ac489dc1abc1a4b43c0cfe1af31bd445439518b3193f04",
+  "dependencies": [
+   "enchant.ward_of_the_last_breath@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.wind_vane",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "9f09af78f4f7fc2324a0de63006b8a8d0e3b76f91de424f416deefea4a1c2535",
+  "dependencies": [
+   "enchant.wind_vane@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.windstep_boots",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "a89504b605e093039bc57730379884cb8da5c7df63b1043c34f2a2d4d63c6c97",
+  "dependencies": [
+   "enchant.windstep_boots@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.winter_edge",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "bead34be0aeee68ed944ddfd10a531b5cbd92202812b2df279cd8cd61db3b6ac",
+  "dependencies": [
+   "enchant.winter_edge@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.winter_lining",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "b5e6d39ae409ff587bb03aa9a9133b5a3f2d79fed8fabf954520ff75ae4a9715",
+  "dependencies": [
+   "enchant.winter_lining@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ },
+ {
+  "family": "binding-technique",
+  "origin": "derived",
+  "kind": "recipe",
+  "id": "binding.witness_lamp",
+  "version": 1,
+  "head": true,
+  "source": "review/Caldris-Enchantments-v0.1.zip",
+  "source_sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+  "row_sha256": "66aa55ab8fc1d19a8f9eb0f6cdbc4bb3bf666e25ebd661482fac24647016b534",
+  "dependencies": [
+   "enchant.witness_lamp@1"
+  ],
+  "status": "staged",
+  "work_group": "binding-technique: family triage pending",
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
+ }
+]

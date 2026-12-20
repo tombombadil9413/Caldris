@@ -1,0 +1,238 @@
+{
+ "checkpoint": {
+  "file": "Caldris-6.0-master-M7.2-staging.zip",
+  "sha256": "bcbf31f5dd083c1a869d9b29cc370b8f0412d998fe856646c4461443e2b78e45",
+  "runtime": {
+   "members": 40,
+   "sha256": "b4d110c641e60d47e6c8fb8d592d667a05ecb2b9c7b42f81e4f81ca4823d55be",
+   "version": 1
+  }
+ },
+ "parent_commit": "1a5012951e366d508d88a02b4370c025d635a6e0",
+ "evidence": "the commit that contains this summary",
+ "inputs": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/accounts.py": "017c17d3183e919b8476a54517da5b7e5aafe6d0a5cbc83e25d3a438041b78c9",
+  "engine/adjudication.py": "94a3435472982251a38b26bb1040b82c8f8ff14fa3e689e81838d7fb87634b56",
+  "engine/ancestry.py": "fd1b4d7dbe34d9994ee87a11d4cddefe69a41df340ba2bf71cba42e6d0850280",
+  "engine/atlas.py": "75e063ef76a30021b8a181f56dbab388fec4e1e1fb0ac20a7f8706376326f283",
+  "engine/author.py": "5a3f8e80a635182567e25c92aad92d4d96b16c63fe8ebd0ae3721dcdbd089bcb",
+  "engine/bindings.py": "ddd108d7a8400af24247b3369e4ed9e845e78b7c8a6025d0319222b81808f354",
+  "engine/catalogue_integration.py": "af494287c0530ed1c84147c692f9f83cefd4610bf229f57b0b428dfec6d3f551",
+  "engine/catalogue_map.py": "c1a4f193390c5438f6466f2b397e3559ea3ddbc4d9a1a7575e0f307814e055f5",
+  "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
+  "engine/characters.py": "e7cd83062167a2b43d4c5b3287bfc66bdd8364af97567714844f6f1ff325a059",
+  "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
+  "engine/creatures.py": "7d147f599ae7bfde66292ec441bb1ac57f11c87462b0fd90bcd89205978964e5",
+  "engine/encounter.py": "92e3160261fb50455eb668821f887374f6d2776c95647658c7bf8617d895a7cc",
+  "engine/equipment.py": "c989d026379607d0fa69074abcd7b81a90959739aa3aadc3c5c8b0a7d7a07f35",
+  "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
+  "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
+  "engine/kernel.py": "16cf204a4066e8188dafa12e9d00554629dde15de4a3175cdd1f6bb0b46b0269",
+  "engine/liabilities.py": "74d90f93be3f1c6e5d349febedee4ce042e6ac85b0db4d43c4d50a990b20ec67",
+  "engine/overload.py": "e52a207eb93b504fe5e24a993d2d3927e016da7faf39130e304855fa1c7a40b8",
+  "engine/perk_review.py": "da6091fd3cc31f4be5bb94ecad64b1f5cbc2159622f198e1e767865b15706051",
+  "engine/portable.py": "6bd6943d357af8b7537305e6e5dc24a8c1a7225a3fe2ee85837de3dc0959f993",
+  "engine/professions.py": "c813d52eec2d26c090a475134bc8df36c3d3fac40619ef3bce3ffe100c0ceaf4",
+  "engine/quantities.py": "e6929f40117b8c0fa56037c9b6e2f6f9d41caeb7dc1879ca5223eb5713b565d4",
+  "engine/resolution.py": "8763fe74a73d1c7be88ab8e4f1b188f8f00501fc52c5baf4194cd569844782c7",
+  "engine/scope.py": "4eaa5607978d62e795f549f923e6996861e0da3d77dae1658382234aa8ef6375",
+  "engine/social.py": "bb505aba725971e7c6a7568b82c57587c00df233210d1c3c95c3f3e05f0ae5e6",
+  "engine/spells.py": "314241f2c601bdc014d87761fb2f8d08012ad30f65f4a34c5d412038e4f91f01",
+  "engine/stories.py": "a5db47f176a724068f95912e45c04830cd5baa0444bf3cb27023746dbe895a03",
+  "engine/timeline.py": "7d8366bc6b3f6157e587766a7899f1d0bb4cb46eb72ddfdd611d75acf76dfcdf",
+  "engine/views.py": "101acf793371494856543bf3ea2dfb78428e16dffd46cef0e638ef01f9a93606",
+  "engine/world.py": "de9e17e1b47a376049f7be1f99832d88534b0d12a9b0641f7ca55fd91979279f",
+  "tests/test_catalogue_integration.py": "a35e17fb8419e1e3ca1fdf1bfa9f3b252f65941eac45c65e087fde589b903b83",
+  "tests/test_characters.py": "93f79b581325584ac754541116a64e694578e6a0f010822b7985f014c12ea0ea",
+  "tests/test_directive.py": "6e0961085baa410ef8c98b01c1bf57a8f7854d9c5369d5c8df64746f35c99545",
+  "tests/test_foundation.py": "0d302a9efd6fe0d601c755bb87ab3982f30c15b2a1d7059da01fcee02d9d6882",
+  "tests/test_m3.py": "ed0be429fa3a3cdde04b505473c8362b5e086e2c9dae6acf6d6dfd542ee658fd",
+  "tests/test_m4.py": "73fd20cea061cb625df3abf471928da9f690210c774d133bfde8b4544037834e",
+  "tests/test_m41_directive.py": "b5eecbda18625dd1dc08ad2b186d2bd7534eaed47c0d566c5433d57043493f75",
+  "tests/test_m4_transfer.py": "2a98370c37a5fa79b926f83ffbf27db3ddac48a953517aee41b8ad724f336fa7",
+  "tests/test_m5.py": "bc89b8d38c594097870db4bfb65ba6bcbf72f499d452512c0c21fa3b9b797da9",
+  "tests/test_m5_directive.py": "b1718129e0bd1fcf4be7189e1acd9dcde63adef9ccc935131fd507a7947430f0",
+  "tests/test_m6.py": "639de4c2247d899a0bb13515689b7dae3b36d222e07cc2062368c80eed7e037e",
+  "tests/test_m61.py": "7da0fde087614ca0c715c1eefb48709b592c858bc9eeab8ebbf7635ac88e677d",
+  "tests/test_m7.py": "0723b573aacc52498d1a3fba8ab68f1b32faa9abd1e85b26e13e91e68a61eea5",
+  "tests/test_m81_item_consumers.py": "b0ccea991bee6c7783d7afd249f8f799dc6ec91d2a1594c4c6810bfde24b11d1",
+  "tests/test_m8_ancestry.py": "8e8bb1226206dce66a014d56b292ee574c7d365189f16b49f5b295d428edb3a2",
+  "tests/test_m8_ancestry_runtime.py": "f805a5dfc1a539551d80043a606bf4f7c28ff170c0c606214d2388220e234e0c",
+  "tests/test_m8_creatures.py": "8dff34dc7c4347dd0e5c52e755ee8fcd248deb2a958ecffc92671fa721329dca",
+  "tests/test_m8_enchantments.py": "d0d4627aa7b67ce2dc106af0addc01e5137071c4f7e5f36a5aac11c875577075",
+  "tests/test_m8_equipment.py": "1d4e4e12f3344a3d46aa572f2a03d76e0ac09ccbdee990b0595a7fb03215db6d",
+  "tests/test_m8_integration.py": "765a88714de809f8c09fe9a26f93bb96c50f3c6a5ef397ac84cb17ce17d45820",
+  "tests/test_m8_perks.py": "398f7c1b35ad4c9c00aa44b970eb55531fd6a5eaa30c74aaba74498a408a77ea",
+  "tests/test_m8_portable.py": "c4fb36d0ba4a2909aa996735d99230070d6fe31dc55eab2a33c6495ef75f95dd",
+  "tests/test_m8_production.py": "8b9de03a00731d765b7cd00a3b066461bd343255e6f4dc0d78da6d1c3e6b1fc4",
+  "tests/test_m8_qa.py": "7f48403d5bc78e4201447309bcd4717adc08f8fbd7169a79bdc66f1a6677bc9f",
+  "tests/test_m8_spells.py": "6deb8473e37dae5f95b1f6275e6c86580278635517696ca9305f6e3f5c45b631",
+  "tests/test_m8d_candidates.py": "9634aaf7d72aa9a49ed3bdd65646c546ff70b21c1c000f3ddf8fe0f7df6872c3",
+  "tests/test_m8d_replay.py": "0b0f537fe851e2652e952cdb7914788b17771556e1048e2a07df0333beb8b366",
+  "tests/test_pg_review.py": "db1798b3d2ff8332f70f034d2441cf5355e9a646cb9fb0bd71382b870f14757c"
+ },
+ "map_version": 1,
+ "sources": {
+  "spell": {
+   "path": "dm/Caldris-v0.2.zip",
+   "sha256": "20b497bf3175491bfaca12b6e466cc8bee5b1514bbb3dd18b6b0b789e17350de",
+   "bytes": 56919
+  },
+  "perk": {
+   "path": "review/Caldris-Perks-v0.1.zip",
+   "sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
+   "bytes": 32332
+  },
+  "equipment-materials": {
+   "path": "review/Caldris-Equipment-Materials-v0.1.zip",
+   "sha256": "00db6b189e2cbc2fa26ef5f6f69598716ed53624229d9f8b40f565610163fe28",
+   "bytes": 17251
+  },
+  "enchantment": {
+   "path": "review/Caldris-Enchantments-v0.1.zip",
+   "sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+   "bytes": 19354
+  },
+  "final-additions": {
+   "path": "review/Caldris-Final-Catalogue-Additions-v0.1.zip",
+   "sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
+   "bytes": 75830
+  }
+ },
+ "records": 1426,
+ "identities": 1420,
+ "authored_records": 1246,
+ "authored_identities": 1240,
+ "derived_records": 180,
+ "by_family": {
+  "alchemical-formula": {
+   "tested": 75,
+   "staged": 5
+  },
+  "ancestry": {
+   "tested": 1,
+   "blocked": 5,
+   "partial": 4
+  },
+  "binding-technique": {
+   "staged": 100
+  },
+  "consumable": {
+   "staged": 54,
+   "tested": 26
+  },
+  "creature": {
+   "tested": 100
+  },
+  "enchantment": {
+   "staged": 87,
+   "mapped": 6,
+   "tested": 7
+  },
+  "equipment-materials": {
+   "tested": 336
+  },
+  "perk": {
+   "pending": 74,
+   "tested": 41,
+   "blocked": 21,
+   "partial": 12,
+   "locked": 2
+  },
+  "recipe": {
+   "tested": 150
+  },
+  "spell": {
+   "staged": 253,
+   "tested": 59,
+   "ready": 8
+  }
+ },
+ "spell_work_groups": {
+  "S-AREA": 63,
+  "S-RITUAL": 58,
+  "S-ANTIMAGIC": 8,
+  "S-NONLIVING": 22,
+  "S-UTILITY": 11,
+  "S-PERSIST": 46,
+  "S-CONDITION": 3,
+  "S-MINOR": 40,
+  "S-ILLUSION": 2
+ },
+ "blocked_facets": {
+  "A-TRAIT": 5,
+  "R-M8-03": 19,
+  "P3-OTHER": 26,
+  "B-INJURY": 3,
+  "B-WEATHER": 1,
+  "C-AREA": 4,
+  "C-TELEPORT": 4,
+  "C-CHARGE": 4,
+  "C-SENSE": 8,
+  "AUTH-CONFLICT": 2,
+  "C-OBJECT": 5,
+  "C-MOVE": 5,
+  "C-CARRY": 3,
+  "C-REACH": 1,
+  "C-DM": 4,
+  "C-HEAL": 1,
+  "C-CONCEAL": 7,
+  "C-CHECK": 1,
+  "C-STATE": 6,
+  "C-PACK": 1,
+  "C-LOCATION": 1,
+  "B-ACQUIRE": 13,
+  "DM-CONTEXT": 151,
+  "B-DETECT": 9,
+  "S-RITUAL": 3,
+  "B-COMPOSITE": 36,
+  "C-STEALTH": 3,
+  "C-ACTIVITY": 6,
+  "C-RESEARCH": 4,
+  "C-RITUAL": 2,
+  "C-LOAD": 1,
+  "C-MANEUVER": 5,
+  "C-GRIP": 2,
+  "AUTH-FACILITY": 225,
+  "B-SHIELD-ACTIONS": 8,
+  "B-NONLIVING": 9,
+  "R-M8-01": 1,
+  "D02": 1,
+  "ENG-MULTIHOLD": 1,
+  "B-GEOMETRY": 7
+ },
+ "pending_facets": {
+  "A-OPPOSITION": 6,
+  "inherits that package's pending facets": 1,
+  "P-COMBAT": 43,
+  "P-ONCE": 10,
+  "P-MEDICINE": 4,
+  "P-TRAVEL": 3,
+  "P-MAGIC": 9,
+  "P-CRAFT": 6,
+  "P-PROGRESS": 3,
+  "P-REST": 2
+ },
+ "acquisition": {
+  "ancestry": {
+   "creator": 5,
+   "none": 5
+  },
+  "enchantment": {
+   "none": 100
+  },
+  "binding-technique": {
+   "none": 100
+  }
+ },
+ "evidence_kinds": {
+  "ancestry": {
+   "native": 10
+  },
+  "enchantment": {
+   "none": 87,
+   "synthetic prebound": 13
+  }
+ }
+}
