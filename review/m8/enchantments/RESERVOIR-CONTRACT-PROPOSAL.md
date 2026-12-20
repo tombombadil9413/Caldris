@@ -1,0 +1,20 @@
+# M8D reservoir storage handoff
+
+| Pinned record | Added storage | Transfer | Other terms |
+|---|---:|---|---|
+| `enchant.reservoir_i@1` | 4 MP | 60 seconds per MP | Starts empty, storage only, no natural regeneration |
+| `enchant.reservoir_ii@1` | 10 MP | 60 seconds per MP | Same vessel uses the strongest binding, same transfer and regeneration limits |
+
+Full canonical digests and exact binding costs are in [matrix.csv](matrix.csv). D09 assigns zero wearer load. D10 and the M4.1 directive authorize real MP from a willing compatible Kindled donor, sequential exact time, separate charges and stored MP, and conservation across transfers. Neither permits personal-MP-only item activation to draw from a reservoir. Alchemy must separately meet R-M8-07(c).
+
+## Existing consumers and proposed shared boundary
+
+The base focus stores its balance in `actor["charges"][lot]`. `encounter.charge_reservoir` reads capacity and rate from the base focus and charges only an actor-owned, accessible individual lot. It deducts only completed minutes on the new bindings' rate. `reservoir_draws` checks accessibility and the declared limit for spells/alchemy but currently accepts no database handle and reads only the lot's balance. `equipment.transfer_tree` transfers whole owned lot state and remaps the balance to the destination lot ID; `characters.validate_actor` caps the same balance by base focus capacity; `professions.unbind_item` removes enchantment state without a storage-capacity disposition. Changing just charging would allow inconsistent validation or later access. Focus tags and affinity compatibility from casting modifiers are insufficient to establish the exact storage donor rules.
+
+Propose one `equipment.reservoir_terms(db, lot)` lookup from the pinned focus and eligible binding records, using explicit base and additional storage compartments with effective caps, rate and availability. Keep the existing base balance representation readable; only add data for versioned bound storage. The highest eligible capacity contribution of I/II supplies the bound compartment on a given vessel. Binding a new compartment starts it empty. Propose base capacity plus the strongest bound capacity because the authored rows say “adds,” with existing base storage retaining its own rate and balance. Keep each transfer's funding and destination compartment explicit. Propose refusing voluntary unbind or replacement while affected MP exceeds the surviving capacity. For involuntary loss and irreversible destruction, obtain a narrow disposition before enabling a cap reduction, since D10 settles conservation on legal lot transfers but does not state stranded balance behavior. Suppression/breakage should refuse access while intact storage and its fate remain distinct concepts. Do not conflate a temporary unavailable compartment with a legal spend or a refill.
+
+Update charge quote/execution, spell and alchemy quote/spend, transfer, cap reduction and save/restore audit together, with shared review of donor ownership/consent and compatibility. The first fixture can use an existing own-lot donor with compatible pinned focus, full-minute settlement, and no vitality. Do not imply cross-owner charging until access and consent are represented natively. No reservoir mapping is enabled by this proposal.
+
+## Acceptance cases
+
+Legacy unbound balances and rates survive restore. New compartments initialize to zero; I/II on the same vessel contribute +10, with authored item costs still checked; separate vessels remain independent. A 179-second interruption of a valid three-MP transfer yields and debits exactly two MP; resuming or retrying never credits again. Test capacity boundary, over-limit refusal, broken/suppressed/wrong/foreign lot, Unkindled donor, incompatible donor, entire lot transfer, exact replay after restore, separate charge/activation state, and conservation before and after unbind/downgrade under the approved policy. Audit malformed compartment records and impossible balances at save/restore. No natural recharge or conversion exists.

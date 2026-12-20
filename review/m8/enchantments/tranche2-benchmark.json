@@ -1,0 +1,32 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "measured": "physical attack and SQLite statements; excludes commit and ChatGPT",
+  "results": {
+    "plain_vs_undead": {
+      "n": 100,
+      "p50_ms": 3.626,
+      "p95_ms": 12.774
+    },
+    "consecrated_vs_undead": {
+      "n": 100,
+      "p50_ms": 4.137,
+      "p95_ms": 12.534
+    },
+    "consecrated_vs_wildlife": {
+      "n": 100,
+      "p50_ms": 4.377,
+      "p95_ms": 12.387
+    },
+    "huntsman_vs_wildlife": {
+      "n": 100,
+      "p50_ms": 4.181,
+      "p95_ms": 12.073
+    },
+    "plain_vs_wildlife": {
+      "n": 100,
+      "p50_ms": 3.906,
+      "p95_ms": 10.287
+    }
+  }
+}
