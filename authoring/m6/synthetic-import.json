@@ -1,0 +1,1024 @@
+{
+  "pack": {
+    "format": "caldris.m6.1",
+    "world": "test",
+    "revision": 1,
+    "stage": "reviewed",
+    "synthetic": true,
+    "concept": "Synthetic fixture",
+    "tone": "Test only",
+    "technology": "Fixture",
+    "magic": "Eight currents",
+    "contemporary": "Test",
+    "overview": "Synthetic overview",
+    "clock": "clock",
+    "calendar": [
+      {
+        "id": "clock",
+        "version": 1,
+        "name": "Test clock",
+        "epoch_year": 1,
+        "day_seconds": 86400,
+        "months": [
+          {
+            "name": "M1",
+            "days": 30,
+            "season": "S1"
+          }
+        ],
+        "festivals": [
+          {
+            "name": "F1",
+            "month": 1,
+            "day": 2
+          }
+        ],
+        "weekdays": [
+          "A",
+          "B",
+          "C"
+        ],
+        "anchor": {
+          "year": 9,
+          "month": 1,
+          "day": 30,
+          "second": 86399,
+          "weekday": 2
+        }
+      }
+    ],
+    "layer": [
+      {
+        "id": "grid",
+        "version": 1,
+        "name": "Test grid",
+        "unit": "km",
+        "origin": "Test origin",
+        "axes": "east-north"
+      }
+    ],
+    "region": [
+      {
+        "id": "area",
+        "version": 1,
+        "name": "Test area",
+        "layer": "grid",
+        "climate": "Test",
+        "geography": "Test",
+        "boundary": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            40
+          ],
+          [
+            0,
+            40
+          ]
+        ],
+        "resources": [],
+        "danger": "ordinary"
+      }
+    ],
+    "place": [
+      {
+        "id": "a",
+        "version": 1,
+        "name": "Test a",
+        "region": "area",
+        "layer": "grid",
+        "point": [
+          10,
+          20
+        ],
+        "terrain": "open",
+        "resources": [],
+        "features": [],
+        "description": "Test point",
+        "category": "settlement",
+        "public_description": "Test description"
+      },
+      {
+        "id": "b",
+        "version": 1,
+        "name": "Test b",
+        "region": "area",
+        "layer": "grid",
+        "point": [
+          40,
+          20
+        ],
+        "terrain": "open",
+        "resources": [],
+        "features": [],
+        "description": "Test point",
+        "category": "site",
+        "parent": "a"
+      }
+    ],
+    "route": [
+      {
+        "id": "ab",
+        "version": 1,
+        "name": "Test ab",
+        "origin": "a",
+        "destination": "b",
+        "geometry": [
+          [
+            10,
+            20
+          ],
+          [
+            40,
+            20
+          ]
+        ],
+        "direction": "forward",
+        "distance_m": 30000,
+        "terrain": "road",
+        "modes": [
+          "walk",
+          "forced",
+          "horse",
+          "remount",
+          "wagon"
+        ],
+        "conditions": "Test"
+      }
+    ],
+    "culture": [
+      {
+        "id": "c",
+        "version": 1,
+        "name": "Test c",
+        "regions": [
+          "area"
+        ],
+        "customs": "Test",
+        "languages": [
+          "L"
+        ],
+        "ancestries": [
+          "ancestry.human"
+        ],
+        "social_order": "Test",
+        "tensions": "Test"
+      }
+    ],
+    "religion": [
+      {
+        "id": "r",
+        "version": 1,
+        "name": "Test r",
+        "cultures": [
+          "c"
+        ],
+        "beliefs": "Test",
+        "institutions": "Test",
+        "practices": "Test"
+      }
+    ],
+    "state": [
+      {
+        "id": "s",
+        "version": 1,
+        "name": "Test s",
+        "seat": "a",
+        "territory": [
+          "area"
+        ],
+        "cultures": [
+          "c"
+        ],
+        "government": "Test",
+        "law": "Test",
+        "politics": "Test",
+        "economy": "Test",
+        "diplomacy": "Test"
+      }
+    ],
+    "era": [
+      {
+        "id": "era",
+        "version": 1,
+        "name": "Test era",
+        "start": -20,
+        "end": 0,
+        "history": "Test era"
+      }
+    ],
+    "history": [
+      {
+        "id": "history",
+        "version": 1,
+        "name": "Test history",
+        "year": -1,
+        "era": "era",
+        "participants": [
+          "s"
+        ],
+        "causes": "Test",
+        "event": "Test",
+        "consequences": "Test",
+        "known_accounts": []
+      }
+    ],
+    "trade": [
+      {
+        "id": "trade",
+        "version": 1,
+        "name": "Test trade",
+        "routes": [
+          "ab"
+        ],
+        "goods": [
+          "Test"
+        ],
+        "constraints": "Test"
+      }
+    ],
+    "faction": [
+      {
+        "id": "group",
+        "version": 1,
+        "name": "Test group",
+        "seat": "a",
+        "leadership": "N",
+        "territory": [
+          "area"
+        ],
+        "resources": "Test",
+        "entry": "Test",
+        "objectives": "Test",
+        "divisions": "Test",
+        "values": "Test",
+        "policies": "Test",
+        "allies": [],
+        "rivals": []
+      }
+    ],
+    "npc": [
+      {
+        "id": "n",
+        "version": 1,
+        "name": "Test n",
+        "home": "a",
+        "ancestry": "ancestry.human",
+        "age": 33,
+        "occupation": "Test",
+        "background": "Test",
+        "personality": "Test",
+        "voice": "Test",
+        "motivations": "hidden-motive",
+        "values": "Test",
+        "capabilities": "Test",
+        "routine": "Test",
+        "secrets": [
+          "hidden-secret"
+        ],
+        "boundaries": "Test",
+        "preferences": "Test",
+        "commitments": "Test",
+        "factions": [
+          "group"
+        ],
+        "relationships": [],
+        "knowledge": [
+          {
+            "fact": "private-fact",
+            "source": "test",
+            "certainty": "reported"
+          }
+        ]
+      }
+    ],
+    "quest": [
+      {
+        "id": "q",
+        "version": 1,
+        "name": "Test q",
+        "tier": 3,
+        "tranche": "world",
+        "driver": "world",
+        "category": "Test",
+        "premise": "Test premise",
+        "history": "Test",
+        "truth": "hidden-truth",
+        "themes": [
+          "Test"
+        ],
+        "stakes": "Test",
+        "cast": [
+          {
+            "npc": "n",
+            "motive": "private",
+            "limits": "Test"
+          }
+        ],
+        "secrets": [
+          "hidden"
+        ],
+        "clues": [
+          {
+            "id": "signal",
+            "source": "n",
+            "condition": "Test",
+            "revelation": "hidden-revelation"
+          }
+        ],
+        "developments": [
+          {
+            "id": "phase",
+            "condition": "Test",
+            "event": "test",
+            "consequences": "Test"
+          }
+        ],
+        "activation": "Fixture only",
+        "alternatives": [
+          "A",
+          "B"
+        ],
+        "rewards": [],
+        "endings": [
+          {
+            "id": "end",
+            "outcome": "completed",
+            "condition": "Test A",
+            "consequences": "Test"
+          },
+          {
+            "id": "late",
+            "outcome": "expired",
+            "condition": "Test B",
+            "consequences": "Test"
+          }
+        ],
+        "deadline": {
+          "kind": "fixed",
+          "at": 60,
+          "ending": "late",
+          "trigger": "absolute"
+        },
+        "dependencies": [],
+        "links": [],
+        "locations": [
+          "b"
+        ],
+        "review": {
+          "authorship": {
+            "by": "fixture",
+            "notes": "synthetic pass A"
+          },
+          "critical": {
+            "by": "fixture",
+            "notes": "synthetic pass B"
+          }
+        }
+      }
+    ],
+    "milestone": [
+      {
+        "id": "meeting",
+        "version": 1,
+        "name": "Test meeting",
+        "subject": "n",
+        "at": 60,
+        "condition": "Test",
+        "development": "hidden-development",
+        "consequences": "Test",
+        "scope": "b",
+        "trigger": "absolute",
+        "effect": {
+          "kind": "private"
+        }
+      }
+    ],
+    "review": {
+      "authorship": {
+        "by": "fixture",
+        "notes": "synthetic pass A"
+      },
+      "critical": {
+        "by": "fixture",
+        "notes": "synthetic pass B"
+      }
+    }
+  },
+  "catalogue": [
+    {
+      "id": "fixture.spell",
+      "version": 1,
+      "kind": "spell",
+      "name": "Synthetic spell",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "currents": [
+          "Arcane"
+        ],
+        "tier": 1,
+        "int_gate": -1,
+        "mp": 2,
+        "target": "Synthetic fixture field",
+        "range": "Synthetic fixture field",
+        "area": "Synthetic fixture field",
+        "potency": "Synthetic fixture field",
+        "casting_time": "Synthetic fixture field",
+        "manifestation": "Synthetic fixture field",
+        "concentration": false,
+        "learning": "Synthetic fixture field",
+        "refined": "Synthetic fixture field",
+        "mastered": "Synthetic fixture field",
+        "defense": "Synthetic fixture field",
+        "limits": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.perk",
+      "version": 1,
+      "kind": "perk",
+      "name": "Synthetic perk",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "tree": "INT",
+        "natural_minima": {
+          "INT": 1
+        },
+        "prerequisites": [],
+        "point_cost": 1,
+        "trigger": "Synthetic fixture field",
+        "bonuses": {
+          "carry_kg": 5
+        }
+      }
+    },
+    {
+      "id": "fixture.weapon",
+      "version": 1,
+      "kind": "weapon",
+      "name": "Synthetic weapon",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 0,
+        "price_c": 0,
+        "damage": {
+          "count": 1,
+          "sides": 4
+        },
+        "damage_type": "Synthetic fixture field",
+        "properties": []
+      }
+    },
+    {
+      "id": "fixture.armor",
+      "version": 1,
+      "kind": "armor",
+      "name": "Synthetic armor",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 0,
+        "price_c": 0,
+        "dr": 0,
+        "min_str": 0,
+        "properties": []
+      }
+    },
+    {
+      "id": "fixture.shield",
+      "version": 1,
+      "kind": "shield",
+      "name": "Synthetic shield",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 0,
+        "price_c": 0,
+        "defense": 0,
+        "min_str": 0
+      }
+    },
+    {
+      "id": "fixture.focus",
+      "version": 1,
+      "kind": "focus",
+      "name": "Synthetic focus",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 0,
+        "function": "Synthetic fixture field",
+        "reservoir_mp": 0
+      }
+    },
+    {
+      "id": "fixture.enchantment",
+      "version": 1,
+      "kind": "enchantment",
+      "name": "Synthetic enchantment",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "tier": 1,
+        "item_capacity": 0,
+        "wearer_load": 0,
+        "power_source": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.consumable",
+      "version": 1,
+      "kind": "consumable",
+      "name": "Synthetic consumable",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 0,
+        "price_c": 0,
+        "potency": "Synthetic fixture field",
+        "uses": 1
+      }
+    },
+    {
+      "id": "fixture.equipment",
+      "version": 1,
+      "kind": "equipment",
+      "name": "Synthetic equipment",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 800,
+        "price_c": 100,
+        "properties": []
+      }
+    },
+    {
+      "id": "fixture.recipe",
+      "version": 1,
+      "kind": "recipe",
+      "name": "Synthetic recipe",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "inputs": [
+          {
+            "entry": {
+              "id": "fixture.material",
+              "version": 1
+            },
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "entry": {
+              "id": "fixture.material",
+              "version": 1
+            },
+            "count": 1
+          }
+        ],
+        "work_seconds": 1,
+        "skill": "Synthetic fixture field",
+        "facility": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.material",
+      "version": 1,
+      "kind": "material",
+      "name": "Synthetic material",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "mass_g": 0,
+        "price_c": 0,
+        "properties": []
+      }
+    },
+    {
+      "id": "fixture.creature",
+      "version": 1,
+      "kind": "creature",
+      "name": "Synthetic creature",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "attributes": {
+          "STR": 0
+        },
+        "attacks": [],
+        "resistances": [],
+        "habitat": "Synthetic fixture field",
+        "conduct": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.ancestry",
+      "version": 1,
+      "kind": "ancestry",
+      "name": "Synthetic ancestry",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "requirements": [],
+        "costs": [],
+        "effects": [],
+        "conditions": [],
+        "activation": "Synthetic fixture field",
+        "duration": "Synthetic fixture field",
+        "scaling": "Synthetic fixture field",
+        "rounding": "Synthetic fixture field",
+        "stacking": "Synthetic fixture field",
+        "test_cases": [],
+        "traits": [],
+        "limits": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.calendar",
+      "version": 1,
+      "kind": "calendar",
+      "name": "Synthetic calendar",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "origin": "Synthetic fixture field",
+        "day_seconds": 86400,
+        "months": []
+      }
+    },
+    {
+      "id": "fixture.place",
+      "version": 1,
+      "kind": "place",
+      "name": "Synthetic place",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "x_km": 0,
+        "y_km": 0,
+        "terrain": "Synthetic fixture field",
+        "public_description": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.place-b",
+      "version": 1,
+      "kind": "place",
+      "name": "Synthetic B",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "x_km": 2,
+        "y_km": 0,
+        "terrain": "Synthetic fixture field",
+        "public_description": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.route",
+      "version": 1,
+      "kind": "route",
+      "name": "Synthetic route",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "endpoints": [
+          {
+            "id": "fixture.place",
+            "version": 1
+          },
+          {
+            "id": "fixture.place-b",
+            "version": 1
+          }
+        ],
+        "distance_m": 2000,
+        "terrain": "Synthetic fixture field",
+        "modes": [
+          "walk"
+        ]
+      }
+    },
+    {
+      "id": "fixture.npc",
+      "version": 1,
+      "kind": "npc",
+      "name": "Synthetic npc",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "voice": "Synthetic fixture field",
+        "motives": [],
+        "boundaries": [],
+        "home": {
+          "id": "fixture.place",
+          "version": 1
+        }
+      }
+    },
+    {
+      "id": "fixture.faction",
+      "version": 1,
+      "kind": "faction",
+      "name": "Synthetic faction",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "objectives": [],
+        "seat": {
+          "id": "fixture.place",
+          "version": 1
+        },
+        "members": []
+      }
+    },
+    {
+      "id": "fixture.quest",
+      "version": 1,
+      "kind": "quest",
+      "name": "Synthetic quest",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "tier": 1,
+        "truth": "Synthetic fixture field",
+        "motives": [],
+        "clues": [],
+        "alternatives": [],
+        "developments": [],
+        "consequences": [],
+        "reviews": []
+      }
+    },
+    {
+      "id": "fixture.secret",
+      "version": 1,
+      "kind": "secret",
+      "name": "Synthetic secret",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "truth": "Synthetic fixture field",
+        "discovery_conditions": []
+      }
+    },
+    {
+      "id": "fixture.knowledge",
+      "version": 1,
+      "kind": "knowledge",
+      "name": "Synthetic knowledge",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "subject": {
+          "id": "fixture.place",
+          "version": 1
+        },
+        "source": "Synthetic fixture field",
+        "certainty": "firsthand",
+        "fact": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.origin",
+      "version": 1,
+      "kind": "origin",
+      "name": "Synthetic origin",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "spells": [],
+        "innate_minors": [],
+        "gear": [
+          {
+            "id": "fixture.equipment",
+            "version": 1
+          }
+        ],
+        "places": [
+          {
+            "id": "a",
+            "version": 1
+          }
+        ],
+        "ancestries": [
+          {
+            "id": "fixture.ancestry",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixture.trade",
+      "version": 1,
+      "kind": "trade",
+      "name": "Synthetic trade",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "description": "Synthetic fixture field"
+      }
+    },
+    {
+      "id": "fixture.world",
+      "version": 1,
+      "kind": "world",
+      "name": "Synthetic world",
+      "tags": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "data": {
+        "calendar": {
+          "id": "fixture.calendar",
+          "version": 1
+        },
+        "regions": [],
+        "history": [],
+        "cultures": [],
+        "editorial_stage": "Synthetic fixture field"
+      }
+    }
+  ]
+}

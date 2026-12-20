@@ -1,18 +1,18 @@
-# Caldris 6.0 · M6 engineering review
+# Caldris 6.0 · M6.1 corrective review
 
-Build **6.0-master-M6.0**, schema 7, Python standard library and SQLite. See [M6-REVIEW.md](M6-REVIEW.md) for this build, CATALOGUE-INTEGRATION.md for M4.1 and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
+Build **6.0-master-M6.1**, schema 8, Python standard library and SQLite. See [M6.1-REVIEW.md](M6.1-REVIEW.md) for this build, CATALOGUE-INTEGRATION.md for M4.1 and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
 
-## M6 handoff
+## M6.1 handoff
 
 [Start with the ChatGPT authoring guide](authoring/m6/README.md) and the [field dictionary](authoring/m6/DICTIONARY.md). The synthetic example is isolated from the checkpoint. The reviewed staging database includes 1,420 distinct IDs and 1,426 revisions, including ten ancestry definitions and 100 creature archetypes awaiting effect mapping. No campaign is active.
 
 ```sh
 python caldris.py world-check @authoring/m6/synthetic.json
-python caldris.py restore checkpoint/Caldris-6.0-master-M6-staging.zip fresh
+python caldris.py restore checkpoint/Caldris-6.0-master-M6.1-staging.zip fresh
 python fresh/caldris.py --db fresh/state.sqlite verify
 ```
 
-Use `python caldris.py --db old/state.sqlite migrate-m5 copy.sqlite` with a restored M5 source. The old file remains intact. Reproduce the new scaling workload with `python benchmark_m6.py`. The full review kit includes authoring files and reports. The compact save contains the reader, engine and authoritative snapshot.
+Use `python caldris.py --db old/state.sqlite migrate-m6 copy.sqlite` with a restored M6 source. The old file remains intact. Reproduce the new scaling workload with `python benchmark_m61.py`. The full review kit includes authoring files and reports. The compact save contains the reader, engine and authoritative snapshot.
 
 ## Start in staging
 

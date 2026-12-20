@@ -1,0 +1,20 @@
+{
+  "edition": 1,
+  "manifest": "cd1babeed7c15a189ffe0070dbf031b6b59b703c1719ef6eef269363a92c8dbc",
+  "origins": [
+    {
+      "id": "fixture.origin",
+      "version": 1
+    }
+  ],
+  "review": {
+    "authorship": {
+      "by": "fixture",
+      "notes": "synthetic pass A"
+    },
+    "critical": {
+      "by": "fixture",
+      "notes": "synthetic pass B"
+    }
+  }
+}

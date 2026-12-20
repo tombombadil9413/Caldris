@@ -264,6 +264,27 @@
     "deadline": {
       "type": "object",
       "properties": {
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "absolute",
+            "acceptance",
+            "conditional"
+          ]
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "past": {
+          "type": "string",
+          "enum": [
+            "reject",
+            "historical",
+            "adjudicate"
+          ]
+        },
         "kind": {
           "type": "string",
           "enum": [
@@ -271,7 +292,8 @@
             "fixed",
             "flexible",
             "conditional",
-            "immediate"
+            "immediate",
+            "relative"
           ]
         },
         "at": {
