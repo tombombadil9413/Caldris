@@ -4,6 +4,8 @@ The first M11 slice opens Rowan Vale's synthetic character sheet, inventory and 
 
 [Desktop character](evidence/character-1024.png) · [Phone character](evidence/character-390.png) · [Phone map](evidence/map-390.png) · [Integration test output](evidence/m11d.log)
 
+[Private ChatGPT playtest setup](CHATGPT-PLAYTEST.md)
+
 ## Run locally
 
 Run these commands from the repository root on the isolated branch with Python 3.12. The runtime dependency is the Python MCP SDK.

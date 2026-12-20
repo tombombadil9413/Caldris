@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 URI = "ui://caldris/folio-v1.html"
 
 
-def local_server():
+def local_server(*args):
     return stdio_client(StdioServerParameters(command=sys.executable, cwd=ROOT,
-                        args=["-B", "-m", "interface.m11.server"]))
+                        args=["-B", "-m", "interface.m11.server", *args]))
 
 
 class Protocol(unittest.IsolatedAsyncioTestCase):
@@ -107,6 +107,23 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             for invalid in (dict(panel="map", area="undisclosed"), dict(panel="journal", before=-1),
                             dict(panel="sheet", offset=1), dict(panel="relationships", offset=True)):
                 self.assertTrue((await client.call_tool("caldris_view", invalid)).isError)
+
+
+    async def test_private_host_playtest_only_exposes_read_only_views(self):
+        async with local_server("--read-only") as (read, write), ClientSession(read, write) as client:
+            await client.initialize()
+            tools = (await client.list_tools()).tools
+            self.assertEqual([tool.name for tool in tools], ["caldris_view"])
+            self.assertTrue(tools[0].annotations.readOnlyHint)
+            inventory = await client.call_tool("caldris_view", {"panel": "inventory"})
+            self.assertFalse(inventory.isError)
+            self.assertTrue(inventory.structuredContent["data"]["lots"])
+            self.assertIsNone(inventory.structuredContent["inventoryTicket"])
+            self.assertIsNone(inventory.meta["inventoryTicket"])
+            refused = await client.call_tool("caldris_move", {})
+            self.assertTrue(refused.isError)
+            after = await client.call_tool("caldris_view", {"panel": "inventory"})
+            self.assertEqual(after.structuredContent, inventory.structuredContent)
 
 
 if __name__ == "__main__":

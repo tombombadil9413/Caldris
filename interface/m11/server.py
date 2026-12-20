@@ -67,7 +67,7 @@ def message(text, **options):
     return CallToolResult(content=[TextContent(type="text", text=text)], **options)
 
 
-def build(path, port=3091):
+def build(path, port=3091, *, read_only=False):
     server = FastMCP("Caldris prototype", host="127.0.0.1", port=port,
                      stateless_http=True, json_response=True)
     guards = OrderedDict()
@@ -98,11 +98,11 @@ def build(path, port=3091):
                 view["text"] = views.text(panel, data)
             elif panel == "map":
                 data["area"] = area
-            guard = scope.guard(db) if panel == "inventory" else None
+            guard = scope.guard(db) if panel == "inventory" and not read_only else None
         finally:
             db.rollback()
         text = view["text"] if notice is None else notice + "\n" + view["text"]
-        ticket = remember(guard) if panel == "inventory" else None
+        ticket = remember(guard) if guard is not None else None
         return message(text, isError=refused, structuredContent=dict(view=view["view"], revision=view["revision"],
                        data=view["data"], text=view["text"], notice=notice, inventoryTicket=ticket),
                        _meta={"inventoryTicket": ticket})
@@ -123,9 +123,6 @@ def build(path, port=3091):
         with lock, closing(kernel.connect(path)) as db:
             return projection(db, panel, before=before or 0, offset=offset or 0, area=area or "survey")
 
-    @server.tool(meta=META,
-                 structured_output=False, annotations=ToolAnnotations(
-                     readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
     def caldris_move(ticket: str, request_id: UUID, lot: Annotated[str, Field(min_length=1, max_length=120)],
                      destination: Destination) -> CallToolResult:
         """Move one item only on explicit player intent. Use the latest inventory ticket and one new UUID per intent. Retry identical arguments after lost delivery."""
@@ -145,6 +142,9 @@ def build(path, port=3091):
                 # Never turn a committed intention into a new one when a follow-up read fails.
                 return message(notice + " Refresh inventory to read the current state.")
 
+    if not read_only:
+        server.tool(meta=META, structured_output=False, annotations=ToolAnnotations(
+            readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))(caldris_move)
     return server
 
 
@@ -152,11 +152,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--transport", choices=("stdio", "streamable-http"), default="stdio")
     parser.add_argument("--port", type=int, default=3091)
+    parser.add_argument("--read-only", action="store_true", help="Expose player views only for a private host test")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="caldris-m11-") as slot:
         path = Path(slot)/"fixture.sqlite"
         seed(path)
-        build(path, args.port).run(transport=args.transport)
+        build(path, args.port, read_only=args.read_only).run(transport=args.transport)
 
 
 if __name__ == "__main__":
