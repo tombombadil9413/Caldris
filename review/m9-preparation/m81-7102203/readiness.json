@@ -1,0 +1,64 @@
+{
+  "ancestry": {
+    "blocked": {
+      "ancestry.draconic": {
+        "scaled-extremities": "typed incidental noncombat abrasion HP path"
+      },
+      "ancestry.elf": {
+        "twilight-sight": "ordinary versus total or magical darkness, distance and sight consumer"
+      },
+      "ancestry.halfling": {
+        "small-passage": "passage clearance and actor/equipment dimensions"
+      },
+      "ancestry.human": {
+        "acclimation": "environment-residency interval and one-use acclimation record"
+      },
+      "ancestry.riverborn": {
+        "breath-control": "native voluntary breath baseline and duration consumer"
+      }
+    },
+    "legacy": "synthetic control",
+    "production_status": "this is a candidate, not the production ledger",
+    "scoped_resolution": "partial for selected packages; forced maneuver opposition is not wired",
+    "selectable": [
+      "ancestry.beastkin",
+      "ancestry.dwarf",
+      "ancestry.fae_blooded",
+      "ancestry.orc",
+      "ancestry.mixed_heritage"
+    ]
+  },
+  "candidate": "710220324f0fe82dc4937451566adf61d05d7c84",
+  "enchantments": {
+    "catalogue_acquisition_enabled": 0,
+    "hook_only": [
+      "enchant.steady_heart"
+    ],
+    "native_fixture_only": [
+      "enchant.consecrated_edge",
+      "enchant.ember_edge",
+      "enchant.force_edge",
+      "enchant.glacial_plate",
+      "enchant.huntsman_s_point",
+      "enchant.keen_edge",
+      "enchant.piercing_point",
+      "enchant.reinforced_harness",
+      "enchant.thunder_edge",
+      "enchant.winter_edge"
+    ],
+    "staged_effects_including_hook_only": 90,
+    "techniques_staged": 100
+  },
+  "perks": {
+    "blocked": 21,
+    "complete": 43,
+    "locked_complete": [
+      "perk.cha.master_manipulator",
+      "perk.int.living_index"
+    ],
+    "partial": 12,
+    "pending": 74,
+    "purchasable_if_eligible": 41
+  },
+  "production_ledger": "summary.json ancestry/enchantments stays staged on production"
+}

@@ -1,0 +1,24 @@
+{
+  "engine": "710220324f0fe82dc4937451566adf61d05d7c84",
+  "archive": "Caldris-M8.1-Synthetic-Verification.zip",
+  "sha256": "bddccf069b6ba7004a63df8d2f9a7f4019c709be7f0c024a459c6c8fc31e5048",
+  "bytes": 1433878,
+  "seed": {
+    "build": "6.0-master-M8.1",
+    "file": "M81-synthetic-seed.zip",
+    "sha256": "a82741691dad39a32d156f455a0b27290a87a353a63a79ff35cfcc4f28d0a407",
+    "resume": {
+      "mode": "synthetic",
+      "revision": 13,
+      "seconds": 0,
+      "scene": null,
+      "waiting": null,
+      "save_uid": "cc505f107a7c4bf7a01540341816e1a2"
+    },
+    "runtime": {
+      "version": 1,
+      "sha256": "adf7f4f866c787edb56220f5448ab7b52c39164248c2a20b9188b5f71b247d91",
+      "members": 43
+    }
+  }
+}

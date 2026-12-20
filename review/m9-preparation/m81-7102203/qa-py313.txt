@@ -1,0 +1,2 @@
+{'case': 'acceptance', 'repeat': 0, 'counts': Counter({'commit': 16, 'pass': 15}), 'elapsed_s': 3.1685}
+{'case': 'host_fixture', 'repeat': 0, 'counts': Counter({'commit': 13, 'pass': 7, 'blocked': 3}), 'elapsed_s': 23.6584}
