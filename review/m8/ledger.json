@@ -17570,8 +17570,20 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "60 m, 10 m radius: 8d6+SPI force per exposed creature; refined 13 m; mastered 9d6",
+  "blocked": {
+   "structural consequences": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -17842,7 +17854,8 @@
   "tests": [
    "test_m8_spells.py::Protection.test_spi_scaling_terms",
    "test_m8_spells.py::Protection.test_arcane_shield_defends_one_physical_attack",
-   "test_m8_spells.py::Protection.test_shield_ally_protection_after_refinement_and_reaction_budget"
+   "test_m8_spells.py::Protection.test_shield_ally_protection_after_refinement_and_reaction_budget",
+   "test_m8_spells.py::Rulings.test_arcane_shield_covers_physical_defense_spell_attacks"
   ]
  },
  {
@@ -18001,8 +18014,20 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "20 m, 3 m radius, not through walls: 3d6+SPI fire per exposed creature; refined 30 m; mastered narrower cone",
+  "blocked": {
+   "ignition of unattended material": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -18125,9 +18150,24 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "40 m, 5 m radius: each exposed creature, own attack and 3d6+SPI fire; cover and friendly fire apply; refined 7 m; mastered 4d6",
+  "blocked": {
+   "object targets and material consequences": "R-M8-03"
+  },
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_fireball_independent_rolls_per_target",
+   "test_m8_spells.py::AreaDamage.test_exposure_is_validated_before_any_payment"
+  ]
  },
  {
   "family": "spell",
@@ -18357,8 +18397,20 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "50 m, 8 m radius: 5d6+SPI fire per exposed creature; refined 10 m; mastered 6d6",
+  "blocked": {
+   "ordinary ignition": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -18597,8 +18649,18 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "40 m, 8 m radius with sufficient snow or ice and slope: 5d6+SPI cold per exposed creature; refined 10 m; mastered narrower downslope path",
+  "blocked": {},
   "tests": []
  },
  {
@@ -18828,8 +18890,20 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "60 m, 12 m radius: 8d6+SPI cold per exposed creature; refined 15 m; mastered 9d6",
+  "blocked": {
+   "freezing exposed water": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -18856,11 +18930,11 @@
    "VII.5",
    "D01",
    "D07",
-   "D08"
+   "D08",
+   "R-M8-02"
   ],
-  "covers": "creature targets: 3d6+SPI cold; refined +1 accuracy; mastered range 60 m",
+  "covers": "creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m",
   "blocked": {
-   "penetration 2 against a physical ice component": "R-M8-02",
    "object targets": "B-NONLIVING"
   },
   "tests": [
@@ -19547,9 +19621,21 @@
    "Frost",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "30 m, 5 m radius with moisture: 3d6+SPI cold per exposed creature; refined 7 m; mastered cone or circle",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_caster_may_be_caught_and_mastery_changes_shape"
+  ]
  },
  {
   "family": "spell",
@@ -21412,12 +21498,11 @@
    "D07",
    "D08"
   ],
-  "covers": "reaction: absorb max(0,1d4+SPI) of one incoming spell's damage; refined 1d6; mastered may protect a willing creature within 5 m",
-  "blocked": {
-   "nonspell supernatural attacks": "R-M8-04"
-  },
+  "covers": "reaction: absorb max(0,1d4+SPI) of one incoming damaging supernatural attack (a spell or a declared supernatural ability); refined 1d6; mastered may protect a willing creature within 5 m",
+  "blocked": {},
   "tests": [
-   "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage"
+   "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage",
+   "test_m8_spells.py::Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack"
   ]
  },
  {
@@ -21766,8 +21851,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "60 m, 12 m radius of ground: 8d6+SPI bludgeoning per exposed ground-connected creature; refined 15 m; mastered 9d6",
+  "blocked": {
+   "structural consequences": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -21786,8 +21883,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "30 m, line 15 m along ground: 5d6+SPI bludgeoning per exposed ground-connected creature; refined 20 m; mastered 6d6",
+  "blocked": {
+   "collateral structural hazards": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -22076,7 +22185,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_spells.py::Rulings.test_wind_ward_follows_material_delivery_not_origin"
   ],
   "blocked": {
    "object targets": "B-NONLIVING"
@@ -22502,8 +22611,18 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "40 m, line 20 m with line of effect: 3d6+SPI lightning per exposed creature, never twice; refined 30 m line; mastered 4d6",
+  "blocked": {},
   "tests": []
  },
  {
@@ -22522,9 +22641,21 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "25 m: up to two creatures within 5 m of each other, separate attacks, 2d4+SPI lightning each, never the same target twice; refined 35 m; mastered separation 10 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_lightning_chain_cap_and_separation"
+  ]
  },
  {
   "family": "spell",
@@ -22562,8 +22693,20 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "80 m, 12 m radius: 8d6+SPI lightning per exposed creature; refined 15 m; mastered 9d6",
+  "blocked": {
+   "ordinary ignition": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -22684,8 +22827,20 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
+  "status": "mapped",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "50 m, 8 m radius: 5d6+SPI lightning per exposed creature; refined 10 m; mastered 6d6",
+  "blocked": {
+   "debris displacement": "R-M8-03"
+  },
   "tests": []
  },
  {
@@ -22923,12 +23078,11 @@
    "D07",
    "D08"
   ],
-  "covers": "reaction: +3 defense against one incoming ranged weapon (projectile) attack; refined +4; mastered may protect a willing ally within 5 m",
-  "blocked": {
-   "spell projectiles": "R-M8-04"
-  },
+  "covers": "reaction: +3 defense against one incoming material, deflectable projectile (ranged weapon or propelled material spell); refined +4; mastered may protect a willing ally within 5 m",
+  "blocked": {},
   "tests": [
-   "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks"
+   "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks",
+   "test_m8_spells.py::Rulings.test_wind_ward_follows_material_delivery_not_origin"
   ]
  },
  {
@@ -23121,12 +23275,11 @@
    "D07",
    "R-M8-05"
   ],
-  "covers": "15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m",
-  "blocked": {
-   "mastered next intimidation-resistance disadvantage": "R-M8-05"
-  },
+  "covers": "15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m; mastered also the next intimidation-resistance check, expended separately",
+  "blocked": {},
   "tests": [
-   "test_m8_spells.py::AttackConditions.test_dread_disadvantage_on_next_attack_only"
+   "test_m8_spells.py::AttackConditions.test_dread_disadvantage_on_next_attack_only",
+   "test_m8_spells.py::Rulings.test_mastered_dread_also_burdens_one_intimidation_resistance"
   ]
  },
  {

@@ -1,4 +1,4 @@
-# M8 status · inventory, baseline and spell batches S1–S5
+# M8 status · inventory, baseline, spell batches S1–S5 and A1
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
@@ -49,7 +49,7 @@ The authored families reconcile with the handoff:
 I verified the source archives: digests are recorded in `summary.json`, and the spell, equipment and enchantment importers re-check their internal manifests.
 
 **Current executable status, as counted rather than claimed.**
-- **Spells:** 8 are `ready` (the M3-reviewed programs), 37 are `tested` (batches S1–S5), and 275 are `staged`. The ledger was regenerated at `51cc239`. The regression is 266 tests OK on Python 3.13.18 and 3.12.3.
+- **Spells:** 8 are `ready` and 50 are `tested` (batches S1–S5 and A1), and 262 are `staged`. See the regenerated `summary.json` for the exact commit. The regression is OK on Python 3.13.18 and 3.12.3.
 - **Other families:** every entry is listed as `staged` with family triage pending. Some gear facets already execute through M4/M5 handlers: weapon dice and type, armor DR, shield defense, and mass, price and quantity. Their per-entry readiness will be established, not assumed, when each family's batch audits them.
 
 Triage of the staged spells into work groups (deterministic from authored fields; this is triage, not a blocker):
@@ -213,11 +213,34 @@ Advantage and disadvantage use the existing two-die resolution, so they cancel a
 
 The tests learn the tier-4 spell through real advancement: `raise_attribute` to INT 5, then `study_spell` with its learning check. No fixture shortcut is used.
 
+## 4g. Player rulings applied (2026-12-20)
+
+The player ruled on R-M8-01 to R-M8-05, matching [ChatGPT's recommendations](CHATGPT-RULINGS.md). The rulings are recorded in `DECISIONS.md`.
+- **R-M8-02.** Glacial Spear is cold only. It has no penetration, because no physical component is defined.
+- **R-M8-04.** Reaction triggers now follow the incoming attack's actual nature:
+  - `material_projectile`: ranged weapon attacks and the explicitly propelled-material spells Stone Dart and Thorn Dart. Force, energy and ice-damage spells are not included.
+  - `supernatural_damage`: spells and attacks declared `supernatural`, such as creature abilities.
+  - Arcane Shield keeps attack rolls against physical defense, as ChatGPT affirmed.
+- **R-M8-05.** Hostile is a spell attack against magical resistance, and it is now binding. Mastered Dread also imposes disadvantage on the next intimidation-resistance check, declared on a resistance check with `against: "intimidation"`. That part is expended separately from the attack part.
+
+## 4h. Batch A1 · instantaneous area damage (R-M8-01)
+
+A cast may declare `exposed` creatures, each with a basis, cover and its own harm terms, and may record `excluded` creatures with a reason. The engine:
+- refuses duplicates, absent creatures (a different place), total cover, exposure beyond an authored cap or chain spacing, shapes not available at the caster's mastery, and single-target casts of an area spell, all before payment;
+- takes one payment;
+- gives each target its own attack roll, its own base dice (crits double base dice, never SPI), SPI once and its own D08 mitigation, in declared order.
+
+The caster may catch themselves. The size is recorded; the DM declares exposure against it.
+
+**Entries (13):** fireball, inferno, force cataclysm, glacial silence, hail squall, avalanche, skybreaker, tempest, lightning bolt, fault strike, earthshatter, lightning chain and combustion pulse. A per-entry test walks every one at Learned and Mastered: the casters for tier-4 and tier-5 entries get INT through `award_xp`, `raise_attribute` and `study_spell`. Object, ignition, freezing and structural consequences stay blocked under R-M8-03 until object state exists.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4 and S5 (see §4b–4f).
-2. **Spell restraints** (snare, prison, root grip), after R-M8-05.
-3. **Detection and knowledge senses** (about 15 S-PERSIST entries) recorded as typed active senses that cite observations.
+1. **Done:** S2, S1b, S3, S4, S5 and A1 (see §4b–4h).
+2. **Spell restraints and opposed magic** under R-M8-05: escape contests and restraint HP.
+3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
+4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.
+5. **Detection and knowledge senses** (about 15 S-PERSIST entries) recorded as typed active senses that cite observations.
 3. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
 4. **Detection and sensing** (S-PERSIST senses) and **anti-magic** (D05).
 5. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
