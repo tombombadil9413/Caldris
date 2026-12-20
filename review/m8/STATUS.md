@@ -285,6 +285,21 @@ Escapes are the authored "SPI + relevant resistance skill" against INT + Umbra +
 
 ## 6. Rulings that will be needed (raised early, continuing other work meanwhile)
 
+- **R-M8-06 · Anti-magic terms that D05 and R-M8-05 leave open** (8 S-ANTIMAGIC entries stay staged until these are settled).
+  - *(a) Counterspell outcome.* Counterspell is a reaction (tier II, 20 m, "no universal guaranteed cancellation"). When it wins the contest against the live caster's INT + current + affinity, does the interrupted caster still pay the MP and lose the action?
+    - *Recommendation:* yes, both, which matches "one payment on miss".
+    - It needs a third-party reaction declared in the cast before any roll, which is the existing reaction model.
+  - *(b) Dispel tier reach.* Dispel (II) says "high-tier effects may need specialized methods"; Greater Dispel (IV) says "powerful ongoing magic". No numbers are authored.
+    - *Proposal:* Dispel reaches effects of tier ≤ III, Greater Dispel any tier. Neither reaches artifacts or permanent matter change.
+    - *Alternative:* both reach any tier, with −2 opposition per tier above the dispeller's spell tier.
+  - *(c) Pinned opposition basis.* R-M8-05 pins the originating INT + current + affinity at cast time, so later advancement does not strengthen unattended magic. That needs one new nullable column on `effect`, a schema 8 → 9 migration.
+    - *Engineering recommendation:* do it, and verify it on a fresh restore at the M8 checkpoint. Effects created before the change have no pinned basis and are refused rather than given invented stats.
+  - *(d) Retry limit.* "No unlimited attempts without meaningful change". *Proposal:* one dispel attempt per dispeller per effect until the DM records a changed circumstance.
+  - *Deferred, not a ruling:*
+    - Arcane Probe's opposed path: no effect can yet be intentionally concealed.
+    - Sanctified Threshold and Consecrated Bastion need boundary state (R-M8-03) and creature tags (M8E).
+    - Sever Malediction and Unbinding need curse, possession and binding state.
+
 - **R-M8-01 · Area exposure without geometry.**
   - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.
   - *Proposal.* The DM declares the exposed set with a basis. Each target must actually be present at the caster's place, or be a combatant in the current battle. The engine then resolves:
