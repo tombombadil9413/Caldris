@@ -259,7 +259,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -274,6 +274,17 @@ def check_terms(db, action, dm=False):
     armor_bonus,dis=impaired_check(db,actor,action)
     if action["skill"] == "Concentration" and derived(db, actor)["arcane_status"] != "stable":
         armor_bonus -= 2
+    if action["skill"] == "Concentration":
+        from .equipment import focus_bonus
+        armor_bonus += focus_bonus(db, actor, "concentration")   # no spell named: only an any-current focus applies
+    concealing = False
+    if "concealing" in action:
+        # VIII.2 concealable: advantage on a check to conceal that weapon on the person.
+        from .equipment import lot
+        line = lot(actor, action["concealing"])
+        require(action["skill"] in ("Sleight of Hand", "Stealth") and "concealable" in record(db, line["entry"], {"weapon"}).get("properties", []),
+                "not a concealment check with a concealable weapon")
+        concealing = True
     spell_bonus, advantage = spell_modifiers(db, action, context)
     from .equipment import physically_demanding
     from .encounter import protection
@@ -292,7 +303,7 @@ def check_terms(db, action, dm=False):
         if context == "resistance" and action["against"] == "intimidation":
             from .encounter import expend_dread
             dreaded = expend_dread(db, action["actor"], 2) or dreaded
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
 

@@ -281,8 +281,14 @@ def project_action(db,actor,a,rolls):
         require(project["status"]=="working" and project["worked"]==project["required"],"work incomplete")
         attr=p["attribute"]
         q=eq.QUALITIES.index(project["quality"])
+        aid=0
+        if p["type"]=="enchant":  # an enchanting focus of the binding's currents aids the binding check
+            import json as _json
+            b=c.record(db,p["binding"],{"enchantment"})
+            currents=_json.loads(b["catalogue_source"])["currents"] if "catalogue_source" in b else b.get("currents",[])
+            aid=eq.focus_bonus(db,actor,"enchanting",currents)
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
-                          WORKSHOP[w["grade"]],p["base_dc"]+(QUALITY_DC[q] if p["type"]=="craft" else 0))
+                          WORKSHOP[w["grade"]]+aid,p["base_dc"]+(QUALITY_DC[q] if p["type"]=="craft" else 0))
         degree=check["degree"]
         if degree=="severe failure":
             project["status"] = "failed"

@@ -70,6 +70,9 @@ def spell_group(a):
     return "S-PERSIST" if a["duration"] not in ("instantaneous", "instant") else "S-UTILITY"
 
 
+EQUIPMENT_PREFIXES = {"weapon", "armor", "shield", "focus", "item", "material"}
+
+
 def tests_naming(ids):
     """Map entry IDs to the test functions whose source mentions them literally."""
     found = {i: [] for i in ids}
@@ -97,7 +100,7 @@ def main(out):
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
     bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
-    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable")})
+    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES})
     ledger = []
     for ident, version, kind, body in rows:
         doc = json.loads(body)
@@ -128,6 +131,10 @@ def main(out):
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P2.alchemy" if source else "P1.manufacture", plan=plan, tests=tests[ident],
                          blocked={"facility record": "AUTH-FACILITY", **({"draft MP, alchemy quality, magical source": "R-M8-07"} if source else {})})
+        elif fam == "equipment-materials" and origin == "authored":
+            covers, blocked = catalogue_map.equipment_facets(kind, doc["data"])
+            entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
+                         family_handler="E1." + kind, covers=covers, blocked=blocked, tests=tests[ident])
         elif kind == "consumable" and ident in catalogue_map.CONSUMABLE_PROGRAMS:
             prog = catalogue_map.consumable_program(dict(id=ident, version=version), doc["data"])
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",

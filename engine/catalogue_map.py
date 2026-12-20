@@ -911,6 +911,52 @@ def consumable_program(ref, data):
     return dict(prog, scaled=scaled == "duration")
 
 
+# Batch E1 · equipment profiles (master spec VIII). The importer already maps each profile's mechanical fields;
+# this classifies, per entry, which facets the engine executes and which have no engine state yet (never implied).
+WEAPON_PROPERTIES = {"finesse", "light", "heavy", "two-handed", "versatile", "cleaving", "penetration-1", "penetration-2",
+                     "defensive", "thrown", "concealable", "reload", "reach", "extended-reach"}
+FOCUS_FUNCTIONS = {"spell_attack", "concentration", "spell_learning", "spell_research", "spell_modification", "enchanting"}
+
+
+def equipment_facets(kind, data):
+    """(covers, blocked) for one imported equipment record; an unknown property or function fails closed."""
+    from .resolution import require
+    p = data.get("profile", {})
+    covers, blocked = ["mass", "price"], {}
+    if kind == "weapon":
+        props = set(data["properties"])
+        require(props <= WEAPON_PROPERTIES, "unreviewed weapon property")
+        covers += ["damage", "proficiency"] + sorted(props - {"reach", "extended-reach"})
+        if p.get("effective_range_m"):
+            covers.append("range")
+        if p.get("ammunition_id"):
+            covers.append("ammunition")
+        for prop in props & {"reach", "extended-reach"}:
+            blocked[prop + " (3 m / 5 m)"] = "B-GEOMETRY"
+    elif kind == "armor":
+        covers += ["dr", "armor class", "min_str"]
+    elif kind == "shield":
+        covers += ["defense", "shield block", "interception", "min_str"] + (["movement penalty"] if p.get("movement_penalty_m") else [])
+        blocked["bash, brace, shield wall, take cover"] = "B-SHIELD-ACTIONS"
+    elif kind == "focus":
+        fn = p["quality_check_function"]
+        require(not p["innate_enchantment_ids"] and not p["contains_spell_knowledge"] and p["reservoir_capacity"] == 0,
+                "unreviewed focus terms")
+        if fn in FOCUS_FUNCTIONS:
+            covers.append("focus:" + fn)
+        else:
+            blocked["focus:" + fn] = {"magical_detection": "B-DETECT", "ritual_control": "S-RITUAL"}[fn]
+    elif kind == "equipment":
+        require(p["effects"] == [] and p["requires_contextual_adjudication"] is True, "unreviewed item effects")
+        covers.append("inventory unit")
+        blocked["contextual use"] = "DM-CONTEXT"
+    elif kind == "material":
+        covers.append("sale unit")
+        if p.get("item_capacity_adjustment") or p.get("relative_durability_multiplier") not in (None, 1):
+            blocked["material vessel and durability adjustments (draft)"] = "B-COMPOSITE"
+    return covers, blocked
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()

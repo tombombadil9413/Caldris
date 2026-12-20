@@ -5,7 +5,7 @@ from . import characters as c, kernel as k, equipment as eq, adjudication as adj
 from .resolution import boolean, check, fields, integer, label, require
 
 ACTIONS={"cast","attack","trauma","decisive","dismiss","activity","award_mastery","practice_spell",
-         "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize"}
+         "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload"}
 DEFAULT_PROGRESS={"allocated":0,"earned_units":0}
 
 
@@ -212,7 +212,9 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     else:
         active=maintained(db,ident)
         for key in active:
-            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),eq.focus_bonus(db,actor,"concentration")-2*(info["arcane_status"]!="stable"),max(10,amount//2))
+            row=db.execute("select spell,version from effect where id=?",(key,)).fetchone()
+            currents=c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]  # a current focus needs the spell's currents
+            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2))
             if not roll["met_dc"]: stop_effect(db,key)
     return amount
 
@@ -301,7 +303,7 @@ def spell_plan(db,a,caster,ref,entry):
         kind=change["degree"]
         dc,extra={"cosmetic":(0,0),"minor":(12,1),"moderate":(16,2),"major":(20,4),
                   "fundamental":(change.get("dc"),change.get("surcharge"))}[kind]
-        mode.update(effect=change["effect"],control_dc=dc,failure_mp=change.get("failure_mp","quoted"))
+        mode.update(effect=change["effect"],control_dc=dc,failure_mp=change.get("failure_mp","quoted"),modified=True)
         cost+=extra
     factor=2
     if "overcast" in a:
@@ -594,7 +596,9 @@ def cast(db,a,rolls):
                 "backlash requires unstable control")
     if plan.get("control_dc"):
         require(a.get("binary") in ("threshold","degree"),"declare control outcome policy")
-        test=rolls.check("Spell modification or Overcast control","INT",plan["stat"]["INT"],plan["prof"],2*plan["affinity"],plan["control_dc"],dis=c.derived(db,caster)["arcane_status"] in ("unstable", "overloaded", "critical"))
+        # A spell_modification focus aids the modification check only, not Overcast-only control.
+        aid=eq.focus_bonus(db,caster,"spell_modification",entry["currents"]) if plan.get("modified") else 0
+        test=rolls.check("Spell modification or Overcast control","INT",plan["stat"]["INT"],plan["prof"],2*plan["affinity"]+aid,plan["control_dc"],dis=c.derived(db,caster)["arcane_status"] in ("unstable", "overloaded", "critical"))
         succeeds=binary(test,a["binary"])
     if succeeds and "dismiss" in a:
         require(a["dismiss"] in maintained(db,ident),"cannot dismiss another caster's effect")
@@ -765,6 +769,21 @@ def dispatch(db,a,aid,slot,rng):
             now=k.state(db)["seconds"]
             for ident in [r[0] for r in db.execute("select e.id from effect e join scheduled s on s.id=e.expiry where e.caster=? and (e.channel='slow' or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
                 stop_effect(db,ident)
+    elif op=="reload":
+        fields(a,("op","actor","public","weapon_lot"))
+        actor=c.load(db,a["actor"]);living(actor,True)
+        g=eq.lot(actor,a["weapon_lot"])
+        require(eq.where(g) in eq.HAND and eq.active(g),"hold the weapon to reload it")
+        require("reload" in c.record(db,g["entry"],{"weapon"})["properties"] and g.get("unloaded"),"nothing to reload")
+        b=db.execute("select turn from battle").fetchone()
+        if b:
+            # The reload uses this turn's movement opportunity (no reload perk is mapped yet).
+            row=db.execute("select actor,moved,movement_limit from combatant where position=?",(b[0],)).fetchone()
+            require(row[0]==a["actor"] and row[1]==0,"reloading needs this turn's unused movement")
+            db.execute("update combatant set moved=movement_limit where actor=?",(row[0],))
+        del g["unloaded"]
+        save(db,a["actor"],actor)
+        result={"reloaded":eq.identity(g)}
     elif op=="maneuver":
         result=maneuver(db,a,rolls)
     elif op in ("attack","trauma","decisive"):
@@ -864,6 +883,14 @@ def physical(db,a,rolls,consume=True):
                 require("distance_m" in a and a.get("effective_range_m",profile["effective_range_m"])==profile["effective_range_m"],"use authored weapon range")
             if profile.get("ammunition_id"):
                 eq.ammunition(db,actor,profile)
+            if a["weapon"] is not None and "reload" in weapon["properties"]:
+                # VIII.2 reload: a shot in battle leaves the weapon unloaded until a reload spends a movement
+                # opportunity. Outside a battle there is no turn economy, so reloading is incidental.
+                if db.execute("select 1 from battle").fetchone():
+                    require(not equipped.get("unloaded"),"reload before firing")
+                    equipped["unloaded"]=True
+                else:
+                    equipped.pop("unloaded",None)
             armor,armor_dr=eq.primary_armor(db,other)
             if armor and weapon["damage_type"] in ("piercing","slashing","bludgeoning") and a.get("maneuver")!="called":
                 terms={**terms,"dr":armor_dr}
@@ -1049,7 +1076,7 @@ def work(db,a,rolls):
         progress["credit"]+=elapsed*speed
         if progress["credit"]>=progress["required"] and not out["decision_required"]:
             prof=min(rank(actor,x) for x in entry["currents"])
-            test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"])),dc)
+            test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"]))+eq.focus_bonus(db,actor,"spell_learning",entry["currents"]),dc)
             degree=test["degree"]
             if degree in ("success","exceptional success","extraordinary success"):
                 actor["spells"].append(ref)
@@ -1082,7 +1109,7 @@ def work(db,a,rolls):
             passed=True
             if index in (1,2):
                 prof=rank(actor,"Spellcraft") if index==1 else min(rank(actor,x) for x in entry["currents"])
-                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,0,integer(a["dc"],1))
+                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,eq.focus_bonus(db,actor,"spell_research",entry["currents"]),integer(a["dc"],1))
                 passed=binary(test,a["binary"])
             if index==4:
                 require(item["elapsed"]>=3*(1,2,6,16,40,100)[entry["tier"]]*3600,"insufficient baseline research time")

@@ -230,7 +230,7 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -241,6 +241,8 @@ def validate(db,actor):
         data=c.record(db,g["entry"],c.GEAR)
         if loc in WORN | HAND or "condition" in g or g.get("enchants"):
             require(total==qty.SCALE,"individual item required")
+        if "unloaded" in g:
+            require(g["unloaded"] is True and "reload" in data.get("properties",[]) and total==qty.SCALE,"only a reload weapon is unloaded")
         if loc in HAND:
             occupied={"left","right"} if loc=="both" else {loc}
             require(not hands & occupied,"hands occupied")
@@ -380,6 +382,16 @@ def primary_armor(db,actor):
     return {},0
 
 
+def weak_shield(db,actor):
+    """VIII.3: insufficient STR for a held shield has the same consequence as for armor."""
+    STR=c.derived(db,actor)["effective"]["STR"]
+    for g in actor["gear"]:
+        if where(g) in HAND and active(g):
+            entry=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])
+            if entry["kind"]=="shield" and entry["data"].get("min_str") is not None and STR<entry["data"]["min_str"]: return True
+    return False
+
+
 def physically_demanding(action):
     return bool(action.get("strenuous",False)) or action["skill"] in ("Stealth","Swimming","Athletics","Acrobatics")
 
@@ -392,7 +404,7 @@ def movement(db,actor,base):
     for g in actor["gear"]:
         if where(g) in HAND and active(g):
             base-=c.record(db,g["entry"],c.GEAR).get("profile",{}).get("movement_penalty_m",0)
-    if armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"]: base//=2
+    if armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] or weak_shield(db,actor): base//=2
     band=view["encumbrance"]
     if band=="loaded": base-=2
     if band=="burdened": base//=2
@@ -434,7 +446,8 @@ def focus_bonus(db,actor,function,currents=()):
         entry=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])
         profile=entry["data"].get("profile",{})
         if entry["kind"]!="focus" or profile.get("quality_check_function")!=function: continue
-        if profile.get("requires_active_use") and where(g) not in HAND: continue
+        # Active use: held, or worn for a handless focus (a talisman authored with zero hands).
+        if profile.get("requires_active_use") and where(g) not in (HAND if profile.get("hands", 1) else HAND | WORN): continue
         permitted=profile.get("compatible_currents",[])
         if "any" not in permitted and (not currents or not set(currents)<=set(permitted)): continue
         info=item_info(db,g)
@@ -450,7 +463,8 @@ def impaired_check(db,actor,action):
     demanding=physically_demanding(action)
     weight=armor.get("dr",0)
     stealth=skill in ("Stealth","Swimming")
-    dis=bool(armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] and demanding or weight>=5 and stealth)
+    weak=armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] or weak_shield(db,actor)
+    dis=bool(weak and demanding or weight>=5 and stealth)
     penalty=-2 if 3<=weight<=4 and stealth else 0
     if dis or penalty:
         if skill != "Armor Handling":

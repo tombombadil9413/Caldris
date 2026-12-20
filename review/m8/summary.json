@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "ccfefee5b53d9b77461efe9e25ad2a6b36daf0da",
+ "commit": "78a2def791242c596a043c34a1cab15905564bdc",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -64,7 +64,7 @@
    "staged": 100
   },
   "equipment-materials": {
-   "staged": 336
+   "tested": 336
   },
   "perk": {
    "staged": 150
@@ -95,11 +95,17 @@
   "P3-OTHER": 26,
   "B-INJURY": 3,
   "B-WEATHER": 1,
+  "DM-CONTEXT": 151,
+  "B-DETECT": 9,
+  "S-RITUAL": 3,
+  "B-COMPOSITE": 36,
   "AUTH-FACILITY": 224,
   "R-M8-07": 75,
+  "B-SHIELD-ACTIONS": 8,
   "B-NONLIVING": 9,
   "R-M8-01": 1,
   "D02": 1,
-  "ENG-MULTIHOLD": 1
+  "ENG-MULTIHOLD": 1,
+  "B-GEOMETRY": 7
  }
 }

@@ -410,9 +410,58 @@ Consumable *effects* (the use programs) are a separate, later batch. A brewed it
 
 **Regression:** 306 tests, exit 0, on Python 3.12.3 and 3.13.18.
 
+## 4o. Batch E1 · equipment profiles (all 330)
+
+The importer already maps each profile's mechanical fields. `catalogue_map.equipment_facets()` classifies, per entry, what the engine executes and what has no state yet. An unknown weapon property, focus function or item effect fails closed.
+
+**New or fixed in the engine:**
+- **Reload (VIII.2):**
+  - In battle, a shot leaves the crossbow `unloaded` (an optional lot field).
+  - The new `reload` op spends the turn's unused movement opportunity: it needs no prior movement this turn, and the creature cannot move after it.
+  - Outside a battle, reloading is incidental. A reload perk is not mapped.
+- **Concealable:** a `concealing` lot on a Sleight of Hand or Stealth check grants advantage, only for a concealable weapon.
+- **Shield minimum STR:** VIII.3's insufficient-STR rule (disadvantage on physically demanding actions, half movement) is applied to a held shield as to armor. This is my reading of a table that gives shield minimums without stating the consequence.
+- **Focus functions now reach their designated checks:**
+  - spell learning (completion roll);
+  - research (theory and experiment stages);
+  - spell modification (a declared modification only, not Overcast-only control);
+  - Concentration character checks (any-current focuses);
+  - enchanting production (binding currents).
+- **Defect fixed:** concentration maintenance after damage passed no currents, so Umbra and Radiance concentration focuses could never apply. The new test fails without the fix (verified by reverting the line).
+- **Defect fixed:** a zero-handed talisman needed a hand. Worn now counts as active use for a handless focus.
+
+**Tests:** `tests/test_m8_equipment.py`:
+- **Every weapon (40)** hits with its authored dice, its proficiency derived from the profile, two hands where authored, and ammunition consumed. Heavy weapons are rolled with disadvantage.
+- **Properties:**
+  - penetration 1 and 2 against chainmail;
+  - heavy;
+  - finesse permitted and refused;
+  - versatile, with the die checked against its bound;
+  - two-handed refused in one hand;
+  - missing ammunition and beyond-range refusals;
+  - defensive parry costs 1 SP.
+- **Reload:** the full battle cycle.
+- **Concealable:** advantage and refusal.
+- **Every armor (22):** DR against an 8-point hit, movement and stealth penalties by class, minimum STR.
+- **Every shield (8):** interception raises defense and an attack from the rear ignores it; Shield Block doubles the bonus; tower movement; minimum STR.
+- **Every focus (30):** +3 at masterwork only for its function, its current and while in active use. Wired checks are each compared with an unfocused twin: Concentration, modification, research and learning, plus the maintenance fix.
+- **Every item and material (230):** an exact inventory lot with exact mass.
+
+**Not modelled (blocked facets, listed per entry):**
+- reach and extended reach, which need scene geometry (B-GEOMETRY, 7);
+- shield Bash, Brace, Wall and Take Cover, whose timings spec VIII says are still to be finalized (B-SHIELD-ACTIONS);
+- magical-detection focuses (B-DETECT) and ritual focuses (S-RITUAL);
+- the draft material vessel and durability adjustments (B-COMPOSITE, 36);
+- the contextual uses of mundane items, which the source itself marks `requires_contextual_adjudication` (DM-CONTEXT).
+- The enchanting focuses are wired, but cannot apply until catalogue enchantments are executable, because the fixture bindings have no currents.
+
+**Ledger:** equipment-materials tested 336 of 336 rows (330 entries plus price revisions).
+
+**Regression:** 316 tests, exit 0, on Python 3.12.3 and 3.13.18.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche, P1, P2 and P3 (see §4b–4n). Next in parallel: per-facet equipment profiles (330), creature instantiation (100), and perk and ancestry check or derived modifiers (which reuse the P3 check-scope bridge).
+1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche, P1, P2, P3 and E1 (see §4b–4o). Next in parallel: creature instantiation (100), and perk and ancestry check or derived modifiers (which reuse the P3 check-scope bridge).
 2. **Opposed magic** under R-M8-05: creature resistance, and spell-against-spell opposition (counterspell, dispel).
 3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
 4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.
