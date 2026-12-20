@@ -17795,9 +17795,22 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S5.mana-transfer",
+  "rules": [
+   "D02",
+   "D03",
+   "D07",
+   "D08"
+  ],
+  "covers": "touch: move a chosen 1..max(1,4+SPI) personal MP, beyond the casting cost, to another willing Kindled creature without exceeding its maximum; refined 5 m; mastered limit +4",
+  "blocked": {
+   "reservoir recipients": "B-NONLIVING"
+  },
+  "tests": [
+   "test_m8_spells.py::GroupAndTransfer.test_mana_transfer_personal_mana_within_capacity"
+  ]
  },
  {
   "family": "spell",
@@ -19114,9 +19127,20 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "D02",
+   "D03",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction to a declared fall: available water absorbs max(0,2d6+SPI) of that impact for a willing creature within 10 m; refined 20 m; mastered 3d6",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::GroupAndTransfer.test_featherfall_and_water_cushion_absorb_a_declared_fall"
+  ]
  },
  {
   "family": "spell",
@@ -21104,9 +21128,20 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S5.group-restoration",
+  "rules": [
+   "D02",
+   "D03",
+   "D07",
+   "D08"
+  ],
+  "covers": "up to 4 distinct declared willing living creatures within 15 m: each Mend-stabilised and restored max(0,2d6+SPI), rolled and SPI-scaled per creature, within the recoverable ceiling; refined 25 m; mastered 6 creatures",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::GroupAndTransfer.test_dawn_chorus_named_recipients"
+  ]
  },
  {
   "family": "spell",
@@ -22356,9 +22391,20 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "D02",
+   "D03",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction to a declared fall: absorb max(0,2d6+SPI) of that fall's damage for a willing creature within 10 m; refined 20 m; mastered 3d6",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::GroupAndTransfer.test_featherfall_and_water_cushion_absorb_a_declared_fall"
+  ]
  },
  {
   "family": "spell",

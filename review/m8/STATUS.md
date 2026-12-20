@@ -1,4 +1,4 @@
-# M8 status · inventory, baseline and spell batches S1–S4
+# M8 status · inventory, baseline and spell batches S1–S5
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
@@ -49,7 +49,7 @@ The authored families reconcile with the handoff:
 I verified the source archives: digests are recorded in `summary.json`, and the spell, equipment and enchantment importers re-check their internal manifests.
 
 **Current executable status, as counted rather than claimed.**
-- **Spells:** 8 are `ready` (the M3-reviewed programs), 33 are `tested` (batches S1–S4), and 279 are `staged`. The ledger was regenerated at `ab95dcc`. The regression is 263 tests OK on Python 3.13.18 and 3.12.3.
+- **Spells:** 8 are `ready` (the M3-reviewed programs), 37 are `tested` (batches S1–S5), and 275 are `staged`. The ledger was regenerated at `51cc239`. The regression is 266 tests OK on Python 3.13.18 and 3.12.3.
 - **Other families:** every entry is listed as `staged` with family triage pending. Some gear facets already execute through M4/M5 handlers: weapon dice and type, armor DR, shield defense, and mass, price and quantity. Their per-entry readiness will be established, not assumed, when each family's batch audits them.
 
 Triage of the staged spells into work groups (deterministic from authored fields; this is triage, not a blocker):
@@ -203,12 +203,21 @@ Advantage and disadvantage use the existing two-die resolution, so they cancel a
 | `umbra.mirror_double` | Full: Mastered two duplicates; Refined placement is positional only |
 | `umbra.afterimage` | Full: reaction; Refined willing creature within 3 m; Mastered 10 m |
 
+## 4f. Batch S5 · fall reactions, named-group restoration, mana transfer
+
+| Entry | Coverage |
+|---|---|
+| `storm.featherfall`, `frost.water_cushion` | Full: a reaction to a trauma event declared with `cause: "fall"`. It absorbs max(0,2d6+SPI) of that event for a willing creature within 10 m (Refined 20 m; Mastered 3d6). Water Cushion also confirms available water. |
+| `radiance.dawn_chorus` | Full: up to 4 distinct, named, willing living recipients, each in range (Refined 25 m; Mastered 6). Each gets its own roll and SPI, Mend stabilization and healing within the recoverable ceiling. One payment covers all. Nothing is inferred from an area. |
+| `arcane.mana_transfer` | A chosen 1..max(1,4+SPI) personal MP, beyond the casting cost, goes to another Kindled creature without exceeding its maximum (Refined 5 m; Mastered +4). It never draws on vitality or reservoirs. Reservoir recipients are blocked (B-NONLIVING). |
+
+The tests learn the tier-4 spell through real advancement: `raise_attribute` to INT 5, then `study_spell` with its learning check. No fixture shortcut is used.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3 and S4 (see §4b–4e).
+1. **Done:** S2, S1b, S3, S4 and S5 (see §4b–4f).
 2. **Spell restraints** (snare, prison, root grip), after R-M8-05.
-3. **Fall reactions** (featherfall, water cushion), with a declared trauma cause.
-4. **Multi-target restoration** (`dawn_chorus`) and **mana transfer**.
+3. **Detection and knowledge senses** (about 15 S-PERSIST entries) recorded as typed active senses that cite observations.
 3. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
 4. **Detection and sensing** (S-PERSIST senses) and **anti-magic** (D05).
 5. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
