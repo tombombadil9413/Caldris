@@ -1,0 +1,21 @@
+{
+ "production_merge": "f66a656c55143370c2f9391fd272bd56e335910f",
+ "approved_candidate": "710220324f0fe82dc4937451566adf61d05d7c84",
+ "parents": [
+  "85af2fca99056c92c462df19eb75bd57143e7c6d",
+  "710220324f0fe82dc4937451566adf61d05d7c84"
+ ],
+ "build": "6.0-master-M8.1",
+ "runtime": {
+  "version": 1,
+  "sha256": "adf7f4f866c787edb56220f5448ab7b52c39164248c2a20b9188b5f71b247d91",
+  "members": 43
+ },
+ "expected_runtime": "adf7f4f866c787edb56220f5448ab7b52c39164248c2a20b9188b5f71b247d91",
+ "runtime_match": true,
+ "files_differing_from_candidate": [
+  "DECISIONS.md",
+  "spec/NEXT_CLAUDE_M81_CONSOLIDATION.md"
+ ],
+ "python": "3.13.18"
+}

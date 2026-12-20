@@ -1,4 +1,6 @@
-# M8 integration candidate 2 (detached, not production)
+# M8 integration candidate 2 (promoted)
+
+> **Promoted 2026-12-20.** With the player's approval (DECISIONS.md, "M8.1 — bounded consolidation approval"), this exact candidate `7102203` was merged into `m8-catalogues` without changes to the runtime. See [M81-CONSOLIDATION.md](M81-CONSOLIDATION.md). The text below is the candidate record as reviewed.
 
 2026-12-20 · prepared by Claude Code under spec/NEXT_CLAUDE_M8_SHARED_INTEGRATION.md (e043ad4) §1. This candidate is for independent review and a player-authorized disposition. It is **not** merged into `m8-catalogues`, and no Codex branch was altered.
 

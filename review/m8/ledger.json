@@ -10,9 +10,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2a82d27974fb33053a7b96ac0b35baf136dcea6883f49abd0bb1a9322f96b13f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": true,
+  "acquisition": "creator",
+  "evidence": "native",
+  "covers": [
+   "check:scent_based_tracking",
+   "check:hearing_based_detection",
+   "check:ordinary_climbing",
+   "check:footing_on_uneven_natural_ground"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
+   "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages"
+  ]
  },
  {
   "family": "ancestry",
@@ -25,9 +42,24 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "884bb451940aa6bd4b4c4be8834f1beef12748bdc8970546fef308dad99fda2e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": false,
+  "acquisition": "none",
+  "evidence": "native",
+  "covers": [],
+  "pending": {
+   "warm-lineage": "A-OPPOSITION",
+   "cold-lineage": "A-OPPOSITION"
+  },
+  "blocked": {
+   "scaled-extremities": "A-TRAIT"
+  },
+  "tests": [
+   "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
+  ]
  },
  {
   "family": "ancestry",
@@ -40,9 +72,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ba54373b95aeea25d601b95fd19c3ff900cf01580b2562bb0c37fa53308ca49c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": true,
+  "acquisition": "creator",
+  "evidence": "native",
+  "covers": [
+   "check:identify_natural_stone_or_ore_by_examination"
+  ],
+  "pending": {
+   "grounded-stance": "A-OPPOSITION"
+  },
+  "blocked": {},
+  "tests": [
+   "test_m8_ancestry_runtime.py::Runtime.test_native_creation_persists_an_executable_package_and_projects_it",
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
+   "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
+   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
+   "test_m8_ancestry_runtime.py::Runtime.test_m81_layout_exports_ancestry_and_restores_with_retry"
+  ]
  },
  {
   "family": "ancestry",
@@ -55,9 +105,29 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "73fb9f6bded71d723f2dcb45ec8842406726c7ce4ddc9f7c7770cb79f152f941",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": false,
+  "acquisition": "none",
+  "evidence": "native",
+  "covers": [
+   "check:investigate_faint_audible_details"
+  ],
+  "pending": {},
+  "blocked": {
+   "twilight-sight": "A-TRAIT"
+  },
+  "tests": [
+   "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
+   "test_m8_ancestry.py::Ancestry.test_validation_fails_closed_and_preserves_legacy_creator",
+   "test_m8_ancestry.py::Ancestry.test_existing_staged_gate_and_portable_reader_remain_in_effect",
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
+   "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
+   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation"
+  ]
  },
  {
   "family": "ancestry",
@@ -70,9 +140,22 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "725473904037c4b1fde1ecdccbca8067e0be02e9a1d40fe88e2135baec06a999",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": true,
+  "acquisition": "creator",
+  "evidence": "native",
+  "covers": [
+   "check:compare_observable_visual_illusion_contradiction"
+  ],
+  "pending": {
+   "unfettered-sleep": "A-OPPOSITION"
+  },
+  "blocked": {},
+  "tests": [
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator"
+  ]
  },
  {
   "family": "ancestry",
@@ -85,9 +168,22 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8521737f4e1b42cd352f04f97e8caf1a5495cfd1b2000136259f7686ac306e90",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": false,
+  "acquisition": "none",
+  "evidence": "native",
+  "covers": [
+   "check:balance_on_narrow_stable_surface"
+  ],
+  "pending": {},
+  "blocked": {
+   "small-passage": "A-TRAIT"
+  },
+  "tests": [
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
+  ]
  },
  {
   "family": "ancestry",
@@ -100,9 +196,25 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bd887bce26a9bd54dd4f45fca210a066a51305177d0a074e4b2438c5e1543fee",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": false,
+  "acquisition": "none",
+  "evidence": "native",
+  "covers": [
+   "check:consequential_unfamiliar_tools_or_local_methods"
+  ],
+  "pending": {},
+  "blocked": {
+   "acclimation": "A-TRAIT"
+  },
+  "tests": [
+   "test_m6.py::Contracts.test_original_catalogue_population",
+   "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
+   "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
+  ]
  },
  {
   "family": "ancestry",
@@ -115,9 +227,25 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ca7dd6f56e458026589a388ecf214af3c82a09fcc60503e793c7ea55ab501d6a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": true,
+  "acquisition": "creator",
+  "evidence": "native",
+  "covers": [
+   "R-M8-11 selection"
+  ],
+  "pending": {
+   "selected package": "inherits that package's pending facets"
+  },
+  "blocked": {},
+  "tests": [
+   "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
+   "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope"
+  ]
  },
  {
   "family": "ancestry",
@@ -130,9 +258,25 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "37d807b7ecde8499ca7cb98149ed3ca22e0f74cf6e86098606d5fe6445c85aab",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": true,
+  "acquisition": "creator",
+  "evidence": "native",
+  "covers": [],
+  "pending": {
+   "steady-under-strain": "A-OPPOSITION",
+   "hardy-constitution": "A-OPPOSITION"
+  },
+  "blocked": {},
+  "tests": [
+   "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
+   "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
+   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation"
+  ]
  },
  {
   "family": "ancestry",
@@ -145,9 +289,23 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c719cc41fa0bedec8931bc7fd93aa311db3fe214900f17b781cca0e8a2ae8478",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "ancestry: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "engine/ancestry.py (M8.1)",
+  "family_handler": "M8C.ancestry",
+  "executable": false,
+  "acquisition": "none",
+  "evidence": "native",
+  "covers": [
+   "check:swim_in_ordinary_current"
+  ],
+  "pending": {},
+  "blocked": {
+   "breath-control": "A-TRAIT"
+  },
+  "tests": [
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator"
+  ]
  },
  {
   "family": "equipment-materials",
@@ -260,6 +418,7 @@
   "blocked": {},
   "tests": [
    "test_m4.py::M4.test_review_catalogue_and_import_atomicity",
+   "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes",
    "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule"
   ]
  },
@@ -5901,7 +6060,8 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit"
+   "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
+   "test_m8_enchantments.py::Enchantments.test_typed_components_preserve_mundane_protection"
   ]
  },
  {
@@ -5952,7 +6112,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -5969,7 +6131,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -5986,7 +6150,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6003,7 +6169,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6020,7 +6188,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6037,7 +6207,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6054,7 +6226,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6072,7 +6246,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6087,8 +6263,15 @@
   "dependencies": [
    "radiance.rebuke@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-undead-radiant",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
   "tests": []
  },
  {
@@ -6106,7 +6289,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6123,7 +6308,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6140,7 +6327,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6157,7 +6346,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6174,7 +6365,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6191,7 +6384,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6208,7 +6403,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6225,7 +6422,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6242,7 +6441,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6259,7 +6460,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6274,8 +6477,15 @@
   "dependencies": [
    "flame.fire_lash@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-fire-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
   "tests": []
  },
  {
@@ -6293,7 +6503,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6310,7 +6522,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6327,7 +6541,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6344,7 +6560,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6361,7 +6579,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6376,8 +6596,15 @@
   "dependencies": [
    "arcane.force_dart@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-force-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
   "tests": []
  },
  {
@@ -6395,7 +6622,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6412,7 +6641,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6429,7 +6660,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6446,7 +6679,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6463,7 +6698,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6480,7 +6717,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6495,9 +6734,18 @@
   "dependencies": [
    "frost.ice_bastion@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.resist-cold",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -6514,7 +6762,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6531,7 +6781,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6548,7 +6800,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6565,7 +6819,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6582,7 +6838,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6599,7 +6857,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6614,9 +6874,18 @@
   "dependencies": [
    "verdance.thorn_dart@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-natural-beast-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_huntsman_edge_uses_pinned_target_and_actual_weapon_lot"
+  ]
  },
  {
   "family": "enchantment",
@@ -6631,9 +6900,19 @@
   "dependencies": [
    "stone.sharpen@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.edged-weapon-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_vessel_review_exempts_only_matching_form_and_keeps_drafts_gated",
+   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill"
+  ]
  },
  {
   "family": "enchantment",
@@ -6650,7 +6929,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6667,7 +6948,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6684,7 +6967,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6701,7 +6986,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6718,7 +7005,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6735,7 +7024,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6752,7 +7043,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6769,7 +7062,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6786,7 +7081,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6803,7 +7100,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6820,7 +7119,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6838,7 +7139,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6853,8 +7156,15 @@
   "dependencies": [
    "stone.metal_bend@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-penetration",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
   "tests": []
  },
  {
@@ -6872,7 +7182,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6889,7 +7201,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6906,7 +7220,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6923,7 +7239,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6940,7 +7258,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6957,7 +7277,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -6972,9 +7294,18 @@
   "dependencies": [
    "stone.stoneskin@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.armor-dr",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -6991,7 +7322,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7008,7 +7341,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7025,7 +7360,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7042,7 +7379,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7059,7 +7398,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7076,7 +7417,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7093,7 +7436,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7110,7 +7455,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7127,7 +7474,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7144,7 +7493,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7162,7 +7513,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7179,7 +7532,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7196,7 +7551,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7213,7 +7570,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7230,7 +7589,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7247,7 +7608,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7264,7 +7627,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7281,7 +7646,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7298,7 +7665,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7315,7 +7684,12 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "pending": {
+   "native item-scope consumer (hook a present, unwired)": "E-HOOK-A"
+  },
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7332,7 +7706,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7350,7 +7726,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7367,7 +7745,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7384,7 +7764,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7401,7 +7783,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7418,7 +7802,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7433,8 +7819,15 @@
   "dependencies": [
    "storm.lightning_chain@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-lightning-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
   "tests": []
  },
  {
@@ -7452,7 +7845,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7469,7 +7864,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7486,7 +7883,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7503,7 +7902,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7520,7 +7921,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7537,7 +7940,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7554,7 +7959,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7571,7 +7978,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7588,7 +7997,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7603,8 +8014,15 @@
   "dependencies": [
    "frost.ice_lance@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.weapon-cold-damage",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
   "tests": []
  },
  {
@@ -7622,7 +8040,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "enchantment",
@@ -7639,7 +8059,9 @@
   ],
   "status": "staged",
   "work_group": "enchantment: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "equipment-materials",
@@ -11839,6 +12261,7 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
+   "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -14140,6 +14563,7 @@
    "material vessel and durability adjustments (draft)": "B-COMPOSITE"
   },
   "tests": [
+   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -20987,7 +21411,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21004,7 +21430,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21021,7 +21449,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21038,7 +21468,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21055,7 +21487,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21072,7 +21506,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21089,7 +21525,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21106,7 +21544,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21123,7 +21563,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21140,7 +21582,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21157,7 +21601,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21174,7 +21620,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21191,7 +21639,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21208,7 +21658,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21225,7 +21677,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21242,7 +21696,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21259,7 +21715,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21276,7 +21734,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21293,7 +21753,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21310,7 +21772,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21327,7 +21791,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21344,7 +21810,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21361,7 +21829,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21378,7 +21848,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21395,7 +21867,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21412,7 +21886,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21429,7 +21905,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21446,7 +21924,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21463,7 +21943,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21480,7 +21962,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21497,7 +21981,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21514,7 +22000,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21531,7 +22019,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21548,7 +22038,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21565,7 +22057,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21582,7 +22076,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21599,7 +22095,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21616,7 +22114,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21633,7 +22133,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21650,7 +22152,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21667,7 +22171,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21684,7 +22190,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21701,7 +22209,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21718,7 +22228,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21735,7 +22247,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21752,7 +22266,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21769,7 +22285,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21786,7 +22304,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21803,7 +22323,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21820,7 +22342,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21837,7 +22361,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21854,7 +22380,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21871,7 +22399,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21888,7 +22418,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21905,7 +22437,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21922,7 +22456,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21939,7 +22475,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21956,7 +22494,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21973,7 +22513,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -21990,7 +22532,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22007,7 +22551,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22024,7 +22570,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22041,7 +22589,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22058,7 +22608,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22075,7 +22627,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22092,7 +22646,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22109,7 +22665,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22126,7 +22684,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22143,7 +22703,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22160,7 +22722,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22177,7 +22741,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22194,7 +22760,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22211,7 +22779,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22228,7 +22798,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22245,7 +22817,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22262,7 +22836,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22279,7 +22855,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22296,7 +22874,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22313,7 +22893,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22330,7 +22912,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22347,7 +22931,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22364,7 +22950,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22381,7 +22969,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22398,7 +22988,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22415,7 +23007,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22432,7 +23026,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22449,7 +23045,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22466,7 +23064,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22483,7 +23083,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22500,7 +23102,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22517,7 +23121,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22534,7 +23140,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22551,7 +23159,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22568,7 +23178,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22585,7 +23197,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22602,7 +23216,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22619,7 +23235,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22636,7 +23254,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22653,7 +23273,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "binding-technique",
@@ -22670,7 +23292,9 @@
   ],
   "status": "staged",
   "work_group": "binding-technique: family triage pending",
-  "tests": []
+  "tests": [],
+  "executable": false,
+  "acquisition": "none"
  },
  {
   "family": "recipe",
@@ -31992,6 +32616,7 @@
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Magic.test_radiant_ward_reacts_to_a_creature_ability",
+   "test_m8_enchantments.py::Enchantments.test_radiant_ward_absorbs_only_the_supernatural_weapon_component",
    "test_m8_qa.py::QA.test_qa003_a_remote_ally_cannot_cast_a_protective_reaction",
    "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage",
    "test_m8_spells.py::Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack",
@@ -35107,6 +35732,7 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m8_enchantments.py::Enchantments.test_keen_edge_and_penetration_obey_actual_vessel_and_capacity",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
   ]
  },
@@ -35227,6 +35853,7 @@
   "blocked": {},
   "tests": [
    "test_m4.py::M4.test_review_catalogue_and_import_atomicity",
+   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
    "test_m8_equipment.py::Equipment.test_concealable_weapon_gives_advantage_to_conceal_it",
@@ -35991,6 +36618,7 @@
   "blocked": {},
   "tests": [
    "test_m4.py::M4.test_authored_range_ammunition_and_armor_on_normal_attack",
+   "test_m8_enchantments.py::Enchantments.test_keen_edge_and_penetration_obey_actual_vessel_and_capacity",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage",
    "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks"

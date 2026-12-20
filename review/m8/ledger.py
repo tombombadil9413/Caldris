@@ -8,7 +8,16 @@ Status vocabulary (no generic success labels):
   tested   mapped and named by an entry-specific test; awaiting independent review
   ready    tested and covered by a prior independent review (the eight M3-reviewed programs)
   blocked  a precise blocker or ruling ID prevents mapping
+  partial  executable in part; the pending facets are named (perks, ancestries)
+  locked   executable, but a prerequisite is not yet purchasable (perks)
 Partial coverage is explicit: a tested entry can still list blocked facets.
+
+M8.1 additions (consolidation 2026-12-20), so source-authored, executable, acquisition and evidence are not conflated:
+  executable    a native program consumes the pinned row (false for staged rows)
+  acquisition   how a player obtains it natively: "creator", "purchase", "none" (staged or synthetic-only), ...
+  evidence      "native" or "synthetic prebound" (bound effects run only on fixture gear until a technique is enabled)
+Ancestries: selectable packages whose resistance scopes run only in a DM-adjudicated resistance check are partial,
+pending A-OPPOSITION (engine-generated opposition such as maneuvers, sleep magic or illness does not consult them).
 """
 import ast
 import hashlib
@@ -22,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from engine import catalogue_map, creatures, kernel, portable  # noqa: E402
+from engine import ancestry, bindings, catalogue_map, creatures, kernel, portable  # noqa: E402
 from decimal import Decimal  # noqa: E402
 from engine.catalogue_pins import REVIEWED  # noqa: E402
 
@@ -101,7 +110,7 @@ def main(out):
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
     bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
-    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES or r[2] in ("creature", "perk")})
+    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES or r[2] in ("creature", "perk", "ancestry", "enchantment")})
     ledger = []
     for ident, version, kind, body in rows:
         doc = json.loads(body)
@@ -164,8 +173,33 @@ def main(out):
                          covers=[f"maxima:{k}" for k in sorted(prog["maxima"])] + [f"check:{k}" for k in sorted(prog["checks"])],
                          pending=prog["pending"], blocked=prog["blocked"], tests=tests[ident],
                          **({"locked_by": unreachable} if unreachable else {}))
+        elif kind == "ancestry" and ident in ancestry.PINS and version == 1 \
+                and hashlib.sha256(doc["data"]["m6_source"].encode()).hexdigest() == ancestry.PINS[ident]:
+            # M8C: whole packages only. Selectable iff no authored trait is blocked; resistance scopes are partial.
+            checks = ancestry.CHECKS.get(ident, ())
+            pending = {c.trait: "A-OPPOSITION" for c in checks if c.context == "resistance"}
+            blocked = {t: "A-TRAIT" for t in ancestry.BLOCKED.get(ident, {})}
+            if ident == ancestry.MIXED:
+                pending = {"selected package": "inherits that package's pending facets"}
+            state = "blocked" if blocked else "partial" if pending else ("tested" if tests[ident] else "mapped")
+            entry.update(status=state, mapping="engine/ancestry.py (M8.1)", family_handler="M8C.ancestry",
+                         executable=not blocked, acquisition="creator" if not blocked else "none", evidence="native",
+                         covers=(["R-M8-11 selection"] if ident == ancestry.MIXED else [])
+                         + [f"check:{c.purpose}" for c in checks if c.context == "active"],
+                         pending=pending, blocked=blocked, tests=tests[ident])
+        elif kind == "enchantment" and ident in bindings.CATALOGUE_BINDINGS \
+                and bindings.catalogue_effect(dict(id=ident, version=version), doc["data"]) is not None:
+            # M8D: the pinned effect executes on a bound item; no catalogue binding technique is enabled yet.
+            entry.update(status="tested" if tests[ident] else "mapped", mapping="engine/bindings.py CATALOGUE_BINDINGS",
+                         family_handler="M8D.binding." + bindings.CATALOGUE_BINDINGS[ident][1]["group"],
+                         executable=True, acquisition="none", evidence="synthetic prebound",
+                         blocked={"acquisition (binding technique)": "B-ACQUIRE"}, tests=tests[ident])
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
+            if kind == "enchantment" and ident == "enchant.steady_heart":
+                entry.update(pending={"native item-scope consumer (hook a present, unwired)": "E-HOOK-A"})
+            if fam in ("enchantment", "binding-technique", "ancestry"):
+                entry.update(executable=False, acquisition="none")
         ledger.append(entry)
     authored = [e for e in ledger if e["origin"] == "authored"]
     summary = dict(
@@ -184,7 +218,11 @@ def main(out):
                    for f in sorted({e["family"] for e in ledger})},
         spell_work_groups=dict(Counter(e.get("work_group") for e in ledger if e["kind"] == "spell" and e["status"] == "staged")),
         blocked_facets=dict(Counter(v for e in ledger for v in e.get("blocked", {}).values())),
-        pending_facets=dict(Counter(v for e in ledger for v in e.get("pending", {}).values())))
+        pending_facets=dict(Counter(v for e in ledger for v in e.get("pending", {}).values())),
+        acquisition={f: dict(Counter(e.get("acquisition", "unrecorded") for e in ledger if e["family"] == f))
+                     for f in ("ancestry", "enchantment", "binding-technique")},
+        evidence_kinds={f: dict(Counter(e.get("evidence", "none") for e in ledger if e["family"] == f))
+                  for f in ("ancestry", "enchantment")})
     (out / "ledger.json").write_text(json.dumps(ledger, indent=1) + "\n")
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     return summary

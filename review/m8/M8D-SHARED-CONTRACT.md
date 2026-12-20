@@ -227,3 +227,32 @@ Two review points from reading the adapter:
 - Any new persisted key gets an audit rule and a tamper test before merge.
 
 Contract changes are versioned here (v2, v3 and so on), never edited silently.
+
+## v2 · state amendment at the M8.1 production baseline (2026-12-20)
+
+This records the state after the approved M8.1 consolidation (DECISIONS.md, "M8.1 — bounded consolidation approval"). It changes no interface in §§1–5. It corrects §§3, 5, 6 and 7 where the delivered layout differs from the plan.
+
+- **Layout.**
+  - Production build `6.0-master-M8.1` adds only `engine/ancestry.py`. The runtime fingerprint is `adf7f4f8…`, with 43 members.
+  - `engine/facilities.py` and `engine/m8-schema.sql` were **not** part of it. The fixed-facility storage of §3 therefore needs its own later layout revision, under a new build id and with its own evidence.
+- **§7 correction.** The M8.0 reader now upgrades exactly one early record shape:
+  - the shape is creature records written before C3b that lack both `spent` and `burned` (issue #17);
+  - it does this only outside an encounter guard or battle, and fails closed otherwise.
+  - M8.0 archive layouts are unchanged. "No hook changes an M8.0 archive" still holds for the hooks; the reader upgrade is the approved migration, not a hook.
+- **§5 delivered.**
+  - Native creator selection, R-M8-11, the origin allowlist and the persisted selection with its audit are in production.
+  - So are the held-source resolver (selected package only) and the player sheet.
+  - Packages with an unconsumed trait are refused by trait name: draconic, elf, halfling, human and riverborn.
+- **§5 correction on resistance purposes.**
+  - Ancestry resistance scopes contribute in a **DM-adjudicated** `character_check` with context `resistance`. This was measured: the dwarf's grounded stance gives +2.
+  - What is missing is the engine's own opposition paths, which do not consult `trait_scopes`. These are maneuver forced displacement and grip, supernatural sleep and illness. The ledger code for this is `A-OPPOSITION`.
+- **§6 table at this pin.**
+
+  | Hook | State |
+  |---|---|
+  | Ancestry runtime | implemented in production (M8.1) |
+  | Hook (a) `item_scope` (Steady Heart) | present (d34844d); the native consumer in `trait_checks` is unwired (`E-HOOK-A`) |
+  | Ten `CATALOGUE_BINDINGS` effects | executable on synthetic prebound gear; no catalogue binding technique enabled (`B-ACQUIRE`) |
+
+  Every other row is unchanged.
+- **Workflow.** Developer assignments are now sequential, one at a time, issued by ChatGPT. The candidate branches `m8-ancestry`, `m8-enchantments` and `m8-integration-candidate` are incorporated as of this baseline. Future work starts from production `m8-catalogues`, not from cherry-picks of those branches.

@@ -2,6 +2,11 @@
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
+**Current baseline (2026-12-20): M8.1.**
+- Production `m8-catalogues` is the approved M8.1 consolidation, build `6.0-master-M8.1`, runtime `adf7f4f8…` with 43 members. See [M81-CONSOLIDATION.md](M81-CONSOLIDATION.md).
+- §1 below records the original M7.2 starting baseline and is historical.
+- Readiness counts come from the regenerated `summary.json`. The ledger now also records `executable`, `acquisition` and `evidence` for ancestries, enchantments and binding techniques.
+
 ## 1. Baseline (spec §1)
 
 | Check | Result |
@@ -920,7 +925,7 @@ There is no dying countdown, stabilization, ordinary Mend, rest revival or regen
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
 3. **M8E creatures:** C1 sheets (§4q), C2 innate magic (§4r), R-M8-08 (§4s), C3a (§4t), C3b (§4u) and C3c (§4v) are done. From here, the families that need missing state stay blocked: concealment, teleport, area, senses, object state, carriage, charge, pack, reach, location and DM-adjudicated vulnerability.
-4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
+4. **Perk and ancestry modifiers:** check modifiers are done for perks (§4x) and ancestries (M8.1). Still to do: engine-generated opposition paths that consult `trait_scopes` (`A-OPPOSITION`), the Steady Heart item-scope consumer (`E-HOOK-A`), and the five blocked ancestry traits.
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**
    - persistent and recurring areas;
@@ -949,7 +954,7 @@ Updated 2026-12-20 so that already-approved rulings are not requested again. DEC
   - (g) exact fractional movement;
   - (h) no general harvest assistance.
 - R-M8-10, the nonliving zero-HP state [§4aa].
-- R-M8-11, mixed heritage [ancestry integration pending].
+- R-M8-11, mixed heritage [implemented in production M8.1].
 - A1–A5, creature authoring [versioned amendments in progress; A4 stays blocked].
 
 **Open: player decision requests.** These are recommendations only; ChatGPT holds the alternatives.
