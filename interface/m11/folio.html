@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caldris · Player folio</title>
+<style>
+:root{color-scheme:light;--ink:#212f2a;--paper:#f7f4eb;--line:#d2d0c1;--muted:#535f55;--pine:#254f41}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--pine);color:#f7f1dd;padding:18px clamp(16px,4vw,34px);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header strong,h1,h2{font-family:Georgia,serif;font-weight:normal}header strong{font-size:30px;letter-spacing:-1px}header small{letter-spacing:.06em}
+nav{display:flex;gap:4px;padding:8px clamp(12px,3vw,28px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+button{cursor:pointer;background:transparent;border:1px solid transparent;border-radius:5px;padding:9px 11px;font:inherit;color:inherit}
+button[aria-current="page"],button.action{background:var(--pine);color:white}button:hover{border-color:var(--muted)}button:disabled{opacity:.6;cursor:wait}button:focus-visible,summary:focus-visible{outline:3px solid #ad712d;outline-offset:2px}
+main{padding:18px clamp(16px,4vw,34px) 25px}h1{font-size:clamp(29px,5vw,40px);margin:0}h2{font-size:21px;margin:.8em 0 .3em}p{margin:3px 0 12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}.pool,article{border:1px solid var(--line);padding:12px;border-radius:6px}
+.pool strong{display:block;font:22px Georgia,serif}.pool span{font-size:13px}progress{width:100%;height:6px;accent-color:var(--pine)}
+article{margin:.6em 0;overflow-wrap:anywhere}details{margin-top:16px;color:var(--muted)}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#status{margin:0;padding:0 clamp(16px,4vw,34px) 12px}#status:empty{display:none}@media(max-width:420px){.grid{gap:5px}.pool{padding:8px}nav button{font-size:14px;padding:8px}header{padding:12px 16px}}
+</style></head><body>
+<header><strong>Caldris</strong><small>Synthetic playtest</small></header>
+<nav aria-label="Player views"></nav><main id="panel"><p>Waiting for the engine view…</p></main>
+<p role="status" id="status"></p><button id="retry" hidden>Retry the same move</button>
+<script>
+"use strict";
+const panels={sheet:"Character",inventory:"Inventory",spellbook:"Spellbook",journal:"Journal",relationships:"Relationships",finances:"Finances"};
+const panel=document.querySelector("main"), statusLine=document.querySelector("#status"), retry=document.querySelector("#retry");
+const pending=new Map(); let seq=0, origin="*", ticket=null, busy=false, intent=null;
+function el(parent,tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;parent.append(node);return node}
+function post(message){parent.postMessage({jsonrpc:"2.0",...message},origin)}
+function rpc(method,params){
+  return new Promise((resolve,reject)=>{
+    const id=++seq;
+    const timer=setTimeout(()=>{pending.delete(id);reject(Error("Host did not respond."))},12000);
+    pending.set(id,{resolve,reject,timer});post({id,method,params});
+  });
+}
+window.addEventListener("message",event=>{
+  const m=event.data;
+  if(event.source!==parent || (origin!=="*" && event.origin!==origin) || !m || m.jsonrpc!=="2.0")return;
+  if(pending.has(m.id)){
+    const {resolve,reject,timer}=pending.get(m.id);clearTimeout(timer);pending.delete(m.id);
+    if(event.origin!=="null")origin=event.origin;
+    m.error?reject(Error("Host declined the request.")):resolve(m.result);
+  }else if(m.method==="ui/notifications/tool-result" && !busy)render(m.params);
+});
+function lock(value){busy=value;document.querySelectorAll("button").forEach(b=>b.disabled=value)}
+async function call(name,args){
+  if(busy)return;
+  lock(true);
+  try{
+    const result=await rpc("tools/call",{name,arguments:args});
+    render(result);
+    intent=null;retry.hidden=true;
+  }catch(error){
+    statusLine.textContent=name==="caldris_move"?"Delivery uncertain. Retry the same move to retrieve its receipt.":error.message;
+    retry.hidden=!intent;
+  }finally{lock(false)}
+}
+function relocate(lot,destination){
+  if(intent)return;
+  intent={ticket,request_id:crypto.randomUUID(),lot,destination};
+  call("caldris_move",intent);
+}
+retry.onclick=()=>{if(intent)call("caldris_move",intent)};
+for(const [id,label] of Object.entries(panels)){
+  const b=el(document.querySelector("nav"),"button",label);b.dataset.view=id;
+  b.onclick=()=>{if(!intent)call("caldris_view",{panel:id})};
+}
+function render(result){
+  const v=result?.structuredContent;
+  if(!v || !Object.hasOwn(panels,v.view)){
+    statusLine.textContent=result?.content?.find(x=>x.type==="text")?.text || "Engine view unavailable.";
+    ticket=null;panel.replaceChildren();return;
+  }
+  ticket=result._meta?.inventoryTicket;panel.replaceChildren();
+  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.view===v.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  const d=v.data;el(panel,"h1",v.view==="sheet"?d.profile.name:panels[v.view]);
+  statusLine.textContent=v.notice || "";
+  if(v.view==="sheet"){
+    el(panel,"p","Level "+d.level+" · "+d.aptitude+" · "+d.xp+" XP");
+    const grid=el(panel,"div");grid.className="grid";
+    for(const [key,label] of Object.entries({hp:"Health",mp:"Mana",sp:"Stamina"})){
+      const pool=el(grid,"div");pool.className="pool";el(pool,"span",label);
+      el(pool,"strong",d.resources[key]==null?"Unavailable":d.resources[key]+" / "+d.maxima[key]);
+      if(d.maxima[key]>0){const bar=el(pool,"progress");bar.max=d.maxima[key];bar.value=d.resources[key];bar.setAttribute("aria-label",label)}
+    }
+    el(panel,"h2","Attributes");el(panel,"p",Object.entries(d.effective).map(([k,x])=>k+" "+(x>0?"+":"")+x).join("   ·   "));
+  }else if(v.view==="inventory"){
+    el(panel,"p",d.carried_g+" g carried · "+d.encumbrance);
+    for(const l of d.lots){
+      const row=el(panel,"article");el(row,"strong",l.entry.id);el(row,"p",l.quality+" · "+l.location);
+      if(ticket && l.count===1 && !l.micros){
+        const dst=l.location==="right"?"carried":"right";
+        const b=el(row,"button",dst==="right"?"Hold in right hand":"Stow item");b.className="action";b.onclick=()=>relocate(l.lot,dst);
+      }
+    }
+    if(!d.lots.length)el(panel,"p","Inventory is empty.");
+  }else if(v.view==="spellbook"){
+    for(const s of d.spells){
+      const row=el(panel,"article");el(row,"strong",s.entry.id);el(row,"p",s.mastery+" · INT requirement "+s.int_gate);
+    }
+    if(!d.spells.length)el(panel,"p","No learned spells.");
+  }else if(v.view==="finances"){
+    el(panel,"p",d.spendable_copper+" copper available");el(panel,"p","Payable "+d.payable_copper+" · Receivable "+d.receivable_copper);
+  }else if(v.view==="relationships" && !d.observations.length){el(panel,"p","No recorded observations.")}
+  else{el(panel,"pre",v.text)}
+  const details=el(panel,"details");el(details,"summary","Full engine text");el(details,"pre",v.text);
+}
+async function start(){
+  try{
+    const result=await rpc("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Caldris",version:"0.1.0"},appCapabilities:{}});
+    if(result?.protocolVersion!=="2026-01-26")throw Error("Unsupported host version.");
+    post({method:"ui/notifications/initialized",params:{}});
+  }catch(error){statusLine.textContent=error.message+" The engine text is available in the conversation."}
+}
+start();
+</script></body></html>
