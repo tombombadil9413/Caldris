@@ -320,7 +320,13 @@ def spell_modifiers(db, action, context):
 
 
 def unique_award(db, ident, source, track):
-    db.execute("insert into character_award values(?,?,?)",(ident,label(source),track))
+    """QA-002: a reused source is an ordinary refusal before any change; the table constraints remain as the
+    backstop (per actor and track; bonus-perk sources are unique across actors)."""
+    label(source)
+    taken = db.execute("select 1 from character_award where source=? and track=? and (actor_id=? or track='bonus_perk')",
+                       (source, track, ident)).fetchone()
+    require(not taken, "award source already used")
+    db.execute("insert into character_award values(?,?,?)",(ident,source,track))
 
 
 def respec_plan(db, actor, q, ident=None):

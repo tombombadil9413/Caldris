@@ -920,7 +920,7 @@ class AreaDamage(M3):
         self.make("far", place={"id": "fixture.place-b", "version": 1}, origin={"id": origin["id"], "version": origin["version"]})
         mp = c.load(self.db, "ev")["resources"]["mp"]
         for bad, why in (([self.at("a"), self.at("a")], "only once"),
-                         ([self.at("far")], "not present"),
+                         ([self.at("far")], "not present|different locations"),
                          ([self.at("a", cover="total")], "totally covered"),
                          ([], "target limit")):
             with self.assertRaisesRegex(ValueError, why):

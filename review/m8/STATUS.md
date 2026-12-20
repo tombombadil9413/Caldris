@@ -272,6 +272,23 @@ Escapes are the authored "SPI + relevant resistance skill" against INT + Umbra +
 
 **Regression:** 285 tests, exit 0, on Python 3.13.18 and 3.12.3.
 
+## 4k. Corrective tranche · independent QA findings QA-001 to QA-005
+
+All five reproduced here and are corrected under existing rules (see [QA-CORRECTIONS.md](QA-CORRECTIONS.md)):
+- effective presence for group recipients, area exposure and third-party reaction casters;
+- weapon proficiency and delivery from the held weapon, with an explicit thrown mode;
+- restraint at travel departure and resumption, plus a journey pause when a hold lands;
+- a structured refusal for a reused award source.
+
+They stay open pending Codex's pinned retest.
+
+The approved CHATGPT-RULINGS text is pinned as binding in DECISIONS.md, with three alignment fixes:
+- Radiant Ward absorbs only the supernatural part of a hit;
+- a displacement must stay within the current place;
+- retry and restore tests for areas and restraints.
+
+**Regression:** 296 tests, exit 0, on Python 3.13.18 and 3.12.3.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1 and O1 (see §4b–4j).
@@ -285,7 +302,7 @@ Escapes are the authored "SPI + relevant resistance skill" against INT + Umbra +
 
 ## 6. Rulings that will be needed (raised early, continuing other work meanwhile)
 
-- **R-M8-06 · Anti-magic terms that D05 and R-M8-05 leave open** (8 S-ANTIMAGIC entries stay staged until these are settled).
+- **R-M8-06 · Anti-magic terms (ChatGPT's recommendation is in CHATGPT-QA-DISPOSITION.md; awaiting the player) that D05 and R-M8-05 leave open** (8 S-ANTIMAGIC entries stay staged until these are settled).
   - *(a) Counterspell outcome.* Counterspell is a reaction (tier II, 20 m, "no universal guaranteed cancellation"). When it wins the contest against the live caster's INT + current + affinity, does the interrupted caster still pay the MP and lose the action?
     - *Recommendation:* yes, both, which matches "one payment on miss".
     - It needs a third-party reaction declared in the cast before any roll, which is the existing reaction model.

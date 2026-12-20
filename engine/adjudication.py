@@ -12,7 +12,7 @@ ROUTES={"grapple":("release","escape","assist","source_loss","expiry"),"shove":(
 from .spells import HOLDS as SPELL_CONDITIONS  # cause 'spell': linked by id to the maintaining effect row
 
 
-def condition(db,target,source,kind,cause,seconds=None):
+def condition(db,target,source,kind,cause,seconds=None,live=True):
     require(CAUSE.get(kind)==cause and target!=source,"invalid condition provenance")
     require(not db.execute("select 1 from condition_instance where target=? and source=? and kind=?",(target,source,kind)).fetchone(),"condition already applied by source")
     key=uuid.uuid4().hex
@@ -21,6 +21,9 @@ def condition(db,target,source,kind,cause,seconds=None):
         expiry="condition/"+key
         db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(expiry,k.state(db)["seconds"]+integer(seconds,1),"Condition expires"))
     db.execute("insert into condition_instance values(?,?,?,?,?,?)",(key,target,source,kind,cause,expiry))
+    if kind=="restrained" and live:  # a copy upgrade restores conditions; it never moves anyone
+        from .encounter import hold_journey
+        hold_journey(db,target)
     return key
 
 
@@ -123,7 +126,7 @@ def upgrade(db):
         actor=json.loads(row["document"]);ident=row["id"]
         for kind,source in actor.pop("combat_conditions",{}).items():
             require(kind in CAUSE,"unknown legacy condition")
-            condition(db,ident,source,kind,CAUSE[kind])
+            condition(db,ident,source,kind,CAUSE[kind],live=False)
         if actor.get("wounds"):
             actor["injuries"]=[injury(kind,{}) for kind in actor["wounds"]]
         settled=set()

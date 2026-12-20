@@ -276,6 +276,17 @@ def check_action(db,a):
         together(db,a["actors"])
     if op in ("attack","cast","decisive","trauma","transfer_item","maneuver","stabilize","charge_reservoir") and a.get("target") and actor!=a["target"]:
         together(db,[actor,a["target"]])
+    # QA-001/QA-003: every group recipient and every exposed creature must actually be present with the caster
+    # (effective presence, including travel), before any payment or roll; a claimed distance is not presence.
+    if op=="cast":
+        for key in ("targets","exposed"):
+            if isinstance(a.get(key),list):
+                together(db,[actor]+[t.get("target") for t in a[key] if isinstance(t,dict)])
+    # A third party casting a reaction for the defender must be with them.
+    for key in ("reaction_spell","target_reaction"):
+        spec=a.get(key)
+        if isinstance(spec,dict) and spec.get("caster") and a.get("target") and spec["caster"]!=a["target"]:
+            together(db,[spec["caster"],a["target"]])
     if op=="open_offer":
         actor=a["merchant"]
     if not actor or not db.execute("SELECT 1 FROM journey WHERE actor=?",(actor,)).fetchone():
@@ -308,6 +319,15 @@ def pause(db,actor,reason):
                (j["elapsed"],reason,actor))
 
 
+def carried(db, actor, mode, passenger):
+    """QA-005: a creature under a movement-limiting hold departs or resumes only as a declared passenger."""
+    from .resolution import label
+    held = encounter.movement_held(db, actor)
+    if held:
+        require(mode in world.VESSELS or mode=="wagon", "movement restricted: "+", ".join(held))
+        label(passenger)
+
+
 def resume(db,a,event):
     from .resolution import label
     fields(a,("op","actor","generation","basis"),("returning","passenger"))
@@ -316,6 +336,7 @@ def resume(db,a,event):
     require(j.get("status")=="paused" and integer(a["generation"])==j["generation"],"stale travel decision")
     label(a["basis"])
     sheet=characters.load(db,actor)
+    carried(db, actor, j["mode"], a.get("passenger"))
     if not sheet["resources"]["hp"]:
         require(j["mode"] in world.VESSELS or j["mode"]=="wagon","unsupported passenger")
         label(a.get("passenger"))
@@ -341,11 +362,12 @@ def resume(db,a,event):
 
 def travel(db, a, event):
     from .resolution import label
-    fields(a, ("op","actor","route","mode"), ("weather_percent","vessel_km_day","pace","background","party","onboard"))
+    fields(a, ("op","actor","route","mode"), ("weather_percent","vessel_km_day","pace","background","party","onboard","passenger"))
     actor = a["actor"]
+    carried(db, actor, a["mode"], a.get("passenger"))
     require(not db.execute("SELECT active FROM encounter_guard").fetchone()[0], "travel during combat")
     require(not db.execute("SELECT 1 FROM journey WHERE actor=?", (actor,)).fetchone(), "already travelling")
-    terms = plan(db,**{k:v for k,v in a.items() if k not in ("op","background","party","onboard")})
+    terms = plan(db,**{k:v for k,v in a.items() if k not in ("op","background","party","onboard","passenger")})
     now=kernel.state(db)["seconds"]
     due = integer(now+terms["seconds"])
     sheet = characters.load(db,actor)
@@ -362,6 +384,8 @@ def travel(db, a, event):
         pins["onboard"]={op:label(basis) for op,basis in terms_allowed.items()}
     if "party" in a:
         pins["party"]=label(a["party"])
+    if "passenger" in a:
+        pins["passenger"]=a["passenger"]
     db.execute("INSERT INTO scheduled VALUES(?,?,?,0,0,0)", (event,due,"Arrival"))
     db.execute("INSERT INTO journey VALUES(?,?,?,?,?,?)", (actor,a["route"],terms["destination"],due,event,a["mode"]))
     db.execute("""INSERT INTO journey_state(actor,origin,started,duration,active_since,status,terms)

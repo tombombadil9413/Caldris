@@ -134,6 +134,22 @@ def wound(actor,kind,terms=None):
 PHYSICAL=("bludgeoning","piercing","slashing")
 
 
+def movement_held(db,ident):
+    """QA-005: the conditions that bar voluntary movement outside battle. Restrained bars it; hampered halves it,
+    and a journey cannot run at half pace, so it is refused rather than run at full speed. Carriage as a declared
+    passenger is distinct and stays allowed."""
+    return sorted({r[0] for r in db.execute("select kind from condition_instance where target=? and kind in ('restrained','hampered')",(ident,))})
+
+
+def hold_journey(db,ident):
+    """A movement-limiting hold applied to a creature already walking pauses that journey (existing travel rule)."""
+    from .atlas import pause
+    pause(db,ident,"movement restricted")
+
+
+WEAPON_SKILLS={"bladed":"Bladed Weapons","blunt":"Blunt Weapons","polearms":"Polearms","archery":"Archery","unarmed":"Unarmed"}
+
+
 def eligible(group,kind,magical=False):
     """Typed damage groups for wards and absorption pools: the whole event, one type, the physical types, or
     (R-M8-04) only the supernatural contribution of the event, never its mundane part."""
@@ -674,6 +690,7 @@ def cast(db,a,rolls):
             result["effect_id"]=key
             if restraint:
                 db.execute("insert into condition_instance values(?,?,?,?,?,null)",(key,target,ident,restraint["condition"],"spell"))
+                if restraint["condition"] in ("restrained","hampered"): hold_journey(db,target)
                 result["restraint"]={"condition":restraint["condition"],**({"hp":raw} if hp else {})}
     caster["rest_until"]=None
     save(db,ident,caster)
@@ -767,7 +784,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural","thrown"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -829,9 +846,18 @@ def physical(db,a,rolls,consume=True):
             stat=a["attribute"];skill=a["skill"]
             require(skill in ("Unarmed","Bladed Weapons","Blunt Weapons","Polearms","Archery"),"unknown weapon proficiency")
             require(a["weapon"] is not None or skill=="Unarmed","invalid unarmed proficiency")
-            ranged=skill=="Archery"
-            require(stat=="AGI" if ranged else stat=="STR" or (stat=="AGI" and ("finesse" in weapon["properties"] or a["weapon"] is None)),"invalid attack attribute")
             profile=weapon.get("profile",{})
+            # QA-004: the proficiency and delivery come from the held weapon's authored profile, never the request.
+            thrown=boolean(a.get("thrown",False))
+            if a["weapon"] is not None:
+                authored=WEAPON_SKILLS.get(profile.get("skill"))
+                require(authored,"weapon has no authored proficiency")
+                require(skill==authored,"skill does not match the held weapon")
+            if thrown:
+                require(a["weapon"] is not None and "thrown" in weapon["properties"] and profile.get("effective_range_m"),"weapon is not authored as thrown")
+                require("distance_m" in a,"declare the throwing distance")
+            ranged=skill=="Archery" or thrown
+            require(stat=="AGI" if ranged else stat=="STR" or (stat=="AGI" and ("finesse" in weapon["properties"] or a["weapon"] is None)),"invalid attack attribute")
             if profile.get("effective_range_m") and ranged:
                 require("distance_m" in a and a.get("effective_range_m",profile["effective_range_m"])==profile["effective_range_m"],"use authored weapon range")
             if profile.get("ammunition_id"):

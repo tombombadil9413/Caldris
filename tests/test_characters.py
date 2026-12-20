@@ -81,10 +81,10 @@ class Characters(unittest.TestCase):
         s=c.sheet(self.db,"test")
         self.assertEqual((s["level"],s["xp_in_level"],s["attribute_points"],s["perk_points"]),(3,0,2,4))
         self.assertEqual(s["resources"],s["maxima"])
-        self.assertRaises(sqlite3.IntegrityError,self.tx,"award_xp",amount=1,source="milestone",reason="retry")
+        self.assertRaisesRegex(ValueError,"award source already used",self.tx,"award_xp",amount=1,source="milestone",reason="retry")
         self.tx("award_xp",amount=250*30*29-1500,source="large",reason="Synthetic boundary")
         self.tx("bonus_perk",source="one-tome",category="tome_ascension",points=3)
-        self.assertRaises(sqlite3.IntegrityError,self.tx,"bonus_perk",source="one-tome",category="tome_ascension",points=3)
+        self.assertRaisesRegex(ValueError,"award source already used",self.tx,"bonus_perk",source="one-tome",category="tome_ascension",points=3)
         s=c.sheet(self.db,"test")
         self.assertEqual((s["level"],s["perk_points"],s["attribute_points"]),(30,34,29))
         self.tx("raise_attribute",attribute="INT",points=5)
@@ -100,7 +100,7 @@ class Characters(unittest.TestCase):
         s=c.sheet(self.db,"test")
         self.assertEqual(s["skills"]["Lore"]["rank_range"],(1,1))
         self.assertEqual(s["xp"],0)
-        self.assertRaises(sqlite3.IntegrityError,self.tx,"award_skill",skill="Lore",difficulty="routine",source="source-0",reason="Repeated source")
+        self.assertRaisesRegex(ValueError,"award source already used",self.tx,"award_skill",skill="Lore",difficulty="routine",source="source-0",reason="Repeated source")
         for i,threshold in enumerate(SKILL_THRESHOLDS):
             self.assertEqual(c.rank_range({"allocated":0,"earned_units":threshold*3600}),(i,i))
         for name in CURRENTS:
@@ -235,7 +235,7 @@ class Characters(unittest.TestCase):
             k.transact(self.db,dict(id=f"two-{rev}",expected_revision=rev,actions=[{**op,"actor":"two"}]))
         self.tx("bonus_perk",category="insight",source="only-copy",points=1)
         rev=k.state(self.db)["revision"]
-        with self.assertRaises(sqlite3.IntegrityError):
+        with self.assertRaisesRegex(ValueError,"award source already used"):
             k.transact(self.db,dict(id="another",expected_revision=rev,actions=[dict(op="bonus_perk",actor="two",category="insight",source="only-copy",points=1)]))
 
     def test_individual_and_attribute_reassignment(self):

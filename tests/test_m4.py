@@ -19,7 +19,8 @@ def records():
     edit("equipment",workshop=dict(facility="bench",grade="basic",batch_limit=4),
          container=dict(mass_g=1000,volume_ml=1000,spatial=True),volume_ml=100,base_durability=80)
     edit("material",price_c=2,mass_g=100,volume_ml=100)
-    edit("weapon",damage=dict(count=1,sides=6),damage_type="slashing",base_durability=100,properties=["two-handed"])
+    edit("weapon",damage=dict(count=1,sides=6),damage_type="slashing",base_durability=100,properties=["two-handed"],
+         profile=dict(id=by["weapon"]["id"],revision=by["weapon"]["version"],name=by["weapon"]["name"],skill="bladed"))
     edit("consumable",uses=1,use=dict(pool="sp",count=1,sides=4,flat=1,rounding="down"))
     edit("enchantment",tier=1,item_capacity=2,wearer_load=2,binding=dict(scope="wearer",group="synthetic spirit",attribute="SPI",bonus=2))
     plan=dict(type="craft",tier=0,quality_limit="fine",attribute="INT",base_dc=10,mp=0,severe="lose_inputs",exceptional="improve",extraordinary="improve")
@@ -196,7 +197,7 @@ class M4(unittest.TestCase):
         self.begin("bindedge",vessel="fixture.weapon");self.finish(7200)
         self.move("weapon","both")
         self.assertEqual(c.sheet(self.db,"pc")["arcane_load"],0)
-        w=k.lookup(self.db,"fixture.weapon");w["version"]=2;w["data"]["damage"]={"count":2,"sides":6}
+        w=k.lookup(self.db,"fixture.weapon");w["version"]=2;w["data"]["damage"]={"count":2,"sides":6};w["data"]["profile"]["revision"]=2
         author.author_import(self.db,[w])
         actor=self.worker();eq.lot(actor,"fixture.weapon")["entry"]["version"]=2
         encounter.save(self.db,"pc",actor)
@@ -225,7 +226,7 @@ class M4(unittest.TestCase):
             who="ac"+str(value);target="tg"+str(value)
             self.make(who);self.make(target)
             w=k.lookup(self.db,"fixture.weapon")
-            w.update(id="fixture.light"+str(value));w["data"]["properties"]=["light"]
+            w.update(id="fixture.light"+str(value));w["data"]["properties"]=["light"];w["data"]["profile"]["id"]=w["id"]
             author.author_import(self.db,[w])
             weapon=dict(id=w["id"],version=1)
             actor=self.worker(who);actor["modifiers"]["fixture"]={"STR":value}

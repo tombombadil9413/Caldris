@@ -104,6 +104,8 @@ def validate_record(r,refs):
         require(profile["id"]==ident and profile["revision"]==ver and profile["name"]==r["name"],"equipment profile identity mismatch")
         if profile.get("base_durability") is not None: integer(profile["base_durability"],1)
         if "hands" in profile: integer(profile["hands"],0,2)
+        if kind=="weapon" and "skill" in profile:
+            require(profile["skill"] in ("bladed","blunt","polearms","archery","unarmed"),"unknown weapon proficiency")
         if kind=="material": integer(profile["item_capacity_adjustment"],-24,100)
         for field,target in (("default_material_id","material"),("ammunition_id","equipment")):
             if profile.get(field): refs.append((identifier(profile[field]),1,target))

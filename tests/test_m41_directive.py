@@ -540,7 +540,7 @@ class BindingWork(Fixture):
         edge["data"].update(wearer_load=0,binding=dict(scope="intrinsic",group="edge",damage_flat=2))
         blade = k.lookup(self.db, "fixture.weapon")
         blade.update(id="fixture.blade")
-        blade["data"].update(properties=[])
+        blade["data"].update(properties=[]);blade["data"]["profile"]["id"]=blade["id"]
         author.author_import(self.db, [edge,blade])
         for hand in ("left","right"):
             actor["gear"].append(dict(lot=hand,entry=ref("blade"),count=1,location=hand,

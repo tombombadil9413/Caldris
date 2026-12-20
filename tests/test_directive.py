@@ -244,7 +244,7 @@ class Directive(unittest.TestCase):
         actor=self.actor();self.assertNotIn("mastery",actor)
         self.assertEqual([actor["skills"][x]["earned_units"] for x in ("Arcane","Frost")],[5400,5400])
         import sqlite3
-        with self.assertRaises(sqlite3.IntegrityError):
+        with self.assertRaisesRegex(ValueError,"award source already used"):
             self.op(dict(op="award_current",actor="pc",spell=base.HYBRID,source="one",reason="again",difficulty="challenging",public=True))
 
     def test_failed_roll_hidden_fields_and_concealed_attack(self):
