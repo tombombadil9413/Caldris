@@ -101,7 +101,7 @@ def main(out):
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
     bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
-    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES or r[2] == "creature"})
+    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES or r[2] in ("creature", "perk")})
     ledger = []
     for ident, version, kind, body in rows:
         doc = json.loads(body)
@@ -151,6 +151,19 @@ def main(out):
                          + [f"ability:{name}" for name in sorted(prog["abilities"])]
                          + [f"mode:{m}" for m in prog["modes"]] + (["rider:" + "+".join(sorted(set(prog["rider"]) - {"resist"}))] if prog["rider"] else []),
                          blocked=prog["blocked"], tests=tests[ident])
+        elif kind == "perk" and ident in catalogue_map.PERKS:
+            # M8C: credited only as a whole. A perk with any pending or blocked facet is not purchasable.
+            prog = catalogue_map.perk_program(dict(id=ident, version=version), doc["data"])
+            state = catalogue_map.perk_status(prog)
+            unreachable = [f"{d['id']}@{d['version']}" for d in doc["data"]["prerequisites"]
+                           if catalogue_map.perk_status(catalogue_map.PERKS[d["id"]]) != "complete"]
+            if state == "complete" and unreachable:
+                state = "locked"   # executable, but a prerequisite is not purchasable yet
+            entry.update(status=("tested" if tests[ident] else "mapped") if state == "complete" else state,
+                         mapping=f"catalogue_map v{catalogue_map.MAP_VERSION} perks M8C-1", family_handler="M8C.perk",
+                         covers=[f"maxima:{k}" for k in sorted(prog["maxima"])] + [f"check:{k}" for k in sorted(prog["checks"])],
+                         pending=prog["pending"], blocked=prog["blocked"], tests=tests[ident],
+                         **({"locked_by": unreachable} if unreachable else {}))
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
         ledger.append(entry)
@@ -170,7 +183,8 @@ def main(out):
         by_family={f: dict(Counter(e["status"] for e in ledger if e["family"] == f))
                    for f in sorted({e["family"] for e in ledger})},
         spell_work_groups=dict(Counter(e.get("work_group") for e in ledger if e["kind"] == "spell" and e["status"] == "staged")),
-        blocked_facets=dict(Counter(v for e in ledger for v in e.get("blocked", {}).values())))
+        blocked_facets=dict(Counter(v for e in ledger for v in e.get("blocked", {}).values())),
+        pending_facets=dict(Counter(v for e in ledger for v in e.get("pending", {}).values())))
     (out / "ledger.json").write_text(json.dumps(ledger, indent=1) + "\n")
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     return summary

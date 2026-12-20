@@ -578,7 +578,7 @@ def natural_attack(db, actor, skill, stat, a, ident=None):
 
 def claim(x):
     """Declared resistance terms: the target's claimed check effects, a circumstantial modifier and the circumstance."""
-    fields(x, (), ("effects", "modifier", "circumstances", "creature_scope"))
+    fields(x, (), ("effects", "modifier", "circumstances", "creature_scope", "trait_scopes"))
     if "modifier" in x: integer(x["modifier"], -20, 20)
     if "circumstances" in x: label(x["circumstances"])
     return x
@@ -592,6 +592,7 @@ def resist(db, target, attribute, dc, declared, why, rolls, against=None):
                   modifier=x.get("modifier", 0), dc=dc, stakes=why, public=False, context="resistance",
                   circumstances=x.get("circumstances", why), effects=x.get("effects", []),
                   **({"creature_scope": x["creature_scope"]} if "creature_scope" in x else {}),
+                  **({"trait_scopes": x["trait_scopes"]} if "trait_scopes" in x else {}),
                   **({"against": against} if against else {}))
     t = c.check_terms(db, action, dm=True)
     return rolls.check(why, attribute, t["attribute_modifier"], t["proficiency"], t["modifier"], dc,
@@ -745,7 +746,9 @@ def protect(db, actor, raw, terms_, flags, ident=None):
 def movement(db, actor):
     """The round's base allowance: a creature moves at the authored speed of its current mode (R-M8-08 d)."""
     prog = terms(db, actor)
-    return prog["modes"][actor["creature"]["mode"]]["speed"] if prog else 10
+    if prog:
+        return prog["modes"][actor["creature"]["mode"]]["speed"]
+    return 10 + c.perk_bonuses(db, actor["perks"]).get("movement_m", 0)   # Fleetfoot: before penalties and multipliers
 
 
 def declare_mode(db, actor, a, moved, limit):

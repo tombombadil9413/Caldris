@@ -762,6 +762,51 @@ The 67 blocked clauses need state the engine does not have:
 
 **Not tested, disclosed.** `decisive` writes its own injury (`acute` for stable/dying outcomes, `catastrophic` for dead) with no harm terms, so it is not this path; the nonliving outcome of `decisive` belongs to the R-M8-10 zero-HP state and will be validated there. `overload.harm` damages only the caster with fixed `acute` terms; casters are created characters, not creature sheets. I did not run a separate negative control per path on the prior engine: the test stops at the first path that fails.
 
+## 4x. Batch M8C-1 · perk programs, shared trait resolver and perk tree
+
+**Scope.** All 150 rows of `review/Caldris-Perks-v0.1.zip` (catalogue sha256 `d42238b4…`) now have a pinned program in `catalogue_map.PERKS`. Each row's digest is held in `PERK_PINS`; a changed row fails closed with "perk source revision needs mapping review". The shared machinery and the ancestry integration boundary are published in [M8C-SHARED-CONTRACT.md](M8C-SHARED-CONTRACT.md).
+
+**Counts.**
+
+| Status | Perks | Meaning |
+|---|---|---|
+| complete, purchasable | 41 | every facet executes |
+| complete, locked | 2 | Living Index and Master Manipulator; each prerequisite (Archivist, Whisper Network) is partial |
+| partial | 12 | some facets execute; not purchasable |
+| pending | 74 | the consumer exists but is not wired yet: P-COMBAT 43, P-MAGIC 9, P-ONCE 10, P-CRAFT 6, P-MEDICINE 4, P-TRAVEL 3, P-PROGRESS 3, P-REST 2 (facet counts) |
+| blocked | 21 | no native primitive: research, rituals, timed activities, preparation state, maneuvers, object state, stealth pace, grip, per-item load |
+
+**Purchase rule (my reading, flag if you disagree).** A perk is purchasable only when nothing in it is pending or blocked. I did not sell partial perks: a point buying a fraction of an authored effect would misrepresent the perk. Partial and locked perks show their executable and missing facets in the perk tree.
+
+**Executable facets.**
+- *Maxima.* HP, SP, MP, carry, personal capacity, concentration slots, Fleetfoot's base battle allowance (before armor, load and hampered penalties), hourly MP regeneration, and extra rest HP. Rapid Recovery and Seasoned Body each round down separately, as each text says. The injury-resistance roll (Resilient) and the D05 maintenance roll (Steady Mind) are also covered. Raising a maximum never heals.
+- *Check scopes.* `character_check` and creature resistance checks accept `trait_scopes`, in DM transactions only. `characters.trait_checks` verifies ownership, skill, attribute, context and `against`. Stacking: different sources add; authored "replaces", "not cumulative" and "highest applies" become `excludes` (highest applies); Weathered with Resilient is capped at +3; advantage grants are never additive.
+- *Purchase and creation* share `perk_cost`, which enforces executability, prerequisite order, natural minima (effective stats never count), aptitude and point budget. Respec (D13) is unchanged; tested with a cascade quote and refund.
+- *Player view.* `perk_tree` (optionally filtered by tree), with a text fallback. It shows learned, available or locked with reasons, cost, prerequisites, natural minima, aptitude, implementation status and missing facets. It is removed from the unsupported list.
+
+**Readings to review.**
+1. A scope whose text names no skill ("checks to identify which contact", "detect inconsistencies ... using an appropriate single skill") is `("any",)`, for one skill the DM chooses.
+2. "Physical resistance" (Iron Constitution) is VIT, and the resistance context.
+3. Surefooted and Steady March cover both active and resistance checks, because landing safely and extended travel can be either.
+4. Steady Mind's +2 applies automatically to the D05 maintenance roll. A claimed scope covers other disruption checks.
+
+**Historical controls updated.**
+- The M3 test that no catalogue perk can be bought now asserts the refusal on a still-pending perk (Second Wind).
+- The M7 view test now checks `perk_tree` renders, and that crafting queues stay unsupported.
+
+**Tests.** `tests/test_m8_perks.py`, 17 tests:
+- Coverage and pins, and fail-closed on a changed or borrowed row.
+- Purchase controls: natural minimum (including a +3 effective modifier), prerequisite, pending and partial perks, aptitude, points, duplicate, and exact retry.
+- Maxima and consumption.
+- Scope verification, DM-only, stacking and exclusion.
+- Rest rounding, regeneration, the Fleetfoot allowance, and the injury and D05 rolls.
+- Triple Focus slots.
+- Respec cascade and refund, tree and text.
+- Creation and restore.
+- A per-entry test that qualifies a fresh character through real advancement for each of the 41 purchasable perks, buys its prerequisite closure, and runs every facet with positive and negative controls.
+
+**Not done in this tranche.** Combat, magic, once-per-use, crafting, medicine, travel and rest consumers (the P-codes above). The ancestry integration in contract §5, which waits for Codex's adapter per that contract. R-M8-09 and R-M8-10 implementation, which is next in my queue.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).

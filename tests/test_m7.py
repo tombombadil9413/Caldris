@@ -327,8 +327,11 @@ class Views(HostBase):
                 for secret in ("hidden", "truth", "motive"):
                     self.assertNotIn(secret, blob)
         self.assertIn("Level", views.view(self.db, dict(view="sheet", viewer="hero"))["text"])
-        with self.assertRaisesRegex(ValueError, "M8"):
-            views.view(self.db, dict(view="perk_tree", viewer="hero"))
+        tree = views.view(self.db, dict(view="perk_tree", viewer="hero"))     # M8C: supported; tested in test_m8_perks
+        self.assertEqual(tree["audience"], "player")
+        self.assertTrue(tree["text"].startswith("Perk points available"))
+        with self.assertRaisesRegex(ValueError, "Queued work"):
+            views.view(self.db, dict(view="crafting_queues", viewer="hero"))
         with self.assertRaises(ValueError):
             views.view(self.db, dict(view="sheet", viewer="nobody"))
         self.assertEqual(set(views.catalogue()["views"]), set(views.VIEWS))

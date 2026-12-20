@@ -73,7 +73,9 @@ def perk_cost(db, refs, stats, aptitude):
         eligible = [(r,p) for r,p in pending if all(dep in available for dep in p["prerequisites"])]
         require(eligible, "missing or circular perk prerequisite")
         for ref, perk in eligible:
-            require("review_source" not in perk,"perk awaiting player review")
+            if "review_source" in perk:   # M8C: a pinned catalogue perk is bought only when every facet executes
+                from .catalogue_map import perk_program, perk_status
+                require(perk_status(perk_program(ref,perk))=="complete","perk not yet executable")
             require(all(stats[k]>=v for k,v in perk["natural_minima"].items()), "natural prerequisite unmet")
             require(perk.get("aptitude",aptitude)==aptitude, "perk aptitude unmet")
             require(not perk["requirements"], "unresolved authored perk requirements")
@@ -81,6 +83,105 @@ def perk_cost(db, refs, stats, aptitude):
             available.append(ref)
             pending.remove((ref,perk))
     return total
+
+
+def perk_bonuses(db, perks):
+    """Summed maxima facets of owned perks: the pinned program for a catalogue perk, the authored bonuses of a
+    native fixture perk. A changed catalogue row fails closed."""
+    from .catalogue_map import perk_program
+    bonus = {}
+    for ref in perks:
+        data = record(db,ref,{"perk"})
+        prog = perk_program(ref,data)
+        for key,value in (prog["maxima"] if prog else data.get("bonuses",{})).items():
+            bonus[key] = bonus.get(key,0)+value
+    return bonus
+
+
+def perk_values(db, perks, key):
+    """One value per owned catalogue perk carrying this maxima facet, for facets rounded per source."""
+    from .catalogue_map import perk_program
+    out = []
+    for ref in perks:
+        prog = perk_program(ref,record(db,ref,{"perk"}))
+        if prog and key in prog["maxima"]: out.append(prog["maxima"][key])
+    return out
+
+
+def trait_checks(db, actor, claims, skill, attribute, context, against=None):
+    """Shared M8C resolver for claimed trait scopes (perks now; ancestry at integration). Each claim names an owned
+    source and one of its authored purposes; the engine verifies ownership, skill, attribute, context and against.
+    Stacking: flat bonuses of different sources add; a scope's `excludes` names sources it does not stack with on
+    the same check (the highest applies, then the earlier claim); a named group's sum is capped where authored.
+    Returns (bonus, advantage, applied) where applied lists the counted claims."""
+    require(isinstance(claims,list) and len(claims)<=8,"invalid trait scope claims")
+    from .catalogue_map import perk_program, PERK_GROUP_CAPS
+    found=[]
+    for claim in claims:
+        fields(claim,("source","purpose"))
+        ref=claim["source"];fields(ref,("id","version"))
+        require(ref in actor.get("perks",[]),"trait not held")
+        prog=perk_program(ref,record(db,ref,{"perk"}))
+        scope=(prog or {}).get("checks",{}).get(claim["purpose"])
+        require(scope,"no such trait scope")
+        require(scope["skills"]==("any",) or skill in scope["skills"],"scope does not cover this skill")
+        require(scope["attributes"] is None or attribute in scope["attributes"],"scope does not cover this attribute")
+        require(context in scope["contexts"] and (scope["against"] is None or against==scope["against"]),
+                "scope does not cover this kind of check")
+        found.append((ref,scope))
+    keys=[(r["id"],s["purpose"]) for r,s in found]
+    require(len(set(keys))==len(keys),"duplicate trait scope claim")
+    applied,advantage,groups=[],False,{}
+    for ref,scope in sorted(found,key=lambda x:-x[1]["amount"]):
+        held={r["id"] for r,_ in applied}
+        if any(e in held for e in scope["excludes"]) or any(ref["id"] in s["excludes"] for _,s in applied):
+            continue
+        applied.append((ref,scope))
+    bonus=0
+    for ref,scope in applied:
+        if scope["grant"]=="advantage": advantage=True
+        elif scope["group"]: groups[scope["group"]]=groups.get(scope["group"],0)+scope["amount"]
+        else: bonus+=scope["amount"]
+    bonus+=sum(min(v,PERK_GROUP_CAPS.get(g,v)) for g,v in groups.items())
+    return bonus,advantage,[{"source":r,"purpose":s["purpose"]} for r,s in applied]
+
+
+def perk_tree(db, actor, tree=None):
+    """Player projection of the perk catalogue for one character: learned, available, locked (with reasons) or
+    not yet executable, with cost, prerequisites, natural minima, aptitude and the authored effect text."""
+    from .catalogue_map import perk_program, perk_status
+    rows = db.execute("SELECT c.id,c.version,c.body FROM head h JOIN content c USING(id,version) WHERE c.kind='perk' ORDER BY c.id").fetchall()
+    held = {r["id"] for r in actor["perks"]}
+    points = derived(db,actor)["perk_points"]
+    names = {r[0]: json.loads(r[2]).get("name", r[0]) for r in rows}
+    out = []
+    for key,version,body in rows:
+        entry = json.loads(body); data = entry["data"]; ref = {"id":key,"version":version}
+        if tree is not None and data["tree"] != tree: continue
+        prog = perk_program(ref,data)
+        status = perk_status(prog) if prog else "complete"
+        src = data.get("review_source", {})
+        item = dict(entry=ref, name=entry.get("name",key), tree=data["tree"], tier=src.get("tier"), type=data.get("trigger"),
+                    cost=data["point_cost"], natural_minima=data["natural_minima"],
+                    aptitude=data.get("aptitude","Any"), effect=src.get("effect_text") or " ".join(data.get("effects",[])),
+                    prerequisites=[dict(entry=d,name=names.get(d["id"],d["id"]),held=d["id"] in held) for d in data["prerequisites"]],
+                    implementation=status)
+        if prog and status != "complete":
+            item["not_executable"] = sorted(list(prog["pending"]) + list(prog["blocked"]))
+        reasons = []
+        if status != "complete": reasons.append("not yet executable")
+        if any(actor["stats"][k] < v for k,v in data["natural_minima"].items()): reasons.append("natural attribute below minimum")
+        if any(d["id"] not in held for d in data["prerequisites"]): reasons.append("prerequisite not learned")
+        if any(perk_program(d,record(db,d,{"perk"})) and perk_status(perk_program(d,record(db,d,{"perk"})))!="complete"
+               for d in data["prerequisites"]): reasons.append("prerequisite not yet executable")
+        if data.get("aptitude", actor["aptitude"]) != actor["aptitude"]: reasons.append("requires " + data["aptitude"] + " aptitude")
+        if points < data["point_cost"]: reasons.append("insufficient perk points")
+        if key in held: item["state"] = "learned"
+        else:
+            item["state"] = "available" if not reasons else "locked"
+            if reasons: item["reasons"] = reasons
+        out.append(item)
+    return dict(perk_points=points, perks=out)
 
 
 def derived(db, actor):
@@ -94,10 +195,7 @@ def derived(db, actor):
     attributes,load=effects(db,actor)
     for key,value in attributes.items(): effective[key]+=value
     base.update(resource_formulas(effective,stats["SPI"]))
-    bonus = {}
-    for ref in actor["perks"]:
-        for key,value in record(db,ref,{"perk"}).get("bonuses",{}).items():
-            bonus[key] = bonus.get(key,0)+value
+    bonus = perk_bonuses(db, actor["perks"])
     if "creature" in actor:  # M8E: the archetype's exact HP where it overrides the formula
         from .creatures import derived_hp
         base["hp_max"]=derived_hp(db,actor,base["hp_max"])
@@ -262,7 +360,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -315,7 +413,12 @@ def check_terms(db, action, dm=False):
         from .creatures import scoped
         floor, extra = scoped(db, actor, action["creature_scope"], action["skill"], context, action.get("against"))
         spell_bonus += extra
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    if "trait_scopes" in action:   # M8C: DM-adjudicated scopes of held perks (kernel requires a DM transaction)
+        extra, granted, _ = trait_checks(db, actor, action["trait_scopes"], action["skill"], action["attribute"],
+                                         context, action.get("against"))
+        spell_bonus += extra
+        advantage = advantage or granted
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
@@ -543,7 +646,9 @@ def dispatch(db,a,rev,rng,aid,slot):
         if duration>=600: pools["sp"]=maxima["sp"]
         blocks=duration//28800-previous//28800
         if blocks: actor["vitality"]=0
-        recovery=blocks*((maxima["hp"]+1)//2)
+        # Rapid Recovery / Seasoned Body: each perk's share of normal maximum HP is rounded down on its own.
+        extra=sum(maxima["hp"]*pct//100 for pct in perk_values(db,actor["perks"],"rest_hp_pct"))
+        recovery=blocks*((maxima["hp"]+1)//2+extra)
         if blocks and actor.get("wounds"):
             require("injury_recovery_limit" in a,"D02: declare injury-limited recovery")
             recovery=min(recovery,integer(a["injury_recovery_limit"]))

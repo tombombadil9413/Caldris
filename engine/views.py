@@ -113,12 +113,16 @@ def _creator(db, viewer, q):
     return characters.draft_view(db, viewer)  # The viewer's own open draft; no confirmed actor needed.
 
 
-VIEWS = {"sheet": _sheet, "spellbook": _spellbook, "inventory": _inventory, "journal": _journal,
+def _perk_tree(db, viewer, q):
+    fields(q, (), ("tree",))
+    return characters.perk_tree(db, characters.load(db, viewer), q.get("tree"))
+
+
+VIEWS = {"perk_tree": _perk_tree, "sheet": _sheet, "spellbook": _spellbook, "inventory": _inventory, "journal": _journal,
          "relationships": _relationships, "finances": _finances, "routes": _routes, "map": _map,
          "calendar": _calendar, "creator": _creator}
 # Listed in XVIII.5 without a supported projection yet: perk tree and crafting queues. Reported, not invented.
-UNSUPPORTED = {"perk_tree": "No player projection of the review-only perk catalogue yet (M8).",
-               "crafting_queues": "Queued work is visible on the sheet's assigned work only."}
+UNSUPPORTED = {"crafting_queues": "Queued work is visible on the sheet's assigned work only."}
 
 
 def text(name, data):
@@ -134,6 +138,23 @@ def text(name, data):
         lines += [f"{k} · rank {v['rank_range'][0]}" + ("" if v["rank_range"][0] == v["rank_range"][1] else f"–{v['rank_range'][1]}")
                   for k, v in data["skills"].items()]
         lines += [f"Condition · {c['kind']}" for c in data["conditions"]]
+        return "\n".join(lines)
+    if name == "perk_tree":
+        lines = [f"Perk points available: {data['perk_points']}"]
+        for p in data["perks"]:
+            head = f"{p['name']} [{p['tree']}" + (f" tier {p['tier']}" if p["tier"] else "") + f"] · {p['state']} · cost {p['cost']}"
+            lines.append(head)
+            lines.append("  " + p["effect"])
+            if p["prerequisites"]:
+                lines.append("  Requires: " + ", ".join(d["name"] + (" (learned)" if d["held"] else "") for d in p["prerequisites"]))
+            if p["natural_minima"]:
+                lines.append("  Natural minimum: " + ", ".join(f"{k} {v:+d}" for k, v in p["natural_minima"].items()))
+            if p["aptitude"] != "Any":
+                lines.append("  Aptitude: " + p["aptitude"])
+            if p.get("reasons"):
+                lines.append("  Locked: " + "; ".join(p["reasons"]))
+            if p.get("not_executable"):
+                lines.append("  Not yet executable: " + "; ".join(p["not_executable"]))
         return "\n".join(lines)
     if name == "journal":
         return "\n".join(f"[{e['at']}s] {e['observed']}" + (f" (due {e['known_due']}s)" if e.get("known_due") is not None else "")

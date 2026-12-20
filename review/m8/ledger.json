@@ -14795,9 +14795,18 @@
   "dependencies": [
    "perk.agi.escape_artist@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "stand from prone free; +2 resist being knocked prone": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.escape_artist@1"
+  ]
  },
  {
   "family": "perk",
@@ -14812,9 +14821,18 @@
   "dependencies": [
    "perk.agi.marksmans_eye@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "cover bonus 2 less on ranged weapon attacks": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.marksmans_eye@1"
+  ]
  },
  {
   "family": "perk",
@@ -14829,9 +14847,18 @@
   "dependencies": [
    "perk.agi.quick_draw@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "light off-hand attack costs 1 SP": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.quick_draw@1"
+  ]
  },
  {
   "family": "perk",
@@ -14846,8 +14873,14 @@
   "dependencies": [
    "perk.agi.surefooted@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+3 escape a grapple or mundane restraint": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -14863,8 +14896,14 @@
   "dependencies": [
    "perk.agi.fleetfoot@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "one more reaction per round for Dodge or Parry": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -14878,9 +14917,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "3eb1ad97260ff67d4c62002dbfb1e3a1cc703e95cfd4cb1e5fe7129266101c8a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:movement_m"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -14895,8 +14942,14 @@
   "dependencies": [
    "perk.agi.silent_step@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "normal movement no stealth penalty": "C-STEALTH"
+  },
   "tests": []
  },
  {
@@ -14910,9 +14963,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "22ce57f99b51066d5b45b10452f9e6e6b0ca2f62dfc1b27dae143af903ee8084",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:discreet manipulation or theft"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -14927,9 +14988,18 @@
   "dependencies": [
    "perk.agi.deadeye@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "bow and crossbow effective range x1.5": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.deadeye@1"
+  ]
  },
  {
   "family": "perk",
@@ -14942,8 +15012,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "d4ed41ab7f5a3a6a6660d2018855d08bd1ec631d5706eaf4af46f268b47af2c7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+1 ranged attack beyond engaged range without moving": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -14959,9 +15035,18 @@
   "dependencies": [
    "perk.agi.precision_strike@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "1d6 precision damage with advantage, once per round": "P-ONCE"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.precision_strike@1"
+  ]
  },
  {
   "family": "perk",
@@ -14976,9 +15061,18 @@
   "dependencies": [
    "perk.agi.opportunist@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Called Strike ignores 3 DR and gains +2": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.opportunist@1"
+  ]
  },
  {
   "family": "perk",
@@ -14993,9 +15087,18 @@
   "dependencies": [
    "perk.agi.evasive_reflexes@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+4 defense after a Dodge is beaten": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.evasive_reflexes@1"
+  ]
  },
  {
   "family": "perk",
@@ -15010,9 +15113,18 @@
   "dependencies": [
    "perk.agi.vanishing_act@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "5 m after Vanishing Act": "C-STEALTH"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.agi.vanishing_act@1"
+  ]
  },
  {
   "family": "perk",
@@ -15027,9 +15139,18 @@
   "dependencies": [
    "perk.agi.quick_draw@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Called Strike adds 3 not 5 with finesse or ranged": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.quick_draw@1"
+  ]
  },
  {
   "family": "perk",
@@ -15042,8 +15163,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "e292119b9c2b8743dab4e45a1739d0dc2dcbd5d81480cfdb326c812003d7f24d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "free weapon or focus switch once per turn": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15059,9 +15186,18 @@
   "dependencies": [
    "perk.agi.evasive_reflexes@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "counterattack after a Parry-caused miss": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi.evasive_reflexes@1"
+  ]
  },
  {
   "family": "perk",
@@ -15074,9 +15210,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "5be0f023cf390478f368b27474f177abef6ae8a920be093265cba9eed17ffae1",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:move quietly"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15089,9 +15233,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "dbe704ad16242b7c45495b1d2c36abc35832c09c18093522fc60cf9a2834d4c9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:balance, land safely or traverse unstable footing"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15106,9 +15258,18 @@
   "dependencies": [
    "perk.agi.ghostwalk@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "Stealth as part of movement to genuine concealment": "C-STEALTH"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.agi.ghostwalk@1"
+  ]
  },
  {
   "family": "perk",
@@ -15124,9 +15285,18 @@
    "perk.agi.silent_step@1",
    "perk.cha.liars_face@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:avoid visual detection while covertly navigating the same site",
+   "check:explain presence while trespassing with a plausible cover story"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15141,8 +15311,14 @@
   "dependencies": [
    "perk.agi_cha.infiltrator@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "after 30 minutes observing a group": "C-STATE"
+  },
   "tests": []
  },
  {
@@ -15158,8 +15334,14 @@
   "dependencies": [
    "perk.agi_int.surgical_precision@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "near-success extra work halved, or +1": "P-MEDICINE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15176,9 +15358,17 @@
    "perk.agi.surefooted@1",
    "perk.int.clinical_eye@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:nonmagical procedure needing precise instruments"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15194,8 +15384,14 @@
    "perk.agi.fleetfoot@1",
    "perk.spi.steady_mind@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Dodge a physical-defense spell for 1 MP": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15211,9 +15407,18 @@
   "dependencies": [
    "perk.agi_spi.arcane_duelist@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "3 m after dodging a spell attack": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi_spi.arcane_duelist@1"
+  ]
  },
  {
   "family": "perk",
@@ -15229,9 +15434,20 @@
    "perk.agi.surefooted@1",
    "perk.vit.long_haul@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:traverse hazardous natural terrain or locate a campsite"
+  ],
+  "pending": {},
+  "blocked": {
+   "x1.25 field camp work": "C-ACTIVITY"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.vit.long_haul@1"
+  ]
  },
  {
   "family": "perk",
@@ -15246,9 +15462,18 @@
   "dependencies": [
    "perk.agi_vit.survivalist@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "terrain travel multiplier +0.10 on foot": "P-TRAVEL"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.agi_vit.survivalist@1"
+  ]
  },
  {
   "family": "perk",
@@ -15263,9 +15488,17 @@
   "dependencies": [
    "perk.cha.merchants_eye@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:negotiate actual transaction terms"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15280,9 +15513,18 @@
   "dependencies": [
    "perk.cha.rally@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Commanding Voice to three allies at 20 m": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.cha.rally@1"
+  ]
  },
  {
   "family": "perk",
@@ -15297,8 +15539,14 @@
   "dependencies": [
    "perk.cha.stagecraft@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "after 1 minute's attention, once per performance": "C-STATE"
+  },
   "tests": []
  },
  {
@@ -15314,8 +15562,14 @@
   "dependencies": [
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "ally +2 on next attack or physical check": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15329,9 +15583,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "4418eeb9fdb8e7538416ce69ccca69ef875ee34967dd178280de24bacc6e3000",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:organize willing participants in a shared task"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15344,9 +15606,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "222e235a4c293b4f21129dfe2142f7144efaf4b4cc27e34edb096572bf754843",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:credible threat"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15361,8 +15631,14 @@
   "dependencies": [
    "perk.cha.negotiator@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+4 once per consequential social encounter": "P-ONCE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15376,9 +15652,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "e0cb9ad7d92c4f67c15da2ae5c51d58878f79325f50ae3a1992688788635cadb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:communicate a deliberate falsehood"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15393,9 +15677,22 @@
   "dependencies": [
    "perk.cha.whisper_network@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "locked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:deception exploiting a genuinely established motive",
+   "check:detect inconsistencies in stated motives"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
+  "locked_by": [
+   "perk.cha.whisper_network@1"
+  ]
  },
  {
   "family": "perk",
@@ -15410,8 +15707,14 @@
   "dependencies": [
    "perk.cha.master_manipulator@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "after 1 hour preparing a cover identity": "C-STATE"
+  },
   "tests": []
  },
  {
@@ -15427,9 +15730,17 @@
   "dependencies": [
    "perk.cha.intimidating_bearing@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:surrender or withdrawal under an immediate credible threat"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15442,9 +15753,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "8e17d3caa784643b42030743a2a0491f9bb4243c0e84651e564cab91b1192b9e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:appraise goods, evaluate offers or spot an anomalous price"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15459,9 +15778,17 @@
   "dependencies": [
    "perk.cha.silver_tongue@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:negotiated agreement with a declared real concession"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15476,9 +15803,18 @@
   "dependencies": [
    "perk.cha.commanding_voice@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "three allies retry fear once per combat": "P-ONCE"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.cha.commanding_voice@1"
+  ]
  },
  {
   "family": "perk",
@@ -15493,9 +15829,18 @@
   "dependencies": [
    "perk.cha.captive_audience@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "+2 with a witness of a recent performance": "C-STATE"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.cha.captive_audience@1"
+  ]
  },
  {
   "family": "perk",
@@ -15510,8 +15855,14 @@
   "dependencies": [
    "perk.cha.negotiator@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "one new check with a new concession per negotiation": "P-ONCE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15525,9 +15876,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "4702897ee93d6a71ac35bf02830c2b4727de6008d4a888c5c85ff4d4d4b9bf1e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:genuine conversation"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15540,9 +15899,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "f870e01ee25c6c2d1d6d7e96a3231409567410477039d98493d18bc778253bad",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:intentional performance for an audience"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15557,8 +15924,16 @@
   "dependencies": [
    "perk.cha.bargain_broker@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:plan procurement, distribution or inventory"
+  ],
+  "pending": {},
+  "blocked": {
+   "x1.25 personal planning": "C-ACTIVITY"
+  },
   "tests": []
  },
  {
@@ -15574,8 +15949,16 @@
   "dependencies": [
    "perk.cha.liars_face@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:identify which existing contact may know a subject"
+  ],
+  "pending": {},
+  "blocked": {
+   "x1.5 rumour gathering": "C-ACTIVITY"
+  },
   "tests": []
  },
  {
@@ -15589,9 +15972,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "fc6fb20ee61acc68a2c718f41bda0de95dd1403be34c048a8efb1e6f4c997672",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:reconstruct physical evidence or find document inconsistencies"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15606,9 +15997,18 @@
   "dependencies": [
    "perk.int.spell_architect@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "modification surcharge 1 less": "P-MAGIC"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.spell_architect@1"
+  ]
  },
  {
   "family": "perk",
@@ -15623,8 +16023,16 @@
   "dependencies": [
    "perk.int.field_scholar@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:locate a relevant accessible source"
+  ],
+  "pending": {},
+  "blocked": {
+   "x1.5 searching organized records": "C-ACTIVITY"
+  },
   "tests": []
  },
  {
@@ -15640,9 +16048,18 @@
   "dependencies": [
    "perk.int.steady_hands@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "near success counts as success for treatment": "P-MEDICINE"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.steady_hands@1"
+  ]
  },
  {
   "family": "perk",
@@ -15655,9 +16072,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "6876db8ae35fd6a6400450738915a62034f0d2d279a8258b59932bd4b697aeb8",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:diagnosis and course of treatment"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15672,9 +16097,18 @@
   "dependencies": [
    "perk.int.methodical_craftsman@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "x1.25 mundane non-consumable crafting": "P-CRAFT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.methodical_craftsman@1"
+  ]
  },
  {
   "family": "perk",
@@ -15687,8 +16121,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ab74bb63c35f0a250dd98e34532a2200fe42fe3b3149e2e986f5dafbb5655980",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "+2 theory-stage research checks": "C-RESEARCH"
+  },
   "tests": []
  },
  {
@@ -15702,9 +16142,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "2e21fd2f8f96b110b3d95a67238fcb3d3b673007237f1def800fa9b9b18ee444",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:directly examined remains, inscriptions or records"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15719,8 +16167,14 @@
   "dependencies": [
    "perk.int.analyze@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "10 minutes' examination, once per scene": "C-STATE"
+  },
   "tests": []
  },
  {
@@ -15736,9 +16190,21 @@
   "dependencies": [
    "perk.int.archivist@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "locked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:recall previously studied or documented information"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
+  "locked_by": [
+   "perk.int.archivist@1"
+  ]
  },
  {
   "family": "perk",
@@ -15753,9 +16219,18 @@
   "dependencies": [
    "perk.int.efficient_craftsman@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "superior and masterwork quality DC 2 less": "P-CRAFT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.efficient_craftsman@1"
+  ]
  },
  {
   "family": "perk",
@@ -15770,9 +16245,18 @@
   "dependencies": [
    "perk.int.master_artisan@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+3 or 25% less work once per project": "P-CRAFT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.master_artisan@1"
+  ]
  },
  {
   "family": "perk",
@@ -15787,9 +16271,18 @@
   "dependencies": [
    "perk.int.experimental_mind@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "x1.5 original research": "C-RESEARCH"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.int.experimental_mind@1"
+  ]
  },
  {
   "family": "perk",
@@ -15802,8 +16295,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "8c5fb471628179578496eb71ff424d3ec4161a7b9b5f4638759a5e83eb59d9fa",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 mundane non-consumable crafting from a known design": "P-CRAFT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15819,9 +16318,18 @@
   "dependencies": [
    "perk.int.polymath@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "halve extra work after failed learning": "P-MAGIC"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.polymath@1"
+  ]
  },
  {
   "family": "perk",
@@ -15836,9 +16344,18 @@
   "dependencies": [
    "perk.int.well_read@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "x1.2 theoretical nonmagical skill study": "P-PROGRESS"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.well_read@1"
+  ]
  },
  {
   "family": "perk",
@@ -15853,9 +16370,18 @@
   "dependencies": [
    "perk.int.master_researcher@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "research stage retry at 10% work": "C-RESEARCH"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.int.master_researcher@1"
+  ]
  },
  {
   "family": "perk",
@@ -15870,9 +16396,18 @@
   "dependencies": [
    "perk.int.experimental_mind@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "creative modification DC 2 less": "P-MAGIC"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.int.experimental_mind@1"
+  ]
  },
  {
   "family": "perk",
@@ -15887,8 +16422,16 @@
   "dependencies": [
    "perk.int.clinical_eye@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:nonmagical treatment"
+  ],
+  "pending": {
+   "routine stabilization in half the time": "P-MEDICINE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15902,8 +16445,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "f8f11cb77e30efadaea4576465fe7a32194d1a2600a2e4f79ded78ad2f329640",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "x1.25 spell learning and theoretical skill study": "P-PROGRESS"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -15919,8 +16468,16 @@
   "dependencies": [
    "perk.int_cha.statesman@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:organize willing implementation of a documented reform"
+  ],
+  "pending": {},
+  "blocked": {
+   "x1.5 institutional planning": "C-ACTIVITY"
+  },
   "tests": []
  },
  {
@@ -15937,9 +16494,18 @@
    "perk.int.analyze@1",
    "perk.cha.silver_tongue@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:interpret actual laws, precedents or institutional documents",
+   "check:negotiation citing an applicable established precedent"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15955,9 +16521,20 @@
    "perk.int.experimental_mind@1",
    "perk.spi.mana_well@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 learning checks for hybrid spells": "P-MAGIC"
+  },
+  "blocked": {
+   "+2 hybrid research experimentation": "C-RESEARCH"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.int.experimental_mind@1"
+  ]
  },
  {
   "family": "perk",
@@ -15972,9 +16549,18 @@
   "dependencies": [
    "perk.int_spi.archmage@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "x1.25 known ritual work": "C-RITUAL"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.int_spi.archmage@1"
+  ]
  },
  {
   "family": "perk",
@@ -15987,9 +16573,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "9c8d15a8a48da3b98c8f78481201771f27e8844d81c832422e8f36a84f305ef7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:capacity"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16002,9 +16596,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "b4ec1bfa67fe31a0d287317a4261c325825ca323440c970595d5668e67e0dc69",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:interpret a perceptible spiritual or magical phenomenon"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16019,8 +16621,14 @@
   "dependencies": [
    "perk.spi.mana_well@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "1 HP for the first missing MP, then 2": "P-MAGIC"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16036,9 +16644,18 @@
   "dependencies": [
    "perk.spi.blood_channel@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "1 HP per missing MP": "P-MAGIC"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.spi.blood_channel@1"
+  ]
  },
  {
   "family": "perk",
@@ -16053,9 +16670,17 @@
   "dependencies": [
    "perk.spi.arcane_vessel@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:capacity"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16070,9 +16695,17 @@
   "dependencies": [
    "perk.spi.steady_mind@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:extra_concentration"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16087,9 +16720,18 @@
   "dependencies": [
    "perk.spi.greater_overcast@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Extreme Overcast": "P-MAGIC"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.spi.greater_overcast@1"
+  ]
  },
  {
   "family": "perk",
@@ -16104,9 +16746,18 @@
   "dependencies": [
    "perk.spi.mana_recovery@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:mp",
+   "maxima:mp_regen"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16121,9 +16772,18 @@
   "dependencies": [
    "perk.spi.overcast@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Greater Overcast": "P-MAGIC"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.spi.overcast@1"
+  ]
  },
  {
   "family": "perk",
@@ -16136,9 +16796,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "8fe16e116a102a03a547f6556766df8d06a78bab6da7b2df4e1c6e3ab7702b81",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:fear, compulsion or mental intrusion"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16153,8 +16821,16 @@
   "dependencies": [
    "perk.spi.deep_capacity@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:capacity"
+  ],
+  "pending": {},
+  "blocked": {
+   "one wearable contributes 2 less load": "C-LOAD"
+  },
   "tests": []
  },
  {
@@ -16170,8 +16846,16 @@
   "dependencies": [
    "perk.spi.font_of_power@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:mp"
+  ],
+  "pending": {
+   "meditation restores 8 MP once per rest cycle": "P-ONCE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16187,9 +16871,17 @@
   "dependencies": [
    "perk.spi.mana_well@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:mp_regen"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16202,9 +16894,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "4cf9ccffdfed88ab47c236eee9fc7a085d12982639ba902ede46da34c4e3aa69",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:mp"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16219,8 +16919,14 @@
   "dependencies": [
    "perk.spi.mana_well@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Enhanced Overcast": "P-MAGIC"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16234,8 +16940,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "54cd2e41fef9ae3c82800f7b82ac4f9c373170c0b3f348d9afa927f815e5d75b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "x1.5 personal mana transfer into a reservoir": "P-PROGRESS"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16251,9 +16963,20 @@
   "dependencies": [
    "perk.spi.spiritual_ward@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:forced possession or involuntary spiritual displacement"
+  ],
+  "pending": {
+   "Spiritual Ward costs 1 SP": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.spi.spiritual_ward@1"
+  ]
  },
  {
   "family": "perk",
@@ -16268,8 +16991,14 @@
   "dependencies": [
    "perk.spi.inner_resolve@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "reaction for +3 magical resistance": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16283,9 +17012,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "259cb6397a998d2dab04b158e98063ff617285f7f00175a8504b672cc0faa65e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:concentration",
+   "check:maintain an ongoing effect through disruption"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16300,9 +17038,17 @@
   "dependencies": [
    "perk.spi.dual_focus@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:extra_concentration"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16318,9 +17064,18 @@
    "perk.spi.attuned_sense@1",
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:conduct a willing communal spiritual observance",
+   "check:interpret an observable communal spiritual phenomenon"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16335,8 +17090,14 @@
   "dependencies": [
    "perk.spi_cha.hierophant@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "ritual coordination": "C-RITUAL"
+  },
   "tests": []
  },
  {
@@ -16352,9 +17113,20 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 penetration, heavy melee, worn armor": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
+  ],
+  "locked_by": [
+   "perk.str.heavy_hitter@1"
+  ]
  },
  {
   "family": "perk",
@@ -16369,9 +17141,18 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "extra base die on a natural-20 STR melee hit": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.heavy_hitter@1"
+  ]
  },
  {
   "family": "perk",
@@ -16386,9 +17167,18 @@
   "dependencies": [
    "perk.str.wrestling_expert@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "1d6+STR while maintaining a grapple": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.wrestling_expert@1"
+  ]
  },
  {
   "family": "perk",
@@ -16403,9 +17193,18 @@
   "dependencies": [
    "perk.str.forceful_blow@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "charge attack after 5 m straight movement": "C-MANEUVER"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str.forceful_blow@1"
+  ]
  },
  {
   "family": "perk",
@@ -16418,8 +17217,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "c4696d44eeaeb91bc580d0235324102c2cdcfda7ff1583ca2f6b3f92204a9c48",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 opposed shove; +1 m on success": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16433,8 +17238,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "03c3c4eec9e6ddfbd3c4410f280197b0376a137886a2a491d03ef5d65c909be7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 flat damage, heavy melee weapon hit": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16448,8 +17259,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "9be2b1a88922e269fd1cfa2f03e275045e99627b2ae9166303cbe3289d6c3bd1",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 resist disarm; +2 maintain a grapple against escape": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16463,8 +17280,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "9acd1fce178e164d9c26e756ef0ed52a524ebae334215c5a82ab3c0c65b7e455",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "x1.25 manual digging, hauling, demolition": "C-ACTIVITY"
+  },
   "tests": []
  },
  {
@@ -16480,9 +17303,18 @@
   "dependencies": [
    "perk.str.driving_charge@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "follow a Driving Charge target": "C-MANEUVER"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str.driving_charge@1"
+  ]
  },
  {
   "family": "perk",
@@ -16497,9 +17329,18 @@
   "dependencies": [
    "perk.str.crushing_hold@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "win a grapple by 5: restrain a limb or move 3 m": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.crushing_hold@1"
+  ]
  },
  {
   "family": "perk",
@@ -16512,9 +17353,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "1fca42cf1a65bdab5cd4f7d41947a4b5404d234bd5ce9b735d9d3ee3d7010d30",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:carry_kg"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16529,9 +17378,18 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "recover 3 SP on a genuine defeat, once per round": "P-ONCE"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.heavy_hitter@1"
+  ]
  },
  {
   "family": "perk",
@@ -16544,8 +17402,16 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ff35bc5ab32a0f53adcc696af855422db136935e0ebbaf4641156c01a5ca2f17",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 brace a shield against displacement": "P-COMBAT"
+  },
+  "blocked": {
+   "shield bash costs 1 SP": "C-MANEUVER"
+  },
   "tests": []
  },
  {
@@ -16561,9 +17427,18 @@
   "dependencies": [
    "perk.str.shield_ram@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Block reduces the attack's physical damage by 2": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.shield_ram@1"
+  ]
  },
  {
   "family": "perk",
@@ -16578,9 +17453,18 @@
   "dependencies": [
    "perk.str.shield_arm@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "shield bash with a free shove": "C-MANEUVER"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str.shield_arm@1"
+  ]
  },
  {
   "family": "perk",
@@ -16595,9 +17479,18 @@
   "dependencies": [
    "perk.str.laborers_strength@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "double damage against structures": "C-OBJECT"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str.laborers_strength@1"
+  ]
  },
  {
   "family": "perk",
@@ -16612,9 +17505,18 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Cleave costs 2 SP less": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.heavy_hitter@1"
+  ]
  },
  {
   "family": "perk",
@@ -16629,9 +17531,18 @@
   "dependencies": [
    "perk.str.armor_breaker@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "two-handed heavy weapon in one hand": "C-GRIP"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str.armor_breaker@1"
+  ]
  },
  {
   "family": "perk",
@@ -16646,9 +17557,18 @@
   "dependencies": [
    "perk.str.linebreaker@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "Driving Charge shoves two more creatures": "C-MANEUVER"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str.linebreaker@1"
+  ]
  },
  {
   "family": "perk",
@@ -16663,9 +17583,18 @@
   "dependencies": [
    "perk.str.iron_grip@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 initiate grapple; grapple costs 1 SP": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.iron_grip@1"
+  ]
  },
  {
   "family": "perk",
@@ -16680,9 +17609,18 @@
   "dependencies": [
    "perk.str_agi.weaponmaster@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "blocked",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {},
+  "blocked": {
+   "change grip after a hit": "C-GRIP"
+  },
+  "tests": [],
+  "locked_by": [
+   "perk.str_agi.weaponmaster@1"
+  ]
  },
  {
   "family": "perk",
@@ -16698,9 +17636,19 @@
    "perk.str.heavy_hitter@1",
    "perk.agi.quick_draw@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "versatile weapon +1 attack two-handed or +1 Parry one-handed": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.heavy_hitter@1",
+   "perk.agi.quick_draw@1"
+  ]
  },
  {
   "family": "perk",
@@ -16715,9 +17663,20 @@
   "dependencies": [
    "perk.str_cha.warlord@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:organize combatants for a breach or defensive formation"
+  ],
+  "pending": {
+   "Warlord affects two allies": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str_cha.warlord@1"
+  ]
  },
  {
   "family": "perk",
@@ -16733,9 +17692,18 @@
    "perk.str.forceful_blow@1",
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "ally +2 after a successful shove": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.forceful_blow@1"
+  ]
  },
  {
   "family": "perk",
@@ -16750,9 +17718,18 @@
   "dependencies": [
    "perk.str_int.master_artificer@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "fine-or-better quality DC 2 less for validated designs": "P-CRAFT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str_int.master_artificer@1"
+  ]
  },
  {
   "family": "perk",
@@ -16768,9 +17745,21 @@
    "perk.str.laborers_strength@1",
    "perk.int.methodical_craftsman@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:design a nonmagical mechanical device"
+  ],
+  "pending": {
+   "+2 construction checks and x1.25 construction": "P-CRAFT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.laborers_strength@1",
+   "perk.int.methodical_craftsman@1"
+  ]
  },
  {
   "family": "perk",
@@ -16785,9 +17774,18 @@
   "dependencies": [
    "perk.str_spi.spellblade@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 next concentration check after a Spellblade hit": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str_spi.spellblade@1"
+  ]
  },
  {
   "family": "perk",
@@ -16803,9 +17801,18 @@
    "perk.str.heavy_hitter@1",
    "perk.spi.mana_well@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "2 MP for 1d6 force on a melee hit": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.heavy_hitter@1"
+  ]
  },
  {
   "family": "perk",
@@ -16820,9 +17827,18 @@
   "dependencies": [
    "perk.str_vit.juggernaut@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "ignore loose-debris footing; +2 against displacement": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str_vit.juggernaut@1"
+  ]
  },
  {
   "family": "perk",
@@ -16838,9 +17854,18 @@
    "perk.str.heavy_hitter@1",
    "perk.vit.deep_reserves@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "heavy armor strenuous surcharge 1 SP less": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.str.heavy_hitter@1"
+  ]
  },
  {
   "family": "perk",
@@ -16853,9 +17878,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "1ba6cdd434e832b8e4b57b171502cec57961abb5b0bff1531cb22994a55c0e96",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:sp"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Coverage.test_a_changed_catalogue_row_fails_closed",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16870,8 +17904,14 @@
   "dependencies": [
    "perk.vit.deep_reserves@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "Sprint 1 SP less; full SP after 5 minutes' rest": "P-REST"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -16885,9 +17925,19 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "8daa1b846b510fb5315442c8a0463eb07c9a105dd359a6c63718d1d4ebca2ad1",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:hp"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Coverage.test_a_changed_catalogue_row_fails_closed",
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16902,9 +17952,18 @@
   "dependencies": [
    "perk.vit.second_wind@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "reaction for advantage against displacement or prone": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.second_wind@1"
+  ]
  },
  {
   "family": "perk",
@@ -16919,9 +17978,18 @@
   "dependencies": [
    "perk.vit.hold_the_line@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 resist grapples and shoves; Hold the Line free": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.hold_the_line@1"
+  ]
  },
  {
   "family": "perk",
@@ -16936,9 +18004,18 @@
   "dependencies": [
    "perk.vit.refuse_death@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "reroll a failed injury resistance once per encounter": "P-ONCE"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.refuse_death@1"
+  ]
  },
  {
   "family": "perk",
@@ -16953,9 +18030,17 @@
   "dependencies": [
    "perk.vit.resilient@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:disease, infection or poison"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16970,9 +18055,18 @@
   "dependencies": [
    "perk.vit.immovable@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "incoming physical damage reduced by 3 after armor DR": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.immovable@1"
+  ]
  },
  {
   "family": "perk",
@@ -16985,8 +18079,14 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ce1bb37064b8fa13762a44fbf54ca4847371b27f03eb5c9e843ddabe951476f3",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "walking distance +20%": "P-TRAVEL"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -17002,9 +18102,18 @@
   "dependencies": [
    "perk.vit.unflagging@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "first Sprint each turn free; full SP after 1 minute": "P-REST"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.unflagging@1"
+  ]
  },
  {
   "family": "perk",
@@ -17019,8 +18128,14 @@
   "dependencies": [
    "perk.vit.resilient@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "pain penalties from physical injuries reduced by 2": "P-COMBAT"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -17036,9 +18151,17 @@
   "dependencies": [
    "perk.vit.hardy@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:rest_hp_pct"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17053,8 +18176,14 @@
   "dependencies": [
    "perk.vit.hardy@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "+2 rounds of dying window once per encounter": "P-ONCE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -17068,9 +18197,19 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "64b6d99a8785296a22dd3cc70c6d9774a9a7d77feeac0fe38abccaf639accf0c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:injury",
+   "check:environmental hazard"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17085,9 +18224,17 @@
   "dependencies": [
    "perk.vit.rapid_recovery@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "maxima:rest_hp_pct"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17100,9 +18247,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "871810daa2315c98a46c20f646f8862774f708fcd4731ca04c04542f36bf7228",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "recover 4 SP once per encounter": "P-ONCE"
+  },
+  "blocked": {},
+  "tests": [
+   "test_m3.py::M3.test_full_perk_review_import_does_not_enable_draft_rules",
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
+  ]
  },
  {
   "family": "perk",
@@ -17117,9 +18273,20 @@
   "dependencies": [
    "perk.vit.long_haul@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "partial",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:extended travel"
+  ],
+  "pending": {
+   "ignore the 75-100% load walking penalty": "P-TRAVEL"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.long_haul@1"
+  ]
  },
  {
   "family": "perk",
@@ -17134,9 +18301,17 @@
   "dependencies": [
    "perk.vit.iron_constitution@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:noncombat hazard with severe injury or death at stake"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17151,9 +18326,18 @@
   "dependencies": [
    "perk.vit.efficient_exertion@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "one physical maneuver 1 SP less per turn": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.efficient_exertion@1"
+  ]
  },
  {
   "family": "perk",
@@ -17166,9 +18350,17 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "e672e30645a3286d43123b606ef248d9ad90eeb6c391db47a2c63c3082f22f2e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:harmful ambient heat or cold"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17184,9 +18376,18 @@
    "perk.vit.hold_the_line@1",
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "reaction for an adjacent ally's +2 defense": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit.hold_the_line@1"
+  ]
  },
  {
   "family": "perk",
@@ -17201,9 +18402,18 @@
   "dependencies": [
    "perk.vit_cha.guardian@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "become the target instead": "P-COMBAT"
+  },
+  "blocked": {},
+  "tests": [],
+  "locked_by": [
+   "perk.vit_cha.guardian@1"
+  ]
  },
  {
   "family": "perk",
@@ -17219,9 +18429,17 @@
    "perk.vit.resilient@1",
    "perk.int.clinical_eye@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:assess or treat disease or poison by nonmagical means"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17236,8 +18454,14 @@
   "dependencies": [
    "perk.vit_int.master_physician@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "1 SP for advantage on stabilization, once per patient": "P-MEDICINE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -17253,8 +18477,14 @@
   "dependencies": [
    "perk.vit_spi.templar@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
+  "status": "pending",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [],
+  "pending": {
+   "reroll a failed resistance once per encounter": "P-ONCE"
+  },
+  "blocked": {},
   "tests": []
  },
  {
@@ -17271,9 +18501,17 @@
    "perk.vit.hardy@1",
    "perk.spi.inner_resolve@1"
   ],
-  "status": "staged",
-  "work_group": "perk: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1 perks M8C-1",
+  "family_handler": "M8C.perk",
+  "covers": [
+   "check:ongoing supernatural effect threatening bodily or spiritual integrity"
+  ],
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "alchemical-formula",

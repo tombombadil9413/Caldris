@@ -236,7 +236,8 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     if traumatic:
         wound(actor,terms["wound"],terms)
     elif amount*2>=info["maxima"]["hp"] or amount>=prior:
-        test=rolls.check("Resist injury","VIT",info["effective"]["VIT"],0,0,terms["injury_dc"])
+        perks=c.perk_bonuses(db,actor.get("perks",[]))
+        test=rolls.check("Resist injury","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"])
         if not binary(test,terms["binary"]): wound(actor,terms["wound"],terms)
     if actor["resources"]["hp"]==0:
         if traumatic and terms["lethal"] and terms.get("overkill") and 2*(amount-prior)>=info["maxima"]["hp"]:
@@ -253,7 +254,8 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
             row=db.execute("select spell,version from effect where id=?",(key,)).fetchone()
             # a current focus needs the spell's currents; a creature's innate hold has no spell, so no focus applies
             currents=[] if row[0].startswith("creature.") else c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]
-            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2))
+            steady=c.perk_bonuses(db,actor.get("perks",[])).get("concentration",0)
+            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),steady+eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2))
             if not roll["met_dc"]: stop_effect(db,key)
     return amount
 
@@ -275,7 +277,8 @@ def recover_mana(db,actor,seconds,view):
     if actor["resources"]["mp"] is None: return
     hours,remainder=divmod(actor.get("mana_seconds",0)+seconds,3600)
     actor["mana_seconds"]=remainder
-    actor["resources"]["mp"]=min(view["maxima"]["mp"],actor["resources"]["mp"]+hours*(2+2*(max(0,view["effective"]["SPI"])//2)))
+    regen=2+2*(max(0,view["effective"]["SPI"])//2)+c.perk_bonuses(db,actor["perks"]).get("mp_regen",0)
+    actor["resources"]["mp"]=min(view["maxima"]["mp"],actor["resources"]["mp"]+hours*regen)
 
 
 def timed_activity(db,ident,actor,seconds,safe):
@@ -624,7 +627,7 @@ def cast(db,a,rolls):
         require(a.get("sacrificial_outcome","stable")=="stable","sacrifice alone is nonlethal")
     if entry["concentration"]:
         active=maintained(db,ident)
-        capacity=1+sum(c.record(db,p,{"perk"}).get("bonuses",{}).get("extra_concentration",0) for p in caster["perks"])
+        capacity=1+c.perk_bonuses(db,caster["perks"]).get("extra_concentration",0)
         if len(active)>=min(3,capacity):
             require(a.get("dismiss") in active,"choose concentration to dismiss")
     if e["op"] in ("heal","mend"):

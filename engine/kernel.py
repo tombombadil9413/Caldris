@@ -240,7 +240,7 @@ def transact(db,q,rng=None,*,dm=False):
     expected=integer(q["expected_revision"])
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
-    require(dm or all(a.get("op") not in dm_actions() and not (a.get("op")=="character_check" and "context" in a) for a in actions),"DM adjudication required")
+    require(dm or all(a.get("op") not in dm_actions() and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a)) for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")
     try:
