@@ -65,7 +65,7 @@ class Equipment(sp.M3):
                     self.hold(who, d["profile"]["ammunition_id"], "pouch", count=3)
                 heavy = "heavy" in d["properties"]                              # STR 0 < +2: disadvantage
                 faces = ([15, 15] if heavy else [15]) + [1] * d["damage"]["count"]
-                out = self.strike(who, target, weapon, faces, **({"distance_m": d["profile"]["effective_range_m"], "thrown": True, "attribute": "AGI"}
+                out = self.strike(who, target, weapon, faces, **({"distance_m": d["profile"]["effective_range_m"], "thrown": True, "attribute": "AGI" if "finesse" in d["properties"] else "STR"}
                                   if "thrown" in d["properties"] and SKILL[d["profile"]["skill"]] != "Archery" and n % 2 else {}))
                 self.assertEqual((out["hit"], out["damage"]), (True, d["damage"]["count"]))   # all ones, no damage bonus at STR 0
                 if d["profile"].get("ammunition_id"):

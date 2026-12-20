@@ -125,10 +125,8 @@ def consumable(ref,data):
 
 
 def consumable_effect(db,ident,ref,channel,power,seconds):
-    """Identical enhancements do not stack: a consumable effect replaces any earlier consumable effect in the same
-    channel on the same creature, whatever its strength."""
-    for old in db.execute("select id from effect where target=? and channel=? and spell like 'consumable.%'",(ident,channel)).fetchall():
-        combat.stop_effect(db,old[0])
+    """QA-007: each dose keeps its own expiry; identical enhancements do not stack because protection() projects
+    only the strongest active consumable effect per channel, and a check effect is claimed once per source."""
     key=uuid.uuid4().hex
     db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,kernel.state(db)["seconds"]+integer(seconds,1),"Private effect expires"))
     db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,ident,ref["id"],ref["version"],channel,power,0,key))
@@ -157,7 +155,7 @@ def duration(data,batch):
     return data["work_seconds"]*batch
 
 
-def debit(db,actor,data,batch,station_id,vessel):
+def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
     for needed in data["inputs"]:
         remaining=qty.amount(needed)*batch
         for g in list(actor["gear"]):
@@ -172,9 +170,16 @@ def debit(db,actor,data,batch,station_id,vessel):
         require(remaining==0,"insufficient usable ingredients")
     plan = data["production"]
     mp = BINDING_MP[plan["tier"]] if plan["type"] == "enchant" else plan["mp"] * batch
+    draws = {}
+    if reservoirs:
+        # R-M8-07(c): an alchemy bill may draw on declared, accessible precharged reservoirs first (each with an
+        # explicit limit), then personal MP. Never vitality; no ambient or remote mana.
+        require(plan["type"] == "alchemy" and mp, "reservoirs fund only a magical alchemy bill")
+        draws, mp = combat.reservoir_draws(actor, reservoirs, mp)
     require(not mp or mp<=(actor["resources"]["mp"] or 0),"insufficient personal mana")
+    for focus, charge in draws.items(): actor["charges"][focus] -= charge
     if mp: actor["resources"]["mp"]-=mp
-    return mp
+    return mp + sum(draws.values())
 
 
 def start(db,actor,a):
@@ -221,7 +226,7 @@ def start(db,actor,a):
         require(spec and eq.QUALITIES.index(quality) <= eq.QUALITIES.index(spec["quality_limit"]), "unavailable composite")
         inputs = [line for line in data["inputs"] if line != spec["replaces"]] + spec["components"]
         data = dict(data, inputs=inputs)
-    spent = debit(db,actor,data,batch,a["station"],vessel)
+    spent = debit(db,actor,data,batch,a["station"],vessel,a.get("reservoirs",()))
     project=dict(recipe=a["recipe"],station=a["station"],batch=batch,quality=quality,vessel=vessel,
                  required=duration(data,batch),worked=0,status="working")
     if composite:
@@ -288,7 +293,7 @@ def project_action(db,actor,a,rolls):
             currents=_json.loads(b["catalogue_source"])["currents"] if "catalogue_source" in b else b.get("currents",[])
             aid=eq.focus_bonus(db,actor,"enchanting",currents)
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
-                          WORKSHOP[w["grade"]]+aid,p["base_dc"]+(QUALITY_DC[q] if p["type"]=="craft" else 0))
+                          WORKSHOP[w["grade"]]+aid,p["base_dc"]+(QUALITY_DC[q] if p["type"] in ("craft","alchemy") else 0))  # R-M8-07(b)
         degree=check["degree"]
         if degree=="severe failure":
             project["status"] = "failed"
@@ -356,7 +361,7 @@ def dispatch(db,a,aid,slot,rng):
             "learn_recipe":("recipe","source"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe",)}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe",)}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     public=boolean(a["public"])
     ident=a["actor"];actor=c.load(db,ident)

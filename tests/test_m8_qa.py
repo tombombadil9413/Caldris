@@ -193,6 +193,62 @@ class QA(sp.M3):
         self.dm("resume_travel", actor="foe", generation=state["generation"], basis="Walks on")
         self.assertEqual(atlas.presence(self.db, "foe")["elapsed"], elapsed)      # no distance accrued while held
 
+    def test_qa006_thrown_melee_weapons_keep_melee_damage(self):
+        eq.import_equipment(self.db, ROOT / "review/Caldris-Equipment-Materials-v0.1.zip")
+        self.learn("th", [], perks=[], stats={"STR": 0, "AGI": 2, "VIT": 0, "INT": 0, "SPI": 0, "CHA": 0})
+        self.make("dummy")
+        dagger = self.held_weapon("th", "weapon.dagger")
+        melee = self.strike("th", dagger, "Bladed Weapons", "AGI", [15, 3])
+        thrown = self.strike("th", dagger, "Bladed Weapons", "AGI", [15, 3], thrown=True, distance_m=8)
+        self.assertEqual((melee["damage"], thrown["damage"]), (5, 5))           # die 3 + AGI 2 (finesse), both deliveries
+        self.assertEqual(self.strike("th", dagger, "Bladed Weapons", "STR", [15, 3], thrown=True, distance_m=8)["damage"], 3)   # STR 0
+        self.learn("jv", [], perks=[], stats={"STR": 0, "AGI": 2, "VIT": 0, "INT": 0, "SPI": 0, "CHA": 0})
+        javelin = self.held_weapon("jv", "weapon.javelin")                      # thrown, not finesse: STR only
+        with self.assertRaisesRegex(ValueError, "invalid attack attribute"):
+            self.strike("jv", javelin, "Polearms", "AGI", [15, 3], thrown=True, distance_m=10)
+        self.assertEqual(self.strike("jv", javelin, "Polearms", "STR", [15, 3], thrown=True, distance_m=10)["damage"], 3)
+        self.learn("weak", [], perks=[], stats={"STR": -1, "AGI": 2, "VIT": 0, "INT": 1, "SPI": 0, "CHA": 0})
+        weak = self.held_weapon("weak", "weapon.javelin")                      # a negative STR also carries to damage
+        self.assertEqual(self.strike("weak", weak, "Polearms", "STR", [15, 3], thrown=True, distance_m=10)["damage"], 2)
+        self.learn("ar", [], perks=[], stats={"STR": 0, "AGI": 2, "VIT": 0, "INT": 0, "SPI": 0, "CHA": 0})
+        bow = self.held_weapon("ar", "weapon.shortbow", hand="both")            # a bow: AGI accuracy, no attribute damage
+        actor = c.load(self.db, "ar")
+        actor["gear"].append(dict(entry={"id": "item.arrow", "version": 1}, location="pouch", count=2))
+        actor["carried_g"] = eq.mass(self.db, actor)
+        self.db.execute("UPDATE actor SET document=? WHERE id=?", (k.encode(actor), "ar"))
+        self.assertEqual(self.strike("ar", bow, "Archery", "AGI", [15, 3], distance_m=20)["damage"], 3)
+        with self.assertRaisesRegex(ValueError, "invalid attack attribute"):
+            self.strike("ar", bow, "Archery", "STR", [15, 3], distance_m=20)
+
+    def test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one(self):
+        import test_m8_production as pr
+        from engine import catalogue_integration as ci, encounter, portable, quantities as q
+        eq.import_equipment(self.db, ROOT / "review/Caldris-Equipment-Materials-v0.1.zip")
+        ci.import_production(self.db, ROOT / "review/Caldris-Final-Catalogue-Additions-v0.1.zip")
+        self.make("u")
+        give = lambda key, lot: pr.Consumables.give(self, "u", key, lot)
+        use = lambda lot: self.op(dict(op="use_item", actor="u", lot=lot, public=True, safe=True))
+        stride = lambda: encounter.protection(self.db, "u", "stride:ordinary")
+        for key, lot in (("consumable.storm_dash", "dash"), ("consumable.windstride", "wind"), ("consumable.windstride", "wind2"),
+                         ("consumable.storm_dash", "dash2"), ("consumable.stone_skin", "skin"), ("consumable.stone_guard", "guard")):
+            give(key, lot)
+        use("dash")                                         # +5 m for 60 s
+        self.tick(30)
+        use("wind")                                         # +2 m, its own 60 s: stronger still counts
+        self.assertEqual(stride(), 5)
+        portable.export(self.db, self.root / "q7.zip"); portable.restore(self.root / "q7.zip", self.root / "q7")
+        self.assertEqual(encounter.protection(k.connect(self.root / "q7/state.sqlite"), "u", "stride:ordinary"), 5)
+        self.tick(30)                                       # storm dash expires; windstride resumes, not extended
+        self.assertEqual(stride(), 2)
+        self.tick(30)
+        self.assertEqual(stride(), 0)
+        use("wind2"); use("dash2")                           # the other order
+        self.assertEqual(stride(), 5)
+        use("skin")                                          # 60 s application, then +1 DR
+        use("guard")                                         # +2 DR
+        self.assertEqual(encounter.protection(self.db, "u", "ward:physical"), 2)
+        self.assertEqual(encounter.protection(self.db, "u", "stride:ordinary"), 0)   # 120 s of application elapsed
+
     def test_qa002_a_reused_xp_source_is_an_ordinary_refusal(self):
         self.make("hero")
         award = dict(op="award_xp", actor="hero", amount=2, source="reward", reason="Synthetic reward")

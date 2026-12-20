@@ -337,7 +337,7 @@ The engine already enforces the approved tier DC and work time (spec IX).
 
 **Mana and quality:**
 - The catalogue's per-unit draft MP is charged per unit, which is how the engine already charges alchemy. A magic-dependent formula is paid from the brewer's own mana, so an Unkindled brewer is refused it and can still brew mana-free formulas.
-- Output quality is held to standard until R-M8-07, so exceptional and extraordinary results produce standard.
+- Output quality was held to standard until R-M8-07; §4p applies the approved quality and funding terms.
 
 **Excluded, failing closed:**
 - the three scrolls (light, gust and alarm), which have no inscription mana terms and wait for scroll programs;
@@ -459,49 +459,43 @@ The importer already maps each profile's mechanical fields. `catalogue_map.equip
 
 **Regression:** 316 tests, exit 0, on Python 3.12.3 and 3.13.18.
 
+## 4p. Corrective tranche QA-006 and QA-007, with R-M8-07 applied
+
+Details and tests are in [QA-CORRECTIONS.md](QA-CORRECTIONS.md). The binding decisions are recorded in [DECISIONS.md](../../DECISIONS.md).
+
+- **QA-006 (thrown damage).** Thrown melee weapons keep their melee attribute damage (master VI). Only Archery uses AGI with no attribute damage. This withdraws my QA-004 interpretation.
+- **QA-007 and R-M8-07(d) (stacking).** Identical enhancements (defense, resistance, ward, stride, resist) count only the strongest active source, whether spell or dose, and each source keeps its own expiry. Doses no longer replace each other.
+- **R-M8-07(a).** Per-unit draft MP was already implemented as approved.
+- **R-M8-07(b).** Alchemy uses the quality DC offsets, up to masterwork. An exceptional or extraordinary result improves one grade within the caps.
+- **R-M8-07(c).** `start_project` accepts optional `reservoirs` (`[{focus, limit}]`, the same draw rules as casting) for an alchemy bill. An Unkindled brewer can brew a magic-dependent formula from a donor-charged reservoir. A shortfall is refused and never taken from vitality.
+- **Pottery.** It is a trade skill, so Clay Jug is mapped: 150 of 150 manufacturing recipes.
+- **Shield STR.** The minimum-STR reading in §4o is now player-approved.
+- **Regression:** 319 tests, exit 0, on Python 3.12.3 and 3.13.18. The ledger shows recipes 150 tested, formulas 75 tested and 5 staged, consumables 26 tested and 54 staged. Its summary now names `parent_commit` with input digests, since the commit that holds it is the evidence pin.
+- **Open.** Hampered walkers are still refused travel (QA-CORRECTIONS interpretation 1). A half-pace journey is the next correction.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche, P1, P2, P3 and E1 (see §4b–4o). Next in parallel: creature instantiation (100), and perk and ancestry check or derived modifiers (which reuse the P3 check-scope bridge).
-2. **Opposed magic** under R-M8-05: creature resistance, and spell-against-spell opposition (counterspell, dispel).
-3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
-4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.
-5. **Detection and knowledge senses** (about 15 S-PERSIST entries) recorded as typed active senses that cite observations.
-3. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
-4. **Detection and sensing** (S-PERSIST senses) and **anti-magic** (D05).
-5. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
+1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
+2. **Next correction:** the half-pace journey for hampered walkers.
+3. **M8E creatures (100):** instantiation and typed abilities.
+4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
+5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
+6. **Later:**
+   - persistent and recurring areas;
+   - object state (R-M8-03);
+   - detection senses;
+   - rituals;
+   - administering consumables to another creature;
+   - facility records (authoring by ChatGPT).
 
-## 6. Rulings that will be needed (raised early, continuing other work meanwhile)
+## 6. Rulings
 
-- **R-M8-06 · Anti-magic terms (ChatGPT's recommendation is in CHATGPT-QA-DISPOSITION.md; awaiting the player) that D05 and R-M8-05 leave open** (8 S-ANTIMAGIC entries stay staged until these are settled).
-  - *(a) Counterspell outcome.* Counterspell is a reaction (tier II, 20 m, "no universal guaranteed cancellation"). When it wins the contest against the live caster's INT + current + affinity, does the interrupted caster still pay the MP and lose the action?
-    - *Recommendation:* yes, both, which matches "one payment on miss".
-    - It needs a third-party reaction declared in the cast before any roll, which is the existing reaction model.
-  - *(b) Dispel tier reach.* Dispel (II) says "high-tier effects may need specialized methods"; Greater Dispel (IV) says "powerful ongoing magic". No numbers are authored.
-    - *Proposal:* Dispel reaches effects of tier ≤ III, Greater Dispel any tier. Neither reaches artifacts or permanent matter change.
-    - *Alternative:* both reach any tier, with −2 opposition per tier above the dispeller's spell tier.
-  - *(c) Pinned opposition basis.* R-M8-05 pins the originating INT + current + affinity at cast time, so later advancement does not strengthen unattended magic. That needs one new nullable column on `effect`, a schema 8 → 9 migration.
-    - *Engineering recommendation:* do it, and verify it on a fresh restore at the M8 checkpoint. Effects created before the change have no pinned basis and are refused rather than given invented stats.
-  - *(d) Retry limit.* "No unlimited attempts without meaningful change". *Proposal:* one dispel attempt per dispeller per effect until the DM records a changed circumstance.
-  - *Deferred, not a ruling:*
-    - Arcane Probe's opposed path: no effect can yet be intentionally concealed.
-    - Sanctified Threshold and Consecrated Bastion need boundary state (R-M8-03) and creature tags (M8E).
-    - Sever Malediction and Unbinding need curse, possession and binding state.
-
-- **R-M8-07 · Alchemy production terms** (P2 is mapped conservatively meanwhile; 75 formulas carry this facet).
-  - *(a) Mana.* Spec IX names no alchemy MP. The catalogue field is `production_mana_cost_draft`, which equals D10's binding table (2/4/7/11/16 for tiers I–V).
-    - *Question:* is it approved, and is it paid per unit, or once per batch as D10 pays a binding?
-    - *Implemented:* per unit, because the engine already charges alchemy that way and the spec requires full ingredient sets per unit.
-    - *Recommendation:* approve, per unit.
-  - *(b) Quality.* Spec IX gives consumable quality multipliers (crude 0.5 … masterwork 1.5) but no way to reach them. The engine adds no DC for an alchemy quality target, so a masterwork limit would make masterwork potions free.
-    - *Implemented:* standard only.
-    - *Recommendation:* apply crafting's quality DC offsets (−4/−2/0/+3/+6/+9) to alchemy, with exceptional and extraordinary success improving quality one step, as crafting does.
-  - *(c) "Qualified magical source"* (spec IX, "magic-dependent requires qualified source").
-    - *Implemented:* the brewer's own mana pays the draft MP, so the Kindled brewer is the source.
-    - *Open:* whether a mana crystal, a donor or a Kindled collaborator may supply it for an Unkindled alchemist, and whether the consumable's current requires a matching affinity.
-    - *Recommendation:* personal mana or an approved reservoir transfer (D10 already allows donor-funded reservoirs), with no affinity requirement.
-- **Authoring requests (no rule needed):**
-  - The workshop records for the eleven facilities: forge, woodshop, sewing_bench, leather_shop, jewel_bench, artifice_shop, bindery, glassworks, kiln, alchemy_bench and alchemy_lab.
-  - Pottery for Clay Jug: add the skill, or re-author the recipe under an existing one.
+- **R-M8-06 and R-M8-07, sight, Pottery and shield STR:** approved by the player on 2026-12-20 and recorded in DECISIONS.md. Their implementation status is in §4p and §5.
+- **Deferred, not rulings:**
+  - Arcane Probe's opposed path, since nothing can yet be intentionally concealed.
+  - Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
+  - Sever Malediction and Unbinding, which need curse, possession and binding state.
+- **Authoring requests:** the workshop records for the eleven facilities (ChatGPT has taken this on).
 
 - **R-M8-01 · Area exposure without geometry.**
   - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.

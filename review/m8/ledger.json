@@ -1857,7 +1857,8 @@
   "family_handler": "P3.effect",
   "tests": [
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
-   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking"
+   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking",
+   "test_m8_qa.py::QA.test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one"
   ],
   "blocked": {
    "administer to another creature": "P3-OTHER"
@@ -1880,7 +1881,8 @@
   "tests": [
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
    "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking",
-   "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed"
+   "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed",
+   "test_m8_qa.py::QA.test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one"
   ],
   "blocked": {
    "administer to another creature": "P3-OTHER"
@@ -1917,7 +1919,9 @@
   "family_handler": "P3.effect",
   "tests": [
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
-   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking"
+   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking",
+   "test_m8_qa.py::QA.test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one",
+   "test_m8_spells.py::CheckModifiers.test_spell_and_dose_enhancements_are_one_group"
   ],
   "blocked": {
    "ignore wind movement penalties": "B-WEATHER",
@@ -2111,7 +2115,9 @@
   "family_handler": "P3.effect",
   "tests": [
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
-   "test_m8_production.py::Consumables.test_quality_scales_only_the_declared_field"
+   "test_m8_production.py::Consumables.test_quality_scales_only_the_declared_field",
+   "test_m8_qa.py::QA.test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one",
+   "test_m8_spells.py::CheckModifiers.test_spell_and_dose_enhancements_are_one_group"
   ],
   "blocked": {
    "administer to another creature": "P3-OTHER"
@@ -5681,7 +5687,8 @@
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_weapon_properties",
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage"
   ]
  },
  {
@@ -15232,12 +15239,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15265,12 +15272,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15298,12 +15305,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15331,12 +15338,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15364,12 +15371,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15397,12 +15404,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15430,12 +15437,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15463,12 +15470,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15496,12 +15503,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15529,12 +15536,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15562,12 +15569,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15595,12 +15602,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15628,12 +15635,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
@@ -15663,12 +15670,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15696,12 +15703,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15729,12 +15736,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15762,12 +15769,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15795,12 +15802,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15828,12 +15835,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15861,12 +15868,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15894,12 +15901,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15927,12 +15934,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15960,12 +15967,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -15993,12 +16000,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16026,12 +16033,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16059,12 +16066,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16092,12 +16099,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16125,12 +16132,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16158,12 +16165,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16191,12 +16198,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16224,12 +16231,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16287,12 +16294,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16320,12 +16327,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16353,12 +16360,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16386,12 +16393,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16419,12 +16426,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16452,12 +16459,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16485,12 +16492,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16518,12 +16525,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16551,12 +16558,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16584,12 +16591,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
@@ -16618,12 +16625,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16651,12 +16658,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16684,12 +16691,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16762,12 +16769,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16795,12 +16802,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16828,12 +16835,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16861,12 +16868,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16894,12 +16901,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16927,12 +16934,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16960,12 +16967,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -16993,12 +17000,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17026,12 +17033,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17059,12 +17066,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17092,12 +17099,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17125,12 +17132,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17158,12 +17165,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17191,12 +17198,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17224,12 +17231,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17257,12 +17264,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17290,12 +17297,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17323,12 +17330,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17356,12 +17363,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17389,12 +17396,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17422,12 +17429,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17455,12 +17462,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 22,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 11,
    "tier": 4,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17488,12 +17495,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17521,12 +17528,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17554,12 +17561,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17587,12 +17594,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 10,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 2,
    "tier": 1,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17620,12 +17627,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 5,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 0,
    "tier": 0,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17653,12 +17660,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 18,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 7,
    "tier": 3,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17686,12 +17693,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 14,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 4,
    "tier": 2,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17719,12 +17726,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -17752,12 +17759,12 @@
    "type": "alchemy",
    "attribute": "INT",
    "base_dc": 26,
-   "quality_limit": "standard",
+   "quality_limit": "masterwork",
    "mp": 16,
    "tier": 5,
    "severe": "lose_inputs",
-   "exceptional": "target",
-   "extraordinary": "target"
+   "exceptional": "improve",
+   "extraordinary": "improve"
   },
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
@@ -21462,9 +21469,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cbf7f4a8e5c31f7b0f62be1f0144b6d8d4b55990b511178166b7e4ec17b28b78",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -30338,7 +30362,8 @@
   "covers": "self: movement +3 m for 10 min, not stacking; refined willing touched creature; mastered 1 h",
   "blocked": {},
   "tests": [
-   "test_m8_spells.py::CheckModifiers.test_wind_step_movement_does_not_stack"
+   "test_m8_spells.py::CheckModifiers.test_wind_step_movement_does_not_stack",
+   "test_m8_spells.py::CheckModifiers.test_spell_and_dose_enhancements_are_one_group"
   ]
  },
  {
@@ -32002,7 +32027,8 @@
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
    "test_m8_equipment.py::Equipment.test_concealable_weapon_gives_advantage_to_conceal_it",
-   "test_m8_qa.py::QA.test_qa004_the_held_weapon_decides_proficiency_and_delivery"
+   "test_m8_qa.py::QA.test_qa004_the_held_weapon_decides_proficiency_and_delivery",
+   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage"
   ]
  },
  {
@@ -32306,7 +32332,8 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
+   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
+   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage"
   ]
  },
  {
@@ -32762,6 +32789,7 @@
   "tests": [
    "test_m4.py::M4.test_authored_range_ammunition_and_armor_on_normal_attack",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
+   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage",
    "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks"
   ]
  },

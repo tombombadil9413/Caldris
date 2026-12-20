@@ -75,7 +75,15 @@ def on_due(db,event):
     db.execute("delete from effect where expiry=?",(event,))
 
 
+ENHANCEMENTS=("defense","resistance","ward:","stride:","resist:")
+
+
 def protection(db,target,channel):
+    # QA-007 and R-M8-07(d): an enhancement channel (one capability, scope and condition) is one identical group
+    # whatever its source (spell, dose or item): only the strongest active benefit counts, each source keeping its
+    # own expiry. Unlike mechanics stay in distinct channels; hostile conditions still group per source spell.
+    if channel in ENHANCEMENTS[:2] or channel.startswith(ENHANCEMENTS[2:]):
+        return db.execute("select coalesce(max(power),0) from effect where target=? and channel=?",(target,channel)).fetchone()[0]
     return db.execute("select coalesce(sum(strongest),0) from (select max(power) as strongest from effect where target=? and channel=? group by spell)",(target,channel)).fetchone()[0]
 
 
@@ -878,7 +886,10 @@ def physical(db,a,rolls,consume=True):
                 require(a["weapon"] is not None and "thrown" in weapon["properties"] and profile.get("effective_range_m"),"weapon is not authored as thrown")
                 require("distance_m" in a,"declare the throwing distance")
             ranged=skill=="Archery" or thrown
-            require(stat=="AGI" if ranged else stat=="STR" or (stat=="AGI" and ("finesse" in weapon["properties"] or a["weapon"] is None)),"invalid attack attribute")
+            # QA-006 (master VI): bows and crossbows use AGI with no attribute damage; a thrown melee weapon keeps
+            # its melee attribute choice (STR, or AGI with finesse) and its applicable melee damage.
+            archery=skill=="Archery"
+            require(stat=="AGI" if archery else stat=="STR" or (stat=="AGI" and ("finesse" in weapon["properties"] or a["weapon"] is None)),"invalid attack attribute")
             if profile.get("effective_range_m") and ranged:
                 require("distance_m" in a and a.get("effective_range_m",profile["effective_range_m"])==profile["effective_range_m"],"use authored weapon range")
             if profile.get("ammunition_id"):
@@ -966,7 +977,7 @@ def physical(db,a,rolls,consume=True):
             if not hit["hit"]:
                 save(db,target,other)
                 return {"hit":False,**({"reaction":guard} if guard else {})}
-            damage_bonus=0 if ranged else bonus
+            damage_bonus=0 if archery else bonus
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"]),dice["sides"],damage_bonus+intrinsic)

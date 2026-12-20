@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 import test_m4
 from engine import author, catalogue_integration as ci, catalogue_map as cm, characters as c, encounter, spells
-from engine import equipment as eq, kernel as k, quantities as q
+from engine import equipment as eq, kernel as k, professions, quantities as q
 
 ROOT = Path(__file__).resolve().parents[1]
 FACILITIES = ("forge", "woodshop", "sewing_bench", "leather_shop", "jewel_bench", "artifice_shop", "bindery", "glassworks", "kiln",
@@ -49,7 +49,7 @@ class Manufacturing(unittest.TestCase):
         return sum(q.amount(g) for g in c.load(self.db, who)["gear"] if g["entry"]["id"] == key)
 
     def test_every_pinned_recipe_produces_its_output(self):
-        self.assertEqual(len(cm.CRAFT), 149)
+        self.assertEqual(len(cm.CRAFT), 150)
         PINNED = (
             "recipe.armor.boiled_leather_cuirass", "recipe.armor.brigandine", "recipe.armor.chainmail", "recipe.armor.clothing",
             "recipe.armor.coat_of_plates", "recipe.armor.full_plate", "recipe.armor.gambeson", "recipe.armor.half_harness",
@@ -69,7 +69,7 @@ class Manufacturing(unittest.TestCase):
             "recipe.focus.stone_binding_tablet", "recipe.focus.sunwood_healing_staff", "recipe.focus.willow_precision_wand",
             "recipe.focus.yew_ritual_staff", "recipe.item.arrow", "recipe.item.backpack", "recipe.item.barrel",
             "recipe.item.bedroll", "recipe.item.belt_pouch", "recipe.item.blank_ledger", "recipe.item.blank_notebook",
-            "recipe.item.blanket", "recipe.item.bowstring", "recipe.item.canvas_sack", "recipe.item.clean_dressing_bundle",
+            "recipe.item.blanket", "recipe.item.bowstring", "recipe.item.canvas_sack", "recipe.item.clay_jug", "recipe.item.clean_dressing_bundle",
             "recipe.item.crossbow_bolt", "recipe.item.formal_robe", "recipe.item.fur_lined_coat", "recipe.item.glass_bottle",
             "recipe.item.glass_vial", "recipe.item.grappling_hook", "recipe.item.hand_crossbow_bolt",
             "recipe.item.hemp_rope_10_m", "recipe.item.hemp_rope_30_m", "recipe.item.hooded_mantle", "recipe.item.leather_belt",
@@ -94,7 +94,7 @@ class Manufacturing(unittest.TestCase):
             "recipe.weapon.spear", "recipe.weapon.throwing_knife", "recipe.weapon.trident", "recipe.weapon.warhammer",
         )
         self.assertEqual(set(PINNED), set(cm.CRAFT))
-        self.assertNotIn("recipe.item.clay_jug", cm.CRAFT)              # Pottery is not a registered skill
+        self.assertIn("Pottery", c.SKILLS)                               # player-approved trade skill (Clay Jug)
         for n, key in enumerate(PINNED):
             with self.subTest(recipe=key):
                 who = f"smith{n}"
@@ -116,7 +116,7 @@ class Manufacturing(unittest.TestCase):
 
     def test_changed_source_row_and_unmapped_recipe_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
-            self.tx("learn_recipe", source="Synthetic instruction", recipe={"id": "recipe.item.clay_jug", "version": 1})
+            self.tx("learn_recipe", source="Synthetic instruction", recipe={"id": "alchemy.scroll_light", "version": 1})
         data = k.lookup(self.db, "recipe.weapon.dagger")["data"]
         tampered = dict(data, catalogue_source=data["catalogue_source"].replace('"base_dc":15', '"base_dc":5'))
         with self.assertRaisesRegex(ValueError, "needs production mapping review"):
@@ -192,14 +192,16 @@ class Alchemy(Manufacturing):
                 self.tx("work_project", actor=who, project="p", seconds=p["work_minutes"] * 60)
                 # INT 1 + rank 3 = +4: DC 26 succeeds only through the natural-20 degree shift.
                 done = self.tx("finish_project", actor=who, project="p", faces=[20 if p["base_dc"] > 23 else 19])
-                self.assertEqual((done["status"], done["quality"]), ("complete", "standard"))  # standard only until R-M8-07
+                # R-M8-07(b): an exceptional or extraordinary result improves one grade above the standard target.
+                improved = done["last_degree"] in ("exceptional success", "extraordinary success")
+                self.assertEqual((done["status"], done["quality"]), ("complete", "fine" if improved else "standard"))
                 self.assertEqual(self.held(who, src["id"]), q.SCALE)
                 for line in data["inputs"]:
                     self.assertEqual(before[line["entry"]["id"]] - self.held(who, line["entry"]["id"]), q.amount(line))
 
     def test_batch_time_mana_and_qualified_source(self):
         # alchemy.restorative: three units take 15 min x (1 + 0.6 + 0.6) rounded up to whole minutes, three full ingredient
-        # sets and three times the per-unit draft MP; an exceptional result cannot exceed standard quality.
+        # sets and three times the per-unit draft MP; an extraordinary result improves exactly one grade.
         self.brewer("b")
         key = "alchemy.restorative"
         data = k.lookup(self.db, key)["data"]
@@ -209,7 +211,17 @@ class Alchemy(Manufacturing):
         self.assertEqual(started["spent_mp"], 3 * p["production_mana_cost_draft"])
         self.tx("work_project", actor="b", project="p", seconds=started["required_seconds"])
         done = self.tx("finish_project", actor="b", project="p", faces=[20])
-        self.assertEqual(done["quality"], "standard")
+        self.assertEqual((done["last_degree"], done["quality"]), ("extraordinary success", "fine"))
+        # R-M8-07(b): a masterwork target raises the recipe DC by the shared QUALITY_DC step (+9).
+        self.brewer("m")
+        clot = {"id": "alchemy.field_clot", "version": 1}
+        self.tx("learn_recipe", actor="m", source="Synthetic instruction", recipe=clot)
+        self.stock("m", clot)
+        mw = self.tx("start_project", actor="m", project="mw", recipe=clot,
+                     station="fixture.workshop.alchemy_bench", quality="masterwork", batch=1)
+        self.tx("work_project", actor="m", project="mw", seconds=mw["required_seconds"])
+        near = self.tx("finish_project", actor="m", project="mw", faces=[10])
+        self.assertEqual(near["rolls"][0]["dc"], professions.recipe(self.db, clot)["production"]["base_dc"] + 9)
         # Unkindled: a mana-free formula is open to them; a magic-dependent one has no qualified source and is refused.
         self.brewer("u", "Unkindled")
         _, _, free = self.brew("u", "alchemy.field_clot")
@@ -217,6 +229,26 @@ class Alchemy(Manufacturing):
         self.brewer("u3", "Unkindled")
         with self.assertRaisesRegex(ValueError, "insufficient personal mana"):
             self.brew("u3", key)
+        # R-M8-07(c): a Kindled donor charges an approved reservoir and hands it over; the Unkindled brewer may then
+        # fund the magical bill from it, with an explicit limit. A shortfall is never taken from vitality.
+        f = k.lookup(self.db, "fixture.focus")
+        f["version"] = 2
+        f["data"].update(reservoir_mp=10, charge_seconds_per_mp=60)
+        author.author_import(self.db, [f])
+        donor = c.load(self.db, "b")
+        donor["gear"].append(dict(entry={"id": "fixture.focus", "version": 2}, lot="amber", count=1))
+        donor["carried_g"] = eq.mass(self.db, donor)
+        encounter.save(self.db, "b", donor)
+        self.tx("rest", actor="b", public=None, seconds=28800, safe=True)
+        self.tx("charge_reservoir", actor="b", focus={"id": "fixture.focus", "version": 2}, lot="amber", amount=3, seconds=180)
+        self.tx("transfer_item", actor="b", lot="amber", new_lot="gift", count=1, target="u3")
+        recipe = {"id": key, "version": 1}
+        with self.assertRaisesRegex(ValueError, "insufficient personal mana"):     # limit 1 leaves 1 MP unfunded
+            self.tx("start_project", actor="u3", project="p", recipe=recipe, station="fixture.workshop.alchemy_bench",
+                    quality="standard", batch=1, reservoirs=[{"focus": "gift", "limit": 1}])
+        paid = self.tx("start_project", actor="u3", project="p", recipe=recipe, station="fixture.workshop.alchemy_bench",
+                       quality="standard", batch=1, reservoirs=[{"focus": "gift", "limit": 2}])
+        self.assertEqual((paid["spent_mp"], c.load(self.db, "u3")["charges"]), (2, {"gift": 1}))
 
     def test_unpinned_and_changed_formulas_fail_closed(self):
         self.make("s")
@@ -333,8 +365,8 @@ class Consumables(Manufacturing):
         self.give("pc", "consumable.stone_skin", "skin")
         self.use("pc", "consumable.stone_guard", lot="guard")
         self.assertEqual(encounter.protection(self.db, "pc", "ward:physical"), 2)
-        self.use("pc", "consumable.stone_skin", lot="skin")                       # replaces: identical enhancements
-        self.assertEqual(encounter.protection(self.db, "pc", "ward:physical"), 1)
+        self.use("pc", "consumable.stone_skin", lot="skin")                       # QA-007: weaker dose, stronger kept
+        self.assertEqual(encounter.protection(self.db, "pc", "ward:physical"), 2)
         self.give("pc", "consumable.storm_dash", "dash")
         self.use("pc", "consumable.storm_dash", lot="dash")
         self.assertEqual(encounter.protection(self.db, "pc", "stride:ordinary"), 5)

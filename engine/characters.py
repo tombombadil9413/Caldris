@@ -13,7 +13,7 @@ SKILLS = (
     "Swimming", "Medicine", "Investigation", "Lore", "Spellcraft", "Alchemy", "Enchanting",
     "Smithing", "Artifice", "Meditation", "Concentration", "Spiritual Attunement",
     "Persuasion", "Deception", "Intimidation", "Performance", "Commerce", "Leadership",
-    "Armor Handling", "Woodworking", "Tailoring", "Cooking", "Jewelcraft",
+    "Armor Handling", "Woodworking", "Tailoring", "Cooking", "Jewelcraft", "Pottery",
 )
 PROFILE = ("name", "age", "gender", "appearance", "culture", "upbringing", "status",
            "background", "education", "occupation", "history", "ambitions", "circumstances")

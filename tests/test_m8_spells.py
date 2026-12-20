@@ -4,7 +4,7 @@ import json
 import unittest
 
 import test_m3
-from test_m3 import HARM, Faces, fixture_records
+from test_m3 import HARM, ROOT, Faces, fixture_records
 from engine import author, catalogue_map as cm, characters as c, kernel as k, spells
 
 
@@ -579,6 +579,27 @@ class CheckModifiers(M3):
         with self.assertRaises(ValueError):
             self.op(dict(op="move", actor="ws", meters=14, public=True))
         self.assertEqual(self.op(dict(op="move", actor="ws", meters=13, public=True))["moved_m"], 13)
+
+    def test_spell_and_dose_enhancements_are_one_group(self):
+        # R-M8-07(d): a stride spell and a stride dose are identical enhancements: only the strongest counts, each
+        # keeping its own expiry; a weaker dose neither adds to nor shortens the spell.
+        import test_m8_production as pr
+        from engine import catalogue_integration as ci, encounter as e, equipment as eq
+        eq.import_equipment(self.db, ROOT / "review/Caldris-Equipment-Materials-v0.1.zip")
+        ci.import_production(self.db, ROOT / "review/Caldris-Final-Catalogue-Additions-v0.1.zip")
+        step = ref("storm.wind_step")
+        self.learn("ws", [step])
+        self.put("ws", step)                                                    # +3 m, 600 s
+        for key, lot in (("consumable.windstride", "wind"), ("consumable.storm_dash", "dash")):
+            pr.Consumables.give(self, "ws", key, lot)
+        use = lambda lot: self.op(dict(op="use_item", actor="ws", lot=lot, public=True, safe=True))
+        use("wind")                                                             # +2 m: weaker, no sum
+        self.assertEqual(e.protection(self.db, "ws", "stride:ordinary"), 3)
+        use("dash")                                                             # +5 m for 60 s: strongest
+        self.assertEqual(e.protection(self.db, "ws", "stride:ordinary"), 5)
+        rev = k.state(self.db)["revision"]
+        k.transact(self.db, dict(id="tick", expected_revision=rev, actions=[dict(op="advance", seconds=60)]), Faces([]), dm=True)
+        self.assertEqual(e.protection(self.db, "ws", "stride:ordinary"), 3)    # the spell resumes, not extended
 
 
 class AttackConditions(M3):

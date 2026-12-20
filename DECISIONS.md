@@ -160,3 +160,36 @@ On 2026-12-20 the player ruled on the five questions raised in [the M8 status](r
 - **Spell-versus-spell opposition** (counterspell, dispel). The challenger's INT, current proficiency and affinity are contested against the originating magic's pinned terms, not the victim's SPI.
 - Ties favor the defender or the existing state. Natural faces shift degree only (D01).
 - **Escaping a spell restraint.** Each genuine attempt costs an action. The escaper rolls STR + Athletics, or AGI + Acrobatics where slipping out is feasible, against the caster's terms. The alternative is to destroy the restraint against its authored HP.
+
+## M8 · player rulings R-M8-06, R-M8-07, sight, Pottery and shield STR
+
+**Player approval, 2026-12-20.** The player approved these as recommended and recorded them as binding:
+- **R-M8-06 (a)–(d) and the sight interpretation.** Text: [review/m8/CHATGPT-QA-DISPOSITION.md](review/m8/CHATGPT-QA-DISPOSITION.md), commit 37ba829, sha256 `7c78d32307da5e4f6573efb32443bd7d4395a7384bf0aecb159c9f73598dc9aa`.
+- **R-M8-07 (a)–(d).** Text: [review/m8/CHATGPT-P3-DISPOSITION.md](review/m8/CHATGPT-P3-DISPOSITION.md), commit b6a6569, sha256 `d0acf9c354faadc3765e0ae715efd364c6838edfdfb9706a5ebb0a92c5faba64`.
+- **Pottery as a trade skill.**
+- **Shields use the existing insufficient-STR armor penalties.**
+
+As with R-M8-01 to 05, the approved text governs and these summaries do not replace it. An explicit authored term in a source entry still overrides a default.
+
+**R-M8-06 · Anti-magic.**
+- **(a) Counterspell.** An interrupted legal cast still spends its quoted MP and its action. The counterspeller spends their reaction and MP whether they win or lose. Both sides, awareness, range, timing and payment are validated before RNG. A winning counter removes the interrupted spell's effect and any hit or target rolls. Neither side is refunded, and no extra routine casting check is made.
+- **(b) Dispel tier reach.** Dispel (II) can reach Tier 0–III. Greater Dispel (IV) can reach through Tier V. Neither cancels artifacts, permanent physical changes, or specifically protected or specialized magic. Counterspell gains no tier cap.
+- **(c) Pinned opposition basis.** Persistent effects record their original opposition basis. Schema 9 or a versioned side table is acceptable once fail-closed compatibility is proven. A live counterspell uses live terms. Later advancement does not strengthen earlier effects. A legacy effect without a recorded basis is never reconstructed from current stats. The schema change is not itself a rules approval.
+- **(d) One attempt per dispeller.** Each dispeller gets one attempt per effect instance until the DM records a genuine change of circumstances. A failed attempt still consumes its costs. A new ID, waiting, or relabelling does not reset the entitlement.
+
+**Sight.**
+- Being unable to see gives disadvantage only on sight-dependent attacks that are otherwise feasible.
+- With no means to locate a target, no attack on it is possible until one becomes feasible.
+- A check that requires sight alone cannot succeed; alternative senses apply where established.
+- Nonvisual actions get no blanket disadvantage.
+- An explicit source wording, such as mastered Nightmare Prison, controls.
+
+**R-M8-07 · Alchemy and stacking.**
+- **(a) Magical cost.** Alchemy uses the authored draft MP per produced unit (tiers I–V: 2/4/7/11/16) where the recipe requires magic, and zero otherwise. The full batch bill for ingredients and energy is quoted and debited atomically. The batch time discount does not discount ingredients or energy.
+- **(b) Quality.** Alchemy uses crafting's target-quality DC offsets (−4/−2/0/+3/+6/+9). An exceptional or extraordinary result may raise the quality one grade within the caps. High rank gives no automatic improvement.
+- **(c) Funding.** Required energy may come from the brewer's personal MP or from a permitted precharged reservoir, with explicit ownership, access and limit. A Kindled donor charges a reservoir under the D10 transfer rules. An Unkindled alchemist may brew magical recipes only when such a source actually supplies the energy. Vitality is never substituted, and no energy comes from ambient mana or unmapped crystals. Direct collaborator funding stays unimplemented.
+- **(d) Cross-source stacking.** Identical enhancements of the same capability, scope and condition form one group, whether they come from a spell, a dose or an item. Only the strongest counts, and each keeps its own lifetime. Unlike mechanics coexist. A suppressed energized binding keeps its load.
+
+**Pottery** joins the trade skill registry under master IX's extensible trade list. Clay Jug keeps its authored trade.
+
+**Shield minimum STR.** VIII.3's insufficient-STR consequences (disadvantage on physically demanding actions, half movement) apply to a held shield below its minimum, as to armor. This confirms the reading in [the M8 status](review/m8/STATUS.md) §4o.

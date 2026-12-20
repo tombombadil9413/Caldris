@@ -146,7 +146,12 @@ def main(out):
     authored = [e for e in ledger if e["origin"] == "authored"]
     summary = dict(
         checkpoint=dict(file=CHECKPOINT.name, sha256=restored["sha256"], runtime=restored["runtime"]),
-        commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+        # The summary is committed in the commit it describes, so HEAD here is that commit's parent. The evidence pin
+        # is the commit that contains this file; the digests below identify the inputs that produced it.
+        parent_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+        evidence="the commit that contains this summary",
+        inputs={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sorted([*(ROOT / "engine").glob("*.py"), *(ROOT / "tests").glob("test_*.py")])},
         map_version=catalogue_map.MAP_VERSION, sources=sources,
         records=len(ledger), identities=len({(e["id"]) for e in ledger}),
         authored_records=len(authored), authored_identities=len({e["id"] for e in authored}),
