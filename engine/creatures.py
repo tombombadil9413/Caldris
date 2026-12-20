@@ -20,7 +20,7 @@ from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer,
 
 PHYSICAL = ("bludgeoning", "piercing", "slashing")
 DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest"}
-MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE"}
+MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC"}
 BLOCKED = {
     "C-MAGIC": "innate magical attack or effect: needs a typed creature ability program (C2)",
     "C-MOVE": "movement mode or medium (flight, swim, climb, burrow, passage): no scene geometry",
@@ -45,6 +45,7 @@ BLOCKED = {
     "C-LOCATION": "location-dependent protection on a called strike: DM context",
     "C-STATE": "trait depending on a state the engine does not record (incorporeal)",
     "C-DM": "adjudicated environmental vulnerability",
+    "AUTH-CONFLICT": "the authored attack block contradicts its own prose: needs an authoring revision",
 }
 
 
@@ -90,10 +91,10 @@ PROGRAMS = {
     "giant_elk": ("C-REACH C-CHECK", {}),
     "shade_fox": ("C-CONCEAL*3", {}),
     "lantern_moth": ("C-OBJECT*3", {}),
-    "ember_hound": ("TRAIT C-MAGIC*2", T(("fire", "resistant"))),
+    "ember_hound": ("TRAIT MAGIC*2", T(("fire", "resistant"))),
     "rime_wolf": ("TRAIT C-RIDER", T(("cold", "resistant"))),
     "ironback_boar": ("C-DEFEND", {}),
-    "thunderhawk": ("C-MOVE C-MAGIC", {}),
+    "thunderhawk": ("C-MOVE MAGIC", {}),
     "vinecat": ("C-RESTRAIN", {}),
     "prism_gecko": ("C-TELEPORT*2", {}),
     "mist_stag": ("C-CONCEAL*2", {}),
@@ -112,30 +113,30 @@ PROGRAMS = {
     "armored_skeleton": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
     "zombie": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
     "ghoul": ("C-RIDER*2", {}),
-    "wight": ("TRAIT C-MAGIC", T(POISON, **PD)),
+    "wight": ("TRAIT MAGIC", T(POISON, **PD)),
     "wraith": ("LIFE C-MOVE TRAIT C-MOVE", T(mundane=PHYSICAL)),
     "revenant": ("LIFE TRAIT C-CHECK C-REGEN", T(POISON, **PD)),
     "bone_colossus": ("TRAIT TRAIT NOTE", T(POISON, ("bludgeoning", "vulnerable"), **PD)),
     "drowned_dead": ("C-MOVE LIFE C-GRAPPLE", T(no_bleeding=True, no_breathing=True)),
-    "crypt_oracle": ("LIFE C-MAGIC", {}),
+    "crypt_oracle": ("LIFE MAGIC", {}),
     "clay_servant": ("TRAIT TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_breathing=True, **PD)),
     "bronze_guard": ("LIFE LIFE C-DEFEND", T(no_bleeding=True)),
     "stone_golem": ("LIFE TRAIT C-CHECK", T(POISON, **PD)),
     "iron_golem": ("LIFE TRAIT TRAIT TRAIT", T(POISON, ("slashing", "resistant"), ("lightning", "vulnerable"), **PD)),
     "wood_sentinel": ("LIFE TRAIT NOTE", T(("fire", "vulnerable"))),
     "clockwork_hound": ("LIFE C-SENSE TRAIT", T(("lightning", "vulnerable"))),
-    "crystal_sentinel": ("LIFE TRAIT C-MAGIC", T(("bludgeoning", "vulnerable"))),
+    "crystal_sentinel": ("LIFE TRAIT MAGIC", T(("bludgeoning", "vulnerable"))),
     "paper_familiar": ("LIFE C-MOVE TRAIT NOTE", T(("fire", "vulnerable"), partial={"water damage": "C-DM"})),
     "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
     "weaver_automaton": ("LIFE C-CHECK C-GRAPPLE", {}),
-    "shade_elemental": ("C-MAGIC*3 C-STATE", {}),
-    "radiant_elemental": ("LIFE C-MAGIC C-HEAL", {}),
-    "flame_elemental": ("LIFE TRAIT C-MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
-    "frost_elemental": ("LIFE TRAIT C-MOVE C-MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
+    "shade_elemental": ("MAGIC*3 C-STATE", {}),
+    "radiant_elemental": ("LIFE MAGIC C-HEAL", {}),
+    "flame_elemental": ("LIFE TRAIT MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
+    "frost_elemental": ("LIFE TRAIT C-MOVE MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
     "stone_elemental": ("LIFE TRAIT C-MOVE*2", T(POISON, **PD)),
-    "storm_elemental": ("LIFE C-MOVE TRAIT C-MAGIC", T(("lightning", "immune"))),
+    "storm_elemental": ("LIFE C-MOVE TRAIT MAGIC", T(("lightning", "immune"))),
     "verdant_elemental": ("LIFE TRAIT C-RESTRAIN", T(("fire", "vulnerable"))),
-    "arcane_elemental": ("LIFE C-MAGIC C-TELEPORT*2", {}),
+    "arcane_elemental": ("LIFE MAGIC C-TELEPORT*2", {}),
     "cave_troll": ("C-REGEN*2", {}),
     "marsh_hydra": ("C-MULTI*2", {}),
     "basilisk": ("C-RESTRAIN*2", {}),
@@ -155,10 +156,57 @@ PROGRAMS = {
     "phoenix": ("C-MOVE TRAIT C-HEAL*2", T(("fire", "resistant"))),
     "world_turtle": ("C-MOVE C-LOCATION*3", {}),
     "mirror_sphinx": ("C-MOVE C-CONCEAL*2", {}),
-    "astral_colossus": ("LIFE C-MAGIC C-TELEPORT", {}),
+    "astral_colossus": ("LIFE MAGIC C-TELEPORT", {}),
     "abyssal_leviathan": ("C-MOVE C-AREA", {}),
     "night_court_stag": ("C-CONCEAL*2 C-CHECK", {}),
 }
+# Batch C2 · innate magical abilities. "natural" derives every term from the row's own attack block (resolution
+# magical_attack), which matches the prose for these six; the others transcribe a fully specified prose ability.
+# Attack abilities roll INT + the authored current rank against magical resistance: the rows state that formula
+# explicitly, so no affinity bonus is added (an authored term governs the R-M8-05 default).
+NATURAL = ("shade_elemental", "radiant_elemental", "flame_elemental", "frost_elemental", "storm_elemental", "arcane_elemental")
+# The attack block names a bite or talon (1d8 piercing, reach 2 m) but resolves it with the prose ability's
+# magical terms; neither reading is safe, so the natural attack stays blocked pending an authoring revision.
+CONFLICTED = ("ember_hound", "thunderhawk")
+
+
+def _bolt(current, rank, range_m, count, sides, kind, mp):
+    return dict(form="attack", current=current, rank=rank, range_m=range_m, dice=(count, sides), type=kind, spi=True,
+                mp=mp, rider=None)
+
+
+ABILITIES = {
+    "ember_hound": {"flame": _bolt("Flame", 3, 10, 2, 6, "fire", 4)},
+    "thunderhawk": {"lightning": _bolt("Storm", 3, 15, 2, 6, "lightning", 4)},
+    "crypt_oracle": {"force": _bolt("Arcane", 4, 15, 3, 6, "force", 7)},
+    "crystal_sentinel": {"force": _bolt("Arcane", 4, 10, 2, 6, "force", 4)},
+    "astral_colossus": {"force_blast": _bolt("Arcane", 5, 15, 5, 6, "force", 11)},
+    # "SPI resistance DC16 or disadvantage next attack": the existing dread condition, resisted with SPI and the
+    # resistance skill R-M8-05 names for magic resisted by a creature.
+    "wight": {"fear": dict(form="resisted", current="Umbra", range_m=10, dc=16, attribute="SPI",
+                           skill="Spiritual Attunement", mp=4, rider="dread", visible=True)},
+}
+RIDER_SECONDS = 12   # "next attack"/"next action" has no stated window: through the target's next turn in any order
+
+
+def abilities_of(key, src):
+    out = {name: dict(spec) for name, spec in ABILITIES.get(key, {}).items()}
+    if key in NATURAL:
+        a = src["attack"]
+        require(a["resolution"] == "magical_attack" and a["attribute"] == "INT" and a["skill"].startswith("current:")
+                and a["damage_attribute"] in ("SPI", None), "unmapped natural magical attack")
+        count, sides = integer(a["dice_count"], 0), integer(a["dice_sides"], 0)
+        require((count == 0) == (sides == 0) == (a["type"] == "none") == (a["damage_attribute"] is None),
+                "inconsistent natural attack damage")
+        out["natural"] = dict(form="attack", current=a["skill"][8:], rank=integer(a["skill_rank"], 1, 6),
+                              range_m=integer(a["reach_or_range_m"], 1), dice=(count, sides), type=a["type"],
+                              spi=a["damage_attribute"] == "SPI", mp=integer(a["mp_cost"], 0),
+                              rider="hindered" if key == "shade_elemental" else None)
+    for spec in out.values():
+        require(spec["current"] in CURRENTS, "invalid ability current")
+    return out
+
+
 EXTRAS = ("traits", "immune_conditions", "type_dr", "mundane", "no_bleeding", "no_breathing", "ranks", "partial")
 TRAITS = ("immune", "resistant", "vulnerable")
 
@@ -210,12 +258,14 @@ def program(ref, src):
             blocked["; ".join(text[i:i + n])] = code
         i += n
     blocked.update(extra.get("partial", {}))
-    if attack["resolution"] != "physical_attack":
-        blocked["natural attack: " + attack["name"]] = "C-MAGIC"
+    if key in CONFLICTED:
+        blocked["natural attack: " + attack["name"]] = "AUTH-CONFLICT"
+    else:
+        require(attack["resolution"] == "physical_attack" or key in NATURAL, "unmapped natural attack")
     named = sorted({x for x in CURRENTS if x in src["special_abilities_text"].replace(":", " ").split()}
                    | ({attack["skill"][8:]} if attack["skill"].startswith("current:") else set()))
     hp_override = src["resources"]["hp_override"]
-    return dict(ranks=ranks, blocked=blocked, attack=attack, living=src["living"] is True,
+    return dict(ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
                 affinities=named if src["resources"]["mp_max"] else [],
                 traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
                 mundane=tuple(extra.get("mundane", ())), immune_conditions=tuple(extra.get("immune_conditions", ())),
@@ -291,7 +341,7 @@ def natural_attack(db, actor, skill, stat):
     """The authored natural attack, used whenever a creature attacks without a weapon."""
     prog = terms(db, actor)
     attack = prog["attack"]
-    require(attack["resolution"] == "physical_attack", "creature attack needs its typed ability program (C2)")
+    require(attack["resolution"] == "physical_attack", "use creature_ability for this creature's attack")
     require(skill == attack["skill"] and stat == attack["attribute"] == attack["damage_attribute"], "use the authored natural attack")
     return {"damage": {"count": integer(attack["dice_count"], 1), "sides": integer(attack["dice_sides"], 2)},
             "properties": [], "damage_type": attack["type"], "reach_m": integer(attack["reach_or_range_m"], 1)}
@@ -324,6 +374,71 @@ def protect(db, actor, raw, terms_, supernatural):
 def movement(db, actor):
     prog = terms(db, actor)
     return prog["movement_m"] if prog else 10
+
+
+def ability(db, a, rolls):
+    """C2: one innate magical ability as an action, paid from the creature's own mana (never vitality)."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"),
+           ("harm", "target_reaction", "sight_dependent", "visible"))
+    label(a["reason"], 2000)
+    ident, target = a["actor"], a["target"]
+    require(ident != target, "an innate attack targets another creature")
+    beast, other = c.load(db, ident), c.load(db, target)
+    e.living(beast, True); e.living(other)
+    prog = terms(db, beast)
+    require(prog, "only a creature uses innate abilities")
+    spec = prog["abilities"].get(a["ability"])
+    require(spec, "unmapped creature ability")
+    require(integer(a["distance_m"], 0) <= spec["range_m"], "beyond ability range")
+    if spec.get("visible"):
+        require(a.get("visible") is True and not db.execute(
+            "select 1 from condition_instance where target=? and kind='unseeing'", (ident,)).fetchone(), "target must be visible")
+    damaging = spec["form"] == "attack" and spec["dice"][0] > 0
+    require(("harm" in a) == damaging, "declare harm terms exactly for a damaging ability")
+    if damaging: e.harm_terms(a["harm"])
+    require(beast["resources"]["mp"] is not None and beast["resources"]["mp"] >= spec["mp"], "insufficient creature mana")
+    e.consume_turn(db, ident)
+    payment = e.pay(db, ident, beast, spec["mp"], False, ())
+    beast["rest_until"] = None
+    stat = c.derived(db, beast)["effective"]
+    result = {"ability": a["ability"], "payment": payment}
+    guard = None
+    if "target_reaction" in a:
+        require(damaging, "no incoming damage to react to")
+        triggers = {"supernatural_damage", "damage"} | ({"sight_attack"} if a.get("sight_dependent") is True else set())
+        guard = e.reaction_spell(db, a["target_reaction"], target, other, triggers, {spec["type"]}, rolls, ident)
+        result["reaction"] = guard
+    if spec["form"] == "attack":
+        dc = c.derived(db, other)["magical_resistance"] + e.protection(db, target, "resistance") + (guard or {}).get("defense", 0)
+        pain, dreaded = e.afflictions(db, ident)
+        dis = dreaded or bool((guard or {}).get("disadvantage")) or e.impaired(db, ident, a.get("sight_dependent") is True)
+        if a.get("sight_dependent") is True and not dis: dis = e.sight_guard(db, target, other)
+        roll = rolls.check("Creature magical attack", "INT", stat["INT"], spec["rank"], -pain, dc, "attack", dis=dis)
+        landed, crit = roll["hit"], roll["double_base_dice"]
+    else:
+        test = rolls.check("Resist " + a["ability"], spec["attribute"], c.derived(db, other)["effective"][spec["attribute"]],
+                           e.rank(other, spec["skill"]), 0, spec["dc"])
+        landed, crit = not test["met_dc"], False
+    e.save(db, ident, beast)
+    result["applied"] = landed
+    if landed and other.get("life", "alive") != "dead":
+        other = c.load(db, target)
+        if damaging:
+            count, sides = spec["dice"]
+            raw = max(0, rolls.dice("Ability damage", count * (1 + crit), sides, stat["SPI"] if spec["spi"] else 0))
+            pools = [guard["pool"]] if guard and "pool" in guard else []
+            result["damage"] = e.damage(db, target, other, raw, spec["type"], a["harm"], rolls, pools=pools, supernatural=True)
+            if pools: guard["absorbed"] = pools[0].get("absorbed", 0)
+        if spec["rider"] and other.get("life", "alive") == "alive":
+            key = __import__("uuid").uuid4().hex
+            db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
+                       (key, k.state(db)["seconds"] + RIDER_SECONDS, "Private effect expires"))
+            db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)", (key, ident, target, beast["creature"]["entry"]["id"],
+                       beast["creature"]["entry"]["version"], "condition:" + spec["rider"], 1, 0, key))
+            result["condition"] = spec["rider"]
+        e.save(db, target, other)
+    return result
 
 
 def dispatch(db, a, rolls):

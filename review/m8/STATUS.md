@@ -538,11 +538,52 @@ The 8 magical natural attacks are blocked separately (C-MAGIC).
 
 **Regression:** 328 tests, exit 0, on Python 3.12.3 and 3.13.18. The ledger shows creatures 100 tested at C1 scope. The stale R-M8-07 blocker on alchemy recipes was removed.
 
+## 4r. Batch C2 · innate magical attacks
+
+**New operation `creature_ability`** (actor, target, ability, distance, reason; harm only for damaging abilities; optional `target_reaction`, `sight_dependent` and `visible`). It is an ordinary action:
+- It consumes the creature's turn action in battle.
+- It pays the authored MP from the creature's own mana, with no vitality substitution, and a miss still pays.
+- The authored range is a hard limit.
+- Presence is checked like any targeted action.
+
+**Attack abilities.**
+- The roll is d20 + INT + the authored current rank against magical resistance plus resistance protection.
+- The rows state this formula explicitly, so no affinity bonus is added. This is my reading: the authored term overrides the R-M8-05 default.
+- A natural 20 doubles the dice.
+- Dread, pain and sight holds on the attacker apply.
+- The target may react, and Radiant Ward covers creature abilities (R-M8-04).
+- Damage is dice plus SPI, through the shared `damage()` as supernatural, so the target's traits and DR apply.
+
+**Mapped** (all 15 C-MAGIC clauses, plus 6 natural attacks):
+
+| Creature | Ability | Terms |
+|---|---|---|
+| Ember hound | flame | 10 m, Flame 3, 2d6+SPI fire, 4 MP |
+| Thunderhawk | lightning | 15 m, Storm 3, 2d6+SPI lightning, 4 MP |
+| Crypt oracle | force | 15 m, Arcane 4, 3d6+SPI, 7 MP |
+| Crystal sentinel | force | 10 m, Arcane 4, 2d6+SPI, 4 MP; the prose omits the type, and I read "force attack" as force |
+| Astral colossus | force blast | 15 m, Arcane 5, 5d6+SPI, 11 MP; read as a single-target attack, because it rolls against one resistance |
+| Wight | fear | 10 m, visible target, SPI + Spiritual Attunement against DC 16; on a failure, dread (disadvantage on the next attack) |
+| Six elementals (shade, radiant, flame, frost, storm, arcane) | natural | every term derived from the row's own consistent attack block |
+
+- **Shade lash:** it deals no damage. On a hit it applies `hindered`, a new condition spent by the target's next attack, spell attack or check.
+- **Rider window:** "next attack" and "next action" state no time limit. Both riders carry a 12 s backstop, which covers the target's next turn whichever order the combatants act in.
+
+**Authoring conflict (AUTH-CONFLICT).** The ember hound's and thunderhawk's attack blocks name a bite or talon (1d8 piercing, reach 2 m) but give it the prose ability's magical terms (INT + current rank 3, SPI damage, 4 MP). I did not choose between the two readings. Those two creatures have their ranged abilities but no natural attack until the row is revised.
+
+**Tests:** 4 in `tests/test_m8_creatures.py::Magic`.
+- Each of the 10 damaging abilities: the authored terms, the range limit, a hit at the lowest face that meets resistance, exact MP and exact damage.
+- Crit doubling, a paid miss, insufficient mana, a weapon attack refused, and a non-creature refused.
+- Radiant Ward absorbing a creature ability.
+- Wight fear, resisted and taking hold, then spent by the next attack. Shade lash spent by the next check. Export and restore.
+
+**Regression:** 332 tests, exit 0, on Python 3.12.3 and 3.13.18.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
-3. **M8E creatures:** C1 sheets are done (§4q). Next: C2 innate magical attacks (15 clauses, plus 8 natural attacks), then C3 riders, grapples, restraints, defenses and checks.
+3. **M8E creatures:** C1 sheets are done (§4q). C2 innate magic is done (§4r). Next: C3 riders, grapples, restraints, defenses and checks.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**
@@ -575,6 +616,10 @@ The 8 magical natural attacks are blocked separately (C-MAGIC).
     - *Recommendation:* add a declared `mode` (ground, flight, swim, climb, burrow) to battle movement, validated against the row.
   - *(e) Shade elemental.* "Physical resistance while incorporeal" depends on a state the engine does not record. It is blocked (C-STATE).
     - *Question:* is it always incorporeal?
+  - *(f) Creature ability terms (C2).*
+    - *Implemented:* no affinity bonus on an authored "INT+current rank" formula. A 12 s window for "next attack" and "next action" riders. The astral colossus's "force blast" as a single-target attack.
+    - *Recommendation:* confirm all three.
+- **Authoring request (AUTH-CONFLICT):** revise the ember hound's and thunderhawk's attack blocks so that each states either a physical bite or talon (STR, Unarmed, no MP) or the magical attack. Today the block mixes both.
 
 - **R-M8-01 · Area exposure without geometry.**
   - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.

@@ -5,7 +5,7 @@ from . import characters as c, kernel as k, equipment as eq, adjudication as adj
 from .resolution import boolean, check, fields, integer, label, require
 
 ACTIONS={"cast","attack","trauma","decisive","dismiss","activity","award_mastery","practice_spell",
-         "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload"}
+         "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload","creature_ability"}
 DEFAULT_PROGRESS={"allocated":0,"earned_units":0}
 
 
@@ -360,8 +360,18 @@ def impaired(db,ident,sight):
 
 
 def afflictions(db,ident):
-    """The attacker's own dread (disadvantage on its next attack roll, then expended) and pain (attack penalty)."""
-    return protection(db,ident,"condition:pain"),expend_dread(db,ident,1)
+    """The attacker's own dread (disadvantage on its next attack roll, then expended), hindrance (its next action,
+    C2) and pain (attack penalty)."""
+    dreaded=expend_dread(db,ident,1)
+    return protection(db,ident,"condition:pain"),expend_hindered(db,ident) or dreaded
+
+
+def expend_hindered(db,ident):
+    """C2 shade lash: disadvantage on the creature's next action (attack, spell attack or check), then expended."""
+    row=db.execute("select id from effect where target=? and channel='condition:hindered' order by id limit 1",(ident,)).fetchone()
+    if not row: return False
+    stop_effect(db,row["id"])
+    return True
 
 
 def expend_dread(db,ident,part):
@@ -732,6 +742,9 @@ def dispatch(db,a,aid,slot,rng):
     public=boolean(a.get("public",False))
     if op=="cast":
         result=cast(db,a,rolls)
+    elif op=="creature_ability":
+        from .creatures import ability
+        result=ability(db,a,rolls)
     elif op=="start_battle":
         fields(a,("op","actors","public"),("tie_order","ambush"))
         ids=a["actors"]
@@ -1162,7 +1175,7 @@ def audit_world(db):
     for row in db.execute("select e.*,s.due,s.resolved from effect e left join scheduled s on e.expiry=s.id"):
         require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
-        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable"})
+        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature"})
     for row in db.execute("select a.id,a.document,s.deadline,q.due,q.resolved,q.decision from actor a left join survival s on a.id=s.actor left join scheduled q on s.deadline=q.id"):
         dying=json.loads(row["document"]).get("life")=="dying"
         require(dying==(row["deadline"] is not None),"survival/life mismatch")

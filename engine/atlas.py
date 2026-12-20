@@ -276,7 +276,7 @@ def check_action(db,a):
         together(db,[actor]+[h["target"] for h in a["attacks"]])
     if op=="start_battle":
         together(db,a["actors"])
-    if op in ("attack","cast","decisive","trauma","transfer_item","maneuver","stabilize","charge_reservoir") and a.get("target") and actor!=a["target"]:
+    if op in ("attack","cast","decisive","trauma","transfer_item","maneuver","stabilize","charge_reservoir","creature_ability") and a.get("target") and actor!=a["target"]:
         together(db,[actor,a["target"]])
     # QA-001/QA-003: every group recipient and every exposed creature must actually be present with the caster
     # (effective presence, including travel), before any payment or roll; a claimed distance is not presence.

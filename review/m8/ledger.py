@@ -144,10 +144,11 @@ def main(out):
         elif kind == "creature" and ident.removeprefix("creature.") in creatures.PROGRAMS:
             # C1: the pinned row's numbers and natural attack execute; every unmapped prose ability stays blocked.
             prog = creatures.program(dict(id=ident, version=version), json.loads(doc["data"]["m6_source"], parse_float=Decimal))
-            entry.update(status="tested" if tests[ident] else "mapped", mapping="creatures C1", family_handler="C1.sheet",
+            entry.update(status="tested" if tests[ident] else "mapped", mapping="creatures C1-C2", family_handler="C1.sheet" + ("+C2.ability" if prog["abilities"] else ""),
                          covers=["attributes", "skill ranks", "resources", "defenses", "natural DR", "movement", "life",
-                                 "natural attack" if prog["attack"]["resolution"] == "physical_attack" else "sheet only",
-                                 "typed traits", "reward ceiling", "harvest ceiling"],
+                                 "typed traits", "reward ceiling", "harvest ceiling"]
+                         + (["natural attack"] if prog["attack"]["resolution"] == "physical_attack" else [])
+                         + [f"ability:{name}" for name in sorted(prog["abilities"])],
                          blocked=prog["blocked"], tests=tests[ident])
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])

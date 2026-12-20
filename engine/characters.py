@@ -306,6 +306,8 @@ def check_terms(db, action, dm=False):
         if context == "resistance" and action["against"] == "intimidation":
             from .encounter import expend_dread
             dreaded = expend_dread(db, action["actor"], 2) or dreaded
+    from .encounter import expend_hindered
+    dreaded = expend_hindered(db, action["actor"]) or dreaded
     return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 

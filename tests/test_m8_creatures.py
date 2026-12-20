@@ -18,6 +18,7 @@ def prog_rank(key, skill, authored):
 
 class Creatures(sp.M3):
     learn = sp.Protection.learn
+    guard = sp.Protection.guard
 
     def setUp(self):
         super().setUp()
@@ -121,8 +122,8 @@ class Creatures(sp.M3):
             self.hit("wolf", "pc", [15, 4], attribute="AGI")
         with self.assertRaisesRegex(ValueError, "beyond natural reach"):
             self.hit("wolf", "pc", [15, 4], distance_m=src["attack"]["reach_or_range_m"] + 1)
-        self.spawn("elem", "creature.flame_elemental")       # magical natural attack: awaits C2
-        with self.assertRaisesRegex(ValueError, "typed ability program"):
+        self.spawn("elem", "creature.flame_elemental")       # a magical natural attack resolves as an ability (C2)
+        with self.assertRaisesRegex(ValueError, "use creature_ability"):
             self.hit("elem", "pc", [15, 4])
 
     def test_natural_protection_and_traits_apply_to_every_hit(self):
@@ -218,6 +219,116 @@ class Creatures(sp.M3):
         self.assertEqual(line["count"], whole)
         self.assertEqual(c.load(self.db, "bear")["creature"]["harvested"][cand["material_id"]], whole * 1_000_000)
 
+
+class Magic(Creatures):
+    """C2: innate magical attacks and the wight's fear, as paid actions against magical resistance."""
+    test_every_archetype_spawns_with_its_exact_authored_numbers = None
+    test_a_changed_or_unmapped_row_fails_closed = None
+    test_natural_attacks_use_the_authored_profile = None
+    test_natural_protection_and_traits_apply_to_every_hit = None
+    test_battle_movement_uses_the_authored_speed = None
+    test_rewards_are_a_bounded_once_only_ceiling = None
+    test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling = None
+
+    def use(self, who, name, faces, target="pc", distance=1, harm=HARM, **kw):
+        a = dict(op="creature_ability", actor=who, target=target, ability=name, distance_m=distance,
+                 reason="Synthetic contest", public=True, **kw)
+        if harm is not None: a["harm"] = harm
+        return self.op(a, list(faces) + TRAIL)
+
+    def test_every_innate_magical_attack_resolves_with_its_authored_terms(self):
+        # (creature, ability, current rank, range, dice, damage type, MP): checked against the pinned row by the program.
+        CASES = (("creature.ember_hound", "flame", 3, 10, (2, 6), "fire", 4),
+                 ("creature.thunderhawk", "lightning", 3, 15, (2, 6), "lightning", 4),
+                 ("creature.crypt_oracle", "force", 4, 15, (3, 6), "force", 7),
+                 ("creature.crystal_sentinel", "force", 4, 10, (2, 6), "force", 4),
+                 ("creature.astral_colossus", "force_blast", 5, 15, (5, 6), "force", 11),
+                 ("creature.radiant_elemental", "natural", 3, 2, (2, 6), "radiant", 2),
+                 ("creature.flame_elemental", "natural", 3, 2, (2, 8), "fire", 2),
+                 ("creature.frost_elemental", "natural", 3, 2, (2, 8), "cold", 2),
+                 ("creature.storm_elemental", "natural", 4, 5, (2, 8), "lightning", 2),
+                 ("creature.arcane_elemental", "natural", 4, 10, (2, 10), "force", 4))
+        self.make("pc", level=4)
+        for n, (key, name, rank, reach, (count, sides), kind, mp) in enumerate(CASES):
+            who = f"c{n}"
+            self.spawn(who, key)
+            beast = c.load(self.db, who)
+            spec = cr.terms(self.db, beast)["abilities"][name]
+            self.assertEqual((spec["rank"], spec["range_m"], spec["dice"], spec["type"], spec["mp"]), (rank, reach, (count, sides), kind, mp), key)
+            self.assertNotIn("C-MAGIC", cr.terms(self.db, beast)["blocked"].values(), key)
+            with self.assertRaisesRegex(ValueError, "beyond ability range"):
+                self.use(who, name, [20], distance=reach + 1)
+            stat = beast["stats"]
+            mr = c.derived(self.db, c.load(self.db, "pc"))["magical_resistance"]
+            face = max(1, min(19, mr - stat["INT"] - rank))                      # the lowest face that meets resistance
+            hp = c.load(self.db, "pc")["resources"]["hp"]
+            out = self.use(who, name, [face] + [1] * count, distance=reach)
+            self.assertTrue(out["applied"], key)
+            self.assertEqual(out["payment"]["mp"], mp, key)
+            self.assertEqual(c.load(self.db, who)["resources"]["mp"], beast["resources"]["mp"] - mp, key)
+            self.assertEqual(hp - c.load(self.db, "pc")["resources"]["hp"], out["damage"], key)
+            self.assertEqual(out["damage"], max(0, count + stat["SPI"]), key)    # every die shows 1, plus SPI
+            self.op(dict(op="rest", actor="pc", seconds=28800, safe=True))
+        # A natural 20 doubles the dice; a miss still pays; no vitality substitution for a creature.
+        self.spawn("fe", "creature.flame_elemental")
+        crit = self.use("fe", "natural", [20] + [1] * 4)
+        self.assertEqual(crit["damage"], 4 + c.load(self.db, "fe")["stats"]["SPI"])
+        miss = self.use("fe", "natural", [1])
+        self.assertEqual((miss["applied"], miss["payment"]["mp"]), (False, 2))
+        beast = c.load(self.db, "fe"); beast["resources"]["mp"] = 1
+        self.db.execute("UPDATE actor SET document=? WHERE id='fe'", (k.encode(beast),))
+        with self.assertRaisesRegex(ValueError, "insufficient creature mana"):
+            self.use("fe", "natural", [20])
+        with self.assertRaisesRegex(ValueError, "use creature_ability"):
+            self.hit("fe", "pc", [20, 4], attribute="INT")
+        with self.assertRaisesRegex(ValueError, "only a creature"):
+            self.use("pc", "natural", [20], target="fe")
+
+    def test_radiant_ward_reacts_to_a_creature_ability(self):
+        # R-M8-04: Radiant Ward covers damaging supernatural attacks, typed creature abilities included.
+        ward = sp.ref("radiance.radiant_ward")
+        self.learn("pc", [ward])
+        self.spawn("fe", "creature.flame_elemental")
+        spi = c.load(self.db, "fe")["stats"]["SPI"]
+        out = self.use("fe", "natural", [3, 20, 1, 1, 1, 1], target_reaction=self.guard(ward, "pc"))
+        absorbed = out["reaction"]["absorbed"]
+        self.assertGreater(absorbed, 0)
+        self.assertEqual(out["damage"], 4 + spi - absorbed)
+
+    def test_conflicting_attack_blocks_stay_blocked(self):
+        self.make("pc")
+        for key in ("creature.ember_hound", "creature.thunderhawk"):
+            self.spawn(key[9:], key)
+            blocked = cr.terms(self.db, c.load(self.db, key[9:]))["blocked"]
+            self.assertIn("AUTH-CONFLICT", blocked.values(), key)
+            with self.assertRaisesRegex(ValueError, "use creature_ability"):
+                self.hit(key[9:], "pc", [20, 4], attribute="INT")
+
+    def test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action(self):
+        self.make("pc")
+        self.spawn("wight", "creature.wight")
+        with self.assertRaisesRegex(ValueError, "visible"):
+            self.use("wight", "fear", [1], harm=None)
+        resisted = self.use("wight", "fear", [20], harm=None, visible=True)       # SPI check meets DC 16
+        self.assertEqual((resisted["applied"], resisted["payment"]["mp"]), (False, 4))
+        feared = self.use("wight", "fear", [1], harm=None, visible=True)
+        self.assertEqual(feared["condition"], "dread")
+        self.assertEqual(e.protection(self.db, "pc", "condition:dread"), 1)
+        swing = self.hit("pc", "wight", [20, 1])                                   # disadvantage: the 1 is taken
+        self.assertFalse(swing["hit"])
+        self.assertEqual(e.protection(self.db, "pc", "condition:dread"), 0)
+        self.spawn("shade", "creature.shade_elemental")
+        with self.assertRaisesRegex(ValueError, "harm terms"):
+            self.use("shade", "natural", [20])
+        lash = self.use("shade", "natural", [20], harm=None)                     # illusory: no damage, a hindrance
+        self.assertEqual((lash["applied"], lash["condition"], "damage" in lash), (True, "hindered", False))
+        action = dict(op="character_check", actor="pc", attribute="AGI", skill="Athletics", modifier=0, dc=10,
+                      stakes="Synthetic stakes", public=True)
+        rev = k.state(self.db)["revision"]
+        check = k.transact(self.db, dict(id="chk", expected_revision=rev, actions=[action]), Faces([20, 1]), dm=True)["outcomes"][0]
+        self.assertEqual(check["selected"], 1)                                    # disadvantage on the next action
+        self.assertEqual(e.protection(self.db, "pc", "condition:hindered"), 0)
+        portable.export(self.db, self.root / "c2.zip"); portable.restore(self.root / "c2.zip", self.root / "c2")
 
 if __name__ == "__main__":
     unittest.main()
