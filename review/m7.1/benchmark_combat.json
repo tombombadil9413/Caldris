@@ -1,0 +1,133 @@
+{
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "fixtures": [
+    {
+      "unrelated_actors": 20,
+      "unrelated_future_events": 20,
+      "unchanged_actors": 20,
+      "untouched_future_events": 20,
+      "imported": {
+        "accepted": 320,
+        "living_target_programs": 8,
+        "staged_without_program": 312,
+        "groups": {
+          "core": 240,
+          "hybrid": 40,
+          "minor": 40
+        },
+        "visibility": "dm_only"
+      },
+      "import_ms": 29.143,
+      "metrics": {
+        "standard_attack": {
+          "n": 150,
+          "median_ms": 1.524,
+          "p95_ms": 2.096,
+          "max_ms": 2.913,
+          "max_result_bytes": 248
+        },
+        "learned_mend": {
+          "n": 150,
+          "median_ms": 1.655,
+          "p95_ms": 2.06,
+          "max_ms": 3.908,
+          "max_result_bytes": 157
+        },
+        "spell_attack": {
+          "n": 150,
+          "median_ms": 1.82,
+          "p95_ms": 2.504,
+          "max_ms": 4.236,
+          "max_result_bytes": 406
+        },
+        "fresh_cli_mend": {
+          "n": 24,
+          "median_ms": 63.584,
+          "p95_ms": 80.569,
+          "max_ms": 84.262,
+          "max_result_bytes": 157
+        }
+      },
+      "plans": {
+        "actor": [
+          "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+        ],
+        "active_concentration": [
+          "SEARCH effect USING INDEX concentrating (caster=?)"
+        ],
+        "typed_protection": [
+          "SEARCH effect USING INDEX projected_effects (target=? AND channel=?)"
+        ],
+        "due": [
+          "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+        ]
+      },
+      "committed_transactions": 478
+    },
+    {
+      "unrelated_actors": 10000,
+      "unrelated_future_events": 10000,
+      "unchanged_actors": 10000,
+      "untouched_future_events": 10000,
+      "imported": {
+        "accepted": 320,
+        "living_target_programs": 8,
+        "staged_without_program": 312,
+        "groups": {
+          "core": 240,
+          "hybrid": 40,
+          "minor": 40
+        },
+        "visibility": "dm_only"
+      },
+      "import_ms": 51.271,
+      "metrics": {
+        "standard_attack": {
+          "n": 150,
+          "median_ms": 1.638,
+          "p95_ms": 2.857,
+          "max_ms": 4.064,
+          "max_result_bytes": 248
+        },
+        "learned_mend": {
+          "n": 150,
+          "median_ms": 1.372,
+          "p95_ms": 1.697,
+          "max_ms": 2.565,
+          "max_result_bytes": 157
+        },
+        "spell_attack": {
+          "n": 150,
+          "median_ms": 1.515,
+          "p95_ms": 2.01,
+          "max_ms": 3.979,
+          "max_result_bytes": 406
+        },
+        "fresh_cli_mend": {
+          "n": 24,
+          "median_ms": 52.185,
+          "p95_ms": 57.926,
+          "max_ms": 62.261,
+          "max_result_bytes": 157
+        }
+      },
+      "plans": {
+        "actor": [
+          "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+        ],
+        "active_concentration": [
+          "SEARCH effect USING INDEX concentrating (caster=?)"
+        ],
+        "typed_protection": [
+          "SEARCH effect USING INDEX projected_effects (target=? AND channel=?)"
+        ],
+        "due": [
+          "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+        ]
+      },
+      "committed_transactions": 478
+    }
+  ]
+}

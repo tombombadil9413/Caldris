@@ -1,0 +1,474 @@
+{
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "commit": "0a8d0b7e7e644b1f49b46e7b3cb84432bf40a9f9",
+  "tree_clean": true,
+  "checkpoint": {
+    "file": "py312-check.zip",
+    "bytes": 543299,
+    "sha256": "5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75",
+    "receipt": {
+      "build": "6.0-master-M7.1",
+      "file": "py312-check.zip",
+      "resume": {
+        "mode": "staging",
+        "revision": 0,
+        "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+        "scene": null,
+        "seconds": 0,
+        "waiting": null
+      },
+      "runtime": {
+        "members": 40,
+        "sha256": "4d4e4853a52bb1035760fd5e2612652542b06c217e27845704c4061179f71877",
+        "version": 1
+      },
+      "sha256": "5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75"
+    },
+    "build": "6.0-master-M7.1",
+    "schema": 8,
+    "runtime": {
+      "members": 40,
+      "sha256": "4d4e4853a52bb1035760fd5e2612652542b06c217e27845704c4061179f71877",
+      "version": 1
+    },
+    "runtime_matches_head": true,
+    "fingerprint_recomputed": true,
+    "migration_review": 0,
+    "counts": {
+      "actor": 0,
+      "creator_draft": 0,
+      "scheduled": 0,
+      "edition": 0,
+      "canon": 0,
+      "arc": 0,
+      "journal": 0,
+      "transaction_log": 0,
+      "occurrence": 0,
+      "pending": 0,
+      "journey": 0,
+      "persona": 0,
+      "head": 1420,
+      "content": 1426
+    },
+    "gameplay_refused": true,
+    "migration_ms": 274.8,
+    "export_ms": 321.6,
+    "restore_ms": 134.3
+  },
+  "verified_transfer": {
+    "resume": {
+      "mode": "staging",
+      "revision": 0,
+      "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+      "scene": null,
+      "seconds": 0,
+      "waiting": null
+    },
+    "look_next": {
+      "required": null
+    }
+  },
+  "no_activation": {
+    "turn_error": "staging is paused; foundation has no campaign activation",
+    "state_unchanged": true,
+    "activation_command": false
+  },
+  "refusals": {
+    "redigested_with_original_digest": {
+      "error": "{\"error\":\"archive does not match trusted digest\"}",
+      "no_output": true
+    },
+    "redigested_with_original_receipt": {
+      "error": "{\"error\":\"archive does not match trusted digest\"}",
+      "no_output": true
+    },
+    "wrong_receipt_metadata": {
+      "error": "{\"error\":\"receipt does not describe this archive\"}",
+      "no_output": true
+    },
+    "wrong_digest": {
+      "error": "{\"error\":\"archive does not match trusted digest\"}",
+      "no_output": true
+    },
+    "truncated": {
+      "error": "{\"error\":\"archive does not match trusted digest\"}",
+      "no_output": true
+    },
+    "existing_destination": {
+      "error": "{\"error\":\"restore needs new directory\"}"
+    }
+  },
+  "legacy_verified_restore": {
+    "Caldris-6.0-master-M4-staging": {
+      "build": "6.0-master-M4.0",
+      "schema": 4
+    },
+    "Caldris-6.0-master-M4.1-staging": {
+      "build": "6.0-master-M4.1",
+      "schema": 5
+    },
+    "Caldris-6.0-master-M5-staging": {
+      "build": "6.0-master-M5.0",
+      "schema": 6
+    },
+    "Caldris-6.0-master-M6-staging": {
+      "build": "6.0-master-M6.0",
+      "schema": 7,
+      "migrate_m6_reviews": 0
+    },
+    "Caldris-6.0-master-M6.1-staging": {
+      "build": "6.0-master-M6.1",
+      "schema": 8,
+      "migrate_m61_reviews": 0
+    },
+    "Caldris-6.0-master-M6.1-staging-643a632": {
+      "build": "6.0-master-M6.1",
+      "schema": 8,
+      "migrate_m61_reviews": 0
+    }
+  },
+  "m70_verified_restore": {
+    "build": "6.0-master-M7.0",
+    "runtime": {
+      "members": 40,
+      "sha256": "516c707f6b1106f71470194e14e89ca34b324d4cebe7ed710bb397a548214df2",
+      "version": 1
+    }
+  },
+  "existing_checkpoints_unchanged": true,
+  "commands": [
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/py312-check.zip",
+        "$WORK/ctl12/slot",
+        "@$WORK/py312-check.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 231.5,
+      "out": "fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":{\"members\":40,\"sha256\":\"4d4e4853a52bb1035760fd5e2612652542b06c217e27845704c4061179f71877\",\"version\":1},\"schema\":8,\"sha256\":\"5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/py312-check.zip",
+        "$WORK/ctl12/slot2",
+        "5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75"
+      ],
+      "exit": 0,
+      "ms": 206.7,
+      "out": "fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":{\"members\":40,\"sha256\":\"4d4e4853a52bb1035760fd5e2612652542b06c217e27845704c4061179f71877\",\"version\":1},\"schema\":8,\"sha256\":\"5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/ctl12/slot/caldris.py",
+        "--db",
+        "$WORK/ctl12/slot/state.sqlite",
+        "verify"
+      ],
+      "exit": 0,
+      "ms": 281.0,
+      "out": "{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/ctl12/slot/caldris.py",
+        "--db",
+        "$WORK/ctl12/slot/state.sqlite",
+        "look",
+        "{}"
+      ],
+      "exit": 0,
+      "ms": 116.2,
+      "out": "440FCB7A0CFE4770816879A6A0A5086A\",\"revision\":0,\"save\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"stamp\":\"700032EAFDC8924A0F13DBD3898C847D\"}},\"contract\":2,\"next\":{\"required\":null},\"session\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/ctl12/slot/caldris.py",
+        "--db",
+        "$WORK/ctl12/slot/state.sqlite",
+        "turn",
+        "{\"actions\":[{\"op\":\"advance\",\"seconds\":1}],\"guard\":{\"edition\":0,\"epoch\":\"440FCB7A0CFE4770816879A6A0A5086A\",\"revision\":0,\"save\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"stamp\":\"700032EAFDC8924A0F13DBD3898C847D\"},\"id\":\"activate\"}"
+      ],
+      "exit": 1,
+      "ms": 138.1,
+      "out": "A0CFE4770816879A6A0A5086A\",\"revision\":0,\"save\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"stamp\":\"700032EAFDC8924A0F13DBD3898C847D\"},\"next\":{\"required\":null},\"rejected\":\"invalid\",\"session\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/ctl12/slot/caldris.py",
+        "--db",
+        "$WORK/ctl12/slot/state.sqlite",
+        "transact",
+        "{\"actions\":[{\"op\":\"advance\",\"seconds\":1}],\"expected_revision\":0,\"id\":\"activate\"}"
+      ],
+      "exit": 1,
+      "ms": 125.4,
+      "out": "{\"error\":\"staging is paused; foundation has no campaign activation\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/ctl12/slot/caldris.py",
+        "--db",
+        "$WORK/ctl12/slot/state.sqlite",
+        "verify"
+      ],
+      "exit": 0,
+      "ms": 274.3,
+      "out": "{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--help"
+      ],
+      "exit": 0,
+      "ms": 49.8,
+      "out": "nifest,dm-scope,dm-guard,world-ready,world-check,world-import,dm-routes,routes,dm-map,map,dm-travel-quote,journal,books,dm-settlement,dm-world,calendar,look,turn,view,views}\n  args\n\noptions:\n  -h, --help            show this help message and exit\n  --text                plain text response\n  --db DB"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/ctl12/redigested.zip",
+        "$WORK/ctl12/r1",
+        "5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75"
+      ],
+      "exit": 1,
+      "ms": 60.5,
+      "out": "{\"error\":\"archive does not match trusted digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/ctl12/redigested.zip",
+        "$WORK/ctl12/r2",
+        "@$WORK/py312-check.receipt.json"
+      ],
+      "exit": 1,
+      "ms": 56.6,
+      "out": "{\"error\":\"archive does not match trusted digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/py312-check.zip",
+        "$WORK/ctl12/r3",
+        "@$WORK/ctl12/wrong.receipt.json"
+      ],
+      "exit": 1,
+      "ms": 56.0,
+      "out": "{\"error\":\"receipt does not describe this archive\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/py312-check.zip",
+        "$WORK/ctl12/r4",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit": 1,
+      "ms": 50.3,
+      "out": "{\"error\":\"archive does not match trusted digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/ctl12/half.zip",
+        "$WORK/ctl12/r5",
+        "5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75"
+      ],
+      "exit": 1,
+      "ms": 54.0,
+      "out": "{\"error\":\"archive does not match trusted digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$WORK/py312-check.zip",
+        "$WORK/ctl12/slot",
+        "5ce3eda3dead3b7b037e685967aef252ea29e62771468b1a80744a5e71245c75"
+      ],
+      "exit": 1,
+      "ms": 55.6,
+      "out": "{\"error\":\"restore needs new directory\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M4-staging.zip",
+        "$WORK/ctl12/L-Caldris-6.0-master-M4-staging",
+        "@$REPO/checkpoint/Caldris-6.0-master-M4-staging.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 109.1,
+      "out": "{\"build\":\"6.0-master-M4.0\",\"legacy\":true,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":null,\"schema\":4,\"sha256\":\"26609fe4f7bfc1946c354413be289b5e4a5501a01baa03e9132a3ecb6f6ce763\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M4.1-staging.zip",
+        "$WORK/ctl12/L-Caldris-6.0-master-M4.1-staging",
+        "@$REPO/checkpoint/Caldris-6.0-master-M4.1-staging.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 177.2,
+      "out": "{\"build\":\"6.0-master-M4.1\",\"legacy\":true,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":null,\"schema\":5,\"sha256\":\"b9b4bdbd67df69d1bb3382876f670e7e272c799a72a57d5c45cba52f159103ee\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M5-staging.zip",
+        "$WORK/ctl12/L-Caldris-6.0-master-M5-staging",
+        "@$REPO/checkpoint/Caldris-6.0-master-M5-staging.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 165.8,
+      "out": "{\"build\":\"6.0-master-M5.0\",\"legacy\":true,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":null,\"schema\":6,\"sha256\":\"94b2100c664db4e0f195bfce4a332fb16be43e2caac5bcfd92990f9561b092f6\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M6-staging.zip",
+        "$WORK/ctl12/L-Caldris-6.0-master-M6-staging",
+        "@$REPO/checkpoint/Caldris-6.0-master-M6-staging.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 188.0,
+      "out": "{\"build\":\"6.0-master-M6.0\",\"legacy\":true,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":null,\"schema\":7,\"sha256\":\"79f4e5621ad6c9a392535cf635c31786c07da981cc88a0a16ca8411ec5cf2bb0\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--db",
+        "$WORK/ctl12/L-Caldris-6.0-master-M6-staging/state.sqlite",
+        "migrate-m6",
+        "$WORK/ctl12/Caldris-6.0-master-M6-staging-m7.sqlite"
+      ],
+      "exit": 0,
+      "ms": 393.8,
+      "out": "{\"migration_review\":0,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"schema\":8}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M6.1-staging.zip",
+        "$WORK/ctl12/L-Caldris-6.0-master-M6.1-staging",
+        "@$REPO/checkpoint/Caldris-6.0-master-M6.1-staging.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 191.8,
+      "out": "{\"build\":\"6.0-master-M6.1\",\"legacy\":true,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":null,\"schema\":8,\"sha256\":\"5decd738fd45dcb90d76fbccb58444fdfdcd360c8ce6156946017f40fde0f435\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--db",
+        "$WORK/ctl12/L-Caldris-6.0-master-M6.1-staging/state.sqlite",
+        "migrate-m61",
+        "$WORK/ctl12/Caldris-6.0-master-M6.1-staging-m7.sqlite"
+      ],
+      "exit": 0,
+      "ms": 285.4,
+      "out": "{\"migration_review\":0,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"schema\":8}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M6.1-staging-643a632.zip",
+        "$WORK/ctl12/L-Caldris-6.0-master-M6.1-staging-643a632",
+        "@$REPO/checkpoint/Caldris-6.0-master-M6.1-staging-643a632.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 193.6,
+      "out": "{\"build\":\"6.0-master-M6.1\",\"legacy\":true,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":null,\"schema\":8,\"sha256\":\"09651197d0998a0ce950c8ff2c4bfa0371fb8dda4703122ea124513d1ee1f27d\",\"verified\":\"trusted-digest\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--db",
+        "$WORK/ctl12/L-Caldris-6.0-master-M6.1-staging-643a632/state.sqlite",
+        "migrate-m61",
+        "$WORK/ctl12/Caldris-6.0-master-M6.1-staging-643a632-m7.sqlite"
+      ],
+      "exit": 0,
+      "ms": 364.4,
+      "out": "{\"migration_review\":0,\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"schema\":8}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "verify-restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M7-staging.zip",
+        "$WORK/ctl12/M70",
+        "@$REPO/checkpoint/Caldris-6.0-master-M7-staging.receipt.json"
+      ],
+      "exit": 0,
+      "ms": 215.4,
+      "out": "fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"runtime\":{\"members\":40,\"sha256\":\"516c707f6b1106f71470194e14e89ca34b324d4cebe7ed710bb397a548214df2\",\"version\":1},\"schema\":8,\"sha256\":\"2932e33f2836119a7302716c06a3aa7ae6e6f37e17e75391456a33f8d231714a\",\"verified\":\"trusted-digest\"}"
+    }
+  ]
+}
