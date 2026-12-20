@@ -468,6 +468,8 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
 
 def restore(db,target,other,e,raw,self_sacrifice):
     """Heal or Mend one living creature within its recoverable ceiling (D02)."""
+    from .creatures import biological
+    biological(db,other,"ordinary healing")
     old=other["resources"]["hp"]
     if e["op"]=="mend":
         other["injuries"]=[i for i in other.get("injuries",[]) if i["type"] not in ("acute","hemorrhage")]
@@ -498,7 +500,8 @@ def cast_group(db,a,rolls):
     require(plan.get("group") and len(group)<=plan["group"]["max"],"too many recipients for this mastery")
     e=plan["effect"]
     people={t:(caster if t==ident else c.load(db,t)) for t in ids}
-    for other in people.values(): living(other)
+    from .creatures import biological
+    for other in people.values(): living(other);biological(db,other,"ordinary healing")
     consume_turn(db,ident)
     payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
     healed={}
@@ -609,6 +612,9 @@ def cast(db,a,rolls):
         capacity=1+sum(c.record(db,p,{"perk"}).get("bonuses",{}).get("extra_concentration",0) for p in caster["perks"])
         if len(active)>=min(3,capacity):
             require(a.get("dismiss") in active,"choose concentration to dismiss")
+    if e["op"] in ("heal","mend"):
+        from .creatures import biological
+        biological(db,other,"ordinary healing")   # R-M8-08 (c), before any payment or dice
     consume_turn(db,ident)
     if e["op"]=="damage": harm_terms(a["harm"])
     if e["op"]=="transfer":
@@ -776,7 +782,8 @@ def dispatch(db,a,aid,slot,rng):
         db.execute("update encounter_guard set active=1")
         result={"order":ids,"round":1}
     elif op in ("end_turn","end_battle","move"):
-        fields(a,("op","actor","public","meters") if op=="move" else ("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"))
+        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium"))
+        else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"))
         b=db.execute("select turn,round,remaining from battle").fetchone()
         require(b,"no active battle")
         row=db.execute("select actor,moved,movement_limit from combatant where position=?",(b[0],)).fetchone()
@@ -788,10 +795,14 @@ def dispatch(db,a,aid,slot,rng):
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
+            from .creatures import declare_mode
+            moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
             hampered=db.execute("select 1 from condition_instance where target=? and kind='hampered'",(row[0],)).fetchone()
-            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])//(2 if hampered else 1)-protection(db,row[0],"slow")+protection(db,row[0],"stride:ordinary")-row[1]))
-            db.execute("update combatant set moved=moved+? where actor=?",(meters,row[0]))
+            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,limit)//(2 if hampered else 1)-protection(db,row[0],"slow")+protection(db,row[0],"stride:ordinary")-moved))
+            db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters,limit,row[0]))
             result={"moved_m":meters}
+            if change:
+                save(db,row[0],mover);result["mode"]=change
         else:
             total=db.execute("select count(*) from combatant").fetchone()[0]
             pos=(b[0]+1)%total
@@ -1046,6 +1057,8 @@ def work(db,a,rolls):
     if op=="stabilize":
         fields(a,("op","actor","target","dc","binary","public"))
         target=c.load(db,a["target"]);require(target.get("life")=="dying","target is not dying")
+        from .creatures import biological
+        biological(db,target,"medical stabilization")
         consume_turn(db,ident)
         check=rolls.check("Stabilization","INT",c.derived(db,actor)["effective"]["INT"],rank(actor,"Medicine"),0,integer(a["dc"],1))
         passed=binary(check,a["binary"])

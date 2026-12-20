@@ -583,11 +583,49 @@ The 8 magical natural attacks are blocked separately (C-MAGIC).
 - **Stale ledger at C1 (my error).** The `ledger.json` and `summary.json` committed in 3bb6c4c and bd270c0 came from the wrong scratch directory. I chose it with `ls … | tail -1`, which sorts names, not times, and picked an R1-era run. Those files showed parent d5fab40, with creatures and recipes staged. The C1 tests and the counts written in §4q came from a correct run; only the committed ledger files were wrong. The C2 commit and this one regenerate them from an explicitly named fresh directory.
 - **Per-component supernatural origin.** `damage()` took one event-wide flag, so a future mixed hit could have stripped the wraith's resistance to mundane damage from its mundane part. The flag is now per component, shared by creature traits and the R-M8-04 absorption pools. A single flag still covers a single-source event. No current path produced a mixed supernatural hit; this closes it before one does. The test is a mixed slashing and fire hit on the wraith: slashing is resisted, fire is not, 15 in all.
 
+## 4s. R-M8-08 applied to the creature engine
+
+The player approved R-M8-08 on 2026-12-20 (DECISIONS.md, d75e644). This tranche changes C1 wherever C1 differed from the approved clauses.
+
+- **(a) One resolution identity.** `creature_reward` now takes a `challenge` label. The first award records `{kind, challenge}` on the creature. Every later award must name the same kind and challenge. A different challenge, or a "defeated" award after a "noncombat" resolution, is refused with "already resolved". The ceiling stays a shared total, and each recipient is still paid at most once. A save whose creature has rewards but no recorded resolution fails validation.
+- **(b) Harvest.**
+  - *Declared terms.* The DM declares every term before RNG: check (attribute, skill, DC), `tools` (carried lots, which may be an empty list), `feasibility`, `risk`, `seconds`, `safe`, and optionally an exact `spoilage` quantity.
+  - *Timed work.* The work runs as a timed activity. An interruption stores the elapsed work, but only for the same harvester under identical terms (a digest of the terms). The check is rolled when the declared duration has elapsed. While one harvester's work is in progress, another cannot start on that material.
+  - *Attempts.* Each material on the remains gets one genuine attempt across all harvesters. A further attempt needs a recorded `retry` basis, and the same basis cannot be used twice. Each successful lot is named `harvest:<creature>:<material>:<attempt>`.
+  - *Ceiling.* Harvested and spoiled quantity both consume the authored ceiling.
+  - *Failure.* A failure yields nothing unless spoilage was declared.
+  - *Harvest ends a transaction.* Like other timed operations, it must be the last action in its transaction.
+  - *Assistance.* The engine has no general check-assistance rule, so collaborative harvest is not offered (see §6).
+- **(c) Nonliving bodies.**
+  - *Wounds.* A creature whose row says `living: false` takes HP damage and `structural` or `catastrophic` injury classes. `acute` and `hemorrhage` are refused before any dice with "no biological injury". No undead row states relevant anatomy, so none is excepted.
+  - *Recovery.* These are all refused for a nonliving creature, before payment or dice: Mend and other heal spells (single target and group), medical stabilization, and natural HP recovery on rest.
+  - *Unchanged.* Living plants (thorn maw, verdant elemental, elder treant) and the shade elemental have `living: true` and are unchanged.
+  - *Blocked.* The life state at 0 HP for a nonliving body is a new blocked facet, C-LIFE, on every nonliving creature (see §6). Until it is ruled, the existing zero-HP machinery still runs.
+- **(d) Movement modes.**
+  - *Mode table.* `MODES` records each authored mode, its speed and any authored medium. 32 creatures have one. The other 68 walk at `movement_m`.
+  - *Checks.* The program fails closed if the first mode is not `movement_m`, or if any other speed is no longer stated in the prose. 35 C-MOVE clauses become the mapped family MODE.
+  - *Declaring a mode.* A creature's `move` must declare `mode`, plus `medium` where the row restricts one: the badger burrows only in "loose soil". Characters may not declare a mode.
+  - *Missing speeds fail closed.* A mode without an authored speed is refused. This covers flight-only and aquatic rows with no ground figure (giant bat, wraith, paper familiar, shark, world turtle and others).
+  - *Persistence.* The creature's current mode persists on its sheet and sets the round allowance; sprint doubles it.
+  - *Changing mode within a round.* The used share of the allowance is converted at the new speed, rounded up, so a change never grants movement. This is my reading, since the source states no transition cost.
+  - *Unchanged.* Hampered half pace, restrained refusal, stride and slow behave as before.
+  - *Still blocked.* Passage effects stay C-MOVE: rat-sized openings, wraith walls, the stone elemental in gravel, the thorn maw's root range and the frost elemental on ice.
+- **(e) Shade elemental:** unchanged (C-STATE).
+- **(f) C2 ability readings:** recorded in DECISIONS.md as covered by the approval (see the note there).
+
+**Tests:** `tests/test_m8_creatures.py`, 13 tests. Four are new or rewritten:
+- `test_battle_movement_uses_the_authored_speed`: flight to ground conversion, a fail-closed ground mode, burrow medium, a refused character mode, and a changed row failing closed.
+- `test_rewards_are_a_bounded_once_only_ceiling`: one resolution identity.
+- `test_harvest_*`: a cross-harvester retry refused, a retry basis, spoilage, interrupted and resumed work, tools, and the full declaration.
+- `test_nonliving_bodies_take_no_biological_recovery`: the wound class, Mend, rest and stabilization.
+
+**Regression:** 334 tests OK on Python 3.12.3 and 3.13.18 (`python3.1x -B -m unittest discover -s tests -p 'test_*.py'`). `review/m8/gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent d75e644): 100 creatures tested.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
-3. **M8E creatures:** C1 sheets are done (§4q). C2 innate magic is done (§4r). Next: C3 riders, grapples, restraints, defenses and checks.
+3. **M8E creatures:** C1 sheets (§4q), C2 innate magic (§4r) and R-M8-08 (§4s) are done. Next: C3 riders, grapples, restraints, defenses and checks.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**
@@ -606,23 +644,11 @@ The 8 magical natural attacks are blocked separately (C-MAGIC).
   - Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
   - Sever Malediction and Unbinding, which need curse, possession and binding state.
 - **Authoring requests:** the workshop records for the eleven facilities (ChatGPT has taken this on).
-- **R-M8-08 · Creature rewards, harvest and life semantics.** ChatGPT's recommendations for (a) to (e) are in [CHATGPT-C1-DISPOSITION.md](CHATGPT-C1-DISPOSITION.md) and await the player. C1 implements the conservative reading of each question. My original framing follows.
-  - *(a) Reward ceiling.*
-    - *Question:* is `reward_xp_reference` a total per creature instance shared by all recipients (implemented), or a per-recipient ceiling? The source says "award only meaningful resolved challenge once".
-    - *Recommendation:* keep it as the shared total. A per-recipient ceiling multiplies XP by party size.
-  - *(b) Harvest work.* The row requires "successful appropriate work" but gives no skill, DC or time.
-    - *Implemented:* the DM declares the attribute, skill and DC before RNG. Each harvester gets one attempt per material. A failure yields nothing and destroys nothing. Time is advanced separately.
-    - *Question:* should a failure spoil part of the yield, and should harvest take a fixed time?
-  - *(c) Nonliving injury.*
-    - *Implemented:* only an explicit "no biological bleeding" refuses a hemorrhage wound. Other nonliving creatures use ordinary injury classes; I did not infer more from "Nonliving".
-    - *Question:* do constructs and undead take ordinary injury checks at all, and do Mend and natural rest heal them?
-  - *(d) Movement modes.* `movement_m` is used as the battle allowance in every mode. For a flier, the row's lower ground speed (for example the eagle's 4 m) is blocked (C-MOVE), so on the ground the eagle is overstated.
-    - *Recommendation:* add a declared `mode` (ground, flight, swim, climb, burrow) to battle movement, validated against the row.
-  - *(e) Shade elemental.* "Physical resistance while incorporeal" depends on a state the engine does not record. It is blocked (C-STATE).
-    - *Question:* is it always incorporeal?
-  - *(f) Creature ability terms (C2).*
-    - *Implemented:* no affinity bonus on an authored "INT+current rank" formula. A 12 s window for "next attack" and "next action" riders. The astral colossus's "force blast" as a single-target attack.
-    - *Recommendation:* confirm all three.
+- **R-M8-08:** approved by the player on 2026-12-20 and applied in §4s. These narrow follow-ups remain open:
+  - *C-LIFE.* What is a nonliving body's life state at 0 HP? Is it destroyed at once, dormant, or subject to the ordinary 18 s lethal window (which nothing can stabilize, since Mend and medicine are refused)? The window runs until this is ruled.
+  - *Harvest assistance.* Should a helper aid a harvest check? No general assistance rule exists, so collaboration is not offered.
+  - *Missing ground speeds.* Twelve rows name flight or aquatic life with no ground figure, so ground movement is refused for them. Where a land speed is intended, it needs an authored figure. The intent matters most for the world turtle and reef kraken.
+  - *Mode changes within a round.* I convert the remaining allowance proportionally, rounded against the creature. Please confirm.
 - **Authoring request (AUTH-CONFLICT):** revise the ember hound's and thunderhawk's attack blocks so that each states either a physical bite or talon (STR, Unarmed, no MP) or the magical attack. Today the block mixes both.
 
 - **R-M8-01 · Area exposure without geometry.**

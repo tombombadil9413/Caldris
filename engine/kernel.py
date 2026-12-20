@@ -260,7 +260,7 @@ def transact(db,q,rng=None,*,dm=False):
                 # M7: a migration review precedes any legacy player decision that may depend on it.
                 review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
             require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
-            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project","harvest") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

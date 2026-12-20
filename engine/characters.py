@@ -540,6 +540,9 @@ def dispatch(db,a,rev,rng,aid,slot):
         if blocks and actor.get("wounds"):
             require("injury_recovery_limit" in a,"D02: declare injury-limited recovery")
             recovery=min(recovery,integer(a["injury_recovery_limit"]))
+        if "creature" in actor:
+            from .creatures import terms as creature_terms
+            if not creature_terms(db,actor)["living"]: recovery=0   # R-M8-08 (c): no natural healing without a living body
         pools["hp"]=min(max(0,maxima["hp"]-actor.get("vitality",0)),pools["hp"]+recovery)
         if pools["mp"] is not None:
             from .encounter import recover_mana

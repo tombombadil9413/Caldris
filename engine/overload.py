@@ -126,7 +126,7 @@ def run(db, a, aid, slot, rev, rng, dm):
         if not accepted:
             preview_risk(db, original, a, before)
     pending = []
-    timed = {"activity", "train", "study_spell", "practice_spell", "rest", "charge_reservoir", "research", "work_project"}
+    timed = {"activity", "train", "study_spell", "practice_spell", "rest", "charge_reservoir", "research", "work_project", "harvest"}
     token = FRAME.set((aid, rng, subject if a["op"] in timed else None, pending))
     try:
         result = kernel.act(db, a, aid, slot, rev, rng, dm)

@@ -2,6 +2,7 @@
 import random
 import unittest
 from pathlib import Path
+import test_m3
 import test_m8_spells as sp
 from test_m3 import Faces, HARM
 from test_m8_spells import TRAIL
@@ -131,10 +132,13 @@ class Creatures(sp.M3):
         hp = lambda who: c.load(self.db, who)["resources"]["hp"]
         self.spawn("sk", "creature.skeleton")                # DR 1, vulnerable to blunt: unarmed 1d4+2 bludgeoning
         before = hp("sk")
-        self.hit("pc", "sk", [15, 4])                        # (4+2-1 DR) x 1.5 = 7.5, floored once
+        structural = dict(HARM, wound="structural")          # R-M8-08 (c): a nonliving body takes no biological wound
+        with self.assertRaisesRegex(ValueError, "no biological injury"):
+            self.hit("pc", "sk", [15, 4])                    # the default acute class is refused before any dice
+        self.hit("pc", "sk", [15, 4], harm=structural)       # (4+2-1 DR) x 1.5 = 7.5, floored once
         self.assertEqual(before - hp("sk"), 7)
         self.spawn("ig", "creature.iron_golem")              # DR 6: an unarmed 1d4+2 hit never gets through
-        self.hit("pc", "ig", [19, 4])
+        self.hit("pc", "ig", [19, 4], harm=structural)
         self.assertEqual(hp("ig"), self.src("creature.iron_golem")["resources"]["hp_max"])
         # Exact arithmetic through the shared damage path: typed components against the golem.
         actor = c.load(self.db, "ig")
@@ -170,12 +174,51 @@ class Creatures(sp.M3):
 
     def test_battle_movement_uses_the_authored_speed(self):
         self.make("pc")
-        self.spawn("eg", "creature.eagle")
+        self.spawn("eg", "creature.eagle")                   # "Flight; ground movement 4 m": movement_m 18 is flight
         speed = self.src("creature.eagle")["movement_m"]
+        self.assertEqual(cr.terms(self.db, c.load(self.db, "eg"))["modes"],
+                         {"flight": {"speed": 18, "media": None}, "ground": {"speed": 4, "media": None}})
         self.op(dict(op="start_battle", actors=["eg", "pc"], tie_order=["eg", "pc"], public=True), [20, 1])
+        move = lambda who, m, **kw: self.op(dict(op="move", actor=who, meters=m, public=True, **kw))
+        with self.assertRaisesRegex(ValueError, "no authored speed"):
+            move("eg", 1)                                    # a creature declares its mode
         with self.assertRaises(ValueError):
-            self.op(dict(op="move", actor="eg", meters=speed + 1, public=True))
-        self.assertEqual(self.op(dict(op="move", actor="eg", meters=speed, public=True))["moved_m"], speed)
+            move("eg", speed + 1, mode="flight")
+        self.assertEqual(move("eg", 9, mode="flight")["moved_m"], 9)
+        # Landing converts the unused half of the round at the ground speed: 4 x 9/18 = 2 m remain, never more.
+        with self.assertRaises(ValueError):
+            move("eg", 3, mode="ground")
+        out = move("eg", 2, mode="ground")
+        self.assertEqual((out["moved_m"], out["mode"]), (2, {"from": "flight", "to": "ground"}))
+        self.assertEqual(c.load(self.db, "eg")["creature"]["mode"], "ground")
+        self.op(dict(op="end_turn", actor="eg", public=True))
+        with self.assertRaisesRegex(ValueError, "characters move on the ground"):
+            move("pc", 1, mode="flight")
+        self.assertEqual(move("pc", 10)["moved_m"], 10)
+        self.op(dict(op="end_turn", actor="pc", public=True))
+        with self.assertRaises(ValueError):
+            move("eg", 5, mode="ground")                     # a grounded eagle walks 4 m, not its best speed
+        self.assertEqual(move("eg", 4, mode="ground")["moved_m"], 4)
+        self.op(dict(op="end_battle", actor="eg", resolution="truce", reason="Synthetic", public=True))
+        self.spawn("bat", "creature.giant_bat")              # "Flight" with no ground figure: ground fails closed
+        self.spawn("bdg", "creature.badger")                 # burrow 2 m "through loose soil, not solid stone"
+        self.op(dict(op="start_battle", actors=["bat", "bdg"], tie_order=["bat", "bdg"], public=True), [20, 1])
+        with self.assertRaisesRegex(ValueError, "no authored speed"):
+            move("bat", 1, mode="ground")
+        self.assertEqual(move("bat", 16, mode="flight")["moved_m"], 16)
+        self.op(dict(op="end_turn", actor="bat", public=True))
+        with self.assertRaisesRegex(ValueError, "authored medium"):
+            move("bdg", 1, mode="burrow")
+        with self.assertRaisesRegex(ValueError, "authored medium"):
+            move("bdg", 1, mode="burrow", medium="solid stone")
+        with self.assertRaises(ValueError):
+            move("bdg", 3, mode="burrow", medium="loose soil")
+        self.assertEqual(move("bdg", 2, mode="burrow", medium="loose soil")["moved_m"], 2)
+        # A changed row (a speed the prose no longer states) fails closed.
+        src = self.src("creature.badger")
+        with self.assertRaisesRegex(ValueError, "movement modes"):
+            cr.program({"id": "creature.badger", "version": 1},
+                       dict(src, special_abilities_text="Burrow through loose soil 3 m per round, not solid stone."))
 
     def test_rewards_are_a_bounded_once_only_ceiling(self):
         self.make("pc")
@@ -183,7 +226,8 @@ class Creatures(sp.M3):
         self.spawn("rat", "creature.rat")
         ceiling = self.src("creature.rat")["reward_xp_reference"]
         reward = lambda who, n, **kw: self.dm("creature_reward", actor=who, creature="rat", amount=n,
-                                             basis="Synthetic resolution", **{"resolution": "defeated", **kw})
+                                             basis="Synthetic contribution",
+                                             **{"resolution": "defeated", "challenge": "Synthetic cellar standoff", **kw})
         with self.assertRaisesRegex(ValueError, "not resolved"):
             reward("pc", 1)
         out = reward("pc", 4, resolution="noncombat")          # talked down: noncombat resolution is eligible
@@ -192,37 +236,122 @@ class Creatures(sp.M3):
             reward("pc", 1, resolution="noncombat")
         with self.assertRaisesRegex(ValueError, "ceiling"):
             reward("ally", ceiling, resolution="noncombat")
+        # R-M8-08 (a): one resolution identity. The rat fleeing and being cornered again is not a fresh challenge.
+        beast = c.load(self.db, "rat")
+        beast["life"] = "dead"; beast["resources"]["hp"] = 0
+        self.db.execute("UPDATE actor SET document=? WHERE id='rat'", (k.encode(beast),))
+        with self.assertRaisesRegex(ValueError, "already resolved"):
+            reward("ally", 1)
+        with self.assertRaisesRegex(ValueError, "already resolved"):
+            reward("ally", 1, resolution="noncombat", challenge="Synthetic second cornering")
         reward("ally", ceiling - 4, resolution="noncombat")
         self.assertEqual(c.load(self.db, "rat")["creature"]["rewarded"], ceiling)
+        tampered = dict(beast, creature=dict(c.load(self.db, "rat")["creature"], resolution=None))
+        with self.assertRaisesRegex(ValueError, "needs its resolution"):
+            c.validate_actor(self.db, "rat", tampered)
 
-    def test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling(self):
+    def harvest_world(self):
         self.make("pc")
         self.spawn("bear", "creature.bear")
         src = self.src("creature.bear")
         cand = src["harvest_candidates"][0]
         material = {"id": cand["material_id"], "version": 1}
-        whole = int(cand["quantity"])
         check = dict(attribute="INT", skill="Survival", dc=10)
-        harvest = lambda faces, n, who="pc": self.dm("harvest", faces, actor=who, creature="bear", material=material,
-                                                       quantity={"count": n}, check=check, basis="Synthetic butchery")
+
+        def harvest(faces, n, who="pc", **kw):
+            terms = dict(actor=who, creature="bear", material=material, quantity={"count": n}, check=check, tools=[],
+                         feasibility="Synthetic: intact hide, ordinary anatomy", risk="none known", seconds=1800,
+                         safe=True, basis="Synthetic butchery")
+            return self.dm("harvest", faces, **{**terms, **kw})
+        return cand, material, int(cand["quantity"]), harvest
+
+    def kill(self, who):
+        beast = c.load(self.db, who)
+        beast["life"] = "dead"; beast["resources"]["hp"] = 0
+        self.db.execute("UPDATE actor SET document=? WHERE id=?", (k.encode(beast), who))
+
+    def test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling(self):
+        cand, material, whole, harvest = self.harvest_world()
         with self.assertRaisesRegex(ValueError, "remains"):
             harvest([20], 1)
-        beast = c.load(self.db, "bear")
-        beast["life"] = "dead"; beast["resources"]["hp"] = 0
-        self.db.execute("UPDATE actor SET document=? WHERE id='bear'", (k.encode(beast),))
+        self.kill("bear")
         with self.assertRaisesRegex(ValueError, "ceiling"):
             harvest([20], whole + 1)
         with self.assertRaisesRegex(ValueError, "not a harvest candidate"):
-            self.dm("harvest", [20], actor="pc", creature="bear", material={"id": "material.iron", "version": 1},
-                    quantity={"count": 1}, check=check, basis="Synthetic")
-        self.assertFalse(harvest([1], 1)["harvested"])         # a failed attempt yields nothing
-        with self.assertRaisesRegex(ValueError, "already attempted"):
-            harvest([20], 1)
+            harvest([20], 1, material={"id": "material.iron", "version": 1})
+        with self.assertRaisesRegex(ValueError, "missing or unexpected"):  # every term is declared: no free extraction
+            self.dm("harvest", [20], actor="pc", creature="bear", material=material, quantity={"count": 1},
+                    check=dict(attribute="INT", skill="Survival", dc=10), basis="Synthetic", safe=True)
+        start = k.state(self.db)["seconds"]
+        failed = harvest([1], 1)
+        self.assertFalse(failed["harvested"])                # a failed attempt yields nothing
+        self.assertEqual(k.state(self.db)["seconds"] - start, 1800)  # the declared work elapsed
         self.make("ally")
-        self.assertTrue(harvest([20], whole, who="ally")["harvested"])
+        # R-M8-08 (b): one genuine attempt per material across every harvester; a retry needs a recorded basis.
+        for who in ("pc", "ally"):
+            with self.assertRaisesRegex(ValueError, "already attempted"):
+                harvest([20], 1, who=who)
+        ok = harvest([20], whole, who="ally", retry="Synthetic: the unworked flank, skinned with a fresh method")
+        self.assertTrue(ok["harvested"])
+        with self.assertRaisesRegex(ValueError, "already used"):
+            harvest([20], 1, retry="Synthetic: the unworked flank, skinned with a fresh method")
         line = next(g for g in c.load(self.db, "ally")["gear"] if g["entry"] == material)
-        self.assertEqual(line["count"], whole)
+        self.assertEqual((line["count"], ok["lot"]), (whole, "harvest:bear:%s:2" % cand["material_id"]))
         self.assertEqual(c.load(self.db, "bear")["creature"]["harvested"][cand["material_id"]], whole * 1_000_000)
+        with self.assertRaisesRegex(ValueError, "ceiling"):
+            harvest([20], 1, retry="Synthetic: nothing left")
+
+    def test_harvest_spoilage_tools_and_interrupted_work(self):
+        cand, material, whole, harvest = self.harvest_world()
+        self.kill("bear")
+        self.make("ally")
+        with self.assertRaises(ValueError):
+            harvest([20], 1, tools=["no-such-lot"])
+        with self.assertRaisesRegex(ValueError, "part of the requested"):
+            harvest([1], 1, spoilage={"count": 2})
+        # Declared spoilage on failure consumes exactly that quantity of the remains, never an invented fraction.
+        out = harvest([1], 1, spoilage={"count": 1})
+        self.assertEqual((out["harvested"], out["spoiled"]), (False, 1_000_000))
+        with self.assertRaisesRegex(ValueError, "ceiling"):
+            harvest([20], whole, who="ally", retry="Synthetic: second portion")
+        # An interruption keeps the elapsed work for the same harvester and identical terms; the check waits.
+        now = k.state(self.db)["seconds"]
+        self.db.execute("INSERT INTO scheduled VALUES('alarm',?, 'Synthetic alarm',1,1,0)", (now + 600,))
+        part = harvest([], whole - 1, who="ally", retry="Synthetic: second portion")
+        self.assertEqual((part["harvested"], part["remaining_seconds"]), (None, 1200))
+        self.op(dict(op="answer", id="alarm", choice="Synthetic: carry on"))
+        with self.assertRaisesRegex(ValueError, "in progress"):
+            harvest([20], whole - 1, retry="Synthetic: second portion")
+        with self.assertRaisesRegex(ValueError, "in progress"):
+            harvest([20], whole - 1, who="ally", retry="Synthetic: second portion", risk="Synthetic: changed")
+        start = k.state(self.db)["seconds"]
+        done = harvest([20], whole - 1, who="ally", retry="Synthetic: second portion")
+        self.assertEqual((done["harvested"], k.state(self.db)["seconds"] - start), (True, 1200))
+        self.assertEqual(c.load(self.db, "bear")["creature"]["harvested"][cand["material_id"]], whole * 1_000_000)
+
+    def test_nonliving_bodies_take_no_biological_recovery(self):
+        self.make("pc")
+        self.spawn("sk", "creature.skeleton")
+        self.spawn("wolf", "creature.wolf")
+        rolls = e.Rolls(random.Random(0))
+        for who in ("sk", "wolf"):
+            body = c.load(self.db, who)
+            e.damage(self.db, who, body, [dict(type="bludgeoning", raw=6, armor=False, traits=[])],
+                     "bludgeoning", dict(HARM, wound="structural"), rolls)
+            e.save(self.db, who, body)
+        hurt = {w: c.load(self.db, w)["resources"]["hp"] for w in ("sk", "wolf")}
+        with self.assertRaisesRegex(ValueError, "ordinary healing does not repair a nonliving creature"):
+            test_m3.M3.cast(self, test_m3.MEND, target="sk", faces=[20, 6, 6, 6])
+        for who in ("sk", "wolf"):
+            self.op(dict(op="rest", actor=who, seconds=28800, safe=True, injury_recovery_limit=99))
+        after = {w: c.load(self.db, w)["resources"]["hp"] for w in ("sk", "wolf")}
+        self.assertEqual(after["sk"], hurt["sk"])            # no natural healing without a living body
+        self.assertGreater(after["wolf"], hurt["wolf"])
+        beast = c.load(self.db, "sk")
+        beast["life"] = "dying"
+        self.db.execute("UPDATE actor SET document=? WHERE id='sk'", (k.encode(beast),))
+        with self.assertRaisesRegex(ValueError, "medical stabilization does not repair"):
+            self.op(dict(op="stabilize", actor="pc", target="sk", dc=10, binary="threshold", public=True), [20])
 
 
 class Magic(Creatures):
@@ -234,6 +363,8 @@ class Magic(Creatures):
     test_battle_movement_uses_the_authored_speed = None
     test_rewards_are_a_bounded_once_only_ceiling = None
     test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling = None
+    test_harvest_spoilage_tools_and_interrupted_work = None
+    test_nonliving_bodies_take_no_biological_recovery = None
 
     def use(self, who, name, faces, target="pc", distance=1, harm=HARM, **kw):
         a = dict(op="creature_ability", actor=who, target=target, ability=name, distance_m=distance,
