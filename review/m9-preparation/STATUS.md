@@ -1,6 +1,8 @@
 # Independent QA · M9 preparation
 
-**Current at E1 disposition b6a6569.** Five original cases passed. QA-006 and both QA-007 dose pairs still reproduce. [Independent replay](retest-b6a6569/summary.json).
+**Current at M8 6e4f172.** All seven independent reproductions passed, including both overlapping consumable pairs. The recipe oracle matched 150 manufacturing plans and 75 alchemical formulas. Claude’s 12 focused QA tests also passed on this checkout, including tests for half-paced travel and restoration of normal pace. Closure applies to the replayed cases. [Independent replay](retest-6e4f172/summary.json) · [Issue register](issues.json)
+
+**At E1 disposition b6a6569.** Five original cases passed. QA-006 and both QA-007 dose pairs still reproduce. [Independent replay](retest-b6a6569/summary.json).
 
 **At M8 P3 (78a2def).** The five original findings passed independent retests. Two new findings remain open. See the [implementation support report, dependency matrix and replays](M8-IMPLEMENTATION-SUPPORT.md). Earlier entries below preserve milestone history.
 

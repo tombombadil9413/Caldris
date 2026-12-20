@@ -16,10 +16,10 @@
     "status": "closed",
     "retest": "Still fails on d5fab40. See presence-a1/spatial-0/events.jsonl",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
       "result": "fixed",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/spatial-0/events.jsonl"
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/spatial-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -50,6 +50,12 @@
       "result": "fixed",
       "digests": "retest-78a2def/summary.json",
       "log": "retest-78a2def/spatial-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "fixed",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/spatial-0/events.jsonl"
     }
   },
   {
@@ -68,10 +74,10 @@
     "digests": "presence-a1/summary.json",
     "status": "closed",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
       "result": "fixed",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/area-0/events.jsonl"
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/area-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -102,6 +108,12 @@
       "result": "fixed",
       "digests": "retest-78a2def/summary.json",
       "log": "retest-78a2def/area-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "fixed",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/area-0/events.jsonl"
     }
   },
   {
@@ -122,10 +134,10 @@
     "baseline": "weapon-m72/summary.json",
     "digests": "weapon-a1/summary.json",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
       "result": "fixed",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/weapon-0/events.jsonl"
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/weapon-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -156,6 +168,12 @@
       "result": "fixed",
       "digests": "retest-78a2def/summary.json",
       "log": "retest-78a2def/weapon-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "fixed",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/weapon-0/events.jsonl"
     }
   },
   {
@@ -174,10 +192,10 @@
     "evidence": "check-r1/restraint-0/events.jsonl",
     "digests": "check-r1/summary.json",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
       "result": "fixed",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/restraint-0/events.jsonl"
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/restraint-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -208,6 +226,12 @@
       "result": "fixed",
       "digests": "retest-78a2def/summary.json",
       "log": "retest-78a2def/restraint-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "fixed",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/restraint-0/events.jsonl"
     }
   },
   {
@@ -228,10 +252,10 @@
     "digests": "transfer-a1/summary.json",
     "baseline": "transfer72/summary.json",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
       "result": "fixed",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/transfer-0/events.jsonl"
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/transfer-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -262,6 +286,12 @@
       "result": "fixed",
       "digests": "retest-78a2def/summary.json",
       "log": "retest-78a2def/transfer-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "fixed",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/transfer-0/events.jsonl"
     }
   },
   {
@@ -275,20 +305,26 @@
     "expected": "Guarded thrown dagger with AGI +2 deals 5 on a damage die of 3, matching the melee control.",
     "observed": "The melee hit deals 5. The thrown hit deals 3 on P1, P2 and P3.",
     "proposal": "Separate thrown hit selection from damage calculation. Route thrown melee damage through the applicable melee profile and preserve ammunition weapon behavior.",
-    "status": "open",
+    "status": "closed",
     "evidence": "support-78a2def/acceptance-0/events.jsonl",
     "digests": "support-78a2def/summary.json",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
-      "result": "reproduced",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/acceptance-0/events.jsonl"
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
+      "result": "fixed",
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/acceptance-0/events.jsonl"
     },
     "at_78a2def": {
       "commit": "78a2def791242c596a043c34a1cab15905564bdc",
       "result": "reproduced",
       "digests": "support-78a2def/summary.json",
       "log": "support-78a2def/acceptance-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "reproduced",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/acceptance-0/events.jsonl"
     }
   },
   {
@@ -302,20 +338,26 @@
     "expected": "After a weaker dose, preserve the stronger active benefit until its authored expiry.",
     "observed": "Stone Guard then Stone Skin reduces DR 2 to 1. Storm Dash then Windstride reduces speed bonus 5 to 2. Both stronger effects were still within duration.",
     "proposal": "Keep independent source expiries; project the greatest eligible benefit for the channel on use and expiry. Exercise both application orders, identical potency, restore and retry.",
-    "status": "open",
+    "status": "closed",
     "evidence": "support-78a2def/acceptance-0/events.jsonl",
     "digests": "support-78a2def/summary.json",
     "latest": {
-      "commit": "b6a656941a74418bf1a53677981d49222677901e",
-      "result": "reproduced",
-      "digests": "retest-b6a6569/summary.json",
-      "log": "retest-b6a6569/acceptance-0/events.jsonl"
+      "commit": "6e4f1721dfcec319e57e4e291e8a178a3183cc6a",
+      "result": "fixed",
+      "digests": "retest-6e4f172/summary.json",
+      "log": "retest-6e4f172/acceptance-0/events.jsonl"
     },
     "at_78a2def": {
       "commit": "78a2def791242c596a043c34a1cab15905564bdc",
       "result": "reproduced",
       "digests": "support-78a2def/summary.json",
       "log": "support-78a2def/acceptance-0/events.jsonl"
+    },
+    "at_b6a6569": {
+      "commit": "b6a656941a74418bf1a53677981d49222677901e",
+      "result": "reproduced",
+      "digests": "retest-b6a6569/summary.json",
+      "log": "retest-b6a6569/acceptance-0/events.jsonl"
     }
   }
 ]
