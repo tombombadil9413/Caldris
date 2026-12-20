@@ -1,0 +1,12 @@
+{
+  "differences": {},
+  "overlap_candidates": [
+    {
+      "field": "name",
+      "ids": [
+        "armor.leather",
+        "material.leather"
+      ]
+    }
+  ]
+}
