@@ -12,6 +12,22 @@ def barrier(db,key,kind,scope,body):
                (key,kind,kernel.state(db)["seconds"],scope,kernel.encode(body)))
 
 
+REVIEW_CLASSES=("informational","previously_applied","remediate")
+
+
+def queue_legacy_review(db):
+    """Durable review for migrated deliveries. Never applies, replays or re-times the old event."""
+    added=0
+    for r in db.execute("SELECT id,event,at FROM occurrence WHERE status='delivered' ORDER BY at,id").fetchall():
+        key="migration/"+r["id"]
+        if db.execute("SELECT 1 FROM pending WHERE id=? UNION ALL SELECT 1 FROM resolution_log WHERE id=?",(key,key)).fetchone():
+            continue
+        x=world.item(db,r["id"],"milestone")
+        barrier(db,key,"migration",x["scope"],dict(id=r["id"],event=r["event"],delivered_at=r["at"]))
+        added+=1
+    return added
+
+
 def cash_group(db,at,end):
     # Select only actual due contracts. One isolated series can still aggregate.
     due=list(db.execute("""SELECT o.*,coalesce(i.priority,p.priority) priority FROM obligation o LEFT JOIN priority_rule p
@@ -177,15 +193,16 @@ def dispatch(db,a):
             require(prior and (prior["status"] in ("settled","historical") or prior["at"]<=max(kernel.state(db)["seconds"],x["at"])),"unmet prerequisite")
         register(db,x,max(kernel.state(db)["seconds"],x["at"]),a["basis"])
     else:
-        fields(a,("op","id","guard","basis"),("order","effect","ending"))
+        fields(a,("op","id","guard","basis"),("order","effect","ending","classification","evidence","reviewer"))
         require(a["guard"]==scope.guard(db),"stale private choice")
         row=db.execute("SELECT * FROM pending WHERE id=?",(a["id"],)).fetchone()
         require(row,"no pending settlement")
         body=json.loads(row["body"])
         basis=label(a["basis"])
         now=kernel.state(db)["seconds"]
-        choices=set(a)&{"order","effect","ending"}
-        expected={"priority":{"order"},"deadline":{"ending"},"milestone":{"effect"},"continuation":set()}
+        choices=set(a)&{"order","effect","ending","classification","evidence","reviewer"}
+        expected={"priority":{"order"},"deadline":{"ending"},"milestone":{"effect"},"continuation":set(),
+                  "migration":{"classification","evidence","reviewer"}|({"effect"} if a.get("classification")=="remediate" else set())}
         require(choices==expected[row["kind"]],"inconsistent private decision")
         if row["kind"]=="priority":
             order=a.get("order")
@@ -197,6 +214,14 @@ def dispatch(db,a):
             db.executemany("INSERT OR REPLACE INTO instant_priority VALUES(?,?,?)",((k,now,i) for i,k in enumerate(order)))
         elif row["kind"]=="continuation":
             require(body["at"]==now,"stale continuation")
+        elif row["kind"]=="migration":
+            # The occurrence keeps its delivered status and null settlement time. The review is a separate record.
+            require(a["classification"] in REVIEW_CLASSES,"unknown review classification")
+            label(a["evidence"],2000);label(a["reviewer"])
+            if a["classification"]=="remediate":
+                effect=a["effect"]
+                fields(effect,("feature","value"))
+                apply_feature(db,row["scope"],effect["feature"],effect["value"],basis)
         elif row["kind"]=="deadline":
             require(world.item(db,body["id"],"quest")["deadline"]["ending"]==a["ending"],"wrong deadline ending")
             stories.resolve(db,body["id"],a["ending"],basis)
@@ -214,12 +239,12 @@ def dispatch(db,a):
     return {"concealed":True}
 
 
-def audit(db):
+def audit(db,migrating=False):
     now=kernel.state(db)["seconds"]
     expected=set(map(tuple,db.execute("SELECT m.item,s.due,m.event FROM milestone m JOIN scheduled s ON s.id=m.event WHERE s.resolved=0")))
     require(expected==set(map(tuple,db.execute("SELECT * FROM appointment"))),"stale agenda")
     for r in db.execute("SELECT * FROM pending"):
-        require(r["at"]==now and r["kind"] in ("priority","deadline","milestone","continuation"),"invalid pending task")
+        require(r["at"]==now and r["kind"] in ("priority","deadline","milestone","continuation","migration"),"invalid pending task")
         body=json.loads(r["body"])
         if r["kind"]=="priority":
             require(sorted(body["contracts"])==sorted(x[0] for x in db.execute(
@@ -228,6 +253,9 @@ def audit(db):
             require(db.execute("SELECT 1 FROM occurrence WHERE id=? AND status='pending'",(body["id"],)).fetchone(),"orphan task")
         elif r["kind"]=="deadline":
             world.item(db,body["id"],"quest")
+        elif r["kind"]=="migration":
+            require(r["id"]=="migration/"+body["id"] and db.execute(
+                "SELECT 1 FROM occurrence WHERE id=? AND status='delivered' AND at=?",(body["id"],body["delivered_at"])).fetchone(),"orphan review")
         else:
             require(body["at"]==now,"invalid continuation")
     for r in db.execute("SELECT * FROM resolution_log"):
@@ -240,6 +268,9 @@ def audit(db):
         if r["status"]=="delivered":
             require("trigger" not in x and r["event"] and r["settled"] is None and r["at"]<=now,
                     "invalid legacy delivery")
+            key="migration/"+r["id"]
+            require(migrating or db.execute("SELECT 1 FROM pending WHERE id=? UNION ALL SELECT 1 FROM resolution_log WHERE id=?",
+                    (key,key)).fetchone(),"legacy delivery needs migration review; run migrate-m61 into a fresh file")
         terms=json.loads(r["terms"])
         require(terms["id"]==r["id"],"commitment identity mismatch")
         if r["event"]:

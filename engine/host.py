@@ -1,0 +1,62 @@
+"""M7 compact guarded host adapter. One read opens a session; one call commits a turn and returns its context.
+
+This is a trusted DM interface over the existing transaction and projection code. It adds no game rules:
+validation, dice, costs, time, scheduling and persistence remain in kernel.transact. Lower-level commands
+stay available for unusual adjudication and debugging.
+"""
+from . import kernel, scope, characters
+from .resolution import fields, identifier, label, require
+
+CONTRACT = 1
+
+
+def next_step(db):
+    """The single required boundary before ordinary play can continue, if any."""
+    s = kernel.state(db)
+    rows = [dict(id=r[0], kind=r[1]) for r in db.execute("SELECT id,kind FROM pending ORDER BY at,id LIMIT 9")]
+    if rows:
+        return dict(required="settle_pending", pending=rows[:8], more=len(rows) > 8)
+    if s["waiting"]:
+        return dict(required="answer", decision=s["waiting"])
+    if db.execute("SELECT 1 FROM battle WHERE singleton=1 AND boundary_pending=1").fetchone():
+        return dict(required="finish_round")
+    return dict(required=None)
+
+
+def _context(db, viewer, cached):
+    if viewer is None:
+        return dict(guard=scope.guard(db))
+    return scope.context(db, viewer, cached)
+
+
+def look(db, q):
+    """Bounded cold or warm reconstruction: save identity, clock, scoped scene, guard and next boundary."""
+    fields(q, (), ("viewer", "cached"))
+    viewer = identifier(q["viewer"]) if "viewer" in q else None
+    if viewer is not None:
+        characters.load(db, viewer)
+    return dict(contract=CONTRACT, session=kernel.state(db), context=_context(db, viewer, q.get("cached")),
+                next=next_step(db))
+
+
+def turn(db, q, rng=None):
+    """Commit one intention and return outcome, changed context and next boundary in one round trip.
+
+    The guard comes from the latest look or turn and supplies the expected revision. An exact retry of a
+    committed request returns its original receipt with fresh context, never a new roll. A rejected turn
+    changes nothing and returns the current guard so the DM can correct it without a separate read.
+    """
+    fields(q, ("id", "guard", "actions"), ("viewer", "adjudicate", "cached"))
+    key = label(q["id"])
+    require(isinstance(q["guard"], dict) and isinstance(q["guard"].get("revision"), int), "guard from look or turn required")
+    adjudicate = q.get("adjudicate", False)
+    require(adjudicate in (True, False), "adjudicate must be boolean")
+    viewer = identifier(q["viewer"]) if "viewer" in q else None
+    request = dict(id=key, expected_revision=q["guard"]["revision"], guard=q["guard"], actions=q["actions"])
+    prior = db.execute("SELECT revision FROM transaction_log WHERE id=?", (key,)).fetchone()
+    try:
+        result = kernel.transact(db, request, rng, dm=adjudicate)
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        return dict(contract=CONTRACT, committed=False, error=str(exc), guard=scope.guard(db), next=next_step(db))
+    return dict(contract=CONTRACT, committed=True, retry=prior is not None, receipt=dict(id=key, **result),
+                context=_context(db, viewer, q.get("cached")), next=next_step(db))

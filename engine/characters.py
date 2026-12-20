@@ -509,7 +509,7 @@ def migrate(source, destination, expected=1):
                 new.row_factory=sqlite3.Row
                 require(new.execute("pragma application_id").fetchone()[0]==0x434C4631 and
                         new.execute("pragma user_version").fetchone()[0]==expected,"incorrect migration source schema")
-                original=validate(new)
+                original=validate(new,migrating=True)
                 if expected==1: new.executescript((kernel.ROOT/"engine/character-schema.sql").read_text())
                 if expected<=2: new.executescript((kernel.ROOT/"engine/combat-schema.sql").read_text())
                 from .adjudication import upgrade
@@ -534,15 +534,18 @@ def migrate(source, destination, expected=1):
                                 accounts.accumulate(new, row[side], side, row["category"], int(row["amount"]))
                     social.audit(new, migrate=True)
                     new.commit()
-                new.executescript((kernel.ROOT/"engine/m61-schema.sql").read_text())
-                from . import atlas
-                atlas.upgrade(new)
+                if expected < 8:
+                    new.executescript((kernel.ROOT/"engine/m61-schema.sql").read_text())
+                    from . import atlas
+                    atlas.upgrade(new)
+                from . import timeline
+                reviews=timeline.queue_legacy_review(new)
                 new.commit()
                 require(original==validate(new),"migration altered resume state")
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":8,"resume":original}
+    return {"schema":8,"resume":original,"migration_review":reviews}
 
 
 def validate_saved_characters(db):

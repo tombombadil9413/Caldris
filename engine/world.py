@@ -362,7 +362,7 @@ def branch(db, destination, baseline=None):
         return state
 
 
-def audit(db):
+def audit(db,migrating=False):
     previous = set()
     prior = None
     base = None
@@ -389,5 +389,5 @@ def audit(db):
     if db.execute("PRAGMA user_version").fetchone()[0]>=8:
         from . import scope,timeline,atlas
         scope.audit(db)
-        timeline.audit(db)
+        timeline.audit(db,migrating)
         atlas.audit(db)

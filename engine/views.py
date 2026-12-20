@@ -1,0 +1,133 @@
+"""M7 player view contract: structured data plus a mandatory plain-text fallback.
+
+Each view is a read-only player projection of the viewer's own character or of facts disclosed to that
+viewer. It reuses the existing projection functions, so disclosure rules stay in one place. The engine
+emits data and text; the host decides how to render them. Views are on demand, not per narrative turn.
+"""
+import json
+from . import kernel, characters
+from .resolution import fields, identifier, integer, require
+
+CONTRACT = 1
+
+
+def _sheet(db, viewer, q):
+    fields(q, ())
+    s = characters.sheet(db, viewer)
+    keep = ("id", "profile", "level", "xp", "aptitude", "resources", "maxima", "stats", "effective", "attribute_points",
+            "perk_points", "physical_defense", "magical_resistance", "arcane_capacity", "carried_g", "carry_kg",
+            "copper", "conditions", "recoverable_hp")
+    data = {k: s[k] for k in keep if k in s}
+    data["skills"] = {k: dict(rank_range=v["rank_range"]) for k, v in s["skills"].items()}
+    data["perks"] = s.get("perks", [])
+    return data
+
+
+def _spellbook(db, viewer, q):
+    fields(q, ())
+    from .encounter import concentration_view
+    return dict(spells=characters.sheet(db, viewer)["spellbook"], maintained=concentration_view(db, viewer))
+
+
+def _inventory(db, viewer, q):
+    fields(q, ())
+    from .equipment import inventory
+    return inventory(db, characters.load(db, viewer))
+
+
+def _journal(db, viewer, q):
+    fields(q, (), ("before", "limit"))
+    from .stories import journal
+    return dict(entries=journal(db, viewer, q.get("before", 0), q.get("limit", 20)))
+
+
+def _relationships(db, viewer, q):
+    fields(q, (), ("offset",))
+    from .social import relationships
+    return relationships(db, viewer, q.get("offset", 0))
+
+
+def _finances(db, viewer, q):
+    fields(q, ())
+    from .accounts import finances
+    return finances(db, viewer)
+
+
+def _routes(db, viewer, q):
+    fields(q, (), ("after", "limit"))
+    from .atlas import presence, route_page
+    here = presence(db, viewer)
+    require(here["kind"] == "place", "routes are shown from a place")
+    return dict(origin=here["place"], **route_page(db, here["place"], viewer, q.get("after"), q.get("limit", 25)))
+
+
+def _map(db, viewer, q):
+    fields(q, ("layer", "items"))
+    from .atlas import render
+    return dict(svg=render(db, identifier(q["layer"]), q["items"], viewer))
+
+
+def _calendar(db, viewer, q):
+    fields(q, ("calendar",))
+    from .atlas import calendar
+    return calendar(db, identifier(q["calendar"]))
+
+
+def _creator(db, viewer, q):
+    fields(q, ())
+    return characters.draft_view(db, viewer)
+
+
+VIEWS = {"sheet": _sheet, "spellbook": _spellbook, "inventory": _inventory, "journal": _journal,
+         "relationships": _relationships, "finances": _finances, "routes": _routes, "map": _map,
+         "calendar": _calendar, "creator": _creator}
+# Listed in XVIII.5 without a supported projection yet: perk tree and crafting queues. Reported, not invented.
+UNSUPPORTED = {"perk_tree": "No player projection of the review-only perk catalogue yet (M8).",
+               "crafting_queues": "Queued work is visible on the sheet's assigned work only."}
+
+
+def text(name, data):
+    """Plain-text fallback. Deterministic, no markup, no hidden fields beyond the structured data."""
+    if name == "sheet":
+        lines = [f"{data['profile'].get('name', data['id'])} · Level {data['level']} · {data['aptitude']}",
+                 f"{data['xp']} lifetime XP · {data['copper']} copper",
+                 "  ".join(f"{k.upper()} {v}/{data['maxima'][k]}" if v is not None else f"{k.upper()} unavailable"
+                           for k, v in data["resources"].items()),
+                 "  ".join(f"{k} {v:+d} ({data['effective'][k]:+d})" for k, v in data["stats"].items()),
+                 f"Defense {data['physical_defense']} · Magical resistance {data['magical_resistance']} · Arcane Capacity {data['arcane_capacity']}",
+                 f"Carried {data['carried_g']} g of {data['carry_kg']} kg"]
+        lines += [f"{k} · rank {v['rank_range'][0]}" + ("" if v["rank_range"][0] == v["rank_range"][1] else f"–{v['rank_range'][1]}")
+                  for k, v in data["skills"].items()]
+        lines += [f"Condition · {c['kind']}" for c in data["conditions"]]
+        return "\n".join(lines)
+    if name == "journal":
+        return "\n".join(f"[{e['at']}s] {e['observed']}" + (f" (due {e['known_due']}s)" if e.get("known_due") is not None else "")
+                         for e in reversed(data["entries"])) or "No journal entries."
+    if name == "map":
+        return "Map available as SVG; ask for a description of known places and routes."
+    def flat(value, depth=0):
+        pad = "  " * depth
+        if isinstance(value, dict):
+            return "\n".join(f"{pad}{k.replace('_', ' ')}:" + ("\n" + flat(v, depth + 1) if isinstance(v, (dict, list)) and v else f" {v if not isinstance(v, (dict, list)) else 'none'}")
+                             for k, v in value.items())
+        if isinstance(value, list):
+            return "\n".join(f"{pad}-" + ("\n" + flat(v, depth + 1) if isinstance(v, (dict, list)) else f" {v}") for v in value) or f"{pad}none"
+        return f"{pad}{value}"
+    return flat(data)
+
+
+def view(db, q):
+    fields(q, ("view", "viewer"), ("args",))
+    name = q["view"]
+    require(name in VIEWS, "unsupported view" + (": " + UNSUPPORTED[name] if name in UNSUPPORTED else ""))
+    viewer = identifier(q["viewer"])
+    characters.load(db, viewer)
+    args = q.get("args", {})
+    require(isinstance(args, dict), "invalid view arguments")
+    data = VIEWS[name](db, viewer, args)
+    return dict(contract=CONTRACT, view=name, audience="player", viewer=viewer, revision=kernel.state(db)["revision"],
+                data=data, text=text(name, data))
+
+
+def catalogue():
+    return dict(contract=CONTRACT, views=sorted(VIEWS), unsupported=UNSUPPORTED)

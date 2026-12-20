@@ -450,6 +450,10 @@ portable.validate(db)
         self.assertEqual(atlas.presence(self.db,"pc")["status"],"legacy")
         with self.assertRaises(ValueError):
             world.branch(self.db,self.root/"unknown",1)
+        # M7: the delivered legacy milestone is reviewed before the old player decision is answered.
+        review=dict(op="settle_pending",id="migration/meeting",guard=scope.guard(self.db),basis="test",
+                    classification="informational",evidence="Prompt only",reviewer="dm")
+        self.batch(review)
         self.tx("answer",actor=None,public=None,id=kernel.state(self.db)["waiting"],choice="test")
         with self.assertRaises(ValueError):
             self.dm("resume_travel",actor="pc",generation=1,basis="no terms")

@@ -8,6 +8,7 @@ from zipfile import BadZipFile
 from engine import author,kernel,portable,resolution,geography,characters,encounter
 
 
+HOST = ("look","turn","view","views")
 WORLD_QUERIES = ("dm-pending","dm-manifest","dm-scope","dm-guard","world-ready","world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
                  "journal","books","dm-settlement","dm-world","calendar")
 
@@ -22,13 +23,17 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES)
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST)
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}
+    if cmd=="views":
+        from engine import views
+        return views.catalogue()
+    if cmd=="migrate-m61": return characters.migrate(args.db,args.args[0],8)
     if cmd=="migrate-m6": return characters.migrate(args.db,args.args[0],7)
     if cmd=="migrate-m5": return characters.migrate(args.db,args.args[0],6)
     if cmd=="world-schema":
@@ -43,9 +48,16 @@ def main():
         "skills":characters.SKILLS,"currents":resolution.CURRENTS,"actions":sorted(characters.ACTIONS),
         "flow":["edit_draft","draft-view","confirm_draft","sheet"],"visibility":"synthetic only",
         "optional_catalogue_fields":{"perk":["aptitude","bonuses"],"focus":["price_c"]}}
-    if cmd=="restore": return portable.restore(*args.args)
+    if cmd=="restore":
+        return dict(portable.restore(*args.args),verified="internal-consistency-only",
+                    note="Use verify-restore with a separately trusted SHA-256 or receipt before running transferred code.")
+    if cmd=="verify-restore":
+        resolution.require(len(args.args)==3,"verify-restore ARCHIVE DESTINATION SHA256|@RECEIPT")
+        trusted=args.args[2]
+        if trusted.startswith("@"): trusted=json.loads(Path(trusted[1:]).read_text(),object_pairs_hook=unique_keys)
+        return portable.verified_restore(args.args[0],args.args[1],trusted)
     if cmd=="contracts": return {k:{**(author.MECH if k in author.MECHANICAL else {}),**v} for k,v in author.TYPES.items()}
-    if cmd in WORLD_QUERIES or cmd in ("transact","market-quote","dm-social","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
+    if cmd in ("look","turn","view") or cmd in WORLD_QUERIES or cmd in ("transact","market-quote","dm-social","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
         source=args.args[0]
         q=json.loads(sys.stdin.read() if source=="-" else Path(source[1:]).read_text() if source.startswith("@") else source,object_pairs_hook=unique_keys)
         if cmd=="world-check":
@@ -86,9 +98,18 @@ def main():
             resolution.require(all((a.get("op") in kernel.dm_actions() or a.get("op")=="character_check" and "context" in a) for a in q["actions"]),"expected scoped DM adjudication")
             return kernel.transact(db,q,dm=True)
         if cmd=="transact": return kernel.transact(db,q)
+        if cmd=="turn":
+            from engine import host
+            result=host.turn(db,q)
+            if not result["committed"]:
+                print(kernel.encode(result));sys.exit(1)
+            return result
         if cmd=="import": return author.author_import(db,q)
         if cmd=="export": return portable.export(db,args.args[0])
         db.execute("pragma query_only=on");db.execute("begin")
+        if cmd in ("look","view"):
+            from engine import host,views
+            return host.look(db,q) if cmd=="look" else views.view(db,q)
         if cmd in WORLD_QUERIES:
             from engine import accounts,atlas,stories,scope
             if cmd=="dm-pending":
@@ -177,7 +198,9 @@ def text_view(result):
 if __name__=="__main__":
     try:
         result=main()
-        if "--text" in sys.argv[1:] and isinstance(result,dict):
+        if "--text" in sys.argv[1:] and isinstance(result,dict) and "text" in result and result.get("audience")=="player":
+            print(result["text"])
+        elif "--text" in sys.argv[1:] and isinstance(result,dict):
             print(text_view(result))
         else:
             print(kernel.encode(result))

@@ -109,7 +109,8 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in timeline.ACTIONS:
         require(dm,"private adjudication required")
         outcome=timeline.dispatch(db,a)
-        if not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
+        # A waiting decision (reachable only beside a migration review) still precedes any further delivery.
+        if not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone() and state(db)["waiting"] is None:
             delivery=advance(db,0,round_transition=True)
             if delivery["notices"]:
                 outcome=delivery
@@ -249,9 +250,12 @@ def transact(db,q,rng=None,*,dm=False):
             require(expected==s["revision"],"stale revision")
             if "guard" in q:
                 require(q["guard"]==scope.guard(db),"stale context")
+            review=False
             if db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
                 require(len(actions)==1 and actions[0]["op"]=="settle_pending","pending private settlement")
-            require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
+                # M7: a migration review precedes any legacy player decision that may depend on it.
+                review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
+            require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
             require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
