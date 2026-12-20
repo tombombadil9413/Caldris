@@ -1,6 +1,6 @@
-# PG-0.3 host trial protocol
+# PG-0.3.1 host trial protocol
 
-This trial compares PG-0.3 (M7.1 interface) with PG-0.2 (M6.1 console) in real ChatGPT play. Use disposable synthetic saves only. Nothing here starts the main campaign.
+This trial compares PG-0.3.1 (M7.2 interface) with PG-0.2 (M6.1 console) in real ChatGPT play. Use disposable synthetic saves only. Nothing here starts the main campaign.
 
 ## Record for every session
 
@@ -12,8 +12,9 @@ This trial compares PG-0.3 (M7.1 interface) with PG-0.2 (M6.1 console) in real C
   - Time sent.
   - Time the first substantive narration appears.
   - Time the full response completes.
-  - Number of Python tool calls.
-  - Approximate payload: the response size in bytes where the tool shows it.
+  - Number of Python tool calls, including any extra reads (`look`, `person`, `event`).
+  - Total tool output across the whole turn, in bytes, summed over every call. Add tokens only where the product actually shows them.
+  - Correctness and continuity: any fact, number or person in the narration that contradicts the engine result or an earlier turn.
 - **Failures.** Every refused call, retry, stale rejection and missing piece of context, quoted exactly.
 - **Platform observations.** Retrieval failures, upload problems and moderation warnings. These are observations only, not engine results.
 
@@ -43,7 +44,10 @@ Play freely with no script. Give Rowan a reason to leave the inn or stay, try a 
 
 ## Part C · Comparison
 
-Repeat Part A steps 3–9 and Part B in PG-0.2 under the same model and setting. Then run Parts A and B again with a second setting, Instant against Medium.
+1. Run matched scenarios in frozen PG-0.2 and in PG-0.3.1. Use the same intents from the same unplayed seed state: an ordinary scene (Part A steps 3–8) and a consequential time advance (Part A step 9, plus a later wait across the 11:00 intention).
+2. Run on Instant first. Repeat on Medium only if Instant leaves the comparison unclear.
+3. Keep controlled runs separate from free play. Repeat a scenario where practical, and report the spread, not just one number. Mark every metric that could not be observed.
+4. The two kits have different command surfaces. A difference in latency is therefore not evidence about payload size alone. Attribute it only where the per-turn calls and outputs show the cause.
 
 Report each comparison as a table with these rows:
 - calls per turn

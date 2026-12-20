@@ -1,4 +1,4 @@
-"""PG-0.3 controlled trials through fresh processes of the packaged M7.1 kit. Never plays the original seed.
+"""PG-0.3.1 controlled trials through fresh processes of the packaged M7.2 kit. Never plays the original seed.
 
 Same controls as PG-0.2's trial.py, rewritten for the one-call M7 console so call counts are comparable:
 a turn returns its receipt, changed scene and next boundary, so no separate read follows it.

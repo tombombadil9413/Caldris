@@ -1,4 +1,4 @@
-# Merewick DM console · PG-0.3 · M7.1
+# Merewick DM console · PG-0.3.1 · M7.2
 
 Run these from the extracted kit with Python 3.12 or later. This is a trusted DM interface: keep its JSON, files and arguments private. The player supplies free-form intent, never code or command strings. When you insert text, use a subprocess argument list. Only the `player` field and the output of `show … --text` are meant for direct player use. Even an unexplained interruption can reveal timing, so narrate only effects the character can perceive.
 

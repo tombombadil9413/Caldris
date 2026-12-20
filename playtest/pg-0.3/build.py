@@ -1,4 +1,4 @@
-"""PG-0.3: build the PG-0.2 Merewick fixture on the M7.1 runtime, exclusively through native authoring and action APIs."""
+"""PG-0.3.1: build the PG-0.2 Merewick fixture on the M7.2 runtime, exclusively through native authoring and action APIs."""
 import json
 from pathlib import Path
 import subprocess
@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT))
 from engine import kernel, portable, characters, atlas
 from engine.resolution import ATTRIBUTES
 
-SOURCE=ROOT/"checkpoint/Caldris-6.0-master-M7.1-staging.zip"
+SOURCE=ROOT/"checkpoint/Caldris-6.0-master-M7.2-staging.zip"
 PLACES=dict(mara="inn",nell="inn",bram="inn",linet="chapel",edda="square",jory="square",
             silas="square",tovin="ruin")
 # A private task means adjudicate the intention now. It never executes narrative prose.
@@ -114,7 +114,7 @@ def setup(path,quiet=False):
     run(path,"world-check","@"+str(HERE/"world.draft.json"))
     with TemporaryDirectory() as tmp:
         tmp=Path(tmp)
-        # The catalogue source is the verified M7.1 staging checkpoint, restored against its published receipt.
+        # The catalogue source is the verified M7.2 staging checkpoint, restored against its published receipt.
         portable.verified_restore(SOURCE,tmp/"source",json.loads(SOURCE.with_suffix(".receipt.json").read_text()))
         src=kernel.connect(tmp/"source/state.sqlite")
         try:

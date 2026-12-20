@@ -1,4 +1,4 @@
-"""Build and package the verified PG-0.3 kit: seed, exact M7.1 reader, console and guides; then smoke-test it."""
+"""Build and package the verified PG-0.3.1 kit: seed, exact M7.2 reader, console and guides; then smoke-test it."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import hashlib
@@ -11,7 +11,7 @@ import build
 from engine import portable
 
 HERE=Path(__file__).resolve().parent
-NAME="Caldris-Proving-Grounds-PG-0.3"
+NAME="Caldris-Proving-Grounds-PG-0.3.1"
 FILES=("seed.zip","seed.receipt.json","creation.json","rowan.json")
 GUIDES=("pg.py","START-HERE.md","INIT-PROMPT.md","COMMANDS.md","DM-HANDOFF.md","ROWAN.md","HOST-TRIAL.md")
 
@@ -69,7 +69,12 @@ def package(out,existing=None):
         start=run("start")
         assert start["verified"]["verified"]=="trusted-digest" and start["session"]==receipt["resume"]
         assert start["next"]["required"] is None and run("sheet")==json.loads(data["rowan.json"])
-        assert "Bent Reed" in run("--text","show","map")
+        assert run("--text","show","map").strip()=="Place: The Bent Reed"
+        # The engine's own map view, through the bundled native CLI, gives the same text and no SVG yet.
+        native=[sys.executable,"-B","run/caldris.py","--db","run/state.sqlite"]
+        q=json.dumps(dict(view="map",viewer="pg.rowan",args=dict(layer="pg.map",items=["pg.inn","pg.square","pg.r-square-inn"])))
+        assert subprocess.check_output(native+["--text","view",q],cwd=kit,text=True).strip()=="Place: The Bent Reed"
+        assert json.loads(subprocess.check_output(native+["view",q],cwd=kit,text=True))["data"]["svg"] is None
         bought=run("turn","sale",start["stamp"],"buy","1","3")
         assert bought["committed"] and bought["player"]["copper"]==4755 and bought["context"]["guard"]
         stale=run("turn","late",start["stamp"],"wait","5",ok=False)
@@ -85,7 +90,7 @@ def package(out,existing=None):
                     seed_sha256=receipt["sha256"],seed_resume=receipt["resume"],runtime=manifest["runtime"],
                     build=manifest["build"],python=sys.version.split()[0],
                     checks=["outer digest before extraction","member digests","reader fingerprint equals seed",
-                            "verified seed restore","sheet equals rowan.json","map text","one-call turn",
+                            "verified seed restore","sheet equals rowan.json","map text (console and native CLI, no SVG yet)","one-call turn",
                             "stale rejection with fresh context","wrong save digest refused",
                             "verified restore in new slot","exact retry after restore returns original receipt"])
 

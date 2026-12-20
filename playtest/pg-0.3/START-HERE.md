@@ -1,6 +1,6 @@
-# Caldris · Proving Grounds PG-0.3
+# Caldris · Proving Grounds PG-0.3.1
 
-This is a disposable playtest in Merewick. It uses the same world, opening and character as PG-0.2, and it runs on the M7.1 runtime. The DM reads the scene with one call and commits each turn with one call. The main campaign stays inactive, and the engine needs no network access or account.
+This is a disposable playtest in Merewick. It uses the same world, opening and character as PG-0.2, and it runs on the M7.2 runtime. The DM reads the scene with one call and commits each turn with one call. The main campaign stays inactive, and the engine needs no network access or account.
 
 ## 1 · Verify before running anything
 
@@ -9,7 +9,7 @@ Get the outer ZIP's SHA-256 from a source other than the ZIP itself: the publish
 ```python
 import hashlib, io, zipfile, pathlib
 EXPECTED = "PASTE-THE-64-HEX-SHA-256"
-data = pathlib.Path("Caldris-Proving-Grounds-PG-0.3.zip").read_bytes()
+data = pathlib.Path("Caldris-Proving-Grounds-PG-0.3.1.zip").read_bytes()
 assert hashlib.sha256(data).hexdigest() == EXPECTED, "wrong or altered archive: stop"
 z = zipfile.ZipFile(io.BytesIO(data))           # extract the bytes that were checked
 assert all(not n.startswith(("/", "\\")) and ".." not in n.split("/") for n in z.namelist())
@@ -26,7 +26,7 @@ If any assertion fails, stop. Do not run code from that archive.
 
 Attach the ZIP to a chat that has Python and file access, then send this message with the pinned digest filled in:
 
-> Run this disposable Caldris playtest as DM. The SHA-256 of Caldris-Proving-Grounds-PG-0.3.zip is ⟨digest⟩. Verify it with the standard-library bootstrap in START-HERE.md before running anything, extract it to a fresh folder, then read INIT-PROMPT.md and follow it. Show Rowan's sheet and open the scene. Let me choose my own actions. Keep DM information private. Do not activate a campaign.
+> Run this disposable Caldris playtest as DM. The SHA-256 of Caldris-Proving-Grounds-PG-0.3.1.zip is ⟨digest⟩. Verify it with the standard-library bootstrap in START-HERE.md before running anything, extract it to a fresh folder, then read INIT-PROMPT.md and follow it. Show Rowan's sheet and open the scene. Let me choose my own actions. Keep DM information private. Do not activate a campaign.
 
 If the chat cannot fetch the ZIP from GitHub, download it yourself and upload it. Verification is the same either way.
 

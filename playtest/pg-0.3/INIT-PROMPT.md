@@ -1,4 +1,4 @@
-# Run Proving Grounds PG-0.3
+# Run Proving Grounds PG-0.3.1
 
 Act as the DM for one disposable, noncanonical Caldris playtest. Use Python with files in a fresh folder that you extracted only after verifying the outer SHA-256 with the standard-library bootstrap in START-HERE.md. There is no main campaign, no activation, no prior player story and no external service.
 

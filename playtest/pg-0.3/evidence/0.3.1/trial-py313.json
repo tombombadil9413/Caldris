@@ -1,0 +1,938 @@
+{
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "host": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "seed_sha256": "81ea9f7a84f81502ff9f919f9d8388d66643d4b5f7a5d92c42512c2df56394d4",
+  "interaction": {
+    "start": {
+      "copper": 4758,
+      "day": 1,
+      "journal": [],
+      "location": "The Bent Reed",
+      "name": "Rowan Vale",
+      "resources": {
+        "hp": 24,
+        "mp": 16,
+        "sp": 12
+      },
+      "time": "08:00:00"
+    },
+    "stopped": {
+      "copper": 4755,
+      "day": 1,
+      "journal": [],
+      "location": "Journey interrupted",
+      "name": "Rowan Vale",
+      "resources": {
+        "hp": 24,
+        "mp": 16,
+        "sp": 12
+      },
+      "time": "10:00:00"
+    },
+    "after": {
+      "copper": 4755,
+      "day": 1,
+      "journal": [
+        {
+          "at": 36307,
+          "known_due": null,
+          "observed": "A warning is on the board.",
+          "seq": 1
+        }
+      ],
+      "location": "Merewick square",
+      "name": "Rowan Vale",
+      "resources": {
+        "hp": 24,
+        "mp": 16,
+        "sp": 12
+      },
+      "time": "10:05:07"
+    },
+    "restore_preserves_identity": true,
+    "purchase_replayed_once": true,
+    "stale_returns_fresh_context": true,
+    "posted_after_restore": true,
+    "calls": 30,
+    "cold_ms": 3894.372,
+    "turns": 20
+  },
+  "conversation": {
+    "states": [
+      "dormant",
+      "discovered",
+      "active"
+    ],
+    "explicit_consent": true,
+    "memory_restored": true,
+    "calls": 11,
+    "cold_ms": 1404.71,
+    "turns": 4
+  },
+  "practice": {
+    "initiative": {
+      "order": [
+        "pg.practice",
+        "pg.rowan"
+      ],
+      "rolls": [
+        {
+          "faces": [
+            7
+          ],
+          "modifier": 0,
+          "reason": "Initiative",
+          "total": 7
+        },
+        {
+          "faces": [
+            9
+          ],
+          "modifier": 0,
+          "reason": "Initiative",
+          "total": 9
+        }
+      ],
+      "round": 1
+    },
+    "mend": {
+      "applied": true,
+      "healed": 4,
+      "payment": {
+        "hp": 0,
+        "mp": 1
+      },
+      "rolls": [
+        {
+          "faces": [
+            6
+          ],
+          "modifier": 1,
+          "reason": "Spell magnitude",
+          "total": 7
+        }
+      ]
+    },
+    "dart": {
+      "applied": true,
+      "damage": 6,
+      "payment": {
+        "hp": 0,
+        "mp": 1
+      },
+      "rolls": [
+        {
+          "dc": 10,
+          "double_base_dice": false,
+          "faces": [
+            18
+          ],
+          "hit": true,
+          "modifier": 4,
+          "reason": "Spell attack",
+          "selected": 18,
+          "total": 22
+        },
+        {
+          "faces": [
+            5
+          ],
+          "modifier": 1,
+          "reason": "Spell magnitude",
+          "total": 6
+        }
+      ]
+    },
+    "calls": 13,
+    "cold_ms": 1626.106,
+    "turns": 8
+  },
+  "week": {
+    "occurrences": [
+      [
+        "pg.warning",
+        36000,
+        36000,
+        "settled"
+      ],
+      [
+        "pg.inspect",
+        39600,
+        39600,
+        "settled"
+      ],
+      [
+        "pg.records",
+        43200,
+        43200,
+        "settled"
+      ],
+      [
+        "pg.salvage-approach",
+        64800,
+        64800,
+        "settled"
+      ],
+      [
+        "pg.salvage-attempt",
+        67380,
+        67380,
+        "settled"
+      ],
+      [
+        "pg.review",
+        118800,
+        118800,
+        "settled"
+      ],
+      [
+        "pg.order",
+        129600,
+        129600,
+        "settled"
+      ],
+      [
+        "pg.donations",
+        151200,
+        151200,
+        "settled"
+      ]
+    ],
+    "paid_once_at": 115200,
+    "wage_copper": 50,
+    "elapsed": 604800,
+    "voluntary_quests_accepted": 0,
+    "calls": 26,
+    "cold_ms": 3203.337,
+    "turns": 21
+  },
+  "quiet": {
+    "elapsed": 604800,
+    "cold_commit_ms": 70.486,
+    "calls": 1,
+    "events": 0
+  },
+  "processes": [
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "start",
+      "action": null,
+      "ms": 188.286,
+      "bytes": 7801,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "person",
+      "action": null,
+      "ms": 148.775,
+      "bytes": 1951,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "ask",
+      "ms": 149.392,
+      "bytes": 766,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "price",
+      "action": null,
+      "ms": 129.416,
+      "bytes": 480,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "buy",
+      "ms": 142.51,
+      "bytes": 625,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "price",
+      "action": null,
+      "ms": 118.009,
+      "bytes": 0,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "buy",
+      "ms": 182.934,
+      "bytes": 1272,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "buy",
+      "ms": 111.942,
+      "bytes": 1271,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "buy",
+      "ms": 109.011,
+      "bytes": 628,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "check",
+      "ms": 119.405,
+      "bytes": 853,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "walk",
+      "ms": 127.72,
+      "bytes": 8484,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "price",
+      "action": null,
+      "ms": 103.628,
+      "bytes": 0,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "ask",
+      "ms": 121.968,
+      "bytes": 634,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 110.333,
+      "bytes": 8573,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "walk",
+      "ms": 125.513,
+      "bytes": 7640,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 123.358,
+      "bytes": 7625,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "walk",
+      "ms": 120.414,
+      "bytes": 1689,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 109.972,
+      "bytes": 870,
+      "status": 1
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "where",
+      "action": null,
+      "ms": 104.803,
+      "bytes": 335,
+      "status": 0
+    },
+    {
+      "slot": "turns",
+      "reader": "pg",
+      "cmd": "save",
+      "action": null,
+      "ms": 190.547,
+      "bytes": 372,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "restore",
+      "action": null,
+      "ms": 151.506,
+      "bytes": 1947,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "buy",
+      "ms": 108.601,
+      "bytes": 1504,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 109.175,
+      "bytes": 0,
+      "status": 1
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 112.974,
+      "bytes": 1278,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 109.561,
+      "bytes": 778,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "resume",
+      "ms": 124.779,
+      "bytes": 1257,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 161.968,
+      "bytes": 8651,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "event",
+      "action": null,
+      "ms": 109.725,
+      "bytes": 830,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 129.935,
+      "bytes": 8767,
+      "status": 0
+    },
+    {
+      "slot": "recovery",
+      "reader": "native",
+      "cmd": "verify",
+      "action": null,
+      "ms": 138.212,
+      "bytes": 125,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "pg",
+      "cmd": "start",
+      "action": null,
+      "ms": 149.626,
+      "bytes": 7801,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "native",
+      "cmd": "look",
+      "action": null,
+      "ms": 104.004,
+      "bytes": 7162,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "native",
+      "cmd": "dm-world",
+      "action": null,
+      "ms": 98.329,
+      "bytes": 3641,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "native",
+      "cmd": "turn",
+      "action": null,
+      "ms": 122.899,
+      "bytes": 7265,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "native",
+      "cmd": "turn",
+      "action": null,
+      "ms": 122.776,
+      "bytes": 7541,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "native",
+      "cmd": "turn",
+      "action": null,
+      "ms": 122.748,
+      "bytes": 7506,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "native",
+      "cmd": "turn",
+      "action": null,
+      "ms": 119.085,
+      "bytes": 7545,
+      "status": 0
+    },
+    {
+      "slot": "talk",
+      "reader": "pg",
+      "cmd": "save",
+      "action": null,
+      "ms": 212.391,
+      "bytes": 369,
+      "status": 0
+    },
+    {
+      "slot": "talk-restored",
+      "reader": "pg",
+      "cmd": "restore",
+      "action": null,
+      "ms": 149.546,
+      "bytes": 8148,
+      "status": 0
+    },
+    {
+      "slot": "talk-restored",
+      "reader": "native",
+      "cmd": "dm-social",
+      "action": null,
+      "ms": 97.412,
+      "bytes": 1928,
+      "status": 0
+    },
+    {
+      "slot": "talk-restored",
+      "reader": "pg",
+      "cmd": "event",
+      "action": null,
+      "ms": 105.894,
+      "bytes": 4001,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "start",
+      "action": null,
+      "ms": 151.051,
+      "bytes": 7801,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 116.351,
+      "bytes": 770,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 123.332,
+      "bytes": 775,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 121.606,
+      "bytes": 7586,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "quote",
+      "action": null,
+      "ms": 112.936,
+      "bytes": 405,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "mend",
+      "ms": 137.817,
+      "bytes": 7601,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "sheet",
+      "action": null,
+      "ms": 105.585,
+      "bytes": 2579,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 126.345,
+      "bytes": 927,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 120.043,
+      "bytes": 774,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "quote",
+      "action": null,
+      "ms": 104.754,
+      "bytes": 409,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 124.259,
+      "bytes": 7722,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 146.155,
+      "bytes": 767,
+      "status": 0
+    },
+    {
+      "slot": "practice",
+      "reader": "pg",
+      "cmd": "verify",
+      "action": null,
+      "ms": 135.872,
+      "bytes": 125,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "start",
+      "action": null,
+      "ms": 160.907,
+      "bytes": 7801,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 108.289,
+      "bytes": 0,
+      "status": 1
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 143.126,
+      "bytes": 7886,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 115.473,
+      "bytes": 7489,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 150.452,
+      "bytes": 7889,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 113.833,
+      "bytes": 7492,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 123.4,
+      "bytes": 771,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 125.028,
+      "bytes": 7793,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "where",
+      "action": null,
+      "ms": 107.815,
+      "bytes": 49,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "where",
+      "action": null,
+      "ms": 105.879,
+      "bytes": 46,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "where",
+      "action": null,
+      "ms": 98.781,
+      "bytes": 46,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 118.892,
+      "bytes": 7612,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 122.537,
+      "bytes": 8054,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 115.784,
+      "bytes": 7612,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 124.029,
+      "bytes": 7665,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 125.598,
+      "bytes": 7665,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "where",
+      "action": null,
+      "ms": 106.109,
+      "bytes": 47,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "batch",
+      "ms": 128.866,
+      "bytes": 8007,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 133.143,
+      "bytes": 7612,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 126.338,
+      "bytes": 8007,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 122.56,
+      "bytes": 7614,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 121.411,
+      "bytes": 7917,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 136.325,
+      "bytes": 7525,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 123.476,
+      "bytes": 7937,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "settle",
+      "ms": 121.732,
+      "bytes": 7525,
+      "status": 0
+    },
+    {
+      "slot": "events",
+      "reader": "pg",
+      "cmd": "turn",
+      "action": "wait",
+      "ms": 123.554,
+      "bytes": 7564,
+      "status": 0
+    }
+  ]
+}

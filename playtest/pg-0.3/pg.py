@@ -1,4 +1,4 @@
-"""PG-0.3 Merewick DM console on the M7.1 host adapter. Disposable, synthetic, schema 8.
+"""PG-0.3.1 Merewick DM console on the M7.2 host adapter. Disposable, synthetic, schema 8.
 
 Every read is one call (look) and every turn is one call (turn), which returns the receipt, the changed
 scoped context and the next boundary. All rules, dice, costs, time and persistence stay in the engine.
@@ -37,7 +37,7 @@ def trusted(value):
 
 def restore(source,target,digest):
     out=portable.verified_restore(source,target,digest)
-    require(out["schema"]==8 and not out["legacy"],"PG-0.3 saves use the fingerprinted M7 runtime")
+    require(out["schema"]==8 and not out["legacy"],"PG-0.3.1 saves use the fingerprinted M7 runtime")
     db=kernel.connect(target/"state.sqlite")
     try:
         check_save(db)
@@ -234,17 +234,7 @@ def main():
                 given=dict(calendar="pg.clock")
             else:
                 given={}
-            try:
-                out=views.view(db,dict(view=name,viewer=PC,args=given))
-            except ValueError as exc:
-                # Known M7.1 gap: the map view refuses when nothing is drawable, before its text fallback.
-                # Same disclosure gates, no geometry; reported for an engine fix rather than patched here.
-                if name!="map" or str(exc)!="no visible geometry":
-                    raise
-                data=dict(svg=None,svg_unavailable="no visible geometry",
-                          known=views._map_facts(db,PC,given["items"]))
-                out=dict(contract=views.CONTRACT,view="map",audience="player",viewer=PC,
-                         revision=kernel.state(db)["revision"],data=data,text=views.text("map",data))
+            out=views.view(db,dict(view=name,viewer=PC,args=given))
             return out["text"] if opts.text else out
         if cmd=="sheet":
             return characters.sheet(db,PC)
