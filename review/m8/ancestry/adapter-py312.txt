@@ -1,0 +1,11 @@
+test_exact_sources_and_choices_in_read_only_preview (test_m8_ancestry.Ancestry.test_exact_sources_and_choices_in_read_only_preview) ... ok
+test_existing_staged_gate_and_portable_reader_remain_in_effect (test_m8_ancestry.Ancestry.test_existing_staged_gate_and_portable_reader_remain_in_effect) ... ok
+test_m8c_scope_shape_and_context (test_m8_ancestry.Ancestry.test_m8c_scope_shape_and_context) ... ok
+test_mixed_selects_one_complete_package (test_m8_ancestry.Ancestry.test_mixed_selects_one_complete_package) ... ok
+test_scope_and_lineages (test_m8_ancestry.Ancestry.test_scope_and_lineages) ... ok
+test_validation_fails_closed_and_preserves_legacy_creator (test_m8_ancestry.Ancestry.test_validation_fails_closed_and_preserves_legacy_creator) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.544s
+
+OK

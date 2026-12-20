@@ -1,0 +1,183 @@
+"""M8C ancestry-specific modules awaiting the shared creator and resolver hooks.
+
+Never change budgets or calculate a final check total here. The caller supplies
+one validated purpose from a native, DM-scoped check consumer.
+"""
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+
+from engine import characters
+from engine.resolution import CURRENTS, fields, label, require
+
+
+PINS = {
+    "ancestry.beastkin": "de4949b2ff7724c6d76c7ff922a49a1a8253a96b7982661fbd9ef0877195e1e8",
+    "ancestry.draconic": "92af6328d37efd3df11273a053c79e4161393c4a44fcd60a4379c0fb52c4533a",
+    "ancestry.dwarf": "2fc33e82821c2f7ae118b21252a46b7b806ff04ff7598e21064e802a3942bba3",
+    "ancestry.elf": "8f65e4b9a5b40dbd886b1c08b3a345c22b1ee1fb30ee98ee95aca550594120a4",
+    "ancestry.fae_blooded": "07b408bb22f3aa5e76f2055a592fac869344eb1f99479bf4d33335b8e64264fc",
+    "ancestry.halfling": "abf2397731e647230ad122af59f9a7bb53db3fd12c5d37072bc8825e4c94ddb6",
+    "ancestry.human": "6b4e8ad0bfb6bb86adf1882b52805cd4c75ac9cdef7e2e89c8c81c1215d87401",
+    "ancestry.mixed_heritage": "e3f47d1a28f19fe7d1e4530520772313292a9260cbb45eaae921cf10dc3beec1",
+    "ancestry.orc": "8bb9d723f6525662b439fc7ff081295c82b35ef572b510844732dab42b77b57e",
+    "ancestry.riverborn": "f1d266ced22e88a521bd432444879e8a20157aba43ebb4501a61a8ea682d0bdb",
+}
+MIXED = "ancestry.mixed_heritage"
+HERITAGES = tuple(key for key in PINS if key != MIXED)
+OPTIONS = {
+    "ancestry.beastkin": {"sense": ("scent", "hearing"), "locomotion": ("climbing", "surefooted")},
+    "ancestry.draconic": {"thermal": ("warm", "cold")},
+}
+
+
+@dataclass(frozen=True)
+class Check:
+    trait: str
+    purpose: str
+    amount: int = 2
+    skill: str | None = None
+    choice: tuple[str, str] | None = None
+    context: str = "active"
+
+
+@dataclass(frozen=True)
+class Selection:
+    ancestry: str
+    heritages: tuple[str, ...]
+    package: str
+    choices: tuple[tuple[str, str], ...]
+
+
+CHECKS = {
+    "ancestry.beastkin": (
+        Check("scent-lineage", "scent_based_tracking", choice=("sense", "scent")),
+        Check("hearing-lineage", "hearing_based_detection", choice=("sense", "hearing")),
+        Check("climbing-lineage", "ordinary_climbing", choice=("locomotion", "climbing")),
+        Check("surefooted-lineage", "footing_on_uneven_natural_ground", choice=("locomotion", "surefooted")),
+    ),
+    "ancestry.draconic": (
+        Check("warm-lineage", "resist_ordinary_heat_exposure", choice=("thermal", "warm"), context="resistance"),
+        Check("cold-lineage", "resist_ordinary_cold_exposure", choice=("thermal", "cold"), context="resistance"),
+    ),
+    "ancestry.dwarf": (
+        Check("grounded-stance", "resist_forced_displacement_on_solid_ground", context="resistance"),
+        Check("mineral-familiarity", "identify_natural_stone_or_ore_by_examination", skill="Lore"),
+    ),
+    "ancestry.elf": (
+        Check("attentive-hearing", "investigate_faint_audible_details", skill="Investigation"),
+    ),
+    "ancestry.fae_blooded": (
+        Check("glamour-awareness", "compare_observable_visual_illusion_contradiction"),
+        Check("unfettered-sleep", "resist_external_supernatural_sleep", context="resistance"),
+    ),
+    "ancestry.halfling": (
+        Check("careful-footing", "balance_on_narrow_stable_surface"),
+    ),
+    "ancestry.human": (
+        Check("adaptable-practice", "consequential_unfamiliar_tools_or_local_methods", amount=1),
+    ),
+    "ancestry.orc": (
+        Check("steady-under-strain", "resist_grip_loss_from_ordinary_impact", context="resistance"),
+        Check("hardy-constitution", "resist_ordinary_foodborne_illness", context="resistance"),
+    ),
+    "ancestry.riverborn": (
+        Check("water-adaptation", "swim_in_ordinary_current", skill="Swimming"),
+    ),
+}
+
+
+def ref(key):
+    return {"id": key, "version": 1}
+
+
+def source(db, reference):
+    """Read the original imported source body, rejecting unexpected revisions and data."""
+    fields(reference, ("id", "version"))
+    key = reference["id"]
+    require(isinstance(key, str) and key in PINS and type(reference["version"]) is int
+            and reference["version"] == 1, "unmapped ancestry revision")
+    data = characters.record(db, reference, {"ancestry"})
+    raw = data.get("m6_source")
+    require(isinstance(raw, str) and sha256(raw.encode()).hexdigest() == PINS[key], "unreviewed ancestry source")
+    row = json.loads(raw)
+    require(row["id"] == key and row["revision"] == 1 and row["visibility"] == "player",
+            "unexpected ancestry source identity")
+    return row
+
+
+def select(db, reference, choices, *, origin_ancestries):
+    """Validate a complete preview or confirmed selection without spending or writing."""
+    source(db, reference)
+    require(reference in origin_ancestries, "ineligible starting ancestry")
+    key = reference["id"]
+    heritages = ()
+    package = key
+    if key == MIXED:
+        fields(choices, ("heritages", "package", "package_choices"))
+        members = choices["heritages"]
+        require(isinstance(members, list) and all(isinstance(k, str) and k in HERITAGES for k in members),
+                "select established ancestral heritages")
+        require(len(members) >= 2 and len(members) == len(set(members)), "select two or more distinct heritages")
+        package = choices["package"]
+        require(package in members, "select one full mechanical package from the chosen heritages")
+        for member in members:
+            source(db, ref(member))
+        heritages = tuple(members)
+        choices = choices["package_choices"]
+    if package == "ancestry.human":
+        fields(choices, ("skill",))
+        skill = label(choices["skill"])
+        require(skill not in CURRENTS and not skill.startswith("current:"), "choose an ordinary non-current skill")
+        characters.known_skill(db, skill, "Unkindled")
+    else:
+        options = OPTIONS.get(package, {})
+        fields(choices, tuple(options))
+        require(all(choices[k] in values for k, values in options.items()), "invalid ancestry lineage")
+    return Selection(key, heritages, package, tuple(sorted(choices.items())))
+
+
+def player_view(db, selection):
+    """Project authored public descriptions and confirmed choices only."""
+    ancestry = source(db, ref(selection.ancestry))
+    package = source(db, ref(selection.package)) if selection.package != selection.ancestry else ancestry
+    return dict(name=ancestry["name"], appearance=ancestry["appearance"],
+                heritages=[source(db, ref(key))["name"] for key in selection.heritages],
+                package=package["name"], typical_lifespan=package["typical_lifespan"],
+                choices=dict(selection.choices), traits=package["traits"],
+                limitations=list(dict.fromkeys((ancestry["limitations"], package["limitations"]))))
+
+
+def player_text(view):
+    """Text fallback for the same public ancestry projection."""
+    lines = [view["name"], view["appearance"]]
+    if view["heritages"]:
+        lines.append("Heritages — " + ", ".join(view["heritages"]))
+        lines.append("Mechanical package — " + view["package"])
+    lines.append("Typical lifespan — " + view["typical_lifespan"])
+    lines.extend(f"{key.capitalize()} — {value}" for key, value in view["choices"].items())
+    return "\n".join(lines + view["traits"] + view["limitations"])
+
+
+def scopes(selection):
+    """Project only the normalized package and lineage choices into M8C scopes."""
+    choices = dict(selection.choices)
+    result = {}
+    for effect in CHECKS[selection.package]:
+        if effect.choice and choices.get(effect.choice[0]) != effect.choice[1]:
+            continue
+        skill = choices["skill"] if effect.trait == "adaptable-practice" else effect.skill
+        result[effect.purpose] = dict(
+            purpose=effect.purpose, skills=(skill if skill is not None else "any",),
+            contexts=(effect.context,), attributes=None, grant="bonus", amount=effect.amount,
+            against=None, excludes=(), group=None,
+        )
+    return result
+
+
+def check_contribution(selection, *, skill, purpose):
+    """Isolated fixture helper. The runtime consumes scopes via its shared resolver."""
+    scope = scopes(selection).get(purpose)
+    if scope and (scope["skills"] == ("any",) or skill in scope["skills"]):
+        return next(effect for effect in CHECKS[selection.package] if effect.purpose == purpose)
+    return None
