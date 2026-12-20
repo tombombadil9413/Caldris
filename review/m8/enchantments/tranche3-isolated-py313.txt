@@ -1,0 +1,13 @@
+test_capacity_and_interrupted_eligible_seconds (test_m8d_candidates.FixedFacility.test_capacity_and_interrupted_eligible_seconds) ... ok
+test_explicit_terms_and_access_before_placement_or_payment (test_m8d_candidates.FixedFacility.test_explicit_terms_and_access_before_placement_or_payment) ... ok
+test_deflection_plans_one_reaction_with_exact_lot_energy (test_m8d_candidates.ItemIntents.test_deflection_plans_one_reaction_with_exact_lot_energy) ... ok
+test_scope_binding_refusals_and_original_record (test_m8d_candidates.ItemIntents.test_scope_binding_refusals_and_original_record) ... ok
+test_steady_heart_scope_and_identical_lots (test_m8d_candidates.ItemIntents.test_steady_heart_scope_and_identical_lots) ... ok
+test_thermal_shunt_selects_one_fire_component_and_uses_d08_trait (test_m8d_candidates.ItemIntents.test_thermal_shunt_selects_one_fire_component_and_uses_d08_trait) ... ok
+test_ward_requires_a_new_stabilizable_living_transition (test_m8d_candidates.ItemIntents.test_ward_requires_a_new_stabilizable_living_transition) ... ok
+test_terminal_targets_typed_damage_reward_and_retry (test_m8d_replay.TerminalBindings.test_terminal_targets_typed_damage_reward_and_retry) ... skipped "requires Claude's R-M8-10 replay"
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.195s
+
+OK (skipped=1)
