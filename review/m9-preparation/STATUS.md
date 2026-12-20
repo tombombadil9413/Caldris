@@ -29,3 +29,7 @@ Subsequent d5fab40 records all five player rulings in DECISIONS.md via a05c6b4. 
 ## QA4 · Balance
 
 [Baseline](builds-m72/balance-0/matrix.csv) and [A1](builds-a1/balance-0/matrix.csv) matched byte for byte. Each has 26 native creation and progression histories at five levels, exact distributions, 10,000 seeded physical threshold trials per row and Wilson intervals. Native shortbow, leather, ammunition, Force Dart and Mend controls passed. The L1 extreme build averages 5.475 Dart damage against defense 13 versus 3.525 for the archmage but has only 16 HP versus 24. This is a sensitivity result. Real opponents, authored perk combinations and artifact programs remain outside the supported comparison.
+
+## Priority 1 · QA-005 · R1 restraint bypass
+
+On 105853c, [51 upstream tests passed](r1-tests.log). [Independent replay](check-r1/restraint-0/events.jsonl) restores an active Arcane Snare, preserves a tie on retry and releases on a one-point win. During a second hold the target can walk for 59 seconds while still restrained. Guard voluntary travel as well as combat movement. [All five open findings reproduced](check-r1/summary.json). R1 adds four restraint mappings and brings the [crosswalk](check-r1/catalogue-0/events.jsonl) to 62 programs with 23 partial. The current decision register supersedes stale pending-language in the roadmap.

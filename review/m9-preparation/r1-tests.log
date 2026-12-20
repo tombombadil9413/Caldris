@@ -1,0 +1,56 @@
+test_m72_checkpoint_restores_and_reexports_as_m8 (test_m8_portable.Compatibility.test_m72_checkpoint_restores_and_reexports_as_m8) ... ok
+test_m8_bundle_without_registry_is_refused (test_m8_portable.Compatibility.test_m8_bundle_without_registry_is_refused) ... ok
+test_caster_may_be_caught_and_mastery_changes_shape (test_m8_spells.AreaDamage.test_caster_may_be_caught_and_mastery_changes_shape) ... ok
+test_every_area_entry_learned_and_mastered (test_m8_spells.AreaDamage.test_every_area_entry_learned_and_mastered) ... ok
+test_exposure_is_validated_before_any_payment (test_m8_spells.AreaDamage.test_exposure_is_validated_before_any_payment) ... ok
+test_fireball_independent_rolls_per_target (test_m8_spells.AreaDamage.test_fireball_independent_rolls_per_target) ... ok
+test_lightning_chain_cap_and_separation (test_m8_spells.AreaDamage.test_lightning_chain_cap_and_separation) ... ok
+test_afterimage_reaction_only_against_sight_attacks (test_m8_spells.AttackConditions.test_afterimage_reaction_only_against_sight_attacks) ... ok
+test_blur_first_sight_attack_each_round (test_m8_spells.AttackConditions.test_blur_first_sight_attack_each_round) ... ok
+test_dread_disadvantage_on_next_attack_only (test_m8_spells.AttackConditions.test_dread_disadvantage_on_next_attack_only) ... ok
+test_mirror_double_spent_after_blur (test_m8_spells.AttackConditions.test_mirror_double_spent_after_blur) ... ok
+test_phantom_pain_penalises_attacks_and_demanding_checks (test_m8_spells.AttackConditions.test_phantom_pain_penalises_attacks_and_demanding_checks) ... ok
+test_bless_is_expended_and_never_stacks (test_m8_spells.CheckModifiers.test_bless_is_expended_and_never_stacks) ... ok
+test_camouflage_scent_sound_and_shroud_scopes (test_m8_spells.CheckModifiers.test_camouflage_scent_sound_and_shroud_scopes) ... ok
+test_clear_mind_and_courage (test_m8_spells.CheckModifiers.test_clear_mind_and_courage) ... ok
+test_veil_scope_self_target_and_exclusivity (test_m8_spells.CheckModifiers.test_veil_scope_self_target_and_exclusivity) ... ok
+test_wind_step_movement_does_not_stack (test_m8_spells.CheckModifiers.test_wind_step_movement_does_not_stack) ... ok
+test_dawn_chorus_named_recipients (test_m8_spells.GroupAndTransfer.test_dawn_chorus_named_recipients) ... ok
+test_featherfall_and_water_cushion_absorb_a_declared_fall (test_m8_spells.GroupAndTransfer.test_featherfall_and_water_cushion_absorb_a_declared_fall) ... ok
+test_mana_transfer_personal_mana_within_capacity (test_m8_spells.GroupAndTransfer.test_mana_transfer_personal_mana_within_capacity) ... ok
+test_arcane_shield_defends_one_physical_attack (test_m8_spells.Protection.test_arcane_shield_defends_one_physical_attack) ... ok
+test_barkskin_physical_dr_does_not_stack (test_m8_spells.Protection.test_barkskin_physical_dr_does_not_stack) ... ok
+test_fire_ward_absorbs_spell_fire_after_mitigation (test_m8_spells.Protection.test_fire_ward_absorbs_spell_fire_after_mitigation) ... ok
+test_frost_ward_matches_only_cold (test_m8_spells.Protection.test_frost_ward_matches_only_cold) ... ok
+test_greater_mend_repairs_one_identified_structural_injury (test_m8_spells.Protection.test_greater_mend_repairs_one_identified_structural_injury) ... ok
+test_radiant_ward_only_against_spell_damage (test_m8_spells.Protection.test_radiant_ward_only_against_spell_damage) ... ok
+test_reaction_retry_and_restore_never_charge_twice (test_m8_spells.Protection.test_reaction_retry_and_restore_never_charge_twice) ... ok
+test_shield_ally_protection_after_refinement_and_reaction_budget (test_m8_spells.Protection.test_shield_ally_protection_after_refinement_and_reaction_budget) ... ok
+test_spi_scaling_terms (test_m8_spells.Protection.test_spi_scaling_terms) ... ok
+test_stone_ward_and_bark_guard_cover_physical_types (test_m8_spells.Protection.test_stone_ward_and_bark_guard_cover_physical_types) ... ok
+test_stoneskin_pool_persists_and_discharges (test_m8_spells.Protection.test_stoneskin_pool_persists_and_discharges) ... ok
+test_wind_ward_only_against_ranged_weapon_attacks (test_m8_spells.Protection.test_wind_ward_only_against_ranged_weapon_attacks) ... ok
+test_every_mapping_pins_its_staged_row_and_validates (test_m8_spells.Registry.test_every_mapping_pins_its_staged_row_and_validates) ... ok
+test_revised_source_row_stops_executing (test_m8_spells.Registry.test_revised_source_row_stops_executing) ... ok
+test_arcane_snare_hold_escape_and_end (test_m8_spells.Restraints.test_arcane_snare_hold_escape_and_end) ... ok
+test_restraint_expires_with_its_effect (test_m8_spells.Restraints.test_restraint_expires_with_its_effect) ... ok
+test_root_grip_halves_movement_then_mastered_restrains (test_m8_spells.Restraints.test_root_grip_halves_movement_then_mastered_restrains) ... ok
+test_stone_snare_escape_costs_the_action_in_battle (test_m8_spells.Restraints.test_stone_snare_escape_costs_the_action_in_battle) ... ok
+test_stone_snare_hp (test_m8_spells.Restraints.test_stone_snare_hp) ... ok
+test_glacial_spear (test_m8_spells.Riders.test_glacial_spear) ... ok
+test_ice_lance_slow_lasts_until_casters_next_turn_and_does_not_stack (test_m8_spells.Riders.test_ice_lance_slow_lasts_until_casters_next_turn_and_does_not_stack) ... ok
+test_vine_lash_mastered_pull_replaces_spi (test_m8_spells.Riders.test_vine_lash_mastered_pull_replaces_spi) ... ok
+test_water_jet_declared_push (test_m8_spells.Riders.test_water_jet_declared_push) ... ok
+test_arcane_shield_covers_physical_defense_spell_attacks (test_m8_spells.Rulings.test_arcane_shield_covers_physical_defense_spell_attacks) ... ok
+test_mastered_dread_also_burdens_one_intimidation_resistance (test_m8_spells.Rulings.test_mastered_dread_also_burdens_one_intimidation_resistance) ... ok
+test_radiant_ward_supernatural_ability_but_not_mundane_attack (test_m8_spells.Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack) ... ok
+test_wind_ward_follows_material_delivery_not_origin (test_m8_spells.Rulings.test_wind_ward_follows_material_delivery_not_origin) ... ok
+test_fire_lash_requirements_change_at_mastery (test_m8_spells.SingleTargetDamage.test_fire_lash_requirements_change_at_mastery) ... ok
+test_force_lance (test_m8_spells.SingleTargetDamage.test_force_lance) ... ok
+test_radiant_lance (test_m8_spells.SingleTargetDamage.test_radiant_lance) ... ok
+test_stone_fist_mastered_penetration (test_m8_spells.SingleTargetDamage.test_stone_fist_mastered_penetration) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 32.136s
+
+OK
