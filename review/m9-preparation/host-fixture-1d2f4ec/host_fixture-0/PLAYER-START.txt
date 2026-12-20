@@ -1,0 +1,128 @@
+You are Ari Flint at Alder Relay. Iona Reed and Dane Pike are present.
+There is a portable synthetic bench. The track leads to Slate Landing.
+What do you do?
+
+SHEET
+Ari Flint · Level 1 · Kindled
+0 lifetime XP · 4670 copper
+HP 24/24  MP 12/12  SP 12/12
+AGI +0 (+0)  CHA +0 (+0)  INT +2 (+2)  SPI +0 (+0)  STR +0 (+0)  VIT +0 (+0)
+Defense 10 · Magical resistance 10 · Arcane Capacity 10
+Carried 2650 g of 45 kg
+Arcane · rank 1
+Medicine · rank 1
+Smithing · rank 1
+
+INVENTORY
+carried micrograms: 2650000000
+carried g: 2650
+capacity g: 45000
+encumbrance: unencumbered
+arcane load: 0
+arcane capacity: 10
+arcane status: stable
+lots:
+  -
+    count: 1
+    entry:
+      id: fixture.equipment
+      version: 1
+    lot: fixture.equipment
+    location: carried
+    quality: standard
+    maximum: 8000
+    condition: 8000
+    band: excellent
+    penalty: 0
+    capacity: 6
+  -
+    count: 15
+    entry:
+      id: fixture.material
+      version: 1
+    lot: fixture.material
+    location: carried
+    quality: standard
+    maximum: None
+    condition: None
+    band: untracked
+    penalty: 0
+    capacity: 6
+  -
+    count: 1
+    entry:
+      id: fixture.weapon
+      version: 1
+    lot: fixture.weapon
+    location: carried
+    quality: standard
+    maximum: 10000
+    condition: 10000
+    band: excellent
+    penalty: 0
+    capacity: 6
+  -
+    count: 1
+    entry:
+      id: fixture.shield
+      version: 1
+    lot: fixture.shield
+    location: carried
+    quality: standard
+    maximum: None
+    condition: None
+    band: untracked
+    penalty: 0
+    capacity: 6
+  -
+    count: 1
+    entry:
+      id: weapon.dagger
+      version: 1
+    lot: weapon.dagger
+    location: carried
+    quality: standard
+    maximum: 10000
+    condition: 10000
+    band: excellent
+    penalty: 0
+    capacity: 6
+
+SPELLBOOK
+spells:
+  -
+    entry:
+      id: radiance.mend
+      version: 1
+    mastery: Learned
+    mastery units: 0
+    int gate: -1
+    natural int eligible: True
+    effective int eligible: True
+  -
+    entry:
+      id: fixture.ward
+      version: 1
+    mastery: Learned
+    mastery units: 0
+    int gate: -1
+    natural int eligible: True
+    effective int eligible: True
+  -
+    entry:
+      id: arcane.force_dart
+      version: 1
+    mastery: Learned
+    mastery units: 0
+    int gate: -1
+    natural int eligible: True
+    effective int eligible: True
+maintained:
+  maintained: none
+
+JOURNAL
+[0s] Iona keeps the relay. Dane is waiting at the worktable. The relay track leads to Slate Landing.
+
+MAP
+Place: Alder Relay
+Place: Slate Landing

@@ -46,7 +46,7 @@ def doc(level=1, **overrides):
 
 
 class Session:
-    def __init__(self,lab,name="setup",events=True,actors=True,customize=None,gear=()):
+    def __init__(self,lab,name="setup",events=True,actors=True,customize=None,gear=(),customize_world=None):
         self.lab, self.name = lab,name
         self.path = lab.tmp/(name+".sqlite")
         kernel.init(self.path,True)
@@ -65,6 +65,8 @@ class Session:
             x["milestone"]=[]
             x["quest"][0]["deadline"]=dict(kind="none")
         x["route"][0]["distance_m"]=100
+        if customize_world:
+            customize_world(x)
         origin=kernel.lookup(self.db,"fixture.origin")
         origin["version"]=2
         if gear:

@@ -1,5 +1,7 @@
 # Independent QA · M9 preparation
 
+**M8 host fixture at 1d2f4ec.** The [verified synthetic QA kit](M8-HOST-FIXTURE.md) includes a matching reader, SHA-256 and native smoke evidence. Actual ChatGPT host testing is pending.
+
 **Current at M8 16a48b7.** [Core QA readiness results](CORE-QA-RESULTS.md) verify both newly registered creature fixes, refresh the catalogue matrix and provide the M0–M10 evidence crosswalk. Five creature acceptance cases remain blocked. M11 is suspended.
 
 **At M8 d75e644.** The [independent C1/C2 creature audit](M8-CREATURE-AUDIT.md) verified all 100 sheets and the seven earlier fixes. Two newly approved R-M8-08 behaviors still need implementation.

@@ -1,0 +1,11 @@
+test_numbing_and_claimed_resistance_effects (test_m8_creatures.Riders.test_numbing_and_claimed_resistance_effects) ... ok
+test_slow_and_chill_reduce_movement_without_stacking (test_m8_creatures.Riders.test_slow_and_chill_reduce_movement_without_stacking) ... ok
+test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored (test_m8_creatures.Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored) ... ok
+test_grapples_use_the_authored_rank_reach_medium_and_pull (test_m8_creatures.Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull) ... ok
+test_glare_expires_with_the_targets_turn_and_roots_take_three (test_m8_creatures.Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three) ... ok
+test_web_and_vines_restrain_with_their_authored_escape (test_m8_creatures.Holds.test_web_and_vines_restrain_with_their_authored_escape) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.935s
+
+OK
