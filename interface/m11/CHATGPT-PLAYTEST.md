@@ -1,6 +1,6 @@
 # Private Caldris playtest in ChatGPT
 
-The first in-ChatGPT test is a read-only synthetic folio. It can open Rowan’s character sheet, inventory, spellbook, map, journal, relationships and finances. Map geometry follows the fixture’s discoveries. The existing local prototype still supports its guarded inventory turn. The private host test publishes only the view tool and issues no inventory tickets.
+The first in-ChatGPT test is a read-only synthetic folio. It can open Rowan’s character sheet, inventory, spellbook, map, journal, relationships and finances, plus the M7.2 preview of Mira’s separate synthetic draft. Map geometry follows the fixture’s discoveries. The existing local prototype still supports its guarded inventory turn. The private host test publishes only the view tool and issues no inventory tickets.
 
 ## Provision the private connection
 
@@ -25,6 +25,6 @@ Use OpenAI Secure MCP Tunnel in a Platform organization linked to the intended C
 4. In [ChatGPT’s connector settings](https://chatgpt.com/#settings/Connectors), add a private custom MCP server with **Tunnel** as the connection and select the provisioned tunnel. Apply whatever connector authentication the workspace requires. Keep the poller running during discovery and play.
 5. In a new ChatGPT web conversation with the app selected, ask “Open Rowan Vale’s character sheet in Caldris.” Verify the tool call, folio rendering, map area navigation, journal pagination and fallback text. Record the observed result before sharing any conversation launch link. Repeat separately in each supported mobile client.
 
-A local MCP SDK client and Chromium sandbox verify the adapter and widget interface. The Cloud download preview requires the owner session and serves the existing artifacts, so its URL is unsuitable for ChatGPT tool traffic. Actual tunnel polling, connector creation and an in-ChatGPT call require the linked workspace’s authorization.
+The local MCP SDK client exercised all eight views over Streamable HTTP, including disclosure checks and rejection of a complete mutation request. The Chromium sandbox verifies the widget interface. [Test log](evidence/creator-and-http.log) The Cloud download preview requires the owner session and serves the existing artifacts, so its URL is unsuitable for ChatGPT tool traffic. Actual tunnel polling, connector creation and an in-ChatGPT call require the linked workspace’s authorization.
 
 [OpenAI Secure MCP Tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) · [Connect an app to ChatGPT](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt/)

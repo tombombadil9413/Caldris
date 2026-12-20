@@ -1,6 +1,6 @@
 # Caldris inside ChatGPT · M11 prototype
 
-The first M11 slice opens Rowan Vale's synthetic character sheet, inventory and spellbook. It also displays the engine's map, journal, relationships and finances. The map switches between a surveyed area and outskirts known by name. The journal and relationships offer **Older** and **Newest** navigation. In Inventory, **Hold in right hand** and **Stow item** move a one-unit lot using the M7.2 guarded turn. Each panel includes the complete player-facing engine text. The same tools work for text-only MCP clients.
+The first M11 slice opens Rowan Vale's synthetic character sheet, inventory and spellbook. It also displays the engine's map, journal, relationships and finances, plus a read-only preview of a separate synthetic character draft. The map switches between a surveyed area and outskirts known by name. The journal and relationships offer **Older** and **Newest** navigation. In Inventory, **Hold in right hand** and **Stow item** move a one-unit lot using the M7.2 guarded turn. Each panel includes the complete player-facing engine text. The same tools work for text-only MCP clients.
 
 [Desktop character](evidence/character-1024.png) · [Phone character](evidence/character-390.png) · [Phone map](evidence/map-390.png) · [Integration test output](evidence/m11d.log)
 
@@ -36,8 +36,8 @@ For inventory, the adapter reads the view and its bounded guard in a single SQLi
 
 | Path exercised | Observed result |
 |---|---|
-| MCP SDK client over stdio | Discovery, linked UI resource, seven views, text fallback and successful equip. Separate MCP checks verify pagination across all 22 observations of each kind and check both payload and text for hidden records. Exact retry maintains revision. Changed content, stale guard, expired ticket and unsupported view cannot commit a move. |
-| MCP SDK client over loopback Streamable HTTP | Initialized protocol 2025-11-25, retrieved Rowan's character sheet and read the HTML resource with MIME type `text/html;profile=mcp-app`. |
+| MCP SDK client over stdio | Discovery, linked UI resource, eight views, text fallback and successful equip. Separate MCP checks verify pagination across all 22 observations of each kind and check both payload and text for hidden records. Exact retry maintains revision. Changed content, stale guard, expired ticket and unsupported view cannot commit a move. |
+| MCP SDK client over loopback Streamable HTTP | The read-only endpoint negotiated MCP, served all eight views and the linked HTML, withheld inventory tickets and private fixture facts, and refused a fully formed inventory move without changing the revision. |
 | Chromium 156.0.8078.79, sandboxed iframe | At 390 and 1024 CSS pixels the host simulator completed the UI handshake, displayed the real sheet without horizontal overflow, equipped and stowed the item, then opened the spellbook and its text fallback. The same run checks SVG decoding, names-only fallback, keyboard journal navigation and relationship paging. |
 | Actual ChatGPT web, iOS and Android | Pending a development connector test with a reachable, appropriately authenticated endpoint. No compatibility claim for those hosts yet. |
 
@@ -53,7 +53,7 @@ Run the reproducible SDK and browser tests locally with Chromium available on PA
 | Phase | Next acceptance gate |
 |---|---|
 | M11A/B · server and folio | Current isolated slice ready for review. Check host refresh, lost delivery and navigation inside ChatGPT before accepting host integration. |
-| M11C · creator and perks | Drive draft edits and confirmation through engine actions. Use the player's own draft. M7.2 has no player perk-tree projection, so defer tree eligibility and purchase UI until an approved contract provides it. |
+| M11C · creator and perks | The creator preview uses the native M7.2 draft review, including the engine's confirmability result and calculated starting resources. Draft edits and confirmation still need dedicated tool and UI flows. M7.2 has no player perk-tree projection, so defer tree eligibility and purchase UI until an approved contract provides it. |
 | M11D · map and narrative | Local read-only map and populated journal/relationship paging verified with synthetic disclosure fixtures. Confirm these paths inside ChatGPT at the host gate. |
 | M11E · combat | Expose a player-safe committed combat result. Visualize the actual engine dice and resulting resources. Verify retries against the same receipt. |
 | M11F · hosting, authentication and saves | Bind authenticated principals to slots and viewers. Verify isolation, restore from a trusted receipt, durable recovery and concurrent access before any multi-user test. |

@@ -1,10 +1,18 @@
 """Integration checks against a real MCP SDK client and a fresh M7.2 synthetic database."""
+import asyncio
+import socket
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import uvicorn
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from mcp.client.streamable_http import streamable_http_client
+
+from .server import build, seed
 
 ROOT = Path(__file__).resolve().parents[2]
 URI = "ui://caldris/folio-v1.html"
@@ -109,6 +117,22 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue((await client.call_tool("caldris_view", invalid)).isError)
 
 
+    async def test_creator_uses_the_native_review_of_the_assigned_draft(self):
+        async with local_server("--read-only") as (read, write), ClientSession(read, write) as client:
+            await client.initialize()
+            result = await client.call_tool("caldris_view", {"panel": "creator"})
+            self.assertFalse(result.isError)
+            draft = result.structuredContent
+            self.assertTrue(draft["data"]["confirmable"])
+            self.assertEqual(draft["data"]["document"]["profile"]["name"], "Mira Vale")
+            self.assertEqual(draft["data"]["review"]["resources"], {"hp": 24, "mp": 12, "sp": 12})
+            self.assertIsNone(draft["inventoryTicket"])
+            self.assertNotIn("Private draft sentinel", result.model_dump_json())
+            sheet = await client.call_tool("caldris_view", {"panel": "sheet"})
+            self.assertEqual(sheet.structuredContent["data"]["profile"]["name"], "Rowan Vale")
+            self.assertEqual(sheet.structuredContent["revision"], draft["revision"])
+
+
     async def test_private_host_playtest_only_exposes_read_only_views(self):
         async with local_server("--read-only") as (read, write), ClientSession(read, write) as client:
             await client.initialize()
@@ -124,6 +148,54 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(refused.isError)
             after = await client.call_tool("caldris_view", {"panel": "inventory"})
             self.assertEqual(after.structuredContent, inventory.structuredContent)
+
+
+    async def test_private_host_over_streamable_http(self):
+        with TemporaryDirectory() as folder, socket.socket() as sock:
+            path = Path(folder)/"fixture.sqlite"
+            seed(path)
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+            app = build(path, port, read_only=True).streamable_http_app()
+            server = uvicorn.Server(uvicorn.Config(app, log_level="error"))
+            task = asyncio.create_task(server.serve(sockets=[sock]))
+            try:
+                async with asyncio.timeout(15):
+                    while not server.started:
+                        if task.done():
+                            await task
+                        await asyncio.sleep(.02)
+                    async with streamable_http_client(f"http://127.0.0.1:{port}/mcp") as (r, w, _):
+                        async with ClientSession(r, w) as client:
+                            await client.initialize()
+                            self.assertEqual([t.name for t in (await client.list_tools()).tools], ["caldris_view"])
+                            revision = None
+                            for panel in ("sheet", "spellbook", "inventory", "map", "journal",
+                                          "relationships", "finances", "creator"):
+                                result = await client.call_tool("caldris_view", {"panel": panel})
+                                self.assertFalse(result.isError)
+                                data = result.structuredContent
+                                self.assertIsNone(data["inventoryTicket"])
+                                self.assertEqual(result.content[0].text, data["text"])
+                                for marker in ("Private draft sentinel", "Private journal sentinel",
+                                               "Private NPC observation sentinel", "Undiscovered test vault",
+                                               "hidden-motive", "hidden-truth"):
+                                    self.assertNotIn(marker, result.model_dump_json())
+                                if revision is None:
+                                    revision = data["revision"]
+                                self.assertEqual(data["revision"], revision)
+                            move = await client.call_tool("caldris_move", {
+                                "ticket": "missing", "request_id": "d605f016-dd4f-42e2-8095-eafa0cd52778",
+                                "lot": "fixture.equipment", "destination": "right"})
+                            self.assertTrue(move.isError)
+                            after = await client.call_tool("caldris_view", {"panel": "inventory"})
+                            self.assertEqual(after.structuredContent["revision"], revision)
+                            self.assertEqual(after.structuredContent["data"]["lots"][0]["location"], "carried")
+                            self.assertEqual((await client.read_resource(URI)).contents[0].mimeType,
+                                             "text/html;profile=mcp-app")
+            finally:
+                server.should_exit = True
+                await task
 
 
 if __name__ == "__main__":

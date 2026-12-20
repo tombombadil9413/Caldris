@@ -88,6 +88,10 @@ class Widget(unittest.IsolatedAsyncioTestCase):
                             await expect(frame.get_by_role("button", name="Older")).to_have_count(0)
                             await frame.get_by_role("button", name="Newest").click()
                             await expect(frame.locator("article")).to_have_count(20)
+                            await frame.get_by_role("button", name="Creator").click()
+                            await expect(frame.get_by_role("heading", name="Mira Vale")).to_be_visible()
+                            await expect(frame.get_by_text("Ready for confirmation in the engine")).to_be_visible()
+                            await expect(frame.get_by_text("Health 24 · Mana 12 · Stamina 12")).to_be_visible()
                             self.assertLessEqual(await frame.locator("body").evaluate("b=>b.scrollWidth"), width)
                         finally:
                             await page.close()

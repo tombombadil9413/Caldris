@@ -21,7 +21,7 @@ article{margin:.6em 0;overflow-wrap:anywhere}details{margin-top:16px;color:var(-
 <p role="status" id="status"></p><button id="retry" hidden>Retry the same move</button>
 <script>
 "use strict";
-const panels={sheet:"Character",inventory:"Inventory",spellbook:"Spellbook",map:"Map",journal:"Journal",relationships:"Relationships",finances:"Finances"};
+const panels={sheet:"Character",inventory:"Inventory",spellbook:"Spellbook",map:"Map",journal:"Journal",relationships:"Relationships",finances:"Finances",creator:"Creator"};
 const panel=document.querySelector("main"), statusLine=document.querySelector("#status"), retry=document.querySelector("#retry");
 const pending=new Map(); let seq=0, origin="*", ticket=null, busy=false, intent=null;
 function el(parent,tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;parent.append(node);return node}
@@ -85,6 +85,17 @@ function render(result){
       if(d.maxima[key]>0){const bar=el(pool,"progress");bar.max=d.maxima[key];bar.value=d.resources[key];bar.setAttribute("aria-label",label)}
     }
     el(panel,"h2","Attributes");el(panel,"p",Object.entries(d.effective).map(([k,x])=>k+" "+(x>0?"+":"")+x).join("   ·   "));
+  }else if(v.view==="creator"){
+    el(panel,"h2",d.document.profile?.name || "Unnamed draft");
+    el(panel,"p",d.confirmable?"Ready for confirmation in the engine":"Draft needs review");
+    if(d.missing.length)el(panel,"p","Missing "+d.missing.join(", "));
+    if(d.invalid)el(panel,"p",d.invalid);
+    if(d.review){
+      const {resources,spell_points_remaining,currency_c}=d.review;
+      el(panel,"h2","Starting resources");
+      el(panel,"p","Health "+resources.hp+" · Mana "+(resources.mp??"Unavailable")+" · Stamina "+resources.sp);
+      el(panel,"p",spell_points_remaining+" spell points remaining · "+currency_c+" copper");
+    }
   }else if(v.view==="inventory"){
     el(panel,"p",d.carried_g+" g carried · "+d.encumbrance);
     for(const l of d.lots){

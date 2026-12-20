@@ -20,7 +20,8 @@ from engine import author, host, kernel, scope, views, world
 ROOT = Path(__file__).parent
 URI = "ui://caldris/folio-v1.html"
 PLAYER = "prototype.player"
-Panel = Literal["sheet", "inventory", "spellbook", "journal", "relationships", "finances", "map"]
+CREATOR = "prototype.creator"
+Panel = Literal["sheet", "inventory", "spellbook", "journal", "relationships", "finances", "map", "creator"]
 MapArea = Literal["survey", "outskirts"]
 MAP_ITEMS = {"survey": ["a", "b", "ab", "undiscovered-vault"], "outskirts": ["b", "undiscovered-vault"]}
 PAGE_SIZE = 10
@@ -47,6 +48,11 @@ def seed(path):
             sheet["profile"]["name"] = name
             commit(dict(op="edit_draft", actor=actor, changes=sheet))
             commit(dict(op="confirm_draft", actor=actor, confirm=True, draft_revision=kernel.state(db)["revision"]))
+        preview = draft()
+        preview["profile"]["name"] = "Mira Vale"
+        commit(dict(op="edit_draft", actor=CREATOR, changes=preview))
+        commit(dict(op="edit_draft", actor="prototype.other-draft",
+                    changes={"profile": dict(preview["profile"], name="Private draft sentinel")}))
         commit(*(dict(op="discover", viewer=PLAYER, id=key, degree=degree, basis="Synthetic survey")
                  for key, degree in (("grid", "surveyed"), ("a", "surveyed"), ("b", "rumored"))),
                dict(op="discover", viewer="prototype.other", id="undiscovered-vault", degree="surveyed", basis="Synthetic survey"),
@@ -89,7 +95,7 @@ def build(path, port=3091, *, read_only=False):
         try:
             args = {"journal": dict(before=before, limit=PAGE_SIZE+1), "relationships": dict(offset=offset),
                     "map": dict(layer="grid", items=MAP_ITEMS[area])}.get(panel, {})
-            view = views.view(db, dict(view=panel, viewer=PLAYER, args=args))
+            view = views.view(db, dict(view=panel, viewer=CREATOR if panel == "creator" else PLAYER, args=args))
             data = view["data"]
             if panel == "journal":
                 entries = data["entries"]
