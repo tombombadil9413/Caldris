@@ -1,0 +1,35 @@
+{
+  "archive": "Caldris-Proving-Grounds-PG-0.3.zip",
+  "sha256": "b05597d60102d6e1dec5c6ee87581f7e9ea60820e4515abf7b419c80384c4e68",
+  "archive_bytes": 442226,
+  "entries": 60,
+  "seed_sha256": "97dd9c62e5ce293fcf9fa5fde0e1a597c8efa356bd492a83f5bc1045448042e8",
+  "seed_resume": {
+    "mode": "synthetic",
+    "revision": 7,
+    "save_uid": "ae68894628c0436f80711a02413a66fb",
+    "scene": null,
+    "seconds": 28800,
+    "waiting": null
+  },
+  "runtime": {
+    "members": 40,
+    "sha256": "4d4e4853a52bb1035760fd5e2612652542b06c217e27845704c4061179f71877",
+    "version": 1
+  },
+  "build": "6.0-master-M7.1",
+  "python": "3.12.3",
+  "checks": [
+    "outer digest before extraction",
+    "member digests",
+    "reader fingerprint equals seed",
+    "verified seed restore",
+    "sheet equals rowan.json",
+    "map text",
+    "one-call turn",
+    "stale rejection with fresh context",
+    "wrong save digest refused",
+    "verified restore in new slot",
+    "exact retry after restore returns original receipt"
+  ]
+}
