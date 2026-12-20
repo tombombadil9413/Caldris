@@ -443,9 +443,11 @@ def weapon_target_family(db, target):
     from .creatures import source
 
     creature = target.get("creature") if target is not None else None
-    if not creature or creature["entry"]["version"] != 1:
+    if not creature:
         return None
-    row = source(db, creature["entry"])
+    ref = creature["entry"]
+    row = source(db, ref)
+    require(row["id"] == ref["id"] and row["revision"] == ref["version"], "creature source identity mismatch")
     if row["category"] == "undead" and row["living"] is False:
         return "undead"
     if (row["category"] in ("wildlife", "giant fauna") and row["living"] is True

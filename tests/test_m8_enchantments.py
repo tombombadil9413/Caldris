@@ -2,6 +2,7 @@
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
 from decimal import Decimal
 
 from engine import author, bindings, catalogue_integration as ci, catalogue_map, characters, encounter
@@ -166,6 +167,22 @@ class Enchantments(unittest.TestCase):
             self.attack(weapon, [], target="wolf", weapon_lot="bound-dagger")
         with self.assertRaisesRegex(ValueError, "unknown inventory lot"):
             self.attack(weapon, [], target="wolf", weapon_lot="foreign-dagger")
+
+    def test_weapon_target_classification_uses_reviewed_revision(self):
+        entry = dict(id="creature.synthetic", version=2)
+        target = dict(creature=dict(entry=entry))
+        row = dict(id=entry["id"], revision=2, category="wildlife", living=True,
+                   intelligence_label="animal_or_directive")
+        # A later sealed revision is verified by the creature source owner.
+        with patch("engine.creatures.source", return_value=row) as read:
+            self.assertEqual(eq.weapon_target_family(self.db, target), "natural_beast")
+            read.assert_called_once_with(self.db, entry)
+        with patch("engine.creatures.source", return_value=dict(row, revision=1)):
+            with self.assertRaisesRegex(ValueError, "source identity mismatch"):
+                eq.weapon_target_family(self.db, target)
+        with patch("engine.creatures.source", side_effect=ValueError("unreviewed creature source")):
+            with self.assertRaisesRegex(ValueError, "unreviewed creature source"):
+                eq.weapon_target_family(self.db, target)
 
     def test_passive_armor_load_dr_and_resistance_keep_separate_scopes(self):
         self.make("npc")
