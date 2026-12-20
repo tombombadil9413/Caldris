@@ -1,0 +1,424 @@
+{
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "commit": "643a6329c9284bb696821494dc0a561fb3eb137c",
+  "tree_clean": true,
+  "source_checkpoint": {
+    "file": "Caldris-6.0-master-M6.1-staging.zip",
+    "bytes": 531584,
+    "sha256": "5decd738fd45dcb90d76fbccb58444fdfdcd360c8ce6156946017f40fde0f435",
+    "receipt_match": true
+  },
+  "source_verify": {
+    "mode": "staging",
+    "revision": 0,
+    "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+    "scene": null,
+    "seconds": 0,
+    "waiting": null
+  },
+  "source_runtime_differs_from_head": [
+    "engine/atlas.py",
+    "engine/stories.py",
+    "engine/timeline.py"
+  ],
+  "new_checkpoint": {
+    "file": "Caldris-6.0-master-M6.1-staging-643a632.zip",
+    "bytes": 531695,
+    "sha256": "09651197d0998a0ce950c8ff2c4bfa0371fb8dda4703122ea124513d1ee1f27d",
+    "receipt": {
+      "build": "6.0-master-M6.1",
+      "file": "Caldris-6.0-master-M6.1-staging-643a632.zip",
+      "resume": {
+        "mode": "staging",
+        "revision": 0,
+        "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+        "scene": null,
+        "seconds": 0,
+        "waiting": null
+      },
+      "sha256": "09651197d0998a0ce950c8ff2c4bfa0371fb8dda4703122ea124513d1ee1f27d"
+    },
+    "receipt_match": true,
+    "build_report": {
+      "m6_sha256": "79f4e5621ad6c9a392535cf635c31786c07da981cc88a0a16ca8411ec5cf2bb0",
+      "migration": {
+        "schema": 8,
+        "resume": {
+          "mode": "staging",
+          "revision": 0,
+          "seconds": 0,
+          "scene": null,
+          "waiting": null,
+          "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0"
+        }
+      },
+      "source_unchanged": true,
+      "unchanged_rows": 1426,
+      "migration_ms": 269.954480000024,
+      "verified_export_ms": 315.9973190000187,
+      "restore_ms": 130.05767300001025,
+      "counts": {
+        "actor": 0,
+        "creator_draft": 0,
+        "scheduled": 0,
+        "edition": 0,
+        "canon": 0,
+        "arc": 0,
+        "journal": 0,
+        "transaction_log": 0,
+        "occurrence": 0,
+        "pending": 0,
+        "journey": 0,
+        "persona": 0,
+        "head": 1420,
+        "content": 1426
+      },
+      "bundled_verify": {
+        "mode": "staging",
+        "revision": 0,
+        "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+        "scene": null,
+        "seconds": 0,
+        "waiting": null
+      },
+      "gameplay_refused": true,
+      "receipt": {
+        "build": "6.0-master-M6.1",
+        "file": "Caldris-6.0-master-M6.1-staging-643a632.zip",
+        "sha256": "09651197d0998a0ce950c8ff2c4bfa0371fb8dda4703122ea124513d1ee1f27d",
+        "resume": {
+          "mode": "staging",
+          "revision": 0,
+          "seconds": 0,
+          "scene": null,
+          "waiting": null,
+          "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0"
+        }
+      }
+    }
+  },
+  "new_runtime_matches_head": true,
+  "catalogue_equivalent_to_source_checkpoint": {
+    "content": true,
+    "head": true
+  },
+  "no_activation": {
+    "refusal": "{\"error\":\"staging is paused; foundation has no campaign activation\"}",
+    "state_unchanged": true,
+    "activation_command_present": false
+  },
+  "integrity": {
+    "state_byte_flip": {
+      "refused": true,
+      "error": "{\"error\":\"file checksum mismatch\"}",
+      "no_output": true
+    },
+    "engine_edit": {
+      "refused": true,
+      "error": "{\"error\":\"file checksum mismatch\"}",
+      "no_output": true
+    },
+    "manifest_revision": {
+      "refused": true,
+      "error": "{\"error\":\"save identity mismatch\"}",
+      "no_output": true
+    },
+    "resume_mismatch": {
+      "refused": true,
+      "error": "{\"error\":\"file checksum mismatch\"}",
+      "no_output": true
+    },
+    "truncated": {
+      "refused": true,
+      "error": "{\"error\":\"File is not a zip file\"}",
+      "no_output": true
+    },
+    "unlisted_member": {
+      "refused": true,
+      "error": "{\"error\":\"manifest inventory mismatch\"}",
+      "no_output": true
+    }
+  },
+  "cli_migration": {
+    "source_unchanged": true,
+    "verify": {
+      "mode": "staging",
+      "revision": 0,
+      "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+      "scene": null,
+      "seconds": 0,
+      "waiting": null
+    }
+  },
+  "checkpoints_unchanged": true,
+  "commands": [
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "world-check",
+        "@authoring/m6/synthetic.json"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 60.0,
+      "out": "{\"campaign_active\":false,\"counts\":{\"calendar\":1,\"culture\":1,\"era\":1,\"faction\":1,\"history\":1,\"layer\":1,\"milestone\":1,\"npc\":1,\"place\":2,\"quest\":1,\"region\":1,\"religion\":1,\"route\":1,\"state\":1,\"trade\":1},\"revision\":1,\"stage\":\"reviewed\",\"tranches\":{\"adaptive\":{\"actual\":[0,0,0],\"target\":[13,3,1]},\"character\":{\"actual\":[0,0,0],\"target\":[12,3,1]},\"world\":{\"actual\":[1,0,0],\"target\":[25,6,2]}}}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M6.1-staging.zip",
+        "$WORK/work1/fresh"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 218.0,
+      "out": "/timeline.py\":\"337e358eaf5f04171ec206d06be12ab4e4146d41b145e21ade4ac8197d322d83\",\"engine/world.py\":\"c9859c9e57449fb587cea15987cf75d5cfb5b145d3a79bef14449d168e395146\",\"resume.json\":\"b9d59b9d33fa0640de5f86190d4d65130234559b2ad624a2f53f6d73b97ec4b1\",\"state.sqlite\":\"da35ad4f8be7d03a8bdd8ec7e5cab66c6b024127bbb5fef7eea663d0789f3734\"},\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"schema\":8}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/work1/fresh/caldris.py",
+        "--db",
+        "$WORK/work1/fresh/state.sqlite",
+        "verify"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 271.8,
+      "out": "{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "checkpoint/Caldris-6.0-master-M6.1-staging-643a632.zip",
+        "$WORK/work1/new"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 195.6,
+      "out": "/timeline.py\":\"f8ed0cf2c14483ce2060213ffde4f066999de408f5a26d6881d7f7601328f750\",\"engine/world.py\":\"c9859c9e57449fb587cea15987cf75d5cfb5b145d3a79bef14449d168e395146\",\"resume.json\":\"b9d59b9d33fa0640de5f86190d4d65130234559b2ad624a2f53f6d73b97ec4b1\",\"state.sqlite\":\"e8d3669960942021c375673dedb493a74de1deef3fa6a73391d4186ec96b1971\"},\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"schema\":8}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/work1/new/caldris.py",
+        "--db",
+        "$WORK/work1/new/state.sqlite",
+        "verify"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 282.9,
+      "out": "{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "checkpoint/Caldris-6.0-master-M6.1-staging-643a632.zip",
+        "$WORK/work1/new"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 47.2,
+      "out": "{\"error\":\"restore needs new directory\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/work1/new/caldris.py",
+        "--db",
+        "$WORK/work1/new/state.sqlite",
+        "transact",
+        "{\"id\": \"activate-probe\", \"expected_revision\": 0, \"actions\": [{\"op\": \"advance\", \"seconds\": 1}]}"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 126.2,
+      "out": "{\"error\":\"staging is paused; foundation has no campaign activation\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "$WORK/work1/new/caldris.py",
+        "--db",
+        "$WORK/work1/new/state.sqlite",
+        "verify"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 248.3,
+      "out": "{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--help"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 46.0,
+      "out": "tionships,finances,dm-social,migrate-m5,migrate-m6,branch,baseline,import-population,world-schema,verify,dm-pending,dm-manifest,dm-scope,dm-guard,world-ready,world-check,world-import,dm-routes,routes,dm-map,map,dm-travel-quote,journal,books,dm-settlement,dm-world,calendar}\n  args\n\noptions:\n  -h, --help            show this help message and exit\n  --text                plain text response\n  --db DB"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$WORK/work1/state_byte_flip.zip",
+        "$WORK/work1/state_byte_flip"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 75.2,
+      "out": "{\"error\":\"file checksum mismatch\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$WORK/work1/engine_edit.zip",
+        "$WORK/work1/engine_edit"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 49.3,
+      "out": "{\"error\":\"file checksum mismatch\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$WORK/work1/manifest_revision.zip",
+        "$WORK/work1/manifest_revision"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 216.1,
+      "out": "{\"error\":\"save identity mismatch\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$WORK/work1/resume_mismatch.zip",
+        "$WORK/work1/resume_mismatch"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 50.5,
+      "out": "{\"error\":\"file checksum mismatch\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$WORK/work1/truncated.zip",
+        "$WORK/work1/truncated"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 51.7,
+      "out": "{\"error\":\"File is not a zip file\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$WORK/work1/extra.zip",
+        "$WORK/work1/extra"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 49.2,
+      "out": "{\"error\":\"manifest inventory mismatch\"}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "restore",
+        "$REPO/checkpoint/Caldris-6.0-master-M6-staging.zip",
+        "$WORK/work1/m6"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 225.4,
+      "out": "e/stories.py\":\"833d6c6412c90d705c395abe55cb4cc07c5419e67b9645bf59d0886f846f1a23\",\"engine/world.py\":\"c3055d0c70706b9edab9b297716b8e7e94604899abc00ba443aa536afcf1fe1b\",\"resume.json\":\"b9d59b9d33fa0640de5f86190d4d65130234559b2ad624a2f53f6d73b97ec4b1\",\"state.sqlite\":\"867f5ca981575d53138f4d33cdf0465981377632a79939f6dcd99c90719bcc4d\"},\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"schema\":7}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--db",
+        "$WORK/work1/m6/state.sqlite",
+        "migrate-m6",
+        "$WORK/work1/m6-copy.sqlite"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 343.5,
+      "out": "{\"resume\":{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null},\"schema\":8}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--db",
+        "$WORK/work1/m6-copy.sqlite",
+        "verify"
+      ],
+      "cwd": "$REPO",
+      "exit": 0,
+      "ms": 174.4,
+      "out": "{\"mode\":\"staging\",\"revision\":0,\"save_uid\":\"5a1fef7a9fda4aa5a6d9274fc5e698c0\",\"scene\":null,\"seconds\":0,\"waiting\":null}"
+    },
+    {
+      "args": [
+        "python",
+        "-B",
+        "caldris.py",
+        "--db",
+        "$WORK/work1/m6/state.sqlite",
+        "migrate-m6",
+        "$WORK/work1/m6-copy.sqlite"
+      ],
+      "cwd": "$REPO",
+      "exit": 1,
+      "ms": 49.9,
+      "out": "{\"error\":\"migration requires a fresh destination\"}"
+    }
+  ]
+}
