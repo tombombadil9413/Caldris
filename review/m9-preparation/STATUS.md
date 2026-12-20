@@ -21,3 +21,7 @@ Subsequent d5fab40 records all five player rulings in DECISIONS.md via a05c6b4. 
 ## QA4 · Source and mapping crosswalk
 
 [Baseline](catalogue-m72/catalogue-0/events.jsonl) → [S5](catalogue-m8/catalogue-0/events.jsonl) → [A1](catalogue-a1/catalogue-0/events.jsonl) yielded 8 → 45 → 58 program mappings. The M8 ledger hashes, references, statuses and cited method names checked out. Twenty of the 58 A1 programs have explicit facet exclusions. No inference of release readiness from handler presence. [Per-revision matrix](catalogue-a1/catalogue-0/crosswalk.csv) covers 1,240 authored IDs, 180 derived and six price revisions. Leather armor and material share a name, so use IDs. [230 production batches](catalogue-a1/catalogue-0/market.csv) all clear material costs at corrected reference retail. At a hypothetical 75% realization, 11 fail to cover materials or break even before labor. No price change proposed.
+
+## Priority 1 · QA-004 · Ranged longsword
+
+[Baseline](weapon-m72/weapon-0/events.jsonl) and [A1](weapon-a1/weapon-0/events.jsonl) both commit an Archery attack with a real catalogue longsword and self-declared 100 m range. A roll of 8 misses with Bladed Weapons but hits with the substituted +3. Derive legal attack modes from equipment before evaluating proficiency or reactions. This can distort combat simulations. No change made to production.

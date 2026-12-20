@@ -46,7 +46,7 @@ def doc(level=1, **overrides):
 
 
 class Session:
-    def __init__(self,lab,name="setup",events=True,actors=True,customize=None):
+    def __init__(self,lab,name="setup",events=True,actors=True,customize=None,gear=()):
         self.lab, self.name = lab,name
         self.path = lab.tmp/(name+".sqlite")
         kernel.init(self.path,True)
@@ -67,6 +67,10 @@ class Session:
         x["route"][0]["distance_m"]=100
         origin=kernel.lookup(self.db,"fixture.origin")
         origin["version"]=2
+        if gear:
+            from engine import equipment
+            equipment.import_equipment(self.db,lab.src/"review/Caldris-Equipment-Materials-v0.1.zip")
+            origin["data"]["gear"].extend(dict(id=k,version=1) for k in gear)
         origin["data"].update(places=[dict(id="a",version=1)],spells=[MEND,WARD,DART])
         world.install(self.db,x,catalogue=[origin])
         self.lab.emit("fixture","native import",source="test_m3.fixture_records + test_m4.records + test_m61.ready",
