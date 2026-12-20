@@ -219,9 +219,14 @@ def binding_review(db,actor_id,lot_id,binding_ref):
 def population_record(src):
     from .kernel import ROOT
     raw = source_text(src)
-    pins = json.loads((ROOT/"catalogues/m6-pins.json").read_text())
-    require(pins.get(src["id"]) == hashlib.sha256(raw.encode()).hexdigest(), "unreviewed population source")
-    require(src["revision"] == 1 and src["implementation_status"] == "authored_requires_mapping", "invalid staging")
+    digest = hashlib.sha256(raw.encode()).hexdigest()
+    if src["revision"] == 2:   # approved authoring A1/A3/A5: a reviewed creature amendment with its own pin
+        from .creatures import AMENDMENT_PINS
+        require(AMENDMENT_PINS.get(src["id"]) == digest, "unreviewed population source")
+    else:
+        pins = json.loads((ROOT/"catalogues/m6-pins.json").read_text())
+        require(pins.get(src["id"]) == digest and src["revision"] == 1, "unreviewed population source")
+    require(src["implementation_status"] == "authored_requires_mapping", "invalid staging")
     if src["id"].startswith("ancestry."):
         require(not any(src[k] for k in ("affinity_grants","natural_attribute_adjustments","starting_budget_adjustments")),
                 "unsupported ancestry grant")
@@ -233,6 +238,7 @@ def population_record(src):
                      attacks=[src["attack"]["name"]], resistances=[], habitat=", ".join(src["habitat"]),
                      conduct=src["behavior"]), [ref(x["material_id"]) for x in src["harvest_candidates"]])
     row["data"]["m6_source"] = raw
+    row["version"] = src["revision"]
     return row
 
 
@@ -244,4 +250,8 @@ def import_population(db, path):
         require(len(entries) == count, "incomplete source")
         records.extend(map(population_record, entries))
     require(len({x["id"] for x in records}) == 110, "duplicate population ID")
-    return author.author_import(db,records)
+    out = author.author_import(db,records)
+    # Approved authoring A1, A3 and A5: the reviewed revision-2 creature rows, derived from the imported v1 rows.
+    from .creatures import amendment_records
+    author.author_import(db,amendment_records(db))
+    return out

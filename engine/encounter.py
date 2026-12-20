@@ -784,6 +784,7 @@ def dispatch(db,a,aid,slot,rng):
         order=a.get("tie_order",ids)
         require(len(order)==len(ids) and set(order)==set(ids),"declare initiative tie ordering")
         ambush=a.get("ambush",[])
+        continuing=bool(db.execute("select active from encounter_guard").fetchone()[0])
         require(set(ambush)<=set(ids),"unknown ambush participant")
         totals={}
         for ident in ids:
@@ -792,7 +793,9 @@ def dispatch(db,a,aid,slot,rng):
             if ident in ambush: face=max(face,rolls.dice("Initiative advantage",1,20))
             require("assigned_work" not in actor,"pause production before battle")
             actor.pop("draw_round",None)
-            if "creature" in actor: actor["creature"]["spent"]=[]   # C3: once-per-encounter abilities refresh
+            # C3: once-per-encounter abilities refresh with a new encounter, never by restarting combat inside a
+            # continuing one (R-M8-09(b) anti-reset); the encounter's termination also clears them.
+            if "creature" in actor and not continuing: actor["creature"]["spent"]=[]
             totals[ident]=face+c.derived(db,actor)["effective"]["AGI"]
             actor["rest_until"]=None
             save(db,ident,actor)

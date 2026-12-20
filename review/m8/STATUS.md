@@ -825,6 +825,8 @@ The 67 blocked clauses need state the engine does not have:
 - Expiry is NULL. The audit accepts these rows only while the encounter guard is active ("orphan encounter rider").
 - Applying one with no declared encounter is refused before any RNG or payment ("declare the encounter first"). This covers the creature ability and the natural-attack paths.
 - Termination: a plain `end_battle` ends the encounter and its unspent riders. `end_battle` with `encounter_continues: true` keeps the guard and the riders, so stopping and restarting combat cannot erase them. The `encounter` op with `active: false` ends the scene and its riders.
+- *Correction (follow-up to 48dfee1).* `start_battle` used to clear once-per-encounter uses every time, so a continued encounter that was stopped and restarted refreshed them (the boar's surge, for example). They now clear only when an encounter begins from an inactive guard or terminates. A test covers continue → restart → refused, and terminate → new encounter → available.
+- *Terminal cleanup boundary (R-M8-10).* When a body is destroyed, only its own self-effects, the holds it sources, its concentration and the venom it carries end. Its dread on another creature, and another combatant's slow on it, remain; a test covers both.
 - *Limit, flagged.* The engine cannot know whether an encounter is truly continuous. It requires the DM's explicit declaration and records it in the receipt.
 
 **09d (turn-bound riders).** These have no timer in battle:
@@ -885,6 +887,34 @@ There is no dying countdown, stabilization, ordinary Mend, rest revival or regen
 - The weaver automaton's grapple ends when it is wrecked. Its voluntary action, Mend, stabilization and rest are all refused. Reward and harvest stay finite.
 - Legacy and mistyped states fail closed.
 
+## 4ab. Approved authoring A1–A5 · versioned creature amendments
+
+**Mechanism.** `creatures.AMENDMENTS` holds reviewed revision-2 deltas over the exact pinned revision-1 rows, and `AMENDMENT_PINS` holds the sha256 of each resulting row text.
+- `import_population` imports v1 unchanged, then adds the v2 records derived from the imported v1. Content stays immutable and the head moves to v2. `population_record` accepts revision 2 only against its pin.
+- New spawns must use the head revision ("superseded creature revision"). A sheet already pinned to v1 keeps validating against v1, so historical saves and receipts are untouched.
+- The original archives, `m6-pins.json` and the v1 records are unchanged. No file is added, so the portable layout and old readers are unchanged.
+- An existing save imported before this change keeps v1 only: no migration is added, per the standing direction.
+
+| ID | Row | v2 change (only these fields) | v2 pin |
+|---|---|---|---|
+| A1 | night_owl | prose gains "Flight 18 m" as its first clause; mode flight 18, no ground speed | `206ba0d7…` |
+| A2 | paper_familiar | none needed: v1 is already flight 8 m only | v1 |
+| A3 | world_turtle | "Aquatic" becomes "Amphibious: swim 12 m, ground 4 m" (ground 4 m is newly authored, not source-derived) | `b0a5350f…` |
+| A3 | giant bat, thunderhawk, sunwing | not authored: approved only if needed, and no consumer needs a ground speed | v1 |
+| A4 | shade_elemental | none; incorporeality stays blocked (C-STATE) | v1 |
+| A5 | ember_hound, thunderhawk | attack block becomes physical: 1d8 piercing, 2 m, STR + Unarmed rank 3, 0 MP. The Flame/Storm ranged abilities are unchanged (10 m / 15 m, 2d6 + SPI, 4 MP, rank 3) | `b376d355…`, `9215a6e2…` |
+
+**Tests.**
+- `test_reviewed_amendments_keep_revision_one_and_change_only_their_fields` checks:
+  - the field-level difference between v1 and v2 for each row;
+  - superseded v1 spawns are refused, and v1 still parses with its original blocker;
+  - A5 attack terms and an actual physical hit with no MP paid;
+  - the unchanged magic;
+  - the movement modes of the owl, turtle and familiar;
+  - the non-authored winged ground speeds, and A4 still blocked;
+  - a changed v2 row fails its pin, and the archive restores.
+- The owl's "Stealth rank 4 in flight" scope now applies; before, it failed closed.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
@@ -900,49 +930,44 @@ There is no dying countdown, stabilization, ordinary Mend, rest revival or regen
    - administering consumables to another creature;
    - facility records (authoring by ChatGPT).
 
-## 6. Rulings
+## 6. Rulings and open questions
 
-- **R-M8-06 and R-M8-07, sight, Pottery and shield STR:** approved by the player on 2026-12-20 and recorded in DECISIONS.md. Their implementation status is in §4p and §5.
-- **Deferred, not rulings:**
-  - Arcane Probe's opposed path, since nothing can yet be intentionally concealed.
-  - Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
-  - Sever Malediction and Unbinding, which need curse, possession and binding state.
-- **Authoring requests:** the workshop records for the eleven facilities (ChatGPT has taken this on).
-- **Provisional C2/C3 interpretations awaiting the player (not rulings).** ChatGPT's alternatives are in [CHATGPT-R-M8-08-RETEST-DISPOSITION.md](CHATGPT-R-M8-08-RETEST-DISPOSITION.md).
-  - *Authored attack formula.* Rows that state "INT + <current> rank N vs magical resistance" get no extra affinity term. ChatGPT recommends auditing the wording entry by entry rather than applying a blanket rule. The 11 attacks in question all state the formula in full, so the audit gives the same answer for each.
-  - *Rider windows.* "Next attack", "next action" and "next physical check" riders (wight dread, shade hindered, carrion numbing) expire after 12 s. ChatGPT recommends consuming them on the next qualifying act and asking for a lifecycle rule rather than using a timer. Turn-defined riders (slow, chill, glare) end by their turn terms, and the 12 s timer there is only a backstop for any turn order. **Decision needed:** keep a bounded window, or let the rider persist until used, and if so, across encounters?
-  - *Astral colossus force blast.* It is read as a single target: the prose names no area and rolls against "magic resistance". Area remains possible; this is not proof.
-  - *Mode-switch conversion.* Rounding up can lose under 1 m per switch and never gains movement. ChatGPT recommends carrying the fractional budget across switches exactly. I can implement exact conversion if the player prefers it.
-- **R-M8-08:** clauses (a) to (e) were approved by the player on 2026-12-20 and applied in §4s. These narrow follow-ups remain open:
-  - *C-LIFE.* What is a nonliving body's life state at 0 HP? Is it destroyed at once, dormant, or subject to the ordinary 18 s lethal window (which nothing can stabilize, since Mend and medicine are refused)? The window runs until this is ruled. **Ruled by R-M8-10 and implemented in §4aa.**
-  - *Harvest assistance.* Should a helper aid a harvest check? No general assistance rule exists, so collaboration is not offered.
-  - *Missing ground speeds.* Twelve rows name flight or aquatic life with no ground figure, so ground movement is refused for them. Where a land speed is intended, it needs an authored figure. The intent matters most for the world turtle and reef kraken.
-  - *Mode changes within a round.* I convert the remaining allowance proportionally, rounded against the creature. Please confirm.
-- **C3 timing and skill readings (confirm):**
-  - "Until next turn start" (rime wolf) means the attacker's next turn.
-  - "Through next turn" (ghoul) and "until next turn end" (basilisk glare) mean the target's next turn.
-  - A resistance named by attribute uses that attribute's resistance skill (VIT Endurance, AGI Acrobatics, SPI Spiritual Attunement, STR Athletics), through the check bridge.
-  - Delayed venom resolves at once outside a battle, and at `end_battle` if the target's turn never comes.
-- **Authoring request (AUTH-CONFLICT):** revise the ember hound's and thunderhawk's attack blocks so that each states either a physical bite or talon (STR, Unarmed, no MP) or the magical attack. Today the block mixes both.
+Updated 2026-12-20 so that already-approved rulings are not requested again. DECISIONS.md is the authority; this section only indexes it.
 
-- **R-M8-01 · Area exposure without geometry.**
-  - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.
-  - *Proposal.* The DM declares the exposed set with a basis. Each target must actually be present at the caster's place, or be a combatant in the current battle. The engine then resolves:
-    - one attack or resistance roll per target;
-    - damage dice rolled once per cast, as the source says "once per target", with SPI once per target;
-    - typed harm per target;
-    - recorded exclusions and friendly fire.
-  - *Alternative.* Defer area spells until scene geometry exists (M9 or later).
-  - *Recommendation.* The proposal. It uses real presence and never assumes remote actors. The open question is whether dice are rolled once per cast or once per target, and the source text differs between entries.
-- **R-M8-02 · Mixed or conditional damage components.** For example, `frost.glacial_spear`'s "penetration 2 against physical ice component only if applicable", and `hybrid.crown_of_tempests`'s "split per D08". These need explicit component definitions.
-- **R-M8-04 · Reaction scope.**
-  - *Implemented reading.* "Physical attack" (`arcane.shield`) covers any attack roll against physical defense, including spell attacks that target it.
-  - *Narrowed for now.* "Physical projectile" (`storm.wind_ward`) covers ranged weapon attacks only. Spell projectiles such as `force_dart` are excluded until ruled.
-  - *Narrowed for now.* "Supernatural attack" (`radiance.radiant_ward`) covers spell damage only. Creature abilities will join it once creature attacks are typed (M8E).
-- **R-M8-05 · Meaning of `hostile` and `opposed_magic`.**
-  - *The gap.* The authored source does not define `hostile` (22 spells) or `opposed_magic` (8 spells).
-  - *Implemented reading.* `hostile` is an INT spell attack against magical resistance. `radiance.rebuke` states this explicitly.
-  - *Proposed reading.* `opposed_magic` is the opposed contest several Umbra entries spell out: the target's SPI plus resistance skill against the caster's INT plus current plus affinity, with ties to the defender.
-  - *Current dependence.* `umbra.dread` and `umbra.phantom_pain` rely on the `hostile` reading and carry R-M8-05 in their rule IDs, so a different ruling flips exactly those mappings back to review.
-  - *Escape from spell restraints.* Arcane Snare, Ice Prison and Stone Snare say only "physical opposition", so their escape contests also need this ruling.
-- **R-M8-03 · Object and terrain targets** (B-NONLIVING). These need an object-state model, or a declaration that such effects are DM-adjudicated narrative with no mechanical state.
+**Ruled and binding** (implementation status in brackets):
+- R-M8-01 to R-M8-05, spell rulings [§4b–§4p].
+- R-M8-06, anti-magic [approved; not yet implemented, see §5].
+- R-M8-07, sight, Pottery and shield STR [§4p].
+- R-M8-08 (a)–(e) [§4s; the pre-roll anatomy correction is §4w].
+- R-M8-09 (a)–(h) [§4y–§4z]:
+  - (a) authored formula, entry by entry;
+  - (b) encounter-bound riders;
+  - (c) single-target force blast;
+  - (d) exact turn boundaries;
+  - (e) resistance pairs;
+  - (f) venom conversion;
+  - (g) exact fractional movement;
+  - (h) no general harvest assistance.
+- R-M8-10, the nonliving zero-HP state [§4aa].
+- R-M8-11, mixed heritage [ancestry integration pending].
+- A1–A5, creature authoring [versioned amendments in progress; A4 stays blocked].
+
+**Open: player decision requests.** These are recommendations only; ChatGPT holds the alternatives.
+- **Q-M8-12, turn-bound non-venom riders outside an active turn order.**
+  - *Current provisional reading, not approved.* The wolf slow, ghoul chill, basilisk glare and boar surge last one 6 s turn-equivalent from application when no turn order exists. A battle that ends before the boundary converts the same way.
+  - *Alternatives.*
+    - End at battle end.
+    - Persist until the next turn-defined boundary, if a battle in the same encounter resumes.
+    - Last for the scene, as in 09(b).
+  - *Consequence.* Only conditions that matter outside a turn order are affected: glare's restraint, and nothing else in practice. In-battle source boundaries are unchanged under every alternative.
+- **Q-M8D-01 to Q-M8D-03:** reservoir capacity and donor access, loss and removal, facility access and capacity. See NEXT_CLAUDE_M8_SHARED_INTEGRATION.md §4 and M8D-SHARED-CONTRACT.md.
+
+**Implementation limits flagged for review (not new rules).**
+- *Encounter continuity* is the DM's explicit `encounter_continues` declaration; the engine cannot detect it otherwise. A continued encounter refreshes nothing: neither riders nor once-per-encounter uses.
+- *Venom on world time inside a declared encounter* waits until world time can advance, because the guard holds time.
+
+**Deferred, not rulings.**
+- Arcane Probe's opposed path, since nothing can yet be intentionally concealed.
+- Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
+- Sever Malediction and Unbinding, which need curse, possession and binding state.
+- The workshop facility records, authored by ChatGPT. The fixed-station contract is in M8D-SHARED-CONTRACT.md.

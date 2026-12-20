@@ -3129,7 +3129,7 @@
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
-   "test_m8_creatures.py::Magic.test_conflicting_attack_blocks_stay_blocked",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
    "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path"
   ]
  },
@@ -3400,7 +3400,8 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Creatures.test_battle_movement_uses_the_authored_speed"
+   "test_m8_creatures.py::Creatures.test_battle_movement_uses_the_authored_speed",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
   ]
  },
  {
@@ -3921,6 +3922,7 @@
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Lifetimes.test_a_continuing_encounter_refreshes_nothing",
    "test_m8_creatures.py::Actions.test_defensive_actions"
   ]
  },
@@ -4413,6 +4415,7 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
@@ -4594,7 +4597,8 @@
    "water damage": "C-DM"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
   ]
  },
  {
@@ -4891,7 +4895,8 @@
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking",
    "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects",
-   "test_m8_creatures.py::Lifetimes.test_turn_bound_riders_end_at_the_declared_boundary"
+   "test_m8_creatures.py::Lifetimes.test_turn_bound_riders_end_at_the_declared_boundary",
+   "test_m8_creatures.py::ZeroHP.test_terminal_cleanup_keeps_other_actors_lawful_effects"
   ]
  },
  {
@@ -5006,6 +5011,7 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
    "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
    "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
   ]
@@ -5425,6 +5431,7 @@
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
    "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
   ]
  },
@@ -5503,7 +5510,7 @@
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
-   "test_m8_creatures.py::Magic.test_conflicting_attack_blocks_stay_blocked"
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
   ]
  },
  {
@@ -5732,6 +5739,8 @@
    "test_m8_creatures.py::Creatures.test_resistance_checks_pair_each_attribute_with_its_approved_skill",
    "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
    "test_m8_creatures.py::Lifetimes.test_encounter_bound_riders_end_only_with_the_encounter",
+   "test_m8_creatures.py::Lifetimes.test_a_continuing_encounter_refreshes_nothing",
+   "test_m8_creatures.py::ZeroHP.test_terminal_cleanup_keeps_other_actors_lawful_effects",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
@@ -5851,7 +5860,8 @@
    "shell DR8 only where shell protects; exposed head and limbs DR2 on justified called strike; no invulnerability.": "C-LOCATION"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
   ]
  },
  {
