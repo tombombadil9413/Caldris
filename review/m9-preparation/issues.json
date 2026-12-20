@@ -1,0 +1,18 @@
+[
+  {
+    "id": "QA-001",
+    "priority": 1,
+    "severity": "incorrect rule",
+    "build": "6.0-master-M8.0",
+    "commit": "c2a0e144d610adba50599483b5315f3957565fc4",
+    "rule": "M6-03 effective presence, engine/atlas.py check_action, M8 status §4f, radiance.dawn_chorus v1",
+    "reproduce": "python -B qa/m9/run.py --engine ../cal-8 --commit c2a0e144d610adba50599483b5315f3957565fc4 --scenarios spatial --out ../remote",
+    "expected": "Reject cross-place recipient before dice, MP or state changes",
+    "observed": "A to B travel 100 m. Claimed 1 m. Mend refuses different locations. Dawn Chorus accepts. MP 12 to 2, HP 16 to 21 at revision 9.",
+    "scope": "Guarded cast with targets list. No pending area ruling required.",
+    "evidence": "remote-c2a0e14/spatial-0/events.jsonl",
+    "digests": "remote-c2a0e14/summary.json",
+    "proposal": "Validate caster and every recipient with atlas.together before any payment or rolls. Check mixed valid/invalid groups and split journeys atomically.",
+    "status": "open"
+  }
+]

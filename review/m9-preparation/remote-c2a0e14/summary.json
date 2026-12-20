@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "spatial-0/events.jsonl": "042a131d0793a87ce38b8b2694fbf60174abc916a94ec0296c6854996d6618f2"
+  },
+  "build": "6.0-master-M8.0",
+  "engine": "c2a0e144d610adba50599483b5315f3957565fc4",
+  "mode": "smoke",
+  "pins": {
+    "catalogues/README.md": "1260ed130eda6094e72c61406dc680c205f50c9ebd71629a13c795c0c1d2b688",
+    "catalogues/equipment-materials-v0.1/README.md": "9d01d4fc2edbdc1334d3dedafeec7664a1083141e6296a105af0f6d31569e724",
+    "catalogues/equipment-materials-v0.1/armor.json": "c95044cee4e5c666fb363f898a2fa9862323b18727035ea1061722efea742403",
+    "catalogues/equipment-materials-v0.1/focuses.json": "c205360f66aebb0473dbf048450c7afe1a8be5ee1a60ae5bdad00af27fa23028",
+    "catalogues/equipment-materials-v0.1/manifest.json": "fe4b0fcc479f2f8f7432a0a7f26e5d36340db18b4be57cdc51a1d9bb155e727f",
+    "catalogues/equipment-materials-v0.1/materials.json": "81a5797b99fbe83e58da5812129e233e35f6356a4d02102bc5cb39c0215f972a",
+    "catalogues/equipment-materials-v0.1/mundane_items.json": "4b3292eb3209b11805386bced33a8a45f5fcc24ebcdb321034c17879c1833e11",
+    "catalogues/equipment-materials-v0.1/shields.json": "11ae05f3078c02f8d5d466a716633de6d48117f76f5959fb983eb3888fed20ef",
+    "catalogues/equipment-materials-v0.1/validation.json": "1a5f9dea1af0218653c3f478e2461857e9dc3deabf10092f749d38f005c8f6df",
+    "catalogues/equipment-materials-v0.1/weapons.json": "41b169adcee81a52067d9284455f118fd9274c7e6e96438654ed614cb630d884",
+    "catalogues/m6-pins.json": "f3b435f88ad1525754932c99926ca3cc29d4d2776ad9af4d5d59a698897e6d67",
+    "catalogues/perks-v0.1/Caldris_6.0_Perk_Catalogue_v0.1.json": "d42238b43e4b5f80337f9ad26ad27861df82c645021795f7e51f9b203a0033c4",
+    "catalogues/perks-v0.1/Caldris_6.0_Perk_Trees_v0.1.md": "f3b4d6c93130c26501561127bd0a05b30b9b504f36fee6e9d8d642202e486fdf",
+    "catalogues/perks-v0.1/manifest.json": "13fe315f25af7f6723f351bee5068a1ed2ff2895510608cdc1e8693c61f8ad4b",
+    "catalogues/reference-prices-v2.json": "69cf6134fbbca587f4dbba19e98563423616e29125509e1d96aaf8bb0c260c6c",
+    "catalogues/spells-v0.2/ARCANE_core.json": "30e8c5fd570f1c831c587f5876c0a51384d63df9ed1a327edab9d13c4d815fdc",
+    "catalogues/spells-v0.2/FLAME_core.json": "8ebd6a6524f8f0099767794d6de9b2361668c126ac48494201c5f717f625af74",
+    "catalogues/spells-v0.2/FROST_core.json": "ca71356dc95fd6a7295cfa594322bbf240f281d3dbdb9cc3857c84a58cb18795",
+    "catalogues/spells-v0.2/HYBRID.json": "4c352bb1a41eb470045354d19b03799c0d1c1a47c3dc6e84d55dc5b8f83536cc",
+    "catalogues/spells-v0.2/MANIFEST.json": "bec7c4be138ef9c42fb4e513d41fb4c5e41268e2ea6e1fda3ab0b13e21f51011",
+    "catalogues/spells-v0.2/MINOR.json": "19d875c05acb65f703b1c01b3268a957beec030532babe6b7c91d099ab87b0a1",
+    "catalogues/spells-v0.2/RADIANCE_core.json": "2a2581b16d48303e7af9b7a28c20b9490814ee32428e111b2346edca8adc7347",
+    "catalogues/spells-v0.2/README_DM.md": "67510d876b588196249ef3c154647f0e49402f792af4aa4fa789cd57abda8f23",
+    "catalogues/spells-v0.2/STONE_core.json": "bf0ab5c675797e858f1d603d4d38afdc2b3fcab4b1f14fd69ffdaf818ef993f9",
+    "catalogues/spells-v0.2/STORM_core.json": "082c137a213fffa7c33ab19c3722531317cfd8097b5f1b485ecc988e5df4373a",
+    "catalogues/spells-v0.2/UMBRA_core.json": "78c79b666cfaae635f2df594fc40635238011a6b45cbab4dd4272ae393ec9736",
+    "catalogues/spells-v0.2/VALIDATION_REPORT.json": "0de9caac8035bddc2c644c91b859db650884689fef8700aa4dfea196da98bd6b",
+    "catalogues/spells-v0.2/VERDANCE_core.json": "38e03db607678eaec849c39ed971e1052e411f8d7d01ffdb0b7c7e831369bd7b"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "qa": {
+    "fixture.py": "e6079884899a6ebefe45ee5a004553ade29d62af83235e4f735c1b0ae281b907",
+    "run.py": "30080ec65a6bfba45da74360c60da3555f44f1beeff368c8469c8314e111a5ee",
+    "spatial.py": "1d6ed37181976726ef4e455ef6ab8c3624a9aa072ad377a53a9f95f9c9f3767d"
+  },
+  "repetitions": 1,
+  "runs": [
+    {
+      "case": "spatial",
+      "counts": {
+        "commit": 8,
+        "failure": 1,
+        "pass": 1,
+        "refused": 1
+      },
+      "elapsed_s": 0.4404,
+      "repeat": 0
+    }
+  ],
+  "runtime": {
+    "members": 41,
+    "sha256": "f97e434ec0a9810c765a070e86dbebd7de7cbd39ce8ebe8d37eab713eb0dcbc9",
+    "version": 1
+  },
+  "scenarios": [
+    "spatial"
+  ],
+  "seed": 907,
+  "size": 20,
+  "sqlite": "3.53.1"
+}
