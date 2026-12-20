@@ -1,0 +1,376 @@
+{
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "repeats": 10,
+  "seed_sha256": "b271eadcd82cfb4fef8e3803ad9a850791b31d91021dcde8bc7342fae12b2bb7",
+  "measures": "cold CLI process per call; local only",
+  "scenarios": {
+    "cold_resume": {
+      "m61": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "restore",
+          "dm-scope"
+        ],
+        "request_bytes": 142.0,
+        "response_bytes": 6414.0,
+        "median_ms": 189.8,
+        "p95_ms": 242.1,
+        "end_state": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "verify-restore",
+          "look"
+        ],
+        "request_bytes": 208.0,
+        "response_bytes": 2213.0,
+        "median_ms": 191.7,
+        "p95_ms": 209.8,
+        "end_state": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "skill_check": {
+      "m61": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 386.0,
+        "response_bytes": 1772.0,
+        "median_ms": 243.8,
+        "p95_ms": 271.6,
+        "end_state": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 351.0,
+        "response_bytes": 1864.0,
+        "median_ms": 125.9,
+        "p95_ms": 192.7,
+        "end_state": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "social_request": {
+      "m61": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "adjudicate",
+          "dm-scope"
+        ],
+        "request_bytes": 366.0,
+        "response_bytes": 1679.0,
+        "median_ms": 236.7,
+        "p95_ms": 298.0,
+        "end_state": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 347.0,
+        "response_bytes": 1780.0,
+        "median_ms": 126.0,
+        "p95_ms": 163.6,
+        "end_state": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "wait_minute": {
+      "m61": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 271.0,
+        "response_bytes": 1716.0,
+        "median_ms": 245.4,
+        "p95_ms": 305.2,
+        "end_state": [
+          [
+            5,
+            60
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 236.0,
+        "response_bytes": 1817.0,
+        "median_ms": 124.7,
+        "p95_ms": 146.5,
+        "end_state": [
+          [
+            5,
+            60
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "routine_day": {
+      "m61": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 274.0,
+        "response_bytes": 1722.0,
+        "median_ms": 229.2,
+        "p95_ms": 260.4,
+        "end_state": [
+          [
+            5,
+            86400
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 239.0,
+        "response_bytes": 1823.0,
+        "median_ms": 136.8,
+        "p95_ms": 158.0,
+        "end_state": [
+          [
+            5,
+            86400
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "routine_week": {
+      "m61": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 275.0,
+        "response_bytes": 1724.0,
+        "median_ms": 246.4,
+        "p95_ms": 294.3,
+        "end_state": [
+          [
+            5,
+            604800
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 240.0,
+        "response_bytes": 1825.0,
+        "median_ms": 131.9,
+        "p95_ms": 171.9,
+        "end_state": [
+          [
+            5,
+            604800
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "lost_result_retry": {
+      "m61": {
+        "n": 10,
+        "calls": 3,
+        "commands": [
+          "transact",
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 751.0,
+        "response_bytes": 1905.0,
+        "median_ms": 369.4,
+        "p95_ms": 410.6,
+        "end_state": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "turn",
+          "turn"
+        ],
+        "request_bytes": 706.0,
+        "response_bytes": 3731.0,
+        "median_ms": 257.3,
+        "p95_ms": 318.3,
+        "end_state": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "stale_guard_recovery": {
+      "m61": {
+        "n": 10,
+        "calls": 4,
+        "commands": [
+          "transact",
+          "dm-scope",
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 770.0,
+        "response_bytes": 3425.5,
+        "median_ms": 492.6,
+        "p95_ms": 537.0,
+        "end_state": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 2,
+        "commands": [
+          "turn",
+          "turn"
+        ],
+        "request_bytes": 700.0,
+        "response_bytes": 2113.5,
+        "median_ms": 251.5,
+        "p95_ms": 285.6,
+        "end_state": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "stable_dialogue_check": {
+      "m61": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "dm-scope"
+        ],
+        "request_bytes": 101.0,
+        "response_bytes": 257.0,
+        "median_ms": 124.6,
+        "p95_ms": 146.9,
+        "end_state": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "look"
+        ],
+        "request_bytes": 97.0,
+        "response_bytes": 437.0,
+        "median_ms": 100.9,
+        "p95_ms": 135.9,
+        "end_state": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "same_end_state": true
+    },
+    "player_sheet_view": {
+      "m7": {
+        "n": 10,
+        "calls": 1,
+        "commands": [
+          "view"
+        ],
+        "request_bytes": 36.0,
+        "response_bytes": 1298.0,
+        "median_ms": 105.3,
+        "p95_ms": 118.4,
+        "end_state": [
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}
