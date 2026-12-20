@@ -32,16 +32,21 @@ def allowed_facts(kind):
 
 def discover(db, actor, key, degree, facts=None, basis="observed"):
     from .resolution import label
-    world.item(db,key)
+    item=world.item(db,key)
     require(degree in world.DEGREES[1:], "unknown discovery stage")
     kind=db.execute("SELECT kind FROM canon WHERE id=?",(key,)).fetchone()[0]
-    if facts is None:
+    automatic=facts is None
+    if automatic:
         facts=["name"]
         if degree!="rumored" and kind=="route":
             facts.append("connection")
         if degree=="surveyed":
             facts+=dict(route=["distance","geometry","travel"],region=["geometry"],place=["point"],layer=["frame"]).get(kind,[])
     permitted=allowed_facts(kind)
+    if kind=="route" and "geometry" not in item:
+        permitted.discard("geometry")
+        if degree=="surveyed" and automatic:
+            facts.remove("geometry")
     require(isinstance(facts,list) and len(facts)==len(set(facts)) and set(facts)<=permitted,"invalid discovery evidence")
     db.execute("INSERT INTO discovery VALUES(?,?,?) ON CONFLICT(viewer,item) DO UPDATE SET degree=max(degree,excluded.degree)",
                (actor,key,world.DEGREES.index(degree)))
@@ -78,7 +83,7 @@ def upgrade(db):
         discover(db,viewer,item,world.DEGREES[degree],["name"],"legacy discovery")
     for row in db.execute("SELECT m.*,s.due,s.resolved FROM milestone m JOIN scheduled s ON s.id=m.event"):
         db.execute("INSERT INTO occurrence VALUES(?,?,?,?,?,?)",(json.loads(row["data"])["id"],row["event"],
-                   row["due"],"settled" if row["resolved"] else "armed",row["due"] if row["resolved"] else None,row["data"]))
+                   row["due"],"delivered" if row["resolved"] else "armed",None,row["data"]))
 
 
 def known(db,viewer,key):
@@ -385,9 +390,8 @@ def render(db, layer, items, viewer=None):
         kind = db.execute("SELECT kind FROM canon WHERE id=?", (key,)).fetchone()[0]
         if kind=="region" and fact(db,viewer,key,"geometry") and x["layer"]==layer:
             polygons.append(x["boundary"])
-        if kind=="route" and fact(db,viewer,key,"connection") and fact(db,viewer,key,"geometry") and x["origin"] in nodes and x["destination"] in nodes:
-            coords = [nodes[x[side]]["point"] for side in ("origin","destination")]
-            lines.append((x.get("geometry",coords),x["direction"]=="forward"))
+        if kind=="route" and "geometry" in x and fact(db,viewer,key,"connection") and fact(db,viewer,key,"geometry") and x["origin"] in nodes and x["destination"] in nodes:
+            lines.append((x["geometry"],x["direction"]=="forward"))
     points = [p for poly in polygons+[v for v,_ in lines] for p in poly]+[n["point"] for n in nodes.values()]
     require(points,"no visible geometry")
     xs,ys = zip(*points)

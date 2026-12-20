@@ -236,7 +236,10 @@ def audit(db):
         label(a["basis"])
     for r in db.execute("SELECT * FROM occurrence"):
         x=world.item(db,r["id"],"milestone")
-        require(r["status"] in ("armed","pending","settled","historical"),"invalid commitment")
+        require(r["status"] in ("armed","pending","settled","historical","delivered"),"invalid commitment")
+        if r["status"]=="delivered":
+            require("trigger" not in x and r["event"] and r["settled"] is None and r["at"]<=now,
+                    "invalid legacy delivery")
         terms=json.loads(r["terms"])
         require(terms["id"]==r["id"],"commitment identity mismatch")
         if r["event"]:

@@ -229,6 +229,9 @@ def context(db,key):
     row = db.execute("SELECT * FROM arc WHERE id=?", (key,)).fetchone()
     if row:
         result["progress"] = dict(row)
+    event=db.execute("SELECT at,status,settled FROM occurrence WHERE id=?",(key,)).fetchone()
+    if event:
+        result["occurrence"]=dict(event)
     result["scheduled"] = [dict(r) for r in db.execute(
         "SELECT s.due,m.data FROM appointment s CROSS JOIN milestone m ON m.event=s.event WHERE s.subject=? ORDER BY s.due,s.event LIMIT 10",(key,))]
     result["features"] = [dict(r) for r in db.execute(
