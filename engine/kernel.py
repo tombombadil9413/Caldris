@@ -213,10 +213,14 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         fields(a,("op","id","choice"))
         require(state(db)["waiting"]==label(a["id"]),"no matching decision")
         label(a["choice"])
-
+        from . import creatures
+        venom=None
+        if a["id"].startswith(creatures.VENOM_PREFIX):   # R-M8-09(f): the delayed dose settles with real RNG
+            require(a["choice"]=="settle","delayed venom is settled, not declined")
+            venom=creatures.settle_venom(db,a["id"],encounter.Rolls(rng))
         db.execute("update scheduled set resolved=1 where id=?",(a["id"],))
         db.execute("update state set waiting=null")
-        return {"answered":True}
+        return {"answered":True,**({"venom":venom} if venom else {})}
     if op=="advance":
         fields(a,("op","seconds"))
         return advance(db,a["seconds"])

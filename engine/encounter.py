@@ -802,21 +802,28 @@ def dispatch(db,a,aid,slot,rng):
         result={"order":ids,"round":1}
     elif op in ("end_turn","end_battle","move"):
         if op=="move": fields(a,("op","actor","public","meters"),("mode","medium"))
-        else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"))
+        else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"),("encounter_continues",) if op=="end_battle" else ())
         b=db.execute("select turn,round,remaining from battle").fetchone()
         require(b,"no active battle")
         row=db.execute("select actor,moved,movement_limit from combatant where position=?",(b[0],)).fetchone()
         require(a["actor"]==row[0],"not active combatant")
         if op=="end_battle":
             require(a["resolution"] in ("withdrawal","surrender","victory","truce") and label(a["reason"]),"adjudicated encounter resolution required")
-            from .creatures import turn_start
-            venom={who:dealt for (who,) in db.execute("select actor from combatant order by position").fetchall() if (dealt:=turn_start(db,who,rolls,True))}
             for (key,) in db.execute("select id from effect where channel='dr:shell'").fetchall(): stop_effect(db,key)
             for (who,) in db.execute("select actor from combatant").fetchall():
                 body=c.load(db,who)
                 if (body.get("creature") or {}).pop("round_used",None) is not None: save(db,who,body)
-            db.execute("delete from combatant");db.execute("delete from battle");db.execute("update encounter_guard set active=0")
-            result={"ended":True,**({"venom":venom} if venom else {})}
+            from .creatures import end_encounter, end_turn_marks
+            end_turn_marks(db)
+            db.execute("delete from combatant");db.execute("delete from battle")
+            from .creatures import battle_end_venom
+            venom=battle_end_venom(db,rolls)
+            # R-M8-09(b): ending the battle ends the encounter unless the DM declares it continues (the scene goes
+            # on, its guard stays and its riders survive); the encounter op then ends it.
+            continues=boolean(a.get("encounter_continues",False))
+            if not continues:
+                end_encounter(db);db.execute("update encounter_guard set active=0")
+            result={"ended":True,**({"venom":venom} if venom else {}),**({"encounter_continues":True} if continues else {})}
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
@@ -865,7 +872,7 @@ def dispatch(db,a,aid,slot,rng):
             dealt=turn_start(db,result["active"],rolls)
             if dealt: result["venom"]=dealt
             now=k.state(db)["seconds"]
-            for ident in [r[0] for r in db.execute("select e.id from effect e join scheduled s on s.id=e.expiry where e.caster=? and (e.channel='slow' or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
+            for ident in [r[0] for r in db.execute("select e.id from effect e left join scheduled s on s.id=e.expiry where e.caster=? and (e.channel='slow' or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
                 stop_effect(db,ident)
     elif op=="reload":
         fields(a,("op","actor","public","weapon_lot"))
@@ -919,6 +926,9 @@ def physical(db,a,rolls,consume=True):
     if op in ("attack","trauma"):
         harm_for(db,other,a["harm"])
         if "rider_harm" in a: harm_for(db,other,a["rider_harm"])
+        if "creature" in actor and a.get("weapon") is None:
+            from .creatures import rider_scene, terms
+            rider_scene(db,bool(((terms(db,actor) or {}).get("rider") or {}).get("numbed")))
     if consume: consume_turn(db,ident)
     if op=="decisive":
         actor["rest_until"]=None
@@ -1242,12 +1252,24 @@ def work(db,a,rolls):
     return out
 
 
+def turn_label(db,expiry,who):
+    """R-M8-09(d): an inert turn anchor belongs to a current combatant and records a past application second."""
+    row=db.execute("select due,resolved,decision from scheduled where id=?",(expiry,)).fetchone()
+    require(row and row["resolved"]==1 and row["decision"]==0 and row["due"]<=k.state(db)["seconds"] and who is not None
+            and db.execute("select 1 from combatant where actor=?",(who,)).fetchone(),"orphan turn boundary")
+
+
 def audit_world(db):
     now=k.state(db)["seconds"]
     require(not db.execute("select 1 from scheduled where resolved=0 and due<?",(now,)).fetchone(),"overdue unresolved event")
     for row in db.execute("select e.*,s.due,s.resolved from effect e left join scheduled s on e.expiry=s.id"):
+        from .creatures import ENCOUNTER_BOUND, TURN_BOUND, scene_active
         if row["expiry"] is None and row["channel"]=="dr:shell":   # C3: held until released or the battle ends
             require(db.execute("select 1 from combatant where actor=?",(row["target"],)).fetchone() and row["caster"]==row["target"],"orphan shell")
+        elif row["expiry"] is None and row["channel"] in ENCOUNTER_BOUND:   # R-M8-09(b): ended with the encounter
+            require(scene_active(db) and row["caster"]!=row["target"],"orphan encounter rider")
+        elif (row["expiry"] or "").startswith("turn:") and row["resolved"]==1:   # R-M8-09(d): ended at a combatant's turn boundary
+            turn_label(db,row["expiry"],row[TURN_BOUND.get(row["channel"],"caster")] if row["channel"] in TURN_BOUND else None)
         else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
         c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature"})
@@ -1264,7 +1286,11 @@ def audit_world(db):
                 spec=hold_spec(db,cond["source"],cond["kind"])
                 linked=not spec["seconds"] and bool(cond["expiry"])==bool(spec["until"])
             require((adj.CAUSE.get(cond["kind"])==cond["cause"] or linked) and cond["target"]!=cond["source"],"invalid condition provenance")
-            if cond["expiry"]: require(cond["resolved"]==0 and cond["due"]>=now,"invalid condition expiry")
+            if (cond["expiry"] or "").startswith("turn:") and cond["resolved"]==1: turn_label(db,cond["expiry"],cond["target"] if cond["cause"]=="creature" else None)
+            elif cond["expiry"]: require(cond["resolved"]==0 and cond["due"]>=now,"invalid condition expiry")
+    for (event,) in db.execute("select id from scheduled where id glob 'venom/*' and resolved=0"):   # R-M8-09(f)
+        require(db.execute("select 1 from actor where exists (select 1 from json_each(document,'$.delayed') where "
+                           "json_extract(value,'$.id')=?)",(event[6:],)).fetchone(),"orphan venom event")
     members=list(db.execute("select * from combatant order by position"))
     battle=db.execute("select * from battle").fetchone()
     require(bool(members)==bool(battle),"combatant/battle mismatch")

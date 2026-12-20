@@ -805,7 +805,7 @@ The 67 blocked clauses need state the engine does not have:
 - Creation and restore.
 - A per-entry test that qualifies a fresh character through real advancement for each of the 41 purchasable perks, buys its prerequisite closure, and runs every facet with positive and negative controls.
 
-**Not done in this tranche.** Combat, magic, once-per-use, crafting, medicine, travel and rest consumers (the P-codes above). The ancestry integration in contract §5, which waits for Codex's adapter per that contract. R-M8-09 and R-M8-10 implementation, which is next in my queue.
+**Not done in this tranche.** Combat, magic, once-per-use, crafting, medicine, travel and rest consumers (the P-codes above). The ancestry integration in contract §5, which waits for Codex's adapter per that contract. R-M8-09 is implemented in §4y–§4z. R-M8-10 is next.
 
 ## 4y. R-M8-09(g) · exact fractional movement across mode switches
 
@@ -818,6 +818,46 @@ The 67 blocked clauses need state the engine does not have:
 - Authored speeds, medium, sprint, hampered and restrained rules are unchanged. No transition cost is invented.
 
 **Test.** `test_repeated_mode_switches_conserve_the_exact_round_share`. An eagle (flight 18 m, ground 4 m) flies 5 m, then walks 1 m. The recorded share is 5/18, and the restored archive carries the same value. Flying 9 m is refused. Flying 8 m is accepted (17/36 × 18 = 8.5, floored); the superseded round-up conversion would have left 4 m. A further metre of walking is refused, since 4/36 of 4 m is no legal metre. The share clears at the next round and at battle end.
+
+## 4z. R-M8-09(a–f, h) · rider and venom lifetimes, confirmations
+
+**09b (encounter-bound riders).** Wight dread, shade hindrance and carrion numbing have no timer. Each is spent by the next qualifying act, or ends when the encounter terminates.
+- Expiry is NULL. The audit accepts these rows only while the encounter guard is active ("orphan encounter rider").
+- Applying one with no declared encounter is refused before any RNG or payment ("declare the encounter first"). This covers the creature ability and the natural-attack paths.
+- Termination: a plain `end_battle` ends the encounter and its unspent riders. `end_battle` with `encounter_continues: true` keeps the guard and the riders, so stopping and restarting combat cannot erase them. The `encounter` op with `active: false` ends the scene and its riders.
+- *Limit, flagged.* The engine cannot know whether an encounter is truly continuous. It requires the DM's explicit declaration and records it in the receipt.
+
+**09d (turn-bound riders).** These have no timer in battle:
+- the rime wolf's slow, until the wolf's next turn start;
+- the boar's DR surge, until its next turn start;
+- ghoul chill and basilisk glare, through the target's next turn end.
+
+Each row's expiry is an inert (resolved) scheduled anchor whose `due` is the application second, so world time never fires it. The audit requires a current combatant and a past second.
+- A battle that ends before the boundary converts the anchor to a world boundary at application + 6 s, in the same way as 09(f). If that point has already passed, the rider ends at once.
+- *Reading, flagged.* Outside any turn order, a turn-bound rider lasts one 6-second turn-equivalent from application, the 09(f) convention.
+
+**09f (delayed venom).**
+- In battle, venom still resolves at the start of the target's next turn. Each item now records its application second.
+- Battle end, whatever the resolution (a truce cancels nothing):
+  - venom whose six seconds have already passed settles at once, with real dice;
+  - otherwise it waits on world time at application + 6 s, never restarted, as a visible blocking `venom/<id>` decision;
+  - an in-battle item from an older archive, with no recorded application, settles at battle end as before.
+- `answer` with `choice: "settle"` rolls it, and any other choice is refused. Outside combat, a bite schedules the same event six seconds after application.
+- Venom on world time does not resolve at turn starts. A round transition that reaches its due time stops at the decision boundary, through the existing machinery.
+- Validation: a world-time item needs its matching unresolved event, and every `venom/*` event needs a carrier ("orphan venom event").
+- *Limit, flagged.* While a declared encounter holds world time, world-time venom waits until time can advance again.
+
+**Confirmations, no behavior change.**
+- 09a: the 11 source-explicit INT + rank formulas omit affinity, and each creature row stays pinned.
+- 09c: astral colossus force blast remains single-target, 5d6 + SPI, 11 MP, 15 m.
+- 09e: resistance pairs are VIT/Endurance, AGI/Acrobatics, SPI/Spiritual Attunement and STR/Athletics. A new test checks each pairing with distinct ranks and refuses a fifth attribute.
+- 09h: harvest stays solo checks with finite opportunities, with no assistance system.
+
+**Tests.**
+- `Lifetimes`: encounter lifecycle, the continue/restart anti-reset, the scene end, the audit, and restore; exact wolf and glare/chill boundaries across a round; battle-end conversion when already due and when not yet due; the outside-battle turn-equivalent.
+- The rewritten venom test: battle-to-world transfer, restore while waiting, a refused decline, settlement, a bystander already due, the outside-combat delay, and tamper checks for a missing event and an orphan event.
+- `test_resistance_checks_pair_each_attribute_with_its_approved_skill`.
+- The earlier dread, numbing and scope tests now declare their encounter.
 
 ## 5. Next batches
 

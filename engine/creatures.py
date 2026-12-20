@@ -301,7 +301,11 @@ def scoped(db, actor, name, skill, context, against=None):
     return spec["rank"] or 0, spec["bonus"] or 0
 
 
-RIDER_SECONDS = 12   # "next attack"/"next action" has no stated window: through the target's next turn in any order
+# R-M8-09(b): "next action/attack/check" riders are spent by the next qualifying act and end with the encounter.
+ENCOUNTER_BOUND = ("condition:dread", "condition:hindered", "condition:numbed")
+# R-M8-09(d): turn-bound riders end at the declared boundary of the named combatant ("caster" or "target").
+TURN_BOUND = {"slow": "caster", "slow:through": "target", "dr:turn": "caster"}
+TURN_SECONDS = 6   # the six-second turn-equivalent of R-M8-09(f), used where no turn order exists
 
 
 def abilities_of(key, src):
@@ -603,13 +607,62 @@ def resist(db, target, attribute, dc, declared, why, rolls, against=None):
                        adv=t["advantage"], dis=t["disadvantage"])
 
 
+def scene_active(db):
+    return bool(db.execute("select active from encounter_guard").fetchone()[0])
+
+
+def rider_scene(db, ending):
+    """R-M8-09(b), before any RNG or payment: an encounter-bound rider needs a declared encounter to end with."""
+    require(not ending or scene_active(db), "declare the encounter first: this rider lasts only for the encounter")
+
+
+def turn_mark(db, key, who, prompt):
+    """R-M8-09(d): a combatant's turn-bound state carries no timer. Its expiry is an inert (resolved) anchor whose due
+    is the application second, so a boundary that never comes still converts at battle end, as in 09(f). Outside a
+    turn order it lasts one turn-equivalent."""
+    now = k.state(db)["seconds"]
+    if db.execute("select 1 from combatant where actor=?", (who,)).fetchone():
+        db.execute("insert into scheduled(id,due,prompt,decision,visible,resolved) values(?,?,'Turn boundary',0,0,1)",
+                   ("turn:" + key, now))
+        return "turn:" + key
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)", (key, now + TURN_SECONDS, prompt))
+    return key
+
+
 def _effect(db, caster, target, entry, channel, power):
     key = __import__("uuid").uuid4().hex
-    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
-               (key, k.state(db)["seconds"] + RIDER_SECONDS, "Private effect expires"))
+    if channel in ENCOUNTER_BOUND:
+        rider_scene(db, True)
+        expiry = None
+    else:
+        expiry = turn_mark(db, key, caster if TURN_BOUND[channel] == "caster" else target, "Private effect expires")
     db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",
-               (key, caster, target, entry["id"], entry["version"], channel, power, 0, key))
+               (key, caster, target, entry["id"], entry["version"], channel, power, 0, expiry))
     return key
+
+
+def end_turn_marks(db):
+    """Battle end (09(d) with 09(f)'s conversion): a turn-bound boundary that can no longer occur becomes a
+    world-time boundary one turn-equivalent after application; one already due ends now."""
+    from . import adjudication as adj
+    from .encounter import stop_effect
+    now = k.state(db)["seconds"]
+    for table in ("effect", "condition_instance"):
+        for row in db.execute("select t.*,s.due from %s t join scheduled s on s.id=t.expiry where t.expiry glob 'turn:*'"
+                              % table).fetchall():
+            if row["due"] + TURN_SECONDS <= now:
+                if table == "effect": stop_effect(db, row["id"])
+                else: adj.remove_condition(db, row)
+            else:
+                db.execute("update scheduled set due=?,resolved=0 where id=?", (row["due"] + TURN_SECONDS, row["expiry"]))
+
+
+def end_encounter(db):
+    """R-M8-09(b): the encounter's termination ends every unspent encounter-bound rider."""
+    from .encounter import stop_effect
+    for (key,) in db.execute("select id from effect where channel in (%s)" % ",".join("?" * len(ENCOUNTER_BOUND)),
+                             ENCOUNTER_BOUND).fetchall():
+        stop_effect(db, key)
 
 
 def grapple_terms(db, actor, a):
@@ -652,12 +705,15 @@ def on_hit(db, ident, beast, target, other, a, dealt, rolls):
             return out
     if "venom" in rider:
         count, sides = rider["venom"]
-        item = dict(id=__import__("uuid").uuid4().hex, source=entry, count=count, sides=sides, harm=a["rider_harm"])
+        item = dict(id=__import__("uuid").uuid4().hex, source=entry, count=count, sides=sides, harm=a["rider_harm"],
+                    applied=k.state(db)["seconds"])
         if db.execute("select 1 from battle").fetchone():
             other.setdefault("delayed", []).append(item)
             out["venom"] = "at the start of the target's next turn"
-        else:   # no turns outside a battle: the next turn's start is now
-            out["venom"] = _venom(db, target, other, item, rolls)
+        else:   # R-M8-09(f): outside combat, six seconds after application
+            world_venom(db, item, item["applied"] + TURN_SECONDS)
+            other.setdefault("delayed", []).append(item)
+            out["venom"] = {"due": item["due"]}
     for kind, channel in (("slow", "slow"), ("chill", "slow:through")):
         if kind in rider:
             _effect(db, ident, target, entry, channel, rider[kind])
@@ -676,15 +732,63 @@ def _venom(db, target, other, item, rolls):
     return damage(db, target, other, [dict(type="poison", raw=raw, armor=False, traits=[])], "poison", item["harm"], rolls)
 
 
-def turn_start(db, ident, rolls, ending=False):
-    """A turn's start: delayed venom resolves (or when the battle ends first); an own-turn DR surge ends; a troll
-    with no fire damage since its previous turn regains its authored HP (never vitality debt, never from 0)."""
+VENOM_PREFIX = "venom/"
+
+
+def world_venom(db, item, due):
+    """R-M8-09(f): delayed venom on world time is a visible blocking event, settled through `answer` with real RNG."""
+    item["due"] = due
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,'Delayed venom takes effect',1,1)",
+               (VENOM_PREFIX + item["id"], due))
+
+
+def _split(actor, keep):
+    items = actor.pop("delayed", [])
+    kept = [item for item in items if keep(item)]
+    if kept: actor["delayed"] = kept
+    return [item for item in items if not keep(item)]
+
+
+def battle_end_venom(db, rolls):
+    """R-M8-09(f): venom whose target's next turn never came converts to world time, measured from its application
+    (never restarted): one already due (or recorded before application seconds were) settles now, before any
+    further action; the rest wait for their six-second boundary. A truce cancels nothing."""
+    from .encounter import save
+    now, dealt = k.state(db)["seconds"], {}
+    for (ident,) in db.execute("select id from actor where json_type(document,'$.delayed') is not null order by id").fetchall():
+        actor = c.load(db, ident)
+        due = _split(actor, lambda item: "due" in item or item.get("applied", now - TURN_SECONDS) + TURN_SECONDS > now)
+        for item in actor.get("delayed", []):
+            if "due" not in item: world_venom(db, item, item["applied"] + TURN_SECONDS)
+        hits = [_venom(db, ident, actor, item, rolls) for item in due]
+        save(db, ident, actor)
+        if hits: dealt[ident] = hits
+    return dealt
+
+
+def settle_venom(db, event, rolls):
+    """The answer to a due venom event: the carrier takes it now."""
+    from .encounter import save
+    key = event[len(VENOM_PREFIX):]
+    row = db.execute("select id from actor where exists (select 1 from json_each(document,'$.delayed') where "
+                     "json_extract(value,'$.id')=?)", (key,)).fetchone()
+    require(row, "invalid delayed venom")
+    actor = c.load(db, row[0])
+    item, = _split(actor, lambda item: item["id"] != key)
+    dealt = _venom(db, row[0], actor, item, rolls)
+    save(db, row[0], actor)
+    return {row[0]: [dealt]}
+
+
+def turn_start(db, ident, rolls):
+    """A turn's start: delayed venom resolves; an own-turn DR surge ends; a troll with no fire damage since its
+    previous turn regains its authored HP (never vitality debt, never from 0). Venom already on world time waits."""
     from .encounter import save, stop_effect
     actor = c.load(db, ident)
-    pending = actor.pop("delayed", [])
+    pending = _split(actor, lambda item: "due" in item)
     dealt = [_venom(db, ident, actor, item, rolls) for item in pending]
     changed = bool(pending)
-    if not ending and "creature" in actor:
+    if "creature" in actor:
         for (key,) in db.execute("select id from effect where caster=? and channel='dr:turn'", (ident,)).fetchall():
             stop_effect(db, key)
         prog = terms(db, actor)
@@ -701,10 +805,20 @@ def turn_start(db, ident, rolls, ending=False):
 
 def validate_delayed(db, items, carrier=None):
     from .encounter import harm_terms
-    require(isinstance(items, list) and items and db.execute("select 1 from battle").fetchone(), "invalid delayed venom")
+    require(isinstance(items, list) and items, "invalid delayed venom")
+    battle = db.execute("select 1 from battle").fetchone()
+    now = k.state(db)["seconds"]
     for item in items:
-        fields(item, ("id", "source", "count", "sides", "harm"))
+        fields(item, ("id", "source", "count", "sides", "harm"), ("applied", "due"))
         label(item["id"]); harm_terms(item["harm"])
+        # In a battle it waits for the next turn; on world time its event is pending (R-M8-09(f)).
+        if "applied" in item: integer(item["applied"], 0, now)
+        if "due" in item:
+            require(item.get("applied", -1) < item["due"] and db.execute(
+                "select 1 from scheduled where id=? and due=? and decision=1 and resolved=0",
+                (VENOM_PREFIX + item["id"], item["due"])).fetchone(), "invalid delayed venom")
+        else:
+            require(battle, "invalid delayed venom")
         prog = program(item["source"], source(db, item["source"]))
         require(prog["rider"] and prog["rider"].get("venom") == (item["count"], item["sides"]), "invalid delayed venom")
         if carrier is not None: injury_eligible(db, carrier, item["harm"])
@@ -816,6 +930,7 @@ def ability(db, a, rolls):
     if "resistance" in a: claim(a["resistance"])
     require(("harm" in a) == damaging, "declare harm terms exactly for a damaging ability")
     if damaging: e.harm_for(db, other, a["harm"])
+    rider_scene(db, "condition:" + str(spec["rider"]) in ENCOUNTER_BOUND)
     require(beast["resources"]["mp"] is not None and beast["resources"]["mp"] >= spec["mp"], "insufficient creature mana")
     e.consume_turn(db, ident)
     payment = e.pay(db, ident, beast, spec["mp"], False, ())
@@ -1031,10 +1146,8 @@ def restrain(db, a, rolls):
             db.execute("insert into condition_instance values(?,?,?,?,?,null)", (key, target, ident, "restrained", "spell"))
         else:
             expiry = None
-            if spec["until"]:
-                expiry = "condition/" + key   # ended at the target's turn end; the backstop covers any order
-                db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
-                           (expiry, k.state(db)["seconds"] + RIDER_SECONDS, "Condition expires"))
+            if spec["until"]:   # 09(d): through the target's next turn end, at that exact boundary
+                expiry = turn_mark(db, "condition/" + key, target, "Condition expires")
             db.execute("insert into condition_instance values(?,?,?,?,?,?)", (key, target, ident, "restrained", "creature", expiry))
         e.hold_journey(db, target)
         if spec["hp"]: results[target]["hold_hp"] = spec["hp"]

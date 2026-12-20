@@ -2420,7 +2420,8 @@
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three"
+   "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three",
+   "test_m8_creatures.py::Lifetimes.test_glare_and_chill_end_with_the_targets_next_turn"
   ]
  },
  {
@@ -3378,7 +3379,8 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking"
+   "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking",
+   "test_m8_creatures.py::Lifetimes.test_glare_and_chill_end_with_the_targets_next_turn"
   ]
  },
  {
@@ -4915,7 +4917,8 @@
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking",
-   "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects"
+   "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects",
+   "test_m8_creatures.py::Lifetimes.test_turn_bound_riders_end_at_the_declared_boundary"
   ]
  },
  {
@@ -5759,7 +5762,9 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Creatures.test_resistance_checks_pair_each_attribute_with_its_approved_skill",
    "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
+   "test_m8_creatures.py::Lifetimes.test_encounter_bound_riders_end_only_with_the_encounter",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },

@@ -221,6 +221,25 @@ class Creatures(sp.M3):
             cr.program({"id": "creature.badger", "version": 1},
                        dict(src, special_abilities_text="Burrow through loose soil 3 m per round, not solid stone."))
 
+    def test_resistance_checks_pair_each_attribute_with_its_approved_skill(self):
+        # R-M8-09(e): VIT/Endurance, AGI/Acrobatics, SPI/Spiritual Attunement, STR/Athletics, nothing else added.
+        self.assertEqual(cr.RESIST_SKILL, {"VIT": "Endurance", "AGI": "Acrobatics", "SPI": "Spiritual Attunement",
+                                           "STR": "Athletics"})
+        self.make("pc")
+        body = c.load(self.db, "pc")
+        for r, skill in enumerate(cr.RESIST_SKILL.values(), 1):
+            body["skills"][skill] = {"allocated": r, "earned_units": 0}            # distinct ranks expose the pairing
+        self.db.execute("UPDATE actor SET document=? WHERE id='pc'", (k.encode(body),))
+        stat = c.derived(self.db, body)["effective"]
+        for attribute, skill in cr.RESIST_SKILL.items():
+            out = cr.resist(self.db, "pc", attribute, 15, None, "Synthetic", e.Rolls(Faces([10])))
+            self.assertEqual(out["total"], 10 + stat[attribute] + e.rank(body, skill), attribute)
+        with self.assertRaises(KeyError):
+            cr.resist(self.db, "pc", "INT", 15, None, "Synthetic", e.Rolls(Faces([10])))   # no fifth pairing
+        # creature.wight's fear names SPI only, so it resolves with Spiritual Attunement.
+        self.spawn("wt", "creature.wight")
+        self.assertEqual(cr.terms(self.db, c.load(self.db, "wt"))["abilities"]["fear"]["skill"], "Spiritual Attunement")
+
     def test_repeated_mode_switches_conserve_the_exact_round_share(self):
         # R-M8-09(g): flight 18 m, ground 4 m. Fly 5 (5/18), walk 1 (1/4), then fly: 17/36 of the round is left,
         # 18 x 17/36 = 8.5, floored to 8. The superseded round-up conversion left only 4 m here.
@@ -466,6 +485,12 @@ class Magic(Creatures):
     def test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action(self):
         self.make("pc")
         self.spawn("wight", "creature.wight")
+        # R-M8-09(b): an encounter-bound rider needs a declared encounter, refused before RNG or payment.
+        mp = c.load(self.db, "wight")["resources"]["mp"]
+        with self.assertRaisesRegex(ValueError, "declare the encounter"):
+            self.use("wight", "fear", [1], harm=None, visible=True)
+        self.assertEqual(c.load(self.db, "wight")["resources"]["mp"], mp)
+        self.op(dict(op="encounter", actor="pc", active=True))
         with self.assertRaisesRegex(ValueError, "visible"):
             self.use("wight", "fear", [1], harm=None)
         resisted = self.use("wight", "fear", [20], harm=None, visible=True)       # SPI check meets DC 16
@@ -531,12 +556,56 @@ class Riders(Creatures):
         self.assertEqual(resisted["rider"], {"resisted": True})
         self.end("sn")
         self.end("pc")
+        # R-M8-09(f): creature.snake venom whose target's turn never comes converts to world time, six seconds
+        # from application, not restarted and not cancelled by the truce.
         self.hit("sn", "pc", [19, 4, 1], rider_harm=venom)
-        ended = self.op(dict(op="end_battle", actor="sn", resolution="truce", reason="Synthetic", public=True), [2])
-        self.assertEqual(ended["venom"], {"pc": [2]})       # owed venom resolves when the battle ends first
+        applied = k.state(self.db)["seconds"]
+        ended = self.op(dict(op="end_battle", actor="sn", resolution="truce", reason="Synthetic", public=True))
+        self.assertNotIn("venom", ended)
+        self.assertEqual(c.load(self.db, "pc")["delayed"][0]["due"], applied + 6)
         before = hp()
-        outside = self.hit("sn", "pc", [19, 4, 1, 4], rider_harm=venom)   # no turns outside a battle: at once
-        self.assertEqual((outside["rider"]["venom"], hp()), (4, before - 5))
+        portable.export(self.db, self.root / "v.zip"); portable.restore(self.root / "v.zip", self.root / "v")
+        self.assertEqual(c.load(k.connect(self.root / "v/state.sqlite"), "pc")["delayed"], c.load(self.db, "pc")["delayed"])
+        stop = self.op(dict(op="advance", seconds=60))
+        self.assertEqual((stop["seconds"], stop["decision_required"], hp()), (applied + 6, True, before))
+        event = k.state(self.db)["waiting"]
+        with self.assertRaisesRegex(ValueError, "not declined"):
+            self.op(dict(op="answer", id=event, choice="decline"))
+        portable.export(self.db, self.root / "w.zip"); portable.restore(self.root / "w.zip", self.root / "w")
+        settled = self.op(dict(op="answer", id=event, choice="settle"), [2])
+        self.assertEqual((settled["venom"], hp()), ({"pc": [2]}, before - 2))
+        self.assertNotIn("delayed", c.load(self.db, "pc"))
+        # Already due when the battle ends (a bystander's turn never comes): it settles before any further action.
+        self.make("p2")
+        self.battle("pc", "sn")
+        self.end("pc")
+        self.hit("sn", "p2", [19, 4, 1], rider_harm=venom)
+        self.end("sn")                                       # a round: six seconds have passed
+        p2 = c.load(self.db, "p2")["resources"]["hp"]
+        ended = self.op(dict(op="end_battle", actor="pc", resolution="truce", reason="Synthetic", public=True), [3])
+        self.assertEqual((ended["venom"], c.load(self.db, "p2")["resources"]["hp"]), ({"p2": [3]}, p2 - 3))
+        # Outside combat: six seconds after application, never at once.
+        before = hp()
+        outside = self.hit("sn", "pc", [19, 4, 1], rider_harm=venom)
+        due = k.state(self.db)["seconds"] + 6
+        self.assertEqual((outside["rider"]["venom"], hp()), ({"due": due}, before - 1))
+        self.assertEqual(self.op(dict(op="advance", seconds=6))["decision_required"], True)
+        self.assertEqual(self.op(dict(op="answer", id=k.state(self.db)["waiting"], choice="settle"), [4])["venom"], {"pc": [4]})
+        self.assertEqual(hp(), before - 5)
+        # An event without its carrier, or a carrier whose event is missing, fails closed.
+        self.hit("sn", "pc", [19, 4, 1], rider_harm=venom)
+        portable.export(self.db, self.root / "x.zip"); portable.restore(self.root / "x.zip", self.root / "x")
+        copy = k.connect(self.root / "x/state.sqlite")
+        (pending,) = copy.execute("SELECT id FROM scheduled WHERE id GLOB 'venom/*' AND resolved=0").fetchone()
+        copy.execute("UPDATE scheduled SET resolved=1 WHERE id=?", (pending,))
+        with self.assertRaisesRegex(ValueError, "invalid delayed venom"):
+            e.save(copy, "pc", c.load(copy, "pc"))
+        body = c.load(copy, "pc"); body.pop("delayed"); e.save(copy, "pc", body)
+        copy.execute("UPDATE scheduled SET resolved=0 WHERE id=?", (pending,))
+        with self.assertRaisesRegex(ValueError, "orphan venom event"):
+            e.audit_world(copy)
+        copy.close()
+        self.op(dict(op="advance", seconds=6)); self.op(dict(op="answer", id=k.state(self.db)["waiting"], choice="settle"), [1])
         missed = self.hit("sn", "pc", [2], rider_harm=venom)
         self.assertNotIn("rider", missed)
         with self.assertRaisesRegex(ValueError, "rider terms belong to a natural attack"):
@@ -578,6 +647,9 @@ class Riders(Creatures):
     def test_numbing_and_claimed_resistance_effects(self):
         self.make("pc")
         self.spawn("cc", "creature.carrion_crawler")         # VIT DC15 or disadvantage on the next physical check
+        with self.assertRaisesRegex(ValueError, "declare the encounter"):
+            self.hit("cc", "pc", [19, 4, 1])                 # R-M8-09(b), before the attack roll
+        self.op(dict(op="encounter", actor="pc", active=True))
         out = self.hit("cc", "pc", [19, 4, 1])
         self.assertEqual(out["rider"], {"resisted": False, "condition": "numbed"})
         self.assertEqual(self.check("pc", "Lore", [], [10], attribute="INT")["total"],
@@ -740,6 +812,127 @@ class Holds(Riders):
                        dict(src, special_abilities_text=src["special_abilities_text"].replace("DC15, escape", "DC14, escape")))
 
 
+
+class Lifetimes(Riders):
+    """R-M8-09(b) and (d): rider lifetimes bound to the encounter and to exact turn boundaries, never a timer."""
+    test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
+    test_slow_and_chill_reduce_movement_without_stacking = None
+    test_numbing_and_claimed_resistance_effects = None
+
+    def fear(self, faces=(1,)):
+        return self.op(dict(op="creature_ability", actor="wt", target="pc", ability="fear", distance_m=5, visible=True,
+                            reason="Synthetic contest", public=True), list(faces) + TRAIL)
+
+    def dread(self, db=None):
+        return (db or self.db).execute("SELECT expiry FROM effect WHERE channel='condition:dread'").fetchall()
+
+    def stop(self, who, **kw):
+        return self.op(dict(op="end_battle", actor=who, resolution="truce", reason="Synthetic", public=True, **kw))
+
+    def test_encounter_bound_riders_end_only_with_the_encounter(self):
+        # creature.wight: dread on the next attack roll, spent by that act or ended with the encounter.
+        self.make("pc")
+        self.spawn("wt", "creature.wight")
+        self.op(dict(op="encounter", actor="pc", active=True))
+        self.assertEqual(self.fear()["condition"], "dread")
+        self.assertEqual([tuple(r) for r in self.dread()], [(None,)])       # no timer of any length
+        self.assertFalse(self.db.execute("SELECT 1 FROM scheduled WHERE resolved=0").fetchone())
+        portable.export(self.db, self.root / "b.zip"); portable.restore(self.root / "b.zip", self.root / "b")
+        self.assertEqual(len(self.dread(k.connect(self.root / "b/state.sqlite"))), 1)
+        with self.assertRaisesRegex(ValueError, "encounter"):
+            self.op(dict(op="advance", seconds=60))                          # the scene holds world time
+        # A battle inside the same encounter, ended with the encounter declared continuing: the rider survives,
+        # so ending and restarting combat cannot erase it.
+        self.battle("wt", "pc")
+        self.assertEqual(self.stop("wt", encounter_continues=True), {"ended": True, "encounter_continues": True})
+        self.assertEqual(len(self.dread()), 1)
+        self.assertTrue(cr.scene_active(self.db))
+        self.battle("pc", "wt")
+        swing = self.hit("pc", "wt", [20, 1], harm=dict(HARM, wound="structural"))   # disadvantage takes the 1
+        self.assertFalse(swing["hit"])
+        self.assertEqual(self.dread(), [])
+        # Unspent at the encounter's end: a plain battle end terminates the encounter and the rider.
+        self.end("pc")
+        self.fear()
+        self.assertEqual(len(self.dread()), 1)
+        self.assertEqual(self.stop("wt"), {"ended": True})
+        self.assertEqual(self.dread(), [])
+        self.assertFalse(cr.scene_active(self.db))
+        # Outside battle, the scene's end (the encounter op) ends it.
+        self.op(dict(op="encounter", actor="pc", active=True))
+        self.fear()
+        self.op(dict(op="encounter", actor="pc", active=False))
+        self.assertEqual(self.dread(), [])
+        # A stored rider with no active encounter fails the audit.
+        self.op(dict(op="encounter", actor="pc", active=True)); self.fear()
+        self.db.execute("UPDATE encounter_guard SET active=0")
+        with self.assertRaisesRegex(ValueError, "orphan encounter rider"):
+            e.audit_world(self.db)
+        self.db.rollback()
+
+    def test_turn_bound_riders_end_at_the_declared_boundary(self):
+        # creature.rime_wolf: -2 m until the wolf's next turn starts.
+        self.make("pc")
+        self.spawn("rw", "creature.rime_wolf")
+        self.battle("pc", "rw")
+        self.end("pc")
+        self.hit("rw", "pc", [19, 4])
+        (expiry,) = self.db.execute("SELECT expiry FROM effect WHERE channel='slow'").fetchone()
+        applied = k.state(self.db)["seconds"]
+        self.assertEqual(tuple(self.db.execute("SELECT due,resolved FROM scheduled WHERE id=?", (expiry,)).fetchone()),
+                         (applied, 1))                                         # an inert anchor, never fired by time
+        self.end("rw")                                                         # the round passes: still slowed
+        self.assertEqual(k.state(self.db)["seconds"], applied + 6)
+        with self.assertRaises(ValueError):
+            self.move("pc", 9)
+        self.assertEqual(self.move("pc", 8)["moved_m"], 8)
+        portable.export(self.db, self.root / "d.zip"); portable.restore(self.root / "d.zip", self.root / "d")
+        self.end("pc")                                                         # exactly at the wolf's turn start
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='slow'").fetchone())
+        # Battle end before the boundary, after a full turn-equivalent: already due, it ends now.
+        self.hit("rw", "pc", [19, 4]); self.end("rw")
+        self.assertEqual(self.stop("pc"), {"ended": True})
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='slow'").fetchone())
+        # Battle end in the application round: a world boundary one turn-equivalent after application.
+        self.battle("rw", "pc")
+        self.hit("rw", "pc", [19, 4])
+        applied = k.state(self.db)["seconds"]
+        self.stop("rw")
+        (expiry,) = self.db.execute("SELECT expiry FROM effect WHERE channel='slow'").fetchone()
+        self.assertEqual(tuple(self.db.execute("SELECT due,resolved FROM scheduled WHERE id=?", (expiry,)).fetchone()),
+                         (applied + 6, 0))
+        e.audit_world(self.db)
+        self.op(dict(op="advance", seconds=5))
+        self.assertTrue(self.db.execute("SELECT 1 FROM effect WHERE channel='slow'").fetchone())
+        self.op(dict(op="advance", seconds=1))
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='slow'").fetchone())
+        # Outside any turn order: one six-second turn-equivalent from application.
+        self.make("p2")
+        self.assertEqual(self.hit("rw", "p2", [19, 4])["rider"], {"slowed_m": 2})
+        (due,) = self.db.execute("SELECT s.due FROM effect e JOIN scheduled s ON s.id=e.expiry WHERE e.channel='slow'").fetchone()
+        self.assertEqual(due, k.state(self.db)["seconds"] + 6)
+
+    def test_glare_and_chill_end_with_the_targets_next_turn(self):
+        # creature.basilisk glare and creature.ghoul chill: through the target's next turn end, whatever the order.
+        self.make("pc")
+        self.spawn("bs", "creature.basilisk")
+        self.spawn("gh", "creature.ghoul")
+        self.battle("pc", "bs", "gh")
+        self.end("pc")
+        self.op(dict(op="creature_ability", actor="bs", ability="glare", reason="Synthetic contest", public=True,
+                     targets=[dict(target="pc", distance_m=10, visible=True)]), [1])
+        self.end("bs")
+        self.assertEqual(self.hit("gh", "pc", [19, 4, 1])["rider"], {"resisted": False, "slowed_m": 2})
+        self.assertTrue(self.db.execute("SELECT 1 FROM condition_instance WHERE target='pc' AND expiry GLOB 'turn:*'").fetchone())
+        e.audit_world(self.db)
+        self.end("gh")                                                         # a round passes: both persist
+        self.assertTrue(self.db.execute("SELECT 1 FROM condition_instance WHERE target='pc'").fetchone())
+        self.assertTrue(self.db.execute("SELECT 1 FROM effect WHERE channel='slow:through'").fetchone())
+        self.end("pc")                                                         # the target's turn ends: both end
+        self.assertFalse(self.db.execute("SELECT 1 FROM condition_instance WHERE target='pc'").fetchone())
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='slow:through'").fetchone())
+
+
 class Actions(Riders):
     """C3b: defensive actions, the troll's recovery, sweeps, the manticore's volley and creature heals."""
     test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
@@ -899,6 +1092,7 @@ class Scopes(Riders):
                                     circumstances="Synthetic fear", against="fear")["total"], 10 + 3 + 0 + 2)
         # The wight's fear on the revenant: the scope rides the resistance claim through the shared bridge.
         self.spawn("wt", "creature.wight")
+        self.op(dict(op="encounter", actor="pc", active=True))
         out = self.op(dict(op="creature_ability", actor="wt", target="rv", ability="fear", distance_m=5, visible=True,
                            reason="Synthetic contest", public=True, resistance={"creature_scope": "against fear"}), [16 - 3 - 2])
         self.assertFalse(out["applied"])                     # 11 + SPI 3 + 2 meets DC16; without the scope it would not

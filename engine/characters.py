@@ -543,6 +543,9 @@ def dispatch(db,a,rev,rng,aid,slot):
         require(not db.execute("select 1 from battle").fetchone(),"managed battle in progress")
         actor["rest_until"]=None
         db.execute("update actor set document=? where id=?",(kernel.encode(actor),ident))
+        if not boolean(a["active"]):
+            from .creatures import end_encounter
+            end_encounter(db)   # R-M8-09(b): the scene's end ends its unspent riders
         db.execute("update encounter_guard set active=?",(boolean(a["active"]),))
         return {"encounter_active":a["active"]}
     actor=load(db,ident)
