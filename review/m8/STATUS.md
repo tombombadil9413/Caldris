@@ -611,7 +611,7 @@ The player approved R-M8-08 on 2026-12-20 (DECISIONS.md, d75e644). This tranche 
   - *Unchanged.* Hampered half pace, restrained refusal, stride and slow behave as before.
   - *Still blocked.* Passage effects stay C-MOVE: rat-sized openings, wraith walls, the stone elemental in gravel, the thorn maw's root range and the frost elemental on ice.
 - **(e) Shade elemental:** unchanged (C-STATE).
-- **(f) C2 ability readings:** recorded in DECISIONS.md as covered by the approval (see the note there).
+- **(f) C2 ability readings:** not approved. They are provisional interpretations awaiting the player (§6). My earlier note claiming the approval covered them was wrong, and DECISIONS.md is corrected.
 
 **Tests:** `tests/test_m8_creatures.py`, 13 tests. Four are new or rewritten:
 - `test_battle_movement_uses_the_authored_speed`: flight to ground conversion, a fail-closed ground mode, burrow medium, a refused character mode, and a changed row failing closed.
@@ -731,7 +731,12 @@ A dead target is refused ("no resurrection"), and a nonliving one is refused und
   - Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
   - Sever Malediction and Unbinding, which need curse, possession and binding state.
 - **Authoring requests:** the workshop records for the eleven facilities (ChatGPT has taken this on).
-- **R-M8-08:** approved by the player on 2026-12-20 and applied in §4s. These narrow follow-ups remain open:
+- **Provisional C2/C3 interpretations awaiting the player (not rulings).** ChatGPT's alternatives are in [CHATGPT-R-M8-08-RETEST-DISPOSITION.md](CHATGPT-R-M8-08-RETEST-DISPOSITION.md).
+  - *Authored attack formula.* Rows that state "INT + <current> rank N vs magical resistance" get no extra affinity term. ChatGPT recommends auditing the wording entry by entry rather than applying a blanket rule. The 11 attacks in question all state the formula in full, so the audit gives the same answer for each.
+  - *Rider windows.* "Next attack", "next action" and "next physical check" riders (wight dread, shade hindered, carrion numbing) expire after 12 s. ChatGPT recommends consuming them on the next qualifying act and asking for a lifecycle rule rather than using a timer. Turn-defined riders (slow, chill, glare) end by their turn terms, and the 12 s timer there is only a backstop for any turn order. **Decision needed:** keep a bounded window, or let the rider persist until used, and if so, across encounters?
+  - *Astral colossus force blast.* It is read as a single target: the prose names no area and rolls against "magic resistance". Area remains possible; this is not proof.
+  - *Mode-switch conversion.* Rounding up can lose under 1 m per switch and never gains movement. ChatGPT recommends carrying the fractional budget across switches exactly. I can implement exact conversion if the player prefers it.
+- **R-M8-08:** clauses (a) to (e) were approved by the player on 2026-12-20 and applied in §4s. These narrow follow-ups remain open:
   - *C-LIFE.* What is a nonliving body's life state at 0 HP? Is it destroyed at once, dormant, or subject to the ordinary 18 s lethal window (which nothing can stabilize, since Mend and medicine are refused)? The window runs until this is ruled.
   - *Harvest assistance.* Should a helper aid a harvest check? No general assistance rule exists, so collaboration is not offered.
   - *Missing ground speeds.* Twelve rows name flight or aquatic life with no ground figure, so ground movement is refused for them. Where a land speed is intended, it needs an authored figure. The intent matters most for the world turtle and reef kraken.

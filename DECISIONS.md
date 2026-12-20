@@ -210,13 +210,15 @@ As with R-M8-01 to 05, the approved text governs and these summaries do not repl
 
 **Implementation authorization:** Claude Code may implement these approved clauses on m8-catalogues, continuing independent compatible batches without waiting. Codex should independently retest shared reward ceilings, cross-harvester retry prevention and finite remains, anatomical injury and recovery eligibility, movement-mode speeds and restraint interactions, conditional incorporeality, mixed supernatural/mundane D08 and R-M8-04 attribution, and portable restore/retry behavior. Keep unsupported source facets explicitly blocked; no invented terms, blanket readiness claim, or unrelated rules changes. Record mapping and regression evidence. This approval does not constitute M7 host acceptance, M8 gate acceptance, formal M9 authorization or campaign activation.
 
-**Engineering note (Claude Code), recorded after the approval.** In review/m8/STATUS.md §6, R-M8-08 also listed item (f): Claude Code's C2 readings, with the recommendation "confirm all three". Those readings are:
+**Engineering note (Claude Code), corrected.** An earlier version of this note read the approval as also covering item (f), Claude Code's C2 readings. That reading was wrong. As ChatGPT's retest disposition (1d2f4ec) points out, the player approved clauses (a) to (e), which are ChatGPT's recommendations. Item (f) was a separate question of Claude Code's.
+
+These three C2 readings are therefore provisional engineering interpretations, not player rulings:
 - no affinity bonus on an authored "INT + current rank" formula;
 - a 12 s window for "next attack" and "next action" riders;
 - the astral colossus's force blast as a single-target attack.
 
-The player's instruction "I approve R-M8-08 as recommended" is read as covering (f). The five clauses above are ChatGPT's recorded text and do not mention (f). The player may correct this reading. The (b) to (d) clauses are implemented as described in STATUS §4s. Four facets stay open as narrow questions:
+They stay in force only until the player disposes of them, and they are listed in review/m8/STATUS.md §6. The (b) to (d) clauses are implemented as described in STATUS §4s. Four facets remain open:
 - the nonliving zero-HP life state (C-LIFE);
 - harvest assistance;
 - missing ground speeds;
-- proportional conversion when a creature changes mode within a round.
+- the convention for changing mode within a round.
