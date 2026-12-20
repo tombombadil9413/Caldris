@@ -222,3 +222,16 @@ They stay in force only until the player disposes of them, and they are listed i
 - harvest assistance;
 - missing ground speeds;
 - the convention for changing mode within a round.
+
+## M7.2 — player functional acceptance and transfer of host requirements to M9
+
+**Player decision, 2026-12-20:** "I accept M7.2 functional implementation. Transfer the outstanding host performance, cross-conversation continuity and free-form DM reliability requirements to mandatory M9 acceptance. Record this decision in Git."
+
+M7.2 functional implementation is accepted at engine/review pin `ee255f4f1225bdea94d02277a9d158aa5d25fe72`. Close the M7 functional implementation milestone; do not represent the outstanding host tests as passed. This supersedes historical M7 hold/pending-player-acceptance language. M8 development may continue under its existing authorization.
+
+The following are mandatory M9 acceptance requirements, not optional enhancements or new milestones:
+- Real ChatGPT host performance: execute and document the matched frozen PG-0.2 versus PG-0.3.1 comparison under the existing host-trial protocol (Instant first, Medium if needed), with first-substantive and full-response latency, whole-turn calls/output, failures and quality where observable. Distinguish local engine measurements from chat latency; repeat where practical and document unavailable metrics. Also validate the eventual integrated candidate against applicable master-spec targets.
+- Fresh-conversation continuity: export a trusted save, verify and restore it in a separate actual chat, confirm identity, time, revision and continuity, replay an exact prior request to obtain its immutable receipt without duplicate effects, and continue legally. Check guard/refusal handling and disclosure.
+- Free-form DM reliability: at least ten consecutive unscripted player turns under the host trial; record correct intent adjudication, dice/costs, consequences, agency and consistency with committed state. No fabricated rolls, save claims or outcomes. Scripted native engine QA is complementary evidence, not a substitute.
+
+Use [the M7.2 review](https://github.com/tombombadil9413/Caldris/blob/ee255f4f1225bdea94d02277a9d158aa5d25fe72/M7.2-REVIEW.md) and [frozen host trial protocol](https://github.com/tombombadil9413/Caldris/blob/ed6b1d3635e57a21de08a77d7474d91f99888944/playtest/pg-0.3/HOST-TRIAL.md). The delta-only response proposal remains deferred pending measured host evidence and separate disposition; no speculative redesign or waiver. Formal M9 commencement, M9 acceptance, M10 acceptance and campaign activation remain separate gates. M11 stays suspended. Frozen archives/runtime pins are unchanged.
