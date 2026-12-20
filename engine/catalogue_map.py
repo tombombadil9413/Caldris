@@ -329,6 +329,77 @@ SPELLS.update({
 })
 
 
+# Batch A1 · instantaneous area damage under player ruling R-M8-01: declared exposure, independent dice per
+# target, SPI once per target, a separate attack roll per target, D08 per target.
+A1 = ("VII.3", "VII.5", "D01", "D08", "R-M8-01")
+
+
+def _area(digest, covers, rng, dice, channel, shapes, size, stages, req=(), blocked=None, area_extra=None):
+    area = dict(shapes=list(shapes), size_m=size, **(area_extra or {}))
+    return dict(digest=digest, family="A1.area-damage", rules=A1, covers=covers, blocked=blocked or {},
+                program=dict(resolve="physical", range_m=rng, requirements=BASE + list(req), effect=_dmg(dice[0], dice[1], channel),
+                             area=area, stages=stages))
+
+
+def _radius(n):
+    return {"area": {"shapes": ["radius"], "size_m": n}}
+
+
+OBJECTS = {"object targets and material consequences": "R-M8-03"}
+SPELLS.update({
+    "flame.fireball": _area("c5e4fcf13d8593814a4be5538246d8b640feb3f1efd5b4135b99c29eca8284ca",
+        "40 m, 5 m radius: each exposed creature, own attack and 3d6+SPI fire; cover and friendly fire apply; refined 7 m; mastered 4d6",
+        40, (3, 6), "fire", ["radius"], 5, {"refined": _radius(7), "mastered": {"effect": _dmg(4, 6, "fire")}}, blocked=OBJECTS),
+    "flame.inferno": _area("50f0bc72c62f2652ec1317288983ac65f3cbbb3879f9a164cbd2dbd1f34c88e4",
+        "50 m, 8 m radius: 5d6+SPI fire per exposed creature; refined 10 m; mastered 6d6",
+        50, (5, 6), "fire", ["radius"], 8, {"refined": _radius(10), "mastered": {"effect": _dmg(6, 6, "fire")}},
+        blocked={"ordinary ignition": "R-M8-03"}),
+    "arcane.force_cataclysm": _area("03480f6d072afed0788b7a3d486a92650348aa11a2600449731aa7edbe309419",
+        "60 m, 10 m radius: 8d6+SPI force per exposed creature; refined 13 m; mastered 9d6",
+        60, (8, 6), "force", ["radius"], 10, {"refined": _radius(13), "mastered": {"effect": _dmg(9, 6, "force")}},
+        blocked={"structural consequences": "R-M8-03"}),
+    "frost.glacial_silence": _area("6a532c124304220a2e4ef88d4f06abd153520009eaf7aad4d50fd57aa03a4ee2",
+        "60 m, 12 m radius: 8d6+SPI cold per exposed creature; refined 15 m; mastered 9d6",
+        60, (8, 6), "cold", ["radius"], 12, {"refined": _radius(15), "mastered": {"effect": _dmg(9, 6, "cold")}},
+        blocked={"freezing exposed water": "R-M8-03"}),
+    "hybrid.hail_squall": _area("7bf1d86d4cbd258ccec4e58cb0b5be47a1a1ebb53ffaa71a918a9c7d72763996",
+        "30 m, 5 m radius with moisture: 3d6+SPI cold per exposed creature; refined 7 m; mastered cone or circle",
+        30, (3, 6), "cold", ["radius"], 5, {"refined": _radius(7), "mastered": {"area": {"shapes": ["radius", "cone"], "size_m": 7}}},
+        req=["moisture available"]),
+    "frost.avalanche": _area("8388bdf46784e09ad5bc5d91e76efb06ad639f39b862062dd31021103ee54a29",
+        "40 m, 8 m radius with sufficient snow or ice and slope: 5d6+SPI cold per exposed creature; refined 10 m; mastered narrower downslope path",
+        40, (5, 6), "cold", ["radius"], 8, {"refined": _radius(10), "mastered": {"area": {"shapes": ["radius", "line"], "size_m": 10}}},
+        req=["sufficient snow or ice with slope or elevation"]),
+    "storm.skybreaker": _area("069c602fd1175a73f96c12ac72fa3286047e906620cd5da7eb1ac9d647050d54",
+        "80 m, 12 m radius: 8d6+SPI lightning per exposed creature; refined 15 m; mastered 9d6",
+        80, (8, 6), "lightning", ["radius"], 12, {"refined": _radius(15), "mastered": {"effect": _dmg(9, 6, "lightning")}},
+        blocked={"ordinary ignition": "R-M8-03"}),
+    "storm.tempest": _area("31441265ab4b40ea3ecc0853f53a5059a94a7eb82d99069da24e5dc203d73bd9",
+        "50 m, 8 m radius: 5d6+SPI lightning per exposed creature; refined 10 m; mastered 6d6",
+        50, (5, 6), "lightning", ["radius"], 8, {"refined": _radius(10), "mastered": {"effect": _dmg(6, 6, "lightning")}},
+        blocked={"debris displacement": "R-M8-03"}),
+    "storm.lightning_bolt": _area("29c5be465232a209f9c1a04c61cddaaf3f682bfac282ccf0bcbb3bfc07ecc76a",
+        "40 m, line 20 m with line of effect: 3d6+SPI lightning per exposed creature, never twice; refined 30 m line; mastered 4d6",
+        40, (3, 6), "lightning", ["line"], 20, {"refined": {"area": {"shapes": ["line"], "size_m": 30}}, "mastered": {"effect": _dmg(4, 6, "lightning")}},
+        req=["line of effect"]),
+    "stone.fault_strike": _area("847dbb425d0c52eef18b4bef78f19b3f6d1fdc4d9ff6cf9a50e536d2c8ff6e18",
+        "30 m, line 15 m along ground: 5d6+SPI bludgeoning per exposed ground-connected creature; refined 20 m; mastered 6d6",
+        30, (5, 6), "bludgeoning", ["line"], 15, {"refined": {"area": {"shapes": ["line"], "size_m": 20}}, "mastered": {"effect": _dmg(6, 6, "bludgeoning")}},
+        req=["exposed creatures are ground-connected"], blocked={"collateral structural hazards": "R-M8-03"}),
+    "stone.earthshatter": _area("6f9b451e5fb7d88eec9af24380ab66085924655d09b6a049a516b5dccadf454e",
+        "60 m, 12 m radius of ground: 8d6+SPI bludgeoning per exposed ground-connected creature; refined 15 m; mastered 9d6",
+        60, (8, 6), "bludgeoning", ["radius"], 12, {"refined": _radius(15), "mastered": {"effect": _dmg(9, 6, "bludgeoning")}},
+        req=["exposed creatures are ground-connected"], blocked={"structural consequences": "R-M8-03"}),
+    "storm.lightning_chain": _area("b6c337a56f60fef94d4818284efc82d83ff81e451184a7d82d6d215d8c347de9",
+        "25 m: up to two creatures within 5 m of each other, separate attacks, 2d4+SPI lightning each, never the same target twice; refined 35 m; mastered separation 10 m",
+        25, (2, 4), "lightning", ["chain"], 5, {"refined": {"range_m": 35}, "mastered": {"area": {"shapes": ["chain"], "size_m": 10, "max": 2, "separation_m": 10}}},
+        area_extra={"max": 2, "separation_m": 5}),
+    "flame.combustion_pulse": _area("3162d7d2a30c428ce3bd08105ae61d62b0138bb7cded293cac56f1e31c6fd325",
+        "20 m, 3 m radius, not through walls: 3d6+SPI fire per exposed creature; refined 30 m; mastered narrower cone",
+        20, (3, 6), "fire", ["radius"], 3, {"refined": {"range_m": 30}, "mastered": {"area": {"shapes": ["radius", "cone"], "size_m": 3}}},
+        blocked={"ignition of unattended material": "R-M8-03"}),
+})
+
 # R-M8-04: spells whose authored delivery is an explicitly material, deflectable projectile.
 MATERIAL_PROJECTILES = frozenset({"stone.stone_dart",     # "Propel available pebble"
                                   "verdance.thorn_dart"})  # "Propel existing thorn or seed"

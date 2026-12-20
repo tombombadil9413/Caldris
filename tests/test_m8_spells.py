@@ -805,5 +805,86 @@ class Rulings(M3):
         return k.transact(self.db, dict(id=f"r-{rev}", expected_revision=rev, actions=[action]), Faces(faces), dm=True)["outcomes"][0]
 
 
+class AreaDamage(M3):
+    """A1 (R-M8-01): declared exposure, independent dice, own attack and D08 per target."""
+    learn = Protection.learn
+    master = Protection.master
+    LV2 = dict(level=2, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA", "SPI"), 0) | {"INT": 3})
+
+    def blast(self, spell, exposed, faces, shape="radius", distance=20, **kw):
+        req = cm.SPELLS[spell["id"]]["program"]["requirements"]
+        return self.op(dict(op="cast", actor="ev", spell=spell, distance_m=distance, requirements=req, vitality=False,
+                            public=True, shape=shape, exposed=exposed, **kw), faces)
+
+    def at(self, who, cover="none", harm=HARM, **kw):
+        return dict(target=who, basis="Declared inside the blast radius", harm=harm, cover=cover, **kw)
+
+    def test_fireball_independent_rolls_per_target(self):
+        fire = ref("flame.fireball")
+        self.learn("ev", [fire], **self.LV2)
+        for who in ("a", "b", "c"):
+            self.make(who)
+        out = self.blast(fire, [self.at("a"), self.at("b"), self.at("c", cover="partial", harm=dict(HARM, dr=2))],
+                         [19, 1, 2, 3, 2, 19, 6, 6, 6] + TRAIL)
+        t = out["targets"]
+        self.assertEqual((t["a"], t["b"]["hit"], t["c"]["damage"]), ({"hit": True, "damage": 6}, False, 16))
+        self.assertEqual(out["payment"]["mp"], 7)                          # one payment for the whole cast
+        self.assertEqual(c.load(self.db, "b")["resources"]["hp"], c.load(self.db, "ev")["resources"]["hp"])  # b untouched
+        self.op(dict(op="rest", actor="ev", seconds=28800, safe=True))
+        crit = self.blast(fire, [self.at("b")], [20, 1, 1, 1, 1, 1, 1])
+        self.assertEqual(crit["targets"]["b"]["damage"], 6)                # crit doubles base dice, never SPI
+
+    def test_exposure_is_validated_before_any_payment(self):
+        fire = ref("flame.fireball")
+        self.learn("ev", [fire], **self.LV2)
+        self.make("a")
+        origin = copy.deepcopy(next(r for r in fixture_records() if r["kind"] == "origin"))
+        origin["version"] = 1 + self.db.execute("SELECT count(*) FROM content WHERE id=?", (origin["id"],)).fetchone()[0]
+        origin["data"]["places"] = [{"id": "fixture.place-b", "version": 1}]
+        author.author_import(self.db, [origin])
+        self.make("far", place={"id": "fixture.place-b", "version": 1}, origin={"id": origin["id"], "version": origin["version"]})
+        mp = c.load(self.db, "ev")["resources"]["mp"]
+        for bad, why in (([self.at("a"), self.at("a")], "only once"),
+                         ([self.at("far")], "not present"),
+                         ([self.at("a", cover="total")], "totally covered"),
+                         ([], "target limit")):
+            with self.assertRaisesRegex(ValueError, why):
+                self.blast(fire, bad, [19, 1, 1, 1])
+        with self.assertRaisesRegex(ValueError, "both exposed and excluded"):
+            self.blast(fire, [self.at("a")], [19], excluded=[dict(target="a", reason="ally")])
+        with self.assertRaisesRegex(ValueError, "shape"):
+            self.blast(fire, [self.at("a")], [19], shape="cone")
+        with self.assertRaisesRegex(ValueError, "exposed creatures"):
+            self.op(dict(op="cast", actor="ev", target="a", spell=fire, distance_m=20, vitality=False, public=True,
+                         requirements=cm.SPELLS["flame.fireball"]["program"]["requirements"], harm=HARM))
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            self.blast(fire, [self.at("a")], [19], distance=41)
+        self.assertEqual(c.load(self.db, "ev")["resources"]["mp"], mp)
+        out = self.blast(fire, [self.at("a")], [2], excluded=[dict(target="far", reason="Outside the radius")])
+        self.assertEqual(out["excluded"][0]["reason"], "Outside the radius")
+
+    def test_caster_may_be_caught_and_mastery_changes_shape(self):
+        hail = ref("hybrid.hail_squall")
+        self.learn("ev", [hail], **self.LV2)
+        self.make("a")
+        out = self.blast(hail, [self.at("ev"), self.at("a")], [19, 1, 1, 1, 2])  # friendly fire on the caster
+        self.assertEqual(out["targets"]["ev"]["damage"], 3)
+        self.master("ev", hail, 6)
+        self.op(dict(op="rest", actor="ev", seconds=28800, safe=True))
+        self.assertTrue(self.blast(hail, [self.at("a")], [2], shape="cone")["applied"])
+
+    def test_lightning_chain_cap_and_separation(self):
+        chain = ref("storm.lightning_chain")
+        self.learn("ev", [chain])
+        for who in ("a", "b", "c"):
+            self.make(who)
+        with self.assertRaisesRegex(ValueError, "target limit"):
+            self.blast(chain, [self.at(w) for w in ("a", "b", "c")], [19] * 9, shape="chain")
+        with self.assertRaisesRegex(ValueError, "separation"):
+            self.blast(chain, [self.at("a"), self.at("b", separation_m=6)], [19] * 6, shape="chain")
+        out = self.blast(chain, [self.at("a"), self.at("b", separation_m=5)], [19, 2, 2, 19, 4, 4], shape="chain")
+        self.assertEqual((out["targets"]["a"]["damage"], out["targets"]["b"]["damage"]), (4, 8))
+
+
 if __name__ == "__main__":
     unittest.main()

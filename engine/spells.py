@@ -16,6 +16,17 @@ CONDITIONS=("dread","pain","blur","double","afterimage")
 TRIGGERS=("physical_attack","material_projectile","supernatural_damage","damage","sight_attack","fall")
 TARGETS=("self","self_or_willing")
 RIDERS=("slow","push","pull")
+SHAPES=("radius","line","cone","chain")
+
+
+def validate_area(area):
+    """R-M8-01: an area is a declared exposure, never inferred geometry. The program pins the allowed shapes, the
+    authored size (recorded, the DM declares exposure against it) and any authored target cap or chain spacing."""
+    fields(area,("shapes","size_m"),("max","separation_m"))
+    require(isinstance(area["shapes"],list) and area["shapes"] and set(area["shapes"])<=set(SHAPES),"invalid area shape")
+    integer(area["size_m"],1,100)
+    if "max" in area: integer(area["max"],1,64)
+    if "separation_m" in area: integer(area["separation_m"],1,100)
 
 
 def validate_rider(r):
@@ -62,7 +73,10 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area"))
+    if "area" in p:
+        validate_area(p["area"])
+        require(p["effect"]["op"]=="damage" and p["effect"]["seconds"]==0,"reviewed areas are instantaneous damage")
     if "group" in p:
         fields(p["group"],("max",))
         integer(p["group"]["max"],2,12)
@@ -89,7 +103,8 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area"))
+        if "area" in delta: validate_area(delta["area"])
         if "group" in delta: fields(delta["group"],("max",));integer(delta["group"]["max"],2,12)
         if "rider" in delta: validate_rider(delta["rider"])
         for name,alt in delta.get("alternatives",{}).items():

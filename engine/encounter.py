@@ -434,8 +434,71 @@ def cast_group(db,a,rolls):
     return {"applied":True,"payment":payment,"healed":healed}
 
 
+COVER={"none":0,"partial":2,"substantial":5}
+
+
+def cast_area(db,a,rolls):
+    """R-M8-01 area damage. Exposure is declared before RNG with a basis per creature; each must be alive and
+    actually present at the caster's place (battle membership is not evidence). One payment; then, per target in
+    declared order, its own attack roll, its own base dice (crits double them, never SPI), SPI once and its own
+    D08 mitigation. Excluded creatures are recorded with their reason."""
+    from .spells import spi_term
+    fields(a,("op","actor","spell","distance_m","requirements","vitality","public","shape","exposed"),
+           ("reservoirs","excluded","sight_dependent"))
+    ident=a["actor"];caster=c.load(db,ident);living(caster,True)
+    ref=a["spell"];entry=c.record(db,ref,{"spell"})
+    plan=spell_plan(db,a,caster,ref,entry)
+    area=plan.get("area")
+    require(area,"spell has no reviewed area")
+    require(a["shape"] in area["shapes"],"area shape not available at this mastery")
+    exposed=a["exposed"]
+    require(isinstance(exposed,list) and 0<len(exposed)<=area.get("max",64),"exposure exceeds the authored target limit")
+    for t in exposed:
+        fields(t,("target","basis","harm"),("cover","separation_m"))
+        label(t["basis"]);harm_terms(t["harm"])
+        require(t.get("cover","none") in COVER,"a totally covered creature cannot be exposed")
+        if "separation_m" in area: require(integer(t.get("separation_m",0))<=area["separation_m"],"chain separation exceeds the authored limit")
+    ids=[t["target"] for t in exposed]
+    require(len(set(ids))==len(ids),"a creature is exposed only once per cast")
+    for x in a.get("excluded",[]):
+        fields(x,("target","reason"));label(x["reason"])
+        require(x["target"] not in ids,"a creature cannot be both exposed and excluded")
+    people={t:(caster if t==ident else c.load(db,t)) for t in ids}
+    for t,other in people.items():
+        living(other)
+        require(other.get("place")==caster.get("place"),"exposed creature is not present")
+    consume_turn(db,ident)
+    payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
+    e=plan["effect"];spi=spi_term(e,plan["stat"]["SPI"])
+    pain,dreaded=afflictions(db,ident) if plan["resolve"]!="automatic" else (0,False)
+    outcome={}
+    for t in exposed:
+        who=t["target"];other=people[who]
+        if other.get("life")=="dead": outcome[who]={"hit":False,"dead":True};continue
+        crit=False;hit=True
+        if plan["resolve"]!="automatic":
+            physical=plan["resolve"]=="physical"
+            view=c.derived(db,other)
+            dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,who,"defense" if physical else "resistance")+COVER[t.get("cover","none")]
+            dis=dreaded;dreaded=False
+            if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,who,other)
+            roll=rolls.check("Area spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
+            hit=roll["hit"];crit=roll["double_base_dice"]
+        if not hit: outcome[who]={"hit":False};continue
+        raw=max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi))
+        terms=dict(t["harm"],penetration=t["harm"]["penetration"]+plan["penetration"])
+        outcome[who]={"hit":True,"damage":damage(db,who,other,raw,e["channel"],terms,rolls)}
+    caster["rest_until"]=None
+    for who,other in people.items():
+        if who!=ident: save(db,who,other)
+    save(db,ident,caster)
+    return {"applied":True,"payment":payment,"area":{"shape":a["shape"],"size_m":area["size_m"]},"targets":outcome,
+            **({"excluded":a["excluded"]} if a.get("excluded") else {})}
+
+
 def cast(db,a,rolls):
     if "targets" in a: return cast_group(db,a,rolls)
+    if "exposed" in a: return cast_area(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
            ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent","amount"))
     ident=a["actor"]; target=a["target"]
@@ -447,6 +510,7 @@ def cast(db,a,rolls):
     plan=spell_plan(db,a,caster,ref,entry)
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
+    require(not plan.get("area"),"declare the area's exposed creatures")
     require(target==ident or plan.get("targets","self_or_willing")=="self_or_willing","this spell targets only its caster at this mastery")
     e=plan["effect"]
     condition=None
