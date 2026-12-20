@@ -127,7 +127,8 @@ def validate_experiment(db, item, excess):
         return
     state = item["experiment"]
     fields(state, ("recipe", "instability", "result"))
-    plan = c.record(db, state["recipe"], {"recipe"})["production"]
+    from .professions import recipe
+    plan = recipe(db, state["recipe"])["production"]
     risk = plan["risk"]
     require(risk["vessel"] == item["entry"] and state["instability"] == risk["instability"]
             and state["result"] == "bound" and plan["binding"] in item["enchants"] and 0 < excess == risk["excess"],

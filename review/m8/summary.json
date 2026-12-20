@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "61af371a997aaba1974996601142979eaaf338c8",
+ "commit": "b8b97d153d38fd03e6a784511b002f7ad2c9e269",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -68,7 +68,8 @@
    "staged": 150
   },
   "recipe": {
-   "staged": 150
+   "tested": 149,
+   "staged": 1
   },
   "spell": {
    "staged": 253,
@@ -88,6 +89,7 @@
   "S-ILLUSION": 2
  },
  "blocked_facets": {
+  "AUTH-FACILITY": 149,
   "R-M8-03": 17,
   "B-NONLIVING": 9,
   "R-M8-01": 1,

@@ -14919,9 +14919,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "39279430762263a149f7c0417ec938399d13a5401fa8fd8e480603ec41bce061",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -14934,9 +14951,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "470e1b6df7d42dcc64e1f3d78d6377d7296278d8467896d9838fc3cea2dd670e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -14949,9 +14983,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b7eb64f7123fe8e668a16e5e052896d5ac59fe71a7cc9974807b915972059967",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -14964,9 +15015,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9cf44a0fa8ef928ccf8a73c831d55c21cb7a680402dd44d9c5dc76b5becc3a6e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -14979,9 +15047,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "783856fc5349cda0c24e727a729a670a3da77bebdfc5931440e54aca88a6a1fd",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -14994,9 +15079,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8de5e3339c1c65fe276958fe47e61afbcda99929d7ec3c8e5ea0f22dff720f04",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 25,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15009,9 +15111,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a01999e390542779d52a088b2213bd89a40fe1a96dad57ca72f00493813c55c2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15024,9 +15143,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5120a7275a02d749e663fbd3cfe2924001f64cddcaa792ca00c35e398519c3f3",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 25,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15039,9 +15175,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "43dc214175bec73855f107050301cb727f566f7e662f4d5294409623f1caa219",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15054,9 +15207,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "305354fdc180c0ec78cf2ab6f6a404dc6a3f25f0daae502434d8b87eb649e615",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15069,9 +15239,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "88756948159c29f0e7e711d2e39997ac01b2210d585a353576957c3a6a65131d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15084,9 +15271,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5e1139c77cba1d6d05e0f5b9467b19924ab6190f39fe3182f5453edbdde525e0",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15099,9 +15303,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c3466681af84fbb9145730796b6f5d2af8dc283c46c6c19240cf5c35e8b8a73e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15114,9 +15335,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f2b774ada892c69c56cbdd7362cde4b346f5f5b78f5151283e43763e3c746cf1",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15129,9 +15367,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "75e7232e2d1d09a53d7eec3a8cc81bfe8cec00de4f83b28b59d440d033cbd8df",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15144,9 +15399,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ec096254e97c15fb44ab2b04fddfe8ff7c4968aa571947c289561dbd65489e19",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 25,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15159,9 +15431,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b1b2a49c0a59ab05c6836f76eb64e5736510341fc56a9c42b078056c01931809",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15174,9 +15463,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d87bd697d88dbd76dfff51f3a1e5f40d45263d9571800e4ed0ba7046c99cd5a5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15189,9 +15495,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "18f2d86399bd13aafe682dae37486b021c7905bc2213e03521d2d612dda58a81",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15204,9 +15527,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "1b4c02e2ce4464780b90f33e4fab1c8c3ae965d6a1c84986d2baa20d06f7f67e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 25,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15219,9 +15559,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "72d3d6cb7040a007971694314d462be3a17a8d6f78687c73e9c1d2fb28c35c1d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15234,9 +15591,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7e37975b0bd604b1142303aa5e747391b67ec19c30e223313d4bc863e2e8d49f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 25,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15249,9 +15623,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d3e94a2fbc071da694a008450306cbc57f93600c0dd223f94758e77a6862c681",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15264,9 +15655,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a74cefcb67fc5915d7efac6511200746edff731f6ecd1c85c638d87861b22a17",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15279,9 +15687,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "1ae7005e5c6a8cbc0c095a70dd454ed0f5b54520125a0afb3cdf9321de2987af",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15294,9 +15719,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cc075ea1a49ed0674aa2e245b7568f04638a058d6faf1b644c94a29f523be8cc",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15309,9 +15751,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "eb0e916723c4b687d1f77254cadb6bd86dd7c809fdc604002a132c88d92f8dd0",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15324,9 +15783,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "86130e92c412aabcb46a4a8ce15c5b65c6a6d2e97751e0562e0bd16ac4b1a3a8",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15339,9 +15815,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "683877b12a8db9ff05e09bb95f6d6241d6664a2d426608837bb017fb00d39ff7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15354,9 +15847,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "404ff4e9210671a0523204e5e4d79cd40e81382fe2b3a786cea9a3ad0e39dbb9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15369,9 +15879,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "518e051f1ab1768ee806a5abbb88171d0c6f08c9e794874924bab2c5d18391b5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15384,9 +15911,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "982a43b08cd7b416e6a78dbbe116e621de70c44f2e0f355e12f92334df81f23b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15399,9 +15943,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7f1d01b470a0f5c56280e66df437a36c491d0f17027a590ce3edb6c3ecf25a8d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15414,9 +15975,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2f24dc1a3a960dabbb369df700ef8bd8ceabf73d78360f8137d3faf803af007a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "INT",
+   "base_dc": 25,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15429,9 +16007,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5f1325096428eed61087a5a49b9ca72f7ab4c2706f4df869fd3063a0752ebb3d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15444,9 +16039,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e6baa6bbd1fcba4d58dc9c4803de0653b64f7aab859e2a259c8d786d08f33246",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15459,9 +16071,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cbf5b8b89fdc9e0a9ed2b4881688de00b09724e17a14f91059431ea65c6d4e9a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15474,9 +16103,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "01c835bdb7779c5a3761dafa23ca4a04e7e242bd38a42748aa98938ce5b9971b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15489,9 +16135,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b44907e43704e3818169a5ef3b27c5b61e4b8024fe548d190ebbbadf6d962923",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15504,9 +16167,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bf7e2c6a45bb85435889527d08fcb7d1498a22c788c6632ee2ea19ae97c3239f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15519,9 +16199,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a84a78945c020d24236dd18bf65c02a8292bb87399e076990b3e378fe736b9a6",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15534,9 +16231,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3d9614801c873d4a5fb22fc8b567afa762b1844bd61a379a5eb3612fac3b4043",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15549,9 +16263,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "67d95527d04ecd596e1e4058031d0e45f755369f21bff41b3066090fc311b1d1",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15564,9 +16295,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8e64a3c796c0fc6bf66814308f45d21e4ae10ab01f6a442ea6af5249b04eb331",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15579,9 +16327,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "862f47b6473cb55c8e29efbbb332616027b5e7b05f730844a6ee5ab2167cad9a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15594,9 +16359,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "09081cb66c5c8a6aa075f6729fd8c05344fe85322752c49cab1c87dea0e21bfb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15609,9 +16391,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9e52c2679b93f0e973d5b6c7898df8c6e6ac7063cd2d79f0036955af24baea5c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15624,9 +16423,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "1411c4dbadb62ce7e41b27a0bd157b17b632d43752a28b86b6fd65d322b49933",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15639,9 +16455,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7de94f3b1e512d40635bcf8309279ad967e0aa0d6a6b9d81f3d48db38aa815da",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15654,9 +16487,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0531b692985e9abae62784d269cd94cd9a47a59f6cb41a9efc38d8c36c16896e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15669,9 +16519,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fc260a5565bf8dcc5972341bbf443f1aa455d47cc447b1f5742e2c461d0263dd",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15684,9 +16551,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fb5f47bdef83854f626dcd1e3ad391079a403978fd612a62c3e106acd2392ae5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15699,9 +16583,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7c4206ff08ef6d0be5813fe560adf7312ce41f8b96ad0aa8799cd9b29a30a494",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15714,9 +16615,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3b0c6df57948646f0ec6138852db312c788cb764eae2b0abcb4217e18a876774",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15729,9 +16647,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b57768a6b5084b9c47f73b8cb7a08d97ddf13fda61f5bf0d9723a0b774641f67",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15744,9 +16679,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d4b8b895e9266f7b6d7e1b2f788bb7515ab272015e0e21ea3bc5217fe17f22b4",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15759,9 +16711,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ac642255d3d195e144671f290bf4c2d6d6b5856414fd20c66ba40bb222dc1af3",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15774,9 +16743,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "23a64bd407fdade9cce4f428a597c70d94e649c935e81930c2531367d81ccd51",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15789,9 +16775,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "de4cd74c20e61272bea100fcd223c963332393fdf3c53d4a944be13e0e25b3c2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15804,9 +16807,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9a344731633ba3cd977afaa0b33fcc5f6e79920f1b36e127f188052f9dce0875",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15819,9 +16839,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3cb150e5ba0b89d950d70f278ef706363f618777355fc5d4acfaec864c5fc886",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15834,9 +16871,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "532376168dcd8b53f0b129d5b58d423e3f71d1f532ec82a4ae4d9525aaeef228",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15864,9 +16918,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ac0bc0a72781c26be703df584068d8e47ff05f60c56c5d24f8e2a72cbccc24ef",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15879,9 +16950,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8e6a1beb2f4ea695656a1096ea2e9370dde83b7b225c389988b5aad12a733e64",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15894,9 +16982,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "dd452a036093a2522c9353ee191b4fa4f2f2f1492ad7e56ee7e0944631dd6f6f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15909,9 +17014,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2022d9b99889a0e6aa61e2cef9df4e49abe2a908f0f94a0500809494669c7e54",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15924,9 +17046,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "14802492b2105b5063e0b2a54509fe8b95c91e268258d2c7b2e319d7374816fd",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15939,9 +17078,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9b30b2bb64f094137aebcc4dc2f998e4941865bad8a4da484013ab440f5b22b9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15954,9 +17110,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7dcdda1ec12e9746955e2653d1fe53b18f4a6b58c60d324ef0ac156d857d5bb9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15969,9 +17142,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e8456edb1326421079c3926f899c0ef46ad637f8413f7dc45db0f1757c8f2c96",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15984,9 +17174,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c5bce2a02a8d165fc087570b0d8603c530ee4009ef0af886224a56cab736a052",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -15999,9 +17206,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c138d216a5899006af1e9558649f12710a62525f432327c934b56b1b269a6c60",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16014,9 +17238,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "46a16385405cd9f8cec5d1bd8fdedb6d0980c89c77003288b99c5919c99de09a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16029,9 +17270,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6975ca5d37120b60684bcb821199325d34dfdc600de60eaa6bb76168a4f2b663",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16044,9 +17302,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "54e7f623c4ea40eadd3ea03811f3f7b4760c3884af8f757c9ef66a78f74cf6e5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16059,9 +17334,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8408af40f95f727f6d4871297a450ca9b0f2fe82c2b796e940bf880e95b6430a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16074,9 +17366,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3a1ad61f8faee57261ea9d9af2d439f7c9107d3d583ccd519afc2123c12aac56",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16089,9 +17398,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "918f1cd88f33ed89aed0dd10f33620c6861d461ae15b0fe79465d7c3687439f0",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16104,9 +17430,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cf7ae39acb62891de0a2cb621be5a387210f3cfe37f52937b01f34f046b5ccd4",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16119,9 +17462,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "11347ffd437ed5e5b19a9bf62bdc8258106f67492245112c9da2595045e39a40",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16134,9 +17494,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "22780301b45901d5ea63408f267d6d6b767098b584f2a33800ba6c6be891b6b6",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16149,9 +17526,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "378cc3030a2cdb79f1e996004380956308d01b7c256c7dcad89f7e7811c4d5f2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16164,9 +17558,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "84a4a07d3f6cfc7c0c7ec14fe696d5c34d5b67b8a412872e779fa00078e3a821",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16179,9 +17590,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "12253de3eb9dba3efadf3bb501fb7fc3029f1d306b49fd18336f2ff89b3456db",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16194,9 +17622,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0179a1cb06baaf57cfcace8ee95c7387d5358fe6865a756b9b04f171e8bf57ee",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16209,9 +17654,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f891e8bfbb83fa20b10cf4456c3fc0b393626e47a1c2ca88e99c47eb8dbf4564",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16224,9 +17686,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e4546618086d54658a443bd740e543726bfc3726ba9b6dce0bec1c8b7284a3a9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16239,9 +17718,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2387b555c54e200dd5c247079f0525abffdf150f0e9a1d3724f578c189da3a2a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16254,9 +17750,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a4476159ae2813051a19e7f4320ee16deffcc5e124b209990bf416785812be2a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16269,9 +17782,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7b51e66461a6095e9546d8e877708888fe4a919467ff355880627a894dc977d2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16284,9 +17814,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "57ce0d26edf3c66e94af65d906f7087363c0951f4e0728770cf659496507a236",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16299,9 +17846,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a1dd40e7dea9116420ea6effb5eb8b2644f6a6ee59b94c5cb5b426c2169a34f6",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16314,9 +17878,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d27f57c81367b0a52364f32553cef619ff6d37c486fcd265f32a62983619d12a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16329,9 +17910,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "50bbeca9794da6b175e93bf335ef04c25f1acf3551bafd867e5991e57c64cdac",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16344,9 +17942,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d55a52a2bd2152e48dc143f284b1bd38930df102e94cb721dec719bb1e805a98",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16359,9 +17974,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5de7e4151c1702e6178fede79818dc21c7168319af5db50d8ed3157359bfec61",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16374,9 +18006,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f52716e5852808d4782c1cd43f4ccd17b66a46a8f500f75273087686bfe242b2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16389,9 +18038,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0066bc38d0ccf8ea76c0179b44fae1092b2a64cb09431c915743acad1fe3daab",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16404,9 +18070,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bc9608efa56ce6cc23693a0fd499da8b2bc2bea1f32bbf00c88fa071062f3cf9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16419,9 +18102,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b9de21ebf678b913cb2878778dd1aee178816c55a855772a8294cce553f145b7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16434,9 +18134,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0d666f3157329ab4a3fe666656f8c3408f9e5d910157072318bf1c296e03ea92",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16449,9 +18166,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b8c7acb26af6fe98c580ff90e03859d9462c3e7cb321c8891a49079f073db6d9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16464,9 +18198,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "db4df442fda176882e9dc7c2f152a17f66dce4674cccaa11e0ae8a9ffdafd652",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16479,9 +18230,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7b2720b7b882ad462202b23658390164026983bb713b838bf6c6279ff82f4b40",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16494,9 +18262,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "1b694aa75118e1b9776974bb17f33ce254674521f80863a9e79caad844660e16",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16509,9 +18294,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "85de52b9026e3878dfb7b9c35fee7d0e8c8e5b22de47d3c777c21a549b4f2796",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16524,9 +18326,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ffd75621b1c12dac6d0e842167af9d6c6bfd569fb68d39f703445297a95dff80",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16539,9 +18358,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5f1420ab7f8edbb38b3344ed6b8e1f85bfcfe48a6495620bef83a193644078e4",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16554,9 +18390,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "dfd33e2e517b9b4c1cba1cf35ccccc700bd63920b1d03fd42d1cd36661e65009",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16569,9 +18422,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3a960922a254694131fc8f973ad6334ab935adf2573dd7c7d3558480704916ff",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16584,9 +18454,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ae6b2fec3a91753fc5ab54c0835bdfe4f08c22692cfeda358d743de1400d0a4c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16599,9 +18486,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "424e550025ae25e04124378ebebf42866aef28016c83345ffb9155321af379af",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16614,9 +18518,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ee23ac132bc734046581328e968297459abfc2cab458b889642bd83452a5c8fb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16629,9 +18550,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "34d7a59442c21798a257de7e28d58e77ff0abf499b3c2cfde5a6050ade34d92e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16644,9 +18582,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c2eaec126539cb62ceed45c1034154ca539898ba4d938bde904bb2c0a7faa5ff",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16659,9 +18614,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "82a671f904ecaca6a6dd75c4efed005776322b75679de39acc99c1e408d81a26",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16674,9 +18646,28 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bc46ff1a80a5549e3cc2847ae5918659693126ed1c236c0361e19b01a5c2d191",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
+   "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16689,9 +18680,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f7cf7d71a9a03526cd33965c14662995b63ed52ece0803211ab13276fdbd3c5c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16704,9 +18712,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0f6ba3dc69ac0581c79c4b28f99f541e327bffa5340c2a96464e9c76b3a838ba",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16719,9 +18744,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7112206298a5809e640bb3873b0e8a08b557ceb05f2f620879d5a66b390202bd",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16734,9 +18776,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0b590cb4b9fb1161df96fb9b0ed8c03abcda82e2ac2804825e80c0ad26d15870",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16749,9 +18808,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f8896801284decc2bc0cc95b099968c0200deae9e5a12009cc3724d6ebd29220",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16764,9 +18840,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "748ce5822daa523794e0d7908f7d11895e23c8bcae5ab72cf9ef9a79d29fb642",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16779,9 +18872,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5c147ec2a2c9086e98a78341390b7a8c546f48cc056ce8aa401ca48a74de4f1b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16794,9 +18904,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "46962191c5c8efb177fb9ae980a0260f7f5dc5ad66dc3572ed0cbbe047f0c493",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16809,9 +18936,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a67cafe5fe79eeab183bfecbce69e97dab51f97e0ef97925991e1be8d91b4abf",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "INT",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16824,9 +18968,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "4dd267c03b3d563e7c06f7dd39ec1733600525c44c9ad80eb4fa1ca6d407bf45",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16839,9 +19000,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "14e7d637330dbebc24487859d383fa7a2b386246d88611bb1a3348b1988484f2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16854,9 +19032,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c7082302f2813eef24ff53dadbd8255a47c5fdc6aae47b66ea0622598afebdb6",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16869,9 +19064,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b8d5ffeae6b2d7afaef9924fd98dc213c385818c8589ef17cecf1bb9259c830c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "INT",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16884,9 +19096,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6712db071a7ce61e339a6be7f9c1aaf8466c0e75872ddcaa26b179f72cafdf75",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16899,9 +19128,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7683d62d30625481a12d7296f16179a723bff7d0307803f09992e2188290c49c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16914,9 +19160,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b7ade6e4dfad3f7248e561e8092ca078f13277c96fc295791453327eeb60b39a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16929,9 +19192,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f9a87c7aa1a401268a9637ba02b9fb468ec899671f490a02bc75c896b171128f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16944,9 +19224,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8bdd6f633f5f60afd90487edb9f475135007f0f8097ea17d7955bab248534c2c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16959,9 +19256,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c85268406a2dc2880e4a4f881f2d8eb19388725bf0dbed4a983309a5fc73d0bf",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16974,9 +19288,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "64a8111f582a20d698d46ab3b70a5f93f4252cd6cbc6527d094290d63e72eb43",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -16989,9 +19320,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e29b4236e23181461bbe80813a9fc328301402b789359a8bbdbd9d2c1c3386d2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17004,9 +19352,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f91f971da3c4fddd96ad57b89e12af0cb741ec18cde57a0d7d4b470e2cbb8fdd",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17019,9 +19384,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a969fafed47f613debc73f41b03a2cd90f3ad0360319c6c0e4d8e0556d0a8fa8",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17034,9 +19416,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "dce91134b82a9af47746f6dec2707114220fa6b5d957c0e691bc4446e4f346d7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 20,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17049,9 +19448,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2faa2e23379ba5de6872bd6d82efa9b18e8f966e787cb32513c53f1fa492087b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17064,9 +19480,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fdafe36db5a42426fa6209ac6bd1c9d2c8050cb43bf23d9df546e5e6a8693f01",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17079,9 +19512,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3bb532e5483b76896c5fc28491ad6b940f28c8d9ea878e8718d68f16388f7d45",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17094,9 +19544,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5702bbceefa5aab45b4300ddbe45d75da186c35be077e5d7b9474902cf036cde",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 5,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17109,9 +19576,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "32115a0f02c64f753bc4e7a6a8eacc57d076fdf857c42e0f19640acfda251b94",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17124,9 +19608,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f125f54dd475a9f530654b8745bb8e93ba3ca67e35f88198a2366730c5c34a10",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "AGI",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17139,9 +19640,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b0f5f582d3ed320dd33dfae49fa9396d10b0addd529c0543441cb9454094b2c5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "recipe",
@@ -17154,9 +19672,26 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "799e1f97d0f91c8a71f3de9c47f7e812dc275c21e41f57f54e11b4726db7df6f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "recipe: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P1.manufacture",
+  "plan": {
+   "type": "craft",
+   "attribute": "STR",
+   "base_dc": 15,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY"
+  }
  },
  {
   "family": "equipment-materials",
@@ -17404,6 +19939,8 @@
    "destroying the restraint by damage": "R-M8-03"
   },
   "tests": [
+   "test_m8_qa.py::QA.test_qa005_a_restrained_creature_cannot_walk_away",
+   "test_m8_qa.py::QA.test_qa005_walking_resumes_after_expiry_and_a_hold_pauses_a_journey",
    "test_m8_spells.py::Restraints.test_arcane_snare_hold_escape_and_end"
   ]
  },
@@ -18195,6 +20732,7 @@
    "object targets and material consequences": "R-M8-03"
   },
   "tests": [
+   "test_m8_qa.py::QA.test_qa003_fireball_refuses_a_departed_traveller_before_payment",
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_fireball_independent_rolls_per_target",
    "test_m8_spells.py::AreaDamage.test_fireball_retry_and_restore_never_reroll_or_recharge",
@@ -21279,6 +23817,8 @@
   "covers": "up to 4 distinct declared willing living creatures within 15 m: each Mend-stabilised and restored max(0,2d6+SPI), rolled and SPI-scaled per creature, within the recoverable ceiling; refined 25 m; mastered 6 creatures",
   "blocked": {},
   "tests": [
+   "test_m8_qa.py::QA.test_qa001_dawn_chorus_refuses_a_remote_recipient_before_payment",
+   "test_m8_qa.py::QA.test_qa001_fellow_travellers_in_one_party_may_share_a_group_cast",
    "test_m8_spells.py::GroupAndTransfer.test_dawn_chorus_named_recipients"
   ]
  },
@@ -21554,6 +24094,7 @@
   "covers": "reaction: absorb max(0,1d4+SPI) of the supernatural damage of one incoming damaging supernatural attack (a spell or a declared supernatural ability; never a mixed hit's mundane part); refined 1d6; mastered may protect a willing creature within 5 m",
   "blocked": {},
   "tests": [
+   "test_m8_qa.py::QA.test_qa003_a_remote_ally_cannot_cast_a_protective_reaction",
    "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage",
    "test_m8_spells.py::Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack",
    "test_m8_spells.py::Rulings.test_radiant_ward_pool_takes_only_the_supernatural_part_of_a_mixed_hit"

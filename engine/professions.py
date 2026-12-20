@@ -104,6 +104,12 @@ def validate_contract(kind,data,refs):
 
 def recipe(db,ref):
     data=c.record(db,ref,{"recipe"})
+    if "production" not in data:
+        from .catalogue_map import production_plan
+        plan=production_plan(ref,data)
+        if plan:  # a reviewed catalogue mapping supplies the plan; the authored row stays the source
+            data=dict(data,production=plan,requirements=[])
+            validate_contract("recipe",data,[])
     require("production" in data and not data["requirements"],"recipe needs executable terms")
     return data
 

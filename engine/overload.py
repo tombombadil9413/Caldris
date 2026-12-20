@@ -105,7 +105,8 @@ def preview_risk(db, actor, a, before):
     elif a["op"] == "finish_project":
         project = actor.get("projects", {}).get(a.get("project"))
         if project:
-            plan = c.record(db, project["recipe"], {"recipe"})["production"]
+            from .professions import recipe
+            plan = recipe(db, project["recipe"])["production"]
             if plan["type"] == "enchant":
                 item = eq.lot(actor, project["vessel"])
                 item.setdefault("enchants", []).append(plan["binding"])

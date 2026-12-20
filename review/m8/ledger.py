@@ -96,7 +96,7 @@ def main(out):
         heads = dict(db.execute("SELECT id,version FROM head").fetchall())
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
-    tests = tests_naming(set(spell_ids))
+    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] == "recipe"})
     ledger = []
     for ident, version, kind, body in rows:
         doc = json.loads(body)
@@ -119,6 +119,12 @@ def main(out):
                              blocked=m["blocked"], tests=tests[ident])
             else:
                 entry.update(status="staged", work_group=spell_group(a), tests=[])
+        elif kind == "recipe" and ident in catalogue_map.CRAFT:
+            # Credited only if the pin matches this exact catalogue row: production_plan refuses any other revision.
+            plan = catalogue_map.production_plan(dict(id=ident, version=version), doc["data"])
+            entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
+                         family_handler="P1.manufacture", plan=plan, tests=tests[ident],
+                         blocked={"facility record": "AUTH-FACILITY"})
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
         ledger.append(entry)
