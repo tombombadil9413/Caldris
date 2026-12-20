@@ -121,4 +121,6 @@ The player accepted the corrected M6.1 baseline at 643a632 and authorized M7 aft
 
 **Verified restoration.** Ordinary resume requires a separately trusted SHA-256 or receipt, checked against the complete archive before extraction. Extraction uses the verified bytes. The low-level restore is labelled as an internal consistency check for tooling.
 
-D18 is amended by these three conventions. Real-host transfer, latency and quality remain release requirements. No campaign activation.
+**Review before a waiting decision.** ChatGPT accepted, in [the M7 review](review/m7/CHATGPT-RESPONSE.md), one narrow ordering exception: a migration review may be settled while a legacy player decision is waiting. The decision and its terms stay unchanged, time does not advance and no other pending work is delivered in between. No other pending kind changes priority.
+
+D18 is amended by these conventions. Real-host transfer, latency and quality remain release requirements. No campaign activation.

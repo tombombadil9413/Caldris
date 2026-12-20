@@ -270,7 +270,7 @@ def audit(db,migrating=False):
                     "invalid legacy delivery")
             key="migration/"+r["id"]
             require(migrating or db.execute("SELECT 1 FROM pending WHERE id=? UNION ALL SELECT 1 FROM resolution_log WHERE id=?",
-                    (key,key)).fetchone(),"legacy delivery needs migration review; run migrate-m61 into a fresh file")
+                    (key,key)).fetchone(),"legacy delivery needs migration review; use verify-migrate or migrate-m61 into a fresh file")
         terms=json.loads(r["terms"])
         require(terms["id"]==r["id"],"commitment identity mismatch")
         if r["event"]:

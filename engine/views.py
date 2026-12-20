@@ -64,7 +64,31 @@ def _routes(db, viewer, q):
 def _map(db, viewer, q):
     fields(q, ("layer", "items"))
     from .atlas import render
-    return dict(svg=render(db, identifier(q["layer"]), q["items"], viewer))
+    return dict(svg=render(db, identifier(q["layer"]), q["items"], viewer), known=_map_facts(db, viewer, q["items"]))
+
+
+def _map_facts(db, viewer, items):
+    """The disclosed facts behind the map, through the same gates. Never geometry or coordinates."""
+    from . import world
+    from .atlas import fact, known
+    named = lambda key: world.item(db, key).get("name") if known(db, viewer, key) and fact(db, viewer, key, "name") else None
+    places, regions, routes = [], [], []
+    for key in items:
+        if not known(db, viewer, key):
+            continue
+        kind = db.execute("SELECT kind FROM canon WHERE id=?", (key,)).fetchone()[0]
+        if kind == "place":
+            places.append(dict(name=named(key), position_shown=fact(db, viewer, key, "point")))
+        elif kind == "region":
+            regions.append(dict(name=named(key), boundary_shown=fact(db, viewer, key, "geometry")))
+        elif kind == "route" and fact(db, viewer, key, "connection"):
+            x = world.item(db, key, "route")
+            entry = dict(name=named(key), between=[named(x["origin"]), named(x["destination"])],
+                         one_way=x["direction"] == "forward")
+            if fact(db, viewer, key, "distance"):
+                entry["distance_m"] = x["distance_m"]
+            routes.append(entry)
+    return dict(places=places, regions=regions, routes=routes)
 
 
 def _calendar(db, viewer, q):
@@ -75,7 +99,7 @@ def _calendar(db, viewer, q):
 
 def _creator(db, viewer, q):
     fields(q, ())
-    return characters.draft_view(db, viewer)
+    return characters.draft_view(db, viewer)  # The viewer's own open draft; no confirmed actor needed.
 
 
 VIEWS = {"sheet": _sheet, "spellbook": _spellbook, "inventory": _inventory, "journal": _journal,
@@ -104,7 +128,16 @@ def text(name, data):
         return "\n".join(f"[{e['at']}s] {e['observed']}" + (f" (due {e['known_due']}s)" if e.get("known_due") is not None else "")
                          for e in reversed(data["entries"])) or "No journal entries."
     if name == "map":
-        return "Map available as SVG; ask for a description of known places and routes."
+        k = data["known"]
+        unnamed = lambda n: n or "an unnamed place"
+        lines = [f"Place: {unnamed(p['name'])}" + (" (marked on the map)" if p["position_shown"] else "") for p in k["places"]]
+        lines += [f"Region: {unnamed(r['name'])}" for r in k["regions"]]
+        for r in k["routes"]:
+            line = (f"Route {r['name']}: " if r["name"] else "Route: ") + f"{unnamed(r['between'][0])} to {unnamed(r['between'][1])}"
+            line += " (one way)" if r["one_way"] else ""
+            line += f", {r['distance_m']:,} m" if "distance_m" in r else ", distance unknown"
+            lines.append(line)
+        return "\n".join(lines) or "Nothing on this map is known yet."
     def flat(value, depth=0):
         pad = "  " * depth
         if isinstance(value, dict):
@@ -121,7 +154,8 @@ def view(db, q):
     name = q["view"]
     require(name in VIEWS, "unsupported view" + (": " + UNSUPPORTED[name] if name in UNSUPPORTED else ""))
     viewer = identifier(q["viewer"])
-    characters.load(db, viewer)
+    if name != "creator":
+        characters.load(db, viewer)
     args = q.get("args", {})
     require(isinstance(args, dict), "invalid view arguments")
     data = VIEWS[name](db, viewer, args)

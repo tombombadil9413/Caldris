@@ -1,4 +1,9 @@
-"""M7 DM operational workload: M6.1 call pattern versus the M7 adapter on identical synthetic state.
+"""M7 DM operational workload: the M6.1 command pattern versus the M7 adapter, both on the M7 runtime.
+
+This compares call patterns, not engine versions. Two controls are reported separately:
+* CLI timing runs use real system dice, so only dice-independent state is compared across paths.
+* An in-process matched-draw control replays identical seeded draws through both patterns and compares
+  every table (except the per-session cache stamp) and the receipts. Seeding is a test device only.
 
     python -B review/m7/workload.py WORKDIR [REPEATS]
 
@@ -97,12 +102,56 @@ def m7_turn(s, key, actions, adjudicate, guard):
     return out["context"]["guard"]
 
 
-def state(slot):
+DICE_DEPENDENT = {"dice", "transaction_log"}  # Rolled faces and the receipts that quote them
+
+
+def dump(db, skip=()):
+    tables = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
+    return {t: sorted(repr(tuple(r)) for r in db.execute(f"SELECT * FROM {t}")) for t in tables if t not in skip}
+
+
+def state(slot, skip=("session_info",) + tuple(DICE_DEPENDENT)):
     db = sqlite3.connect(slot/"state.sqlite")
     try:
-        return db.execute("SELECT revision,seconds FROM state").fetchone()
+        import hashlib
+        d = dump(db, skip)
+        return (db.execute("SELECT revision,seconds FROM state").fetchone(),
+                hashlib.sha256(repr(sorted(d.items())).encode()).hexdigest()[:16])
     finally:
         db.close()
+
+
+def matched_draws(work, seed_zip, receipt):
+    """Identical seeded draws through kernel.transact + scope.context versus host.turn; compare all state."""
+    import random
+    from engine import host, scope
+    results = {}
+    for name, (actions, adjudicate) in SCENARIOS.items():
+        dumps, receipts = [], []
+        base = work/f"matched-{name}"
+        portable.verified_restore(seed_zip, base, receipt)  # One restore: both copies share the session epoch
+        import shutil
+        for path in ("m61_pattern", "m7_adapter"):
+            slot = work/f"matched-{name}-{path}"
+            shutil.copytree(base, slot)
+            db = kernel.connect(slot/"state.sqlite")
+            try:
+                guard = scope.guard(db)
+                rng = random.Random(7)
+                if path == "m61_pattern":
+                    out = kernel.transact(db, dict(id="t1", expected_revision=guard["revision"], guard=guard, actions=actions), rng, dm=adjudicate)
+                    scope.context(db, "hero")
+                else:
+                    out = host.turn(db, dict(id="t1", guard=guard, viewer="hero", actions=actions, adjudicate=adjudicate), rng)["receipt"]
+                    out = {k: v for k, v in out.items() if k != "id"}
+                receipts.append(out)
+                dumps.append(dump(db, ("session_info",)))
+            finally:
+                db.close()
+        results[name] = dict(identical_tables=dumps[0] == dumps[1], identical_receipts=receipts[0] == receipts[1],
+                             tables_compared=len(dumps[0]))
+        assert results[name]["identical_tables"] and results[name]["identical_receipts"], name
+    return results
 
 
 def run(work, repeats):
@@ -163,11 +212,13 @@ def run(work, repeats):
             if path == "m61":
                 s.call("transact", dict(id="t", expected_revision=guard["revision"], guard=guard, actions=[CHECK]), ok=False)
                 fresh = s.call("dm-scope", dict(viewer="hero"))["guard"]
-                s.call("transact", dict(id="t", expected_revision=fresh["revision"], guard=fresh, actions=[CHECK]))
+                s.call("transact", dict(id="t2", expected_revision=fresh["revision"], guard=fresh, actions=[CHECK]))
                 s.call("dm-scope", dict(viewer="hero"))
             else:
                 out = s.call("turn", dict(id="t", guard=guard, viewer="hero", actions=[CHECK]), ok=False)
-                s.call("turn", dict(id="t", guard=out["guard"], viewer="hero", actions=[CHECK]))
+                assert out["rejected"] == "stale" and out["context"]["guard"] == out["guard"]
+                # Re-adjudicated from the returned context under a new id; the old intention is not rebased.
+                s.call("turn", dict(id="t2", guard=out["context"]["guard"], viewer="hero", actions=[CHECK]))
             record("stale_guard_recovery", path, s, slot)
         # Stable dialogue: confirm cached scene is current.
         for path in ("m61", "m7"):
@@ -180,6 +231,19 @@ def run(work, repeats):
             else:
                 s.call("look", dict(viewer="hero", cached=ctx["cache"]))
             record("stable_dialogue_check", path, s, slot)
+        # A whole short session: cold resume plus three ordinary turns, every call counted.
+        for path in ("m61", "m7"):
+            slot = work/f"session-{path}-{i}"
+            s = restore(seed, receipt, slot, path == "m7")
+            if path == "m61":
+                guard = s.call("dm-scope", dict(viewer="hero"))["guard"]
+                for n, a in enumerate((CHECK, dict(op="advance", seconds=60), CHECK)):
+                    guard = legacy_turn(s, f"s{n}", [a], False, guard)
+            else:
+                guard = s.call("look", dict(viewer="hero"))["context"]["guard"]
+                for n, a in enumerate((CHECK, dict(op="advance", seconds=60), CHECK)):
+                    guard = m7_turn(s, f"s{n}", [a], False, guard)
+            record("session_resume_and_three_turns", path, s, slot)
         slot = work/f"view-{i}"
         warm = restore(seed, receipt, slot, True)
         s = Session(slot)
@@ -198,11 +262,13 @@ def run(work, repeats):
     result = {name: {path: summary(v) for path, v in paths.items()} for name, paths in rows.items()}
     for name, paths in result.items():
         if len(paths) == 2:
-            paths["same_end_state"] = paths["m61"]["end_state"] == paths["m7"]["end_state"]
-            assert paths["same_end_state"], name
+            paths["same_revision_clock_and_dice_independent_state"] = paths["m61"]["end_state"] == paths["m7"]["end_state"]
+            assert paths["same_revision_clock_and_dice_independent_state"], name
     return dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version, platform=platform.platform(),
-                repeats=repeats, seed_sha256=receipt["sha256"], measures="cold CLI process per call; local only",
-                scenarios=result)
+                repeats=repeats, seed_sha256=receipt["sha256"], runtime=receipt["runtime"],
+                measures="cold CLI process per call, M7 runtime for both command patterns; local only",
+                end_state="(revision, seconds) and a digest of every table except session_info, dice and transaction_log",
+                scenarios=result, matched_draw_control=matched_draws(work, seed, receipt))
 
 
 if __name__ == "__main__":

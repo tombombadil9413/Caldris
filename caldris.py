@@ -23,7 +23,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST)
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","verify-migrate","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST)
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
@@ -51,11 +51,11 @@ def main():
     if cmd=="restore":
         return dict(portable.restore(*args.args),verified="internal-consistency-only",
                     note="Use verify-restore with a separately trusted SHA-256 or receipt before running transferred code.")
-    if cmd=="verify-restore":
-        resolution.require(len(args.args)==3,"verify-restore ARCHIVE DESTINATION SHA256|@RECEIPT")
+    if cmd in ("verify-restore","verify-migrate"):
+        resolution.require(len(args.args)==3,cmd+" ARCHIVE DESTINATION SHA256|@RECEIPT")
         trusted=args.args[2]
         if trusted.startswith("@"): trusted=json.loads(Path(trusted[1:]).read_text(),object_pairs_hook=unique_keys)
-        return portable.verified_restore(args.args[0],args.args[1],trusted)
+        return (portable.verified_restore if cmd=="verify-restore" else portable.verified_migrate)(args.args[0],args.args[1],trusted)
     if cmd=="contracts": return {k:{**(author.MECH if k in author.MECHANICAL else {}),**v} for k,v in author.TYPES.items()}
     if cmd in ("look","turn","view") or cmd in WORLD_QUERIES or cmd in ("transact","market-quote","dm-social","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
         source=args.args[0]

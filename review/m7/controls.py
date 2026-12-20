@@ -116,6 +116,11 @@ def main(work, new):
             mig = json.loads(run(["caldris.py", "--db", work/("L-"+name)/"state.sqlite", "migrate-m6", work/(name+"-m7.sqlite")]))
             legacy[name]["migrate_m6_reviews"] = mig["migration_review"]
     r["legacy_verified_restore"] = legacy
+    # The superseded M7.0 checkpoint is fingerprinted, not legacy, and remains readable.
+    m70 = json.loads(run(["caldris.py", "verify-restore", CK/"Caldris-6.0-master-M7-staging.zip", work/"M70",
+                          "@"+str(CK/"Caldris-6.0-master-M7-staging.receipt.json")]))
+    assert not m70["legacy"] and m70["build"] == portable.M70_BUILD and m70["runtime"]
+    r["m70_verified_restore"] = dict(build=m70["build"], runtime=m70["runtime"])
 
     r["existing_checkpoints_unchanged"] = all((CK/n).read_bytes() == b for n, b in before.items())
     assert r["existing_checkpoints_unchanged"]

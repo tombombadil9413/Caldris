@@ -42,7 +42,7 @@ def rewrite(src, dst, member=None, data=None, manifest=lambda m: m, extra=None):
         b.writestr("manifest.json", encode(manifest(m)))
 
 
-class Migration(Fixture):
+class MigrationBase(Fixture):
     def legacy(self):
         old = self.root/"old"
         portable.restore(ROOT/"checkpoint/Caldris-6.0-master-M6-staging.zip", old)
@@ -63,6 +63,7 @@ class Migration(Fixture):
     def settle(self, db, key, **choice):
         return kernel.transact(db, self.request(db, key, **choice), dm=True)
 
+class Migration(MigrationBase):
     def test_review_queue_blocks_until_explicit_classification(self):
         src = self.legacy()
         before = src.read_bytes()
@@ -242,7 +243,7 @@ class Transfer(Fixture):
         self.assertEqual(low["verified"], "internal-consistency-only")
 
 
-class Host(Fixture):
+class HostBase(Fixture):
     def setUp(self):
         super().setUp()
         x = pack()
@@ -253,6 +254,7 @@ class Host(Fixture):
         self.tx("edit_draft", actor="hero", changes=doc, public=None)
         self.tx("confirm_draft", actor="hero", draft_revision=kernel.state(self.db)["revision"], confirm=True, public=None)
 
+class Host(HostBase):
     def test_one_call_turns_chain_on_returned_guard(self):
         opened = host.look(self.db, dict(viewer="hero"))
         self.assertEqual((opened["next"]["required"], opened["session"]["mode"]), (None, "synthetic"))
@@ -313,7 +315,7 @@ class Host(Fixture):
         self.assertFalse(json.loads(bad.stdout)["committed"])
 
 
-class Views(Host):
+class Views(HostBase):
     def test_every_view_is_player_safe_with_text(self):
         for name, args in (("sheet", {}), ("spellbook", {}), ("inventory", {}), ("journal", {}), ("relationships", {}),
                            ("finances", {}), ("routes", {}), ("calendar", dict(calendar=pack()["calendar"][0]["id"]))):
@@ -338,7 +340,7 @@ class Views(Host):
             self.dm("discover", viewer="hero", id=key, degree="surveyed", basis="survey")
         out = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a"])))
         self.assertTrue(out["data"]["svg"].startswith("<svg"))
-        self.assertIn("SVG", out["text"])
+        self.assertEqual(out["text"], "Place: " + world.item(self.db, "a")["name"] + " (marked on the map)")
 
     def test_cli_text_fallback_and_read_only(self):
         cli = [sys.executable, "-B", str(ROOT/"caldris.py"), "--db", str(self.root/"db")]
@@ -348,3 +350,170 @@ class Views(Host):
         self.assertIn("Level", text)
         self.assertFalse(text.lstrip().startswith("{"))
         self.assertEqual(kernel.state(self.db), before)
+
+
+def legacy_pair(root):
+    """A populated schema-7 save with two delivered milestones and a waiting decision, from the M6 reader."""
+    old = root/"old"
+    portable.restore(ROOT/"checkpoint/Caldris-6.0-master-M6-staging.zip", old)
+    x = pack()
+    second = dict(x["milestone"][0], id="second", development="A second synthetic notice")
+    x["milestone"].append(second)
+    script = LEGACY.replace('[dict(op="milestone",id="meeting",basis="test"),dict(op="advance",seconds=90)]',
+                            '[dict(op="milestone",id="meeting",basis="test"),dict(op="milestone",id="second",basis="test",prompt="Decide"),dict(op="advance",seconds=90)]')
+    script = script.replace("portable.validate(db)", "assert kernel.state(db)['waiting'];portable.validate(db)")
+    subprocess.run([sys.executable, "-B", "-c", script], input=json.dumps(x), cwd=old, text=True, check=True)
+    return old/"fixture.sqlite"
+
+
+class Corrective(HostBase):
+    def review(self, db, key, rid, **extra):
+        action = dict(op="settle_pending", id=rid, guard=scope.guard(db), basis="review",
+                      classification="informational", evidence="Notice only", reviewer="dm", **extra)
+        return dict(id=key, expected_revision=kernel.state(db)["revision"], actions=[action])
+
+    def test_stale_rejection_returns_fresh_evidence_without_rebasing(self):
+        self.dm("introduce", id="n")
+        self.dm("attend", id="n", place="a", basis="At the square")
+        opened = host.look(self.db, dict(viewer="hero"))
+        self.assertEqual([p["id"] for p in opened["context"]["people"]], ["n"])
+        old = opened["context"]["guard"]
+        self.dm("attend", id="n", place="b", basis="Left for the other place")  # A material intervening change
+        ask = dict(op="social_request", actor="hero", target="n", public=True, reason="Ask for directions", feasibility="acceptable")
+        before = kernel.state(self.db)
+        stale = host.turn(self.db, dict(id="ask", guard=old, viewer="hero", actions=[ask], adjudicate=True))
+        self.assertEqual((stale["committed"], stale["rejected"], stale["readjudicate"]), (False, "stale", True))
+        self.assertEqual(stale["context"]["people"], [])
+        self.assertEqual(stale["context"]["guard"], stale["guard"])
+        self.assertEqual(kernel.state(self.db), before)
+        self.assertFalse(self.db.execute("SELECT 1 FROM transaction_log WHERE id='ask'").fetchone())
+        invalid = host.turn(self.db, dict(id="ask2", guard=stale["guard"], viewer="hero", actions=[dict(op="no_such_op")]))
+        self.assertEqual(invalid["rejected"], "invalid")
+        self.assertNotIn("context", invalid)
+        self.assertEqual(kernel.state(self.db), before)
+
+    def test_unknown_viewer_rejected_before_mutation(self):
+        before = kernel.state(self.db)
+        with self.assertRaises(ValueError):
+            host.turn(self.db, dict(id="x", guard=scope.guard(self.db), viewer="ghost", actions=[dict(op="advance", seconds=5)]))
+        self.assertEqual(kernel.state(self.db), before)
+        self.assertFalse(self.db.execute("SELECT 1 FROM transaction_log WHERE id='x'").fetchone())
+
+    def test_post_commit_projection_failure_reports_the_commit(self):
+        request = dict(id="w", guard=scope.guard(self.db), viewer="hero", actions=[dict(op="advance", seconds=5)])
+        real = host._context
+
+        def broken(*a):
+            raise RuntimeError("projection unavailable")
+        host._context = broken
+        try:
+            out = host.turn(self.db, request)
+        finally:
+            host._context = real
+        self.assertEqual((out["committed"], out["context"], out["reconstruct"]), (True, None, "look"))
+        self.assertEqual(out["context_error"], "projection unavailable")
+        self.assertEqual(out["receipt"]["revision"], kernel.state(self.db)["revision"])
+        again = host.turn(self.db, request)
+        self.assertTrue(again["retry"])
+        self.assertEqual(again["receipt"], out["receipt"])
+        self.assertEqual(again["session"], kernel.state(self.db))
+        self.assertIsNotNone(again["context"])
+
+    def test_no_viewer_turn_reports_session(self):
+        out = host.turn(self.db, dict(id="n0", guard=scope.guard(self.db), actions=[dict(op="advance", seconds=2)]))
+        self.assertEqual(out["session"], kernel.state(self.db))
+        self.assertEqual(out["context"], dict(guard=scope.guard(self.db)))
+
+    def test_creator_view_before_confirmation(self):
+        doc = dict(draft(), origin=dict(id="fixture.origin", version=2), place=dict(id="a", version=1), spells=[])
+        self.tx("edit_draft", actor="newbie", changes=doc, public=None)
+        self.db.commit()
+        out = views.view(self.db, dict(view="creator", viewer="newbie"))
+        self.assertEqual(out["data"]["draft_revision"], kernel.state(self.db)["revision"])
+        self.assertTrue(out["text"])
+        with self.assertRaises(ValueError):
+            views.view(self.db, dict(view="sheet", viewer="newbie"))
+        with self.assertRaises(ValueError):
+            views.view(self.db, dict(view="creator", viewer="hero"))  # Confirmed: no open draft
+        text = subprocess.check_output([sys.executable, "-B", str(ROOT/"caldris.py"), "--db", str(self.root/"db"), "--text", "view",
+                                        encode(dict(view="creator", viewer="newbie"))], text=True)
+        self.assertIn("draft", text.lower())
+
+    def test_map_text_follows_disclosure(self):
+        names = {k: world.item(self.db, k).get("name") for k in ("a", "b", "ab")}
+        for key in ("grid", "a"):
+            self.dm("discover", viewer="hero", id=key, degree="surveyed", basis="survey")
+        self.dm("discover", viewer="hero", id="ab", degree="documented", facts=["connection"], basis="hearsay")
+        partial = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a", "b", "ab"])))
+        self.assertIn(f"Route: {names['a']} to an unnamed place, distance unknown", partial["text"])
+        self.assertNotIn(names["b"], encode(partial))
+        for key in ("b", "ab"):
+            self.dm("discover", viewer="hero", id=key, degree="surveyed", basis="survey")
+        full = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a", "b", "ab"])))
+        route = world.item(self.db, "ab", "route")
+        self.assertIn(f"{names['a']} to {names['b']}", full["text"])
+        self.assertIn(f"{route['distance_m']:,} m", full["text"])
+        self.assertNotIn("point", encode(full["data"]["known"]))
+        self.assertNotIn("geometry", encode(full["data"]["known"]))
+
+
+class LegacyOrdering(MigrationBase):
+    def test_reviews_precede_waiting_decision_in_order(self):
+        report = characters.migrate(legacy_pair(self.root), self.root/"up.sqlite", 7)
+        self.assertEqual(report["migration_review"], 2)
+        db = self.open(self.root/"up.sqlite")
+        waiting, seconds = kernel.state(db)["waiting"], kernel.state(db)["seconds"]
+        step = host.next_step(db)
+        self.assertEqual((step["required"], step["then"], step["decision"]), ("settle_pending", "answer", waiting))
+        self.assertEqual([r["id"] for r in step["pending"]], ["migration/meeting", "migration/second"])
+        with self.assertRaisesRegex(ValueError, "pending private settlement"):
+            kernel.transact(db, dict(id="a", expected_revision=kernel.state(db)["revision"],
+                                     actions=[dict(op="answer", id=waiting, choice="x")]), dm=True)
+        first = Corrective.review(self, db, "r1", "migration/meeting")
+        out = kernel.transact(db, first, dm=True)
+        self.assertEqual(kernel.transact(db, first, dm=True), out)
+        self.assertEqual((kernel.state(db)["waiting"], kernel.state(db)["seconds"]), (waiting, seconds))
+        self.assertEqual([r["id"] for r in host.next_step(db)["pending"]], ["migration/second"])
+        portable.export(db, self.root/"mid.zip")
+        portable.restore(self.root/"mid.zip", self.root/"mid")
+        db = self.open(self.root/"mid/state.sqlite")
+        kernel.transact(db, Corrective.review(self, db, "r2", "migration/second"), dm=True)
+        self.assertEqual(host.next_step(db), dict(required="answer", decision=waiting))
+        self.assertEqual(kernel.state(db)["seconds"], seconds)
+        kernel.transact(db, dict(id="ans", expected_revision=kernel.state(db)["revision"],
+                                 actions=[dict(op="answer", id=waiting, choice="x")]), dm=True)
+        self.assertIsNone(kernel.state(db)["waiting"])
+        portable.validate(db)
+
+    def test_populated_m61_archive_verified_migration(self):
+        legacy = self.root/"legacy.sqlite"
+        src = self.legacy()
+        reader = self.root/"m61"
+        portable.restore(CHECKPOINT, reader)  # The M6.1 reader at 643a632, not this runtime
+        subprocess.run([sys.executable, "-B", "caldris.py", "--db", str(src), "migrate-m6", str(legacy)], cwd=reader, check=True,
+                       capture_output=True)
+        subprocess.run([sys.executable, "-B", "caldris.py", "--db", str(legacy), "export", str(self.root/"old61.zip")],
+                       cwd=reader, check=True, capture_output=True)
+        archive, receipt_path = self.root/"old61.zip", self.root/"old61.receipt.json"
+        receipt = json.loads(receipt_path.read_text())
+        self.assertEqual(receipt["build"], portable.M61_BUILD)
+        before = archive.read_bytes()
+        with self.assertRaisesRegex(ValueError, "verify-migrate"):
+            portable.verified_restore(archive, self.root/"plain", receipt)
+        self.assertFalse((self.root/"plain").exists())
+        for trusted in ("0"*64, dict(receipt, resume=dict(receipt["resume"], seconds=0))):
+            with self.assertRaises(ValueError):
+                portable.verified_migrate(archive, self.root/"bad.sqlite", trusted)
+        self.assertFalse((self.root/"bad.sqlite").exists())
+        out = json.loads(subprocess.check_output([sys.executable, "-B", str(ROOT/"caldris.py"), "verify-migrate", str(archive),
+                                                  str(self.root/"m7.sqlite"), "@"+str(receipt_path)]))
+        self.assertEqual((out["verified"], out["source_build"], out["migration_review"]), ("trusted-digest", portable.M61_BUILD, 1))
+        self.assertEqual(archive.read_bytes(), before)
+        self.assertEqual([p.name for p in self.root.iterdir() if p.name.startswith("tmp")], [])
+        db = self.open(self.root/"m7.sqlite")
+        kernel.transact(db, Corrective.review(self, db, "r", "migration/meeting"), dm=True)
+        new = portable.export(db, self.root/"m7.zip")
+        self.assertEqual(new["build"], portable.BUILD)
+        self.assertFalse(portable.verified_restore(self.root/"m7.zip", self.root/"resumed", new)["legacy"])
+        with self.assertRaisesRegex(ValueError, "M6 or M6.1"):
+            portable.verified_migrate(self.root/"m7.zip", self.root/"again.sqlite", new)

@@ -8,6 +8,7 @@ Resume only from an archive whose SHA-256 you trust because it reached you separ
 
 ```sh
 python caldris.py verify-restore save.zip slot SHA256      # or @save.receipt.json
+python caldris.py verify-migrate old-m61.zip migrated.sqlite SHA256   # M6 or M6.1 save with history
 python slot/caldris.py --db slot/state.sqlite look '{"viewer":"pc"}'
 ```
 
@@ -23,8 +24,11 @@ python caldris.py turn '{"id":"t0042","guard":GUARD,"viewer":"pc","actions":[...
 
 * `guard` is the latest guard from `look` or the previous `turn`. It carries the expected revision. You do not send `expected_revision` separately.
 * `id` is unique per intended action. If a call is interrupted or its result is lost, send the **identical** request again. A committed request returns its original receipt (`retry: true`) and fresh context, never a new roll. A changed request under an old id is refused.
-* The result contains `receipt`, `context` (the new scoped scene and guard; `unchanged` when the cache token you passed still matches) and `next`. Use the returned guard for the next turn. A normal turn needs no separate read before or after.
-* A rejected turn (`committed: false`, exit code 1) changes nothing and returns the current guard and `next`. Correct the request; do not retry the same id with different content.
+* A committed result contains `receipt`, `session`, `context` (the new scoped scene and guard; `unchanged` when the cache token you passed still matches) and `next`. Use the returned guard for the next turn. A normal turn needs no separate read before or after.
+* If `committed` is true but `context` is null, the action **did happen**: the receipt is final and `reconstruct` says to call `look` for the scene. Never narrate it as failed and never send a new request for it.
+* `rejected: "stale"` (exit code 1) means the world changed after your guard: another action, an arrival, a deadline. Nothing was committed. The response carries fresh `context`. Re-adjudicate the player's intent against that context (presence, consent, availability, DCs and positions may all have changed), then send a **new** request id with the new guard. Do not resend the old terms unexamined; a fresh guard is not fresh evidence.
+* `rejected: "invalid"` means the request itself was refused. Nothing changed. Correct it; do not reuse the id with different content.
+* The `viewer` is checked before anything is committed. An unknown viewer is refused with no change.
 * Actions use the existing typed operations. Predeclare DCs, modifiers, stakes, feasibility, consent and harm terms before the call. Batch related actions in one turn; time-advancing actions must be last.
 * DM adjudication actions (milestones, settlement, social and world operations) require `"adjudicate": true`. Use it only for genuine DM rulings, never to bypass a player-side check.
 
@@ -51,7 +55,9 @@ A save migrated from schema 7 lists each previously delivered milestone as a `mi
 | `previously_applied` | There is evidence the consequence was already applied. | `evidence`, `reviewer` |
 | `remediate` | The consequence is still owed. It is applied now, prospectively. | `evidence`, `reviewer`, `effect` `{feature,value}` |
 
-The original delivery time, status and history stay unchanged. The review, its reviewer, evidence and actual time are recorded separately. Effects that are not a local feature (money, inventory, relationships) are applied afterwards through their normal operations. A review may be settled before a legacy player decision that may depend on it. A schema-8 save migrated by the M6.1 reader lacks this queue and fails verification; run `migrate-m61` into a fresh file.
+The original delivery time, status and history stay unchanged. The review, its reviewer, evidence and actual time are recorded separately. A review may be settled before a legacy player decision that may depend on it. A save exported by the M6 or M6.1 reader that has delivered history cannot be resumed directly: `verify-restore` refuses it and names `verify-migrate`. `verify-migrate` checks the trusted digest, migrates inside a scratch folder that it deletes, and writes only the migrated database with its review queue. Settle the reviews with `--db migrated.sqlite`, then `export` to obtain an M7 save. While any review is listed, `next` reports `settle_pending`, ahead of any waiting legacy decision, which stays unchanged; re-present that decision to the player afterwards if the review changed what they know.
+
+`remediate` supports local feature effects only. If the owed consequence is money, items, relationships or anything else, do **not** settle it with a substitute feature: leave the review open. The save stays blocked, which is the declared M7 limitation, until a supported remediation exists or the player rules it informational.
 
 ## 4. Player views
 
@@ -61,7 +67,7 @@ python caldris.py view '{"view":"sheet","viewer":"pc"}'
 python caldris.py --text view '{"view":"journal","viewer":"pc"}'
 ```
 
-Views: sheet, spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items), calendar (`args` calendar). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
+Views: sheet, spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items; its text lists only disclosed names, connections and distances), calendar (`args` calendar), and creator (the viewer's own open draft, before confirmation). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
 
 ## 5. Save
 

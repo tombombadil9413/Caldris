@@ -8,7 +8,9 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M7.0"
+BUILD="6.0-master-M7.1"
+M70_BUILD="6.0-master-M7.0"
+FINGERPRINTED=(M70_BUILD,BUILD)
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.
@@ -70,7 +72,7 @@ def validate(db,migrating=False):
     return s
 
 
-def restore(src,destination):
+def restore(src,destination,migrating=False):
     """Internal-consistency restore for controlled tooling. Ordinary resume uses verified_restore."""
     destination=Path(destination)
     require(not destination.exists(),"restore needs new directory")
@@ -81,13 +83,13 @@ def restore(src,destination):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(BUILD,8)),"incompatible version")
+            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(BUILD,8)),"incompatible version")
             require(all(not n.startswith(("/","\\")) and ".." not in n.split("/") and "\\" not in n for n in names),"invalid member path")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
             required={"DECISIONS.md","M3-REVIEW.md","state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/encounter.py","engine/spells.py","engine/catalogue_pins.py","engine/perk_review.py","engine/combat-schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
             if manifest["schema"] >= 8:
                 required.update({"engine/m61-schema.sql","engine/timeline.py","engine/scope.py"})
-            if manifest["build"]==BUILD:
+            if manifest["build"] in FINGERPRINTED:
                 required.update(M7_FILES)
                 require(manifest.get("runtime")==fingerprint(manifest["digests"]),"runtime fingerprint mismatch")
             else:
@@ -107,7 +109,7 @@ def restore(src,destination):
                 f.write_bytes(data)
         db=connect(stage/"state.sqlite",manifest["schema"])
         try:
-            s=validate(db)
+            s=validate(db,migrating)
             require(s==json.loads((stage/"resume.json").read_text()),"resume mismatch")
             require(manifest["save_uid"]==s["save_uid"] and manifest["revision"]==s["revision"],"save identity mismatch")
             if manifest["schema"]>=8:
@@ -143,14 +145,7 @@ def export(db,path):
     return info
 
 
-def verified_restore(src,destination,trusted):
-    """Restore only after the complete archive matches a separately trusted SHA-256.
-
-    trusted is a 64-digit hex digest or a receipt dictionary. A receipt obtained from the same
-    untrusted channel as the archive establishes nothing; this is integrity against a trusted
-    digest, not a signature. The verified bytes are held in memory and used for extraction,
-    so the checked archive cannot be swapped before use. No bundled code is executed.
-    """
+def _trusted(src,trusted):
     import io
     receipt=trusted if isinstance(trusted,dict) else None
     expected=receipt.get("sha256") if receipt else trusted
@@ -164,6 +159,36 @@ def verified_restore(src,destination,trusted):
         require(set(receipt)<={"build","file","sha256","resume","runtime"} and {"build","sha256","resume"}<=set(receipt),"malformed receipt")
         require(receipt["build"]==manifest["build"] and receipt["resume"]==resume,"receipt does not describe this archive")
         require(receipt.get("runtime")==manifest.get("runtime"),"receipt runtime mismatch")
-    restore(io.BytesIO(data),destination)
+    return io.BytesIO(data),expected,manifest,resume
+
+
+def verified_restore(src,destination,trusted):
+    """Restore only after the complete archive matches a separately trusted SHA-256.
+
+    trusted is a 64-digit hex digest or a receipt dictionary. A receipt obtained from the same
+    untrusted channel as the archive establishes nothing; this is integrity against a trusted
+    digest, not a signature. The verified bytes are held in memory and used for extraction,
+    so the checked archive cannot be swapped before use. No bundled code is executed.
+    """
+    data,expected,manifest,resume=_trusted(src,trusted)
+    restore(data,destination)
     return dict(verified="trusted-digest",sha256=expected,build=manifest["build"],schema=manifest["schema"],
-                runtime=manifest.get("runtime"),resume=resume,legacy=manifest["build"]!=BUILD)
+                runtime=manifest.get("runtime"),resume=resume,legacy=manifest["build"] not in FINGERPRINTED)
+
+
+def verified_migrate(src,destination,trusted):
+    """Trusted legacy archive (M6 schema 7 or M6.1 schema 8) to a fresh migrated database file.
+
+    The legacy snapshot is validated in migration mode only inside a private scratch directory that is
+    deleted afterwards, so no unreviewed playable copy is left behind. The destination receives the
+    migrated state with its review queue; export it with this reader to obtain an M7 bundle.
+    """
+    from .characters import migrate
+    data,expected,manifest,resume=_trusted(src,trusted)
+    require((manifest["build"],manifest["schema"]) in ((M6_BUILD,7),(M61_BUILD,8)),"verify-migrate takes an M6 or M6.1 archive")
+    destination=Path(destination).resolve()
+    require(not destination.exists(),"migration requires a fresh destination")
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        restore(data,Path(tmp)/"legacy",migrating=True)
+        report=migrate(Path(tmp)/"legacy/state.sqlite",destination,manifest["schema"])
+    return dict(verified="trusted-digest",sha256=expected,source_build=manifest["build"],**report)
