@@ -163,6 +163,57 @@ def capacity(lab):
     s.close()
 
 
+def hazard(lab):
+    def plans(pack):
+        b=next(x for x in pack if x["kind"]=="enchantment")["data"]
+        b.update(tier=2,item_capacity=4,wearer_load=4)
+        b["binding"].update(attribute="CHA",toggle=True)
+        recipe=next(x for x in pack if x["id"]=="fixture.enchant")["data"]
+        recipe.update(work_seconds=21600)
+        recipe["production"].update(tier=2,base_dc=14)
+    s=Session(lab,"risk",events=False,customize=plans,actors=False)
+    s.create("hero",doc(skill_ranks={"Enchanting":2}))
+    s.turn(action("learn_recipe",recipe=ref("enchant"),source="training"))
+    s.turn(action("start_project",project="test",recipe=ref("enchant"),station="fixture.equipment",
+                  vessel="fixture.weapon",quality="standard",batch=1))
+    s.turn(action("work_project",project="test",seconds=21600))
+    s.rng=Faces([20])
+    s.turn(action("finish_project",project="test"))
+    s.turn(action("move_item",lot="fixture.weapon",location="both",count=1))
+    plan=dict(mode="attributes",stats=s.person()["stats"]|{"SPI":-3})
+    change=dict(op="respec",actor="hero",plan=plan,accept_price_c=50)
+    check("onfirm" in s.turn(change,refuse="invalid"),"hazard warning")
+    s.turn(dict(op="award_skill",actor="hero",skill="Spiritual Attunement",source="lesson",
+                reason="practice",difficulty="routine"))
+    s.rng=Faces([19])
+    s.turn(dict(change,accept_hazard=True))
+    check(characters.derived(s.db,s.person())["arcane_status"]=="overloaded","exact 200%")
+    s.snapshot("overload")
+    s.turn(tick(599))
+    start=s.person()["resources"]["hp"]
+    s.rng=Faces([18,3,4])
+    s.turn(tick(1))
+    s.turn(retry=s.last)
+    check(s.person()["resources"]["hp"]==start-7 and
+          characters.derived(s.db,s.person())["arcane_load"]==0 and
+          not s.db.execute("select * from overload").fetchone(),"D09 damage or disable")
+    s.turn(tick(600))
+    check(s.person()["resources"]["hp"]==start-7,"unexpected reactivation")
+    s.close()
+
+
+def renewal(lab):
+    s=Session(lab,"renew",events=False)
+    s.turn(s.cast(WARD))
+    mp=s.person()["resources"]["mp"]
+    s.turn(action("activity",safe=True,seconds=3659))
+    check(s.person()["resources"]["mp"]==mp and s.person()["mana_seconds"]==3599,"focus time leaked")
+    s.turn(action("activity",safe=True,seconds=1))
+    s.turn(retry=s.last)
+    check(s.person()["resources"]["mp"]==min(12,mp+2) and s.person()["mana_seconds"]==0,"regeneration")
+    s.close()
+
+
 def competition(lab):
     s=Session(lab,"funds",events=False)
     s.accounts()
@@ -197,7 +248,7 @@ def reactions(lab):
 
 
 def run(lab):
-    for fn in (damage,economy,life,cascade,capacity,competition,reactions):
+    for fn in (damage,economy,life,cascade,capacity,competition,reactions,renewal,hazard):
         fn(lab)
         lab.emit(fn.__name__,"all assertions reached")
     lab.emit("antimagic","suspend without pausing duration","blocked",reason="no reviewed suppression cast fixture")

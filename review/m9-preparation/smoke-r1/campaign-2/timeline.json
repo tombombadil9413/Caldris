@@ -1,0 +1,33 @@
+{
+  "choices": {
+    "activity": 1,
+    "cast": 2,
+    "character_check": 2,
+    "rest": 3,
+    "spend_resource": 4
+  },
+  "committed_actions": 56,
+  "ending": "late",
+  "receipt_chain": "94d17191de7aa014e4b4703f3d40169cce025e21ad131395ffb051119ca02f5d",
+  "state": {
+    "mode": "synthetic",
+    "revision": 56,
+    "save_uid": "76a7334e52b44eb392e665fbeb537982",
+    "scene": null,
+    "seconds": 2705016,
+    "waiting": null
+  },
+  "structured_actions": 42,
+  "wages": [
+    [
+      60,
+      "2",
+      1
+    ],
+    [
+      86460,
+      "58",
+      29
+    ]
+  ]
+}

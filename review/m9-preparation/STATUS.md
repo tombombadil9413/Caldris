@@ -1,6 +1,6 @@
 # Independent QA · M9 preparation
 
-[QA1 and baseline](BASELINE.md) verified. [Runner](../../qa/m9/README.md) available. QA2–QA6 in progress. Formal M9, engine modifications and campaign activation are outside scope.
+[QA1 and baseline](BASELINE.md) verified. [Runner](../../qa/m9/README.md) available. QA1–QA6 preparation runs are published. [Prioritized register](issues.json) · [Offline host trial](../../qa/m9/HOST.md). Formal M9, engine modifications and campaign activation are outside scope.
 
 ## Priority 1 · QA-001 · Remote healing on c2a0e14
 
@@ -33,3 +33,7 @@ Subsequent d5fab40 records all five player rulings in DECISIONS.md via a05c6b4. 
 ## Priority 1 · QA-005 · R1 restraint bypass
 
 On 105853c, [51 upstream tests passed](r1-tests.log). [Independent replay](check-r1/restraint-0/events.jsonl) restores an active Arcane Snare, preserves a tie on retry and releases on a one-point win. During a second hold the target can walk for 59 seconds while still restrained. Guard voluntary travel as well as combat movement. [All five open findings reproduced](check-r1/summary.json). R1 adds four restraint mappings and brings the [crosswalk](check-r1/catalogue-0/events.jsonl) to 62 programs with 23 partial. The current decision register supersedes stale pending-language in the roadmap.
+
+## QA5 and current regression status
+
+[Full R1 regression](full-r1.log) passed 280/280. [Three smoke seeds](smoke-r1/summary.json) and [375 mixed actions plus expanded properties and builds](invariants-r1/summary.json) passed the supported probes. D09 now includes a native 200% load warning, accepted entry, portable restore, 600-second failure, 7 HP damage, deactivation and retry. [M7.2](bench-m72/summary.json), [A1](bench-a1/summary.json) and [R1](bench-r1/summary.json) compare 25-sample local timings and traced SQL. [Action probes](actions-r1/actions-0/events.jsonl) include trade, combat, casting and a private event. The [analyzer tests](tool-tests.log) use generated inputs. No host timings were collected.

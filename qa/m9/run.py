@@ -19,7 +19,7 @@ import traceback
 BASE = "ee255f4f1225bdea94d02277a9d158aa5d25fe72"
 ZIP = "bcbf31f5dd083c1a869d9b29cc370b8f0412d998fe856646c4461443e2b78e45"
 FP = "b4d110c641e60d47e6c8fb8d592d667a05ecb2b9c7b42f81e4f81ca4823d55be"
-CASES = ("baseline", "campaign", "area", "spatial", "properties", "weapon", "restraint", "catalogue", "balance", "performance", "transfer")
+CASES = ("baseline", "campaign", "area", "spatial", "properties", "weapon", "restraint", "catalogue", "balance", "actions", "performance", "transfer")
 
 
 def sha(data):
@@ -80,7 +80,7 @@ class Lab:
 
     def checkpoint(self):
         from engine import portable, kernel
-        path = self.src / "checkpoint/Caldris-6.0-master-M7.2-staging.zip"
+        path = getattr(self.args,"checkpoint",None) or self.src / "checkpoint/Caldris-6.0-master-M7.2-staging.zip"
         check(sha(path.read_bytes()) == ZIP, "wrong outer digest")
         slot = self.tmp / "staging"
         report = portable.verified_restore(path, slot, ZIP)
@@ -120,6 +120,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--commit", required=True)
+    parser.add_argument("--checkpoint", type=Path, help="optional external copy of the trusted M7.2 staging ZIP")
     parser.add_argument("--seed", type=int, default=907)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--size", type=int, default=20)

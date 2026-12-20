@@ -1,0 +1,8 @@
+test_group_and_percentile (__main__.Analyzer.test_group_and_percentile) ... ok
+test_invalid (__main__.Analyzer.test_invalid) ... ok
+test_missing (__main__.Analyzer.test_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK

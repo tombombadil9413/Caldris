@@ -1,0 +1,35 @@
+{
+  "choices": {
+    "activity": 32,
+    "advance": 31,
+    "cast": 32,
+    "character_check": 51,
+    "rest": 42,
+    "spend_resource": 59,
+    "travel": 53
+  },
+  "committed_actions": 375,
+  "ending": "late",
+  "receipt_chain": "c08889710b2b350cabd6e9d47de17f5c9165f4393458bb227f4bcc7ef10abbaf",
+  "state": {
+    "mode": "synthetic",
+    "revision": 375,
+    "save_uid": "6d4c5c11f5a841c6a7137a62dc5bcafe",
+    "scene": null,
+    "seconds": 3801470,
+    "waiting": null
+  },
+  "structured_actions": 43,
+  "wages": [
+    [
+      60,
+      "2",
+      1
+    ],
+    [
+      86460,
+      "58",
+      29
+    ]
+  ]
+}
