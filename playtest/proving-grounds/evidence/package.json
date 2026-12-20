@@ -1,0 +1,12 @@
+{
+  "archive": "Caldris-Proving-Grounds-PG-0.2.zip",
+  "sha256": "5076038befca668f28b3fff06eeddbd3fc77f7e28e12c71cfa6224dbce809e2b",
+  "seed_sha256": "11ab192084d1438cb86ad4f1c72241f0fbd5ea97ff037ddd9efe8281feb4617b",
+  "entries": 56,
+  "archive_bytes": 419841,
+  "verified": true,
+  "verified_sheet": true,
+  "fresh_restore": true,
+  "committed_trade": true,
+  "retry_after_restore": true
+}

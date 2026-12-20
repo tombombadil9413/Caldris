@@ -1,0 +1,80 @@
+{
+  "seed_sha256": "11ab192084d1438cb86ad4f1c72241f0fbd5ea97ff037ddd9efe8281feb4617b",
+  "practice": {
+    "initiative": {
+      "order": [
+        "pg.rowan",
+        "pg.practice"
+      ],
+      "rolls": [
+        {
+          "faces": [
+            20
+          ],
+          "modifier": 0,
+          "reason": "Initiative",
+          "total": 20
+        },
+        {
+          "faces": [
+            4
+          ],
+          "modifier": 0,
+          "reason": "Initiative",
+          "total": 4
+        }
+      ],
+      "round": 1
+    },
+    "mend": {
+      "applied": true,
+      "healed": 4,
+      "payment": {
+        "hp": 0,
+        "mp": 1
+      },
+      "rolls": [
+        {
+          "faces": [
+            6
+          ],
+          "modifier": 1,
+          "reason": "Spell magnitude",
+          "total": 7
+        }
+      ]
+    },
+    "dart": {
+      "applied": true,
+      "damage": 6,
+      "payment": {
+        "hp": 0,
+        "mp": 1
+      },
+      "rolls": [
+        {
+          "dc": 10,
+          "double_base_dice": false,
+          "faces": [
+            11
+          ],
+          "hit": true,
+          "modifier": 4,
+          "reason": "Spell attack",
+          "selected": 11,
+          "total": 15
+        },
+        {
+          "faces": [
+            5
+          ],
+          "modifier": 1,
+          "reason": "Spell magnitude",
+          "total": 6
+        }
+      ]
+    },
+    "calls": 14,
+    "cold_ms": 2104.713
+  }
+}

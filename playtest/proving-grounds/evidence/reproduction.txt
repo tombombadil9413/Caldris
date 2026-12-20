@@ -1,0 +1,29 @@
+FF
+======================================================================
+FAIL: test_delivery_without_application (test_pg_review.Review.test_delivery_without_application)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_pg_review.py", line 41, in test_delivery_without_application
+    self.assertEqual(tuple(row),("delivered",60,None))
+AssertionError: Tuples differ: ('settled', 60, 60) != ('delivered', 60, None)
+
+First differing element 0:
+'settled'
+'delivered'
+
+- ('settled', 60, 60)
++ ('delivered', 60, None)
+
+======================================================================
+FAIL: test_survey_without_path (test_pg_review.Review.test_survey_without_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_pg_review.py", line 53, in test_survey_without_path
+    self.assertEqual(atlas.render(self.db,"grid",["a","b","ab"],"pc"),endpoints)
+AssertionError: '<svg[247 chars]efs><polyline points="60.00,60.00 800.00,60.00[333 chars]svg>' != '<svg[247 chars]efs><circle cx="60.0" cy="60.0" r="5" fill="#1[217 chars]svg>'
+Diff is 1159 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.234s
+
+FAILED (failures=2)
