@@ -1,0 +1,1 @@
+{'case': 'acceptance', 'repeat': 0, 'counts': Counter({'commit': 16, 'pass': 15}), 'elapsed_s': 7.1871}

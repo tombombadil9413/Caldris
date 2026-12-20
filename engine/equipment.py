@@ -140,21 +140,24 @@ def load_band(load,capacity,thresholds,names):
     return names[-1]
 
 
-def energized(db, actor):
+def energized(db, actor, include_suppressed_load=False):
     from .bindings import definition
     for line in actor["gear"]:
         if not active(line):
             continue
         for ref in line.get("enchants", []):
-            if ref["id"] in line.get("disabled", {}):
-                continue
             data = definition(db, ref)
             binding = data["binding"]
+            worn_effect = binding.get("worn_effect")
+            if ref["id"] in line.get("disabled", {}) and not (include_suppressed_load and worn_effect):
+                continue
+            if worn_effect and where(line) != worn_effect[1]:
+                continue
             if binding.get("vessel") == "armor" and where(line) != "torso":
                 continue
             if binding.get("kindled_only") and actor["aptitude"] != "Kindled":
                 continue
-            if binding.get("energy") and not line.get("energy", {}).get(ref["id"], {}).get("active"):
+            if binding.get("energy") and not binding.get("event") and not line.get("energy", {}).get(ref["id"], {}).get("active"):
                 continue
             yield line, ref, data
 
@@ -162,7 +165,7 @@ def energized(db, actor):
 def effects(db, actor):
     strongest = {}
     load = 0
-    for line, ref, data in energized(db, actor):
+    for line, ref, data in energized(db, actor, include_suppressed_load=True):
         effect = data["binding"]
         if effect["scope"] != "wearer":
             continue
