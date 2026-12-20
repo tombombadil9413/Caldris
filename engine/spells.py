@@ -7,30 +7,40 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb"}
+TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage")
+TARGETS=("self","self_or_willing")
 STAGES=("refined","mastered")
 CHANNELS=("automatic","physical","magical")
 
 
-def validate_effect(e):
+def validate_effect(e,reaction=False):
     fields(e,("op","count","sides","flat","spi","seconds","channel"))
     require(e["op"] in KINDS,"unknown spell operation")
     integer(e["count"],0,100)
     integer(e["sides"],2,100)
     integer(e["flat"],0,10000)
     integer(e["seconds"],0)
-    boolean(e["spi"])
+    require(e["spi"] is True or e["spi"] is False or e["spi"]=="half","invalid SPI scaling")
     label(e["channel"])
     if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
     if e["op"] in ("damage","heal","mend","cosmetic","release"):
         require(e["seconds"]==0,"instantaneous operation has duration")
+    elif reaction:
+        require(e["op"] in ("defense","absorb") and e["seconds"]==0,"reaction protects only its triggering event")
     else:
         require(e["seconds"]>0,"persistent operation requires duration")
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets"))
     integer(p.get("penetration",0),0,20)
+    require(p.get("targets","self_or_willing") in TARGETS,"invalid target scope")
+    reaction=p.get("reaction")
+    if reaction is not None:
+        fields(reaction,("trigger",))
+        require(reaction["trigger"] in TRIGGERS and p["resolve"]=="automatic","invalid reaction trigger")
+        require(not any(k in p for k in ("overcast","modifications")),"reaction scaling needs authored review")
     require(p["resolve"] in CHANNELS,"unsupported spell defense")
     integer(p["range_m"])
     require(isinstance(p["requirements"],list) and len(set(p["requirements"]))==len(p["requirements"]),"invalid requirements")
@@ -44,7 +54,8 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets"))
+        require(delta.get("targets","self_or_willing") in TARGETS,"invalid target scope")
         for k in ("range_m","accuracy","penetration"):
             if k in delta: integer(delta[k])
         if "requirements" in delta:
@@ -70,9 +81,14 @@ def validate_program(p,tier,concentration=False):
             require(entry["effect"]==p["effect"],"cosmetic modification changes mechanics")
         effects.append(entry["effect"])
     for e in effects:
-        validate_effect(e)
+        validate_effect(e,reaction is not None)
         if tier==0: require(e["op"]=="cosmetic" and not e["count"] and not e["flat"] and not e["spi"],"minor exceeds scope")
         if concentration: require(e["seconds"]>0,"concentration requires persistent operation")
+
+
+def spi_term(e,spi):
+    """Authored SPI scaling: full (may be negative), half of positive SPI rounded down, or none."""
+    return spi if e["spi"] is True else max(0,spi)//2 if e["spi"]=="half" else 0
 
 
 def program_effect(op,count=0,sides=6,flat=0,spi=False,seconds=0,channel="ordinary"):

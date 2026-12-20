@@ -124,5 +124,283 @@ class SingleTargetDamage(M3):
         self.assertEqual(self.hit(spell, "sf", 25, [19, 2, 2], harm=dict(HARM, dr=1, penetration=1))["damage"], 4)
 
 
+FIRE = {"id": "flame.firebolt", "version": 1}
+FORCE = {"id": "arcane.force_dart", "version": 1}
+
+
+def ref(ident):
+    return {"id": ident, "version": 1}
+
+
+class Protection(M3):
+    """S2: reactions declared before the incoming event's RNG, absorption after D08 mitigation, restoration."""
+
+    def learn(self, who, spells, **kw):
+        origin = copy.deepcopy(next(r for r in fixture_records() if r["kind"] == "origin"))
+        origin["version"] = 1 + self.db.execute("SELECT count(*) FROM content WHERE id=?", (origin["id"],)).fetchone()[0]
+        origin["data"]["spells"] = spells
+        author.author_import(self.db, [origin])
+        self.make(who, spells=spells, origin={"id": origin["id"], "version": origin["version"]}, **kw)
+
+    def master(self, who, spell, awards):
+        SingleTargetDamage.master(self, who, spell, awards)
+
+    def guard(self, spell, caster, distance=0, **kw):
+        return dict(caster=caster, spell=spell, distance_m=distance, vitality=False,
+                    requirements=cm.SPELLS[spell["id"]]["program"]["requirements"], **kw)
+
+    def swing(self, attacker, target, faces, harm=HARM, **kw):
+        return self.op(dict(op="attack", actor=attacker, target=target, reason="Synthetic contest", weapon=None,
+                            skill="Unarmed", attribute="STR", modifier=0, advantage=False, disadvantage=False,
+                            harm=harm, public=True, **kw), list(faces) + TRAIL)
+
+    def bolt(self, attacker, target, spell, faces, **kw):
+        return self.op(dict(op="cast", actor=attacker, target=target, spell=spell, distance_m=5,
+                            requirements=c.record(self.db, spell, {"spell"})["program"]["requirements"],
+                            vitality=False, public=True, harm=HARM, **kw), list(faces) + TRAIL)
+
+    def mp(self, who):
+        return c.load(self.db, who)["resources"]["mp"]
+
+    def hp(self, who):
+        return c.load(self.db, who)["resources"]["hp"]
+
+    def test_spi_scaling_terms(self):
+        half = {"spi": "half"}
+        self.assertEqual([spells.spi_term(half, v) for v in (-2, 0, 1, 2, 3)], [0, 0, 0, 1, 1])
+        self.assertEqual(spells.spi_term({"spi": True}, -2), -2)
+        self.assertEqual(spells.spi_term({"spi": False}, 4), 0)
+        program = copy.deepcopy(cm.SPELLS["arcane.shield"]["program"])
+        program["effect"]["seconds"] = 6
+        with self.assertRaisesRegex(ValueError, "triggering event"):
+            spells.validate_program(program, 1)
+        program["effect"].update(seconds=0, spi="double")
+        with self.assertRaisesRegex(ValueError, "SPI"):
+            spells.validate_program(program, 1)
+
+    def test_arcane_shield_defends_one_physical_attack(self):
+        shield = ref("arcane.shield")
+        self.make("brute")
+        self.learn("sh", [shield])
+        pd = c.derived(self.db, c.load(self.db, "sh"))["physical_defense"]
+        with self.assertRaisesRegex(ValueError, "triggering event"):
+            self.op(dict(op="cast", actor="sh", target="sh", spell=shield, distance_m=0, vitality=False, public=True,
+                         requirements=cm.SPELLS["arcane.shield"]["program"]["requirements"]))
+        before = self.mp("sh")
+        out = self.swing("brute", "sh", [pd + 1], reaction="spell", reaction_spell=self.guard(shield, "sh"))
+        self.assertFalse(out["hit"])                                   # DC raised by 2 + floor(0/2)
+        self.assertEqual((out["reaction"]["defense"], out["reaction"]["payment"]["mp"]), (2, 1))  # Arcane: 2-1
+        self.assertEqual(self.mp("sh"), before - 1)
+        self.assertTrue(self.swing("brute", "sh", [pd + 1, 1])["hit"])  # protects only that attack
+        with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+            self.op(dict(op="trauma", actor="brute", target="sh", reason="Falling masonry", category="traumatic",
+                         harm=HARM, count=1, sides=6, flat=0, public=True, reaction_spell=self.guard(shield, "sh")), [3])
+        with self.assertRaisesRegex(ValueError, "unaware"):
+            self.swing("brute", "sh", [pd + 1], reaction="spell", reaction_spell=self.guard(shield, "sh"), category="unaware")
+        with self.assertRaisesRegex(ValueError, "declare the reaction spell"):
+            self.swing("brute", "sh", [pd + 1], reaction_spell=self.guard(shield, "sh"))
+        self.assertEqual(self.mp("sh"), before - 1)                    # refusals spend nothing
+
+    def test_shield_ally_protection_after_refinement_and_reaction_budget(self):
+        shield = ref("arcane.shield")
+        self.make("brute")
+        self.make("ally")
+        self.learn("sh", [shield])
+        pd = c.derived(self.db, c.load(self.db, "ally"))["physical_defense"]
+        cover = self.guard(shield, "sh", distance=5, willing=True)
+        with self.assertRaisesRegex(ValueError, "out of range|eligible and willing"):
+            self.swing("brute", "ally", [pd + 1], reaction="spell", reaction_spell=cover)
+        self.master("sh", shield, 2)
+        with self.assertRaisesRegex(ValueError, "eligible and willing"):
+            self.swing("brute", "ally", [pd + 1], reaction="spell", reaction_spell={**cover, "willing": False})
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            self.swing("brute", "ally", [pd + 1], reaction="spell", reaction_spell={**cover, "distance_m": 6})
+        with self.assertRaisesRegex(ValueError, "cannot react"):
+            self.swing("brute", "ally", [pd + 1], reaction="spell", reaction_spell={**cover, "caster": "brute"})
+        self.op(dict(op="start_battle", actors=["brute", "ally", "sh"], tie_order=["brute", "ally", "sh"], public=True), [20, 2, 2])
+        self.assertFalse(self.swing("brute", "ally", [pd + 1], reaction="spell", reaction_spell=cover)["hit"])
+        self.assertEqual(c.load(self.db, "ally")["resources"]["mp"], c.load(self.db, "brute")["resources"]["mp"])
+        self.op(dict(op="end_turn", actor="brute", public=True))
+        self.op(dict(op="end_turn", actor="ally", public=True))
+        self.op(dict(op="end_turn", actor="sh", public=True))
+        self.master("sh", shield, 4)                                   # Mastered: +1
+        out = self.swing("brute", "ally", [pd + 2], reaction="spell", reaction_spell=cover)
+        self.assertEqual((out["hit"], out["reaction"]["defense"]), (False, 3))
+        self.op(dict(op="end_turn", actor="brute", public=True))
+        with self.assertRaisesRegex(ValueError, "reaction spent"):  # one reaction per round, refreshed at the round
+            self.swing("ally", "sh", [pd + 2], reaction="spell", reaction_spell=self.guard(shield, "sh"))
+
+    def test_fire_ward_absorbs_spell_fire_after_mitigation(self):
+        ward = ref("flame.fire_ward")
+        self.learn("pyro", [FIRE, FORCE])
+        self.learn("fw", [ward])
+        before = self.mp("fw")
+        out = self.bolt("pyro", "fw", FIRE, [4, 19, 8], target_reaction=self.guard(ward, "fw"))
+        self.assertEqual((out["damage"], out["reaction"]["absorbed"], out["reaction"]["payment"]["mp"]), (4, 4, 2))
+        self.assertEqual(self.mp("fw"), before - 2)                    # Flame without affinity: base 2
+        out = self.bolt("pyro", "fw", FIRE, [6, 19, 2], target_reaction=self.guard(ward, "fw"))
+        self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (0, 2))   # unused absorption is lost
+        mp = (self.mp("pyro"), self.mp("fw"))
+        with self.assertRaisesRegex(ValueError, "damage type"):
+            self.bolt("pyro", "fw", FORCE, [4, 19, 8], target_reaction=self.guard(ward, "fw"))
+        self.assertEqual((self.mp("pyro"), self.mp("fw")), mp)        # the whole action rolled back
+        miss = self.bolt("pyro", "fw", FIRE, [4, 2], target_reaction=self.guard(ward, "fw"))
+        self.assertFalse(miss["applied"])
+        self.assertEqual(miss["reaction"]["payment"]["mp"], 2)         # declared before the roll, so still paid
+        self.op(dict(op="rest", actor="fw", seconds=28800, safe=True))
+        self.master("fw", ward, 2)
+        with self.assertRaises(AssertionError):
+            Faces([8]).randint(1, 6)
+        out = self.bolt("pyro", "fw", FIRE, [8, 19, 8], target_reaction=self.guard(ward, "fw"))  # refined 1d8
+        self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (0, 8))
+
+    def test_frost_ward_matches_only_cold(self):
+        self.learn("brute", [FORCE])
+        self.learn("fr", [ref("frost.frost_ward")])
+        with self.assertRaisesRegex(ValueError, "damage type"):
+            self.swing("brute", "fr", [19], reaction="spell", reaction_spell=self.guard(ref("frost.frost_ward"), "fr"))
+        out = self.op(dict(op="trauma", actor="brute", target="fr", reason="Ice storm", category="catastrophic environment",
+                           harm=HARM, public=True, reaction_spell=self.guard(ref("frost.frost_ward"), "fr"),
+                           components=[dict(type="cold", count=1, sides=6, flat=0, armor=False, traits=[]),
+                                       dict(type="bludgeoning", count=1, sides=6, flat=0, armor=True, traits=[])]),
+                      [5, 6, 3] + TRAIL)
+        self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (4, 5))  # 6 cold - 5, bludgeoning 3 untouched
+
+    def test_stone_ward_and_bark_guard_cover_physical_types(self):
+        for spell, who, need in (("stone.stone_ward", "sw", "suitable nearby loose mineral"),
+                                 ("verdance.bark_guard", "bg", "available plant matter")):
+            self.make("brute" + who)
+            self.learn(who, [ref(spell)])
+            pd = c.derived(self.db, c.load(self.db, who))["physical_defense"]
+            g = self.guard(ref(spell), who)
+            self.assertIn(need, g["requirements"])
+            with self.assertRaisesRegex(ValueError, "unconfirmed"):
+                self.swing("brute" + who, who, [pd], reaction="spell",
+                           reaction_spell={**g, "requirements": [r for r in g["requirements"] if r != need]})
+            hp = self.hp(who)
+            out = self.swing("brute" + who, who, [3, pd, 4], reaction="spell", reaction_spell=g)
+            self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (1, 3))   # 1d4 bludgeoning 4 - 3
+            self.assertEqual(self.hp(who), hp - 1)
+
+    def test_radiant_ward_only_against_spell_damage(self):
+        ward = ref("radiance.radiant_ward")
+        self.learn("caster", [FORCE])
+        self.learn("rw", [ward])
+        with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+            self.swing("caster", "rw", [19], reaction="spell", reaction_spell=self.guard(ward, "rw"))
+        out = self.bolt("caster", "rw", FORCE, [3, 19, 7], target_reaction=self.guard(ward, "rw"))
+        self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (4, 3))   # any spell damage type
+
+    def test_wind_ward_only_against_ranged_weapon_attacks(self):
+        from engine import encounter, equipment as eq
+        ward = ref("storm.wind_ward")
+        self.make("archer")
+        self.learn("ww", [ward])
+        with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+            self.swing("archer", "ww", [19], reaction="spell", reaction_spell=self.guard(ward, "ww"))
+        eq.import_equipment(self.db, test_m3.ROOT / "review/Caldris-Equipment-Materials-v0.1.zip")
+        bow = ref("weapon.shortbow")
+        ammo = ref(c.record(self.db, bow, {"weapon"})["profile"]["ammunition_id"])
+        archer = c.load(self.db, "archer")
+        archer["gear"] += [dict(entry=bow, location="both", count=1), dict(entry=ammo, location="pouch", count=3)]
+        archer["carried_g"] = eq.mass(self.db, archer)
+        encounter.save(self.db, "archer", archer)
+        pd = c.derived(self.db, c.load(self.db, "ww"))["physical_defense"]
+        shot = dict(op="attack", actor="archer", target="ww", reason="Synthetic volley", weapon=bow, skill="Archery",
+                    attribute="AGI", modifier=0, advantage=False, disadvantage=False, distance_m=5, harm=HARM, public=True)
+        self.assertTrue(self.op(shot, [pd + 2, 1] + TRAIL)["hit"])
+        out = self.op({**shot, "reaction": "spell", "reaction_spell": self.guard(ward, "ww")}, [pd + 2])
+        self.assertEqual((out["hit"], out["reaction"]["defense"]), (False, 3))
+
+    def test_stoneskin_pool_persists_and_discharges(self):
+        skin = ref("stone.stoneskin")
+        self.make("brute")
+        self.learn("sk", [skin, FIRE])
+        pd = c.derived(self.db, c.load(self.db, "sk"))["physical_defense"]
+        req = cm.SPELLS["stone.stoneskin"]["program"]["requirements"]
+        cast = dict(op="cast", actor="sk", target="sk", spell=skin, distance_m=0, requirements=req, vitality=False, public=True)
+        effect = self.op(cast, [5])["effect_id"]
+        pool = lambda: self.db.execute("SELECT power FROM effect WHERE id=?", (effect,)).fetchone()
+        hp = self.hp("sk")
+        self.assertEqual(self.swing("brute", "sk", [pd, 4], harm=dict(HARM, dr=2))["damage"], 0)  # 4 - DR 2 = 2 absorbed
+        self.assertEqual(pool()[0], 3)
+        self.assertEqual(self.swing("brute", "sk", [pd, 4])["damage"], 1)
+        self.assertIsNone(pool())                                      # discharged
+        self.assertEqual(self.hp("sk"), hp - 1)
+        self.op(dict(op="rest", actor="sk", seconds=28800, safe=True))
+        first = self.op(cast, [2])["effect_id"]
+        second = self.op(cast, [6])["effect_id"]                       # recast replaces, never stacks
+        rows = self.db.execute("SELECT id,power FROM effect WHERE target='sk'").fetchall()
+        self.assertEqual([tuple(r) for r in rows], [(second, 6)])
+        self.assertNotEqual(first, second)
+        self.learn("pyro", [FIRE])
+        self.assertEqual(self.bolt("pyro", "sk", FIRE, [19, 3])["damage"], 3)   # fire passes the physical pool
+        self.op(dict(op="rest", actor="sk", seconds=601, safe=True))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM effect WHERE target='sk'").fetchone()[0], 0)
+
+    def test_barkskin_physical_dr_does_not_stack(self):
+        bark = ref("verdance.barkskin")
+        self.make("brute")
+        self.learn("bk", [bark])
+        pd = c.derived(self.db, c.load(self.db, "bk"))["physical_defense"]
+        req = cm.SPELLS["verdance.barkskin"]["program"]["requirements"]
+        cast = dict(op="cast", actor="bk", target="bk", spell=bark, distance_m=0, requirements=req, vitality=False, public=True)
+        with self.assertRaisesRegex(ValueError, "unconfirmed"):
+            self.op({**cast, "requirements": cm.BASE})
+        self.op(cast)
+        self.op(cast)
+        self.assertEqual(self.swing("brute", "bk", [pd, 4])["damage"], 2)
+        self.master("bk", bark, 6)
+        self.op(dict(op="rest", actor="bk", seconds=28800, safe=True))
+        self.op(cast)
+        self.assertEqual(self.swing("brute", "bk", [pd, 4])["damage"], 1)   # mastered DR 3
+
+    def test_greater_mend_repairs_one_identified_structural_injury(self):
+        mend = ref("radiance.greater_mend")
+        self.make("brute")
+        self.make("hurt")
+        self.learn("gm", [mend], level=2, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA", "SPI"), 0) | {"INT": 3})
+        for wound in ("structural", "structural", "catastrophic"):
+            self.op(dict(op="trauma", actor="brute", target="hurt", reason="Collapse", category="traumatic",
+                         harm=dict(HARM, wound=wound, lethal=False), count=1, sides=4, flat=0, public=True), [1] + TRAIL)
+        injuries = c.load(self.db, "hurt")["injuries"]
+        broken = [i["id"] for i in injuries if i["type"] == "structural"]
+        fatal = next(i["id"] for i in injuries if i["type"] == "catastrophic")
+        req = cm.SPELLS["radiance.greater_mend"]["program"]["requirements"]
+        cast = dict(op="cast", actor="gm", target="hurt", spell=mend, distance_m=0, requirements=req, vitality=False, public=True)
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            self.op({**cast, "distance_m": 1, "injury_id": broken[0]}, [1, 1, 1])
+        with self.assertRaisesRegex(ValueError, "ineligible injury"):
+            self.op({**cast, "injury_id": fatal}, [1, 1, 1])
+        hp = self.hp("hurt")
+        out = self.op({**cast, "injury_id": broken[0]}, [1, 1, 1])
+        self.assertEqual((out["repaired"], out["healed"]), (broken[0], 3))
+        left = [i["id"] for i in c.load(self.db, "hurt")["injuries"]]
+        self.assertEqual(left, [broken[1], fatal])                    # exactly one structural injury repaired
+        self.assertEqual(self.hp("hurt"), hp + 3)
+
+    def test_reaction_retry_and_restore_never_charge_twice(self):
+        from engine import portable
+        ward = ref("flame.fire_ward")
+        self.learn("pyro", [FIRE])
+        self.learn("fw", [ward])
+        rev = k.state(self.db)["revision"]
+        request = dict(id="ward-once", expected_revision=rev, actions=[dict(
+            op="cast", actor="pyro", target="fw", spell=FIRE, distance_m=5, vitality=False, public=True, harm=HARM,
+            requirements=c.record(self.db, FIRE, {"spell"})["program"]["requirements"],
+            target_reaction=self.guard(ward, "fw"))])
+        first = k.transact(self.db, request, Faces([4, 19, 8] + TRAIL))["outcomes"][0]
+        mp = (self.mp("pyro"), self.mp("fw"))
+        again = k.transact(self.db, request, Faces([]))["outcomes"][0]   # exact retry: no new RNG or payment
+        self.assertEqual(again, first)
+        self.assertEqual((self.mp("pyro"), self.mp("fw")), mp)
+        portable.export(self.db, self.root / "ward.zip")
+        portable.restore(self.root / "ward.zip", self.root / "ward")
+        restored = k.connect(self.root / "ward" / "state.sqlite")
+        self.addCleanup(restored.close)
+        self.assertEqual(k.transact(restored, request, Faces([]))["outcomes"][0], first)
+        self.assertEqual(c.load(restored, "fw")["resources"]["mp"], mp[1])
+
+
 if __name__ == "__main__":
     unittest.main()

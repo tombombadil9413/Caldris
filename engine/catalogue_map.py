@@ -53,6 +53,78 @@ SPELLS = {
 }
 
 
+def _eff(op, count=0, sides=6, flat=0, spi=False, seconds=0, channel="ordinary"):
+    return dict(op=op, count=count, sides=sides, flat=flat, spi=spi, seconds=seconds, channel=channel)
+
+
+MENTAL = ["mental", "authored target and limitations satisfied"]
+ALLY5 = {"range_m": 5, "targets": "self_or_willing"}
+S2 = ("VII.3", "D02", "D07", "D08")
+
+
+def _reaction(digest, covers, trigger, effect, refined, mastered, requirements=MENTAL, blocked=None):
+    return dict(digest=digest, family="S2.reaction-protection", rules=S2, covers=covers, blocked=blocked or {},
+                program=dict(resolve="automatic", range_m=0, requirements=requirements, effect=effect,
+                             reaction={"trigger": trigger}, targets="self",
+                             stages={"refined": refined, "mastered": mastered}))
+
+
+def _ward(digest, channel, extra=(), name=None):
+    covers = f"reaction: absorb max(0,1d6+SPI) of one incoming {name or channel} damage event; refined 1d8; mastered may ward a willing ally within 5 m"
+    return _reaction(digest, covers, "damage", _eff("absorb", 1, 6, spi=True, channel=channel),
+                     {"effect": _eff("absorb", 1, 8, spi=True, channel=channel)}, ALLY5,
+                     requirements=MENTAL + list(extra))
+
+
+# Batch S2 · protective reactions, absorption pools and restoration (VII.3, D02, D07 declared before
+# incoming RNG, D08 mitigation before absorption).
+SPELLS.update({
+    "arcane.shield": _reaction(
+        "02d1b4a582f225f62b23c03793762e8b50f711ff63e73c4ec64c625c2b1605f7",
+        "reaction: +2+floor(max(0,SPI)/2) defense against one aware incoming attack roll against physical defense; refined may protect a willing ally within 5 m; mastered +1",
+        "physical_attack", _eff("defense", flat=2, spi="half"), ALLY5, {"effect": _eff("defense", flat=3, spi="half")}),
+    "storm.wind_ward": _reaction(
+        "384dc59b466bba53049c0ef46c51987461829cf5a748d0e58677b972156c6524",
+        "reaction: +3 defense against one incoming ranged weapon (projectile) attack; refined +4; mastered may protect a willing ally within 5 m",
+        "ranged_weapon_attack", _eff("defense", flat=3), {"effect": _eff("defense", flat=4)}, ALLY5,
+        blocked={"spell projectiles": "R-M8-04"}),
+    "flame.fire_ward": _ward("b08d52593e30d40ddf80a0a1d9ef9338d4e9f5535e2d02188d4b8bb3468addeb", "fire"),
+    "frost.frost_ward": _ward("1eb98c6ca2aae92345c929171b9a3f1e6a537ca9f21bed31d60c17001be1fc37", "cold"),
+    "stone.stone_ward": _ward("abf0de7388ce3f541d6802fd5ace8a0e3da9bdaccfb035f1521728caca34c3f3", "physical",
+                              ["suitable nearby loose mineral"], "physical (bludgeoning, piercing, slashing)"),
+    "verdance.bark_guard": _ward("b87b227bbb30594489bb6f38482dee6021c4c92afa5559f920e76c34ce8d8c8c", "physical",
+                                 ["available plant matter"], "physical (bludgeoning, piercing, slashing)"),
+    "radiance.radiant_ward": _reaction(
+        "e7cdd1d51e46d31441fb5abb0e69e19225274c8d6691e6c15eaebbfd77224184",
+        "reaction: absorb max(0,1d4+SPI) of one incoming spell's damage; refined 1d6; mastered may protect a willing creature within 5 m",
+        "spell_damage", _eff("absorb", 1, 4, spi=True, channel="spell"),
+        {"effect": _eff("absorb", 1, 6, spi=True, channel="spell")}, ALLY5,
+        blocked={"nonspell supernatural attacks": "R-M8-04"}),
+    "stone.stoneskin": dict(
+        digest="f44289d843dc23ce00f6db446cbad1fc15d3b33c78c3285a11856b6c7ec61763", family="S2.absorption-pool", rules=S2,
+        covers="touch: pool absorbs max(0,1d6+SPI) physical HP loss after mitigation over 10 min until discharged; refined 1d8; mastered 1 h; recast replaces",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=BASE,
+                     effect=_eff("absorb", 1, 6, spi=True, seconds=600, channel="physical"),
+                     stages={"refined": {"effect": _eff("absorb", 1, 8, spi=True, seconds=600, channel="physical")},
+                             "mastered": {"effect": _eff("absorb", 1, 8, spi=True, seconds=3600, channel="physical")}})),
+    "verdance.barkskin": dict(
+        digest="a157c55352a0ff993859c3148c1469ffb3bcdc01dd39f10aec6171ca2cd4f4f6", family="S2.ward-dr", rules=S2,
+        covers="touch: 2 DR against physical damage for 10 min; refined 1 h; mastered DR 3; identical sheaths do not stack",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=BASE + ["available plant material"],
+                     effect=_eff("ward", flat=2, seconds=600, channel="physical"),
+                     stages={"refined": {"effect": _eff("ward", flat=2, seconds=3600, channel="physical")},
+                             "mastered": {"effect": _eff("ward", flat=3, seconds=3600, channel="physical")}})),
+    "radiance.greater_mend": dict(
+        digest="b0b8b3b158b41ac867b8e79bfa0c40a6198420caf52499ecd3bc9b2679c5d128", family="S2.restoration", rules=S2,
+        covers="touch: Mend stabilization and acute treatment, heal max(0,3d6+SPI) within the recoverable ceiling and repair one identified structural injury; refined 5 m; mastered 3d8",
+        blocked={"catastrophic injury": "D02"},
+        program=dict(resolve="automatic", range_m=0, requirements=BASE,
+                     effect=_eff("mend", 3, 6, spi=True, channel="structural"),
+                     stages={"refined": {"range_m": 5}, "mastered": {"effect": _eff("mend", 3, 8, spi=True, channel="structural")}})),
+})
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()

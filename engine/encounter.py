@@ -129,14 +129,44 @@ def wound(actor,kind,terms=None):
     actor.setdefault("wounds",[]).append(kind)
 
 
-def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False):
+PHYSICAL=("bludgeoning","piercing","slashing")
+
+
+def eligible(group,kind):
+    """Typed damage groups for wards and absorption pools. 'spell' is used only by spell-triggered reactions."""
+    return group=="spell" or kind==group or (group=="physical" and kind in PHYSICAL)
+
+
+def absorb(db,ident,parts,raw,pools):
+    """Absorption takes only HP loss that survives D08 mitigation: reaction pools first, then persistent pools
+    in expiry order. Pools are whole HP; the single hit-boundary floor still governs the fractional remainder."""
+    rows=db.execute("select e.id,e.channel,e.power from effect e join scheduled s on s.id=e.expiry "
+                    "where e.target=? and e.channel like 'absorb:%' order by s.due,e.id",(ident,)).fetchall()
+    stack=[(p,None) for p in pools]+[({"group":r["channel"][7:],"pool":r["power"]},r["id"]) for r in rows]
+    parts=list(parts)
+    for pool,key in stack:
+        room=sum(v for v,c in zip(parts,raw) if eligible(pool["group"],c["type"]))
+        take=min(pool["pool"],int(room))
+        pool["absorbed"]=pool.get("absorbed",0)+take
+        left=take
+        for i,c in enumerate(raw):
+            if left and eligible(pool["group"],c["type"]):
+                cut=min(parts[i],left);parts[i]-=cut;left-=cut
+        if key and take:
+            if take>=pool["pool"]: stop_effect(db,key)
+            else: db.execute("update effect set power=power-? where id=?",(take,key))
+    return parts
+
+
+def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=()):
     harm_terms(terms)
     living(actor)
-    shield=protection(db,ident,"ward:"+channel)
+    shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     if not isinstance(raw,list):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
         raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
-    amount=int(sum(adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])))
+    parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
+    amount=int(sum(absorb(db,ident,parts,raw,pools)))
     if not amount: return 0
     info=c.derived(db,actor)
     interrupt_work(db, ident, actor)
@@ -259,6 +289,36 @@ def spell_plan(db,a,caster,ref,entry):
     return mode
 
 
+def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
+    """A protective spell cast as a declared reaction to one incoming event, before that event's RNG (D07).
+    It protects only that event; nothing persists, so nothing can be replayed or carried into a later attack."""
+    from .spells import spi_term
+    fields(spec,("caster","spell","distance_m","requirements","vitality"),("reservoirs","willing"))
+    who=spec["caster"]
+    require(who!=source,"the source of the event cannot react to it")
+    caster=actor if who==defender else c.load(db,who)
+    living(caster,True)
+    ref=spec["spell"];entry=c.record(db,ref,{"spell"})
+    plan=spell_plan(db,spec,caster,ref,entry)
+    reaction=plan.get("reaction")
+    require(reaction and reaction["trigger"] in triggers,"ineligible reaction trigger")
+    if who!=defender:
+        require(plan.get("targets")=="self_or_willing" and spec.get("willing") is True,"protected creature must be eligible and willing")
+    e=plan["effect"]
+    require(e["op"]=="defense" or any(eligible(e["channel"],kind) for kind in kinds),"reaction cannot protect against this damage type")
+    boolean(spec["vitality"])
+    consume_turn(db,who,True)
+    payment=pay(db,who,caster,plan["cost"],spec["vitality"],spec.get("reservoirs",[]))
+    spi=spi_term(e,plan["stat"]["SPI"])
+    power=max(0,rolls.dice("Reaction magnitude",e["count"],e["sides"],e["flat"]+spi) if e["count"] else e["flat"]+spi)
+    caster["rest_until"]=None
+    if who!=defender: save(db,who,caster)
+    out={"spell":ref,"caster":who,"payment":payment}
+    if e["op"]=="defense": out["defense"]=power
+    else: out["pool"]={"group":e["channel"],"pool":power}
+    return out
+
+
 def reservoir_draws(actor,choices,cost):
     draws={}
     for line in choices:
@@ -289,7 +349,7 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
 
 def cast(db,a,rolls):
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -297,6 +357,7 @@ def cast(db,a,rolls):
     ref=a["spell"]
     entry=c.record(db,ref,{"spell"})
     plan=spell_plan(db,a,caster,ref,entry)
+    require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     e=plan["effect"]
     condition=None
     if e["op"]=="release":
@@ -332,27 +393,42 @@ def cast(db,a,rolls):
     payment=pay(db,ident,caster,price if succeeds or plan.get("failure_mp")=="quoted" else 0,a["vitality"],reservoirs)
 
 
+    guard=None
+    if "target_reaction" in a:
+        require(e["op"]=="damage" and target!=ident and succeeds,"no incoming spell damage to react to")
+        triggers={"spell_damage","damage"}|({"physical_attack"} if plan["resolve"]=="physical" else set())
+        guard=reaction_spell(db,a["target_reaction"],target,other,triggers,{e["channel"]},rolls,ident)
     crit=False
     if succeeds and plan["resolve"]!="automatic":
         view=c.derived(db,other)
         physical=plan["resolve"]=="physical"
         channel="defense" if physical else "resistance"
-        dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)
+        dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)+(guard or {}).get("defense",0)
         roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"]),dc,"attack")
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
+    if guard: result["reaction"]=guard
     if backlash and not test["met_dc"]:
         from .overload import harm
         result["backlash"] = harm(db, ident, caster, rolls.dice("Failed control", 1, 4), rolls)
     if succeeds and other.get("life")!="dead":
-        raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+(plan["stat"]["SPI"] if e["spi"] else 0))) if e["count"] else max(0,e["flat"]+(plan["stat"]["SPI"] if e["spi"] else 0))
+        from .spells import spi_term
+        spi=spi_term(e,plan["stat"]["SPI"])
+        raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+spi)) if e["count"] else max(0,e["flat"]+spi)
         if e["op"]=="damage":
             terms=dict(a["harm"],penetration=a["harm"]["penetration"]+plan["penetration"])  # Spell penetration adds once.
-            result["damage"]=damage(db,target,other,raw,e["channel"],terms,rolls)
+            pools=[guard["pool"]] if guard and "pool" in guard else []
+            result["damage"]=damage(db,target,other,raw,e["channel"],terms,rolls,pools=pools)
+            if pools: guard["absorbed"]=pools[0].get("absorbed",0)
         elif e["op"]=="release": adj.remove_condition(db,condition);result["released"]=True
         elif e["op"] in ("heal","mend"):
             old=other["resources"]["hp"]
             if e["op"]=="mend":
+                if "injury_id" in a:
+                    # Greater restoration repairs one identified structural injury; catastrophic injury stays (D02).
+                    require(e["channel"]=="structural" and any(i["id"]==a["injury_id"] and i["type"]=="structural" for i in other.get("injuries",[])),"ineligible injury for this restoration")
+                    other["injuries"]=[i for i in other["injuries"] if i["id"]!=a["injury_id"]]
+                    result["repaired"]=a["injury_id"]
                 other["injuries"]=[i for i in other.get("injuries",[]) if i["type"] not in ("acute","hemorrhage")]
                 other["wounds"]=[i["type"] for i in other["injuries"]]
                 if other.get("life")=="dying": set_life(db,target,other,"stable")
@@ -362,6 +438,9 @@ def cast(db,a,rolls):
                 cancel_deadline(db,target);other["life"]="alive"
             result["healed"]=other["resources"]["hp"]-old
         elif e["seconds"] and (not entry["concentration"] or caster["resources"]["hp"]>0):
+            if e["op"]=="absorb":  # an absorption pool cannot stack: a recast replaces the remaining pool
+                for old in db.execute("select id from effect where target=? and spell=? and channel like 'absorb:%'",(target,ref["id"])).fetchall():
+                    stop_effect(db,old[0])
             key=uuid.uuid4().hex
             due=k.state(db)["seconds"]+e["seconds"]
             channel=e["op"] if e["op"] in ("defense","resistance") else e["op"]+":"+e["channel"]
@@ -456,9 +535,9 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell"))
     elif op=="trauma":
-        fields(a,common+("harm","category"),("count","sides","flat","components"))
+        fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell"))
         require(a["category"] in ("traumatic","catastrophic environment"),"exceptional justification required")
     else:
         fields(a,common+("defenseless","feasible","unprotected","uncertainty","outcome"),("test",))
@@ -485,7 +564,13 @@ def physical(db,a,rolls,consume=True):
     else:
         terms=a["harm"]
         harm_terms(terms)
+        guard=None
         if op=="trauma":
+            if "reaction_spell" in a:  # declared before the event's RNG (D07)
+                parts=a.get("components",[])
+                require(isinstance(parts,list) and all(isinstance(p,dict) for p in parts),"invalid components")
+                kinds={label(p.get("type")) for p in parts} or set(PHYSICAL)
+                guard=reaction_spell(db,a["reaction_spell"],target,other,{"damage"},kinds,rolls,ident)
             if "components" in a:
                 require(not any(key in a for key in ("count","sides","flat")),"choose one damage definition")
                 raw=[]
@@ -546,7 +631,13 @@ def physical(db,a,rolls,consume=True):
             armor_mod,armor_dis=eq.impaired_check(db,actor,{"skill":skill,"strenuous":True})
             dis=dis or armor_dis
             if "heavy" in weapon["properties"] and c.derived(db,actor)["effective"]["STR"]<2: dis=True
-            if defense:
+            require((defense=="spell")==("reaction_spell" in a),"declare the reaction spell with its reaction")
+            if defense=="spell":
+                require(category!="unaware","an unaware defender cannot react")
+                triggers={"physical_attack","damage"}|({"ranged_weapon_attack"} if ranged else set())
+                guard=reaction_spell(db,a["reaction_spell"],target,other,triggers,{weapon["damage_type"]},rolls,ident)
+                dc+=guard.get("defense",0)
+            elif defense:
                 require(defense in ("dodge","parry","shield_block") and (defense!="parry" or not ranged),"invalid defense reaction")
                 living(other,True);consume_turn(db,target,True)
                 reaction_cost=2
@@ -581,13 +672,17 @@ def physical(db,a,rolls,consume=True):
             save(db,ident,actor)
             if not hit["hit"]:
                 save(db,target,other)
-                return {"hit":False}
+                return {"hit":False,**({"reaction":guard} if guard else {})}
             damage_bonus=0 if ranged else bonus
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"]),dice["sides"],damage_bonus+intrinsic)
-        harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called")
+        pools=[guard["pool"]] if guard and "pool" in guard else []
+        harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools)
         out={"damage":harm,"hit":True}
+        if guard:
+            if pools: guard["absorbed"]=pools[0].get("absorbed",0)
+            out["reaction"]=guard
     save(db,target,other)
     return out
 
