@@ -168,3 +168,13 @@ Once the ancestry branch is integrated, the combined fixture must cover:
 - Restore and exact retry of a creation, and of a check that uses a mixed claim.
 
 Each branch is also verified separately in a detached worktree before the merge.
+
+## v2 · state amendment at the M8.1 perk-tranche baseline (2026-12-20)
+
+Records the approved promotion of the original perk tranche (DECISIONS.md, "M8.1 — original perk tranche acceptance", e8900c7). Runtime `994719b`, fingerprint `8c492e2c…`, 43 members; build `6.0-master-M8.1` and schema 8 unchanged.
+
+- **Effect facets.** A perk program may now carry `effects`, keyed only by the registry `catalogue_map.PERK_EFFECTS`. `characters.perk_effects(db, actor)` resolves them from pinned catalogue rows through `perk_program`; a changed row fails closed. Each key is read once, at its native call site (attacks, maneuvers, escapes, armor surcharge, rest, vitality payment, stabilization, solo travel, mundane crafting). `perk_status` counts effects as live facets.
+- **Purchase, refusal, respec.** Unchanged: `buy_perk` and the save validator refuse any perk that is not complete, and any whose prerequisite is missing; natural minima, aptitude and one-point cost come from the row. Six complete perks stay locked behind pending prerequisites. Respec refunds and removes the effect with the perk.
+- **Journey `perk_pace`.** A solo traveller's perk pace is pinned in the journey's `terms` at departure and validated by `atlas.pinned_pace` against reviewed values. Absent on older journeys. A declared party keeps group pace.
+- **Accepted interpretations, scoped to these perks only:** stationary marksman bonus only in battle; routine native stabilization as qualified treatment; effective STR for armor requirements; Armor Breaker reduces worn armor DR only; extra shove displacement is DM-resolved if space permits; solo travel pace pins with party pace unchanged.
+- **Readers.** Prior readers fail closed on saves holding newly executable perks. Reverse compatibility is not promised.

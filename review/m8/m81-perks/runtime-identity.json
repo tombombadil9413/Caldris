@@ -1,0 +1,15 @@
+{
+ "production_merge": "29bb50242bef1f0c5ea4e7d177169b27a347e43f",
+ "parents": "5342925332722479722ad60ebf132a8331894979 4ac5c94c88fdd37375585413b34cac5c9ea9336d",
+ "approved_runtime": "994719b83b742da7a1abe5115149764068b21990",
+ "reviewed_delivery": "4ac5c94c88fdd37375585413b34cac5c9ea9336d",
+ "build": "6.0-master-M8.1",
+ "schema": 8,
+ "runtime": {"version": 1, "sha256": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62", "members": 43},
+ "runtime_match": true,
+ "files_differing_from_delivery": ["DECISIONS.md", "spec/NEXT_CLAUDE_M82_LIMITED_USE.md"],
+ "prior_reader": {
+  "production save 958c73ed (runtime 5088dbd7, made on 84e72b7)": "verified_restore, validate, one turn on 29bb502: OK",
+  "save made on 29bb502 holding perk.vit.long_haul mid-journey (perk_pace pinned), fc026883": "re-export fingerprint 8c492e2c; verified_restore, validate, one turn: OK"
+ }
+}
