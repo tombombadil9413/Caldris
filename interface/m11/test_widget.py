@@ -67,6 +67,28 @@ class Widget(unittest.IsolatedAsyncioTestCase):
                             await expect(frame.get_by_text("fixture.spell", exact=True)).to_be_visible()
                             await frame.get_by_text("Full engine text", exact=True).click()
                             await expect(frame.locator("details pre")).to_contain_text("mastery")
+                            await frame.get_by_role("button", name="Map", exact=True).click()
+                            await expect(frame.get_by_role("img")).to_be_visible()
+                            self.assertTrue(await frame.get_by_role("img").evaluate(
+                                "img => img.decode().then(() => img.naturalWidth > 0)"))
+                            if output:
+                                await page.screenshot(path=Path(output)/f"map-{width}.png", clip=dict(x=0, y=0, width=width, height=800))
+                            await frame.get_by_role("button", name="Outskirts").click()
+                            await expect(frame.get_by_text("No surveyed positions in this area.")).to_be_visible()
+                            await expect(frame.get_by_text("Place: Test b", exact=True)).to_be_visible()
+                            await frame.get_by_role("button", name="Journal").press("Enter")
+                            await expect(frame.get_by_text("Journal observation 22", exact=True)).to_be_visible()
+                            await frame.get_by_role("button", name="Older").press("Enter")
+                            await expect(frame.get_by_role("heading", name="Journal")).to_be_focused()
+                            await expect(frame.get_by_text("Journal observation 12", exact=True)).to_be_visible()
+                            await frame.get_by_role("button", name="Relationships").click()
+                            await expect(frame.locator("article")).to_have_count(20)
+                            await frame.get_by_role("button", name="Older").click()
+                            await expect(frame.locator("article")).to_have_count(2)
+                            await expect(frame.get_by_role("button", name="Older")).to_have_count(0)
+                            await frame.get_by_role("button", name="Newest").click()
+                            await expect(frame.locator("article")).to_have_count(20)
+                            self.assertLessEqual(await frame.locator("body").evaluate("b=>b.scrollWidth"), width)
                         finally:
                             await page.close()
             finally:

@@ -13,6 +13,7 @@ main{padding:18px clamp(16px,4vw,34px) 25px}h1{font-size:clamp(29px,5vw,40px);ma
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}.pool,article{border:1px solid var(--line);padding:12px;border-radius:6px}
 .pool strong{display:block;font:22px Georgia,serif}.pool span{font-size:13px}progress{width:100%;height:6px;accent-color:var(--pine)}
 article{margin:.6em 0;overflow-wrap:anywhere}details{margin-top:16px;color:var(--muted)}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.controls button{border-color:var(--line)}.map{display:block;width:100%;max-width:920px;height:auto;border:1px solid var(--line);border-radius:6px}
 #status{margin:0;padding:0 clamp(16px,4vw,34px) 12px}#status:empty{display:none}@media(max-width:420px){.grid{gap:5px}.pool{padding:8px}nav button{font-size:14px;padding:8px}header{padding:12px 16px}}
 </style></head><body>
 <header><strong>Caldris</strong><small>Synthetic playtest</small></header>
@@ -20,7 +21,7 @@ article{margin:.6em 0;overflow-wrap:anywhere}details{margin-top:16px;color:var(-
 <p role="status" id="status"></p><button id="retry" hidden>Retry the same move</button>
 <script>
 "use strict";
-const panels={sheet:"Character",inventory:"Inventory",spellbook:"Spellbook",journal:"Journal",relationships:"Relationships",finances:"Finances"};
+const panels={sheet:"Character",inventory:"Inventory",spellbook:"Spellbook",map:"Map",journal:"Journal",relationships:"Relationships",finances:"Finances"};
 const panel=document.querySelector("main"), statusLine=document.querySelector("#status"), retry=document.querySelector("#retry");
 const pending=new Map(); let seq=0, origin="*", ticket=null, busy=false, intent=null;
 function el(parent,tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;parent.append(node);return node}
@@ -48,6 +49,7 @@ async function call(name,args){
   try{
     const result=await rpc("tools/call",{name,arguments:args});
     render(result);
+    if(args.panel || name==="caldris_move")panel.querySelector("h1")?.focus();
     intent=null;retry.hidden=true;
   }catch(error){
     statusLine.textContent=name==="caldris_move"?"Delivery uncertain. Retry the same move to retrieve its receipt.":error.message;
@@ -72,7 +74,7 @@ function render(result){
   }
   ticket=result._meta?.inventoryTicket;panel.replaceChildren();
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.view===v.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  const d=v.data;el(panel,"h1",v.view==="sheet"?d.profile.name:panels[v.view]);
+  const d=v.data;el(panel,"h1",v.view==="sheet"?d.profile.name:panels[v.view]).tabIndex=-1;
   statusLine.textContent=v.notice || "";
   if(v.view==="sheet"){
     el(panel,"p","Level "+d.level+" · "+d.aptitude+" · "+d.xp+" XP");
@@ -98,9 +100,42 @@ function render(result){
       const row=el(panel,"article");el(row,"strong",s.entry.id);el(row,"p",s.mastery+" · INT requirement "+s.int_gate);
     }
     if(!d.spells.length)el(panel,"p","No learned spells.");
+  }else if(v.view==="map"){
+    const controls=el(panel,"div");controls.className="controls";
+    for(const [area,label] of [["survey","Survey map"],["outskirts","Outskirts"]]){
+      const b=el(controls,"button",label);b.setAttribute("aria-pressed",String(d.area===area));
+      b.onclick=()=>call("caldris_view",{panel:"map",area});
+    }
+    if(d.svg){
+      const img=el(panel,"img");img.className="map";img.alt="Surveyed geography. Known places are listed below.";
+      img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(d.svg);
+    }else{el(panel,"p","No surveyed positions in this area.")}
+    el(panel,"pre",v.text);
+    return;
+  }else if(v.view==="journal" || v.view==="relationships"){
+    if(v.view==="journal"){
+      for(const entry of d.entries){
+        const row=el(panel,"article");
+        el(row,"strong","At "+entry.at+"s");el(row,"p",entry.observed);
+        if(entry.known_due!=null)el(row,"p","Known deadline "+entry.known_due+"s");
+      }
+      if(!d.entries.length)el(panel,"p","No journal entries on this page.");
+    }else{
+      for(const entry of d.observations){
+        const row=el(panel,"article");el(row,"strong",entry.display);el(row,"p",entry.observed);
+      }
+      if(!d.observations.length)el(panel,"p","No recorded observations on this page.");
+    }
+    const controls=el(panel,"div");controls.className="controls";
+    const first=el(controls,"button","Newest");
+    first.onclick=()=>call("caldris_view",{panel:v.view});
+    if(d.next!=null){
+      const key=v.view==="journal"?"before":"offset";
+      el(controls,"button","Older").onclick=()=>call("caldris_view",{panel:v.view,[key]:d.next});
+    }
   }else if(v.view==="finances"){
     el(panel,"p",d.spendable_copper+" copper available");el(panel,"p","Payable "+d.payable_copper+" · Receivable "+d.receivable_copper);
-  }else if(v.view==="relationships" && !d.observations.length){el(panel,"p","No recorded observations.")}
+  }
   else{el(panel,"pre",v.text)}
   const details=el(panel,"details");el(details,"summary","Full engine text");el(details,"pre",v.text);
 }

@@ -62,5 +62,52 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(new.structuredContent["revision"], first["revision"])
 
 
+    async def test_map_and_pagination_preserve_disclosure(self):
+        async with local_server() as (read, write), ClientSession(read, write) as client:
+            await client.initialize()
+
+            async def view(panel, **args):
+                result = await client.call_tool("caldris_view", dict(panel=panel, **args))
+                self.assertFalse(result.isError)
+                payload = result.model_dump_json()
+                for secret in ("Undiscovered test vault", "hidden-motive", "hidden-secret", "hidden-truth",
+                               "hidden-revelation", "private-fact", "Private journal sentinel",
+                               "Private relationship sentinel", "Private NPC observation sentinel",
+                               "undiscovered-vault"):
+                    self.assertNotIn(secret, payload)
+                self.assertEqual(result.content[0].text, result.structuredContent["text"])
+                self.assertIsNone(result.structuredContent["inventoryTicket"])
+                return result.structuredContent
+
+            survey = await view("map")
+            revision = survey["revision"]
+            self.assertIn("Test a", survey["data"]["svg"])
+            self.assertNotIn("Test b", survey["data"]["svg"])
+            self.assertEqual(survey["data"]["known"]["routes"], [])
+            outskirts = await view("map", area="outskirts")
+            self.assertIsNone(outskirts["data"]["svg"])
+            self.assertEqual(outskirts["text"], "Place: Test b")
+            self.assertEqual(outskirts["data"]["known"]["places"], [dict(name="Test b", position_shown=False)])
+
+            for panel, rows, parameter, sizes in (("journal", "entries", "before", [10, 10, 2]),
+                                                 ("relationships", "observations", "offset", [20, 2])):
+                observations = []
+                cursor = 0
+                for size in sizes:
+                    page = await view(panel, **{parameter: cursor})
+                    self.assertEqual(page["revision"], revision)
+                    data = page["data"]
+                    self.assertEqual(len(data[rows]), size)
+                    observations.extend(row["observed"] for row in data[rows])
+                    cursor = data["next"]
+                self.assertIsNone(cursor)
+                self.assertEqual(len(set(observations)), 22)
+                self.assertEqual(set(observations), {f"{panel.rstrip('s').capitalize()} observation {i:02}"
+                                                     for i in range(1, 23)})
+            for invalid in (dict(panel="map", area="undisclosed"), dict(panel="journal", before=-1),
+                            dict(panel="sheet", offset=1), dict(panel="relationships", offset=True)):
+                self.assertTrue((await client.call_tool("caldris_view", invalid)).isError)
+
+
 if __name__ == "__main__":
     unittest.main()
