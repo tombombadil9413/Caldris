@@ -9,7 +9,10 @@ from .resolution import CURRENTS, fields, integer, require, label, boolean
 
 KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
-TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage")
+# Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
+# declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
+CONDITIONS=("dread","pain","blur","double","afterimage")
+TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage","sight_attack")
 TARGETS=("self","self_or_willing")
 RIDERS=("slow","push","pull")
 
@@ -47,11 +50,12 @@ def validate_effect(e,reaction=False):
     integer(e["seconds"],0)
     require(e["spi"] is True or e["spi"] is False or e["spi"]=="half","invalid SPI scaling")
     label(e["channel"])
+    if e["op"]=="condition": require(e["channel"] in CONDITIONS and (e["channel"]=="afterimage")==reaction,"unknown condition channel")
     if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
     if e["op"] in ("damage","heal","mend","cosmetic","release"):
         require(e["seconds"]==0,"instantaneous operation has duration")
     elif reaction:
-        require(e["op"] in ("defense","absorb") and e["seconds"]==0,"reaction protects only its triggering event")
+        require((e["op"] in ("defense","absorb") or (e["op"],e["channel"])==("condition","afterimage")) and e["seconds"]==0,"reaction protects only its triggering event")
     else:
         require(e["seconds"]>0,"persistent operation requires duration")
 

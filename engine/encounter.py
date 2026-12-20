@@ -294,6 +294,32 @@ def spell_plan(db,a,caster,ref,entry):
     return mode
 
 
+def afflictions(db,ident):
+    """The attacker's own dread (disadvantage on its next attack roll, then expended) and pain (attack penalty)."""
+    dread=db.execute("select id from effect where target=? and channel='condition:dread' order by id limit 1",(ident,)).fetchone()
+    if dread: stop_effect(db,dread[0])
+    return protection(db,ident,"condition:pain"),bool(dread)
+
+
+def sight_guard(db,target,actor):
+    """A declared sight-dependent attack against a blurred or duplicated creature has disadvantage. Blur covers its
+    first N such attacks each round; otherwise one duplicate is spent. They never stack on the same attack."""
+    rnd=k.state(db)["seconds"]//6
+    used=actor.get("sight_guard",{})
+    live={r["id"]:r["power"] for r in db.execute("select id,power from effect where target=? and channel='condition:blur' order by id",(target,))}
+    used={key:v for key,v in used.items() if key in live and v[0]==rnd}
+    hit=next((key for key,n in live.items() if used.get(key,[rnd,0])[1]<n),None)
+    if hit: used[hit]=[rnd,used.get(hit,[rnd,0])[1]+1]
+    if used: actor["sight_guard"]=used
+    else: actor.pop("sight_guard",None)
+    if hit: return True
+    double=db.execute("select id,power from effect where target=? and channel='condition:double' order by id limit 1",(target,)).fetchone()
+    if not double: return False
+    if double["power"]<=1: stop_effect(db,double["id"])
+    else: db.execute("update effect set power=power-1 where id=?",(double["id"],))
+    return True
+
+
 def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     """A protective spell cast as a declared reaction to one incoming event, before that event's RNG (D07).
     It protects only that event; nothing persists, so nothing can be replayed or carried into a later attack."""
@@ -310,7 +336,7 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     if who!=defender:
         require(plan.get("targets")=="self_or_willing" and spec.get("willing") is True,"protected creature must be eligible and willing")
     e=plan["effect"]
-    require(e["op"]=="defense" or any(eligible(e["channel"],kind) for kind in kinds),"reaction cannot protect against this damage type")
+    require(e["op"]!="absorb" or any(eligible(e["channel"],kind) for kind in kinds),"reaction cannot protect against this damage type")
     boolean(spec["vitality"])
     consume_turn(db,who,True)
     payment=pay(db,who,caster,plan["cost"],spec["vitality"],spec.get("reservoirs",[]))
@@ -320,6 +346,7 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     if who!=defender: save(db,who,caster)
     out={"spell":ref,"caster":who,"payment":payment}
     if e["op"]=="defense": out["defense"]=power
+    elif e["op"]=="condition": out["disadvantage"]=True
     else: out["pool"]={"group":e["channel"],"pool":power}
     return out
 
@@ -354,7 +381,7 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
 
 def cast(db,a,rolls):
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -405,7 +432,7 @@ def cast(db,a,rolls):
     guard=None
     if "target_reaction" in a:
         require(e["op"]=="damage" and target!=ident and succeeds,"no incoming spell damage to react to")
-        triggers={"spell_damage","damage"}|({"physical_attack"} if plan["resolve"]=="physical" else set())
+        triggers={"spell_damage","damage"}|({"physical_attack"} if plan["resolve"]=="physical" else set())|({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"]!="automatic" else set())
         guard=reaction_spell(db,a["target_reaction"],target,other,triggers,{e["channel"]},rolls,ident)
     crit=False
     if succeeds and plan["resolve"]!="automatic":
@@ -413,7 +440,10 @@ def cast(db,a,rolls):
         physical=plan["resolve"]=="physical"
         channel="defense" if physical else "resistance"
         dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)+(guard or {}).get("defense",0)
-        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"]),dc,"attack")
+        pain,dreaded=afflictions(db,ident)
+        dis=dreaded or bool((guard or {}).get("disadvantage"))
+        if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,target,other)
+        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
     if guard: result["reaction"]=guard
@@ -556,7 +586,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell"))
         require(a["category"] in ("traumatic","catastrophic environment"),"exceptional justification required")
@@ -655,9 +685,10 @@ def physical(db,a,rolls,consume=True):
             require((defense=="spell")==("reaction_spell" in a),"declare the reaction spell with its reaction")
             if defense=="spell":
                 require(category!="unaware","an unaware defender cannot react")
-                triggers={"physical_attack","damage"}|({"ranged_weapon_attack"} if ranged else set())
+                triggers={"physical_attack","damage"}|({"ranged_weapon_attack"} if ranged else set())|({"sight_attack"} if a.get("sight_dependent") is True else set())
                 guard=reaction_spell(db,a["reaction_spell"],target,other,triggers,{weapon["damage_type"]},rolls,ident)
                 dc+=guard.get("defense",0)
+                dis=dis or bool(guard.get("disadvantage"))
             elif defense:
                 require(defense in ("dodge","parry","shield_block") and (defense!="parry" or not ranged),"invalid defense reaction")
                 living(other,True);consume_turn(db,target,True)
@@ -681,7 +712,10 @@ def physical(db,a,rolls,consume=True):
             require(actor["resources"]["sp"]>=cost,"insufficient stamina")
             actor["rest_until"]=None
             actor["resources"]["sp"]-=cost
-            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod
+            pain,dreaded=afflictions(db,ident)
+            dis=dis or dreaded
+            if boolean(a.get("sight_dependent",False)) and not (guard or {}).get("disadvantage"): dis=sight_guard(db,target,other) or dis
+            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain
             dice=weapon["damage"]; channel=weapon["damage_type"]
             hit=rolls.check("Standard attack",stat,bonus,rank(actor,skill),mod-2*(maneuver=="heavy"),dc+5*(maneuver=="called"),"attack",adv,dis)
             if a["weapon"] is not None and "versatile" in weapon["properties"] and eq.where(equipped)=="both":

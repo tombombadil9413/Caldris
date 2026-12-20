@@ -380,6 +380,10 @@ def primary_armor(db,actor):
     return {},0
 
 
+def physically_demanding(action):
+    return bool(action.get("strenuous",False)) or action["skill"] in ("Stealth","Swimming","Athletics","Acrobatics")
+
+
 def movement(db,actor,base):
     view=c.derived(db,actor)
     armor,_=primary_armor(db,actor)
@@ -443,7 +447,7 @@ def impaired_check(db,actor,action):
     view=c.derived(db,actor)
     rank=c.skill_rank(actor["skills"].get("Armor Handling",{"allocated":0,"earned_units":0}))
     skill=action["skill"]
-    demanding=action.get("strenuous",False) or skill in ("Stealth","Swimming","Athletics","Acrobatics")
+    demanding=physically_demanding(action)
     weight=armor.get("dr",0)
     stealth=skill in ("Stealth","Swimming")
     dis=bool(armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] and demanding or weight>=5 and stealth)

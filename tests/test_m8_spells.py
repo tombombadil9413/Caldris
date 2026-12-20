@@ -578,5 +578,91 @@ class CheckModifiers(M3):
         self.assertEqual(self.op(dict(op="move", actor="ws", meters=13, public=True))["moved_m"], 13)
 
 
+class AttackConditions(M3):
+    """S4: dread and pain on the attacker; blur, mirror double and afterimage against sight-dependent attacks."""
+    learn = Protection.learn
+    master = Protection.master
+    swing = Protection.swing
+    guard = Protection.guard
+
+    def afflict(self, spell, target, faces, distance=15):
+        req = cm.SPELLS[spell["id"]]["program"]["requirements"]
+        return self.op(dict(op="cast", actor="um", target=target, spell=spell, distance_m=distance, requirements=req,
+                            vitality=False, public=True), faces)
+
+    def selfcast(self, who, spell):
+        req = cm.SPELLS[spell["id"]]["program"]["requirements"]
+        return self.op(dict(op="cast", actor=who, target=who, spell=spell, distance_m=0, requirements=req,
+                            vitality=False, public=True))["effect_id"]
+
+    def test_dread_disadvantage_on_next_attack_only(self):
+        dread = ref("umbra.dread")
+        self.learn("um", [dread])
+        self.make("foe")
+        self.make("victim")
+        pd = c.derived(self.db, c.load(self.db, "victim"))["physical_defense"]
+        self.assertFalse(self.afflict(dread, "foe", [2])["applied"])               # resisted: no condition
+        self.assertTrue(self.afflict(dread, "foe", [19])["applied"])               # against magical resistance
+        self.assertFalse(self.swing("foe", "victim", [pd + 5, 2])["hit"])          # two dice, lower taken
+        self.assertTrue(self.swing("foe", "victim", [pd + 5, 1])["hit"])           # expended: one die
+        self.afflict(dread, "foe", [19])
+        self.op(dict(op="rest", actor="victim", seconds=6, safe=True))
+        self.assertTrue(self.swing("foe", "victim", [pd + 5, 1])["hit"])           # expired after one round
+
+    def test_phantom_pain_penalises_attacks_and_demanding_checks(self):
+        pain = ref("umbra.phantom_pain")
+        self.learn("um", [pain])
+        self.make("foe")
+        self.make("victim")
+        pd = c.derived(self.db, c.load(self.db, "victim"))["physical_defense"]
+        fx = self.afflict(pain, "foe", [19])["effect_id"]
+        from engine import encounter as e
+        self.assertIn(fx, e.maintained(self.db, "um"))
+        self.assertFalse(self.swing("foe", "victim", [pd + 1])["hit"])             # -2 to the attack roll
+        self.assertTrue(self.swing("foe", "victim", [pd + 2, 1])["hit"])
+        check = lambda skill: CheckModifiers.check(self, "foe", skill, [], [10], attribute="STR")["total"]
+        self.assertEqual((check("Athletics"), check("Lore")), (8, 10))             # only physically demanding checks
+        self.op(dict(op="rest", actor="um", seconds=28800, safe=True, release_concentration=True))
+        self.assertEqual(check("Athletics"), 10)                                   # concentration ended the effect
+
+    def test_blur_first_sight_attack_each_round(self):
+        blur = ref("umbra.blur")
+        self.learn("bl", [blur])
+        self.make("foe")
+        with self.assertRaisesRegex(ValueError, "only its caster"):
+            self.op(dict(op="cast", actor="bl", target="foe", spell=blur, distance_m=0, vitality=False, public=True,
+                         requirements=cm.SPELLS["umbra.blur"]["program"]["requirements"]))
+        self.selfcast("bl", blur)
+        pd = c.derived(self.db, c.load(self.db, "bl"))["physical_defense"]
+        self.assertFalse(self.swing("foe", "bl", [pd + 5, 2], sight_dependent=True)["hit"])
+        self.assertTrue(self.swing("foe", "bl", [pd + 5, 1], sight_dependent=True)["hit"])   # first only, this round
+        self.assertTrue(self.swing("foe", "bl", [pd + 5, 1])["hit"])                           # not sight-dependent
+        self.op(dict(op="rest", actor="foe", seconds=6, safe=True))
+        self.assertFalse(self.swing("foe", "bl", [pd + 5, 2], sight_dependent=True)["hit"])  # next round again
+
+    def test_mirror_double_spent_after_blur(self):
+        blur, double = ref("umbra.blur"), ref("umbra.mirror_double")
+        self.learn("md", [blur, double])
+        self.make("foe")
+        self.master("md", double, 6)
+        fx = self.selfcast("md", double)
+        self.assertEqual(self.db.execute("SELECT power FROM effect WHERE id=?", (fx,)).fetchone()[0], 2)  # mastered
+        pd = c.derived(self.db, c.load(self.db, "md"))["physical_defense"]
+        for _ in range(2):
+            self.assertFalse(self.swing("foe", "md", [pd + 5, 2], sight_dependent=True)["hit"])
+        self.assertIsNone(self.db.execute("SELECT 1 FROM effect WHERE id=?", (fx,)).fetchone())         # vanished
+        self.assertTrue(self.swing("foe", "md", [pd + 5, 1], sight_dependent=True)["hit"])
+
+    def test_afterimage_reaction_only_against_sight_attacks(self):
+        after = ref("umbra.afterimage")
+        self.learn("af", [after])
+        self.make("foe")
+        pd = c.derived(self.db, c.load(self.db, "af"))["physical_defense"]
+        with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+            self.swing("foe", "af", [pd + 5], reaction="spell", reaction_spell=self.guard(after, "af"))
+        out = self.swing("foe", "af", [pd + 5, 2], reaction="spell", reaction_spell=self.guard(after, "af"), sight_dependent=True)
+        self.assertEqual((out["hit"], out["reaction"]["disadvantage"]), (False, True))
+
+
 if __name__ == "__main__":
     unittest.main()

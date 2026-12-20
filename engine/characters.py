@@ -275,6 +275,10 @@ def check_terms(db, action, dm=False):
     if action["skill"] == "Concentration" and derived(db, actor)["arcane_status"] != "stable":
         armor_bonus -= 2
     spell_bonus, advantage = spell_modifiers(db, action, context)
+    from .equipment import physically_demanding
+    from .encounter import protection
+    if physically_demanding(action):
+        spell_bonus -= protection(db, action["actor"], "condition:pain")
     return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 

@@ -250,6 +250,48 @@ SPELLS.update({
 })
 
 
+# Batch S4 · attack-side conditions (VI attacks, D01 advantage/disadvantage, D05 concentration, D07 reactions).
+# "hostile" resolution is read as an INT spell attack against magical resistance (proposed ruling R-M8-05; the
+# authored Rebuke states that reading explicitly). Sight dependence is the attack's declared property.
+S4 = ("VI", "D01", "D05", "D07", "R-M8-05")
+
+
+def _cond(channel, flat=0, seconds=60):
+    return _eff("condition", flat=flat, seconds=seconds, channel=channel)
+
+
+SPELLS.update({
+    "umbra.dread": dict(
+        digest="d9ea3c3e3329b8f9f4c85cb5e7ec3063d3e06aac6398b15cad0ba61d8f07e94c", family="S4.attack-condition", rules=S4,
+        covers="15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m",
+        blocked={"mastered next intimidation-resistance disadvantage": "R-M8-05"},
+        program=dict(resolve="magical", range_m=15, requirements=["mental", "target aware and not fear-immune", "authored target and limitations satisfied"],
+                     effect=_cond("dread", seconds=6), stages={"refined": {"range_m": 30}})),
+    "umbra.phantom_pain": dict(
+        digest="f1ea90b79cff8f32ed674a00bfaf6bd05dac6d426ee6c144340000e4b9b067f2", family="S4.attack-condition", rules=S4,
+        covers="concentration, 15 m, against magical resistance: -2 to the target's attack rolls and physically demanding checks for 1 min; refined 30 m; mastered -3",
+        blocked={},
+        program=dict(resolve="magical", range_m=15, requirements=["mental", "target can experience pain", "authored target and limitations satisfied"],
+                     effect=_cond("pain", 2), stages={"refined": {"range_m": 30}, "mastered": {"effect": _cond("pain", 3)}})),
+    "umbra.blur": dict(
+        digest="c6e61bd50428c178cfa5320e80b1c312d18b32f62acbb6e1d4defbe72df379e0", family="S4.sight-defense", rules=S4,
+        covers="concentration, self: the first declared sight-dependent attack against the target each round has disadvantage, 1 min; refined willing touched creature; mastered first two",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=MENTAL, targets="self", effect=_cond("blur", 1),
+                     stages={"refined": {"targets": "self_or_willing"}, "mastered": {"effect": _cond("blur", 2)}})),
+    "umbra.mirror_double": dict(
+        digest="a8e8dcbb54aa8ccaea11bde5edcb9537e38087fa3a0255f854687fc37df137c3", family="S4.sight-defense", rules=S4,
+        covers="concentration, self: the next declared sight-dependent attack against the caster has disadvantage, then the duplicate vanishes, 1 min; refined placement up to 5 m (no mechanical change); mastered withstands two; never stacks with Blur",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["mental", "somatic", "authored target and limitations satisfied"],
+                     targets="self", effect=_cond("double", 1), stages={"mastered": {"effect": _cond("double", 2)}})),
+    "umbra.afterimage": _reaction(
+        "1595462d379478fb5906f94576a81303f6c6b521c83c8610e79c6db73fe9a376",
+        "reaction, declared before the roll: disadvantage on one aware incoming sight-dependent attack; refined willing creature within 3 m; mastered within 10 m",
+        "sight_attack", _cond("afterimage", seconds=0), {"range_m": 3, "targets": "self_or_willing"}, {"range_m": 10}),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()
