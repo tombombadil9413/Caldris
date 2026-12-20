@@ -8,9 +8,10 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M7.1"
+BUILD="6.0-master-M7.2"
+M71_BUILD="6.0-master-M7.1"
 M70_BUILD="6.0-master-M7.0"
-FINGERPRINTED=(M70_BUILD,BUILD)
+FINGERPRINTED=(M70_BUILD,M71_BUILD,BUILD)
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.
@@ -83,7 +84,7 @@ def restore(src,destination,migrating=False):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(BUILD,8)),"incompatible version")
+            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(BUILD,8)),"incompatible version")
             require(all(not n.startswith(("/","\\")) and ".." not in n.split("/") and "\\" not in n for n in names),"invalid member path")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
             required={"DECISIONS.md","M3-REVIEW.md","state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/encounter.py","engine/spells.py","engine/catalogue_pins.py","engine/perk_review.py","engine/combat-schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}

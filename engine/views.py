@@ -64,7 +64,18 @@ def _routes(db, viewer, q):
 def _map(db, viewer, q):
     fields(q, ("layer", "items"))
     from .atlas import render
-    return dict(svg=render(db, identifier(q["layer"]), q["items"], viewer), known=_map_facts(db, viewer, q["items"]))
+    layer, items = identifier(q["layer"]), q["items"]
+    require(isinstance(items, list) and len(items) <= 500, "select at most 500 map items")
+    known = _map_facts(db, viewer, items)
+    try:
+        svg = render(db, layer, items, viewer)
+    except ValueError as exc:
+        # Nothing drawable is a valid player state (names without positions, or an unknown layer):
+        # the disclosed facts and their text still stand. Any other refusal is a real error.
+        if str(exc) != "no visible geometry":
+            raise
+        svg = None
+    return dict(svg=svg, known=known)
 
 
 def _map_facts(db, viewer, items):
