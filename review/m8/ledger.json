@@ -4747,6 +4747,7 @@
    "can pass through rat-sized openings.": "C-MOVE"
   },
   "tests": [
+   "test_m8_creatures.py::Creatures.test_creature_dm_operations_are_classified_as_dm_adjudication",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_rewards_are_a_bounded_once_only_ceiling"
   ]
