@@ -1,0 +1,520 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repeats": 3,
+  "seed_sha256": "1e50106222814023c15a7a88bf900ae1088e9bdab0c959216f7a01bfc7892f11",
+  "runtime": {
+    "version": 1,
+    "sha256": "a2ffd2fa8059a4a2f6c2847d629a83c842cfa7e1897d74440f132b529ec63454",
+    "members": 41
+  },
+  "measures": "cold CLI process per call, M7 runtime for both command patterns; local only",
+  "end_state": "(revision, seconds) and a digest of every table except session_info, dice and transaction_log",
+  "scenarios": {
+    "cold_resume": {
+      "m61": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "restore",
+          "dm-scope"
+        ],
+        "request_bytes": 106,
+        "response_bytes": 6507,
+        "median_ms": 337.9,
+        "p95_ms": 359.2,
+        "end_state": [
+          [
+            [
+              4,
+              0
+            ],
+            "f6dee8656d8d4bc9"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "verify-restore",
+          "look"
+        ],
+        "request_bytes": 172,
+        "response_bytes": 2213,
+        "median_ms": 361.6,
+        "p95_ms": 364.1,
+        "end_state": [
+          [
+            [
+              4,
+              0
+            ],
+            "f6dee8656d8d4bc9"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "skill_check": {
+      "m61": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 386,
+        "response_bytes": 1763,
+        "median_ms": 328.4,
+        "p95_ms": 329.2,
+        "end_state": [
+          [
+            [
+              5,
+              0
+            ],
+            "e4ed7e0e77a98b80"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 351,
+        "response_bytes": 2006,
+        "median_ms": 180.1,
+        "p95_ms": 345.3,
+        "end_state": [
+          [
+            [
+              5,
+              0
+            ],
+            "e4ed7e0e77a98b80"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "social_request": {
+      "m61": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "adjudicate",
+          "dm-scope"
+        ],
+        "request_bytes": 366,
+        "response_bytes": 1679,
+        "median_ms": 322.7,
+        "p95_ms": 325.8,
+        "end_state": [
+          [
+            [
+              5,
+              0
+            ],
+            "e4ed7e0e77a98b80"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 347,
+        "response_bytes": 1910,
+        "median_ms": 171.3,
+        "p95_ms": 236.7,
+        "end_state": [
+          [
+            [
+              5,
+              0
+            ],
+            "e4ed7e0e77a98b80"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "wait_minute": {
+      "m61": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 271,
+        "response_bytes": 1716,
+        "median_ms": 330.8,
+        "p95_ms": 357.4,
+        "end_state": [
+          [
+            [
+              5,
+              60
+            ],
+            "2f306df41ce4f4ed"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 236,
+        "response_bytes": 1948,
+        "median_ms": 164.5,
+        "p95_ms": 168.4,
+        "end_state": [
+          [
+            [
+              5,
+              60
+            ],
+            "2f306df41ce4f4ed"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "routine_day": {
+      "m61": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 274,
+        "response_bytes": 1722,
+        "median_ms": 332.4,
+        "p95_ms": 401.4,
+        "end_state": [
+          [
+            [
+              5,
+              86400
+            ],
+            "b5a23559585501ea"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 239,
+        "response_bytes": 1957,
+        "median_ms": 174.2,
+        "p95_ms": 432.7,
+        "end_state": [
+          [
+            [
+              5,
+              86400
+            ],
+            "b5a23559585501ea"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "routine_week": {
+      "m61": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 275,
+        "response_bytes": 1724,
+        "median_ms": 318.1,
+        "p95_ms": 411.2,
+        "end_state": [
+          [
+            [
+              5,
+              604800
+            ],
+            "8facbd4f732fe899"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "turn"
+        ],
+        "request_bytes": 240,
+        "response_bytes": 1960,
+        "median_ms": 191.7,
+        "p95_ms": 217.5,
+        "end_state": [
+          [
+            [
+              5,
+              604800
+            ],
+            "8facbd4f732fe899"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "lost_result_retry": {
+      "m61": {
+        "n": 3,
+        "calls": 3,
+        "commands": [
+          "transact",
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 751,
+        "response_bytes": 1903,
+        "median_ms": 524.5,
+        "p95_ms": 808.0,
+        "end_state": [
+          [
+            [
+              5,
+              0
+            ],
+            "e4ed7e0e77a98b80"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "turn",
+          "turn"
+        ],
+        "request_bytes": 706,
+        "response_bytes": 4001,
+        "median_ms": 311.6,
+        "p95_ms": 480.8,
+        "end_state": [
+          [
+            [
+              5,
+              0
+            ],
+            "e4ed7e0e77a98b80"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "stale_guard_recovery": {
+      "m61": {
+        "n": 3,
+        "calls": 4,
+        "commands": [
+          "transact",
+          "dm-scope",
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 771,
+        "response_bytes": 3427,
+        "median_ms": 626.2,
+        "p95_ms": 647.4,
+        "end_state": [
+          [
+            [
+              6,
+              1
+            ],
+            "b12ada39e1ec85a5"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 2,
+        "commands": [
+          "turn",
+          "turn"
+        ],
+        "request_bytes": 701,
+        "response_bytes": 4052,
+        "median_ms": 329.5,
+        "p95_ms": 566.0,
+        "end_state": [
+          [
+            [
+              6,
+              1
+            ],
+            "b12ada39e1ec85a5"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "stable_dialogue_check": {
+      "m61": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "dm-scope"
+        ],
+        "request_bytes": 101,
+        "response_bytes": 257,
+        "median_ms": 138.3,
+        "p95_ms": 152.0,
+        "end_state": [
+          [
+            [
+              4,
+              0
+            ],
+            "f6dee8656d8d4bc9"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "look"
+        ],
+        "request_bytes": 97,
+        "response_bytes": 437,
+        "median_ms": 148.8,
+        "p95_ms": 163.7,
+        "end_state": [
+          [
+            [
+              4,
+              0
+            ],
+            "f6dee8656d8d4bc9"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "session_resume_and_three_turns": {
+      "m61": {
+        "n": 3,
+        "calls": 8,
+        "commands": [
+          "restore",
+          "dm-scope",
+          "transact",
+          "dm-scope",
+          "transact",
+          "dm-scope",
+          "transact",
+          "dm-scope"
+        ],
+        "request_bytes": 1152,
+        "response_bytes": 11755,
+        "median_ms": 1357.8,
+        "p95_ms": 1403.8,
+        "end_state": [
+          [
+            [
+              7,
+              60
+            ],
+            "c10fd9fb0f7142e4"
+          ]
+        ]
+      },
+      "m7": {
+        "n": 3,
+        "calls": 5,
+        "commands": [
+          "verify-restore",
+          "look",
+          "turn",
+          "turn",
+          "turn"
+        ],
+        "request_bytes": 1113,
+        "response_bytes": 8155,
+        "median_ms": 893.0,
+        "p95_ms": 946.0,
+        "end_state": [
+          [
+            [
+              7,
+              60
+            ],
+            "c10fd9fb0f7142e4"
+          ]
+        ]
+      },
+      "same_revision_clock_and_dice_independent_state": true
+    },
+    "player_sheet_view": {
+      "m7": {
+        "n": 3,
+        "calls": 1,
+        "commands": [
+          "view"
+        ],
+        "request_bytes": 36,
+        "response_bytes": 1298,
+        "median_ms": 140.3,
+        "p95_ms": 143.4,
+        "end_state": [
+          [
+            [
+              4,
+              0
+            ],
+            "f6dee8656d8d4bc9"
+          ]
+        ]
+      }
+    }
+  },
+  "matched_draw_control": {
+    "skill_check": {
+      "identical_tables": true,
+      "identical_receipts": true,
+      "tables_compared": 69
+    },
+    "social_request": {
+      "identical_tables": true,
+      "identical_receipts": true,
+      "tables_compared": 69
+    },
+    "wait_minute": {
+      "identical_tables": true,
+      "identical_receipts": true,
+      "tables_compared": 69
+    },
+    "routine_day": {
+      "identical_tables": true,
+      "identical_receipts": true,
+      "tables_compared": 69
+    },
+    "routine_week": {
+      "identical_tables": true,
+      "identical_receipts": true,
+      "tables_compared": 69
+    }
+  }
+}

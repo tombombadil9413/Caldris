@@ -1,0 +1,128 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "import_ms": 1354.941646,
+    "sparse": {
+      "discoveries": 3,
+      "visible_page": 1,
+      "n": 150,
+      "median_ms": 0.033,
+      "p95_ms": 0.059,
+      "max_ms": 2.182,
+      "max_result_bytes": 163,
+      "sql_calls": 4,
+      "vm_steps": 98,
+      "mutations": 0
+    },
+    "traveled": {
+      "discoveries": 10001,
+      "visible_page": 1,
+      "n": 150,
+      "median_ms": 0.034,
+      "p95_ms": 0.058,
+      "max_ms": 0.145,
+      "max_result_bytes": 163,
+      "sql_calls": 4,
+      "vm_steps": 98,
+      "mutations": 0
+    },
+    "dense": {
+      "discoveries": 20000,
+      "visible_page": 25,
+      "n": 150,
+      "median_ms": 0.301,
+      "p95_ms": 1.756,
+      "max_ms": 2.449,
+      "max_result_bytes": 3587,
+      "sql_calls": 30,
+      "vm_steps": 1140,
+      "mutations": 0
+    },
+    "history_0": {
+      "unrelated": 0,
+      "pending": 10,
+      "agenda": {
+        "n": 150,
+        "median_ms": 0.045,
+        "p95_ms": 0.07,
+        "max_ms": 1.23,
+        "max_result_bytes": 1375,
+        "sql_calls": 7,
+        "vm_steps": 251,
+        "mutations": 0
+      },
+      "npc": {
+        "n": 150,
+        "median_ms": 0.111,
+        "p95_ms": 0.173,
+        "max_ms": 2.308,
+        "max_result_bytes": 1121,
+        "sql_calls": 16,
+        "vm_steps": 376,
+        "mutations": 0
+      },
+      "scene": {
+        "n": 150,
+        "median_ms": 0.441,
+        "p95_ms": 2.547,
+        "max_ms": 3.736,
+        "max_result_bytes": 3317,
+        "sql_calls": 49,
+        "vm_steps": 931,
+        "mutations": 0
+      }
+    },
+    "history_100000": {
+      "unrelated": 10000,
+      "pending": 10,
+      "agenda": {
+        "n": 150,
+        "median_ms": 0.048,
+        "p95_ms": 0.13,
+        "max_ms": 4.012,
+        "max_result_bytes": 1375,
+        "sql_calls": 7,
+        "vm_steps": 251,
+        "mutations": 0
+      },
+      "npc": {
+        "n": 150,
+        "median_ms": 0.114,
+        "p95_ms": 1.215,
+        "max_ms": 2.577,
+        "max_result_bytes": 1121,
+        "sql_calls": 16,
+        "vm_steps": 369,
+        "mutations": 0
+      },
+      "scene": {
+        "n": 150,
+        "median_ms": 0.454,
+        "p95_ms": 2.557,
+        "max_ms": 3.012,
+        "max_result_bytes": 3317,
+        "sql_calls": 49,
+        "vm_steps": 901,
+        "mutations": 0
+      }
+    },
+    "plans": {
+      "exits": [
+        "SEARCH e USING INDEX sqlite_autoindex_exits_1 (viewer=? AND origin=? AND route>?)",
+        "SEARCH c USING INDEX sqlite_autoindex_canon_1 (id=?)"
+      ],
+      "people": [
+        "SEARCH actor_location USING COVERING INDEX present_at (place=? AND person>?)"
+      ],
+      "agenda": [
+        "SEARCH s USING COVERING INDEX sqlite_autoindex_appointment_2 (subject=?)",
+        "SEARCH m USING INDEX sqlite_autoindex_milestone_1 (event=?)"
+      ],
+      "cash": [
+        "SEARCH obligation USING INDEX contract_due (due=?)"
+      ]
+    }
+  }
+}

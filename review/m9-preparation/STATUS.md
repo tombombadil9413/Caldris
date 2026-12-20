@@ -13,3 +13,7 @@ Claude and ChatGPT review requested. [Replay and proposed guard](issues.json) ·
 ## Priority 1 · QA-003 · Travellers struck at their former location
 
 Subsequent d5fab40 records all five player rulings in DECISIONS.md via a05c6b4. [46 upstream M8 tests passed](a1-tests.log). The new [independent controls](presence-a1/summary.json) still reproduce QA-001 and show a distinct R-M8-01 issue. At second 260 of a 288-second journey the engine rejects targeted Mend yet allows a 5 m Fireball at the departure point to damage the traveller. The same area call refuses after arrival. [Replay](presence-a1/area-0/events.jsonl) and [triage](issues.json). Test the complete group before any dice or cost. This is not a dispute over the area dice ruling.
+
+## QA3 and QA6 · Invariants and transfer
+
+[Baseline properties](props72/summary.json) and [A1 properties](props-a1/summary.json) each exercised 78 commits, 11 intentional refusals and 13 retries. The damage oracle, capacity projections, dependent removals, economy, death, reactions and event competition passed. Suppression and harvest remain blocked here. [Baseline transfer](transfer72/summary.json) and [A1 transfer](transfer-a1/summary.json) verified archive damage refusals, export interruption, fresh bundled CLI, lost-response and barrier replay, fork isolation and two scheduled payments. **QA-002** on both builds returns a database error outside the documented refusal envelope. State rolls back. See [register](issues.json). Raw index and cold workload controls are available for QA5.

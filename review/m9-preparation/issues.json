@@ -31,5 +31,23 @@
     "evidence": "presence-a1/area-0/events.jsonl",
     "digests": "presence-a1/summary.json",
     "status": "open"
+  },
+  {
+    "id": "QA-002",
+    "priority": 2,
+    "severity": "quality",
+    "build": "M7.2 and M8 A1",
+    "commit": "ee255f4f1225bdea94d02277a9d158aa5d25fe72",
+    "retest": "d5fab402aeaeb14559d5306962e00cede91ac4ae",
+    "rule": "dm/PROTOCOL.md §2 turn refusals and unique XP source",
+    "reproduce": "python -B qa/m9/run.py --engine ../cal-a1 --commit d5fab402aeaeb14559d5306962e00cede91ac4ae --scenarios transfer --out ../transfer",
+    "expected": "New turn with fresh guard repeating award_xp(hero,2,reward) returns committed=false and rejected=invalid",
+    "observed": "CLI exit 1, raw UNIQUE constraint failed for character_award. Semantic state unchanged.",
+    "scope": "Duplicate source with a different turn ID. Exact retries still work. No XP duplication.",
+    "proposal": "Check prior grant in transaction and use the normal validation path. Retain database uniqueness and avoid hiding unrelated database errors.",
+    "status": "open",
+    "evidence": "transfer-a1/transfer-0/events.jsonl",
+    "digests": "transfer-a1/summary.json",
+    "baseline": "transfer72/summary.json"
   }
 ]
