@@ -110,3 +110,15 @@ The player approved all three rulings and the bounded corrective implementation 
 **D12 · same-time funds.** Settle funded unconditional receipts before dependent payments at that instant. Preserve reserves, bilateral consent and explicit priorities. No circular funding, double spending or implicit credit. Conflicting claims without a deciding priority require durable private adjudication. Technical identities cannot select winners.
 
 Preserve D04, D05, D09 and D13 numeric values. Preserve previous receipts under their original terms. Scope includes M6-01 through M6-06, divergent restore, physical hit parity and causal settlement. M7 remains subject to separate acceptance. No campaign activation or creative migration.
+
+## M7 · player acceptance and authorization
+
+The player accepted the corrected M6.1 baseline at 643a632 and authorized M7 after [ChatGPT's disposition](review/m7-baseline/CHATGPT-RESPONSE.md) at 66a1d96. The player approved three engineering requirements. None changes a game mechanic.
+
+**Legacy milestone review.** A migrated delivered milestone keeps its delivered status, original due time and history, with no settlement time. Migration queues a durable private review that blocks play until the DM classifies it as informational, previously applied, or owed and remediated now, with evidence and a reviewer. The review is recorded separately at its actual time. Nothing is inferred from wording, replayed or back-dated.
+
+**Runtime fingerprint.** Manifests and receipts carry a versioned digest over every behavior-affecting member: CLI, Python, SQL schemas and shipped rule data. Save identity, revision and the whole-archive digest remain separate. Older receipts are not relabelled.
+
+**Verified restoration.** Ordinary resume requires a separately trusted SHA-256 or receipt, checked against the complete archive before extraction. Extraction uses the verified bytes. The low-level restore is labelled as an internal consistency check for tooling.
+
+D18 is amended by these three conventions. Real-host transfer, latency and quality remain release requirements. No campaign activation.

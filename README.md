@@ -1,6 +1,16 @@
-# Caldris 6.0 · M6.1 corrective review
+# Caldris 6.0 · M7 persistence and interface
 
-Build **6.0-master-M6.1**, schema 8, Python standard library and SQLite. See [M6.1-REVIEW.md](M6.1-REVIEW.md) for this build, CATALOGUE-INTEGRATION.md for M4.1 and DECISIONS.md for binding rulings and remaining decisions. M2-REVIEW.md and AUDIT.md are historical milestone reports.
+Build **6.0-master-M7.0**, schema 8, Python standard library and SQLite. See [the M7 review](M7-REVIEW.md) for this build, [the DM protocol](dm/PROTOCOL.md) for operation, [M6.1-REVIEW.md](M6.1-REVIEW.md) for the accepted corrective baseline and DECISIONS.md for binding rulings. No campaign is active.
+
+## M7 quick start
+
+```sh
+python caldris.py verify-restore checkpoint/Caldris-6.0-master-M7-staging.zip slot @checkpoint/Caldris-6.0-master-M7-staging.receipt.json
+python slot/caldris.py --db slot/state.sqlite look '{}'
+python caldris.py views
+```
+
+Use `verify-restore` with a separately trusted digest for every resume. `look` opens a session, `turn` commits one guarded intention and returns the new context, and `view` returns player projections with plain text. `migrate-m61` adds the legacy milestone review queue to a schema 8 save from the M6.1 reader.
 
 ## M6.1 handoff
 
