@@ -239,6 +239,11 @@ def spell_plan(db,a,caster,ref,entry):
     mode=dict(p,accuracy=0,penetration=p.get("penetration",0))
     for key in ("refined","mastered")[:("Learned","Refined","Mastered").index(stage)]:
         mode.update(p.get("stages",{}).get(key,{}))
+    if "alternative" in a:
+        require(not any(key in a for key in ("overcast","modification","proposal")),"an authored alternative is not combined with scaling")
+        alt=mode.get("alternatives",{}).get(a["alternative"])
+        require(alt,"alternative not available at this mastery")
+        mode.update(effect=alt["effect"],**({"rider":alt["rider"]} if "rider" in alt else {}))
     require(set(a["requirements"])==set(mode["requirements"]),"unconfirmed casting conditions")
     require(integer(a["distance_m"])<=mode["range_m"],"target out of range")
     affinity=set(entry["currents"])<=set(caster["affinities"])
@@ -349,7 +354,7 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
 
 def cast(db,a,rolls):
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -378,6 +383,9 @@ def cast(db,a,rolls):
             require(a.get("dismiss") in active,"choose concentration to dismiss")
     consume_turn(db,ident)
     if e["op"]=="damage": harm_terms(a["harm"])
+    rider=plan.get("rider")
+    if rider and rider["kind"]!="slow":
+        require(isinstance(a.get("displacement_feasible"),bool),"declare displacement feasibility before rolling")
     succeeds=True
     backlash = boolean(a.get("backlash", False))
     if backlash:
@@ -420,6 +428,16 @@ def cast(db,a,rolls):
             pools=[guard["pool"]] if guard and "pool" in guard else []
             result["damage"]=damage(db,target,other,raw,e["channel"],terms,rolls,pools=pools)
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)
+            if rider and other.get("life","alive")=="alive":
+                if rider["kind"]=="slow":
+                    # Until the caster's next turn: cleared at that turn's start, with a two-round backstop.
+                    key=uuid.uuid4().hex
+                    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,k.state(db)["seconds"]+12,"Private effect expires"))
+                    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target,ref["id"],ref["version"],"slow",rider["meters"],0,key))
+                    result["slowed_m"]=rider["meters"]
+                else:
+                    result["displaced_m"]=rider["meters"] if a["displacement_feasible"] else 0
+                    result["displacement"]=rider["kind"]
         elif e["op"]=="release": adj.remove_condition(db,condition);result["released"]=True
         elif e["op"] in ("heal","mend"):
             old=other["resources"]["hp"]
@@ -496,7 +514,7 @@ def dispatch(db,a,aid,slot,rng):
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
-            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])-row[1]))
+            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])-protection(db,row[0],"slow")-row[1]))
             db.execute("update combatant set moved=moved+? where actor=?",(meters,row[0]))
             result={"moved_m":meters}
         else:
@@ -514,6 +532,8 @@ def dispatch(db,a,aid,slot,rng):
                 db.execute("update combatant set reacted=0,acted=0,moved=0,movement_limit=10,standard_weapon=null,standard_lot=null,offhand_used=0")
             db.execute("update battle set turn=?,round=round+?",(pos,int(pos==0)))
             result["active"]=db.execute("select actor from combatant where position=?",(pos,)).fetchone()[0]
+            for ident in [r[0] for r in db.execute("select id from effect where caster=? and channel='slow'",(result["active"],))]:
+                stop_effect(db,ident)
     elif op=="maneuver":
         result=maneuver(db,a,rolls)
     elif op in ("attack","trauma","decisive"):

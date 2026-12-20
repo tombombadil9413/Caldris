@@ -10,6 +10,15 @@ from .resolution import CURRENTS, fields, integer, require, label, boolean
 KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb"}
 TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage")
 TARGETS=("self","self_or_willing")
+RIDERS=("slow","push","pull")
+
+
+def validate_rider(r):
+    """A typed on-hit rider. slow lowers movement until the caster's next turn; push/pull report a DM-feasible
+    displacement (there is no scene geometry, so the distance is recorded, never inferred)."""
+    fields(r,("kind","meters"))
+    require(r["kind"] in RIDERS,"unknown rider")
+    integer(r["meters"],1,30)
 STAGES=("refined","mastered")
 CHANNELS=("automatic","physical","magical")
 
@@ -33,7 +42,8 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider"))
+    if "rider" in p: validate_rider(p["rider"])
     integer(p.get("penetration",0),0,20)
     require(p.get("targets","self_or_willing") in TARGETS,"invalid target scope")
     reaction=p.get("reaction")
@@ -54,7 +64,12 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives"))
+        if "rider" in delta: validate_rider(delta["rider"])
+        for name,alt in delta.get("alternatives",{}).items():
+            label(name);fields(alt,("effect",),("rider",))
+            if "rider" in alt: validate_rider(alt["rider"])
+            effects.append(alt["effect"])
         require(delta.get("targets","self_or_willing") in TARGETS,"invalid target scope")
         for k in ("range_m","accuracy","penetration"):
             if k in delta: integer(delta[k])

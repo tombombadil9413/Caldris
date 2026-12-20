@@ -402,5 +402,76 @@ class Protection(M3):
         self.assertEqual(c.load(restored, "fw")["resources"]["mp"], mp[1])
 
 
+class Riders(M3):
+    """S1b: attack damage with typed on-hit riders."""
+    caster, master, hit, staged = (SingleTargetDamage.caster, SingleTargetDamage.master,
+                                   SingleTargetDamage.hit, SingleTargetDamage.staged)
+
+    def test_ice_lance_slow_lasts_until_casters_next_turn_and_does_not_stack(self):
+        from engine import encounter as e
+        spell = ref("frost.ice_lance")
+        learned, mastered = self.staged(spell, "il", 35, 50, [19, 3, 3], [19, 3, 3], mp=4)
+        self.assertEqual((learned["damage"], learned["slowed_m"]), (6, 2))
+        self.assertEqual(mastered["slowed_m"], 3)
+        self.assertEqual(e.protection(self.db, "target", "slow"), 3)   # max per spell, never 2+3+...
+        self.op(dict(op="rest", actor="il", seconds=28800, safe=True))
+        self.make("runner")
+        self.op(dict(op="start_battle", actors=["runner", "il"], tie_order=["runner", "il"], public=True), [20, 1])
+        self.op(dict(op="end_turn", actor="runner", public=True))
+        self.hit(spell, "il", 10, [19, 1, 1], target="runner")          # runner already moved this round
+        self.op(dict(op="end_turn", actor="il", public=True))           # round 2: runner acts before the caster
+        with self.assertRaisesRegex(ValueError, "invalid|out of range|range"):
+            self.op(dict(op="move", actor="runner", meters=8, public=True))
+        self.assertEqual(self.op(dict(op="move", actor="runner", meters=7, public=True))["moved_m"], 7)
+        self.op(dict(op="end_turn", actor="runner", public=True))       # caster's turn begins: penalty ends
+        self.assertEqual(e.protection(self.db, "runner", "slow"), 0)
+
+    def test_water_jet_declared_push(self):
+        spell = ref("frost.water_jet")
+        self.make("target")
+        self.caster(spell, "wj")
+        req = cm.SPELLS["frost.water_jet"]["program"]["requirements"]
+        self.assertIn("at least 5 L of water nearby", req)
+        base = dict(op="cast", actor="wj", target="target", spell=spell, distance_m=15, requirements=req,
+                    vitality=False, public=True, harm=HARM)
+        with self.assertRaisesRegex(ValueError, "feasibility"):
+            self.op(base, [19, 2, 2])
+        out = self.op({**base, "displacement_feasible": True}, [19, 4, 4] + TRAIL)
+        self.assertEqual((out["damage"], out["displacement"], out["displaced_m"]), (8, "push", 2))
+        out = self.op({**base, "displacement_feasible": False}, [19, 1, 1] + TRAIL)
+        self.assertEqual(out["displaced_m"], 0)                         # infeasible: damage only
+        miss = self.op({**base, "displacement_feasible": True}, [2])
+        self.assertNotIn("displaced_m", miss)
+        self.master("wj", spell, 6)
+        self.op(dict(op="rest", actor="wj", seconds=28800, safe=True))
+        self.assertEqual(self.op({**base, "distance_m": 25, "displacement_feasible": True}, [19, 1, 1] + TRAIL)["displaced_m"], 3)
+
+    def test_vine_lash_mastered_pull_replaces_spi(self):
+        spell = ref("verdance.vine_lash")
+        self.make("target")
+        self.caster(spell, "vl", level=2, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA"), 0) | {"INT": 2, "SPI": 1})
+        req = cm.SPELLS["verdance.vine_lash"]["program"]["requirements"]
+        base = dict(op="cast", actor="vl", target="target", spell=spell, distance_m=15, requirements=req,
+                    vitality=False, public=True, harm=HARM)
+        with self.assertRaisesRegex(ValueError, "not available"):
+            self.op({**base, "alternative": "pull", "displacement_feasible": True}, [19, 3, 3])
+        self.assertEqual(self.op(base, [19, 3, 3] + TRAIL)["damage"], 7)          # 2d6 + SPI 1
+        self.master("vl", spell, 6)
+        self.op(dict(op="rest", actor="vl", seconds=28800, safe=True))
+        out = self.op({**base, "alternative": "pull", "displacement_feasible": True}, [19, 3, 3] + TRAIL)
+        self.assertEqual((out["damage"], out["displacement"], out["displaced_m"]), (6, "pull", 2))
+        with self.assertRaisesRegex(ValueError, "not combined"):
+            self.op({**base, "alternative": "pull", "displacement_feasible": True, "overcast": "enhanced"}, [19, 3, 3])
+
+    def test_glacial_spear(self):
+        spell = ref("frost.glacial_spear")
+        learned, mastered = self.staged(spell, "gs", 40, 40, [19, 1, 1, 1], [19, 6, 6, 6], mp=7,
+                                        level=2, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA", "SPI"), 0) | {"INT": 3})
+        self.assertEqual((learned["damage"], mastered["damage"]), (3, 18))
+        self.make("dummy")
+        self.assertTrue(self.hit(spell, "gs", 60, [19, 1, 1, 1], target="dummy")["applied"])
+        self.assertIn("R-M8-02", cm.SPELLS["frost.glacial_spear"]["blocked"].values())
+
+
 if __name__ == "__main__":
     unittest.main()

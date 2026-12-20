@@ -125,6 +125,41 @@ SPELLS.update({
                      stages={"refined": {"range_m": 5}, "mastered": {"effect": _eff("mend", 3, 8, spi=True, channel="structural")}})),
 })
 
+# Batch S1b · single-target attack damage with typed on-hit riders (VII.3, VII.5, D01, D07, D08).
+S1 = ("VII.3", "VII.5", "D01", "D07", "D08")
+SPELLS.update({
+    "frost.ice_lance": dict(
+        digest="30fd1dbb99634d0bbd990d5818b5ccf6f7a8efac2474ab7b2daa2c2934f7fd6f", family="S1.single-target-damage", rules=S1,
+        covers="2d6+SPI cold; on hit movement -2 m until the caster's next turn, not stacking; refined range 50 m; mastered -3 m",
+        blocked={},
+        program=dict(resolve="physical", range_m=35, requirements=BASE, effect=_dmg(2, 6, "cold"),
+                     rider={"kind": "slow", "meters": 2},
+                     stages={"refined": {"range_m": 50}, "mastered": {"rider": {"kind": "slow", "meters": 3}}})),
+    "frost.water_jet": dict(
+        digest="ec183a78d029f8bde28369f331182c389c273919d30ad18dc7ef352901af7a9a", family="S1.single-target-damage", rules=S1,
+        covers="creature targets: 2d4+SPI bludgeoning from at least 5 L of nearby water; on hit push 2 m when declared feasible; refined range 25 m; mastered push 3 m",
+        blocked={"object targets": "B-NONLIVING"},
+        program=dict(resolve="physical", range_m=15, requirements=BASE + ["at least 5 L of water nearby"],
+                     effect=_dmg(2, 4, "bludgeoning"), rider={"kind": "push", "meters": 2},
+                     stages={"refined": {"range_m": 25}, "mastered": {"rider": {"kind": "push", "meters": 3}}})),
+    "verdance.vine_lash": dict(
+        digest="9ca3aaf3be35abe0b2286c67c819d873dd9cddf5cd0878c1c4906f02c1dac3f0", family="S1.single-target-damage", rules=S1,
+        covers="2d6+SPI bludgeoning with an existing vine near the target; refined range 25 m; mastered alternative 'pull': 2d6 without SPI and pull 2 m when feasible",
+        blocked={},
+        program=dict(resolve="physical", range_m=15, requirements=BASE + ["existing vine near target"],
+                     effect=_dmg(2, 6, "bludgeoning"),
+                     stages={"refined": {"range_m": 25},
+                             "mastered": {"alternatives": {"pull": {"effect": _dmg(2, 6, "bludgeoning", spi=False),
+                                                                    "rider": {"kind": "pull", "meters": 2}}}}})),
+    "frost.glacial_spear": dict(
+        digest="ccd1ff8daf4e3933c436e41411d8efe911e86474293bb7467daaefd325cb8724", family="S1.single-target-damage", rules=S1,
+        covers="creature targets: 3d6+SPI cold; refined +1 accuracy; mastered range 60 m",
+        blocked={"penetration 2 against a physical ice component": "R-M8-02", "object targets": "B-NONLIVING"},
+        program=dict(resolve="physical", range_m=40, requirements=BASE, effect=_dmg(3, 6, "cold"),
+                     stages={"refined": {"accuracy": 1}, "mastered": {"range_m": 60}})),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()
