@@ -16,16 +16,22 @@
     "status": "open",
     "retest": "Still fails on d5fab40. See presence-a1/spatial-0/events.jsonl",
     "latest": {
-      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
       "result": "reproduced",
-      "digests": "check-o1/summary.json",
-      "log": "check-o1/spatial-0/events.jsonl"
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/spatial-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
       "result": "reproduced",
       "digests": "check-r1/summary.json",
       "log": "check-r1/spatial-0/events.jsonl"
+    },
+    "at_61af371": {
+      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "result": "reproduced",
+      "digests": "check-o1/summary.json",
+      "log": "check-o1/spatial-0/events.jsonl"
     }
   },
   {
@@ -44,16 +50,22 @@
     "digests": "presence-a1/summary.json",
     "status": "open",
     "latest": {
-      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
       "result": "reproduced",
-      "digests": "check-o1/summary.json",
-      "log": "check-o1/area-0/events.jsonl"
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/area-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
       "result": "reproduced",
       "digests": "check-r1/summary.json",
       "log": "check-r1/area-0/events.jsonl"
+    },
+    "at_61af371": {
+      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "result": "reproduced",
+      "digests": "check-o1/summary.json",
+      "log": "check-o1/area-0/events.jsonl"
     }
   },
   {
@@ -74,16 +86,22 @@
     "baseline": "weapon-m72/summary.json",
     "digests": "weapon-a1/summary.json",
     "latest": {
-      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
       "result": "reproduced",
-      "digests": "check-o1/summary.json",
-      "log": "check-o1/weapon-0/events.jsonl"
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/weapon-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
       "result": "reproduced",
       "digests": "check-r1/summary.json",
       "log": "check-r1/weapon-0/events.jsonl"
+    },
+    "at_61af371": {
+      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "result": "reproduced",
+      "digests": "check-o1/summary.json",
+      "log": "check-o1/weapon-0/events.jsonl"
     }
   },
   {
@@ -102,16 +120,22 @@
     "evidence": "check-r1/restraint-0/events.jsonl",
     "digests": "check-r1/summary.json",
     "latest": {
-      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
       "result": "reproduced",
-      "digests": "check-o1/summary.json",
-      "log": "check-o1/restraint-0/events.jsonl"
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/restraint-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
       "result": "reproduced",
       "digests": "check-r1/summary.json",
       "log": "check-r1/restraint-0/events.jsonl"
+    },
+    "at_61af371": {
+      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "result": "reproduced",
+      "digests": "check-o1/summary.json",
+      "log": "check-o1/restraint-0/events.jsonl"
     }
   },
   {
@@ -132,16 +156,22 @@
     "digests": "transfer-a1/summary.json",
     "baseline": "transfer72/summary.json",
     "latest": {
-      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
       "result": "reproduced",
-      "digests": "check-o1/summary.json",
-      "log": "check-o1/transfer-0/events.jsonl"
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/transfer-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
       "result": "reproduced",
       "digests": "check-r1/summary.json",
       "log": "check-r1/transfer-0/events.jsonl"
+    },
+    "at_61af371": {
+      "commit": "61af371a997aaba1974996601142979eaaf338c8",
+      "result": "reproduced",
+      "digests": "check-o1/summary.json",
+      "log": "check-o1/transfer-0/events.jsonl"
     }
   }
 ]

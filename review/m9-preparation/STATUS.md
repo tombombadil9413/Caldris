@@ -39,3 +39,7 @@ On 105853c, [51 upstream tests passed](r1-tests.log). [Independent replay](check
 ## QA5 and current regression status
 
 [Full R1 regression](full-r1.log) passed 280/280. [Three smoke seeds](smoke-r1/summary.json) and [375 mixed actions plus expanded properties and builds](invariants-r1/summary.json) passed the supported probes. D09 now includes a native 200% load warning, accepted entry, portable restore, 600-second failure, 7 HP damage, deactivation and retry. [M7.2](bench-m72/summary.json), [A1](bench-a1/summary.json) and [R1](bench-r1/summary.json) compare 25-sample local timings and traced SQL. [Action probes](actions-r1/actions-0/events.jsonl) include trade, combat, casting and a private event. The [analyzer tests](tool-tests.log) use generated inputs. No host timings were collected.
+
+## Active M8 support · 95d5fdf
+
+[59 focused tests](focused-95d5fdf.log) passed. [Five independent controls](retest-95d5fdf/summary.json) still reproduce QA-001 through QA-005 after cb2cf15. This snapshot changed supernatural absorption and displacement eligibility. It contains no five-defect corrective tranche. Do not close the issues based on the disposition alone.
