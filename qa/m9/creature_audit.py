@@ -121,7 +121,7 @@ def run(lab):
         outcome = reply["receipt"]["outcomes"][0] if reply["committed"] else reply.get("error")
         return reply["committed"], outcome, request
 
-    accepted, outcome, request = probe("rotate-harvester", dict(gather, actor="seller"), [20], dm=True)
+    accepted, outcome, request = probe("rotate-harvester", dict(first_terms, actor="seller"), [20], dm=True)
     lab.emit("QA-008", "rotating harvesters requires materially distinct work",
              "pass" if not accepted and isinstance(outcome, str) and "already attempted" in outcome else "failure",
              identical_terms=True, observed=outcome, args=request)

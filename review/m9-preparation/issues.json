@@ -370,12 +370,18 @@
     "expected": "After a failed attempt and restore, a different harvester using identical terms is refused before dice and work.",
     "observed": "A different harvester succeeded for one unit of bear fur after the original failed attempt.",
     "proposal": "Bind attempts to material and work opportunity. Allow a genuinely changed basis once, preserve elapsed work and exact finite yield.",
-    "status": "open",
+    "status": "closed",
     "reproduce": "python -B qa/m9/run.py --engine ../cal-r08-before --commit d75e6449f3e1e40a2094180c5bf2cd41b8c90d86 --seed 907 --scenarios creature_audit --out ../replay-before",
     "evidence": "core-d75e644/creature_audit-0/events.jsonl",
     "digests": "core-d75e644/summary.json",
     "original_reproduction": "creatures-d75e644/creature_audit-0/events.jsonl",
     "latest": {
+      "commit": "16a48b7e6c3f4294b306e4d05068ac939e2bf942",
+      "result": "fixed",
+      "digests": "core-16a48b7/summary.json",
+      "log": "core-16a48b7/creature_audit-0/events.jsonl"
+    },
+    "at_d75e644": {
       "commit": "d75e6449f3e1e40a2094180c5bf2cd41b8c90d86",
       "result": "reproduced",
       "digests": "core-d75e644/summary.json",
@@ -392,12 +398,18 @@
     "expected": "Reject ordinary Mend on a nonliving iron golem before payment or dice.",
     "observed": "A 3 on magnitude restored 3 HP to the iron golem and spent 2 MP.",
     "proposal": "Validate all recovery recipients before payment, prohibit biological HP recovery and wounds without relevant anatomy, preserve ordinary damage and explicit compatible repair.",
-    "status": "open",
+    "status": "closed",
     "reproduce": "python -B qa/m9/run.py --engine ../cal-r08-before --commit d75e6449f3e1e40a2094180c5bf2cd41b8c90d86 --seed 907 --scenarios creature_audit --out ../replay-before",
     "evidence": "core-d75e644/creature_audit-0/events.jsonl",
     "digests": "core-d75e644/summary.json",
     "original_reproduction": "creatures-d75e644/creature_audit-0/events.jsonl",
     "latest": {
+      "commit": "16a48b7e6c3f4294b306e4d05068ac939e2bf942",
+      "result": "fixed",
+      "digests": "core-16a48b7/summary.json",
+      "log": "core-16a48b7/creature_audit-0/events.jsonl"
+    },
+    "at_d75e644": {
       "commit": "d75e6449f3e1e40a2094180c5bf2cd41b8c90d86",
       "result": "reproduced",
       "digests": "core-d75e644/summary.json",

@@ -1,0 +1,134 @@
+{
+  "artifacts": {
+    "area-0/events.jsonl": "b6a8d3fb0aa3d61461dd3ed0ce8461ecca84f58c476b50e64983e1728658d251",
+    "restraint-0/events.jsonl": "61f9e7e67379129b6a02bffc8c2b402fb547ad0bd215b10dc1f8aeff99838054",
+    "spatial-0/events.jsonl": "83068e83811a4dc06794b0991f9d976f4c05889b40af4fe76339b7ed2b48c0e1",
+    "transfer-0/events.jsonl": "06e9179f95a14b678a816e02065f5883e3b34b01159030a5297785afb6295313",
+    "weapon-0/events.jsonl": "e5f8a3a04c03db20fee09c4b3556f901fa2b71b2df50bf5ce98d06b1f351fa23"
+  },
+  "build": "6.0-master-M8.0",
+  "engine": "16a48b7e6c3f4294b306e4d05068ac939e2bf942",
+  "mode": "smoke",
+  "pins": {
+    "catalogues/README.md": "1260ed130eda6094e72c61406dc680c205f50c9ebd71629a13c795c0c1d2b688",
+    "catalogues/equipment-materials-v0.1/README.md": "9d01d4fc2edbdc1334d3dedafeec7664a1083141e6296a105af0f6d31569e724",
+    "catalogues/equipment-materials-v0.1/armor.json": "c95044cee4e5c666fb363f898a2fa9862323b18727035ea1061722efea742403",
+    "catalogues/equipment-materials-v0.1/focuses.json": "c205360f66aebb0473dbf048450c7afe1a8be5ee1a60ae5bdad00af27fa23028",
+    "catalogues/equipment-materials-v0.1/manifest.json": "fe4b0fcc479f2f8f7432a0a7f26e5d36340db18b4be57cdc51a1d9bb155e727f",
+    "catalogues/equipment-materials-v0.1/materials.json": "81a5797b99fbe83e58da5812129e233e35f6356a4d02102bc5cb39c0215f972a",
+    "catalogues/equipment-materials-v0.1/mundane_items.json": "4b3292eb3209b11805386bced33a8a45f5fcc24ebcdb321034c17879c1833e11",
+    "catalogues/equipment-materials-v0.1/shields.json": "11ae05f3078c02f8d5d466a716633de6d48117f76f5959fb983eb3888fed20ef",
+    "catalogues/equipment-materials-v0.1/validation.json": "1a5f9dea1af0218653c3f478e2461857e9dc3deabf10092f749d38f005c8f6df",
+    "catalogues/equipment-materials-v0.1/weapons.json": "41b169adcee81a52067d9284455f118fd9274c7e6e96438654ed614cb630d884",
+    "catalogues/m6-pins.json": "f3b435f88ad1525754932c99926ca3cc29d4d2776ad9af4d5d59a698897e6d67",
+    "catalogues/perks-v0.1/Caldris_6.0_Perk_Catalogue_v0.1.json": "d42238b43e4b5f80337f9ad26ad27861df82c645021795f7e51f9b203a0033c4",
+    "catalogues/perks-v0.1/Caldris_6.0_Perk_Trees_v0.1.md": "f3b4d6c93130c26501561127bd0a05b30b9b504f36fee6e9d8d642202e486fdf",
+    "catalogues/perks-v0.1/manifest.json": "13fe315f25af7f6723f351bee5068a1ed2ff2895510608cdc1e8693c61f8ad4b",
+    "catalogues/reference-prices-v2.json": "69cf6134fbbca587f4dbba19e98563423616e29125509e1d96aaf8bb0c260c6c",
+    "catalogues/spells-v0.2/ARCANE_core.json": "30e8c5fd570f1c831c587f5876c0a51384d63df9ed1a327edab9d13c4d815fdc",
+    "catalogues/spells-v0.2/FLAME_core.json": "8ebd6a6524f8f0099767794d6de9b2361668c126ac48494201c5f717f625af74",
+    "catalogues/spells-v0.2/FROST_core.json": "ca71356dc95fd6a7295cfa594322bbf240f281d3dbdb9cc3857c84a58cb18795",
+    "catalogues/spells-v0.2/HYBRID.json": "4c352bb1a41eb470045354d19b03799c0d1c1a47c3dc6e84d55dc5b8f83536cc",
+    "catalogues/spells-v0.2/MANIFEST.json": "bec7c4be138ef9c42fb4e513d41fb4c5e41268e2ea6e1fda3ab0b13e21f51011",
+    "catalogues/spells-v0.2/MINOR.json": "19d875c05acb65f703b1c01b3268a957beec030532babe6b7c91d099ab87b0a1",
+    "catalogues/spells-v0.2/RADIANCE_core.json": "2a2581b16d48303e7af9b7a28c20b9490814ee32428e111b2346edca8adc7347",
+    "catalogues/spells-v0.2/README_DM.md": "67510d876b588196249ef3c154647f0e49402f792af4aa4fa789cd57abda8f23",
+    "catalogues/spells-v0.2/STONE_core.json": "bf0ab5c675797e858f1d603d4d38afdc2b3fcab4b1f14fd69ffdaf818ef993f9",
+    "catalogues/spells-v0.2/STORM_core.json": "082c137a213fffa7c33ab19c3722531317cfd8097b5f1b485ecc988e5df4373a",
+    "catalogues/spells-v0.2/UMBRA_core.json": "78c79b666cfaae635f2df594fc40635238011a6b45cbab4dd4272ae393ec9736",
+    "catalogues/spells-v0.2/VALIDATION_REPORT.json": "0de9caac8035bddc2c644c91b859db650884689fef8700aa4dfea196da98bd6b",
+    "catalogues/spells-v0.2/VERDANCE_core.json": "38e03db607678eaec849c39ed971e1052e411f8d7d01ffdb0b7c7e831369bd7b"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "qa": {
+    "acceptance.py": "82de38117333dfa6c8319133e3e6f24094fa51c57ef3f1bf122c9a3551885f0e",
+    "actions.py": "386da7fffa4fee056f597e1076d88fa3ae1b246ad97eb6426c46c7582d1a1ef0",
+    "area.py": "d3fd59130f44c9257f91b261457f86ebee96a3f4dd99c4822e933e5831a53ac6",
+    "balance.py": "d165ecb1e6fbe0b5c149a204d03136d5df85b5e54056de42287206d411cf9de9",
+    "campaign.py": "d4caf306abade4d200a4bb207110f4b98407e3cfacc1e2670a58223636ec0a3d",
+    "catalogue.py": "56453d4560599a20a114265494849548292cf6a598e46bdf79b124233bd0749a",
+    "creature_audit.py": "a1b2fe5af389f54c70ac6cf9e96de28e09c61fa28810afdd22069d7f7fe45b03",
+    "families.py": "0130fc9a6d455e055eb4a719b0d5837e45596a2a847315b458b1c372ce2118a6",
+    "fixture.py": "bb09a86512bf529e63de8b85f0c45644fc7541f9cec87af2b1fb4605e752e315",
+    "host_trials.py": "e1469b42781ecbc7426decf973e562d8da628bca30870ead4e49e5a9b9bb7d68",
+    "performance.py": "dad78d334bb0673d590cd71f8d6365ca624742015548ebc9cbd5e3c5ab0b9261",
+    "properties.py": "7a6703db259827ef4351da3ae1dcb856399e09a7e4e5bc0718ff8a7578282851",
+    "restraint.py": "7c40384f5f5b42984e51a254a68cb8f856b7a9eb90d0eb572b9f1ed4bbf75a05",
+    "run.py": "57588027e3979979e0404d4c4e59579b3a8a2cd92cc27d51feeb58107a44ed83",
+    "sight.py": "1329134e8e07e0e118b9e9a59acc470134bda21a9a23b0744fcd1d781d9a738a",
+    "spatial.py": "1d6ed37181976726ef4e455ef6ab8c3624a9aa072ad377a53a9f95f9c9f3767d",
+    "test_tools.py": "eed0badf63adae1f124bcd04c933ebf93843458fa7651bcfd71fb0c57a49969a",
+    "transfer.py": "0f826a8effda47b80d804af71d9bfe810083518f487cc2a5e1fbb1155b99232b",
+    "verify.py": "2720f2288008959104ecd218cb56e6091173a4b744d4baedd7111853cd7aa7c7",
+    "weapon.py": "4fe0e25dc019138545d1dd017f2db5a000a363706b9c5de4a012a68c8a4cace3"
+  },
+  "repetitions": 1,
+  "runs": [
+    {
+      "case": "spatial",
+      "counts": {
+        "commit": 8,
+        "pass": 2,
+        "refused": 1
+      },
+      "elapsed_s": 0.9078,
+      "repeat": 0
+    },
+    {
+      "case": "transfer",
+      "counts": {
+        "commit": 11,
+        "pass": 12,
+        "refused": 7
+      },
+      "elapsed_s": 3.829,
+      "repeat": 0
+    },
+    {
+      "case": "area",
+      "counts": {
+        "commit": 13,
+        "pass": 2,
+        "refused": 3,
+        "retry": 1
+      },
+      "elapsed_s": 0.702,
+      "repeat": 0
+    },
+    {
+      "case": "weapon",
+      "counts": {
+        "commit": 7,
+        "pass": 2
+      },
+      "elapsed_s": 0.6796,
+      "repeat": 0
+    },
+    {
+      "case": "restraint",
+      "counts": {
+        "commit": 14,
+        "pass": 3,
+        "retry": 1
+      },
+      "elapsed_s": 1.0755,
+      "repeat": 0
+    }
+  ],
+  "runtime": {
+    "members": 42,
+    "sha256": "acb51c2254befa03f3a05572f31153b3ac163d7caf598a00110614c9ca084b87",
+    "version": 1
+  },
+  "scenarios": [
+    "spatial",
+    "transfer",
+    "area",
+    "weapon",
+    "restraint"
+  ],
+  "seed": 907,
+  "size": 20,
+  "sqlite": "3.53.1"
+}

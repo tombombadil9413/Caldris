@@ -1,0 +1,18 @@
+test_a_changed_or_unmapped_row_fails_closed (test_m8_creatures.Creatures.test_a_changed_or_unmapped_row_fails_closed) ... ok
+test_battle_movement_uses_the_authored_speed (test_m8_creatures.Creatures.test_battle_movement_uses_the_authored_speed) ... ok
+test_every_archetype_spawns_with_its_exact_authored_numbers (test_m8_creatures.Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers) ... ok
+test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling (test_m8_creatures.Creatures.test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling) ... ok
+test_harvest_spoilage_tools_and_interrupted_work (test_m8_creatures.Creatures.test_harvest_spoilage_tools_and_interrupted_work) ... ok
+test_natural_attacks_use_the_authored_profile (test_m8_creatures.Creatures.test_natural_attacks_use_the_authored_profile) ... ok
+test_natural_protection_and_traits_apply_to_every_hit (test_m8_creatures.Creatures.test_natural_protection_and_traits_apply_to_every_hit) ... ok
+test_nonliving_bodies_take_no_biological_recovery (test_m8_creatures.Creatures.test_nonliving_bodies_take_no_biological_recovery) ... ok
+test_rewards_are_a_bounded_once_only_ceiling (test_m8_creatures.Creatures.test_rewards_are_a_bounded_once_only_ceiling) ... ok
+test_conflicting_attack_blocks_stay_blocked (test_m8_creatures.Magic.test_conflicting_attack_blocks_stay_blocked) ... ok
+test_every_innate_magical_attack_resolves_with_its_authored_terms (test_m8_creatures.Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms) ... ok
+test_radiant_ward_reacts_to_a_creature_ability (test_m8_creatures.Magic.test_radiant_ward_reacts_to_a_creature_ability) ... ok
+test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action (test_m8_creatures.Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 11.367s
+
+OK

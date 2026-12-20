@@ -1,6 +1,8 @@
 # Independent QA · M9 preparation
 
-**Current at M8 d75e644.** The [independent C1/C2 creature audit](M8-CREATURE-AUDIT.md) verified all 100 sheets and the seven earlier fixes. Two newly approved R-M8-08 behaviors still need implementation.
+**Current at M8 16a48b7.** [Core QA readiness results](CORE-QA-RESULTS.md) verify both newly registered creature fixes, refresh the catalogue matrix and provide the M0–M10 evidence crosswalk. Five creature acceptance cases remain blocked. M11 is suspended.
+
+**At M8 d75e644.** The [independent C1/C2 creature audit](M8-CREATURE-AUDIT.md) verified all 100 sheets and the seven earlier fixes. Two newly approved R-M8-08 behaviors still need implementation.
 
 **At M8 6e4f172.** All seven independent reproductions passed, including both overlapping consumable pairs. The recipe oracle matched 150 manufacturing plans and 75 alchemical formulas. Claude’s 12 focused QA tests also passed on this checkout, including tests for half-paced travel and restoration of normal pace. Closure applies to the replayed cases. [Independent replay](retest-6e4f172/summary.json) · [Issue register](issues.json)
 

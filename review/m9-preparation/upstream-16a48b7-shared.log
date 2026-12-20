@@ -1,0 +1,16 @@
+test_bless_is_expended_and_never_stacks (test_m8_spells.CheckModifiers.test_bless_is_expended_and_never_stacks) ... ok
+test_camouflage_scent_sound_and_shroud_scopes (test_m8_spells.CheckModifiers.test_camouflage_scent_sound_and_shroud_scopes) ... ok
+test_clear_mind_and_courage (test_m8_spells.CheckModifiers.test_clear_mind_and_courage) ... ok
+test_spell_and_dose_enhancements_are_one_group (test_m8_spells.CheckModifiers.test_spell_and_dose_enhancements_are_one_group) ... ok
+test_veil_scope_self_target_and_exclusivity (test_m8_spells.CheckModifiers.test_veil_scope_self_target_and_exclusivity) ... ok
+test_wind_step_movement_does_not_stack (test_m8_spells.CheckModifiers.test_wind_step_movement_does_not_stack) ... ok
+test_blindfold_mastered_two_rounds (test_m8_spells.SightHolds.test_blindfold_mastered_two_rounds) ... ok
+test_blindfold_unseeing_for_one_round (test_m8_spells.SightHolds.test_blindfold_unseeing_for_one_round) ... ok
+test_force_push_and_gust_displacement (test_m8_spells.SightHolds.test_force_push_and_gust_displacement) ... ok
+test_misdirection_sight_attacks_navigation_and_spirit_escape (test_m8_spells.SightHolds.test_misdirection_sight_attacks_navigation_and_spirit_escape) ... ok
+test_nightmare_prison_fear_requirement_and_mastered_visual_prison (test_m8_spells.SightHolds.test_nightmare_prison_fear_requirement_and_mastered_visual_prison) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.253s
+
+OK
