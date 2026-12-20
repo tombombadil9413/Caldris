@@ -8,7 +8,8 @@ DOWNTIME={"advance","train","study_spell","practice_spell","rest","activity","re
           "start_project","queue_project","work_project","finish_project","resolve_project","unbind_item","learn_recipe"}
 CAUSE={"restrained":"grapple","prone":"shove","displaced":"shove","disarmed":"disarm"}
 ROUTES={"grapple":("release","escape","assist","source_loss","expiry"),"shove":("recover","assist","expiry"),
-        "disarm":("recover","assist","expiry"),"spell":("escape","source_loss","expiry")}
+        "disarm":("recover","assist","expiry"),"spell":("escape","source_loss","expiry"),
+        "creature":("escape","expiry")}   # C3: a creature's hold that no concentration maintains (web, glare)
 from .spells import HOLDS as SPELL_CONDITIONS  # cause 'spell': linked by id to the maintaining effect row
 
 
@@ -48,12 +49,17 @@ def release(db,a,rolls):
                 (ident not in (source,target) and route=="assist" and a.get("adjacent") is True),"invalid condition assistance or escape")
         require(actor["place"]==c.load(db,target)["place"],"target out of reach")
         e.consume_turn(db,ident)
+        if row["cause"]=="creature":
+            from .creatures import escape
+            return escape(db,a,row,actor,rolls)
         if row["cause"]=="spell":
             return spell_escape(db,a,row,actor,rolls)
         if row["cause"]=="grapple":
             total=[]
+            from .creatures import grapple_rank
             for who,person in (("escape",actor),("grappler",other)):
-                total.append(rolls.dice(who,1,20,c.derived(db,person)["effective"]["STR"]+e.rank(person,"Athletics")))
+                hold=grapple_rank(db,person) if who=="grappler" else e.rank(person,"Athletics")   # C3 authored rank
+                total.append(rolls.dice(who,1,20,c.derived(db,person)["effective"]["STR"]+hold))
             if total[0]<=total[1]: return {"released":False}
     remove_condition(db,row)
     return {"released":True}
@@ -66,6 +72,9 @@ def spell_escape(db,a,row,actor,rolls):
     from .catalogue_map import spell_program
     effect=db.execute("select * from effect where id=?",(row["id"],)).fetchone()
     require(effect,"restraint has no maintaining effect")
+    if effect["spell"].startswith("creature."):
+        from .creatures import escape
+        return escape(db,a,row,actor,rolls)
     ref={"id":effect["spell"],"version":effect["version"]}
     entry=c.record(db,ref,{"spell"})
     caster=c.load(db,effect["caster"])

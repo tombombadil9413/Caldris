@@ -2168,7 +2168,7 @@
    "material.aquamarine@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2181,7 +2181,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:swim"
   ],
   "blocked": {
    "Storm action pressure wave within 8 m VIT DC22 or displaced 5 m and take 3d6 blunt, success half damage no displacement, 11 MP.": "C-AREA"
@@ -2204,7 +2205,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -2217,7 +2218,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:natural"
+   "ability:natural",
+   "mode:ground"
   ],
   "blocked": {
    "action teleport visible 10 m, 4 MP; no ward bypass.": "C-TELEPORT",
@@ -2243,7 +2245,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2256,7 +2258,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -2280,7 +2283,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2293,7 +2296,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:flight"
   ],
   "blocked": {
    "Flame breath action 15 m cone 5d6+SPI fire AGI DC22 half, 11 MP; cannot use breath and claw same action.": "C-AREA"
@@ -2317,7 +2322,7 @@
    "material.mithril@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -2331,7 +2336,8 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "ability:force_blast"
+   "ability:force_blast",
+   "mode:ground"
   ],
   "blocked": {
    "may teleport 10 m as separate action 7 MP.": "C-TELEPORT",
@@ -2356,7 +2362,7 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2369,7 +2375,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:burrow"
   ],
   "blocked": {},
   "tests": [
@@ -2392,8 +2400,8 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -2405,13 +2413,14 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "ability:glare",
+   "mode:ground"
   ],
-  "blocked": {
-   "Stone: action glare at one visible target 10 m, VIT DC17 or restrained until next turn end, 4 MP; no permanent petrification from ordinary glare.": "C-RESTRAIN"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three"
   ]
  },
  {
@@ -2429,7 +2438,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2442,13 +2451,13 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
-  "blocked": {
-   "May grapple using Athletics rank 3; ordinary action and SP costs.": "C-GRAPPLE"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
   ]
  },
  {
@@ -2466,7 +2475,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2479,7 +2488,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "After 6 m straight approach +2 damage once per round.": "C-CHARGE"
@@ -2503,7 +2513,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2516,7 +2526,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "After straight 6 m approach, +2 damage on successful tusk attack, once per round.": "C-CHARGE"
@@ -2539,7 +2550,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2552,7 +2563,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -2575,7 +2587,7 @@
    "material.bronze@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2588,7 +2600,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "may block with built-in shield +2 directional defense, standard reaction costs.": "C-DEFEND",
@@ -2613,7 +2626,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2626,7 +2639,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:burrow"
   ],
   "blocked": {
    "detects ground vibrations 15 m only while grounded.": "C-SENSE"
@@ -2650,8 +2665,8 @@
    "material.shell@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
    "skill ranks",
@@ -2663,13 +2678,14 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "rider:numbed"
   ],
-  "blocked": {
-   "After damaging hit, VIT DC15 or disadvantage next physical check from numbing venom; no automatic paralysis.": "C-RIDER"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects"
   ]
  },
  {
@@ -2687,7 +2703,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2700,7 +2716,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Natural recovery: regain 2 HP at turn start if alive and not damaged by fire since previous turn; cannot recover vitality debt or stabilize at 0.": "C-REGEN"
@@ -2724,7 +2741,7 @@
    "material.emberroot@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2737,7 +2754,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "action withdraw into shell, +3 DR but cannot move or attack until next action releases.": "C-DEFEND"
@@ -2760,7 +2778,7 @@
    "material.clay@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2773,7 +2791,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -2797,7 +2816,7 @@
    "material.copper@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2810,7 +2829,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "tracks distinctive audible/visual signals, no scent": "C-SENSE",
@@ -2835,7 +2855,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2848,13 +2868,14 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:swim"
   ],
-  "blocked": {
-   "Athletics rank 3 to grapple in water.": "C-GRAPPLE"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
   ]
  },
  {
@@ -2871,7 +2892,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -2885,7 +2906,8 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "ability:force"
+   "ability:force",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -2910,7 +2932,7 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -2924,7 +2946,8 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "ability:force"
+   "ability:force",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -2946,7 +2969,7 @@
   "row_sha256": "b3aee1106abf84532e0c3e57d736cec1c95fa2f5728825232df8b79f5f65a258",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2959,10 +2982,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:swim"
   ],
   "blocked": {
-   "standard grapple rank 2.": "C-GRAPPLE",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
@@ -2983,7 +3007,7 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2996,7 +3020,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight",
+   "mode:ground"
   ],
   "blocked": {
    "sharp distance vision.": "C-SENSE"
@@ -3021,8 +3047,8 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3034,13 +3060,14 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "ability:roots",
+   "mode:ground"
   ],
-  "blocked": {
-   "Verdance action restrain up to three targets in existing roots within 10 m, VIT DC22, escape STR+Athletics DC22 action, 11 MP concentration up to 1 min.": "C-RESTRAIN"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three"
   ]
  },
  {
@@ -3058,7 +3085,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3071,7 +3098,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Endurance rank 3 for sustained travel.": "C-CHECK"
@@ -3095,7 +3123,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3108,7 +3136,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:flame"
+   "ability:flame",
+   "mode:ground"
   ],
   "blocked": {
    "natural attack: Bite": "AUTH-CONFLICT"
@@ -3133,7 +3162,7 @@
    "material.emberglass@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3146,7 +3175,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:natural"
+   "ability:natural",
+   "mode:ground"
   ],
   "blocked": {
    "can ignite suitable matter.": "C-OBJECT",
@@ -3175,7 +3205,7 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3188,7 +3218,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Arcane: teleport up to 10 m to visible empty space, action, 4 MP; no attack in same action.": "C-TELEPORT"
@@ -3211,7 +3242,7 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3224,7 +3255,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Survival rank 2 for scent tracking": "C-CHECK",
@@ -3248,7 +3280,7 @@
    "material.ice_quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3261,7 +3293,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:natural"
+   "ability:natural",
+   "mode:ground"
   ],
   "blocked": {
    "ordinary movement on ice unimpeded": "C-MOVE",
@@ -3287,7 +3320,7 @@
    "material.frost_fern@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3300,7 +3333,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Frost: action freeze existing puddle behind it, 2 MP, 1 min; rapid crossing AGI+Acrobatics DC12.": "C-OBJECT"
@@ -3323,8 +3357,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3336,14 +3370,16 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "rider:chill"
   ],
   "blocked": {
-   "On HP damage, VIT resistance DC15 or movement -2 m through next turn; nonstacking supernatural chill.": "C-RIDER",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking"
   ]
  },
  {
@@ -3360,7 +3396,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3373,7 +3409,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight"
   ],
   "blocked": {
    "acoustic echolocation within 20 m, blocked by sound suppression.": "C-SENSE"
@@ -3398,7 +3435,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3411,7 +3448,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "After 6 m straight approach target resists shove STR+Athletics vs attack total on hit.": "C-CHARGE"
@@ -3434,8 +3472,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3447,11 +3485,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "rider:venom"
   ],
-  "blocked": {
-   "On HP damage VIT resistance DC14 or 1d6 poison at next turn start.": "C-RIDER"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -3470,7 +3508,7 @@
    "material.shell@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3483,11 +3521,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:swim"
   ],
-  "blocked": {
-   "pincer may grapple with Athletics rank 3 action.": "C-GRAPPLE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -3506,7 +3544,7 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3519,10 +3557,12 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight",
+   "mode:ground"
   ],
   "blocked": {
-   "can grapple using Athletics rank 2, movement while carrying subject to weight.": "C-GRAPPLE"
+   "movement while carrying a grappled subject": "C-CARRY"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -3543,7 +3583,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3556,7 +3596,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Reach 3 m": "C-REACH",
@@ -3580,7 +3621,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3593,13 +3634,13 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
-  "blocked": {
-   "Action tongue reach 5 m, opposed grapple; target pulled up to 3 m on success.": "C-GRAPPLE"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
   ]
  },
  {
@@ -3616,7 +3657,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3629,7 +3670,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:climb"
   ],
   "blocked": {
    "cold exposure affects as ordinary ectotherm.": "C-DM"
@@ -3653,7 +3696,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3666,7 +3709,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:climb"
   ],
   "blocked": {},
   "tests": [
@@ -3688,8 +3733,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3701,13 +3746,16 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "ability:web",
+   "mode:ground"
   ],
   "blocked": {
-   "Action web at 5 m; AGI resistance DC14 or restrained; escape STR+Athletics DC14 action; web HP4 DR0.": "C-RESTRAIN"
+   "web HP4 DR0.": "C-OBJECT"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Holds.test_web_and_vines_restrain_with_their_authored_escape"
   ]
  },
  {
@@ -3725,7 +3773,7 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3738,7 +3786,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {},
   "tests": [
@@ -3761,7 +3810,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3774,7 +3823,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Carry capacity per transport rules if trained; not a free mount.": "C-CARRY"
@@ -3795,7 +3845,7 @@
   "row_sha256": "d22742e0d5a060bb81dee78fcf5b27809cb0d3a0a3f2254961fff207c92f7f5a",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3808,7 +3858,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Scent tracking Survival rank 3": "C-CHECK"
@@ -3832,7 +3883,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3845,7 +3896,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -3870,7 +3922,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3883,7 +3935,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Stone: once per encounter action increase DR by 2 until next turn start, 4 MP.": "C-DEFEND"
@@ -3906,7 +3959,7 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3919,7 +3972,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Radiance: emits gentle light within 3 m; voluntary dismissal; no damage from light.": "C-OBJECT"
@@ -3942,7 +3996,7 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3955,7 +4009,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:climb"
   ],
   "blocked": {},
   "tests": [
@@ -3977,7 +4033,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3990,7 +4046,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:flight"
   ],
   "blocked": {
    "action spine volley one target 20 m AGI+rank4 vs defense, 2d6 pierce, 3 SP; no STR damage on ranged volley.": "C-ATTACK"
@@ -4014,7 +4072,7 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4027,7 +4085,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Action multihead sweep: make two attacks against distinct adjacent targets, 4 SP; no extra independent turns.": "C-MULTI"
@@ -4050,7 +4109,7 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4063,7 +4122,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Radiance: action touch suppress one identified mundane poison for 1 min, 4 MP; not permanent cure.": "C-HEAL"
@@ -4086,7 +4146,7 @@
    "material.resin@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4099,11 +4159,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
-   "Verdance: biological shape mimics one roughly equal-sized inert object while stationary; opposed disguise vs investigation": "C-CONCEAL",
-   "adhesive grapple rank3 action.": "C-GRAPPLE"
+   "Verdance: biological shape mimics one roughly equal-sized inert object while stationary; opposed disguise vs investigation": "C-CONCEAL"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4123,7 +4183,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4136,11 +4196,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:swim"
   ],
-  "blocked": {
-   "grapple with Athletics rank 3 at 3 m; target can escape normally.": "C-GRAPPLE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -4160,7 +4220,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4173,7 +4233,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Umbra: action create one visual duplicate for 1 min, 4 MP; interaction exposes duplicate, no forced miss.": "C-CONCEAL"
@@ -4197,7 +4258,7 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4210,7 +4271,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:flight"
   ],
   "blocked": {
    "Umbra action complex illusion 10 m radius, 11 MP concentration up to 1 min; investigation vs INT+Umbra rank5 reveals, no mind control.": "C-CONCEAL"
@@ -4234,7 +4297,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4247,7 +4310,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Frost: action create 3 m mist sphere from ambient moisture for 1 min concentration, 4 MP; visual obscure only.": "C-CONCEAL"
@@ -4271,7 +4335,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4284,7 +4348,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Pack capacity 100 kg": "C-CARRY",
@@ -4309,7 +4374,7 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4322,7 +4387,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Umbra action conceal visual presence of itself and two willing nearby creatures 1 min, 11 MP concentration; ends on hostile action per recipient": "C-CONCEAL",
@@ -4347,7 +4413,7 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4360,7 +4426,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Umbra: sees ordinary darkness 30 m": "C-SENSE",
@@ -4385,7 +4452,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4398,7 +4465,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -4422,7 +4490,7 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4435,7 +4503,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Verdance: blends into existing flowers, +2 Stealth in suitable vegetation only.": "C-CHECK"
@@ -4458,7 +4527,7 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4471,7 +4540,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:swim"
   ],
   "blocked": {},
   "tests": [
@@ -4492,7 +4563,7 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4505,7 +4576,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:climb"
   ],
   "blocked": {},
   "tests": [
@@ -4526,7 +4599,7 @@
    "material.paper@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4539,7 +4612,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight"
   ],
   "blocked": {
    "water damage": "C-DM",
@@ -4564,7 +4638,7 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4577,7 +4651,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:flight"
   ],
   "blocked": {
    "Radiance heal living touched target 4d6+SPI, 11 MP; no resurrection of self or others.": "C-HEAL"
@@ -4600,7 +4676,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4613,7 +4689,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Arcane: teleport to visible clear surface within 5 m, action, 4 MP; no ward bypass.": "C-TELEPORT"
@@ -4637,7 +4714,7 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -4650,7 +4727,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:natural"
+   "ability:natural",
+   "mode:ground"
   ],
   "blocked": {
    "may heal living touched target 2d6+SPI, 4 MP.": "C-HEAL",
@@ -4673,7 +4751,7 @@
   "row_sha256": "aa4ae761b95a1fb3862ff9962b59e8261d2f6fff8e1b1351b7372c172773c5cc",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4686,7 +4764,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "can pass through rat-sized openings.": "C-MOVE"
@@ -4710,7 +4789,7 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4723,7 +4802,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight",
+   "mode:ground"
   ],
   "blocked": {},
   "tests": [
@@ -4745,7 +4826,7 @@
    "material.ink@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4758,11 +4839,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:swim"
   ],
   "blocked": {
-   "action sweep two distinct targets within 5 m, 4 SP": "C-MULTI",
-   "grapples using Athletics rank4": "C-GRAPPLE"
+   "action sweep two distinct targets within 5 m, 4 SP": "C-MULTI"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4780,7 +4861,7 @@
   "row_sha256": "a9f0cd744e8566f94fc7fc91a587815258ab4d4373bdf268b8c7b34c4c76bb43",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4793,7 +4874,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "+2 resistance against fear": "C-CHECK",
@@ -4819,8 +4901,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4832,13 +4914,15 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "rider:slow"
   ],
-  "blocked": {
-   "after damaging bite, target movement -2 m until next turn start, nonstacking.": "C-RIDER"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking",
+   "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects"
   ]
  },
  {
@@ -4855,7 +4939,7 @@
    "material.veilcap@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4868,7 +4952,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight"
   ],
   "blocked": {
    "Umbra: adjacent area visually obscured while swarm spends action, 2 MP per round": "C-CONCEAL"
@@ -4892,7 +4977,7 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4905,7 +4990,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "no automatic death from a splash.": "C-DM",
@@ -4930,7 +5016,7 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -4943,7 +5029,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:natural"
+   "ability:natural",
+   "mode:ground"
   ],
   "blocked": {
    "physical resistance while incorporeal.": "C-STATE"
@@ -4968,7 +5055,7 @@
    "material.veilcap@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4981,7 +5068,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Umbra: action, become visually concealed in dim light for 1 min or until attack; 2 MP; no physical invisibility in full light.": "C-CONCEAL"
@@ -5004,7 +5092,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5017,7 +5105,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:swim"
   ],
   "blocked": {
    "detects blood in nearby water when currents carry it.": "C-SENSE"
@@ -5040,7 +5129,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5053,7 +5142,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -5078,8 +5168,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5091,13 +5181,14 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "rider:venom"
   ],
-  "blocked": {
-   "If bite deals HP damage, target VIT resistance DC12 or takes 1d4 poison damage once at start of next turn.": "C-RIDER"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored"
   ]
  },
  {
@@ -5115,7 +5206,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5128,7 +5219,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Athletics rank 2 for leaping obstacles.": "C-CHECK"
@@ -5152,7 +5244,7 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5165,7 +5257,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Stone action shift through loose gravel at half movement; no passage through intact stone.": "C-MOVE",
@@ -5190,7 +5283,7 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5203,7 +5296,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "+2 resistance to forced movement.": "C-CHECK",
@@ -5228,7 +5322,7 @@
    "material.basalt@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5241,7 +5335,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "after 6 m straight run +2 damage; no free extra action.": "C-CHARGE"
@@ -5265,7 +5360,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5278,7 +5373,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:flight"
   ],
   "blocked": {
    "Storm breath action 20 m line 5d6+SPI lightning AGI DC22 half, 11 MP; no forced movement on successful resistance.": "C-AREA"
@@ -5301,7 +5398,7 @@
    "material.resonant_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5314,7 +5411,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:natural"
+   "ability:natural",
+   "mode:flight"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -5339,7 +5437,7 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5352,7 +5450,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight"
   ],
   "blocked": {
    "Radiance: action heal willing touched living creature 1d6+SPI HP, 2 MP; recoverable cap applies.": "C-HEAL"
@@ -5376,7 +5475,7 @@
    "material.comfrey@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5389,10 +5488,10 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
-   "action lash grapple reach 3 m Athletics rank3": "C-GRAPPLE",
    "cannot pursue beyond root range unless uprooted.": "C-MOVE"
   },
   "tests": [
@@ -5414,7 +5513,7 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5427,7 +5526,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "ability:lightning"
+   "ability:lightning",
+   "mode:flight"
   ],
   "blocked": {
    "natural attack: Talon": "AUTH-CONFLICT"
@@ -5453,8 +5553,8 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5466,11 +5566,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "ability:roots",
+   "mode:ground"
   ],
-  "blocked": {
-   "action existing roots restrain target within 5 m, VIT DC16, escape STR+Athletics DC16, 4 MP concentration up to 1 min.": "C-RESTRAIN"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -5490,8 +5590,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5503,13 +5603,15 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "ability:vines",
+   "mode:ground"
   ],
-  "blocked": {
-   "Verdance: action existing vines restrain one target within 5 m, VIT resistance DC15, escape STR+Athletics DC15 action, 4 MP, concentration up to 1 min.": "C-RESTRAIN"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Holds.test_web_and_vines_restrain_with_their_authored_escape",
+   "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three"
   ]
  },
  {
@@ -5527,7 +5629,7 @@
    "material.steel@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5540,11 +5642,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "Artifice rank 3 for its fixed textile task": "C-CHECK",
-   "action bind adjacent target, opposed grapple rank 2.": "C-GRAPPLE",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
@@ -5565,7 +5667,7 @@
    "material.resonant_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5578,7 +5680,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:swim"
   ],
   "blocked": {
    "Storm: detect nearby movement through water vibrations within 10 m, not across barriers.": "C-SENSE"
@@ -5602,7 +5705,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5615,7 +5718,9 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground",
+   "mode:flight"
   ],
   "blocked": {
    "Frost breath action 15 m cone 5d6+SPI cold VIT DC22 half, 11 MP.": "C-AREA"
@@ -5638,7 +5743,7 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5652,7 +5757,8 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "ability:fear"
+   "ability:fear",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -5677,7 +5783,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5690,7 +5796,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "When ally is adjacent to target, +1 attack (one bonus only).": "C-PACK"
@@ -5699,7 +5806,9 @@
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_a_changed_or_unmapped_row_fails_closed",
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
-   "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery"
+   "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery",
+   "test_m8_creatures.py::Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored",
+   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
   ]
  },
  {
@@ -5717,7 +5826,7 @@
    "material.resin@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5730,7 +5839,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -5754,7 +5864,7 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5767,7 +5877,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:swim"
   ],
   "blocked": {
    "shell DR8 only where shell protects; exposed head and limbs DR2 on justified called strike; no invulnerability.": "C-LOCATION"
@@ -5791,7 +5902,7 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5804,7 +5915,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:flight"
   ],
   "blocked": {
    "may pass thin nonwarded walls at half move, cannot end inside.": "C-MOVE",
@@ -5827,7 +5939,7 @@
   "row_sha256": "fef7f3c00f849ca7c810b2ea6e4d07e21577003bd84c250048b34649a37ba24e",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C2",
+  "mapping": "creatures C1-C3",
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5840,7 +5952,8 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
-   "natural attack"
+   "natural attack",
+   "mode:ground"
   ],
   "blocked": {
    "zero-HP life state of a nonliving body": "C-LIFE"
@@ -30213,6 +30326,7 @@
   "covers": "willing creature within 10 m: +1 to the next consequential resistance check within 10 min, expended on use; refined 20 m; mastered +2; never stacks",
   "blocked": {},
   "tests": [
+   "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects",
    "test_m8_spells.py::CheckModifiers.test_bless_is_expended_and_never_stacks"
   ]
  },

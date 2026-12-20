@@ -468,3 +468,249 @@ class Magic(Creatures):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Riders(Creatures):
+    """C3: on-hit riders of natural attacks: delayed venom, slow, chill and numbing, each resisted where authored."""
+    for _name in [n for n in dir(Creatures) if n.startswith("test_")]:
+        locals()[_name] = None
+    put = sp.CheckModifiers.put
+    check = sp.CheckModifiers.check
+    master = sp.Protection.master
+
+    def battle(self, *order):
+        """Initiative faces chosen so the totals (face + AGI) fall in the listed order."""
+        agi = [c.derived(self.db, c.load(self.db, who))["effective"]["AGI"] for who in order]
+        self.op(dict(op="start_battle", actors=list(order), tie_order=list(order), public=True),
+                [17 - i - a for i, a in enumerate(agi)])
+
+    def end(self, who, faces=()):
+        return self.op(dict(op="end_turn", actor=who, public=True), list(faces))
+
+    def move(self, who, m):
+        return self.op(dict(op="move", actor=who, meters=m, public=True))
+
+    def test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored(self):
+        self.make("pc")
+        self.spawn("sn", "creature.snake")                   # bite 1d4-3 piercing; VIT DC12 or 1d4 poison next turn
+        hp = lambda: c.load(self.db, "pc")["resources"]["hp"]
+        full = hp()
+        venom = dict(HARM, lethal=False)
+        self.battle("sn", "pc")
+        with self.assertRaisesRegex(ValueError, "harm terms exactly for a venom rider"):
+            self.hit("sn", "pc", [19, 4, 1])
+        out = self.hit("sn", "pc", [19, 4, 1], rider_harm=venom)
+        self.assertEqual((out["damage"], out["rider"]), (1, {"resisted": False, "venom": "at the start of the target's next turn"}))
+        self.assertEqual(hp(), full - 1)
+        turn = self.end("sn", [3])                           # the venom die is rolled when the target's turn starts
+        self.assertEqual((turn["active"], turn["venom"], hp()), ("pc", [3], full - 4))
+        self.assertNotIn("delayed", c.load(self.db, "pc"))
+        self.end("pc")
+        resisted = self.hit("sn", "pc", [19, 4, 20], rider_harm=venom)
+        self.assertEqual(resisted["rider"], {"resisted": True})
+        self.end("sn")
+        self.end("pc")
+        self.hit("sn", "pc", [19, 4, 1], rider_harm=venom)
+        ended = self.op(dict(op="end_battle", actor="sn", resolution="truce", reason="Synthetic", public=True), [2])
+        self.assertEqual(ended["venom"], {"pc": [2]})       # owed venom resolves when the battle ends first
+        before = hp()
+        outside = self.hit("sn", "pc", [19, 4, 1, 4], rider_harm=venom)   # no turns outside a battle: at once
+        self.assertEqual((outside["rider"]["venom"], hp()), (4, before - 5))
+        missed = self.hit("sn", "pc", [2], rider_harm=venom)
+        self.assertNotIn("rider", missed)
+        with self.assertRaisesRegex(ValueError, "rider terms belong to a natural attack"):
+            self.hit("pc", "sn", [19, 4], rider_harm=venom)
+        self.spawn("wolf", "creature.wolf")
+        with self.assertRaisesRegex(ValueError, "harm terms exactly"):
+            self.hit("wolf", "pc", [19, 4], rider_harm=venom)  # a creature without venom declares none
+        with self.assertRaisesRegex(ValueError, "rider"):
+            src = self.src("creature.snake")
+            cr.program({"id": "creature.snake", "version": 1},
+                       dict(src, special_abilities_text=src["special_abilities_text"].replace("DC12", "DC13")))
+
+    def test_slow_and_chill_reduce_movement_without_stacking(self):
+        self.make("pc")
+        self.spawn("rw", "creature.rime_wolf")               # after a damaging bite: -2 m until the wolf's next turn
+        self.battle("rw", "pc")
+        out = self.hit("rw", "pc", [19, 4])
+        self.assertEqual(out["rider"], {"slowed_m": 2})       # no resistance is authored for this rider
+        self.end("rw")
+        with self.assertRaises(ValueError):
+            self.move("pc", 9)
+        self.assertEqual(self.move("pc", 8)["moved_m"], 8)
+        self.end("pc")                                       # the wolf's turn starts: its slow ends
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE target='pc'").fetchone())
+        self.op(dict(op="end_battle", actor="rw", resolution="truce", reason="Synthetic", public=True))
+        self.spawn("g1", "creature.ghoul")                   # VIT DC15 or -2 m through the target's next turn
+        self.spawn("g2", "creature.ghoul")
+        self.battle("g1", "g2", "pc")
+        self.assertEqual(self.hit("g1", "pc", [19, 4, 1])["rider"], {"resisted": False, "slowed_m": 2})
+        self.end("g1")
+        self.assertEqual(self.hit("g2", "pc", [19, 4, 1])["rider"], {"resisted": False, "slowed_m": 2})
+        self.end("g2")
+        with self.assertRaises(ValueError):
+            self.move("pc", 9)                               # nonstacking: two ghouls still take 2 m
+        self.assertEqual(self.move("pc", 8)["moved_m"], 8)
+        self.end("pc")                                       # through the target's turn, then gone
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='slow:through'").fetchone())
+
+    def test_numbing_and_claimed_resistance_effects(self):
+        self.make("pc")
+        self.spawn("cc", "creature.carrion_crawler")         # VIT DC15 or disadvantage on the next physical check
+        out = self.hit("cc", "pc", [19, 4, 1])
+        self.assertEqual(out["rider"], {"resisted": False, "condition": "numbed"})
+        self.assertEqual(self.check("pc", "Lore", [], [10], attribute="INT")["total"],
+                         10 + c.derived(self.db, c.load(self.db, "pc"))["effective"]["INT"] + e.rank(c.load(self.db, "pc"), "Lore"))
+        self.assertTrue(self.db.execute("SELECT 1 FROM effect WHERE channel='condition:numbed'").fetchone())
+        numbed = self.check("pc", "Athletics", [], [15, 3], attribute="STR")
+        self.assertEqual(numbed["faces"], [15, 3])
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='condition:numbed'").fetchone())
+        # A resistance effect the target holds applies to a creature rider through the check bridge.
+        bless = sp.ref("radiance.bless")
+        self.learn("pr", [bless])
+        fx = self.put("pr", bless, target="pc", distance=10)
+        pc = c.load(self.db, "pc")
+        face = 15 - c.derived(self.db, pc)["effective"]["VIT"] - e.rank(pc, "Endurance") - 1
+        claimed = self.hit("cc", "pc", [19, 4, face], rider_resistance={"effects": [fx]})
+        self.assertEqual(claimed["rider"], {"resisted": True})
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE id=?", (fx,)).fetchone())   # expended
+        with self.assertRaisesRegex(ValueError, "no resisted rider"):
+            self.spawn("rw", "creature.rime_wolf")
+            self.hit("rw", "pc", [19, 4], rider_resistance={})
+
+
+class Grapples(Riders):
+    """C3: creature grapples through the ordinary maneuver, at the authored rank, reach, medium and pull."""
+    test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
+    test_slow_and_chill_reduce_movement_without_stacking = None
+    test_numbing_and_claimed_resistance_effects = None
+    TERMS = dict(attribute="STR", skill="Athletics", modifier=0)
+
+    def grab(self, who, target, faces, **kw):
+        return self.op(dict(op="maneuver", actor=who, name="grapple", target=target, outcome="restrained", public=True,
+                            opposition=dict(attacker=self.TERMS, defender=self.TERMS, binary="threshold"), **kw), faces)
+
+    def test_grapples_use_the_authored_rank_reach_medium_and_pull(self):
+        self.make("pc")
+        pc = c.load(self.db, "pc")
+        mine = c.derived(self.db, pc)["effective"]["STR"] + e.rank(pc, "Athletics")
+        self.spawn("br", "creature.bear")                    # "May grapple using Athletics rank 3" (sheet rank 2)
+        bear = 4 + 3
+        self.battle("br", "pc")
+        # Faces where only the authored rank wins: at the sheet rank 2 the bear would tie and lose.
+        face = mine - bear + 1 + 10
+        self.assertTrue(self.grab("br", "pc", [10, face])["applied"])
+        self.end("br")
+        escape = dict(op="release_condition", actor="pc", target="pc", source="br", condition="restrained",
+                      reason="Synthetic struggle", route="escape", public=True)
+        # The hold also uses rank 3: a total that would beat the sheet rank still fails.
+        self.assertFalse(self.op(escape, [bear - mine + 10, 10])["released"])
+        self.op(dict(op="end_battle", actor="pc", resolution="truce", reason="Synthetic", public=True))
+        self.spawn("fr", "creature.giant_frog")              # tongue reach 5 m; pulled up to 3 m on success
+        self.spawn("cr", "creature.crocodile")               # "Athletics rank 3 to grapple in water"
+        self.spawn("wf", "creature.wolf")                    # no authored grapple: the ordinary maneuver
+        self.make("ally")
+        self.battle("fr", "cr", "wf", "ally")
+        with self.assertRaisesRegex(ValueError, "reach"):
+            self.grab("fr", "ally", [20, 1], distance_m=6)
+        with self.assertRaises(ValueError):
+            self.grab("fr", "ally", [20, 1], distance_m=5, pull_m=4)
+        out = self.grab("fr", "ally", [20, 1], distance_m=5, pull_m=3)
+        self.assertEqual((out["applied"], out["pulled_m"], out["rolls"][0]["modifier"]), (True, 3, 2 + 2))  # sheet rank: none authored
+        self.end("fr")
+        with self.assertRaisesRegex(ValueError, "medium"):
+            self.grab("cr", "ally", [20, 1])
+        with self.assertRaisesRegex(ValueError, "medium"):
+            self.grab("cr", "ally", [20, 1], medium="mud")
+        self.assertTrue(self.grab("cr", "ally", [20, 1], medium="water")["applied"])
+        self.end("cr")
+        with self.assertRaisesRegex(ValueError, "no authored grapple terms"):
+            self.grab("wf", "ally", [20, 1], distance_m=1)
+        with self.assertRaisesRegex(ValueError, "STR \\+ Athletics"):
+            cr.grapple_terms(self.db, c.load(self.db, "fr"),
+                             dict(opposition=dict(attacker=dict(self.TERMS, skill="Unarmed"))))
+        self.assertTrue(self.grab("wf", "ally", [20, 1])["applied"])
+
+
+class Holds(Riders):
+    """C3: restraining abilities: resisted per target, authored escape DC, concentration or expiry, scene features."""
+    test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
+    test_slow_and_chill_reduce_movement_without_stacking = None
+    test_numbing_and_claimed_resistance_effects = None
+
+    def hold(self, who, name, targets, faces, **kw):
+        return self.op(dict(op="creature_ability", actor=who, ability=name, targets=targets, reason="Synthetic contest",
+                            public=True, **kw), faces)
+
+    def escape(self, who, source, faces, attribute="STR", skill="Athletics"):
+        return self.op(dict(op="release_condition", actor=who, target=who, source=source, condition="restrained",
+                            reason="Synthetic struggle", route="escape", public=True,
+                            ability=dict(attribute=attribute, skill=skill)), faces)
+
+    def held(self, who):
+        return [r[0] for r in self.db.execute("SELECT source FROM condition_instance WHERE target=? AND kind='restrained'", (who,))]
+
+    def test_web_and_vines_restrain_with_their_authored_escape(self):
+        self.make("pc")
+        pc = c.load(self.db, "pc")
+        brawn = c.derived(self.db, pc)["effective"]["STR"] + e.rank(pc, "Athletics")
+        self.spawn("sp", "creature.giant_spider")            # web 5 m, AGI DC14, escape STR+Athletics DC14, no MP
+        with self.assertRaisesRegex(ValueError, "range"):
+            self.hold("sp", "web", [dict(target="pc", distance_m=6)], [1])
+        out = self.hold("sp", "web", [dict(target="pc", distance_m=5)], [1])
+        self.assertEqual(out["targets"], {"pc": {"restrained": True, "hold_hp": 4}})
+        self.assertEqual(self.held("pc"), ["sp"])
+        with self.assertRaisesRegex(ValueError, "movement restricted"):
+            self.battle("pc", "sp"); self.move("pc", 1)
+        with self.assertRaisesRegex(ValueError, "does not allow that escape"):
+            self.escape("pc", "sp", [20], attribute="AGI", skill="Acrobatics")
+        self.assertFalse(self.escape("pc", "sp", [14 - brawn - 1])["released"])   # one short of DC14
+        self.end("pc"); self.end("sp")
+        self.assertTrue(self.escape("pc", "sp", [14 - brawn])["released"])
+        self.assertEqual(self.held("pc"), [])
+        self.op(dict(op="end_battle", actor="pc", resolution="truce", reason="Synthetic", public=True))
+        self.spawn("vc", "creature.vinecat")                 # existing vines, VIT DC15, escape DC15, 4 MP, conc. 1 min
+        vines = [dict(target="pc", distance_m=5)]
+        with self.assertRaisesRegex(ValueError, "scene feature"):
+            self.hold("vc", "vines", vines, [1])
+        mp = c.load(self.db, "vc")["resources"]["mp"]
+        out = self.hold("vc", "vines", vines, [1], scene="existing vines")
+        self.assertEqual((out["targets"]["pc"]["restrained"], out["payment"]["mp"]), (True, 4))
+        self.assertEqual(c.load(self.db, "vc")["resources"]["mp"], mp - 4)
+        with self.assertRaisesRegex(ValueError, "already concentrating"):
+            self.hold("vc", "vines", vines, [1], scene="existing vines")
+        self.op(dict(op="advance", seconds=61))              # concentration up to 1 min
+        self.assertEqual(self.held("pc"), [])
+        resisted = self.hold("vc", "vines", vines, [20], scene="existing vines")
+        self.assertEqual(resisted["targets"], {"pc": {"restrained": False}})
+
+    def test_glare_expires_with_the_targets_turn_and_roots_take_three(self):
+        self.make("pc")
+        self.make("a1"); self.make("a2"); self.make("a3")
+        self.spawn("bs", "creature.basilisk")                # visible target 10 m, VIT DC17 or restrained to turn end
+        self.battle("bs", "pc")
+        with self.assertRaisesRegex(ValueError, "visible"):
+            self.hold("bs", "glare", [dict(target="pc", distance_m=10)], [1])
+        self.hold("bs", "glare", [dict(target="pc", distance_m=10, visible=True)], [1])
+        self.assertEqual(self.held("pc"), ["bs"])
+        self.end("bs")
+        with self.assertRaisesRegex(ValueError, "does not allow an escape"):
+            self.escape("pc", "bs", [20])
+        with self.assertRaisesRegex(ValueError, "movement restricted"):
+            self.move("pc", 1)
+        self.end("pc")                                       # the glare ends with the target's turn
+        self.assertEqual(self.held("pc"), [])
+        self.op(dict(op="end_battle", actor="bs", resolution="truce", reason="Synthetic", public=True))
+        self.spawn("tr", "creature.elder_treant")            # up to three targets in roots within 10 m, VIT DC22
+        four = [dict(target=t, distance_m=10) for t in ("pc", "a1", "a2", "a3")]
+        with self.assertRaisesRegex(ValueError, "too many"):
+            self.hold("tr", "roots", four, [1] * 4, scene="existing roots")
+        out = self.hold("tr", "roots", four[:3], [1, 20, 1], scene="existing roots")   # DC22: even a 20 fails here
+        self.assertEqual({t: v["restrained"] for t, v in out["targets"].items()}, {"pc": True, "a1": True, "a2": True})
+        self.assertEqual(len(e.maintained(self.db, "tr")), 3)
+        e.stop_concentration(self.db, "tr")                  # concentration ends: every root hold ends
+        self.assertEqual(self.held("pc") + self.held("a1") + self.held("a2"), [])
+        src = self.src("creature.vinecat")
+        with self.assertRaisesRegex(ValueError, "vines"):
+            cr.program({"id": "creature.vinecat", "version": 1},
+                       dict(src, special_abilities_text=src["special_abilities_text"].replace("DC15, escape", "DC14, escape")))

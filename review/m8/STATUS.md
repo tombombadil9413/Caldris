@@ -621,6 +621,55 @@ The player approved R-M8-08 on 2026-12-20 (DECISIONS.md, d75e644). This tranche 
 
 **Regression:** 334 tests OK on Python 3.12.3 and 3.13.18 (`python3.1x -B -m unittest discover -s tests -p 'test_*.py'`). `review/m8/gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent d75e644): 100 creatures tested.
 
+## 4t. Batch C3a · on-hit riders, grapples and restraints
+
+All 28 clauses in these three families are mapped: 7 RIDER, 14 GRAPPLE and 7 RESTRAIN. Every term is checked against the pinned prose: DC, dice, metres, rank, MP, escape terms, duration and target count. A changed row fails closed.
+
+**Riders.** A rider fires only when the natural attack actually dealt HP damage to a living target.
+- *Resisted riders.* The target resists with the authored attribute and DC. The skill is the resistance skill for that attribute (VIT Endurance, AGI Acrobatics, SPI Spiritual Attunement, STR Athletics). The check runs through the shared check bridge in the `resistance` context, so a resistance effect the target holds, such as Bless, applies when claimed in `rider_resistance` and is spent.
+- *Refactor.* The C2 wight's fear now uses the same bridge, with `against: "fear"`.
+
+| Creature | Rider |
+|---|---|
+| Snake | VIT DC12 or 1d4 poison at the start of the target's next turn |
+| Giant centipede | VIT DC14 or 1d6 poison at the start of the target's next turn |
+| Rime wolf | No resistance; −2 m movement until the wolf's next turn starts (the spell slow channel) |
+| Ghoul | VIT DC15 or −2 m through the target's next turn |
+| Carrion crawler | VIT DC15 or disadvantage on the next physically demanding check (`numbed`) |
+
+- *Venom harm terms.* The attack must declare `rider_harm` for venom, before any RNG. The venom die is rolled when the target's turn starts. If the battle ends first, owed venom resolves at `end_battle`. Outside a battle, where there are no turns, it resolves at once.
+- *Stacking.* Riders from the same creature type do not stack. They group by source, like spell sources, so two ghouls still take 2 m.
+
+**Grapples.** These use the ordinary grapple maneuver: opposed STR + Athletics, outcome restrained, the normal escape.
+- *Authored rank.* Where the row states a rank, that rank governs both the grab and the hold against escape: bear 3, crocodile 3, giant eagle 2, giant crab 3, mire lurker 3, reef kraken 4, drowned dead 2, mimic 3, thorn maw 3, weaver automaton 2. The giant frog states none and uses its sheet rank.
+- *Reach and medium.* Authored reach: frog 5 m, mire lurker 3 m, thorn maw 3 m; otherwise 1 m. The crocodile grapples only when the DM declares "water". The frog's pull of up to 3 m is declared feasible and recorded.
+- *Other creatures.* A creature without authored grapple terms uses the plain maneuver. The giant eagle's "movement while carrying" stays blocked (C-CARRY).
+
+**Restraints.** These are `creature_ability` actions with a `targets` list. Each target resists separately with its own claims. A failure leaves the target restrained.
+
+| Creature | Hold |
+|---|---|
+| Giant spider web | 5 m, AGI DC14, escape STR + Athletics DC14, no stated duration, so it lasts until escaped |
+| Vinecat vines | 5 m, existing vines, VIT DC15, escape DC15, 4 MP, concentration up to 1 min |
+| Verdant elemental roots | 5 m, existing roots, VIT DC16, escape DC16, 4 MP, concentration up to 1 min |
+| Elder treant roots | Up to three targets within 10 m, existing roots, VIT DC22, escape DC22, 11 MP, concentration up to 1 min |
+| Basilisk glare | 10 m, visible target, VIT DC17, until the end of the target's next turn, with no escape |
+
+- *Concentration holds* use the existing effect-linked condition, so ending concentration or expiry ends every hold.
+- *Holds without concentration* (web, glare) use a new condition cause, `creature`, which the audit validates against the source creature's program.
+- *Escape* is an action: the authored attribute + skill against the authored DC.
+- *Blocked.* The web's HP 4 DR 0 is recorded in the result, but destroying the web needs object state (C-OBJECT).
+
+**Readings to confirm (§6).**
+- "Until next turn start" (rime wolf) is the attacker's next turn. Read as the target's, it would never affect the target's movement.
+- "Through next turn" (ghoul) and "until next turn end" (basilisk) are the target's next turn.
+- VIT resistance uses Endurance, and so on by attribute.
+- Venom outside a battle resolves at once, and owed venom resolves at the end of the battle.
+
+**Tests:** `tests/test_m8_creatures.py::Riders` (3), `::Grapples` (1) and `::Holds` (2).
+
+**Regression:** 340 tests OK on Python 3.12.3 and 3.13.18. `gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent 16a48b7).
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
@@ -649,6 +698,11 @@ The player approved R-M8-08 on 2026-12-20 (DECISIONS.md, d75e644). This tranche 
   - *Harvest assistance.* Should a helper aid a harvest check? No general assistance rule exists, so collaboration is not offered.
   - *Missing ground speeds.* Twelve rows name flight or aquatic life with no ground figure, so ground movement is refused for them. Where a land speed is intended, it needs an authored figure. The intent matters most for the world turtle and reef kraken.
   - *Mode changes within a round.* I convert the remaining allowance proportionally, rounded against the creature. Please confirm.
+- **C3 timing and skill readings (confirm):**
+  - "Until next turn start" (rime wolf) means the attacker's next turn.
+  - "Through next turn" (ghoul) and "until next turn end" (basilisk glare) mean the target's next turn.
+  - A resistance named by attribute uses that attribute's resistance skill (VIT Endurance, AGI Acrobatics, SPI Spiritual Attunement, STR Athletics), through the check bridge.
+  - Delayed venom resolves at once outside a battle, and at `end_battle` if the target's turn never comes.
 - **Authoring request (AUTH-CONFLICT):** revise the ember hound's and thunderhawk's attack blocks so that each states either a physical bite or talon (STR, Unarmed, no MP) or the magical attack. Today the block mixes both.
 
 - **R-M8-01 · Area exposure without geometry.**

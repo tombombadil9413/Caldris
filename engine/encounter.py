@@ -370,9 +370,10 @@ def afflictions(db,ident):
     return protection(db,ident,"condition:pain"),expend_hindered(db,ident) or dreaded
 
 
-def expend_hindered(db,ident):
-    """C2 shade lash: disadvantage on the creature's next action (attack, spell attack or check), then expended."""
-    row=db.execute("select id from effect where target=? and channel='condition:hindered' order by id limit 1",(ident,)).fetchone()
+def expend_hindered(db,ident,kind="hindered"):
+    """C2 shade lash: disadvantage on the creature's next action (attack, spell attack or check), then expended.
+    C3 numbing (kind "numbed") is the same, for the next physically demanding check only."""
+    row=db.execute("select id from effect where target=? and channel=? order by id limit 1",(ident,"condition:"+kind)).fetchone()
     if not row: return False
     stop_effect(db,row["id"])
     return True
@@ -790,15 +791,17 @@ def dispatch(db,a,aid,slot,rng):
         require(a["actor"]==row[0],"not active combatant")
         if op=="end_battle":
             require(a["resolution"] in ("withdrawal","surrender","victory","truce") and label(a["reason"]),"adjudicated encounter resolution required")
+            from .creatures import turn_start
+            venom={who:dealt for (who,) in db.execute("select actor from combatant order by position").fetchall() if (dealt:=turn_start(db,who,rolls))}
             db.execute("delete from combatant");db.execute("delete from battle");db.execute("update encounter_guard set active=0")
-            result={"ended":True}
+            result={"ended":True,**({"venom":venom} if venom else {})}
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
             from .creatures import declare_mode
             moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
             hampered=db.execute("select 1 from condition_instance where target=? and kind='hampered'",(row[0],)).fetchone()
-            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,limit)//(2 if hampered else 1)-protection(db,row[0],"slow")+protection(db,row[0],"stride:ordinary")-moved))
+            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,limit)//(2 if hampered else 1)-protection(db,row[0],"slow")-protection(db,row[0],"slow:through")+protection(db,row[0],"stride:ordinary")-moved))
             db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters,limit,row[0]))
             result={"moved_m":meters}
             if change:
@@ -819,8 +822,15 @@ def dispatch(db,a,aid,slot,rng):
                 from .creatures import movement as base_move
                 for (who,) in db.execute("select actor from combatant").fetchall():
                     db.execute("update combatant set movement_limit=? where actor=?",(base_move(db,c.load(db,who)),who))
+            for (key,) in db.execute("select id from effect where target=? and channel='slow:through'",(a["actor"],)).fetchall():
+                stop_effect(db,key)   # C3 chill: through the target's next turn
+            for held in db.execute("select * from condition_instance where target=? and cause='creature' and expiry is not null",(a["actor"],)).fetchall():
+                adj.remove_condition(db,held)   # C3 glare: until the target's turn ends
             db.execute("update battle set turn=?,round=round+?",(pos,int(pos==0)))
             result["active"]=db.execute("select actor from combatant where position=?",(pos,)).fetchone()[0]
+            from .creatures import turn_start
+            dealt=turn_start(db,result["active"],rolls)
+            if dealt: result["venom"]=dealt
             now=k.state(db)["seconds"]
             for ident in [r[0] for r in db.execute("select e.id from effect e join scheduled s on s.id=e.expiry where e.caster=? and (e.channel='slow' or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
                 stop_effect(db,ident)
@@ -860,7 +870,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural","thrown"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural","thrown","rider_harm","rider_resistance"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -870,6 +880,7 @@ def physical(db,a,rolls,consume=True):
     ident=a["actor"];target=a["target"]
     require(ident!=target,"use separate attacker and defender")
     actor=c.load(db,ident); other=c.load(db,target)
+    require(not ({"rider_harm","rider_resistance"}&a.keys()) or (a["weapon"] is None and "creature" in actor),"rider terms belong to a natural attack")
     living(actor,True);living(other)
     label(a["reason"],2000)
     if consume: consume_turn(db,ident)
@@ -913,7 +924,7 @@ def physical(db,a,rolls,consume=True):
             weapon={"damage":{"count":1,"sides":4},"properties":[],"damage_type":"bludgeoning"}
             if a["weapon"] is None and "creature" in actor:  # M8E: the authored natural attack
                 from .creatures import natural_attack
-                weapon=natural_attack(db,actor,a["skill"],a["attribute"])
+                weapon=natural_attack(db,actor,a["skill"],a["attribute"],a)
                 if "distance_m" in a: require(integer(a["distance_m"])<=weapon["reach_m"],"beyond natural reach")
             if a["weapon"] is not None:
                 require(not db.execute("select 1 from condition_instance where target=? and kind='disarmed'",(ident,)).fetchone(),"recover weapon before use")
@@ -1036,6 +1047,10 @@ def physical(db,a,rolls,consume=True):
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
                   supernatural=op=="attack" and a.get("supernatural") is True)
         out={"damage":harm,"hit":True}
+        if op=="attack" and a["weapon"] is None and "creature" in actor:
+            from .creatures import on_hit
+            rider=on_hit(db,ident,actor,target,other,a,harm,rolls)
+            if rider: out["rider"]=rider
         if guard:
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)
             out["reaction"]=guard
@@ -1201,6 +1216,10 @@ def audit_world(db):
         require(not db.execute("select 1 from scheduled q left join survival s on s.deadline=q.id where q.prompt='Survival deadline' and q.resolved=0 and s.actor is null limit 1").fetchone(),"orphan survival deadline")
         for cond in db.execute("select c.*,s.resolved,s.due from condition_instance c left join scheduled s on c.expiry=s.id"):
             linked=cond["cause"]=="spell" and cond["kind"] in adj.SPELL_CONDITIONS and db.execute("select 1 from effect where id=? and target=? and caster=?",(cond["id"],cond["target"],cond["source"])).fetchone()
+            if cond["cause"]=="creature":
+                from .creatures import hold_spec
+                spec=hold_spec(db,cond["source"],cond["kind"])
+                linked=not spec["seconds"] and bool(cond["expiry"])==bool(spec["until"])
             require((adj.CAUSE.get(cond["kind"])==cond["cause"] or linked) and cond["target"]!=cond["source"],"invalid condition provenance")
             if cond["expiry"]: require(cond["resolved"]==0 and cond["due"]>=now,"invalid condition expiry")
     members=list(db.execute("select * from combatant order by position"))
@@ -1232,23 +1251,28 @@ def maneuver(db,a,rolls):
         db.execute("update combatant set movement_limit=? where actor=?",(allowance,ident))
         return {"movement_allowance_m":allowance}
     if name in ("disarm","grapple","shove"):
-        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",))
+        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m") if name=="grapple" else ()))
         target=c.load(db,a["target"]);living(target)
         require(a["target"]!=ident,"invalid opposed target")
         require(a["outcome"] in {"disarm":("disarmed",),"grapple":("restrained",),"shove":("displaced","prone")}[name],"invalid maneuver outcome")
         require(a["opposition"].get("binary")=="threshold","D01: declare raw-total opposed adjudication")
+        from .creatures import grapple_terms
+        authored=grapple_terms(db,actor,a) if name=="grapple" else None   # C3: the creature's authored grapple
         scores=[]
         for who,participant in (("attacker",actor),("defender",target)):
             t=a["opposition"][who];fields(t,("attribute","skill","modifier"))
             c.known_skill(db,t["skill"],participant["aptitude"])
-            bonus=c.derived(db,participant)["effective"][t["attribute"]]+rank(participant,t["skill"])+integer(t["modifier"],-100,100)
+            level=authored if who=="attacker" and authored is not None else rank(participant,t["skill"])
+            bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+integer(t["modifier"],-100,100)
             scores.append(rolls.dice("Opposed maneuver "+who,1,20,bonus))
         # Opposed ties favor the existing situation. Natural adjustments remain D01.
         won=scores[0]>scores[1]
         if won:
             adj.condition(db,a["target"],ident,a["outcome"],name,a.get("duration_seconds"))
             save(db,a["target"],target)
-        return {"applied":won}
+        out={"applied":won}
+        if won and "pull_m" in a: out["pulled_m"]=a["pull_m"]   # the frog's tongue: the declared feasible pull
+        return out
     fields(a,("op","name","actor","attacks","public"),("adjacent",))
     hits=a["attacks"]
     require(isinstance(hits,list) and len(hits)==(2 if name=="cleave" else 1),"wrong maneuver attack count")

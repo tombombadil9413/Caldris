@@ -308,6 +308,8 @@ def check_terms(db, action, dm=False):
             dreaded = expend_dread(db, action["actor"], 2) or dreaded
     from .encounter import expend_hindered
     dreaded = expend_hindered(db, action["actor"]) or dreaded
+    if physically_demanding(action):
+        dreaded = expend_hindered(db, action["actor"], "numbed") or dreaded   # C3 numbing venom
     return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
@@ -682,6 +684,9 @@ def validate_actor(db,ident,actor):
         require(any(r["id"]==name for r in actor["spells"]),"unknown mastered spell")
         integer(val)
     require(actor.get("life","alive") in ("alive","stable","dying","dead"),"invalid life state")
+    if "delayed" in actor:
+        from .creatures import validate_delayed
+        validate_delayed(db,actor["delayed"])
     from .adjudication import validate_life
     validate_life(db,ident,actor)
     for pending in actor.get("pending_learning_awards",[]):

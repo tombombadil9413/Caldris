@@ -20,7 +20,7 @@ from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer,
 
 PHYSICAL = ("bludgeoning", "piercing", "slashing")
 DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest"}
-MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE"}
+MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN"}
 BLOCKED = {
     "C-MAGIC": "innate magical attack or effect: needs a typed creature ability program (C2)",
     "C-MOVE": "movement mode or medium (flight, swim, climb, burrow, passage): no scene geometry",
@@ -65,13 +65,13 @@ PROGRAMS = {
     "rat": ("RANK C-MOVE", dict(ranks={"Stealth": 2})),
     "fox": ("C-CHECK C-SENSE", {}),
     "wolf": ("C-PACK", {}),
-    "bear": ("C-GRAPPLE*2", {}),
+    "bear": ("GRAPPLE*2", {}),
     "boar": ("C-CHARGE", {}),
     "stag": ("C-CHECK", {}),
     "lynx": ("RANK MODE", dict(ranks={"Stealth": 3})),
     "eagle": ("MODE*2 C-SENSE", {}),
-    "crocodile": ("MODE C-GRAPPLE", {}),
-    "snake": ("C-RIDER", {}),
+    "crocodile": ("MODE GRAPPLE", {}),
+    "snake": ("RIDER", {}),
     "shark": ("MODE C-SENSE", {}),
     "horse": ("C-CARRY*2", {}),
     "hound": ("C-CHECK NOTE", {}),
@@ -83,22 +83,22 @@ PROGRAMS = {
     "mule": ("C-CARRY C-CHECK", {}),
     "bison": ("C-CHARGE", {}),
     "giant_rat": ("RANK MODE", dict(ranks={"Stealth": 2})),
-    "giant_spider": ("C-RESTRAIN*4", {}),
+    "giant_spider": ("RESTRAIN*3 C-OBJECT", {}),
     "giant_boar": ("C-CHARGE", {}),
-    "giant_eagle": ("MODE*2 C-GRAPPLE", {}),
-    "giant_crab": ("MODE C-GRAPPLE", {}),
-    "giant_centipede": ("C-RIDER", {}),
-    "giant_frog": ("C-GRAPPLE*2", {}),
+    "giant_eagle": ("MODE*2 GRAPPLE", T(partial={"movement while carrying a grappled subject": "C-CARRY"})),
+    "giant_crab": ("MODE GRAPPLE", {}),
+    "giant_centipede": ("RIDER", {}),
+    "giant_frog": ("GRAPPLE*2", {}),
     "giant_lizard": ("MODE C-DM", {}),
     "giant_bat": ("MODE C-SENSE", {}),
     "giant_elk": ("C-REACH C-CHECK", {}),
     "shade_fox": ("C-CONCEAL*3", {}),
     "lantern_moth": ("C-OBJECT*3", {}),
     "ember_hound": ("TRAIT MAGIC*2", T(("fire", "resistant"))),
-    "rime_wolf": ("TRAIT C-RIDER", T(("cold", "resistant"))),
+    "rime_wolf": ("TRAIT RIDER", T(("cold", "resistant"))),
     "ironback_boar": ("C-DEFEND", {}),
     "thunderhawk": ("MODE MAGIC", {}),
-    "vinecat": ("C-RESTRAIN", {}),
+    "vinecat": ("RESTRAIN", {}),
     "prism_gecko": ("C-TELEPORT*2", {}),
     "mist_stag": ("C-CONCEAL*2", {}),
     "sunwing": ("MODE C-HEAL*2", {}),
@@ -115,12 +115,12 @@ PROGRAMS = {
     "skeleton": ("TRAIT LIFE TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_bleeding=True, **PD)),
     "armored_skeleton": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
     "zombie": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
-    "ghoul": ("C-RIDER*2", {}),
+    "ghoul": ("RIDER*2", {}),
     "wight": ("TRAIT MAGIC", T(POISON, **PD)),
     "wraith": ("LIFE MODE TRAIT C-MOVE", T(mundane=PHYSICAL)),
     "revenant": ("LIFE TRAIT C-CHECK C-REGEN", T(POISON, **PD)),
     "bone_colossus": ("TRAIT TRAIT NOTE", T(POISON, ("bludgeoning", "vulnerable"), **PD)),
-    "drowned_dead": ("MODE LIFE C-GRAPPLE", T(no_bleeding=True, no_breathing=True)),
+    "drowned_dead": ("MODE LIFE GRAPPLE", T(no_bleeding=True, no_breathing=True)),
     "crypt_oracle": ("LIFE MAGIC", {}),
     "clay_servant": ("TRAIT TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_breathing=True, **PD)),
     "bronze_guard": ("LIFE LIFE C-DEFEND", T(no_bleeding=True)),
@@ -131,31 +131,31 @@ PROGRAMS = {
     "crystal_sentinel": ("LIFE TRAIT MAGIC", T(("bludgeoning", "vulnerable"))),
     "paper_familiar": ("LIFE MODE TRAIT NOTE", T(("fire", "vulnerable"), partial={"water damage": "C-DM"})),
     "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
-    "weaver_automaton": ("LIFE C-CHECK C-GRAPPLE", {}),
+    "weaver_automaton": ("LIFE C-CHECK GRAPPLE", {}),
     "shade_elemental": ("MAGIC*3 C-STATE", {}),
     "radiant_elemental": ("LIFE MAGIC C-HEAL", {}),
     "flame_elemental": ("LIFE TRAIT MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
     "frost_elemental": ("LIFE TRAIT C-MOVE MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
     "stone_elemental": ("LIFE TRAIT C-MOVE*2", T(POISON, **PD)),
     "storm_elemental": ("LIFE MODE TRAIT MAGIC", T(("lightning", "immune"))),
-    "verdant_elemental": ("LIFE TRAIT C-RESTRAIN", T(("fire", "vulnerable"))),
+    "verdant_elemental": ("LIFE TRAIT RESTRAIN", T(("fire", "vulnerable"))),
     "arcane_elemental": ("LIFE MAGIC C-TELEPORT*2", {}),
     "cave_troll": ("C-REGEN*2", {}),
     "marsh_hydra": ("C-MULTI*2", {}),
-    "basilisk": ("C-RESTRAIN*2", {}),
+    "basilisk": ("RESTRAIN NOTE", {}),
     "manticore": ("MODE C-ATTACK*2", {}),
-    "mire_lurker": ("MODE C-GRAPPLE*2", {}),
-    "carrion_crawler": ("C-RIDER*2", {}),
-    "mimic": ("C-CONCEAL*2 C-GRAPPLE", {}),
+    "mire_lurker": ("MODE GRAPPLE*2", {}),
+    "carrion_crawler": ("RIDER*2", {}),
+    "mimic": ("C-CONCEAL*2 GRAPPLE", {}),
     "burrow_wyrm": ("MODE C-SENSE", {}),
-    "thorn_maw": ("LIFE TRAIT C-GRAPPLE C-MOVE", T(("fire", "vulnerable"))),
+    "thorn_maw": ("LIFE TRAIT GRAPPLE C-MOVE", T(("fire", "vulnerable"))),
     "mirror_beast": ("C-CONCEAL*2", {}),
     "salt_horror": ("LIFE TRAIT C-DM", T(POISON, partial={"water erosion": "C-DM"}, **PD)),
-    "reef_kraken": ("MODE C-MULTI C-GRAPPLE NOTE", {}),
+    "reef_kraken": ("MODE C-MULTI GRAPPLE NOTE", {}),
     "ash_dragon": ("MODE TRAIT C-AREA*2", T(("fire", "immune"), ("cold", "vulnerable"))),
     "white_dragon": ("MODE TRAIT C-AREA", T(("cold", "immune"), ("fire", "vulnerable"))),
     "storm_dragon": ("MODE TRAIT C-AREA*2", T(("lightning", "immune"))),
-    "elder_treant": ("LIFE TRAIT C-RESTRAIN", T(("fire", "vulnerable"))),
+    "elder_treant": ("LIFE TRAIT RESTRAIN", T(("fire", "vulnerable"))),
     "phoenix": ("MODE TRAIT C-HEAL*2", T(("fire", "resistant"))),
     "world_turtle": ("MODE C-LOCATION*3", {}),
     "mirror_sphinx": ("MODE C-CONCEAL*2", {}),
@@ -198,6 +198,33 @@ NATURAL = ("shade_elemental", "radiant_elemental", "flame_elemental", "frost_ele
 CONFLICTED = ("ember_hound", "thunderhawk")
 
 
+# Batch C3 · on-hit riders of the natural attack, each triggered by HP damage actually dealt to a living target.
+# resist: (attribute, DC) of the target's resistance check, or None where the row states no resistance.
+#   venom: (count, sides) poison damage once at the start of the target's next turn (rolled then, typed poison).
+#   slow: metres off the target's movement until the attacker's next turn starts (the spell slow channel).
+#   chill: metres off the target's movement through the target's next turn.
+#   numbed: disadvantage on the target's next physically demanding check.
+# Same-source riders never stack: they group by creature like spell sources.
+RIDERS = {
+    "snake": dict(resist=("VIT", 12), venom=(1, 4)),
+    "giant_centipede": dict(resist=("VIT", 14), venom=(1, 6)),
+    "rime_wolf": dict(resist=None, slow=2),
+    "ghoul": dict(resist=("VIT", 15), chill=2),
+    "carrion_crawler": dict(resist=("VIT", 15), numbed=True),
+}
+# C3 · grapples through the ordinary grapple maneuver (opposed STR + Athletics, outcome restrained, normal escape),
+# at the authored rank where the row states one (it governs both the grab and the hold against escape), within the
+# authored reach, in the authored medium, with the frog's authored pull. A row without a rank uses the sheet rank.
+GRAPPLES = {
+    "bear": dict(rank=3), "crocodile": dict(rank=3, media=("water",)), "giant_eagle": dict(rank=2),
+    "giant_crab": dict(rank=3), "giant_frog": dict(rank=None, reach=5, pull=3), "mire_lurker": dict(rank=3, reach=3),
+    "reef_kraken": dict(rank=4), "drowned_dead": dict(rank=2), "mimic": dict(rank=3), "thorn_maw": dict(rank=3, reach=3),
+    "weaver_automaton": dict(rank=2),
+}
+# The resistance skill R-M8-05 calls "appropriate" for a resisted effect, by the attribute the row names.
+RESIST_SKILL = {"VIT": "Endurance", "AGI": "Acrobatics", "SPI": "Spiritual Attunement", "STR": "Athletics"}
+
+
 def _bolt(current, rank, range_m, count, sides, kind, mp):
     return dict(form="attack", current=current, rank=rank, range_m=range_m, dice=(count, sides), type=kind, spi=True,
                 mp=mp, rider=None)
@@ -212,13 +239,39 @@ ABILITIES = {
     # "SPI resistance DC16 or disadvantage next attack": the existing dread condition, resisted with SPI and the
     # resistance skill R-M8-05 names for magic resisted by a creature.
     "wight": {"fear": dict(form="resisted", current="Umbra", range_m=10, dc=16, attribute="SPI",
-                           skill="Spiritual Attunement", mp=4, rider="dread", visible=True)},
+                           skill="Spiritual Attunement", mp=4, rider="dread", visible=True, against="fear")},
+}
+# C3 · restraining abilities: a resisted action that leaves each failing target restrained. escape: the authored
+# (attribute, skill, DC) of an escape action, or None (the glare states none: it only expires). Concentration holds
+# last up to the authored seconds and end with the creature's concentration; the web has no stated duration and
+# lasts until escaped (destroying it, HP 4 DR 0, needs object state: blocked). scene: the existing feature the
+# DM must declare present. The glare ends at the end of its target's next turn.
+def _hold(current, range_m, attribute, dc, mp, escape, seconds=None, targets=1, scene=None, visible=False, until=None, hp=None):
+    return dict(form="restrain", current=current, range_m=range_m, attribute=attribute, dc=dc, mp=mp, escape=escape,
+                seconds=seconds, targets=targets, scene=scene, visible=visible, until=until, hp=hp)
+
+
+HOLD_ABILITIES = {
+    "giant_spider": {"web": _hold(None, 5, "AGI", 14, 0, ("STR", "Athletics", 14), hp=4)},
+    "vinecat": {"vines": _hold("Verdance", 5, "VIT", 15, 4, ("STR", "Athletics", 15), 60, scene="existing vines")},
+    "basilisk": {"glare": _hold("Stone", 10, "VIT", 17, 4, None, visible=True, until="target_turn_end")},
+    "verdant_elemental": {"roots": _hold(None, 5, "VIT", 16, 4, ("STR", "Athletics", 16), 60, scene="existing roots")},
+    "elder_treant": {"roots": _hold("Verdance", 10, "VIT", 22, 11, ("STR", "Athletics", 22), 60, targets=3, scene="existing roots")},
 }
 RIDER_SECONDS = 12   # "next attack"/"next action" has no stated window: through the target's next turn in any order
 
 
 def abilities_of(key, src):
     out = {name: dict(spec) for name, spec in ABILITIES.get(key, {}).items()}
+    for name, spec in HOLD_ABILITIES.get(key, {}).items():
+        prose = src["special_abilities_text"].replace(" ", "")
+        resisted = ("%sresistanceDC%d" % (spec["attribute"], spec["dc"]), "%sDC%d" % (spec["attribute"], spec["dc"]))
+        require(any(x in prose for x in resisted) and "%dm" % spec["range_m"] in prose
+                and (not spec["mp"] or "%dMP" % spec["mp"] in prose)
+                and (not spec["escape"] or "escape%s+%sDC%d" % spec["escape"] in prose)
+                and (not spec["seconds"] or "1min" in prose) and (spec["targets"] == 1 or "uptothree" in prose and spec["targets"] == 3)
+                and (spec["hp"] is None or "HP%d" % spec["hp"] in prose), "creature source changed: " + name)
+        out[name] = dict(spec)
     if key in NATURAL:
         a = src["attack"]
         require(a["resolution"] == "magical_attack" and a["attribute"] == "INT" and a["skill"].startswith("current:")
@@ -231,7 +284,8 @@ def abilities_of(key, src):
                               spi=a["damage_attribute"] == "SPI", mp=integer(a["mp_cost"], 0),
                               rider="hindered" if key == "shade_elemental" else None)
     for spec in out.values():
-        require(spec["current"] in CURRENTS, "invalid ability current")
+        require(spec["current"] in CURRENTS or (spec["current"] is None and spec["form"] == "restrain"), "invalid ability current")
+        require(spec["form"] != "resisted" or spec["skill"] == RESIST_SKILL[spec["attribute"]], "invalid resistance skill")
     return out
 
 
@@ -288,6 +342,7 @@ def program(ref, src):
     blocked.update(extra.get("partial", {}))
     if src["living"] is not True:
         blocked["zero-HP life state of a nonliving body"] = "C-LIFE"
+    require((key in HOLD_ABILITIES) == any(code == "RESTRAIN" for code, _ in parts), "creature restraint unmapped")
     if key in CONFLICTED:
         blocked["natural attack: " + attack["name"]] = "AUTH-CONFLICT"
     else:
@@ -295,13 +350,33 @@ def program(ref, src):
     named = sorted({x for x in CURRENTS if x in src["special_abilities_text"].replace(":", " ").split()}
                    | ({attack["skill"][8:]} if attack["skill"].startswith("current:") else set()))
     hp_override = src["resources"]["hp_override"]
+    rider = RIDERS.get(key)
+    require((rider is not None) == any(code == "RIDER" for code, _ in parts), "creature rider unmapped")
+    if rider:
+        prose = src["special_abilities_text"]
+        stated = [attack["resolution"] == "physical_attack"]
+        if rider["resist"]:
+            stated.append("%s resistance DC%d" % rider["resist"] in prose or "%s DC%d" % rider["resist"] in prose)
+        if "venom" in rider:
+            stated.append("%dd%d poison" % rider["venom"] in prose)
+        for kind in ("slow", "chill"):
+            if kind in rider:
+                stated.append("movement -%d m" % rider[kind] in prose)
+        require(all(stated), "creature source changed: rider")
+    grapple = GRAPPLES.get(key)
+    require((grapple is not None) == any(code == "GRAPPLE" for code, _ in parts), "creature grapple unmapped")
+    if grapple:
+        prose = src["special_abilities_text"].replace("rank ", "rank")
+        require((grapple["rank"] is None or "rank%d" % grapple["rank"] in prose)
+                and all("%d m" % grapple[x] in prose for x in ("reach", "pull") if x in grapple)
+                and ("media" not in grapple or "in water" in prose), "creature source changed: grapple")
     base = integer(src["movement_m"], 0)
     modes = MODES.get(key, {G: (base, None)})
     require((key in MODES) == any(code == "MODE" for code, _ in parts), "creature movement modes unmapped")
     require(next(iter(modes.values()))[0] == base and all(
         speed == base or "%d m" % speed in src["special_abilities_text"] for speed, _ in modes.values()),
         "creature source changed: movement modes")
-    return dict(modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
+    return dict(grapple=dict(grapple) if grapple else None, rider=dict(rider) if rider else None, modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
 ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
                 affinities=named if src["resources"]["mp_max"] else [],
                 traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
@@ -395,14 +470,139 @@ def derived_hp(db, actor, formula):
     return formula if override is None else integer(override, 1)
 
 
-def natural_attack(db, actor, skill, stat):
-    """The authored natural attack, used whenever a creature attacks without a weapon."""
+def natural_attack(db, actor, skill, stat, a):
+    """The authored natural attack, used whenever a creature attacks without a weapon. Rider terms are declared
+    with the attack, before any RNG: the harm terms of delayed venom, and the target's resistance claims."""
     prog = terms(db, actor)
     attack = prog["attack"]
+    rider = prog["rider"] or {}
+    require(("rider_harm" in a) == ("venom" in rider), "declare harm terms exactly for a venom rider")
+    if "rider_harm" in a:
+        from .encounter import harm_terms
+        harm_terms(a["rider_harm"])
+    require("rider_resistance" not in a or rider.get("resist"), "this attack has no resisted rider")
+    if "rider_resistance" in a:
+        claim(a["rider_resistance"])
     require(attack["resolution"] == "physical_attack", "use creature_ability for this creature's attack")
     require(skill == attack["skill"] and stat == attack["attribute"] == attack["damage_attribute"], "use the authored natural attack")
     return {"damage": {"count": integer(attack["dice_count"], 1), "sides": integer(attack["dice_sides"], 2)},
             "properties": [], "damage_type": attack["type"], "reach_m": integer(attack["reach_or_range_m"], 1)}
+
+
+def claim(x):
+    """Declared resistance terms: the target's claimed check effects, a circumstantial modifier and the circumstance."""
+    fields(x, (), ("effects", "modifier", "circumstances"))
+    if "modifier" in x: integer(x["modifier"], -20, 20)
+    if "circumstances" in x: label(x["circumstances"])
+    return x
+
+
+def resist(db, target, attribute, dc, declared, why, rolls, against=None):
+    """A creature-imposed resistance check: the row's attribute and DC, the appropriate resistance skill, and the
+    shared check bridge (context "resistance"), so a resistance blessing or tonic the target holds applies."""
+    x = claim(declared or {})
+    action = dict(op="check", actor=target, attribute=attribute, skill=RESIST_SKILL[attribute],
+                  modifier=x.get("modifier", 0), dc=dc, stakes=why, public=False, context="resistance",
+                  circumstances=x.get("circumstances", why), effects=x.get("effects", []),
+                  **({"against": against} if against else {}))
+    t = c.check_terms(db, action, dm=True)
+    return rolls.check(why, attribute, t["attribute_modifier"], t["proficiency"], t["modifier"], dc,
+                       adv=t["advantage"], dis=t["disadvantage"])
+
+
+def _effect(db, caster, target, entry, channel, power):
+    key = __import__("uuid").uuid4().hex
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
+               (key, k.state(db)["seconds"] + RIDER_SECONDS, "Private effect expires"))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",
+               (key, caster, target, entry["id"], entry["version"], channel, power, 0, key))
+    return key
+
+
+def grapple_terms(db, actor, a):
+    """The authored grapple of a creature, checked before the opposed roll. Returns the rank that governs it."""
+    prog = terms(db, actor)
+    spec = (prog or {}).get("grapple")
+    if not spec:
+        require(not {"distance_m", "medium", "pull_m"} & a.keys(), "no authored grapple terms for this grappler")
+        return None
+    require(integer(a.get("distance_m", 1), 0) <= spec.get("reach", 1), "beyond the authored grapple reach")
+    require(("medium" in a) == ("media" in spec) and a.get("medium") in spec.get("media", (None,)),
+            "declare the authored grapple medium")
+    require("pull_m" not in a or "pull" in spec, "this grapple pulls no one")
+    if "pull_m" in a: integer(a["pull_m"], 0, spec["pull"])
+    opp = a["opposition"]["attacker"]
+    require((opp["attribute"], opp["skill"]) == ("STR", "Athletics"), "the authored grapple is STR + Athletics")
+    from .encounter import rank
+    return spec["rank"] if spec["rank"] is not None else rank(actor, "Athletics")
+
+
+def grapple_rank(db, actor):
+    """The grappler's Athletics rank for holding: the authored grapple rank where the row states one."""
+    from .encounter import rank
+    spec = (terms(db, actor) or {}).get("grapple")
+    return spec["rank"] if spec and spec["rank"] is not None else rank(actor, "Athletics")
+
+
+def on_hit(db, ident, beast, target, other, a, dealt, rolls):
+    """C3: the natural attack's rider, after HP damage was actually dealt to a living target."""
+    rider = terms(db, beast)["rider"]
+    if not rider or dealt <= 0 or other.get("life", "alive") != "alive":
+        return {}
+    entry = beast["creature"]["entry"]
+    out = {}
+    if rider["resist"]:
+        attribute, dc = rider["resist"]
+        test = resist(db, target, attribute, dc, a.get("rider_resistance"), "Resist " + entry["id"][9:], rolls)
+        out["resisted"] = test["met_dc"]
+        if test["met_dc"]:
+            return out
+    if "venom" in rider:
+        count, sides = rider["venom"]
+        item = dict(id=__import__("uuid").uuid4().hex, source=entry, count=count, sides=sides, harm=a["rider_harm"])
+        if db.execute("select 1 from battle").fetchone():
+            other.setdefault("delayed", []).append(item)
+            out["venom"] = "at the start of the target's next turn"
+        else:   # no turns outside a battle: the next turn's start is now
+            out["venom"] = _venom(db, target, other, item, rolls)
+    for kind, channel in (("slow", "slow"), ("chill", "slow:through")):
+        if kind in rider:
+            _effect(db, ident, target, entry, channel, rider[kind])
+            out["slowed_m"] = rider[kind]
+    if rider.get("numbed"):
+        _effect(db, ident, target, entry, "condition:numbed", 1)
+        out["condition"] = "numbed"
+    return out
+
+
+def _venom(db, target, other, item, rolls):
+    from .encounter import damage
+    if other.get("life", "alive") == "dead":
+        return 0
+    raw = rolls.dice("Venom", item["count"], item["sides"])
+    return damage(db, target, other, [dict(type="poison", raw=raw, armor=False, traits=[])], "poison", item["harm"], rolls)
+
+
+def turn_start(db, ident, rolls):
+    """Delayed venom resolves at the start of its target's turn (or when the battle ends first)."""
+    actor = c.load(db, ident)
+    pending = actor.pop("delayed", [])
+    if not pending:
+        return []
+    dealt = [_venom(db, ident, actor, item, rolls) for item in pending]
+    from .encounter import save
+    save(db, ident, actor)
+    return dealt
+
+
+def validate_delayed(db, items):
+    from .encounter import harm_terms
+    require(isinstance(items, list) and items and db.execute("select 1 from battle").fetchone(), "invalid delayed venom")
+    for item in items:
+        fields(item, ("id", "source", "count", "sides", "harm"))
+        label(item["id"]); harm_terms(item["harm"])
+        prog = program(item["source"], source(db, item["source"]))
+        require(prog["rider"] and prog["rider"].get("venom") == (item["count"], item["sides"]), "invalid delayed venom")
 
 
 def protect(db, actor, raw, terms_, flags):
@@ -462,8 +662,11 @@ def declare_mode(db, actor, a, moved, limit):
 def ability(db, a, rolls):
     """C2: one innate magical ability as an action, paid from the creature's own mana (never vitality)."""
     from . import encounter as e
+    peek = terms(db, c.load(db, a["actor"])) if isinstance(a.get("actor"), str) else None
+    if peek and (peek["abilities"].get(a.get("ability")) or {}).get("form") == "restrain":
+        return restrain(db, a, rolls)
     fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"),
-           ("harm", "target_reaction", "sight_dependent", "visible"))
+           ("harm", "target_reaction", "sight_dependent", "visible", "resistance"))
     label(a["reason"], 2000)
     ident, target = a["actor"], a["target"]
     require(ident != target, "an innate attack targets another creature")
@@ -478,6 +681,8 @@ def ability(db, a, rolls):
         require(a.get("visible") is True and not db.execute(
             "select 1 from condition_instance where target=? and kind='unseeing'", (ident,)).fetchone(), "target must be visible")
     damaging = spec["form"] == "attack" and spec["dice"][0] > 0
+    require("resistance" not in a or spec["form"] == "resisted", "no resistance check to claim against")
+    if "resistance" in a: claim(a["resistance"])
     require(("harm" in a) == damaging, "declare harm terms exactly for a damaging ability")
     if damaging: e.harm_terms(a["harm"])
     require(beast["resources"]["mp"] is not None and beast["resources"]["mp"] >= spec["mp"], "insufficient creature mana")
@@ -500,8 +705,8 @@ def ability(db, a, rolls):
         roll = rolls.check("Creature magical attack", "INT", stat["INT"], spec["rank"], -pain, dc, "attack", dis=dis)
         landed, crit = roll["hit"], roll["double_base_dice"]
     else:
-        test = rolls.check("Resist " + a["ability"], spec["attribute"], c.derived(db, other)["effective"][spec["attribute"]],
-                           e.rank(other, spec["skill"]), 0, spec["dc"])
+        test = resist(db, target, spec["attribute"], spec["dc"], a.get("resistance"), "Resist " + a["ability"], rolls,
+                      spec.get("against"))
         landed, crit = not test["met_dc"], False
     e.save(db, ident, beast)
     result["applied"] = landed
@@ -514,11 +719,7 @@ def ability(db, a, rolls):
             result["damage"] = e.damage(db, target, other, raw, spec["type"], a["harm"], rolls, pools=pools, supernatural=True)
             if pools: guard["absorbed"] = pools[0].get("absorbed", 0)
         if spec["rider"] and other.get("life", "alive") == "alive":
-            key = __import__("uuid").uuid4().hex
-            db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
-                       (key, k.state(db)["seconds"] + RIDER_SECONDS, "Private effect expires"))
-            db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)", (key, ident, target, beast["creature"]["entry"]["id"],
-                       beast["creature"]["entry"]["version"], "condition:" + spec["rider"], 1, 0, key))
+            _effect(db, ident, target, beast["creature"]["entry"], "condition:" + spec["rider"], 1)
             result["condition"] = spec["rider"]
         e.save(db, target, other)
     return result
@@ -644,3 +845,93 @@ def harvest(db, a, rolls):
     save(db, a["actor"], hero)
     save(db, a["creature"], beast)
     return {**result, "harvested": roll["met_dc"], "roll": roll, **out}
+
+
+def restrain(db, a, rolls):
+    """C3: a restraining ability. Each declared target within range resists separately (the check bridge applies);
+    a failure leaves it restrained, held by concentration where authored, with the authored escape terms."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "ability", "targets", "reason", "public"), ("scene",))
+    label(a["reason"], 2000)
+    ident = a["actor"]
+    beast = c.load(db, ident)
+    e.living(beast, True)
+    prog = terms(db, beast)
+    spec = prog["abilities"][a["ability"]]
+    require(a.get("scene") == spec["scene"], "declare the authored scene feature" if spec["scene"] else "no scene feature")
+    group = a["targets"]
+    require(isinstance(group, list) and 1 <= len(group) <= spec["targets"], "too many or no targets")
+    for t in group:
+        fields(t, ("target", "distance_m"), ("resistance", "visible"))
+        require(t["target"] != ident, "an innate attack targets another creature")
+        require(integer(t["distance_m"], 0) <= spec["range_m"], "beyond ability range")
+        if spec["visible"]:
+            require(t.get("visible") is True, "target must be visible")
+        if "resistance" in t: claim(t["resistance"])
+        e.living(c.load(db, t["target"]))
+    require(len({t["target"] for t in group}) == len(group), "targets must be distinct")
+    if spec["visible"]:
+        require(not db.execute("select 1 from condition_instance where target=? and kind='unseeing'", (ident,)).fetchone(),
+                "target must be visible")
+    if spec["seconds"]:
+        require(not e.maintained(db, ident), "already concentrating")
+    require(not spec["mp"] or (beast["resources"]["mp"] or 0) >= spec["mp"], "insufficient creature mana")
+    e.consume_turn(db, ident)
+    payment = e.pay(db, ident, beast, spec["mp"], False, ()) if spec["mp"] else {"mp": 0, "hp": 0}
+    beast["rest_until"] = None
+    e.save(db, ident, beast)
+    entry = beast["creature"]["entry"]
+    results = {}
+    for t in group:
+        target = t["target"]
+        test = resist(db, target, spec["attribute"], spec["dc"], t.get("resistance"), "Resist " + a["ability"], rolls)
+        held = not test["met_dc"]
+        results[target] = {"restrained": held}
+        if not held:
+            continue
+        require(not db.execute("select 1 from condition_instance where target=? and source=? and kind='restrained'",
+                               (target, ident)).fetchone(), "condition already applied by source")
+        key = __import__("uuid").uuid4().hex
+        if spec["seconds"]:
+            db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
+                       (key, k.state(db)["seconds"] + spec["seconds"], "Private effect expires"))
+            db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",
+                       (key, ident, target, entry["id"], entry["version"], "hold:restrained", 0, 1, key))
+            db.execute("insert into condition_instance values(?,?,?,?,?,null)", (key, target, ident, "restrained", "spell"))
+        else:
+            expiry = None
+            if spec["until"]:
+                expiry = "condition/" + key   # ended at the target's turn end; the backstop covers any order
+                db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
+                           (expiry, k.state(db)["seconds"] + RIDER_SECONDS, "Condition expires"))
+            db.execute("insert into condition_instance values(?,?,?,?,?,?)", (key, target, ident, "restrained", "creature", expiry))
+        e.hold_journey(db, target)
+        if spec["hp"]: results[target]["hold_hp"] = spec["hp"]
+    return {"ability": a["ability"], "payment": payment, "targets": results}
+
+
+def hold_spec(db, source, kind):
+    """The restraining ability a creature's hold came from (one per creature)."""
+    prog = terms(db, c.load(db, source))
+    specs = [s for s in (prog or {}).get("abilities", {}).values() if s["form"] == "restrain"]
+    require(kind == "restrained" and len(specs) == 1, "not a creature hold")
+    return specs[0]
+
+
+def escape(db, a, row, actor, rolls):
+    """C3: an escape action against a creature's hold: the authored attribute + skill against the authored DC."""
+    from . import adjudication as adj, encounter as e
+    spec = hold_spec(db, row["source"], row["kind"])
+    require(spec["escape"], "this restraint does not allow an escape")
+    ability = a.get("ability")
+    fields(ability, ("attribute", "skill"))
+    attribute, skill, dc = spec["escape"]
+    require((ability["attribute"], ability["skill"]) == (attribute, skill), "this restraint does not allow that escape")
+    roll = rolls.check("Escape", attribute, c.derived(db, actor)["effective"][attribute], e.rank(actor, skill), 0, dc)
+    if not roll["met_dc"]:
+        return {"released": False}
+    if row["cause"] == "spell":
+        e.stop_effect(db, row["id"])
+    else:
+        adj.remove_condition(db, row)
+    return {"released": True}
