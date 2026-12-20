@@ -238,6 +238,16 @@ def dm_actions():
             | {"open_offer", "close_offer", "dm_condition", "damage_item"})
 
 
+def item_scope_adjudication(action):
+    if action.get("op") != "creature_ability":
+        return False
+    resistance = action.get("resistance")
+    if not isinstance(resistance, dict):
+        return False
+    claims = resistance.get("trait_scopes")
+    return isinstance(claims, list) and any(isinstance(claim, dict) and "lot" in claim for claim in claims)
+
+
 def transact(db,q,rng=None,*,dm=False):
     from . import scope
     fields(q,("id","expected_revision","actions"),("guard",))
@@ -245,7 +255,9 @@ def transact(db,q,rng=None,*,dm=False):
     expected=integer(q["expected_revision"])
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
-    require(dm or all(a.get("op") not in dm_actions() and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a)) for a in actions),"DM adjudication required")
+    require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
+                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a))
+                      for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")
     try:

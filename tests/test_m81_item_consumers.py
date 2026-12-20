@@ -95,6 +95,12 @@ class Consumers(unittest.TestCase):
         self.bind(ref("enchant.steady_heart"))
         self.bind(HEART, key="second")
         self.assertEqual(c.derived(self.db, c.load(self.db, "pc"))["arcane_load"], 4)
+        before = k.state(self.db)["revision"]
+        with self.assertRaisesRegex(ValueError, "DM adjudication required"):
+            self.run_action("creature_ability", actor="wight", target="pc", ability="fear", distance_m=5,
+                            visible=True, reason="Untrusted fear claim",
+                            resistance=dict(trait_scopes=[self.heart_claim()]))
+        self.assertEqual(k.state(self.db)["revision"], before)
         self.assertFalse(self.fear([self.heart_claim()])["applied"])
         both = [self.heart_claim(), self.heart_claim("second")]
         self.assertTrue(self.fear(both, face=13)["applied"])  # +2, rather than +4
