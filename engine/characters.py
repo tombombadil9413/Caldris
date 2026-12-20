@@ -308,7 +308,11 @@ def spell_modifiers(db, action, context):
         row = db.execute("select * from effect where id=? and target=? and channel like 'check:%'", (label(ident), action["actor"])).fetchone()
         require(row, "effect does not apply to this actor")
         ref = {"id": row["spell"], "version": row["version"]}
-        scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][6:]]
+        if row["spell"].startswith("consumable."):
+            from .catalogue_map import consumable_program
+            scope = consumable_program(ref, record(db, ref, {"consumable"}))["scopes"][row["channel"][6:]]
+        else:
+            scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][6:]]
         require(row["spell"] not in spells and scope.get("exclusive", row["spell"]) not in groups, "these effects do not stack")
         spells.add(row["spell"]); groups.add(scope.get("exclusive", row["spell"]))
         require(scope["skills"] == ["any"] or action["skill"] in scope["skills"], "effect does not cover this skill")

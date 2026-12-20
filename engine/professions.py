@@ -1,4 +1,5 @@
 """Pinned production recipes, material expenditure and persistent work."""
+import uuid
 from . import characters as c, equipment as eq, encounter as combat, kernel
 from . import quantities as qty, bindings
 from .resolution import ATTRIBUTES, boolean, fields, identifier, integer, label, require
@@ -113,6 +114,25 @@ def recipe(db,ref):
             validate_contract("recipe",data,[])
     require("production" in data and not data["requirements"],"recipe needs executable terms")
     return data
+
+
+def consumable(ref,data):
+    """The executable terms of a consumable: an authored M4 use, or a reviewed catalogue program (batch P3)."""
+    if "use" in data:
+        return dict(use=data["use"],blocked={})
+    from .catalogue_map import consumable_program
+    return consumable_program(ref,data)
+
+
+def consumable_effect(db,ident,ref,channel,power,seconds):
+    """Identical enhancements do not stack: a consumable effect replaces any earlier consumable effect in the same
+    channel on the same creature, whatever its strength."""
+    for old in db.execute("select id from effect where target=? and channel=? and spell like 'consumable.%'",(ident,channel)).fetchall():
+        combat.stop_effect(db,old[0])
+    key=uuid.uuid4().hex
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,kernel.state(db)["seconds"]+integer(seconds,1),"Private effect expires"))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,ident,ref["id"],ref["version"],channel,power,0,key))
+    return key
 
 
 def station(db,actor,key,data,batch):
@@ -330,7 +350,7 @@ def dispatch(db,a,aid,slot,rng):
             "learn_recipe":("recipe","source"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite"),"move_item":("new_lot","micros"),"transfer_item":("micros",)}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe",)}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     public=boolean(a["public"])
     ident=a["actor"];actor=c.load(db,ident)
@@ -405,17 +425,38 @@ def dispatch(db,a,aid,slot,rng):
     else:
         g=eq.lot(actor,a["lot"])
         require(eq.where(g) in {"carried","pouch"}|eq.HAND,"consumable not accessible")
-        use=c.record(db,g["entry"],{"consumable"}).get("use")
-        require(use,"missing executable consumable")
-        combat.consume_turn(db,ident)
-        pool=use["pool"];maxima=c.derived(db,actor)["maxima"]
-        require(maxima[pool] is not None,"unavailable resource")
-        cap=maxima[pool]-(actor.get("vitality",0) if pool=="hp" else 0)
-        magnitude=rolls.dice("Manufactured potency",use["count"],use["sides"],use["flat"])
+        data=c.record(db,g["entry"],{"consumable"})
+        prog=consumable(g["entry"],data)
+        require(prog,"missing executable consumable")
         factor=(50,75,100,115,130,150)[eq.QUALITIES.index(g.get("quality","standard"))]
-        gain=min(cap-actor["resources"][pool],(magnitude*factor+99*(use["rounding"]=="up"))//100)
-        actor["resources"][pool]+=gain
-        eq.take(actor,g,1);result={"pool":pool,"restored":gain}
+        if prog.get("application"):
+            # An entry-specific application time replaces the action: quiet time outside battle, then the effect.
+            combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
+        else:
+            combat.consume_turn(db,ident)
+        if "use" in prog:
+            use=prog["use"]
+            pool=use["pool"];maxima=c.derived(db,actor)["maxima"]
+            require(maxima[pool] is not None,"unavailable resource")
+            cap=maxima[pool]-(actor.get("vitality",0) if pool=="hp" else 0)
+            spent=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(ident,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
+            if spent:
+                gain=0  # the authored interval: another dose has no effect, and is still consumed
+            else:
+                magnitude=rolls.dice("Manufactured potency",use["count"],use["sides"],use["flat"])
+                gain=min(cap-actor["resources"][pool],(magnitude*factor+99*(use["rounding"]=="up"))//100)
+                if prog.get("lockout"): consumable_effect(db,ident,g["entry"],"lockout:"+g["entry"]["id"],0,prog["lockout"])
+            actor["resources"][pool]+=gain
+            result={"pool":pool,"restored":gain}
+        else:
+            effects={}
+            for e in prog["effects"]:
+                seconds=e["seconds"]*factor//100 if prog["scaled"] else e["seconds"]
+                channel=e["op"]+":"+e["channel"]
+                effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds),seconds=seconds)
+            result={"effects":effects}
+        if prog["blocked"]: result["not_modelled"]=sorted(prog["blocked"])
+        eq.take(actor,g,1)
     actor["carried_g"]=eq.mass(db,actor);c.clamp(db,actor,ident);combat.save(db,ident,actor)
     if rolls.records: db.execute("insert into dice values(?,?,?,?)",(aid,slot,kernel.encode(a),kernel.encode(rolls.records)))
     if public and rolls.records: result["rolls"]=projection(rolls.records,visibility)

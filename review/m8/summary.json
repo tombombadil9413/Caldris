@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "943f5e57dcd27776d757bbf895cfd75e5984c391",
+ "commit": "ccfefee5b53d9b77461efe9e25ad2a6b36daf0da",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -54,7 +54,8 @@
    "staged": 100
   },
   "consumable": {
-   "staged": 80
+   "staged": 54,
+   "tested": 26
   },
   "creature": {
    "staged": 100
@@ -90,9 +91,12 @@
   "S-ILLUSION": 2
  },
  "blocked_facets": {
+  "R-M8-03": 19,
+  "P3-OTHER": 26,
+  "B-INJURY": 3,
+  "B-WEATHER": 1,
   "AUTH-FACILITY": 224,
   "R-M8-07": 75,
-  "R-M8-03": 17,
   "B-NONLIVING": 9,
   "R-M8-01": 1,
   "D02": 1,

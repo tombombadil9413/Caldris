@@ -185,6 +185,8 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     if not isinstance(raw,list):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
         raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
+    # P3: an active resistance effect adds D08's "resistant" trait to that damage type (once: traits do not stack).
+    raw=[dict(r,traits=r["traits"]+["resistant"]) if "resistant" not in r["traits"] and protection(db,ident,"resist:"+r["type"]) else r for r in raw]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
     amount=int(sum(absorb(db,ident,parts,raw,pools,[supernatural]*len(raw))))
     if not amount: return 0
@@ -1099,7 +1101,7 @@ def audit_world(db):
     for row in db.execute("select e.*,s.due,s.resolved from effect e left join scheduled s on e.expiry=s.id"):
         require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
-        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell"})
+        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable"})
     for row in db.execute("select a.id,a.document,s.deadline,q.due,q.resolved,q.decision from actor a left join survival s on a.id=s.actor left join scheduled q on s.deadline=q.id"):
         dying=json.loads(row["document"]).get("life")=="dying"
         require(dying==(row["deadline"] is not None),"survival/life mismatch")

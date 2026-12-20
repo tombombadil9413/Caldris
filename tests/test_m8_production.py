@@ -1,5 +1,5 @@
-"""Batches P1 and P2: every pinned manufacturing recipe and alchemical formula runs end to end through the existing
-production handlers."""
+"""Batches P1, P2 and P3: every pinned manufacturing recipe and alchemical formula runs end to end through the existing
+production handlers, and every mapped consumable through use_item."""
 import copy
 import json
 import unittest
@@ -230,6 +230,135 @@ class Alchemy(Manufacturing):
             cm.production_plan({"id": "alchemy.field_clot", "version": 1}, data, changed)
         with self.assertRaisesRegex(ValueError, "unreviewed production terms"):
             cm.production_plan({"id": "alchemy.field_clot", "version": 1}, dict(data, work_seconds=1), formula)
+
+
+class Consumables(Manufacturing):
+    """P3: reviewed use programs. Restoration through the M4 use primitive; typed effects on the user otherwise."""
+    test_every_pinned_recipe_produces_its_output = None
+    test_changed_source_row_and_unmapped_recipe_fail_closed = None
+    RESTORE = {"consumable.restorative": ([4], 6), "consumable.healing_major": ([3, 4], 10),
+               "consumable.healing_elixir": ([2, 2, 2], 10), "consumable.restoration_elixir": ([1] * 5, 10),
+               "consumable.stamina_tonic": ([2, 3], 5)}
+
+    def give(self, who, key, lot="dose", quality="standard", count=1):
+        actor = c.load(self.db, who)
+        actor["gear"].append(q.put(dict(entry={"id": key, "version": 1}, lot=lot, quality=quality), count * q.SCALE))
+        actor["carried_g"] = eq.mass(self.db, actor)
+        encounter.save(self.db, who, actor)
+
+    def set_pool(self, who, pool, value):
+        actor = c.load(self.db, who)
+        actor["resources"][pool] = value
+        encounter.save(self.db, who, actor)
+
+    def effects(self, who, key):
+        return [dict(r) for r in self.db.execute("select e.channel,e.power,s.due from effect e join scheduled s on s.id=e.expiry "
+                                                 "where e.target=? and e.spell=? order by e.channel", (who, key))]
+
+    def use(self, who, key, lot="dose", faces=(), **kw):
+        if cm.CONSUMABLE_PROGRAMS[key].get("application"):
+            kw["safe"] = True
+        return self.tx("use_item", actor=who, lot=lot, faces=faces, **kw)
+
+    def test_every_mapped_consumable_applies_its_program(self):
+        MAPPED = (
+            "consumable.arcane_lens", "consumable.cold_resist", "consumable.cooling_salve", "consumable.fire_ward",
+            "consumable.frost_ward", "consumable.healing_elixir", "consumable.healing_major", "consumable.heat_resist",
+            "consumable.herbal_poultice", "consumable.lock_trace", "consumable.quiet_mind", "consumable.restoration_elixir",
+            "consumable.restorative", "consumable.settling_tea", "consumable.soft_step", "consumable.stamina_tonic",
+            "consumable.steadfast", "consumable.steady_hand", "consumable.stone_grip", "consumable.stone_guard",
+            "consumable.stone_skin", "consumable.storm_dash", "consumable.trail_eyes", "consumable.warming_balm",
+            "consumable.willow_draught", "consumable.windstride",
+        )
+        self.assertEqual(set(MAPPED), set(cm.CONSUMABLE_PROGRAMS))
+        for n, key in enumerate(MAPPED):
+            with self.subTest(consumable=key):
+                who = f"user{n}"
+                self.make(who)
+                self.give(who, key)
+                prog = cm.CONSUMABLE_PROGRAMS[key]
+                if "use" in prog:
+                    pool = prog["use"]["pool"]
+                    faces, rolled = self.RESTORE[key]
+                    self.set_pool(who, pool, 2)
+                    out = self.use(who, key, faces=faces)
+                    self.assertEqual((out["pool"], out["restored"]), (pool, rolled))
+                    self.assertEqual(c.load(self.db, who)["resources"][pool], 2 + rolled)
+                else:
+                    start = k.state(self.db)["seconds"]
+                    out = self.use(who, key)
+                    now = k.state(self.db)["seconds"]
+                    self.assertEqual(now - start, prog["application"])
+                    want = sorted((e["op"] + ":" + e["channel"], e["flat"], now + e["seconds"]) for e in prog["effects"])
+                    self.assertEqual([(r["channel"], r["power"], r["due"]) for r in self.effects(who, key)], want)
+                    self.assertEqual(sorted(out["effects"]), [w[0] for w in want])
+                self.assertEqual(out.get("not_modelled", []), sorted(prog["blocked"]))
+                self.assertEqual(self.held(who, key), 0)                       # the dose is consumed
+
+    def test_quality_scales_only_the_declared_field(self):
+        self.give("pc", "consumable.windstride", "fine_dose", "masterwork")      # duration-scaled: 60 s x 1.5
+        self.give("pc", "consumable.trail_eyes", "fine_eyes", "masterwork")      # not scaled: stays 2 h
+        self.give("pc", "consumable.restorative", "crude", "crude")              # healing x 0.5, rounded down
+        now = k.state(self.db)["seconds"]
+        self.use("pc", "consumable.windstride", lot="fine_dose")
+        self.assertEqual(self.effects("pc", "consumable.windstride")[0]["due"], k.state(self.db)["seconds"] + 90)
+        self.assertEqual(self.effects("pc", "consumable.windstride")[0]["power"], 2)        # value unchanged
+        self.use("pc", "consumable.trail_eyes", lot="fine_eyes")
+        self.assertEqual(self.effects("pc", "consumable.trail_eyes")[0]["due"], k.state(self.db)["seconds"] + 7200)
+        self.set_pool("pc", "hp", 2)
+        self.assertEqual(self.use("pc", "consumable.restorative", lot="crude", faces=[5])["restored"], 3)   # (5+2) x 0.5
+        self.assertGreaterEqual(k.state(self.db)["seconds"], now)
+
+    def test_check_bonus_is_scoped_and_expended(self):
+        import test_m8_spells as sp
+        self.give("pc", "consumable.trail_eyes")
+        effect = self.use("pc", "consumable.trail_eyes")["effects"]["check:fresh_tracks"]["effect_id"]
+        check = sp.CheckModifiers.check.__get__(self)
+        with self.assertRaisesRegex(ValueError, "effect does not cover this skill"):
+            check("pc", "Stealth", [effect], [10])
+        self.assertEqual(check("pc", "Survival", [], [10], attribute="VIT")["total"], 10)
+        self.assertEqual(check("pc", "Survival", [effect], [10], attribute="VIT")["total"], 12)
+        self.assertEqual(self.effects("pc", "consumable.trail_eyes"), [])        # one check, then expended
+        with self.assertRaisesRegex(ValueError, "does not apply"):
+            check("pc", "Survival", [effect], [10], attribute="VIT")
+
+    def test_resistance_ward_stride_and_no_stacking(self):
+        self.give("pc", "consumable.heat_resist", "heat")
+        self.use("pc", "consumable.heat_resist", lot="heat")
+        actor = c.load(self.db, "pc")
+        from test_m3 import HARM
+        self.assertEqual(encounter.damage(self.db, "pc", actor, 10, "fire", dict(HARM), None), 5)   # D08 resistant: half
+        self.assertEqual(encounter.damage(self.db, "pc", actor, 10, "cold", dict(HARM), None), 10)  # other types untouched
+        self.give("pc", "consumable.stone_guard", "guard")
+        self.give("pc", "consumable.stone_skin", "skin")
+        self.use("pc", "consumable.stone_guard", lot="guard")
+        self.assertEqual(encounter.protection(self.db, "pc", "ward:physical"), 2)
+        self.use("pc", "consumable.stone_skin", lot="skin")                       # replaces: identical enhancements
+        self.assertEqual(encounter.protection(self.db, "pc", "ward:physical"), 1)
+        self.give("pc", "consumable.storm_dash", "dash")
+        self.use("pc", "consumable.storm_dash", lot="dash")
+        self.assertEqual(encounter.protection(self.db, "pc", "stride:ordinary"), 5)
+        encounter.audit_world(self.db)
+        from engine import portable
+        portable.validate(self.db)
+
+    def test_application_time_lockout_and_fail_closed(self):
+        self.give("pc", "consumable.stone_skin", "skin")
+        with self.assertRaisesRegex(ValueError, "safe nonstrenuous activity required"):
+            self.tx("use_item", lot="skin")
+        self.give("pc", "consumable.stamina_tonic", "tonic", count=2)
+        self.set_pool("pc", "sp", 0)
+        self.assertEqual(self.use("pc", "consumable.stamina_tonic", lot="tonic", faces=[1, 1])["restored"], 2)
+        self.assertEqual(self.use("pc", "consumable.stamina_tonic", lot="tonic")["restored"], 0)   # within 10 min: no effect
+        self.assertEqual(self.held("pc", "consumable.stamina_tonic"), 0)                         # but still consumed
+        for key in ("consumable.fire_burst", "consumable.antivenom_basic", "consumable.scroll_light"):
+            self.give("pc", key, key)
+            with self.assertRaisesRegex(ValueError, "missing executable consumable"):
+                self.tx("use_item", lot=key)
+        data = k.lookup(self.db, "consumable.trail_eyes")["data"]
+        with self.assertRaisesRegex(ValueError, "needs consumable mapping review"):
+            cm.consumable_program({"id": "consumable.trail_eyes", "version": 1},
+                                  dict(data, catalogue_source=data["catalogue_source"].replace("+2", "+3")))
 
 
 if __name__ == "__main__":

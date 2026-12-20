@@ -21,6 +21,14 @@ from decimal import Decimal  # noqa: E402
 ARCHIVE = ROOT / "review/Caldris-Final-Catalogue-Additions-v0.1.zip"
 BEGIN, END = "# BEGIN GENERATED CRAFT PINS\n", "# END GENERATED CRAFT PINS\n"
 ABEGIN, AEND = "# BEGIN GENERATED ALCHEMY PINS\n", "# END GENERATED ALCHEMY PINS\n"
+CBEGIN, CEND = "# BEGIN GENERATED CONSUMABLE PINS\n", "# END GENERATED CONSUMABLE PINS\n"
+
+
+def consumable_pins():
+    """Digests for the hand-reviewed use programs (catalogue_map.CONSUMABLE_PROGRAMS); the review is the table."""
+    from engine.catalogue_map import CONSUMABLE_PROGRAMS
+    rows = {x["id"]: x for x in json.loads(ci.archive_files(ARCHIVE, "MANIFEST.json", "files")["consumables.json"], parse_float=Decimal)}
+    return {k: hashlib.sha256(ci.source_text(rows[k]).encode()).hexdigest() for k in sorted(CONSUMABLE_PROGRAMS)}
 
 
 def formula_pins():
@@ -87,7 +95,10 @@ if __name__ == "__main__":
     else:
         anchor = "def alchemy_plan(ref, data, formula):"
         updated = updated.replace(anchor, new + "\n\n" + anchor)
+    consumables = consumable_pins()
+    new = block(consumables, CBEGIN, CEND, "CONSUMABLE_PINS")
+    updated = updated.replace(updated[updated.index(CBEGIN):updated.index(CEND) + len(CEND)], new)
     if "--check" in sys.argv:
         sys.exit(0 if updated == text else 1)
     path.write_text(updated)
-    print(json.dumps({"pinned": len(found), "excluded": excluded, "formulas": len(formulas), "formulas_excluded": fexcluded}, indent=1))
+    print(json.dumps({"pinned": len(found), "excluded": excluded, "formulas": len(formulas), "formulas_excluded": fexcluded, "consumable_programs": len(consumables)}, indent=1))

@@ -7,7 +7,7 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
@@ -179,6 +179,7 @@ def validate_program(p,tier,concentration=False):
             require(scope and not e["count"] and not e["spi"],"check modifier needs a typed scope and fixed value")
             require((e["flat"]>0)==(scope["grant"]=="bonus"),"bonus value and grant disagree")
         if e["op"]=="stride": require(not e["count"] and not e["spi"] and e["flat"]>0,"movement bonus is a fixed distance")
+        if e["op"]=="resist": require(not e["count"] and not e["spi"] and e["flat"]==1,"resistance is a typed trait, not a value")
         if tier==0: require(e["op"]=="cosmetic" and not e["count"] and not e["flat"] and not e["spi"],"minor exceeds scope")
         if concentration: require(e["seconds"]>0,"concentration requires persistent operation")
 

@@ -97,7 +97,7 @@ def main(out):
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
     bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
-    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] == "recipe"})
+    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable")})
     ledger = []
     for ident, version, kind, body in rows:
         doc = json.loads(body)
@@ -128,6 +128,11 @@ def main(out):
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P2.alchemy" if source else "P1.manufacture", plan=plan, tests=tests[ident],
                          blocked={"facility record": "AUTH-FACILITY", **({"draft MP, alchemy quality, magical source": "R-M8-07"} if source else {})})
+        elif kind == "consumable" and ident in catalogue_map.CONSUMABLE_PROGRAMS:
+            prog = catalogue_map.consumable_program(dict(id=ident, version=version), doc["data"])
+            entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
+                         family_handler="P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
+                         blocked={**prog["blocked"], "administer to another creature": "P3-OTHER"})
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
         ledger.append(entry)

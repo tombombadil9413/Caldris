@@ -362,9 +362,57 @@ Consumable *effects* (the use programs) are a separate, later batch. A brewed it
 
 **Regression:** 301 tests, exit 0, on Python 3.12.3 and 3.13.18.
 
+## 4n. Batch P3 · consumable use programs
+
+**Mapping:** `catalogue_map.CONSUMABLE_PROGRAMS` holds 26 hand-reviewed programs, each pinned by the sha256 of its catalogue row and validated with the spell effect and scope validators. `professions.consumable()` is the single gate: an authored M4 `use`, or a pinned program. Commerce now uses the same gate.
+- **Restoration (5):** restorative, healing_major, healing_elixir, restoration_elixir and stamina_tonic run through the M4 `use` primitive:
+  - dice plus flat, times the quality multiplier, rounded down;
+  - capped at the recoverable maximum;
+  - the stamina tonic's 10-minute "no effect" interval is a lockout effect; a dose taken within it is consumed and restores 0.
+- **Effects (21):** typed effects on the user, through the spell effect table:
+  - `ward:physical` DR: stone skin +1, stone guard +2;
+  - `stride` movement: windstride +2 m, storm dash +5 m;
+  - the new `resist:<type>`, which adds D08's existing "resistant" trait (half damage, no stacking with other resistance): heat and cold resist, fire and frost ward;
+  - 15 scoped check modifiers, which are expended by one check unless the source says "checks". Steadfast grants advantage.
+- **Duration:** scales by quality only where the source declares duration (masterwork windstride: 90 s). The bonus values never scale.
+- **Application time:** an entry-specific application time (stone skin and stone guard 60 s, herbal poultice 600 s) is quiet time outside battle, using the existing timed-activity rule, instead of an action.
+- **No stacking:** a consumable effect replaces any earlier consumable effect in the same channel on the same creature ("identical enhancements do not stack"; the source says "strongest identical effect only"). This replacement is how I implemented that line.
+- **Self only:** applying a consumable to another creature is not mapped (P3-OTHER).
+
+**Not modelled, listed per entry and returned as `not_modelled`, never implied:**
+- treatment of injury, bleeding and organs (B-INJURY);
+- wind penalties (B-WEATHER);
+- revealing objects (R-M8-03).
+
+**Staged, failing closed (54):**
+- throwables and areas: bursts, smoke, frost, roots, beads;
+- the three scrolls;
+- stored-energy items: the mana crystal and mana elixir;
+- recipe-preselected effects: antivenom, verdant adapt;
+- "instant" bonuses with no expiry: cleanser, field clot;
+- object, terrain, light, sensory, flight and teleport effects;
+- invisibility, doubles, barriers, regrowth and repair resin.
+
+**Open point for the player:** whether a spell and a consumable of the same kind stack. For example, `flame.fire_ward` and a fire-ward potion. Currently they do. My recommendation is not to: spec IX's "identical enhancements do not stack" reads as covering any source.
+
+**Tests:** in `tests/test_m8_production.py`:
+- every mapped consumable is used end to end (exact restoration, or exact channels, values and expiry, and the dose consumed);
+- quality scaling only of the declared field;
+- a scoped check bonus is expended after one check and refused for another skill;
+- resistance halves fire and not cold;
+- ward replacement, and stride;
+- application time needs a safe, out-of-battle declaration;
+- the lockout;
+- unmapped and changed rows are refused;
+- world audit and portable validation pass with consumable effects live.
+
+**Ledger:** consumables tested 26, staged 54.
+
+**Regression:** 306 tests, exit 0, on Python 3.12.3 and 3.13.18.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche, P1 and P2 (see §4b–4m). Next in parallel: consumable use programs (80), and per-facet equipment profiles (330).
+1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche, P1, P2 and P3 (see §4b–4n). Next in parallel: per-facet equipment profiles (330), creature instantiation (100), and perk and ancestry check or derived modifiers (which reuse the P3 check-scope bridge).
 2. **Opposed magic** under R-M8-05: creature resistance, and spell-against-spell opposition (counterspell, dispel).
 3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
 4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.

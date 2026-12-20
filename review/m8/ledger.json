@@ -549,9 +549,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ef05ba8bee9bb9eea5d069f9e47e3b9eb794ab5aeb648944ba57e529a416ebed",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "expose residue on an object": "R-M8-03",
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -639,9 +646,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cc6c522ec908096731add3f176ca88d9e104758808e02180355fa32310518f4d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -654,9 +667,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c9dca1714e330fe82e2441de18dfb3531b1d3b538c93be28fba7771748f7d31f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -744,9 +763,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "30c048f49829424d91e7d221e18858536143c43fc10d43203c8f906954e52a15",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -834,9 +859,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b12fc35c7d55281e0482b7abac1bcefc5983d7288c605f71496bf8bda3baca6f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -849,9 +880,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cff5d5219ded18e16e7a2b5102fc68b1933c912a71779d66e02e63f91c239f7a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.restore",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "stabilize and treat acute injuries": "B-INJURY",
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -864,9 +902,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9c8d4fb50b3a0c71f8645f69a1d066af9a87a833424eea7784745e5660df0d1e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.restore",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "acute minor bleeding treatment": "B-INJURY",
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -879,9 +924,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0b086bd2134e08a7fedc35b50d071a285b0aa1b599de9e3d5ff7dad6ffcaccab",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -909,9 +961,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3b9f4209d1b9517e7f3350ad29b0f1a7318cccc97eaf1f2522a501e433406737",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -969,9 +1027,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bde9b9313043f8e794be762d579fcd1b442e847e62b380874c60396f53de43b4",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "reveal internal lock shape": "R-M8-03",
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1074,9 +1139,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "78d16998118fb0dba738f32cf7f7fcb1112db1bd8ef0f1066aeb64c1b1b18de3",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1149,9 +1220,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "09c57cc779d2761f29a4c88d970634bd011444f498144e29ef8d78056bd0f75e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.restore",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "repair one diagnosed organ dysfunction": "B-INJURY",
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1164,9 +1242,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "06d709212919d1d59c8597827d1093857d903158614f4ab006225469e674af43",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.restore",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_quality_scales_only_the_declared_field"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1290,9 +1375,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cfee044c010b68257a58958d96969b7cbadd9eef19a2a0182cea5e86ca5f296c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1365,9 +1456,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c3ed16111ed9e6eaef03805c9bd85b90fb366eb4e9f4aeb9655feef4f017dbd2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1395,9 +1492,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f8559a29de10f7f2f7b19c0f2ab2b79c277b8f81770d26df0459089d19b62b32",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.restore",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1425,9 +1529,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "aafa2accc5cf9081737d647240e66f6ef7784cfb883441800fa1f0d6b0655f35",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1440,9 +1550,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "4669a0d3d3c9af26e9acfeb48dd6238b8a6227e9a656749d98ab34d0e9d70ae9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1470,9 +1586,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fa164b5b64392c840d8a3c66d2fe228a9c660a3335b1aa387fdf4d94eea3551d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1485,9 +1607,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cf6f9912437b07f82b3605a762efe5a5fb3e23d698e65b3df3ca99815b0a31ab",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1500,9 +1629,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a119b7a5f6b7f240ba517b9b55ac611ac009db9b9157879df7c5c008be793f7b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking",
+   "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1530,9 +1667,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d2a7d06bef46aa2ac36a24e723afe01f51819be7b4a360bcddbcd4a09c490d10",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking"
+  ],
+  "blocked": {
+   "ignore wind movement penalties": "B-WEATHER",
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1560,9 +1705,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3330deab0f32b714f95f4bb21de0370856bd593cda15e372338ade47a611d09b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_quality_scales_only_the_declared_field",
+   "test_m8_production.py::Consumables.test_check_bonus_is_scoped_and_expended",
+   "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1635,9 +1789,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e00b7214449fed4672c61e5849805d46870f67a297e6226c57422dc8707b40b4",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1665,9 +1825,15 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "4e906364c4509710be12c5fef44fb7d6ba642c557c0bfd5c0aeb168c8ceab826",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1695,9 +1861,16 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "850be71dbb4a6886f5fc29e2f2272e7213f06bbbf67276b5ba6ef754155eb88e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_production.py::Consumables.test_quality_scales_only_the_declared_field"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",

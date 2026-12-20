@@ -789,6 +789,128 @@ def production_plan(ref, data, formula=None):
                 severe="lose_inputs", exceptional="improve", extraordinary="improve")
 
 
+# Batch P3 · consumable use programs (master spec IX, D10). Each entry is reviewed by hand and pinned by the sha256
+# of its catalogue_source (generated block below). A program either restores a pool through the M4 `use` primitive
+# (dice + flat, times the quality multiplier, rounded down, within the recoverable maximum) or places the spell
+# effect machinery's typed effects on the user: DR wards, movement, damage-type resistance and scoped check modifiers.
+# Duration scales by quality only where the source declares it. Identical enhancements do not stack: a consumable
+# effect replaces an earlier consumable effect in the same channel on the same creature. Self only: administering
+# to another creature is not mapped yet. Facets the engine has no state for are listed as blocked, never implied.
+RESTORE_POOLS = {"healing": "hp", "stamina": "sp"}
+_ANY_CHECK = ("active", "resistance")
+
+
+def _restore(pool, count, sides, flat, blocked=None, lockout=0):
+    return dict(use=dict(pool=pool, count=count, sides=sides, flat=flat, rounding="down"), lockout=lockout, blocked=blocked or {})
+
+
+def _apply(effects, scopes=None, blocked=None, application=0):
+    return dict(effects=effects, scopes=scopes or {}, blocked=blocked or {}, application=application)
+
+
+def _bonus(name, skills, condition, flat, seconds, use="once", contexts=("active",), grant="bonus"):
+    return _eff("check", flat=flat, seconds=seconds, channel=name), {name: _scope(skills, condition, contexts, use, grant)}
+
+
+def _checks(*pairs, blocked=None, application=0, extra=()):
+    effects = list(extra) + [e for e, _ in pairs]
+    scopes = {}
+    for _, sc in pairs:
+        scopes.update(sc)
+    return _apply(effects, scopes, blocked, application)
+
+
+CONSUMABLE_PROGRAMS = {
+    "consumable.restorative": _restore("hp", 1, 6, 2),
+    "consumable.healing_major": _restore("hp", 2, 6, 3, {"acute minor bleeding treatment": "B-INJURY"}),
+    "consumable.healing_elixir": _restore("hp", 3, 6, 4, {"stabilize and treat acute injuries": "B-INJURY"}),
+    "consumable.restoration_elixir": _restore("hp", 5, 6, 5, {"repair one diagnosed organ dysfunction": "B-INJURY"}),
+    "consumable.stamina_tonic": _restore("sp", 2, 4, 0, lockout=600),
+    "consumable.stone_skin": _apply([_eff("ward", flat=1, seconds=60, channel="physical")], application=60),
+    "consumable.stone_guard": _apply([_eff("ward", flat=2, seconds=600, channel="physical")], application=60),
+    "consumable.windstride": _apply([_eff("stride", flat=2, seconds=60)]),
+    "consumable.storm_dash": _apply([_eff("stride", flat=5, seconds=60)], blocked={"ignore wind movement penalties": "B-WEATHER"}),
+    "consumable.heat_resist": _apply([_eff("resist", flat=1, seconds=60, channel="fire")]),
+    "consumable.cold_resist": _apply([_eff("resist", flat=1, seconds=60, channel="cold")]),
+    "consumable.fire_ward": _checks(_bonus("extreme_heat", ["any"], "ordinary extreme heat exposure", 2, 600, contexts=_ANY_CHECK),
+                                    extra=[_eff("resist", flat=1, seconds=600, channel="fire")]),
+    "consumable.frost_ward": _checks(_bonus("extreme_cold", ["any"], "ordinary extreme cold exposure", 2, 600, contexts=_ANY_CHECK),
+                                     extra=[_eff("resist", flat=1, seconds=600, channel="cold")]),
+    "consumable.trail_eyes": _checks(_bonus("fresh_tracks", ["Survival"], "identify fresh animal tracks", 2, 7200)),
+    "consumable.stone_grip": _checks(_bonus("mineral_grip", ["Athletics"], "hold a rough mineral surface", 2, 3600)),
+    "consumable.herbal_poultice": _checks(_bonus("soft_tissue", ["Medicine"], "accessible soft-tissue care", 2, 3600), application=600),
+    "consumable.arcane_lens": _checks(_bonus("residue_exam", ["Spellcraft"], "examine exposed magical residue", 2, 600),
+                                      blocked={"expose residue on an object": "R-M8-03"}),
+    "consumable.lock_trace": _checks(_bonus("traced_lock", ["Lockpicking"], "accessible traced metal lock", 2, 600),
+                                     blocked={"reveal internal lock shape": "R-M8-03"}),
+    "consumable.soft_step": _checks(_bonus("treated_footwear", ["Stealth"], "visual concealment of treated footwear", 2, 1800, use="duration")),
+    "consumable.quiet_mind": _checks(_bonus("magical_fear", ["any"], "resisting magical fear", 2, 600, use="duration", contexts=("resistance",))),
+    "consumable.steadfast": _checks(_bonus("hold_ground", ["any"], "resisting forced displacement with feet on solid ground", 0, 600,
+                                           use="duration", contexts=_ANY_CHECK, grant="advantage")),
+    "consumable.steady_hand": _checks(_bonus("fine_motor", ["any"], "deliberate fine-motor check impaired by ordinary tremor", 2, 3600)),
+    "consumable.willow_draught": _checks(_bonus("eased_pain", ["any"], "check specifically impaired by ordinary pain", 1, 7200, contexts=_ANY_CHECK)),
+    "consumable.settling_tea": _checks(_bonus("motion_sickness", ["any"], "resisting motion sickness", 1, 7200, contexts=("resistance",))),
+    "consumable.warming_balm": _checks(_bonus("cold_exposure", ["any"], "ordinary cold exposure", 2, 7200, contexts=_ANY_CHECK)),
+    "consumable.cooling_salve": _checks(_bonus("heat_exposure", ["any"], "ordinary heat exposure", 2, 7200, contexts=_ANY_CHECK)),
+}
+CONSUMABLE_PINS = {}  # consumable id -> sha256 of catalogue_source; filled below
+
+# BEGIN GENERATED CONSUMABLE PINS
+CONSUMABLE_PINS.update({
+    "consumable.arcane_lens": "1a04049010fc0d2f5af37161ab1f8d37e1a99459e19646bcbaffadf36e4a8509",
+    "consumable.cold_resist": "247dbf87c2f78386630d2bc63c5abd225b262b4991d9cf6c04a0e221486adefe",
+    "consumable.cooling_salve": "668f582cedde7903a8e550023ba0fb8e4a28b5ffcfaaaba6be663daff80542e5",
+    "consumable.fire_ward": "4ef9bf73f1752d53fc83eef4ff2ab10ae16f32ca30e0752efbb3c6dcd483afce",
+    "consumable.frost_ward": "982d68e5f48a1023fa0e42b7da35dc86bc700df1637e6b9a081da0187cec1823",
+    "consumable.healing_elixir": "903f0f22fefd79d46df22b0c451ee15cc12a7729032094ab4dc1adb163729ba2",
+    "consumable.healing_major": "76a84b86deced3f8c6bcc6017fd5947f54567e2dbb9ba5842d25312892323a53",
+    "consumable.heat_resist": "4de473e2da28195f6848ddb838151119d241e08a2ab1a9112f9eb603b7e2cf1b",
+    "consumable.herbal_poultice": "ea461ed5e0de7514e3d665af497283a382831bbc9efd98dd0e0250ebed0f80af",
+    "consumable.lock_trace": "c29095723ee5451a30483e715781a515f06e3ec9fc8bb75b139e4be2173e02c5",
+    "consumable.quiet_mind": "fc02cbbf38c4c12b894fe6e3458af6cedf72f306835b9dd737ca20178f5d84c8",
+    "consumable.restoration_elixir": "c08224d08d75441c8908c215c96e1566d3635b10708d2aa2840653216b8adde5",
+    "consumable.restorative": "bd325e2448d6f13149eb851d48decc2cbb23505b73ad389fab926868849aa3f7",
+    "consumable.settling_tea": "682beada5506375b34614d6f1ebcb35932f1f7ef0a798587f8a2ef34e561d3e6",
+    "consumable.soft_step": "d4fe7289494639ec23eb87a57696119f159bc4cd9ee4dd08ff68cbe34d0fed36",
+    "consumable.stamina_tonic": "03e130d578da64c6ffa9b048bdc8318038487af77be8b5cb36ce23ad35973842",
+    "consumable.steadfast": "2b198f0deb1c00b098e8aa796877bd05b51ea636606ea28274446dc07196e599",
+    "consumable.steady_hand": "d86d394e65bb6c492e564f332825e07912c4a25783030d085420bf20cfeabf59",
+    "consumable.stone_grip": "fa33b480854a9cf8477de99ee3a41453ea6c34235ba673256906391f80f1d2a3",
+    "consumable.stone_guard": "781902d5b3c36d7a798a0ccb44ea418d3d4fbaa9dd1181d08bb72de1c5709086",
+    "consumable.stone_skin": "a0817e383d85f5bce76c4fc37ae10d254fcc918c990d071cb0bc0e1a027beae5",
+    "consumable.storm_dash": "dfdb18bd47617a7d8fe2fb193f5c65c2608806f1457f9f998b68d44bd79d6405",
+    "consumable.trail_eyes": "3d2918c5ee3254631132f3ea15c8bbccc945a12dfc53f8a6e647935775448901",
+    "consumable.warming_balm": "340f7a24da1844d94f9299dfc722c94c2c3c688dda1a1104b94c9312c1fe3219",
+    "consumable.willow_draught": "a8c8d5d29b3b68072943b40e44ee567ba814cb2ff93978bee4a3464d46722d15",
+    "consumable.windstride": "7f1db10d93b07a1af1921b298efedfe542d4129d85fa702bd033d0838463ed15",
+})
+# END GENERATED CONSUMABLE PINS
+
+
+def consumable_program(ref, data):
+    """The reviewed use program for a pinned catalogue consumable, else None. A changed row is refused."""
+    import json as _json
+    from .resolution import require
+    pin = CONSUMABLE_PINS.get(ref["id"])
+    text = data.get("catalogue_source")
+    if not pin or not text or ref["version"] != 1:
+        return None
+    require(hashlib.sha256(text.encode()).hexdigest() == pin, "source revision needs consumable mapping review")
+    src = _json.loads(text)
+    prog = CONSUMABLE_PROGRAMS[ref["id"]]
+    effect, act = src["effect"], src["activation"]
+    scaled = effect["quality_scaled_field"]
+    require(src["scroll_spell_id"] is None and src["form"] not in ("throw", "scroll") and act["consumes_unit"] is True
+            and effect["personal_arcane_load"] == 0 and data["uses"] == 1
+            and (act["seconds_override"] or 0) == prog.get("application", 0), "unreviewed consumable terms")
+    if "use" in prog:
+        require(RESTORE_POOLS.get(scaled) == prog["use"]["pool"] and effect["duration_seconds"] == 0, "unreviewed consumable terms")
+    else:
+        require(scaled in ("duration", "none") and all(e["seconds"] == effect["duration_seconds"] for e in prog["effects"]),
+                "unreviewed consumable terms")
+    return dict(prog, scaled=scaled == "duration")
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()

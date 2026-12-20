@@ -53,7 +53,9 @@ def validate_offer(db, row):
     price = kernel.lookup(db, row["item"], row["price_version"])
     require("price_c" in price["data"], "missing price revision")
     require(record["kind"] in c.GEAR and "price_c" in record["data"], "unpriced item")
-    require(record["kind"] != "consumable" or "use" in record["data"], "staged consumable")
+    if record["kind"] == "consumable":
+        from .professions import consumable
+        require(consumable({"id": record["id"], "version": record["version"]}, record["data"]), "staged consumable")
     remaining = accounts.stored(row["remaining"])
     if remaining:
         qty.validate(qty.put({}, remaining), record)
