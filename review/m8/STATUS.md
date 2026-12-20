@@ -1,0 +1,121 @@
+# M8 status · inventory, baseline and first spell batch
+
+This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
+
+## 1. Baseline (spec §1)
+
+| Check | Result |
+|---|---|
+| Branch | `m8-catalogues`, starting from `6b7f97d` (handoff), parent `ee255f4` |
+| Checkpoint | `checkpoint/Caldris-6.0-master-M7.2-staging.zip`. SHA-256 `bcbf31f5dd083c1a869d9b29cc370b8f0412d998fe856646c4461443e2b78e45` matches the trusted value. `verify-restore` exits 0 into a fresh path. |
+| Runtime | `6.0-master-M7.2`, fingerprint `b4d110c641e60d47e6c8fb8d592d667a05ecb2b9c7b42f81e4f81ca4823d55be` (40 members), as pinned |
+| State | staging, revision 0, second 0; 0 actors, editions, timers, transactions, pending tasks and occurrences |
+| Content | 1,420 identities and 1,426 revisions, as expected. Second revisions exist for five focuses and `item.barrel`. |
+| Regression | 229 tests OK on Python 3.13.18 / SQLite 3.53.1 (48.7 s) and on 3.12.3 / 3.45.1 (53.5 s). See `baseline/`. |
+
+## 2. Inventory (M8A)
+
+`ledger.py` verifies the checkpoint against its trusted digest and restores it into a temporary path. It then writes one row per content record (`ledger.json`) and the counts (`summary.json`).
+
+Each row records:
+- the family and whether it is authored or derived;
+- the source archive and its SHA-256;
+- the ID, version and head flag;
+- the row SHA-256 and, for spells, the authored-row SHA-256;
+- dependencies;
+- status, mapping, handler family, rule IDs, coverage, blocked facets, and the tests that name the entry.
+
+The tests are found by scanning the test sources, not by declaration.
+
+| | Records | Identities |
+|---|---:|---:|
+| Authored | 1,246 | **1,240** |
+| Derived (100 binding techniques, 80 alchemical formulas) | 180 | 180 |
+| Total | 1,426 | 1,420 |
+
+The authored families reconcile with the handoff:
+
+| Family | Entries |
+|---|---:|
+| Spells | 320 (240 core, 40 hybrid, 40 minor) |
+| Perks | 150 |
+| Equipment and materials | 330 (weapons 40, armor 22, shields 8, focuses 30, equipment 150, materials 80) |
+| Enchantments | 100 |
+| Recipes | 150 |
+| Consumables | 80 |
+| Creatures | 100 |
+| Ancestries | 10 |
+
+I verified the source archives: digests are recorded in `summary.json`, and the spell, equipment and enchantment importers re-check their internal manifests.
+
+**Current executable status, as counted rather than claimed.**
+- **Spells:** 8 are `ready` (the M3-reviewed programs), 4 are `tested` (this batch), and 308 are `staged`.
+- **Other families:** every entry is listed as `staged` with family triage pending. Some gear facets already execute through M4/M5 handlers: weapon dice and type, armor DR, shield defense, and mass, price and quantity. Their per-entry readiness will be established, not assumed, when each family's batch audits them.
+
+Triage of the staged spells into work groups (deterministic from authored fields; this is triage, not a blocker):
+
+| Group | Count | Meaning |
+|---|---:|---|
+| S-AREA | 76 | points, radii, lines, multi-target |
+| S-PERSIST | 60 | timed or ongoing effects on creatures |
+| S-RITUAL | 58 | ritual casting time |
+| S-MINOR | 40 | tier-0 techniques |
+| S-UTILITY | 24 | instantaneous non-attack effects |
+| S-NONLIVING | 22 | objects, containers, sites, terrain |
+| S-CONDITION | 14 | hostile conditions |
+| S-ANTIMAGIC | 8 | counterspell, dispel, probes, wards |
+| S1-RIDER | 4 | attack damage plus a movement or penetration rider |
+| S-ILLUSION | 2 | illusions |
+
+## 3. Mapping mechanism (engineering decision)
+
+Staged content rows are never rewritten. `engine/catalogue_map.py` holds the reviewed programs.
+- **Pinning.** Each program is pinned to the SHA-256 of the authored row it implements. A revised source row stops executing (`source revision needs mapping review`) until its mapping is reviewed again.
+- **Fingerprinting.** The module is part of the runtime fingerprint, so every save records exactly which mappings it was played under.
+- **Lookup.** Casting resolves the program in this order: a content program (the eight M3 rows), then the registry, otherwise refuse.
+
+Two typed extensions were needed in S1, each with tests:
+- **Stage requirements.** A mastery stage may replace the confirmed requirement list. `flame.fire_lash` uses this: when Mastered, it may bend around one partial cover obstacle.
+- **Program penetration.** A program may add armor penetration once to the DM's typed harm terms. `stone.stone_fist` uses this when Mastered.
+
+The build is now `6.0-master-M8.0`: new archives require the registry module, while M7.0–M7.2 archives remain readable (`tests/test_m8_portable.py`).
+
+## 4. Batch S1 · single-target attack damage
+
+| Entry | Program | Coverage |
+|---|---|---|
+| `arcane.force_lance` | 2d6+SPI force, 35 m; Refined 50 m; Mastered 3d6+SPI | Creature targets. Object targets are blocked (B-NONLIVING). |
+| `flame.fire_lash` | 2d6+SPI fire, 10 m, line of effect; Refined 15 m; Mastered: bend around one partial cover obstacle | Full |
+| `radiance.radiant_lance` | max(0, 3d6+SPI) radiant, 30 m; Refined 50 m; Mastered 3d8 | Full |
+| `stone.stone_fist` | 2d6+SPI bludgeoning, 15 m, available stone; Refined 25 m; Mastered penetration 1 | Full |
+
+`tests/test_m8_spells.py` covers:
+- the registry pins, and that a revised row stops executing;
+- each entry at Learned, Refined and Mastered against the authored values;
+- range refusal one metre beyond the limit;
+- MP payment including affinity, and MP spent on a miss;
+- the requirement swap in both directions;
+- penetration against DR.
+
+The six M3 reviewed rows that also say "or object" keep their creature-only coverage. The ledger now lists that limitation explicitly.
+
+## 5. Next batches
+
+1. **S1-RIDER and the remaining single-target spells** with a movement rider (`ice_lance`, `water_jet`, `vine_lash`). These need a typed movement-penalty or displacement handler on real presence.
+2. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
+3. **Restoration, defenses and wards** whose programs already exist (S-PERSIST subset).
+4. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
+
+## 6. Rulings that will be needed (raised early, continuing other work meanwhile)
+
+- **R-M8-01 · Area exposure without geometry.**
+  - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.
+  - *Proposal.* The DM declares the exposed set with a basis. Each target must actually be present at the caster's place, or be a combatant in the current battle. The engine then resolves:
+    - one attack or resistance roll per target;
+    - damage dice rolled once per cast, as the source says "once per target", with SPI once per target;
+    - typed harm per target;
+    - recorded exclusions and friendly fire.
+  - *Alternative.* Defer area spells until scene geometry exists (M9 or later).
+  - *Recommendation.* The proposal. It uses real presence and never assumes remote actors. The open question is whether dice are rolled once per cast or once per target, and the source text differs between entries.
+- **R-M8-02 · Mixed or conditional damage components.** For example, `frost.glacial_spear`'s "penetration 2 against physical ice component only if applicable", and `hybrid.crown_of_tempests`'s "split per D08". These need explicit component definitions.
+- **R-M8-03 · Object and terrain targets** (B-NONLIVING). These need an object-state model, or a declaration that such effects are DM-adjudicated narrative with no mechanical state.

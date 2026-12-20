@@ -1,0 +1,94 @@
+{
+ "checkpoint": {
+  "file": "Caldris-6.0-master-M7.2-staging.zip",
+  "sha256": "bcbf31f5dd083c1a869d9b29cc370b8f0412d998fe856646c4461443e2b78e45",
+  "runtime": {
+   "members": 40,
+   "sha256": "b4d110c641e60d47e6c8fb8d592d667a05ecb2b9c7b42f81e4f81ca4823d55be",
+   "version": 1
+  }
+ },
+ "commit": "669f9a77bd004a91922f8c757f1e83267f5cac10",
+ "map_version": 1,
+ "sources": {
+  "spell": {
+   "path": "dm/Caldris-v0.2.zip",
+   "sha256": "20b497bf3175491bfaca12b6e466cc8bee5b1514bbb3dd18b6b0b789e17350de",
+   "bytes": 56919
+  },
+  "perk": {
+   "path": "review/Caldris-Perks-v0.1.zip",
+   "sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
+   "bytes": 32332
+  },
+  "equipment-materials": {
+   "path": "review/Caldris-Equipment-Materials-v0.1.zip",
+   "sha256": "00db6b189e2cbc2fa26ef5f6f69598716ed53624229d9f8b40f565610163fe28",
+   "bytes": 17251
+  },
+  "enchantment": {
+   "path": "review/Caldris-Enchantments-v0.1.zip",
+   "sha256": "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7",
+   "bytes": 19354
+  },
+  "final-additions": {
+   "path": "review/Caldris-Final-Catalogue-Additions-v0.1.zip",
+   "sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
+   "bytes": 75830
+  }
+ },
+ "records": 1426,
+ "identities": 1420,
+ "authored_records": 1246,
+ "authored_identities": 1240,
+ "derived_records": 180,
+ "by_family": {
+  "alchemical-formula": {
+   "staged": 80
+  },
+  "ancestry": {
+   "staged": 10
+  },
+  "binding-technique": {
+   "staged": 100
+  },
+  "consumable": {
+   "staged": 80
+  },
+  "creature": {
+   "staged": 100
+  },
+  "enchantment": {
+   "staged": 100
+  },
+  "equipment-materials": {
+   "staged": 336
+  },
+  "perk": {
+   "staged": 150
+  },
+  "recipe": {
+   "staged": 150
+  },
+  "spell": {
+   "staged": 308,
+   "ready": 8,
+   "tested": 4
+  }
+ },
+ "spell_work_groups": {
+  "S-AREA": 76,
+  "S-RITUAL": 58,
+  "S-ANTIMAGIC": 8,
+  "S-NONLIVING": 22,
+  "S-CONDITION": 14,
+  "S-UTILITY": 24,
+  "S-PERSIST": 60,
+  "S1-RIDER": 4,
+  "S-MINOR": 40,
+  "S-ILLUSION": 2
+ },
+ "blocked_facets": {
+  "B-NONLIVING": 6
+ }
+}
