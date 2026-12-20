@@ -186,7 +186,7 @@ class Ancestry(unittest.TestCase):
             with closing(kernel.connect(slot/"state.sqlite")) as restored:
                 author.author_import(restored, [origin])
                 staged = dict(doc, origin=dict(id=origin["id"], version=origin["version"]), ancestry=ancestry.ref("ancestry.elf"))
-                self.assertRaisesRegex(ValueError, "ancestry traits await mapping", characters.starting_actor,
+                self.assertRaisesRegex(ValueError, "ancestry trait not yet executable: twilight-sight", characters.starting_actor,
                                        restored, staged)
                 selection = ancestry.select(restored, staged["ancestry"], {}, origin_ancestries=origin["data"]["ancestries"])
                 self.assertEqual(ancestry.player_view(restored, selection)["name"], "Elf")

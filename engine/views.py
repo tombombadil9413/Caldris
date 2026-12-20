@@ -20,6 +20,10 @@ def _sheet(db, viewer, q):
     data = {k: s[k] for k in keep if k in s}
     data["skills"] = {k: dict(rank_range=v["rank_range"]) for k, v in s["skills"].items()}
     data["perks"] = s.get("perks", [])
+    actor = characters.load(db, viewer)
+    if "ancestry_selection" in actor:   # M8C: the authored public ancestry text and the confirmed choices only
+        from . import ancestry
+        data["ancestry"] = ancestry.player_view(db, ancestry.restored(db, actor))
     return data
 
 
@@ -138,6 +142,9 @@ def text(name, data):
         lines += [f"{k} · rank {v['rank_range'][0]}" + ("" if v["rank_range"][0] == v["rank_range"][1] else f"–{v['rank_range'][1]}")
                   for k, v in data["skills"].items()]
         lines += [f"Condition · {c['kind']}" for c in data["conditions"]]
+        if "ancestry" in data:
+            from .ancestry import player_text
+            lines += ["Ancestry", player_text(data["ancestry"])]
         return "\n".join(lines)
     if name == "perk_tree":
         lines = [f"Perk points available: {data['perk_points']}"]

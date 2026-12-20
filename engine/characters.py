@@ -19,6 +19,8 @@ PROFILE = ("name", "age", "gender", "appearance", "culture", "upbringing", "stat
            "background", "education", "occupation", "history", "ambitions", "circumstances")
 DRAFT = ("profile", "ancestry", "origin", "place", "relationships", "level", "stats",
          "aptitude", "affinities", "skill_ranks", "spells", "perks", "gear")
+# M8C: an authored ancestry also needs its choices (lineage, mixed-heritage package). Optional for legacy ancestries.
+DRAFT_OPTIONAL = ("ancestry_choices",)
 ACTIONS = {"edit_draft","confirm_draft","award_xp","award_skill","train","bonus_perk",
            "raise_attribute","buy_perk","respec","encounter","spend_resource","rest","fixture_modifier","suggest_start"}
 GEAR = {"weapon","armor","shield","focus","equipment","consumable","material"}
@@ -120,9 +122,14 @@ def trait_checks(db, actor, claims, skill, attribute, context, against=None):
     for claim in claims:
         fields(claim,("source","purpose"))
         ref=claim["source"];fields(ref,("id","version"))
-        require(ref in actor.get("perks",[]),"trait not held")
-        prog=perk_program(ref,record(db,ref,{"perk"}))
-        scope=(prog or {}).get("checks",{}).get(claim["purpose"])
+        if "ancestry_selection" in actor and ref==actor.get("ancestry"):
+            # M8C ancestry: only the one confirmed package's scopes, revalidated against the pinned sources.
+            from . import ancestry as heritage
+            scope=heritage.scopes(heritage.restored(db,actor)).get(claim["purpose"])
+        else:
+            require(ref in actor.get("perks",[]),"trait not held")
+            prog=perk_program(ref,record(db,ref,{"perk"}))
+            scope=(prog or {}).get("checks",{}).get(claim["purpose"])
         require(scope,"no such trait scope")
         require(scope["skills"]==("any",) or skill in scope["skills"],"scope does not cover this skill")
         require(scope["attributes"] is None or attribute in scope["attributes"],"scope does not cover this attribute")
@@ -215,16 +222,23 @@ def derived(db, actor):
 
 
 def starting_actor(db, doc):
-    fields(doc,DRAFT)
+    fields(doc,DRAFT,DRAFT_OPTIONAL)
     fields(doc["profile"],PROFILE)
     for field,value in doc["profile"].items():
         if field=="age": integer(value)
         else: label(value,4000)
     origin = record(db,doc["origin"],{"origin"})
+    from . import ancestry as heritage
     for key,kind,allowed in (("place","place","places"),("ancestry","ancestry","ancestries")):
-        source = record(db,doc[key],{kind})
-        require("m6_source" not in source,"ancestry traits await mapping")
+        record(db,doc[key],{kind})
         require(doc[key] in origin[allowed], f"ineligible starting {key}")
+    # M8C: an authored ancestry is confirmed only as a whole executable package (R-M8-11 for mixed heritage); a
+    # legacy fixture ancestry takes no choices.
+    if heritage.authored(record(db,doc["ancestry"],{"ancestry"})):
+        selection=heritage.confirm(db,doc["ancestry"],doc.get("ancestry_choices"),origin_ancestries=origin["ancestries"])
+    else:
+        require("ancestry_choices" not in doc,"legacy ancestry takes no choices")
+        selection=None
     require(isinstance(doc["relationships"],list), "relationships list required")
     for rel in doc["relationships"]:
         fields(rel,("npc","connection"))
@@ -266,6 +280,7 @@ def starting_actor(db, doc):
         points += 0 if innate else max(1,data["tier"])
     require(points<=budget["spell_points_available"],"starting spell budget exceeded")
     actor = {k:doc[k] for k in ("profile","origin","ancestry","place","relationships","stats","aptitude","affinities","perks","gear","spells")}
+    if selection is not None: actor["ancestry_selection"]=selection
     actor.update(spells=spell_refs,xp=budget["lifetime_xp"], bonus_points=0, copper=budget["remaining_copper"],
                  skills={k:{"allocated":r,"earned_units":0} for k,r in doc["skill_ranks"].items() if r},
                  carried_g=mass, modifiers={}, rest_seconds=0, rest_until=None)
@@ -288,6 +303,11 @@ def draft_view(db, ident):
     return result
 
 
+def heritage_options(db, allowed):
+    from .ancestry import options
+    return options(db, allowed)
+
+
 def creator_choices(db, ident):
     doc=draft_view(db,ident)["document"]
     origin=record(db,doc["origin"],{"origin"}) if "origin" in doc else {}
@@ -300,6 +320,7 @@ def creator_choices(db, ident):
     return {"level":[1,2,3,4],"attributes":ATTRIBUTES,"aptitudes":["Kindled","Unkindled"],
             "currents":CURRENTS if doc.get("aptitude")=="Kindled" else [],
             "ancestry":origin.get("ancestries",[]),"place":origin.get("places",[]),
+            "ancestry_options":heritage_options(db,origin.get("ancestries",[])),
             "starting_gear":origin.get("gear",[]),"background_spell_pool":pool}
 
 
@@ -514,7 +535,7 @@ def dispatch(db,a,rev,rng,aid,slot):
         return result
     if op=="edit_draft":
         fields(a,("op","actor","changes"))
-        fields(a["changes"],(),DRAFT)
+        fields(a["changes"],(),DRAFT+DRAFT_OPTIONAL)
         require(not db.execute("select 1 from actor where id=?",(ident,)).fetchone(),"already confirmed")
         row=db.execute("select document from creator_draft where id=?",(ident,)).fetchone()
         doc=json.loads(row[0]) if row else {}
@@ -746,7 +767,8 @@ def validate_saved_characters(db):
 
 
 def validate_draft_fields(doc):
-    fields(doc,(),DRAFT)
+    fields(doc,(),DRAFT+DRAFT_OPTIONAL)
+    if "ancestry_choices" in doc: require(isinstance(doc["ancestry_choices"],dict),"invalid ancestry choices")
     if "affinities" in doc:
         aff=doc["affinities"]
         require(isinstance(aff,list) and len(aff)<=2 and all(x in CURRENTS for x in aff) and len(aff)==len(set(aff)),"invalid draft affinities")
@@ -840,7 +862,9 @@ def validate_actor(db,ident,actor):
         integer(progress["earned_units"])
     if not creature:
         record(db,actor["origin"],{"origin"})
-        record(db,actor["ancestry"],{"ancestry"})
+        from . import ancestry as heritage
+        if heritage.authored(record(db,actor["ancestry"],{"ancestry"})): heritage.restored(db,actor)
+        else: require("ancestry_selection" not in actor,"unexpected ancestry selection")
     record(db,actor["place"],{"place"})
     for rel in actor["relationships"]:
         fields(rel,("npc","connection")); label(rel["connection"]); record(db,rel["npc"],{"npc"})
