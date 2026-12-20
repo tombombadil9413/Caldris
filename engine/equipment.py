@@ -141,14 +141,17 @@ def load_band(load,capacity,thresholds,names):
 
 
 def energized(db, actor):
+    from .bindings import definition
     for line in actor["gear"]:
         if not active(line):
             continue
         for ref in line.get("enchants", []):
             if ref["id"] in line.get("disabled", {}):
                 continue
-            data = c.record(db, ref, {"enchantment"})
+            data = definition(db, ref)
             binding = data["binding"]
+            if binding.get("vessel") == "armor" and where(line) != "torso":
+                continue
             if binding.get("kindled_only") and actor["aptitude"] != "Kindled":
                 continue
             if binding.get("energy") and not line.get("energy", {}).get(ref["id"], {}).get("active"):
@@ -164,6 +167,8 @@ def effects(db, actor):
         if effect["scope"] != "wearer":
             continue
         load += data["wearer_load"]
+        if "attribute" not in effect:
+            continue
         family = (effect["attribute"], effect["group"])
         strongest[family] = max(strongest.get(family, 0), effect["bonus"])
     bonuses = {}
@@ -258,20 +263,18 @@ def validate(db,actor):
         disabled = g.get("disabled", {})
         require(isinstance(disabled, dict) and disabled.keys() <= {ref["id"] for ref in g.get("enchants", [])}
                 and all(reason in ("manual", "overload") for reason in disabled.values()), "invalid suppression")
+        from . import bindings
         families = set()
         for ref in g.get("enchants",[]):
-            spell=c.record(db,ref,{"enchantment"})
-            require("binding" in spell,"missing executable binding")
+            spell = bindings.definition(db, ref)
             effect = spell["binding"]
             family = (effect["scope"], effect["group"], effect.get("attribute"))
             require(family not in families, "overlapping binding on one vessel")
             families.add(family)
             if ref["id"] in disabled and disabled[ref["id"]] == "manual":
                 require(effect.get("toggle"), "passive binding cannot switch off")
-            if spell["binding"]["scope"]=="intrinsic":
-                require(c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="weapon","intrinsic weapon binding needs weapon")
+            bindings.require_vessel(db, g, spell)
             used+=spell["item_capacity"]
-        from . import bindings
         bindings.validate_experiment(db, g, used - info["capacity"])
         bindings.validate_state(db, g)
     require(sum(where(g)=="torso" and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="armor" for g in actor["gear"])<=1,"only one primary armor")
@@ -372,13 +375,26 @@ def condition(db,line,a):
     return {"condition":after["condition"],"band":after["band"],"threshold_crossed":after["band"]!=info["band"]}
 
 
+def armor_effects(db, armor):
+    from .bindings import definition
+
+    effects = [definition(db, ref)["binding"] for ref in armor.get("enchants", [])
+               if ref["id"] not in armor.get("disabled", {})]
+    return max((effect.get("armor_dr", 0) for effect in effects), default=0), {
+        effect["resistance"] for effect in effects if "resistance" in effect
+    }
+
+
 def primary_armor(db,actor):
     for g in actor["gear"]:
         if where(g)=="torso" and active(g):
             entry=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])
             if entry["kind"]=="armor":
                 data=entry["data"]; info=item_info(db,g)
-                return data,max(0,data["dr"]+QUALITIES.index(info["quality"])-2+info["penalty"])
+                extra, resistance = armor_effects(db, g)
+                if resistance:
+                    data = dict(data, binding_resistance=resistance)
+                return data,max(0,data["dr"]+QUALITIES.index(info["quality"])-2+info["penalty"]+extra)
     return {},0
 
 
@@ -422,14 +438,56 @@ def ammunition(db,actor,profile):
     actor["carried_g"]=mass(db,actor)
 
 
-def weapon_bonus(db,g):
-    info=item_info(db,g)
-    strongest={}
-    for ref in g.get("enchants",[]):
-        if ref["id"] in g.get("disabled", {}): continue
-        b=c.record(db,ref,{"enchantment"})["binding"]
-        if b["scope"]=="intrinsic": strongest[b["group"]]=max(strongest.get(b["group"],0),b["damage_flat"])
-    return QUALITIES.index(info["quality"])-2+info["penalty"],sum(strongest.values())
+def weapon_target_family(db, target):
+    """Classify a native creature by its saved, source-pinned archetype."""
+    from .creatures import source
+
+    creature = target.get("creature") if target is not None else None
+    if not creature or creature["entry"]["version"] != 1:
+        return None
+    row = source(db, creature["entry"])
+    if row["category"] == "undead" and row["living"] is False:
+        return "undead"
+    if (row["category"] in ("wildlife", "giant fauna") and row["living"] is True
+            and row["intelligence_label"] == "animal_or_directive"):
+        return "natural_beast"
+    return None
+
+
+def weapon_terms(db, g, target=None):
+    from .bindings import definition
+
+    info = item_info(db, g)
+    strongest = {}
+    target_family = None
+    classified = False
+    if active(g):
+        for ref in g.get("enchants", []):
+            if ref["id"] in g.get("disabled", {}):
+                continue
+            effect = definition(db, ref)["binding"]
+            if effect["scope"] == "intrinsic":
+                if "target" in effect:
+                    if not classified:
+                        target_family = weapon_target_family(db, target)
+                        classified = True
+                    if effect["target"] != target_family:
+                        continue
+                # Catalogue intrinsic groups use one reviewed strength per group.
+                # Retain the existing strongest-flat rule for legacy bindings.
+                prior = strongest.get(effect["group"])
+                if prior is None or effect.get("damage_flat", 0) > prior.get("damage_flat", 0):
+                    strongest[effect["group"]] = effect
+    accuracy = QUALITIES.index(info["quality"]) - 2 + info["penalty"]
+    flat = sum(effect.get("damage_flat", 0) for effect in strongest.values())
+    penetration = sum(effect.get("penetration", 0) for effect in strongest.values())
+    components = [effect for effect in strongest.values() if "component" in effect]
+    return accuracy, flat, penetration, components
+
+
+def weapon_bonus(db, g):
+    accuracy, flat, _, _ = weapon_terms(db, g)
+    return accuracy, flat
 
 
 def outer_location(actor,line):
