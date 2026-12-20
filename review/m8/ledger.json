@@ -18835,9 +18835,24 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S1-RIDER",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S1.single-target-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D07",
+   "D08"
+  ],
+  "covers": "creature targets: 3d6+SPI cold; refined +1 accuracy; mastered range 60 m",
+  "blocked": {
+   "penetration 2 against a physical ice component": "R-M8-02",
+   "object targets": "B-NONLIVING"
+  },
+  "tests": [
+   "test_m8_spells.py::Riders.test_glacial_spear"
+  ]
  },
  {
   "family": "spell",
@@ -18915,9 +18930,21 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S1-RIDER",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S1.single-target-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D07",
+   "D08"
+  ],
+  "covers": "2d6+SPI cold; on hit movement -2 m until the caster's next turn, not stacking; refined range 50 m; mastered -3 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Riders.test_ice_lance_slow_lasts_until_casters_next_turn_and_does_not_stack"
+  ]
  },
  {
   "family": "spell",
@@ -19127,9 +19154,23 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S1-RIDER",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S1.single-target-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D07",
+   "D08"
+  ],
+  "covers": "creature targets: 2d4+SPI bludgeoning from at least 5 L of nearby water; on hit push 2 m when declared feasible; refined range 25 m; mastered push 3 m",
+  "blocked": {
+   "object targets": "B-NONLIVING"
+  },
+  "tests": [
+   "test_m8_spells.py::Riders.test_water_jet_declared_push"
+  ]
  },
  {
   "family": "spell",
@@ -19756,9 +19797,19 @@
    "Storm",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing touched creature: +3 to checks against ordinary scent tracking, 1 h; refined range 5 m; mastered 8 h",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_camouflage_scent_sound_and_shroud_scopes"
+  ]
  },
  {
   "family": "spell",
@@ -20010,9 +20061,19 @@
    "Umbra",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing touched creature: +3 concealment checks matching local vegetation, 1 h; refined ally within 5 m; mastered 8 h",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_camouflage_scent_sound_and_shroud_scopes"
+  ]
  },
  {
   "family": "spell",
@@ -20871,9 +20932,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing creature within 10 m: +1 to the next consequential resistance check within 10 min, expended on use; refined 20 m; mastered +2; never stacks",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_bless_is_expended_and_never_stacks"
+  ]
  },
  {
   "family": "spell",
@@ -20931,9 +21002,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing touched creature: +2 to the next resistance check against fear within 10 min, expended on use; refined 10 m; mastered 1 h",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_clear_mind_and_courage"
+  ]
  },
  {
   "family": "spell",
@@ -20991,9 +21072,21 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing creature within 10 m: advantage on resistance checks against ordinary fear effects, 10 min; refined 20 m",
+  "blocked": {
+   "mastered additional willing creature": "R-M8-01"
+  },
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_clear_mind_and_courage"
+  ]
  },
  {
   "family": "spell",
@@ -21164,9 +21257,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing creature within 10 m: +2 resistance checks against hostile supernatural concealment of its surroundings, 10 min; refined glow may be dimmed (no mechanical change); mastered 1 h",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_camouflage_scent_sound_and_shroud_scopes"
+  ]
  },
  {
   "family": "spell",
@@ -22453,9 +22556,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "self: +2 sound-based Stealth for ordinary movement, 10 min; refined willing touched creature; mastered 1 h",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_camouflage_scent_sound_and_shroud_scopes"
+  ]
  },
  {
   "family": "spell",
@@ -22705,9 +22818,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.movement",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "self: movement +3 m for 10 min, not stacking; refined willing touched creature; mastered 1 h",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_wind_step_movement_does_not_stack"
+  ]
  },
  {
   "family": "spell",
@@ -23058,9 +23181,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "concentration, self: +2 to pass unnoticed among observers with no specific reason to watch, 10 min; refined willing touched creature; mastered 1 h; not with Veil on the same check",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_veil_scope_self_target_and_exclusivity"
+  ]
  },
  {
   "family": "spell",
@@ -23358,9 +23491,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "self: +2 Stealth relying on visual concealment in dim light or shadow, 10 min; refined also ordinary light while partially concealed; mastered 1 h; not with Mask Presence on the same check",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::CheckModifiers.test_veil_scope_self_target_and_exclusivity"
+  ]
  },
  {
   "family": "spell",
@@ -23990,9 +24133,21 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S1-RIDER",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S1.single-target-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D07",
+   "D08"
+  ],
+  "covers": "2d6+SPI bludgeoning with an existing vine near the target; refined range 25 m; mastered alternative 'pull': 2d6 without SPI and pull 2 m when feasible",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Riders.test_vine_lash_mastered_pull_replaces_spi"
+  ]
  },
  {
   "family": "equipment-materials",

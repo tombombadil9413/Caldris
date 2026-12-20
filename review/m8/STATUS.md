@@ -1,4 +1,4 @@
-# M8 status · inventory, baseline and spell batches S1–S2
+# M8 status · inventory, baseline and spell batches S1–S3
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
@@ -49,7 +49,7 @@ The authored families reconcile with the handoff:
 I verified the source archives: digests are recorded in `summary.json`, and the spell, equipment and enchantment importers re-check their internal manifests.
 
 **Current executable status, as counted rather than claimed.**
-- **Spells:** 8 are `ready` (the M3-reviewed programs), 14 are `tested` (batches S1 and S2), and 298 are `staged`. The ledger was regenerated at `fd5635f`.
+- **Spells:** 8 are `ready` (the M3-reviewed programs), 28 are `tested` (batches S1, S1b, S2 and S3), and 284 are `staged`. The ledger was regenerated at `f5eff12`. The regression is 258 tests OK on Python 3.13.18 and 3.12.3.
 - **Other families:** every entry is listed as `staged` with family triage pending. Some gear facets already execute through M4/M5 handlers: weapon dice and type, armor DR, shield defense, and mass, price and quantity. Their per-entry readiness will be established, not assumed, when each family's batch audits them.
 
 Triage of the staged spells into work groups (deterministic from authored fields; this is triage, not a blocker):
@@ -147,12 +147,52 @@ Pools are whole HP. A reaction pool (one event) is applied before persistent poo
 - structural repair that leaves catastrophic injury untouched;
 - an exact retry and a restored retry that charge nothing twice.
 
+## 4c. Batch S1b · attack damage with typed on-hit riders
+
+**Riders.** A closed rider vocabulary (`slow`, `push`, `pull`) can be set per program or per stage.
+- `slow` is a real movement penalty. The `move` op enforces it. It never stacks within a spell, and it ends at the start of the caster's next turn, so a target that acts earlier in initiative is still covered. A 12 s backstop clears it outside battle.
+- `push` and `pull` need a feasibility declaration before RNG. They report the distance, because there is no scene geometry to change.
+
+**Alternatives.** An authored mastery alternative replaces the effect and rider. It is refused before that stage and refused in combination with Overcast or modification.
+
+| Entry | Coverage |
+|---|---|
+| `frost.ice_lance` | Full: 2d6+SPI cold, slow 2 m (Mastered 3 m), Refined 50 m |
+| `frost.water_jet` | Creature targets: 2d4+SPI, needs at least 5 L of water, push 2 m (Mastered 3 m); objects blocked (B-NONLIVING) |
+| `verdance.vine_lash` | Full: 2d6+SPI, existing vine; Mastered alternative `pull` deals 2d6 without SPI and pulls 2 m |
+| `frost.glacial_spear` | Creature targets: 3d6+SPI cold, Refined +1 accuracy, Mastered 60 m; penetration on a "physical ice component" blocked (R-M8-02) |
+
+## 4d. Batch S3 · typed check modifiers and movement
+
+**Check claims.** A `character_check` may claim active effects. The engine verifies five things:
+- the effect is on the checking actor;
+- its typed scope covers the skill;
+- its typed scope covers the check context (active vs DM resistance);
+- identical spells never stack, and authored exclusive groups (Veil and Mask Presence) are honoured;
+- once-only blessings are expended.
+
+The authored circumstance, such as "dim light or shadow", stays the adjudicator's declaration. It is recorded in the scope, not inferred. A recast of a check effect on the same target replaces it.
+
+**Self-only scope.** Self-only target scope (`targets: self`) is now enforced for ordinary casts, and stages may widen it.
+
+| Entry | Coverage |
+|---|---|
+| `umbra.veil` | Full: +2 Stealth (Refined widens the scope to partial concealment in ordinary light; Mastered 1 h); excludes Mask Presence |
+| `umbra.mask_presence` | Full: concentration, +2 Stealth or Deception to pass unnoticed; Refined willing touched creature; Mastered 1 h |
+| `storm.sound_mask` | Full: +2 sound-based Stealth; Refined willing touched creature; Mastered 1 h |
+| `hybrid.wild_camouflage`, `hybrid.scentless_passage` | Full: +3 within the authored scope; Refined 5 m; Mastered 8 h |
+| `radiance.bless` | Full: +1 next resistance check, expended (Mastered +2); Refined 20 m |
+| `radiance.clear_mind` | Full: +2 next resistance check against fear, expended; Refined 10 m; Mastered 1 h |
+| `radiance.luminous_shroud` | Full: +2 resistance against hostile supernatural concealment; Mastered 1 h (Refined dimming is cosmetic) |
+| `radiance.courage` | Advantage against ordinary fear, Refined 20 m; Mastered second creature blocked (R-M8-01 multi-target) |
+| `storm.wind_step` | Full: movement +3 m without stacking; Refined willing touched creature; Mastered 1 h |
+
 ## 5. Next batches
 
-1. **Done:** S2 (see §4b).
-2. **S1-RIDER and the remaining single-target spells** with a movement rider (`ice_lance`, `water_jet`, `vine_lash`). These need a typed movement-penalty or displacement handler on real presence.
+1. **Done:** S2, S1b and S3 (see §4b–4d).
+2. **S-CONDITION and attack-side modifiers:** restraints with escape DC and barrier HP, blindness, dread, phantom pain, blur and mirror double. These extend the existing grapple condition machinery.
 3. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
-4. **Typed check modifiers:** "+N to a scoped check" buffs such as veil, mask presence, natural adaptation and bless. These form one shared handler across about 15 S-PERSIST entries.
+4. **Detection and sensing** (S-PERSIST senses) and **anti-magic** (D05).
 5. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
 
 ## 6. Rulings that will be needed (raised early, continuing other work meanwhile)

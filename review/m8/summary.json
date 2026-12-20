@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "fd5635f18ace581872379591ae394008e0ce5b28",
+ "commit": "f5eff1293e5bc422ae941dbc52cca8321615b74a",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -71,9 +71,9 @@
    "staged": 150
   },
   "spell": {
-   "staged": 298,
+   "staged": 284,
    "ready": 8,
-   "tested": 14
+   "tested": 28
   }
  },
  "spell_work_groups": {
@@ -83,13 +83,14 @@
   "S-NONLIVING": 22,
   "S-CONDITION": 14,
   "S-UTILITY": 16,
-  "S-PERSIST": 58,
-  "S1-RIDER": 4,
+  "S-PERSIST": 48,
   "S-MINOR": 40,
   "S-ILLUSION": 2
  },
  "blocked_facets": {
-  "B-NONLIVING": 6,
+  "B-NONLIVING": 8,
+  "R-M8-02": 1,
+  "R-M8-01": 1,
   "D02": 1,
   "R-M8-04": 2
  }
