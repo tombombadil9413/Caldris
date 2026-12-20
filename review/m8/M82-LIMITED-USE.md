@@ -2,6 +2,8 @@
 
 This is an unapproved candidate for ChatGPT's review. It is not merged, not self-approved, and starts no campaign.
 
+**Corrected by [M82-MIGRATION-FIX.md](M82-MIGRATION-FIX.md) (issue #18):** the runtime is now `e7ab3f8`, fingerprint `304b1fb6…`. An inherited encounter's incomplete defeat history now ends at its genuine close. The pins below are the original candidate's.
+
 ## Heads
 
 | | Branch / commit | Build · schema | Runtime fingerprint |
@@ -119,7 +121,7 @@ These are within existing rules; none is a blanket ruling.
 
 - No limited-use perk was executable before M8.2, so the use history is established as empty.
 - An encounter active in the old save gets identity 1, and an active battle gets battle identity 1.
-- That encounter is marked `defeats=0`, so Relentless Assault refuses inside it ("defeat history predates M8.2"). The next encounter is complete.
+- That encounter is marked `defeats=0`, so Relentless Assault refuses inside it ("defeat history predates M8.2"). Its genuine close (`end_encounter`) leaves complete neutral history, which is the #18 fix at `e7ab3f8`. The next encounter is complete.
 - A battle outside an encounter is refused.
 - The M6.1 legacy path is unchanged apart from now ending at schema 9.
 

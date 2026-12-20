@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "61786cfa73cf1b60d07cbdc26900645f0995a245",
+ "parent_commit": "e7ab3f82e5d49104328da0649364ab31d29b3328",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -30,7 +30,7 @@
   "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
   "engine/kernel.py": "331bb73761f43e9e0b94a81b270cdc3c65b43d9a7fae581089b710fb1d8fb68b",
   "engine/liabilities.py": "74d90f93be3f1c6e5d349febedee4ce042e6ac85b0db4d43c4d50a990b20ec67",
-  "engine/limited.py": "157c2078d1955cafa929ce2bf7b519c9be68d910dd30854896a1ff6b2c68cb20",
+  "engine/limited.py": "b6f3ef94ef447583628d8a2babf8174ccc81df03f8116d91bfc3b53f4cc117b6",
   "engine/overload.py": "3f750c9c3afd419d18c7555abf9b1c18f7979142a80329a86ae8906fe338b3f2",
   "engine/perk_review.py": "da6091fd3cc31f4be5bb94ecad64b1f5cbc2159622f198e1e767865b15706051",
   "engine/portable.py": "047a53617862be7e5715389a5b70809c204cbb23f2fb888eccef14b03b5a8976",
@@ -59,7 +59,7 @@
   "tests/test_m7.py": "23f6ad94a7bcd2c1af9169f04f23d654eae924ab4891bd604062d3db2843b6c1",
   "tests/test_m81_item_consumers.py": "b0ccea991bee6c7783d7afd249f8f799dc6ec91d2a1594c4c6810bfde24b11d1",
   "tests/test_m81_perk_tranche.py": "1eb92a9cbcbb8bc3aadd081c80e763689a9d5de92d6bba002a7b64ce77abfa2b",
-  "tests/test_m82_limited_use.py": "8f80782e781e0c925005d956572de273751b46d19245b7680634a459b453e454",
+  "tests/test_m82_limited_use.py": "f81b8994456f5c1888bc88e7fd7229f456b20c18cd36af650ac121321f605a17",
   "tests/test_m8_ancestry.py": "8e8bb1226206dce66a014d56b292ee574c7d365189f16b49f5b295d428edb3a2",
   "tests/test_m8_ancestry_runtime.py": "66a200c329f83d7c048539e6d5fd621295e2b832816387e4192e867547ba3105",
   "tests/test_m8_creatures.py": "8dff34dc7c4347dd0e5c52e755ee8fcd248deb2a958ecffc92671fa721329dca",

@@ -1,0 +1,182 @@
+{
+  "build": "6.0-master-M8.2",
+  "paths": {
+    "active": {
+      "closes": [
+        {
+          "committed": true,
+          "error": null,
+          "op": "encounter",
+          "revision": 21,
+          "serial": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "exact_retry": {
+        "committed": true,
+        "error": null,
+        "retry": true,
+        "revision_unchanged": true,
+        "same_receipt": true
+      },
+      "export": "ok",
+      "inherited": {
+        "build": "6.0-master-M8.1",
+        "revision": 20
+      },
+      "next_encounter": {
+        "committed": true,
+        "serial": [
+          2,
+          0,
+          1
+        ],
+        "validate": "ok"
+      },
+      "re_restore_serial": [
+        1,
+        0,
+        1
+      ],
+      "restored_serial": [
+        1,
+        0,
+        0
+      ],
+      "validate": "ok"
+    },
+    "battle": {
+      "closes": [
+        {
+          "committed": true,
+          "error": null,
+          "op": "end_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "exact_retry": {
+        "committed": true,
+        "error": null,
+        "retry": true,
+        "revision_unchanged": true,
+        "same_receipt": true
+      },
+      "export": "ok",
+      "inherited": {
+        "build": "6.0-master-M8.1",
+        "revision": 21
+      },
+      "next_encounter": {
+        "committed": true,
+        "serial": [
+          2,
+          1,
+          1
+        ],
+        "validate": "ok"
+      },
+      "re_restore_serial": [
+        1,
+        1,
+        1
+      ],
+      "restored_serial": [
+        1,
+        1,
+        0
+      ],
+      "validate": "ok"
+    },
+    "continued": {
+      "closes": [
+        {
+          "committed": true,
+          "error": null,
+          "op": "end_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "committed": true,
+          "error": null,
+          "op": "start_battle",
+          "revision": 23,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "committed": true,
+          "error": null,
+          "op": "end_battle",
+          "revision": 24,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "committed": true,
+          "error": null,
+          "op": "encounter",
+          "revision": 25,
+          "serial": [
+            1,
+            2,
+            1
+          ]
+        }
+      ],
+      "exact_retry": {
+        "committed": true,
+        "error": null,
+        "retry": true,
+        "revision_unchanged": true,
+        "same_receipt": true
+      },
+      "export": "ok",
+      "inherited": {
+        "build": "6.0-master-M8.1",
+        "revision": 21
+      },
+      "next_encounter": {
+        "committed": true,
+        "serial": [
+          2,
+          2,
+          1
+        ],
+        "validate": "ok"
+      },
+      "re_restore_serial": [
+        1,
+        2,
+        1
+      ],
+      "restored_serial": [
+        1,
+        1,
+        0
+      ],
+      "validate": "ok"
+    }
+  },
+  "python": "3.13.18",
+  "runtime": "e7ab3f82e5d49104328da0649364ab31d29b3328",
+  "seed_sha256": "057a7600574e3eb72029e47f126c33708080db9d4d64c4f2d955fe64ab4851e8"
+}

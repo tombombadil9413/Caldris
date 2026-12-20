@@ -1,0 +1,119 @@
+{
+  "build": "6.0-master-M8.2",
+  "paths": {
+    "active": {
+      "closes": [
+        {
+          "committed": true,
+          "error": null,
+          "op": "encounter",
+          "revision": 21,
+          "serial": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "export": "refused: incomplete defeat history outside its encounter",
+      "inherited": {
+        "build": "6.0-master-M8.1",
+        "revision": 20
+      },
+      "restored_serial": [
+        1,
+        0,
+        0
+      ],
+      "validate": "refused: incomplete defeat history outside its encounter"
+    },
+    "battle": {
+      "closes": [
+        {
+          "committed": true,
+          "error": null,
+          "op": "end_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "export": "refused: incomplete defeat history outside its encounter",
+      "inherited": {
+        "build": "6.0-master-M8.1",
+        "revision": 21
+      },
+      "restored_serial": [
+        1,
+        1,
+        0
+      ],
+      "validate": "refused: incomplete defeat history outside its encounter"
+    },
+    "continued": {
+      "closes": [
+        {
+          "committed": true,
+          "error": null,
+          "op": "end_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "committed": true,
+          "error": null,
+          "op": "start_battle",
+          "revision": 23,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "committed": true,
+          "error": null,
+          "op": "end_battle",
+          "revision": 24,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "committed": true,
+          "error": null,
+          "op": "encounter",
+          "revision": 25,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "export": "refused: incomplete defeat history outside its encounter",
+      "inherited": {
+        "build": "6.0-master-M8.1",
+        "revision": 21
+      },
+      "restored_serial": [
+        1,
+        1,
+        0
+      ],
+      "validate": "refused: incomplete defeat history outside its encounter"
+    }
+  },
+  "python": "3.13.18",
+  "runtime": "4d02865d7d8d3d885cf28507291797230e2a899b",
+  "seed_sha256": "057a7600574e3eb72029e47f126c33708080db9d4d64c4f2d955fe64ab4851e8"
+}
