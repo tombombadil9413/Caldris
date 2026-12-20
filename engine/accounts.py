@@ -113,7 +113,7 @@ def schedule(db, key, due, notice=None):
 
 def new_contract(db, a):
     fields(a, ("op", "id", "debit", "credit", "amount", "category", "due",
-               "interval", "periods", "consequence"), ("notice",))
+               "interval", "periods", "consequence"), ("notice","priority"))
     key = identifier(a["id"])
     category = a["category"]
     require(category in CATEGORIES and a["debit"] != a["credit"], "invalid obligation")
@@ -128,6 +128,8 @@ def new_contract(db, a):
     db.execute("INSERT INTO obligation VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                (key, a["debit"], a["credit"], str(amount), category, due, interval, periods,
                 "active", schedule(db, key, due), label(a["consequence"]), notice))
+    if "priority" in a:
+        db.execute("INSERT INTO priority_rule VALUES(?,?)",(key,integer(a["priority"])))
 
 
 def settle_due(db, event, end):

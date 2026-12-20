@@ -8,7 +8,7 @@ from zipfile import BadZipFile
 from engine import author,kernel,portable,resolution,geography,characters,encounter
 
 
-WORLD_QUERIES = ("world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
+WORLD_QUERIES = ("dm-pending","dm-manifest","dm-scope","dm-guard","world-ready","world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
                  "journal","books","dm-settlement","dm-world","calendar")
 
 
@@ -22,13 +22,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES)
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES)
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}
+    if cmd=="migrate-m6": return characters.migrate(args.db,args.args[0],7)
     if cmd=="migrate-m5": return characters.migrate(args.db,args.args[0],6)
     if cmd=="world-schema":
         from engine.world import SCHEMA
@@ -60,7 +61,11 @@ def main():
         if cmd=="verify": return portable.validate(db)
         if cmd in ("world-import","branch","baseline"):
             from engine import world
-            if cmd=="world-import": return world.install(db,q)
+            if cmd=="world-import":
+                if "pack" in q:
+                    resolution.fields(q,("pack",),("expected","catalogue"))
+                    return world.install(db,**q)
+                return world.install(db,q)
             return world.branch(db,args.args[0],int(args.args[1]) if cmd=="baseline" else None)
         if cmd=="import-enchantments":
             from engine.catalogue_integration import import_enchantments
@@ -85,10 +90,18 @@ def main():
         if cmd=="export": return portable.export(db,args.args[0])
         db.execute("pragma query_only=on");db.execute("begin")
         if cmd in WORLD_QUERIES:
-            from engine import accounts,atlas,stories
+            from engine import accounts,atlas,stories,scope
+            if cmd=="dm-pending":
+                resolution.fields(q,())
+                rows=[dict(row) for row in db.execute("SELECT * FROM pending ORDER BY at,id LIMIT 9")]
+                return dict(guard=scope.guard(db),pending=rows[:8],more=len(rows)>8)
+            if cmd=="dm-manifest": return scope.manifest(db,**q)
+            if cmd=="dm-scope": return scope.context(db,**q)
+            if cmd=="dm-guard": return scope.guard(db)
+            if cmd=="world-ready": return scope.readiness(db,q)
             if cmd in ("routes","map"):
                 resolution.identifier(q["viewer"])
-            return {"routes":atlas.routes,"dm-routes":atlas.routes,"dm-map":atlas.render,"map":atlas.render,
+            return {"routes":atlas.route_page,"dm-routes":atlas.route_page,"dm-map":atlas.render,"map":atlas.render,
                     "dm-travel-quote":atlas.plan,"calendar":atlas.calendar,"dm-world":stories.context,
                     "journal":stories.journal,"books":accounts.finances,"dm-settlement":accounts.preview_settlement}[cmd](db,**q)
         if cmd=="binding-review":

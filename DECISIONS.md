@@ -30,7 +30,11 @@ Exceptional learning awards three additional current SXP and extraordinary learn
 
 Heavy adds one die of base size before critical doubling. Flats are applied once. Declare reactions before incoming RNG and refresh reaction budgets at each round start. Offhand damage retains negative attributes and suppresses positive attributes. Sprint uses an action and the published stamina cost. Crossing reach creates no automatic attack. Detailed shield techniques, weapon-specific reload timing and overlapping movement penalties still require authored terms.
 
-### D08 · Mitigation and armor · binding M3 ruling
+### D08 · Mitigation and armor · amended by player approval for M6.1
+
+Resolve genuinely simultaneous damage as one hit. Exclude fully immune components before allocating shared protection. Apply relevant protection exactly once, subtract applicable penetration, allocate exact proportional shares across eligible damage and apply susceptibility. Keep exact component contributions. Floor once when deducting total HP. Sequential attacks remain separate. Do not infer eligibility from spell channel alone.
+
+#### Historical M3 ruling, superseded where inconsistent
 
 Apply raw typed damage, penetration, shared DR, susceptibility, final component floors and total HP loss in order. Immunity prevails. Matching resistance and vulnerability cancel and duplicates do not stack. Apply the single shared DR pool proportionally across eligible components. Rank 1 or 2 Armor Handling adds one or two once on an armor-impaired check. Other rank benefits accumulate separately. The approved convention apportions residual DR points by largest fractional remainder, breaking equal remainders by the predeclared component order. With two equal physical components and one DR, the first loses one. Shield-training edge cases still await source rules.
 
@@ -82,7 +86,7 @@ The M6 engineering convention uses schema 7, canonical JSON, per-member SHA-256,
 
 The player approved the complete M4.1 corrective directive including all six retail revisions. See `spec/M4.1-CORRECTIVE-DIRECTIVE.md` for the original review, `catalogues/reference-prices-v2.json` for approved copper amounts, and `M5-REVIEW.md` for implementation boundaries. The M4.1 price analysis remains the historical calibration. Its wage, overhead and wholesale assumptions are illustrative.
 
-M4.1-01 requires interruption on every transition to incapacity, including decisive wounds and zero recoverable maximum HP. M4.1-02 counts primary Armor Handling proficiency once and keeps separate rank benefits. M4.1-03 applies D12 across all counterparties. D08 fixes equal DR remainders by predeclared component order.
+M4.1-01 requires interruption on every transition to incapacity, including decisive wounds and zero recoverable maximum HP. M4.1-02 counts primary Armor Handling proficiency once and keeps separate rank benefits. M4.1-03 applies D12 across all counterparties. The original D08 tie rule was superseded in M6.1.
 
 Keep all three original scrolls, their revision-pinned spells and distinct creator and activation terms staged for reviewed mappings. Preserve all original creative sources including 100 creature and 10 ancestry drafts in the intake archive. Spell geometry, reactions, anti-magic, rituals, nonliving targets, recurring effects and remaining perk and equipment mappings carry forward. Regional sources must specify workshop access, credit contracts, legal consequences and market conditions. No campaign activation is authorized.
 
@@ -98,3 +102,11 @@ M5 was conditionally accepted. The player approved [the M5 corrective directive]
 | M5-04 | Posting legs remain authoritative. Maintain exact derived category totals per account and direction, reconcile at checkpoints and use cursor pages. Books show cashflow. Business stock remains in the owner's single physical inventory. A manager operates under delegated account authority. |
 | M5-05 | Preview signed residuals from the customer perspective. In nearest mode a half tie goes away from zero. Parties can explicitly agree to forgive the residual. Require the current quote, both consents and a documented agreement. Record an exact signed adjustment and any coin leg. No silent write-off or automatic closure. |
 | M5-06 | Record payment by overdue period, creditor forgiveness, replacement contract or authorized enforced discharge. Preserve unpaid counts. A generic answer has no financial effect. Membership distinguishes voluntary entry, change and departure from justified faction demotion, dismissal or expulsion. |
+
+## M6.1 · player authorization after the retrospective
+
+The player approved all three rulings and the bounded corrective implementation in [the disposition](review/pre-m6-retrospective/DISPOSITION.md) after [final review](review/pre-m6-retrospective/CHATGPT-FINAL-DISPOSITION.md). D08 above records the first two.
+
+**D12 · same-time funds.** Settle funded unconditional receipts before dependent payments at that instant. Preserve reserves, bilateral consent and explicit priorities. No circular funding, double spending or implicit credit. Conflicting claims without a deciding priority require durable private adjudication. Technical identities cannot select winners.
+
+Preserve D04, D05, D09 and D13 numeric values. Preserve previous receipts under their original terms. Scope includes M6-01 through M6-06, divergent restore, physical hit parity and causal settlement. M7 remains subject to separate acceptance. No campaign activation or creative migration.

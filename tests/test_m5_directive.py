@@ -39,6 +39,9 @@ class Eligibility(Fixture):
     def test_concessions_and_communication(self):
         self.make("npc")
         request = dict(op="social_request",actor="pc",target="witness",reason="Test",public=True,feasibility="acceptable")
+        with self.assertRaises(ValueError):
+            self.batch(request)
+        self.dm("attend",id="witness",place=self.worker()["place"]["id"],basis="verified meeting")
         self.assertTrue(self.batch(request)[0]["accepted"])
         self.dm("persona",id="witness",sheet="npc",profile=dict(name="Test"))
         self.assertTrue(self.batch(request)[0]["accepted"])

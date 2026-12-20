@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=7):
+def connect(path,version_required=8):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -36,6 +36,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/settlement-schema.sql").read_text())
         db.executescript((ROOT/"engine/m5-schema.sql").read_text())
         db.executescript((ROOT/"engine/m6-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m61-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -58,12 +59,19 @@ def advance(db,duration,*,round_transition=False):
     end=integer(s["seconds"]+integer(duration))
     fired=[]
     waiting=None
+    remaining=256
     while waiting is None:
         # Re-read the head after every callback. A payment can schedule an earlier default.
         event = db.execute("SELECT * FROM scheduled WHERE resolved=0 AND due<=? "
                            "ORDER BY due,decision,id LIMIT 1", (end,)).fetchone()
         if event is None:
             break
+        if remaining==0:
+            from . import timeline
+            end=state(db)["seconds"]
+            timeline.barrier(db,"continue/"+secrets.token_hex(16),"continuation",None,dict(at=end))
+            break
+        remaining-=1
         db.execute("UPDATE state SET seconds=?", (event["due"],))
         if event["visible"]:
             fired.append({"id":event["id"], "at":event["due"], "notice":event["prompt"]})
@@ -72,7 +80,8 @@ def advance(db,duration,*,round_transition=False):
             end = event["due"]
             break
         from . import accounts, encounter, professions, overload
-        key = event["id"]
+        from . import timeline
+        key = timeline.next_event(db,event["id"])
         if key.startswith("world/"):
             from . import stories
             stories.due(db,key)
@@ -80,19 +89,32 @@ def advance(db,duration,*,round_transition=False):
             if overload.on_due(db, key):
                 end = event["due"]
         elif key.startswith(accounts.PREFIX):
-            accounts.settle_due(db, key, end)
+            timeline.cash_group(db,event["due"],end)
         elif key.startswith(professions.QUEUE_PREFIX):
             professions.settle_due(db, key)
         else:
             encounter.on_due(db, key)
-        db.execute("UPDATE scheduled SET resolved=1 WHERE id=?", (key,))
+        if not key.startswith(accounts.PREFIX):
+            db.execute("UPDATE scheduled SET resolved=1 WHERE id=?", (key,))
+        if db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
+            end=event["due"]
+            break
     db.execute("update state set seconds=?,waiting=?",(end,waiting))
     return {"seconds":end,"notices":fired,"decision_required":waiting is not None}
 
 
 def act(db,a,aid,slot,rev,rng,dm=False):
     op=a["op"]
-    from . import characters, encounter
+    from . import characters, encounter, timeline, atlas
+    if op in timeline.ACTIONS:
+        require(dm,"private adjudication required")
+        outcome=timeline.dispatch(db,a)
+        if not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
+            delivery=advance(db,0,round_transition=True)
+            if delivery["notices"]:
+                outcome=delivery
+        return outcome
+    atlas.check_action(db,a)
     from . import professions,adjudication
     if op == "damage_item":
         require(dm, "DM adjudication required")
@@ -120,8 +142,6 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         require(not db.execute("select 1 from battle where singleton=1 and boundary_pending=1").fetchone(),"finish interrupted round first")
     if op in adjudication.DOWNTIME:
         require(not db.execute("select active from encounter_guard").fetchone()[0],"downtime unavailable during encounter")
-    if a.get("actor") and op in ("work_project","rest","train","study_spell","practice_spell","research","activity"):
-        require(not db.execute("SELECT 1 FROM journey WHERE actor=?", (a["actor"],)).fetchone(), "travelling actor")
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
@@ -197,19 +217,20 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         return advance(db,a["seconds"])
     if op=="enter":
         fields(a,("op","place"))
-        require(db.execute("select 1 from head h join content c using(id,version) where id=? and kind='place'",(label(a["place"]),)).fetchone(),"missing authored place")
+        require(db.execute("SELECT 1 FROM identity_ref WHERE id=? AND kind='place'",(label(a["place"]),)).fetchone(),"missing authored place")
         db.execute("update state set scene=?",(a["place"],))
         return {"scene":a["place"]}
     raise ValueError("unknown operation")
 
 
 def dm_actions():
-    from . import accounts, social, stories
-    return stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item"}
+    from . import accounts, social, stories, timeline
+    return timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item"}
 
 
 def transact(db,q,rng=None,*,dm=False):
-    fields(q,("id","expected_revision","actions"))
+    from . import scope
+    fields(q,("id","expected_revision","actions"),("guard",))
     aid=label(q["id"])
     expected=integer(q["expected_revision"])
     actions=q["actions"]
@@ -226,12 +247,21 @@ def transact(db,q,rng=None,*,dm=False):
             s=state(db)
             require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
             require(expected==s["revision"],"stale revision")
+            if "guard" in q:
+                require(q["guard"]==scope.guard(db),"stale context")
+            if db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
+                require(len(actions)==1 and actions[0]["op"]=="settle_pending","pending private settlement")
             require(not s["waiting"] or actions[0]["op"]=="answer","answer the pending decision first")
             require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload
-            result={"revision":rev,"outcomes":[overload.run(db,a,aid,i,rev,rng,dm) for i,a in enumerate(actions)]}
+            result={"revision":rev,"outcomes":[]}
+            for i,a in enumerate(actions):
+                if i:
+                    require(not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(),"pending private settlement")
+                result["outcomes"].append(overload.run(db,a,aid,i,rev,rng,dm))
+            scope.rotate(db)
             db.execute("insert into transaction_log values(?,?,?,?)",(aid,rev,payload,encode(result)))
             db.execute("update state set revision=?",(rev,))
         db.commit()
@@ -242,20 +272,30 @@ def transact(db,q,rng=None,*,dm=False):
 
 
 def context(db,q):
-    fields(q,("scope",),("cached","after","audience"))
+    fields(q,("scope",),("cached","after","audience","viewer"))
     scope=label(q["scope"])
     audience=q.get("audience","player")
     require(audience in ("player","dm"),"invalid projection")
     row=db.execute("select rev from scope_version where scope=?",(scope,)).fetchone()
     version=row[0] if row else 0
-    place=db.execute("select c.body,c.version from head h join content c using(id,version) where id=? and kind='place'",(scope,)).fetchone() if audience=="dm" or state(db)["scene"]==scope else None
-    token=[state(db)["save_uid"],scope,version,audience,place["version"] if place else None]
-    if q.get("cached")==token and "after" not in q:
-        return {"cache":token,"unchanged":True}
+    from . import scope as projection, atlas
+    viewer=q.get("viewer")
+    focused=audience=="dm" or (atlas.presence(db,viewer).get("place")==scope if viewer else state(db)["scene"]==scope)
+    location=None
+    if focused:
+        place=db.execute("SELECT c.body FROM head h JOIN content c USING(id,version) WHERE id=? AND kind='place'",(scope,)).fetchone()
+        if place:
+            location=json.loads(place[0])["data"]["public_description"]
+        elif audience=="dm" or (viewer and atlas.fact(db,viewer,scope,"description")):
+            record=db.execute("SELECT body FROM canon WHERE id=? AND kind='place'",(scope,)).fetchone()
+            if record:
+                location=json.loads(record[0]).get("public_description")
     page=integer(q.get("after",0))
     clause=" and visible=1" if audience=="player" else ""
     data=[dict(r) for r in db.execute("select id,body,source,certainty from observation where scope=?"+clause+" order by rev desc,id limit 5 offset ?",(scope,page))]
-    return {"cache":token,"location":json.loads(place["body"])["data"]["public_description"] if place else None,"observations":data[:4],"next":page+4 if len(data)>4 else None}
+    result={"location":location,"observations":data[:4],"next":page+4 if len(data)>4 else None}
+    stamp=projection.token(db,audience,q.get("viewer"),[scope,page,version],result)
+    return dict(cache=stamp,**({"unchanged":True} if q.get("cached")==stamp else result))
 
 
 def lookup(db,id,version=None):

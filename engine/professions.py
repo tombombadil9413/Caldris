@@ -449,6 +449,9 @@ def settle_due(db,event):
     import json
     ident,key=json.loads(event[len(QUEUE_PREFIX):])
     actor=c.load(db,ident)
+    from . import atlas
+    location=atlas.presence(db,ident)
+    require(location["kind"]=="place" and atlas.accessible(db,location["place"]),"worksite unavailable")
     combat.living(actor, True)
     project = actor["projects"][key]
     resources_for_work(db, actor, project, recipe(db, project["recipe"]))

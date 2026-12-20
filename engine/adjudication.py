@@ -132,22 +132,21 @@ def projection(records,visibility):
 
 
 def mitigation(components,dr,penetration):
-    """Largest fractional remainders first. Authored component order breaks ties."""
+    """Exact contributions. Only the hit boundary may discard fractional HP."""
+    from fractions import Fraction
     require(isinstance(components,list) and 0<len(components)<=64,"invalid components")
-    eligible=[]
+    weights=[]
+    factors=[]
     for comp in components:
         fields(comp,("type","raw","armor","traits"))
-        label(comp["type"]);integer(comp["raw"]);require(type(comp["armor"]) is bool,"invalid armor eligibility")
-        require(isinstance(comp["traits"],list) and all(x in ("immune","resistant","vulnerable") for x in comp["traits"]),"invalid susceptibility")
-        eligible.append(comp["raw"] if comp["armor"] else 0)
-    total=sum(eligible);pool=min(total,max(0,integer(dr)-integer(penetration)))
-    blocked=[x*pool//total if total else 0 for x in eligible]
-    if total:
-        order=sorted(range(len(eligible)),key=lambda i:-(eligible[i]*pool%total))
-        for i in order[:pool-sum(blocked)]: blocked[i]+=1
-    result=[]
-    for comp,absorbed in zip(components,blocked):
+        label(comp["type"])
+        raw=integer(comp["raw"])
+        require(type(comp["armor"]) is bool,"invalid armor eligibility")
         traits=comp["traits"]
-        factor=0 if "immune" in traits else 2+int("vulnerable" in traits)-int("resistant" in traits)
-        result.append((comp["raw"]-absorbed)*factor//2)
-    return result
+        require(isinstance(traits,list) and all(x in ("immune","resistant","vulnerable") for x in traits),"invalid susceptibility")
+        factors.append(0 if "immune" in traits else 2+int("vulnerable" in traits)-int("resistant" in traits))
+        weights.append(raw if comp["armor"] and factors[-1] else 0)
+    total=sum(weights)
+    block=min(total,max(0,integer(dr)-integer(penetration)))
+    return [Fraction((part["raw"]*(total or 1)-weight*block)*factor,2*(total or 1))
+            for part,weight,factor in zip(components,weights,factors)]
