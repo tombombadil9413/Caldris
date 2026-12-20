@@ -32,7 +32,8 @@ class Creatures(sp.M3):
                           Faces(faces), dm=True)["outcomes"][0]
 
     def spawn(self, ident, key, near="pc"):
-        return self.dm("spawn_creature", actor=ident, creature={"id": key, "version": 1},
+        (version,) = self.db.execute("SELECT version FROM head WHERE id=?", (key,)).fetchone()   # the reviewed head
+        return self.dm("spawn_creature", actor=ident, creature={"id": key, "version": version},
                        place=c.load(self.db, near)["place"], name="Synthetic " + key[9:])
 
     def hit(self, who, target, faces, harm=HARM, attribute="STR", skill="Unarmed", **kw):
@@ -473,14 +474,48 @@ class Magic(Creatures):
         self.assertGreater(absorbed, 0)
         self.assertEqual(out["damage"], 4 + spi - absorbed)
 
-    def test_conflicting_attack_blocks_stay_blocked(self):
+    def test_reviewed_amendments_keep_revision_one_and_change_only_their_fields(self):
+        # Approved authoring A1, A3, A5 (A2 needs none). Revision 1 stays intact and pinned; revision 2 is the head.
         self.make("pc")
-        for key in ("creature.ember_hound", "creature.thunderhawk"):
+        for key in ("creature.ember_hound", "creature.thunderhawk", "creature.night_owl", "creature.world_turtle"):
+            v1, v2 = (cr.source(self.db, {"id": key, "version": n}) for n in (1, 2))
+            changed = {f for f in v1 if v1[f] != v2[f]}
+            self.assertEqual(changed, {"revision", "attack" if "A5" == cr.AMENDMENTS[key]["authority"] else "special_abilities_text"}, key)
+            with self.assertRaisesRegex(ValueError, "superseded creature revision"):
+                self.dm("spawn_creature", actor="old_" + key[9:], creature={"id": key, "version": 1},
+                        place=c.load(self.db, "pc")["place"], name="Synthetic")
+            self.assertIn("AUTH-CONFLICT" if key in ("creature.ember_hound", "creature.thunderhawk") else "",
+                          list(cr.program({"id": key, "version": 1}, v1)["blocked"].values()) + [""])
+        # A5: the bite and talon are physical (1d8 piercing, 2 m, STR + Unarmed 3, 0 MP); the magic is unchanged.
+        for key, ability, rng, kind in (("creature.ember_hound", "flame", 10, "fire"), ("creature.thunderhawk", "lightning", 15, "lightning")):
             self.spawn(key[9:], key)
-            blocked = cr.terms(self.db, c.load(self.db, key[9:]))["blocked"]
-            self.assertIn("AUTH-CONFLICT", blocked.values(), key)
-            with self.assertRaisesRegex(ValueError, "use creature_ability"):
-                self.hit(key[9:], "pc", [20, 4], attribute="INT")
+            prog = cr.terms(self.db, c.load(self.db, key[9:]))
+            self.assertNotIn("AUTH-CONFLICT", prog["blocked"].values())
+            self.assertEqual({f: prog["attack"][f] for f in ("dice_count", "dice_sides", "type", "reach_or_range_m",
+                              "resolution", "attribute", "skill", "skill_rank", "mp_cost")},
+                             dict(dice_count=1, dice_sides=8, type="piercing", reach_or_range_m=2, resolution="physical_attack",
+                                  attribute="STR", skill="Unarmed", skill_rank=3, mp_cost=0))
+            spec = prog["abilities"][ability]
+            self.assertEqual((spec["range_m"], spec["dice"], spec["type"], spec["mp"], spec["rank"]), (rng, (2, 6), kind, 4, 3))
+            mp = c.load(self.db, key[9:])["resources"]["mp"]
+            bite = self.hit(key[9:], "pc", [20, 1, 1])
+            self.assertTrue(bite["hit"])
+            self.assertEqual(c.load(self.db, key[9:])["resources"]["mp"], mp)       # zero MP: a physical attack
+        # A1: flight 18 m only, no ground speed. A3: the world turtle swims 12 m and walks 4 m. A2: flight 8 m only.
+        for key, modes in (("creature.night_owl", {"flight": 18}), ("creature.world_turtle", {"swim": 12, "ground": 4}),
+                           ("creature.paper_familiar", {"flight": 8})):
+            self.spawn(key[9:], key)
+            self.assertEqual({m: v["speed"] for m, v in cr.terms(self.db, c.load(self.db, key[9:]))["modes"].items()}, modes, key)
+        for key in ("creature.giant_bat", "creature.thunderhawk", "creature.sunwing"):   # A3: authored only if needed
+            self.assertNotIn("ground", cr.program({"id": key, "version": 1}, self.src(key))["modes"])
+        self.spawn("sh", "creature.shade_elemental")                                # A4 stays blocked: no state authored
+        self.assertEqual(cr.AMENDMENTS.get("creature.shade_elemental"), None)
+        self.assertIn("C-STATE", cr.terms(self.db, c.load(self.db, "sh"))["blocked"].values())
+        # A changed amendment text fails its pin; the v2 sheet restores intact.
+        with self.assertRaisesRegex(ValueError, "unreviewed population source"):
+            ci.population_record(dict(cr.source(self.db, {"id": "creature.night_owl", "version": 2}), movement_m=20))
+        portable.export(self.db, self.root / "a.zip"); portable.restore(self.root / "a.zip", self.root / "a")
+        self.assertEqual(c.load(k.connect(self.root / "a/state.sqlite"), "world_turtle"), c.load(self.db, "world_turtle"))
 
     def test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action(self):
         self.make("pc")
@@ -870,6 +905,28 @@ class Lifetimes(Riders):
             e.audit_world(self.db)
         self.db.rollback()
 
+    def test_a_continuing_encounter_refreshes_nothing(self):
+        # creature.ironback_boar: once per encounter. Ending combat with the encounter declared continuing and
+        # restarting it neither refreshes the use nor erases an unspent rider; terminating the encounter does.
+        self.make("pc")
+        self.spawn("ib", "creature.ironback_boar")
+        self.spawn("wt", "creature.wight")
+        self.battle("ib", "wt", "pc")
+        self.op(dict(op="creature_ability", actor="ib", ability="stone_hide", reason="Synthetic", public=True))
+        self.end("ib")
+        self.fear()
+        self.stop("wt", encounter_continues=True)
+        self.battle("ib", "wt", "pc")
+        with self.assertRaisesRegex(ValueError, "already used this encounter"):
+            self.op(dict(op="creature_ability", actor="ib", ability="stone_hide", reason="Synthetic", public=True))
+        self.assertEqual(len(self.dread()), 1)
+        self.stop("ib")
+        self.assertEqual((c.load(self.db, "ib")["creature"]["spent"], self.dread()), ([], []))
+        self.op(dict(op="encounter", actor="pc", active=True))
+        self.battle("ib", "pc")                                              # a new encounter: available again
+        self.assertEqual(self.op(dict(op="creature_ability", actor="ib", ability="stone_hide", reason="Synthetic",
+                                      public=True))["dr_bonus"], 2)
+
     def test_turn_bound_riders_end_at_the_declared_boundary(self):
         # creature.rime_wolf: -2 m until the wolf's next turn starts.
         self.make("pc")
@@ -1024,6 +1081,27 @@ class ZeroHP(Riders):
         with self.assertRaisesRegex(ValueError, "ceiling"):
             take(int(cand["quantity"]) + 1)
         self.assertTrue(take(1)["harvested"])
+
+    def test_terminal_cleanup_keeps_other_actors_lawful_effects(self):
+        # creature.wight destroyed: its dread on the target stays until spent or the encounter ends, and a slow
+        # another combatant laid on the wight is that combatant's effect, not the wight's to end.
+        self.make("pc")
+        self.spawn("wt", "creature.wight")
+        self.spawn("rw", "creature.rime_wolf")
+        self.battle("wt", "rw", "pc")
+        self.op(dict(op="creature_ability", actor="wt", target="pc", ability="fear", distance_m=5, visible=True,
+                     reason="Synthetic contest", public=True), [1] + TRAIL)
+        self.end("wt")
+        self.hit("rw", "wt", [19, 4], harm=self.STRUCT)
+        self.low("wt")
+        body = c.load(self.db, "wt")
+        e.damage(self.db, "wt", body, [dict(type="bludgeoning", raw=20, armor=False, traits=[])], "bludgeoning",
+                 self.STRUCT, e.Rolls(Faces([20] * 4)))
+        e.save(self.db, "wt", body)
+        self.assertEqual(self.state("wt"), ("dead", "destroyed", 0, False))
+        self.assertTrue(self.db.execute("SELECT 1 FROM effect WHERE caster='wt' AND target='pc' AND channel='condition:dread'").fetchone())
+        self.assertTrue(self.db.execute("SELECT 1 FROM effect WHERE caster='rw' AND target='wt' AND channel='slow'").fetchone())
+        e.audit_world(self.db)
 
     def test_legacy_or_mistyped_zero_hp_states_fail_closed(self):
         self.make("pc")
@@ -1196,8 +1274,11 @@ class Scopes(Riders):
             self.claim("ml", "Survival", "VIT", [10], creature_scope="scent tracking")
         self.assertEqual(self.claim("ml", "Athletics", "STR", [10], creature_scope="terrain checks on rocky paths")["total"],
                          10 + 3 + 1 + 2)
-        with self.assertRaisesRegex(ValueError, "flight"):
-            self.claim("ow", "Stealth", "AGI", [10], creature_scope="in flight")   # fails closed: no flight speed authored
+        # A1 revision 2 authors the owl's 18 m as flight, so its "Stealth rank 4 in flight" scope now applies.
+        owl = c.load(self.db, "ow")
+        self.assertEqual((owl["creature"]["entry"]["version"], owl["creature"]["mode"]), (2, "flight"))
+        self.assertEqual(self.claim("ow", "Stealth", "AGI", [10], creature_scope="in flight")["total"],
+                         10 + c.derived(self.db, owl)["effective"]["AGI"] + 4)
         with self.assertRaisesRegex(ValueError, "kind of check"):
             self.claim("rv", "Endurance", "VIT", [10], creature_scope="against fear")   # an active check, not resistance
         self.assertEqual(self.claim("rv", "Spiritual Attunement", "SPI", [10], creature_scope="against fear", context="resistance",

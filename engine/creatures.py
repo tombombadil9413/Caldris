@@ -196,6 +196,48 @@ NATURAL = ("shade_elemental", "radiant_elemental", "flame_elemental", "frost_ele
 # magical terms; neither reading is safe, so the natural attack stays blocked pending an authoring revision.
 CONFLICTED = ("ember_hound", "thunderhawk")
 
+# Approved authoring A1, A3 and A5 (DECISIONS.md, 2026-12-20): reviewed revision-2 amendments over the exact pinned
+# revision-1 rows. Each names the v1 digest it amends and replaces only the listed fields; the v1 row, record and
+# pin are never rewritten, and sheets pinned to v1 keep validating against v1. New spawns use the head revision.
+# A2 (paper familiar: flight 8 m only) already holds for v1 and needs no amendment. A3's winged ground speeds are
+# approved only if needed: no consumer needs them, so none is authored. A4 stays blocked.
+_PHYSICAL = dict(attribute="STR", damage_attribute="STR", mp_cost=0, resolution="physical_attack", skill="Unarmed",
+                 skill_rank=3)   # A5: 1d8 piercing, 2 m reach kept from the block; the magical ability is unchanged
+AMENDMENTS = {
+    "creature.night_owl": dict(authority="A1", text="Flight 18 m; Umbra: sees ordinary darkness 30 m; Stealth rank 4 in flight.",
+                               codes="MODE C-SENSE CHECK", modes={F: (18, None)}),
+    "creature.world_turtle": dict(authority="A3", text="Amphibious: swim 12 m, ground 4 m; shell DR8 only where shell "
+                                  "protects; exposed head and limbs DR2 on justified called strike; no invulnerability.",
+                                  modes={S: (12, None), G: (4, None)}),
+    "creature.ember_hound": dict(authority="A5", attack=_PHYSICAL),
+    "creature.thunderhawk": dict(authority="A5", attack=_PHYSICAL),
+}
+AMENDMENT_PINS = {   # sha256 of each exact revision-2 row text (amended_row)
+    "creature.ember_hound": "b376d355752e2f7fbfbcf42ff891abdb9cd5f996d8be9e897b44019e24dd17e9",
+    "creature.night_owl": "206ba0d7737304772fa46e3492f47499335dd941af96c4ec0d16b40e68b5d244",
+    "creature.thunderhawk": "9215a6e251090647a98b66eb15b3b540da8a7f861d806b46189700eeaf72c8bd",
+    "creature.world_turtle": "b0a5350fff5d5be868208c0ed10bcc7ce94ac8d45b1f9753b3896237b5cfa548",
+}
+
+
+def amended_row(v1_raw, ident):
+    """The exact revision-2 row text: the v1 row with only the amendment's fields replaced."""
+    from .catalogue_integration import source_text
+    spec = AMENDMENTS[ident]
+    row = json.loads(v1_raw, parse_float=Decimal)
+    require(row["revision"] == 1, "an amendment applies to the reviewed revision 1")
+    row["revision"] = 2
+    if "text" in spec: row["special_abilities_text"] = spec["text"]
+    if "attack" in spec: row["attack"] = dict(row["attack"], **spec["attack"])
+    return source_text(row)
+
+
+def amendment_records(db):
+    """The reviewed revision-2 creature records, derived from the imported and pinned revision-1 records."""
+    from .catalogue_integration import population_record
+    return [population_record(json.loads(amended_row(c.record(db, {"id": ident, "version": 1}, {"creature"})["m6_source"],
+                                                     ident), parse_float=Decimal)) for ident in sorted(AMENDMENTS)]
+
 
 # Batch C3 · on-hit riders of the natural attack, each triggered by HP damage actually dealt to a living target.
 # resist: (attribute, DC) of the target's resistance check, or None where the row states no resistance.
@@ -367,9 +409,15 @@ def source(db, ref):
     data = c.record(db, ref, {"creature"})
     require("m6_source" in data, "authored creature archetype required")
     raw = data["m6_source"]
-    pins = json.loads((k.ROOT / "catalogues/m6-pins.json").read_text())
-    require(pins.get(ref["id"]) == hashlib.sha256(raw.encode()).hexdigest(), "unreviewed creature source")
-    return json.loads(raw, parse_float=Decimal)
+    digest = hashlib.sha256(raw.encode()).hexdigest()
+    if ref["version"] == 1:
+        pins = json.loads((k.ROOT / "catalogues/m6-pins.json").read_text())
+        require(pins.get(ref["id"]) == digest, "unreviewed creature source")
+    else:
+        require(ref["version"] == 2 and AMENDMENT_PINS.get(ref["id"]) == digest, "unreviewed creature source")
+    src = json.loads(raw, parse_float=Decimal)
+    require(src["revision"] == ref["version"], "creature revision mismatch")
+    return src
 
 
 def program(ref, src):
@@ -377,6 +425,10 @@ def program(ref, src):
     key = ref["id"].removeprefix("creature.")
     require(ref["id"].startswith("creature.") and key in PROGRAMS, "creature not mapped")
     codes, extra = PROGRAMS[key]
+    amendment = AMENDMENTS.get(ref["id"]) if ref["version"] == 2 else None
+    require(ref["version"] == 1 or amendment, "creature revision not mapped")
+    require(src["revision"] == ref["version"], "creature revision mismatch")
+    if amendment and "codes" in amendment: codes = amendment["codes"]
     require(set(extra) <= set(EXTRAS), "invalid creature program")
     parts = abilities(codes)
     require(sum(n for _, n in parts) == len(clauses(src)), "creature source changed: clause coverage")
@@ -416,7 +468,7 @@ def program(ref, src):
         v = extra["volley"]
         require("%dm" % v["range_m"] in prose and "AGI+rank%d" % v["rank"] in prose and "%dd%dpierce" % v["dice"] in prose
                 and "%dSP" % v["sp"] in prose, "creature source changed: volley")
-    if key in CONFLICTED:
+    if key in CONFLICTED and ref["version"] == 1:
         blocked["natural attack: " + attack["name"]] = "AUTH-CONFLICT"
     else:
         require(attack["resolution"] == "physical_attack" or key in NATURAL, "unmapped natural attack")
@@ -444,8 +496,9 @@ def program(ref, src):
                 and all("%d m" % grapple[x] in prose for x in ("reach", "pull") if x in grapple)
                 and ("media" not in grapple or "in water" in prose), "creature source changed: grapple")
     base = integer(src["movement_m"], 0)
-    modes = MODES.get(key, {G: (base, None)})
-    require((key in MODES) == any(code == "MODE" for code, _ in parts), "creature movement modes unmapped")
+    modes = (amendment or {}).get("modes") or MODES.get(key, {G: (base, None)})
+    require((key in MODES or "modes" in (amendment or {})) == any(code == "MODE" for code, _ in parts),
+            "creature movement modes unmapped")
     require(next(iter(modes.values()))[0] == base and all(
         speed == base or "%d m" % speed in src["special_abilities_text"] for speed, _ in modes.values()),
         "creature source changed: movement modes")
@@ -478,6 +531,8 @@ def terms(db, actor):
 def sheet(db, ref, place, name):
     src = source(db, ref)
     prog = program(ref, src)
+    head = db.execute("select version from head where id=?", (ref["id"],)).fetchone()
+    require(head and head[0] == ref["version"], "superseded creature revision: spawn the reviewed head")
     stats = {key: integer(v, -3, 7) for key, v in src["attributes"].items()}
     kindled = src["resources"]["mp_max"] > 0
     actor = dict(profile={"name": label(name, 200)}, place=place, relationships=[], stats=stats,
@@ -680,11 +735,16 @@ def end_turn_marks(db):
 
 
 def end_encounter(db):
-    """R-M8-09(b): the encounter's termination ends every unspent encounter-bound rider."""
-    from .encounter import stop_effect
+    """R-M8-09(b): the encounter's termination ends every unspent encounter-bound rider, and once-per-encounter
+    uses become available for the next encounter."""
+    from .encounter import save, stop_effect
     for (key,) in db.execute("select id from effect where channel in (%s)" % ",".join("?" * len(ENCOUNTER_BOUND)),
                              ENCOUNTER_BOUND).fetchall():
         stop_effect(db, key)
+    for (ident,) in db.execute("select id from actor where json_array_length(document,'$.creature.spent')>0").fetchall():
+        beast = c.load(db, ident)
+        beast["creature"]["spent"] = []
+        save(db, ident, beast)
 
 
 def grapple_terms(db, actor, a):
