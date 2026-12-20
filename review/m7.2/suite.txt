@@ -1,0 +1,57 @@
+..............................$REPO/engine/spells.py:115: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640b790>
+  require(isinstance(currents,list) and currents and all(c in CURRENTS for c in currents) and len(currents)==len(set(currents)),"unknown or repeated current")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............../usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f5136633880>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640bd30>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640b100>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640ae30>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640bf10>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640ab60>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................./usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f5136633c40>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f5136633790>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640b3d0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640b5b0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f5136408c70>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640b1f0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640ac50>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................................................................................$REPO/engine/resolution.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f5136408c70>
+  require(isinstance(obj,dict) and set(required) <= obj.keys() <= set(required)|set(optional), "missing or unexpected fields")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+$REPO/engine/resolution.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f5136408400>
+  require(isinstance(obj,dict) and set(required) <= obj.keys() <= set(required)|set(optional), "missing or unexpected fields")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+$REPO/engine/resolution.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f513640bc40>
+  require(isinstance(obj,dict) and set(required) <= obj.keys() <= set(required)|set(optional), "missing or unexpected fields")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................................
+----------------------------------------------------------------------
+Ran 229 tests in 51.083s
+
+OK
+exit 0

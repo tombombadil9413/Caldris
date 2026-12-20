@@ -121,6 +121,11 @@ def main(work, new):
                           "@"+str(CK/"Caldris-6.0-master-M7-staging.receipt.json")]))
     assert not m70["legacy"] and m70["build"] == portable.M70_BUILD and m70["runtime"]
     r["m70_verified_restore"] = dict(build=m70["build"], runtime=m70["runtime"])
+    # The superseded M7.1 checkpoint is likewise fingerprinted and readable.
+    m71 = json.loads(run(["caldris.py", "verify-restore", CK/"Caldris-6.0-master-M7.1-staging.zip", work/"M71",
+                          "@"+str(CK/"Caldris-6.0-master-M7.1-staging.receipt.json")]))
+    assert not m71["legacy"] and m71["build"] == portable.M71_BUILD and m71["runtime"]
+    r["m71_verified_restore"] = dict(build=m71["build"], runtime=m71["runtime"])
 
     r["existing_checkpoints_unchanged"] = all((CK/n).read_bytes() == b for n, b in before.items())
     assert r["existing_checkpoints_unchanged"]

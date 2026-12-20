@@ -334,8 +334,12 @@ class Views(HostBase):
         self.assertEqual(set(views.catalogue()["views"]), set(views.VIEWS))
 
     def test_map_view_uses_viewer_disclosure(self):
-        with self.assertRaises(ValueError):
-            views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a"])))
+        here = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a"])))
+        self.assertEqual((here["data"]["svg"], here["text"]), (None, "Place: " + world.item(self.db, "a")["name"]))
+        blank = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["b"])))
+        self.assertEqual((blank["data"]["svg"], blank["text"]), (None, "Nothing on this map is known yet."))
+        with self.assertRaisesRegex(ValueError, "500"):
+            views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a"] * 501)))
         for key in ("grid", "a"):
             self.dm("discover", viewer="hero", id=key, degree="surveyed", basis="survey")
         out = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer="grid", items=["a"])))
@@ -455,6 +459,35 @@ class Corrective(HostBase):
         self.assertIn(f"{route['distance_m']:,} m", full["text"])
         self.assertNotIn("point", encode(full["data"]["known"]))
         self.assertNotIn("geometry", encode(full["data"]["known"]))
+
+
+class MapWithoutGeometry(HostBase):
+    """M7.2: names known but nothing drawable (the PG-0.3 opening state) yields text, not a refusal."""
+    def test_names_without_positions_give_text(self):
+        name = world.item(self.db, "a")["name"]  # The hero stands at a: name known, no surveyed position.
+        for layer in ("grid", "no-such-layer"):
+            out = views.view(self.db, dict(view="map", viewer="hero", args=dict(layer=layer, items=["a", "b", "ab"])))
+            self.assertIsNone(out["data"]["svg"])
+            self.assertEqual(out["text"], "Place: " + name)
+            self.assertNotIn(world.item(self.db, "b")["name"], encode(out))
+            self.assertNotIn("point", encode(out["data"]["known"]))
+
+    def test_native_cli_map_names_only_and_drawable(self):
+        cli = [sys.executable, "-B", str(ROOT/"caldris.py"), "--db", str(self.root/"db")]
+        q = encode(dict(view="map", viewer="hero", args=dict(layer="grid", items=["a", "b", "ab"])))
+        name = world.item(self.db, "a")["name"]
+        self.db.commit()
+        self.assertEqual(subprocess.check_output(cli+["--text", "view", q], text=True).strip(), "Place: " + name)
+        self.assertIsNone(json.loads(subprocess.check_output(cli+["view", q], text=True))["data"]["svg"])
+        bad = subprocess.run(cli+["view", encode(dict(view="map", viewer="hero", args=dict(layer="grid")))],
+                             capture_output=True, text=True)
+        self.assertNotEqual(bad.returncode, 0)  # Invalid input is still refused, not turned into an empty map.
+        for key in ("grid", "a"):
+            self.dm("discover", viewer="hero", id=key, degree="surveyed", basis="survey")
+        self.db.commit()
+        drawn = json.loads(subprocess.check_output(cli+["view", q], text=True))
+        self.assertTrue(drawn["data"]["svg"].startswith("<svg"))
+        self.assertEqual(drawn["text"], "Place: " + name + " (marked on the map)")
 
 
 class LegacyOrdering(MigrationBase):
