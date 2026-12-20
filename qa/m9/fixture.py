@@ -46,7 +46,7 @@ def doc(level=1, **overrides):
 
 
 class Session:
-    def __init__(self,lab,name="setup",events=True,actors=True):
+    def __init__(self,lab,name="setup",events=True,actors=True,customize=None):
         self.lab, self.name = lab,name
         self.path = lab.tmp/(name+".sqlite")
         kernel.init(self.path,True)
@@ -57,6 +57,8 @@ class Session:
         spells.import_dm(self.db,lab.src/"dm/Caldris-v0.2.zip")
         pack = records()
         pack.extend(r for r in fixture_records() if r["id"] == WARD["id"])
+        if customize:
+            customize(pack)
         author.author_import(self.db,pack)
         x=ready()
         if not events:

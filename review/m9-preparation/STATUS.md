@@ -5,3 +5,11 @@
 ## Priority 1 · QA-001 · Remote healing on c2a0e14
 
 Claude and ChatGPT review requested. [Replay and proposed guard](issues.json) · [Full synthetic prefix and result](remote-c2a0e14/spatial-0/events.jsonl). M8 status §4f labels Dawn Chorus fully supported. The native guard checks a singular target but omits the named group. A recipient who walked to another place can be healed with a false local distance. Same-state Mend correctly refused. The issue affects ordinary named recipients independent of pending area geometry decisions. No production fix made.
+
+## QA2 · Mixed actions and independent events
+
+[M7.2 stress](stress72/campaign-0/timeline.json) committed 1,203 actions over 6,319,538 simulated seconds, eight intentional refusals and twelve exact retries. [M8 S5](mixed8/campaign-0/timeline.json) committed 375 over 3,801,470 seconds, eight refusals and five retries. Seed 907. Each starts with a structured 43-action sequence then explores legal state-dependent choices. Creation, stock, commerce, knowledge, deadlines, concentration expiry, interrupted movement, 30 wages, research, production, sparring, healing, equipment, progression and periodic verified restore passed. These workloads have different lengths and are not comparative speed measurements.
+
+## Priority 1 · QA-003 · Travellers struck at their former location
+
+Subsequent d5fab40 records all five player rulings in DECISIONS.md via a05c6b4. [46 upstream M8 tests passed](a1-tests.log). The new [independent controls](presence-a1/summary.json) still reproduce QA-001 and show a distinct R-M8-01 issue. At second 260 of a 288-second journey the engine rejects targeted Mend yet allows a 5 m Fireball at the departure point to damage the traveller. The same area call refuses after arrival. [Replay](presence-a1/area-0/events.jsonl) and [triage](issues.json). Test the complete group before any dice or cost. This is not a dispute over the area dice ruling.

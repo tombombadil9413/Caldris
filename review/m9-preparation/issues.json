@@ -13,6 +13,23 @@
     "evidence": "remote-c2a0e14/spatial-0/events.jsonl",
     "digests": "remote-c2a0e14/summary.json",
     "proposal": "Validate caster and every recipient with atlas.together before any payment or rolls. Check mixed valid/invalid groups and split journeys atomically.",
+    "status": "open",
+    "retest": "Still fails on d5fab40. See presence-a1/spatial-0/events.jsonl"
+  },
+  {
+    "id": "QA-003",
+    "priority": 1,
+    "severity": "incorrect rule",
+    "build": "6.0-master-M8.0",
+    "commit": "d5fab402aeaeb14559d5306962e00cede91ac4ae",
+    "rule": "DECISIONS.md R-M8-01 actual presence and M6-03",
+    "reproduce": "python -B qa/m9/run.py --engine ../cal-a1 --commit d5fab402aeaeb14559d5306962e00cede91ac4ae --scenarios area --out ../area",
+    "expected": "Reject entire exposure list when one traveller has left the scene, without dice or MP cost",
+    "observed": "Fireball at origin committed at 260 of 288 travel seconds. 6 MP paid, local target lost 13 HP, traveller lost 9 HP. Same call refuses after arrival, local two-target control passes.",
+    "scope": "cast_area compares stored place instead of effective presence. Background travel retains origin on the sheet.",
+    "proposal": "Validate all exposed actors using atlas.together before consuming action or payment, then apply range and cover rules.",
+    "evidence": "presence-a1/area-0/events.jsonl",
+    "digests": "presence-a1/summary.json",
     "status": "open"
   }
 ]

@@ -19,7 +19,7 @@ import traceback
 BASE = "ee255f4f1225bdea94d02277a9d158aa5d25fe72"
 ZIP = "bcbf31f5dd083c1a869d9b29cc370b8f0412d998fe856646c4461443e2b78e45"
 FP = "b4d110c641e60d47e6c8fb8d592d667a05ecb2b9c7b42f81e4f81ca4823d55be"
-CASES = ("baseline", "campaign", "spatial", "properties", "catalogue", "balance", "performance", "transfer")
+CASES = ("baseline", "campaign", "area", "spatial", "properties", "catalogue", "balance", "performance", "transfer")
 
 
 def sha(data):
