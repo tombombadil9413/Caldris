@@ -1,6 +1,6 @@
 # Caldris 6.0 · DM operating protocol (M7)
 
-For the trusted DM: ChatGPT, or a person running the engine. This file ships in every portable save. It describes how to operate the engine; it adds no game rules. The engine owns facts, rules, dice, resources, the clock, scheduling, access and persistence. The DM owns intent, adjudication terms, portrayal and prose. Never narrate a roll, cost or outcome before the engine commits it. Never forward raw DM output to the player.
+For ChatGPT, Claude and human DMs. This file ships in every portable save. It describes how to operate the engine; it adds no game rules. The engine owns facts, rules, dice, resources, the clock, scheduling, access and persistence. The DM owns intent, adjudication terms, portrayal and prose. Never narrate a roll, cost or outcome before the engine commits it. Never forward raw DM output to the player.
 
 ## 1. Resume
 
@@ -68,6 +68,24 @@ python caldris.py --text view '{"view":"journal","viewer":"pc"}'
 ```
 
 Views: sheet, spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items; its text lists only disclosed names, connections and distances; `svg` is null when nothing is drawable yet, and the text still stands), calendar (`args` calendar), and creator (the viewer's own open draft, before confirmation). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
+
+### Images requested by the player
+
+For **every** image request, automatically use [`caldris_default`](styles/caldris_default.json) for illustrations unless the player requests another treatment. This includes scenes, portraits, objects, creatures and landscapes. A request like “generate this scene as an image” needs no style clarification. Keep time, rolls, costs and canon unchanged.
+
+1. Resolve “this” from the latest player-visible scene. Supply only observable details and established appearance. Never send private context, secrets, unrevealed map features or raw engine output to an image tool.
+2. Classify the requested output. A map, diagram or UI uses its functional format by default. For a map, use the engine's player map SVG or its disclosed text directly. Preserve omissions and unknown geometry. A portrait of someone holding a map is still a portrait.
+3. Run `image-prompt` with the player's request, visible scene and any explicit `style` or `format`. Specify overrides directly for any language or unusual wording. A style change replaces the entire default for one image, including its reference. Use `"style":"none"` to request no art direction. Never carry a previous override or reference forward.
+4. Pass the returned `prompt` to the available renderer. When `primary_anchor` is present, attach the actual file at its `path` relative to the reader root as the **primary style reference**. Preserve character identity and composition from the scene. The style anchor contributes no people, costume, props, magic, weather or plot. A file path alone does not supply pixels.
+5. If the default style has no packaged file, use the player's original chat reference and append the profile's `reference_use` when the host can pass it through. If neither source is available, use the written brief and disclose the missing visual reference. When no image renderer is available, provide the prepared prompt and identify the limitation. Never claim an attachment or render that did not happen. A checksum error requires a fresh verified copy.
+
+```sh
+python caldris.py image-prompt '{"request":"Generate this scene as an image","scene":"A boat rests against the empty quay in morning fog."}'
+python caldris.py image-prompt '{"request":"Draw the same quay","style":"two-color linocut"}'
+python caldris.py image-prompt '{"request":"Draw the mechanism","format":"diagram"}'
+```
+
+This command accepts JSON directly, from `@file` or stdin with `-`. It never opens a save. The required field is `request`. Optional `scene` supplies visible facts. Use `format` values `illustration`, `scene`, `portrait`, `landscape`, `item`, `creature`, `map`, `diagram` or `ui`. Explicit fields take precedence over common English shortcuts. Preserve requested cropping, lighting, viewpoint and aspect ratio independently of style. If the command is unavailable, apply the same selection rules and append the canonical JSON `brief` to the visible subject for default illustrations. Include `reference_use` when attaching the reference. Keep technical outputs legible even if the player explicitly opts into a style.
 
 ## 5. Save
 

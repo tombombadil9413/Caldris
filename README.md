@@ -2,6 +2,12 @@
 
 Build **6.0-master-M7.2**, schema 8, Python standard library and SQLite. See [the M7 review](M7-REVIEW.md), [M7.1](M7.1-REVIEW.md) and [M7.2](M7.2-REVIEW.md) for this build, [the DM protocol](dm/PROTOCOL.md) for operation, [M6.1-REVIEW.md](M6.1-REVIEW.md) for the accepted corrective baseline and DECISIONS.md for binding rulings. No campaign is active.
 
+## Images for ChatGPT and Claude
+
+Follow the [DM image protocol](dm/PROTOCOL.md#images-requested-by-the-player) for every image request. The [caldris_default profile](dm/styles/caldris_default.json) provides the default illustration brief. `python caldris.py image-prompt '{"request":"Draw a lighthouse at dusk"}'` prepares the prompt without opening a save. The host supplies the renderer. Per-image styles and functional map, diagram and UI formats are supported.
+
+To register the original artwork in a checkout, run `python authoring/pin_style_anchor.py /path/to/original.jpg`. This copies the original JPEG, PNG or WebP without conversion and records its relative path and SHA-256. Commit both the reference and profile. A null `primary_anchor` means only the written brief is packaged. Never substitute generated artwork. New exports include the profile and any pinned reference. Previously released readers and playtests stay unchanged.
+
 ## M7 quick start
 
 ```sh

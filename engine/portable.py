@@ -8,12 +8,13 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M8.0"
+BUILD="6.0-master-M8.0-images.1"
+M80_BUILD="6.0-master-M8.0"
 M72_BUILD="6.0-master-M7.2"
 M71_BUILD="6.0-master-M7.1"
 M70_BUILD="6.0-master-M7.0"
-FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,BUILD)
-M8_BUILDS=(BUILD,)
+FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,M80_BUILD,BUILD)
+M8_BUILDS=(M80_BUILD,BUILD)
 M8_FILES={"engine/catalogue_map.py"}
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
@@ -87,7 +88,7 @@ def restore(src,destination,migrating=False):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(M72_BUILD,8),(BUILD,8)),"incompatible version")
+            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(M72_BUILD,8),(M80_BUILD,8),(BUILD,8)),"incompatible version")
             require(all(not n.startswith(("/","\\")) and ".." not in n.split("/") and "\\" not in n for n in names),"invalid member path")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
             required={"DECISIONS.md","M3-REVIEW.md","state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/encounter.py","engine/spells.py","engine/catalogue_pins.py","engine/perk_review.py","engine/combat-schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
@@ -98,6 +99,15 @@ def restore(src,destination,migrating=False):
                 if manifest["build"] in M8_BUILDS:
                     required.update(M8_FILES)
                 require(manifest.get("runtime")==fingerprint(manifest["digests"]),"runtime fingerprint mismatch")
+                if manifest["build"] == BUILD:
+                    from . import image_prompt
+                    required.update({"engine/image_prompt.py", image_prompt.PROFILE})
+                    require(image_prompt.PROFILE in names, "missing image profile")
+                    anchor = image_prompt.read_profile(z.read(image_prompt.PROFILE))["primary_anchor"]
+                    if anchor:
+                        required.add(anchor["path"])
+                        require(manifest["digests"].get(anchor["path"]) == anchor["sha256"],
+                                "style anchor checksum mismatch")
             else:
                 require("runtime" not in manifest,"unexpected runtime field in legacy manifest")
             if manifest["schema"] >= 7:
@@ -136,6 +146,11 @@ def export(db,path):
         finally: snap.close()
         files={p.relative_to(ROOT).as_posix():p.read_bytes() for p in (ROOT/"engine").glob("*.py")}
         for name in ("dm/PROTOCOL.md","README.md","DECISIONS.md","M2-REVIEW.md","caldris.py","engine/schema.sql","engine/character-schema.sql","engine/combat-schema.sql","engine/m4-schema.sql","M3-REVIEW.md","M4-REVIEW.md","engine/settlement-schema.sql","CATALOGUE-INTEGRATION.md","engine/m5-schema.sql","catalogues/reference-prices-v2.json","M5-REVIEW.md","catalogues/m6-pins.json","engine/m6-schema.sql","engine/m61-schema.sql"): files[name]=(ROOT/name).read_bytes()
+        from . import image_prompt
+        files[image_prompt.PROFILE] = (ROOT / image_prompt.PROFILE).read_bytes()
+        anchor = image_prompt.read_profile(files[image_prompt.PROFILE])["primary_anchor"]
+        if anchor:
+            files[anchor["path"]] = (ROOT / anchor["path"]).read_bytes()
         files.update({"state.sqlite":(temp/"state.sqlite").read_bytes(),"resume.json":encode(s).encode()})
         digests={k:sha(v) for k,v in files.items()}
         manifest={"build":BUILD,"schema":8,"save_uid":s["save_uid"],"revision":s["revision"],"digests":digests,"runtime":fingerprint(digests)}
