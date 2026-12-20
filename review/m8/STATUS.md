@@ -1,4 +1,4 @@
-# M8 status · inventory, baseline and first spell batch
+# M8 status · inventory, baseline and spell batches S1–S2
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
@@ -49,7 +49,7 @@ The authored families reconcile with the handoff:
 I verified the source archives: digests are recorded in `summary.json`, and the spell, equipment and enchantment importers re-check their internal manifests.
 
 **Current executable status, as counted rather than claimed.**
-- **Spells:** 8 are `ready` (the M3-reviewed programs), 4 are `tested` (this batch), and 308 are `staged`.
+- **Spells:** 8 are `ready` (the M3-reviewed programs), 14 are `tested` (batches S1 and S2), and 298 are `staged`. The ledger was regenerated at `fd5635f`.
 - **Other families:** every entry is listed as `staged` with family triage pending. Some gear facets already execute through M4/M5 handlers: weapon dice and type, armor DR, shield defense, and mass, price and quantity. Their per-entry readiness will be established, not assumed, when each family's batch audits them.
 
 Triage of the staged spells into work groups (deterministic from authored fields; this is triage, not a blocker):
@@ -99,12 +99,61 @@ The build is now `6.0-master-M8.0`: new archives require the registry module, wh
 
 The six M3 reviewed rows that also say "or object" keep their creature-only coverage. The ledger now lists that limitation explicitly.
 
+## 4b. Batch S2 · protective reactions, absorption and restoration
+
+There are two typed extensions, both closed and tested.
+
+**Reaction programs.** A program with `reaction: {trigger}` is never cast on its own: a direct cast is refused. The defender's side declares it inside the incoming event, before that event's RNG (D07). The three hooks are:
+- `attack`, as `reaction: "spell"` plus `reaction_spell`;
+- `cast`, as `target_reaction`;
+- `trauma`, as `reaction_spell`.
+
+The trigger, the target scope and the damage type are checked before anything is paid:
+- **Triggers:** `physical_attack`, `ranged_weapon_attack`, `spell_damage`, `damage`.
+- **Target scope:** self only, until a stage grants a willing ally in range.
+- **Damage type:** a fire ward against a force dart is refused, and the refusal rolls back.
+
+The reaction spends the caster's reaction for the round and the authored MP. It protects that one event only and leaves no state behind, so a retry or a restore cannot replay it.
+
+**Absorption pools.** `absorb` takes HP loss only after D08 mitigation:
+1. penetration;
+2. DR, including wards;
+3. susceptibility;
+4. absorption.
+
+Pools are whole HP. A reaction pool (one event) is applied before persistent pools, which are applied in expiry order. A recast of the same spell replaces its pool. The `physical` damage group means bludgeoning, piercing and slashing; it is used by DR wards and pools.
+
+| Entry | Program | Coverage |
+|---|---|---|
+| `arcane.shield` | reaction: +2+⌊max(0,SPI)/2⌋ defense against one aware attack roll against physical defense; Refined: willing ally within 5 m; Mastered: +1 | Full (see R-M8-04) |
+| `storm.wind_ward` | reaction: +3 defense against one ranged weapon attack; Refined +4; Mastered ally within 5 m | Spell projectiles blocked (R-M8-04) |
+| `flame.fire_ward`, `frost.frost_ward` | reaction: absorb max(0,1d6+SPI) of one fire or cold event; Refined 1d8; Mastered ally within 5 m | Full |
+| `stone.stone_ward`, `verdance.bark_guard` | the same against physical damage; the material requirement is confirmed | Full |
+| `radiance.radiant_ward` | reaction: absorb max(0,1d4+SPI) of one incoming spell's damage, any type; Refined 1d6; Mastered ally | Non-spell supernatural attacks blocked (R-M8-04) |
+| `stone.stoneskin` | touch: pool of max(0,1d6+SPI) physical HP loss, 10 min until discharged; Refined 1d8; Mastered 1 h | Full |
+| `verdance.barkskin` | touch: DR 2 against physical damage, 10 min; Refined 1 h; Mastered DR 3; no stacking | Full |
+| `radiance.greater_mend` | touch: Mend stabilization and acute treatment, heal max(0,3d6+SPI) within the recoverable ceiling, repair one identified structural injury; Refined 5 m; Mastered 3d8 | Catastrophic injury stays (D02) |
+
+**Tests (14).** They cover:
+- normal and refused casts;
+- trigger, type and awareness eligibility;
+- ally consent and range after Refinement;
+- the reaction budget across a round;
+- Refined and Mastered magnitudes, with die sizes checked by face bounds;
+- absorption after DR;
+- mixed-type trauma;
+- pool persistence, discharge, replacement and expiry;
+- DR non-stacking;
+- structural repair that leaves catastrophic injury untouched;
+- an exact retry and a restored retry that charge nothing twice.
+
 ## 5. Next batches
 
-1. **S1-RIDER and the remaining single-target spells** with a movement rider (`ice_lance`, `water_jet`, `vine_lash`). These need a typed movement-penalty or displacement handler on real presence.
-2. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
-3. **Restoration, defenses and wards** whose programs already exist (S-PERSIST subset).
-4. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
+1. **Done:** S2 (see §4b).
+2. **S1-RIDER and the remaining single-target spells** with a movement rider (`ice_lance`, `water_jet`, `vine_lash`). These need a typed movement-penalty or displacement handler on real presence.
+3. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
+4. **Typed check modifiers:** "+N to a scoped check" buffs such as veil, mask presence, natural adaptation and bless. These form one shared handler across about 15 S-PERSIST entries.
+5. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
 
 ## 6. Rulings that will be needed (raised early, continuing other work meanwhile)
 
@@ -118,4 +167,8 @@ The six M3 reviewed rows that also say "or object" keep their creature-only cove
   - *Alternative.* Defer area spells until scene geometry exists (M9 or later).
   - *Recommendation.* The proposal. It uses real presence and never assumes remote actors. The open question is whether dice are rolled once per cast or once per target, and the source text differs between entries.
 - **R-M8-02 · Mixed or conditional damage components.** For example, `frost.glacial_spear`'s "penetration 2 against physical ice component only if applicable", and `hybrid.crown_of_tempests`'s "split per D08". These need explicit component definitions.
+- **R-M8-04 · Reaction scope.**
+  - *Implemented reading.* "Physical attack" (`arcane.shield`) covers any attack roll against physical defense, including spell attacks that target it.
+  - *Narrowed for now.* "Physical projectile" (`storm.wind_ward`) covers ranged weapon attacks only. Spell projectiles such as `force_dart` are excluded until ruled.
+  - *Narrowed for now.* "Supernatural attack" (`radiance.radiant_ward`) covers spell damage only. Creature abilities will join it once creature attacks are typed (M8E).
 - **R-M8-03 · Object and terrain targets** (B-NONLIVING). These need an object-state model, or a declaration that such effects are DM-adjudicated narrative with no mechanical state.

@@ -17815,9 +17815,22 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: +2+floor(max(0,SPI)/2) defense against one aware incoming attack roll against physical defense; refined may protect a willing ally within 5 m; mastered +1",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_spi_scaling_terms",
+   "test_m8_spells.py::Protection.test_arcane_shield_defends_one_physical_attack",
+   "test_m8_spells.py::Protection.test_shield_ally_protection_after_refinement_and_reaction_budget"
+  ]
  },
  {
   "family": "spell",
@@ -18067,9 +18080,21 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: absorb max(0,1d6+SPI) of one incoming fire damage event; refined 1d8; mastered may ward a willing ally within 5 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_fire_ward_absorbs_spell_fire_after_mitigation",
+   "test_m8_spells.py::Protection.test_reaction_retry_and_restore_never_charge_twice"
+  ]
  },
  {
   "family": "spell",
@@ -18739,9 +18764,20 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: absorb max(0,1d6+SPI) of one incoming cold damage event; refined 1d8; mastered may ward a willing ally within 5 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_frost_ward_matches_only_cold"
+  ]
  },
  {
   "family": "spell",
@@ -21015,9 +21051,22 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.restoration",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "touch: Mend stabilization and acute treatment, heal max(0,3d6+SPI) within the recoverable ceiling and repair one identified structural injury; refined 5 m; mastered 3d8",
+  "blocked": {
+   "catastrophic injury": "D02"
+  },
+  "tests": [
+   "test_m8_spells.py::Protection.test_greater_mend_repairs_one_identified_structural_injury"
+  ]
  },
  {
   "family": "spell",
@@ -21216,9 +21265,22 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: absorb max(0,1d4+SPI) of one incoming spell's damage; refined 1d6; mastered may protect a willing creature within 5 m",
+  "blocked": {
+   "nonspell supernatural attacks": "R-M8-04"
+  },
+  "tests": [
+   "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage"
+  ]
  },
  {
   "family": "spell",
@@ -22009,9 +22071,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: absorb max(0,1d6+SPI) of one incoming physical (bludgeoning, piercing, slashing) damage event; refined 1d8; mastered may ward a willing ally within 5 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_stone_ward_and_bark_guard_cover_physical_types"
+  ]
  },
  {
   "family": "spell",
@@ -22029,9 +22102,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.absorption-pool",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "touch: pool absorbs max(0,1d6+SPI) physical HP loss after mitigation over 10 min until discharged; refined 1d8; mastered 1 h; recast replaces",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_stoneskin_pool_persists_and_discharges"
+  ]
  },
  {
   "family": "spell",
@@ -22661,9 +22745,22 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: +3 defense against one incoming ranged weapon (projectile) attack; refined +4; mastered may protect a willing ally within 5 m",
+  "blocked": {
+   "spell projectiles": "R-M8-04"
+  },
+  "tests": [
+   "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks"
+  ]
  },
  {
   "family": "spell",
@@ -23361,9 +23458,20 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction: absorb max(0,1d6+SPI) of one incoming physical (bludgeoning, piercing, slashing) damage event; refined 1d8; mastered may ward a willing ally within 5 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_stone_ward_and_bark_guard_cover_physical_types"
+  ]
  },
  {
   "family": "spell",
@@ -23381,9 +23489,20 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.ward-dr",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "touch: 2 DR against physical damage for 10 min; refined 1 h; mastered DR 3; identical sheaths do not stack",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Protection.test_barkskin_physical_dr_does_not_stack"
+  ]
  },
  {
   "family": "spell",
