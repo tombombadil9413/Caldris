@@ -1,0 +1,23 @@
+{
+ "candidate_pin": "994719b83b742da7a1abe5115149764068b21990",
+ "branch": "m81-perk-tranche",
+ "parent_production": "84e72b772404122631372dcfb3d3f810c52578e8",
+ "build": "6.0-master-M8.1",
+ "schema": 8,
+ "runtime": {
+  "version": 1,
+  "sha256": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62",
+  "members": 43
+ },
+ "production_runtime": {
+  "version": 1,
+  "sha256": "5088dbd786187b552df8bb74a119b018038a7c1d72faac46306f97288a1a9cc6",
+  "members": 43
+ },
+ "old_reader": {
+  "production save 958c73ed (runtime 5088dbd7) on candidate": "verified_restore, validate, one turn: OK",
+  "candidate save 35ac35b6 without tranche perks on production 84e72b7": "verified_restore, validate, one turn: OK",
+  "candidate save 17353ec0 holding perk.vit.long_haul mid-journey (perk_pace pinned) on production 84e72b7": "refused closed: perk not yet executable",
+  "candidate save 17353ec0 on candidate": "verified_restore, validate, one turn: OK"
+ }
+}

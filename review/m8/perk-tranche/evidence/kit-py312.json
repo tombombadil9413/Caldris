@@ -1,0 +1,18 @@
+{
+  "cover_dc": [
+    12,
+    10
+  ],
+  "exact_retry": true,
+  "python": "3.12.3",
+  "runtime": {
+    "members": 43,
+    "sha256": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62",
+    "version": 1
+  },
+  "sha256": "28d1ae7a5ede69326b7244f858b1d5236457f3b72471c037ca53addf0457e9db",
+  "sp_after_300s": [
+    25,
+    25
+  ]
+}

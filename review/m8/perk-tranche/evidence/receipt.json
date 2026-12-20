@@ -1,0 +1,24 @@
+{
+  "archive": "Caldris-M81-Perk-Tranche.zip",
+  "base_kit_sha256": "2ef6943709d244d7d7e3024dd5f0ed0c9093d84f092e2a530d62858b36cc2c35",
+  "engine": "994719b83b742da7a1abe5115149764068b21990",
+  "seed": {
+    "build": "6.0-master-M8.1",
+    "file": "M81-perk-seed.zip",
+    "resume": {
+      "mode": "synthetic",
+      "revision": 19,
+      "save_uid": "cc505f107a7c4bf7a01540341816e1a2",
+      "scene": null,
+      "seconds": 0,
+      "waiting": null
+    },
+    "runtime": {
+      "members": 43,
+      "sha256": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62",
+      "version": 1
+    },
+    "sha256": "057a7600574e3eb72029e47f126c33708080db9d4d64c4f2d955fe64ab4851e8"
+  },
+  "sha256": "28d1ae7a5ede69326b7244f858b1d5236457f3b72471c037ca53addf0457e9db"
+}

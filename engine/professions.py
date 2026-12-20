@@ -291,8 +291,15 @@ def project_action(db,actor,a,rolls):
             b=c.record(db,p["binding"],{"enchantment"})
             currents=_json.loads(b["catalogue_source"])["currents"] if "catalogue_source" in b else b.get("currents",[])
             aid=eq.focus_bonus(db,actor,"enchanting",currents)
+        quality_dc=QUALITY_DC[q] if p["type"] in ("craft","alchemy") else 0
+        if mundane_object(db,data):
+            # M8.1 perks: Methodical Craftsman (+2; the known recipe and validated station are the design and tools),
+            # Master Artisan (superior and masterwork modifiers only).
+            aid+=c.perk_effect(db,actor,"mundane_craft_check")
+            if eq.QUALITIES[q] in ("superior","masterwork"):
+                quality_dc-=c.perk_effect(db,actor,"mundane_craft_quality_dc_reduction")
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
-                          WORKSHOP[w["grade"]]+aid,p["base_dc"]+(QUALITY_DC[q] if p["type"] in ("craft","alchemy") else 0))  # R-M8-07(b)
+                          WORKSHOP[w["grade"]]+aid,p["base_dc"]+quality_dc)  # R-M8-07(b)
         degree=check["degree"]
         if degree=="severe failure":
             project["status"] = "failed"
@@ -313,6 +320,13 @@ def project_action(db,actor,a,rolls):
             complete(db,actor,key,project,data,eq.QUALITIES[target])
         project["last_degree"]=degree
     return dict(project)
+
+
+def mundane_object(db,data):
+    """A mundane non-consumable craft: a craft recipe with no mana whose every output is not a consumable."""
+    p=data["production"]
+    return p["type"]=="craft" and not p["mp"] and bool(data.get("outputs")) and all(
+        kernel.lookup(db,o["entry"]["id"],o["entry"]["version"])["kind"]!="consumable" for o in data["outputs"])
 
 
 def validate_projects(db,actor):

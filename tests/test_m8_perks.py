@@ -68,7 +68,7 @@ class Coverage(Perks):
             self.assertEqual(data["review_source"], r)
             prog = cm.perk_program(perk(r["id"][5:]), data)
             self.assertIs(prog, cm.PERKS[r["id"]])
-            self.assertTrue(prog["maxima"] or prog["checks"] or prog["pending"] or prog["blocked"], r["id"])
+            self.assertTrue(prog["maxima"] or prog["checks"] or prog["effects"] or prog["pending"] or prog["blocked"], r["id"])
             self.assertTrue(set(prog["pending"].values()) <= set(cm.PERK_PENDING))
             self.assertTrue(set(prog["blocked"].values()) <= set(cm.PERK_BLOCKED))
             for scope in prog["checks"].values():
@@ -78,7 +78,7 @@ class Coverage(Perks):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 43, "partial": 12, "pending": 74, "blocked": 21})
+        self.assertEqual(counts, {"complete": 66, "partial": 13, "pending": 50, "blocked": 21})
 
     def test_a_changed_catalogue_row_fails_closed(self):
         data = copy.deepcopy(c.record(self.db, perk("vit.hardy"), {"perk"}))
@@ -112,8 +112,9 @@ class Purchase(Perks):
             self.buy("pc", "vit.second_wind")                                     # pending: once-per-encounter use
         self.assertEqual(c.load(self.db, "pc"), before)
         self.buy("pc", "int.clinical_eye")
+        self.buy("pc", "int.field_scholar")
         with self.assertRaisesRegex(ValueError, "not yet executable"):
-            self.buy("pc", "int.steady_hands")                                    # partial: one facet pending
+            self.buy("pc", "int.archivist")                                       # partial: one facet pending
         self.make("brute", perks=[], aptitude="Unkindled", affinities=[], spells=[],
                   stats=ZERO | {"SPI": 1, "INT": 1}, skill_ranks={"Medicine": 1})
         with self.assertRaisesRegex(ValueError, "perk aptitude unmet"):
@@ -358,8 +359,15 @@ class Entries(Perks):
             "perk.cha.silver_tongue", "perk.cha.liars_face", "perk.cha.merchants_eye", "perk.cha.inspiring_presence",
             "perk.cha.stagecraft", "perk.cha.intimidating_bearing", "perk.cha.negotiator", "perk.cha.bargain_broker",
             "perk.cha.measured_threat", "perk.agi_int.surgical_precision", "perk.agi_cha.infiltrator",
-            "perk.vit_int.master_physician", "perk.vit_spi.templar", "perk.int_cha.statesman", "perk.spi_cha.hierophant")
-        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator")
+            "perk.vit_int.master_physician", "perk.vit_spi.templar", "perk.int_cha.statesman", "perk.spi_cha.hierophant",
+            # M8.1 perk tranche: native effect consumers (tests/test_m81_perk_tranche.py)
+            "perk.str.heavy_hitter", "perk.str.iron_grip", "perk.str.forceful_blow", "perk.str.armor_breaker",
+            "perk.str.sweeping_strike", "perk.str.wrestling_expert", "perk.str.brutal_critical", "perk.agi.marksmans_eye",
+            "perk.agi.deadeye", "perk.agi.escape_artist", "perk.agi.longshot", "perk.vit.long_haul",
+            "perk.vit.efficient_exertion", "perk.int.methodical_craftsman", "perk.int.steady_hands", "perk.int.clinical_authority",
+            "perk.spi.blood_channel", "perk.spi.blood_mastery", "perk.str_vit.juggernaut")
+        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator", "perk.agi.dual_weapon_expert",
+                                  "perk.agi.precision_strike", "perk.agi_vit.trailblazer", "perk.int.master_artisan")
         self.assertEqual({k for k, p in cm.PERKS.items() if cm.perk_status(p) == "complete"},
                          set(PURCHASABLE) | set(LOCKED_BY_PREREQUISITE))
         for i, key in enumerate(PURCHASABLE):
@@ -371,6 +379,8 @@ class Entries(Perks):
                 bonus = c.perk_bonuses(self.db, actor["perks"])
                 for facet, amount in prog["maxima"].items():
                     self.assertGreaterEqual(bonus[facet], amount)
+                for facet, value in prog["effects"].items():
+                    self.assertIn(value, c.perk_effects(self.db, actor)[facet])
                 for purpose, scope in prog["checks"].items():
                     skill = scope["skills"][0] if scope["skills"] != ("any",) else "Athletics"
                     attribute = (scope["attributes"] or ("INT",))[0]
@@ -392,7 +402,8 @@ class Entries(Perks):
                             self.check(who, skill, wrong, claim, **extra)
 
     def test_complete_entries_behind_a_pending_prerequisite_stay_locked(self):
-        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator")
+        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator", "perk.agi.dual_weapon_expert",
+                                  "perk.agi.precision_strike", "perk.agi_vit.trailblazer", "perk.int.master_artisan")
         for key in LOCKED_BY_PREREQUISITE:
             with self.subTest(key):
                 prereq = c.record(self.db, {"id": key, "version": 1}, {"perk"})["prerequisites"][0]
