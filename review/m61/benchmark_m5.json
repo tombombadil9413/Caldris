@@ -1,0 +1,163 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixtures": [
+    {
+      "each_unrelated_population": 20,
+      "verified_untouched": true,
+      "metrics": {
+        "merchant_quote": {
+          "n": 100,
+          "median_ms": 0.122,
+          "p95_ms": 0.221,
+          "max_ms": 0.346,
+          "max_result_bytes": 385
+        },
+        "trade_with_commit": {
+          "n": 100,
+          "median_ms": 6.942,
+          "p95_ms": 11.046,
+          "max_ms": 14.603,
+          "max_result_bytes": 514
+        },
+        "thirty_wage_periods": {
+          "n": 80,
+          "median_ms": 2.377,
+          "p95_ms": 5.546,
+          "max_ms": 13.413,
+          "max_result_bytes": 60
+        },
+        "books": {
+          "n": 100,
+          "median_ms": 0.043,
+          "p95_ms": 0.151,
+          "max_ms": 0.283,
+          "max_result_bytes": 344
+        },
+        "dialogue": {
+          "n": 120,
+          "median_ms": 0.078,
+          "p95_ms": 0.147,
+          "max_ms": 0.253,
+          "max_result_bytes": 223
+        },
+        "cached_dialogue": {
+          "n": 120,
+          "median_ms": 0.054,
+          "p95_ms": 0.114,
+          "max_ms": 0.163,
+          "max_result_bytes": 93
+        },
+        "fresh_cli_finances": {
+          "n": 12,
+          "median_ms": 128.796,
+          "p95_ms": 148.188,
+          "max_ms": 148.188,
+          "max_result_bytes": 344
+        }
+      },
+      "plans": {
+        "market": [
+          "SEARCH offer USING INDEX sqlite_autoindex_offer_1 (id=?)"
+        ],
+        "account": [
+          "SEARCH account USING INDEX sqlite_autoindex_account_1 (id=?)"
+        ],
+        "credit": [
+          "SEARCH exposure USING INDEX sqlite_autoindex_exposure_1 (kind=? AND party=?)"
+        ],
+        "residual": [
+          "SEARCH account_carry USING INDEX sqlite_autoindex_account_carry_1 (account=? AND customer=?)"
+        ],
+        "posting": [
+          "SEARCH posting USING INDEX by_debit (debit=?)"
+        ],
+        "memory": [
+          "SEARCH memory USING COVERING INDEX recent_memory (observer=?)"
+        ],
+        "due": [
+          "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+        ]
+      }
+    },
+    {
+      "each_unrelated_population": 10000,
+      "verified_untouched": true,
+      "metrics": {
+        "merchant_quote": {
+          "n": 100,
+          "median_ms": 0.138,
+          "p95_ms": 1.125,
+          "max_ms": 2.341,
+          "max_result_bytes": 385
+        },
+        "trade_with_commit": {
+          "n": 100,
+          "median_ms": 7.692,
+          "p95_ms": 13.558,
+          "max_ms": 24.724,
+          "max_result_bytes": 514
+        },
+        "thirty_wage_periods": {
+          "n": 80,
+          "median_ms": 3.629,
+          "p95_ms": 7.864,
+          "max_ms": 16.439,
+          "max_result_bytes": 60
+        },
+        "books": {
+          "n": 100,
+          "median_ms": 0.08,
+          "p95_ms": 0.902,
+          "max_ms": 2.834,
+          "max_result_bytes": 344
+        },
+        "dialogue": {
+          "n": 120,
+          "median_ms": 0.07,
+          "p95_ms": 1.023,
+          "max_ms": 3.026,
+          "max_result_bytes": 223
+        },
+        "cached_dialogue": {
+          "n": 120,
+          "median_ms": 0.107,
+          "p95_ms": 1.069,
+          "max_ms": 2.473,
+          "max_result_bytes": 93
+        },
+        "fresh_cli_finances": {
+          "n": 12,
+          "median_ms": 139.692,
+          "p95_ms": 192.968,
+          "max_ms": 192.968,
+          "max_result_bytes": 344
+        }
+      },
+      "plans": {
+        "market": [
+          "SEARCH offer USING INDEX sqlite_autoindex_offer_1 (id=?)"
+        ],
+        "account": [
+          "SEARCH account USING INDEX sqlite_autoindex_account_1 (id=?)"
+        ],
+        "credit": [
+          "SEARCH exposure USING INDEX sqlite_autoindex_exposure_1 (kind=? AND party=?)"
+        ],
+        "residual": [
+          "SEARCH account_carry USING INDEX sqlite_autoindex_account_carry_1 (account=? AND customer=?)"
+        ],
+        "posting": [
+          "SEARCH posting USING INDEX by_debit (debit=?)"
+        ],
+        "memory": [
+          "SEARCH memory USING COVERING INDEX recent_memory (observer=?)"
+        ],
+        "due": [
+          "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+        ]
+      }
+    }
+  ]
+}

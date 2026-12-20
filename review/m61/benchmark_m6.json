@@ -1,0 +1,207 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixtures": [
+    {
+      "own_postings": 10000,
+      "own_memories": 10000,
+      "obligations": 1000,
+      "other_personas_and_accounts_each": 1000,
+      "deferred_untouched": 10000,
+      "years": 30,
+      "world": {
+        "calendar": 1,
+        "layer": 1,
+        "region": 1,
+        "place": 502,
+        "route": 501,
+        "culture": 1,
+        "religion": 1,
+        "state": 1,
+        "era": 1,
+        "history": 1,
+        "trade": 1,
+        "faction": 1,
+        "npc": 101,
+        "quest": 101,
+        "milestone": 1
+      },
+      "import_ms": 93.268,
+      "plans": {
+        "books": [
+          "SEARCH cashflow USING INDEX sqlite_autoindex_cashflow_1 (book=?)"
+        ],
+        "statement": [
+          "SEARCH posting USING INDEX by_debit (debit=? AND seq<?)"
+        ],
+        "dues": [
+          "SEARCH obligation USING INDEX outstanding (debit=? AND (due,id)>(?,?))"
+        ],
+        "npc": [
+          "SEARCH memory USING INDEX memory_history (observer=?)"
+        ],
+        "routes": [
+          "SEARCH edge USING INDEX sqlite_autoindex_edge_1 (origin=? AND route>?)"
+        ],
+        "queue": [
+          "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+        ],
+        "quest": [
+          "SEARCH arc USING INDEX sqlite_autoindex_arc_1 (id=?)"
+        ]
+      },
+      "metrics": {
+        "books": {
+          "n": 200,
+          "median_ms": 0.095,
+          "p95_ms": 0.214,
+          "max_ms": 0.626,
+          "max_result_bytes": 1967
+        },
+        "statement": {
+          "n": 200,
+          "median_ms": 0.204,
+          "p95_ms": 0.361,
+          "max_ms": 0.562,
+          "max_result_bytes": 3597
+        },
+        "npc": {
+          "n": 200,
+          "median_ms": 0.053,
+          "p95_ms": 0.15,
+          "max_ms": 0.293,
+          "max_result_bytes": 672
+        },
+        "routes": {
+          "n": 200,
+          "median_ms": 0.019,
+          "p95_ms": 0.058,
+          "max_ms": 0.1,
+          "max_result_bytes": 136
+        },
+        "travel_quote": {
+          "n": 200,
+          "median_ms": 0.06,
+          "p95_ms": 0.12,
+          "max_ms": 0.216,
+          "max_result_bytes": 54
+        },
+        "quest": {
+          "n": 200,
+          "median_ms": 0.034,
+          "p95_ms": 0.091,
+          "max_ms": 0.205,
+          "max_result_bytes": 1186
+        },
+        "one_year_twelve_wages": {
+          "n": 30,
+          "median_ms": 2.766,
+          "p95_ms": 7.237,
+          "max_ms": 7.426,
+          "max_result_bytes": 60
+        }
+      }
+    },
+    {
+      "own_postings": 100000,
+      "own_memories": 100000,
+      "obligations": 10000,
+      "other_personas_and_accounts_each": 10000,
+      "deferred_untouched": 100000,
+      "years": 30,
+      "world": {
+        "calendar": 1,
+        "layer": 1,
+        "region": 1,
+        "place": 5002,
+        "route": 5001,
+        "culture": 1,
+        "religion": 1,
+        "state": 1,
+        "era": 1,
+        "history": 1,
+        "trade": 1,
+        "faction": 1,
+        "npc": 1001,
+        "quest": 1001,
+        "milestone": 1
+      },
+      "import_ms": 1084.927,
+      "plans": {
+        "books": [
+          "SEARCH cashflow USING INDEX sqlite_autoindex_cashflow_1 (book=?)"
+        ],
+        "statement": [
+          "SEARCH posting USING INDEX by_debit (debit=? AND seq<?)"
+        ],
+        "dues": [
+          "SEARCH obligation USING INDEX outstanding (debit=? AND (due,id)>(?,?))"
+        ],
+        "npc": [
+          "SEARCH memory USING INDEX memory_history (observer=?)"
+        ],
+        "routes": [
+          "SEARCH edge USING INDEX sqlite_autoindex_edge_1 (origin=? AND route>?)"
+        ],
+        "queue": [
+          "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+        ],
+        "quest": [
+          "SEARCH arc USING INDEX sqlite_autoindex_arc_1 (id=?)"
+        ]
+      },
+      "metrics": {
+        "books": {
+          "n": 200,
+          "median_ms": 0.089,
+          "p95_ms": 0.275,
+          "max_ms": 0.618,
+          "max_result_bytes": 1969
+        },
+        "statement": {
+          "n": 200,
+          "median_ms": 0.264,
+          "p95_ms": 0.533,
+          "max_ms": 0.907,
+          "max_result_bytes": 3620
+        },
+        "npc": {
+          "n": 200,
+          "median_ms": 0.05,
+          "p95_ms": 0.097,
+          "max_ms": 0.304,
+          "max_result_bytes": 672
+        },
+        "routes": {
+          "n": 200,
+          "median_ms": 0.018,
+          "p95_ms": 0.027,
+          "max_ms": 0.156,
+          "max_result_bytes": 136
+        },
+        "travel_quote": {
+          "n": 200,
+          "median_ms": 0.058,
+          "p95_ms": 0.127,
+          "max_ms": 2.488,
+          "max_result_bytes": 54
+        },
+        "quest": {
+          "n": 200,
+          "median_ms": 0.034,
+          "p95_ms": 0.077,
+          "max_ms": 3.968,
+          "max_result_bytes": 1186
+        },
+        "one_year_twelve_wages": {
+          "n": 30,
+          "median_ms": 2.987,
+          "p95_ms": 6.064,
+          "max_ms": 7.153,
+          "max_result_bytes": 60
+        }
+      }
+    }
+  ]
+}
