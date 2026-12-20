@@ -8,7 +8,7 @@ from zipfile import BadZipFile
 from engine import author,kernel,portable,resolution,geography,characters,encounter
 
 
-HOST = ("look","turn","view","views")
+HOST = ("look","turn","view","views","image-prompt")
 WORLD_QUERIES = ("dm-pending","dm-manifest","dm-scope","dm-guard","world-ready","world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
                  "journal","books","dm-settlement","dm-world","calendar")
 
@@ -57,9 +57,12 @@ def main():
         if trusted.startswith("@"): trusted=json.loads(Path(trusted[1:]).read_text(),object_pairs_hook=unique_keys)
         return (portable.verified_restore if cmd=="verify-restore" else portable.verified_migrate)(args.args[0],args.args[1],trusted)
     if cmd=="contracts": return {k:{**(author.MECH if k in author.MECHANICAL else {}),**v} for k,v in author.TYPES.items()}
-    if cmd in ("look","turn","view") or cmd in WORLD_QUERIES or cmd in ("transact","market-quote","dm-social","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
+    if cmd in ("look","turn","view","image-prompt") or cmd in WORLD_QUERIES or cmd in ("transact","market-quote","dm-social","material-quote","adjudicate","context","import","preview","draft","route","respec-quote","cast-quote"):
         source=args.args[0]
         q=json.loads(sys.stdin.read() if source=="-" else Path(source[1:]).read_text() if source.startswith("@") else source,object_pairs_hook=unique_keys)
+        if cmd=="image-prompt":
+            from engine import image_prompt
+            return image_prompt.build(q)
         if cmd=="world-check":
             from engine.world import validate
             return validate(q)
