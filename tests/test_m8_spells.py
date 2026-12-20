@@ -783,6 +783,18 @@ class Rulings(M3):
         out = self.swing("wraith", "rw", [3, pd, 4], reaction="spell", reaction_spell=self.guard(ward, "rw"), supernatural=True)
         self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (1, 3))
 
+    def test_radiant_ward_pool_takes_only_the_supernatural_part_of_a_mixed_hit(self):
+        """R-M8-04 handler rule for radiance.radiant_ward: a mixed hit's mundane contribution is never soaked."""
+        from engine import encounter as e
+        self.assertEqual(cm.SPELLS["radiance.radiant_ward"]["program"]["effect"]["channel"], "supernatural")
+        self.make("rw")
+        raw = [dict(type="slashing", raw=5, armor=True, traits=[]), dict(type="fire", raw=4, armor=True, traits=[])]
+        pool = {"group": "supernatural", "pool": 10}
+        left = e.absorb(self.db, "rw", [5, 4], raw, [pool], [False, True])
+        self.assertEqual((list(left), pool["absorbed"]), ([5, 0], 4))
+        pool = {"group": "supernatural", "pool": 10}
+        self.assertEqual((list(e.absorb(self.db, "rw", [6], raw[:1], [pool], [False])), pool["absorbed"]), ([6], 0))
+
     def test_mastered_dread_also_burdens_one_intimidation_resistance(self):
         dread = ref("umbra.dread")
         self.learn("um", [dread])
@@ -874,6 +886,28 @@ class AreaDamage(M3):
         self.op(dict(op="rest", actor="ev", seconds=28800, safe=True))
         crit = self.blast(fire, [self.at("b")], [20, 1, 1, 1, 1, 1, 1])
         self.assertEqual(crit["targets"]["b"]["damage"], 6)                # crit doubles base dice, never SPI
+
+    def test_fireball_retry_and_restore_never_reroll_or_recharge(self):
+        """R-M8-01: an exact retry of flame.fireball repeats no hit, roll or payment, before or after restore."""
+        from engine import portable
+        fire = ref("flame.fireball")
+        self.learn("ev", [fire], **self.LV2)
+        for who in ("a", "b"):
+            self.make(who)
+        rev = k.state(self.db)["revision"]
+        request = dict(id="blast-once", expected_revision=rev, actions=[dict(
+            op="cast", actor="ev", spell=fire, distance_m=20, requirements=cm.SPELLS["flame.fireball"]["program"]["requirements"],
+            vitality=False, public=True, shape="radius", exposed=[self.at("a"), self.at("b")])])
+        first = k.transact(self.db, request, Faces([19, 2, 2, 2, 19, 3, 3, 3] + TRAIL))["outcomes"][0]
+        state = [c.load(self.db, x)["resources"] for x in ("ev", "a", "b")]
+        self.assertEqual(k.transact(self.db, request, Faces([]))["outcomes"][0], first)
+        self.assertEqual([c.load(self.db, x)["resources"] for x in ("ev", "a", "b")], state)
+        portable.export(self.db, self.root / "blast.zip")
+        portable.restore(self.root / "blast.zip", self.root / "blast")
+        restored = k.connect(self.root / "blast" / "state.sqlite")
+        self.addCleanup(restored.close)
+        self.assertEqual(k.transact(restored, request, Faces([]))["outcomes"][0], first)
+        self.assertEqual([c.load(restored, x)["resources"] for x in ("ev", "a", "b")], state)
 
     def test_exposure_is_validated_before_any_payment(self):
         fire = ref("flame.fireball")
@@ -1006,6 +1040,34 @@ class Restraints(M3):
                          reason="Lets go", public=True))
         e.audit_world(self.db)
         self.op(dict(op="end_battle", actor="sn", resolution="truce", reason="Synthetic end", public=True))
+
+    def test_ice_prison_persists_through_restore_and_retry(self):
+        """R-M8-05: frost.ice_prison's hold, its HP and its escape survive restore; an exact retry repeats nothing."""
+        from engine import portable, encounter as e
+        prison = ref("frost.ice_prison")
+        self.learn("sn", [prison], **self.LV2)
+        self.make("foe")
+        rev = k.state(self.db)["revision"]
+        request = dict(id="prison-once", expected_revision=rev, actions=[dict(
+            op="cast", actor="sn", target="foe", spell=prison, distance_m=20, vitality=False, public=True,
+            requirements=cm.SPELLS["frost.ice_prison"]["program"]["requirements"])])
+        first = k.transact(self.db, request, Faces([19]))["outcomes"][0]
+        self.assertEqual(k.transact(self.db, request, Faces([]))["outcomes"][0], first)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM condition_instance WHERE target='foe'").fetchone()[0], 1)
+        portable.export(self.db, self.root / "prison.zip")
+        portable.restore(self.root / "prison.zip", self.root / "prison")
+        restored = k.connect(self.root / "prison" / "state.sqlite")
+        self.addCleanup(restored.close)
+        e.audit_world(restored)
+        row = restored.execute("SELECT * FROM condition_instance WHERE target='foe' AND cause='spell'").fetchone()
+        self.assertEqual((row["id"], row["kind"]), (first["effect_id"], "restrained"))
+        self.assertEqual(restored.execute("SELECT power FROM effect WHERE id=?", (row["id"],)).fetchone()[0], 12)
+        rev = k.state(restored)["revision"]
+        out = k.transact(restored, dict(id="escape", expected_revision=rev, actions=[dict(
+            op="release_condition", actor="foe", target="foe", source="sn", condition="restrained", route="escape",
+            reason="Cracks the ice", public=True, ability=dict(attribute="STR", skill="Athletics"))]), Faces([20, 1]))
+        self.assertTrue(out["outcomes"][0]["released"])
+        self.assertEqual(e.maintained(restored, "sn"), [])
 
     def test_restraint_expires_with_its_effect(self):
         prison = ref("frost.ice_prison")

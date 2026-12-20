@@ -18197,6 +18197,7 @@
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_fireball_independent_rolls_per_target",
+   "test_m8_spells.py::AreaDamage.test_fireball_retry_and_restore_never_reroll_or_recharge",
    "test_m8_spells.py::AreaDamage.test_exposure_is_validated_before_any_payment"
   ]
  },
@@ -19100,6 +19101,7 @@
    "destroying the restraint by damage": "R-M8-03"
   },
   "tests": [
+   "test_m8_spells.py::Restraints.test_ice_prison_persists_through_restore_and_retry",
    "test_m8_spells.py::Restraints.test_restraint_expires_with_its_effect"
   ]
  },
@@ -21549,11 +21551,12 @@
    "D07",
    "D08"
   ],
-  "covers": "reaction: absorb max(0,1d4+SPI) of one incoming damaging supernatural attack (a spell or a declared supernatural ability); refined 1d6; mastered may protect a willing creature within 5 m",
+  "covers": "reaction: absorb max(0,1d4+SPI) of the supernatural damage of one incoming damaging supernatural attack (a spell or a declared supernatural ability; never a mixed hit's mundane part); refined 1d6; mastered may protect a willing creature within 5 m",
   "blocked": {},
   "tests": [
    "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage",
-   "test_m8_spells.py::Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack"
+   "test_m8_spells.py::Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack",
+   "test_m8_spells.py::Rulings.test_radiant_ward_pool_takes_only_the_supernatural_part_of_a_mixed_hit"
   ]
  },
  {

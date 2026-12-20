@@ -134,25 +134,27 @@ def wound(actor,kind,terms=None):
 PHYSICAL=("bludgeoning","piercing","slashing")
 
 
-def eligible(group,kind):
-    """Typed damage groups for wards and absorption pools. 'spell' is used only by spell-triggered reactions."""
+def eligible(group,kind,magical=False):
+    """Typed damage groups for wards and absorption pools: the whole event, one type, the physical types, or
+    (R-M8-04) only the supernatural contribution of the event, never its mundane part."""
+    if group=="supernatural": return magical
     return group=="event" or kind==group or (group=="physical" and kind in PHYSICAL)
 
 
-def absorb(db,ident,parts,raw,pools):
+def absorb(db,ident,parts,raw,pools,magical=None):
     """Absorption takes only HP loss that survives D08 mitigation: reaction pools first, then persistent pools
     in expiry order. Pools are whole HP; the single hit-boundary floor still governs the fractional remainder."""
     rows=db.execute("select e.id,e.channel,e.power from effect e join scheduled s on s.id=e.expiry "
                     "where e.target=? and e.channel like 'absorb:%' order by s.due,e.id",(ident,)).fetchall()
     stack=[(p,None) for p in pools]+[({"group":r["channel"][7:],"pool":r["power"]},r["id"]) for r in rows]
-    parts=list(parts)
+    parts=list(parts);magical=magical or [False]*len(raw)
     for pool,key in stack:
-        room=sum(v for v,c in zip(parts,raw) if eligible(pool["group"],c["type"]))
+        room=sum(v for v,c,m in zip(parts,raw,magical) if eligible(pool["group"],c["type"],m))
         take=min(pool["pool"],int(room))
         pool["absorbed"]=pool.get("absorbed",0)+take
         left=take
         for i,c in enumerate(raw):
-            if left and eligible(pool["group"],c["type"]):
+            if left and eligible(pool["group"],c["type"],magical[i]):
                 cut=min(parts[i],left);parts[i]-=cut;left-=cut
         if key and take:
             if take>=pool["pool"]: stop_effect(db,key)
@@ -160,7 +162,7 @@ def absorb(db,ident,parts,raw,pools):
     return parts
 
 
-def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=()):
+def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False):
     harm_terms(terms)
     living(actor)
     shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
@@ -168,7 +170,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=()):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
         raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
-    amount=int(sum(absorb(db,ident,parts,raw,pools)))
+    amount=int(sum(absorb(db,ident,parts,raw,pools,[supernatural]*len(raw))))
     if not amount: return 0
     info=c.derived(db,actor)
     interrupt_work(db, ident, actor)
@@ -365,7 +367,7 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     if who!=defender:
         require(plan.get("targets")=="self_or_willing" and spec.get("willing") is True,"protected creature must be eligible and willing")
     e=plan["effect"]
-    require(e["op"]!="absorb" or any(eligible(e["channel"],kind) for kind in kinds),"reaction cannot protect against this damage type")
+    require(e["op"]!="absorb" or any(eligible(e["channel"],kind,"supernatural_damage" in triggers) for kind in kinds),"reaction cannot protect against this damage type")
     boolean(spec["vitality"])
     consume_turn(db,who,True)
     payment=pay(db,who,caster,plan["cost"],spec["vitality"],spec.get("reservoirs",[]))
@@ -508,7 +510,7 @@ def cast_area(db,a,rolls):
         if not hit: outcome[who]={"hit":False};continue
         raw=max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi))
         terms=dict(t["harm"],penetration=t["harm"]["penetration"]+plan["penetration"])
-        outcome[who]={"hit":True,"damage":damage(db,who,other,raw,e["channel"],terms,rolls)}
+        outcome[who]={"hit":True,"damage":damage(db,who,other,raw,e["channel"],terms,rolls,supernatural=True)}
     caster["rest_until"]=None
     for who,other in people.items():
         if who!=ident: save(db,who,other)
@@ -613,7 +615,7 @@ def cast(db,a,rolls):
         if e["op"]=="damage":
             terms=dict(a["harm"],penetration=a["harm"]["penetration"]+plan["penetration"])  # Spell penetration adds once.
             pools=[guard["pool"]] if guard and "pool" in guard else []
-            result["damage"]=damage(db,target,other,raw,e["channel"],terms,rolls,pools=pools)
+            result["damage"]=damage(db,target,other,raw,e["channel"],terms,rolls,pools=pools,supernatural=True)
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)
             if rider and other.get("life","alive")=="alive":
                 if rider["kind"]=="slow":
@@ -914,7 +916,8 @@ def physical(db,a,rolls,consume=True):
                 damage_bonus=min(0,damage_bonus)
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"]),dice["sides"],damage_bonus+intrinsic)
         pools=[guard["pool"]] if guard and "pool" in guard else []
-        harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools)
+        harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
+                  supernatural=op=="attack" and a.get("supernatural") is True)
         out={"damage":harm,"hit":True}
         if guard:
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)

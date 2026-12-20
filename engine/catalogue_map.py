@@ -95,9 +95,9 @@ SPELLS.update({
                                  ["available plant matter"], "physical (bludgeoning, piercing, slashing)"),
     "radiance.radiant_ward": _reaction(
         "e7cdd1d51e46d31441fb5abb0e69e19225274c8d6691e6c15eaebbfd77224184",
-        "reaction: absorb max(0,1d4+SPI) of one incoming damaging supernatural attack (a spell or a declared supernatural ability); refined 1d6; mastered may protect a willing creature within 5 m",
-        "supernatural_damage", _eff("absorb", 1, 4, spi=True, channel="event"),
-        {"effect": _eff("absorb", 1, 6, spi=True, channel="event")}, ALLY5),
+        "reaction: absorb max(0,1d4+SPI) of the supernatural damage of one incoming damaging supernatural attack (a spell or a declared supernatural ability; never a mixed hit's mundane part); refined 1d6; mastered may protect a willing creature within 5 m",
+        "supernatural_damage", _eff("absorb", 1, 4, spi=True, channel="supernatural"),
+        {"effect": _eff("absorb", 1, 6, spi=True, channel="supernatural")}, ALLY5),
     "stone.stoneskin": dict(
         digest="f44289d843dc23ce00f6db446cbad1fc15d3b33c78c3285a11856b6c7ec61763", family="S2.absorption-pool", rules=S2,
         covers="touch: pool absorbs max(0,1d6+SPI) physical HP loss after mitigation over 10 min until discharged; refined 1d8; mastered 1 h; recast replaces",
@@ -455,7 +455,8 @@ def _rounds(n):
 
 def _displace(digest, covers, channel, flat, blocked):
     return dict(digest=digest, family="O1.displacement", rules=("D01", "D07", "R-M8-05"), covers=covers, blocked=blocked,
-                program=dict(resolve="magical", range_m=10, requirements=BASE + ["target is not of huge size or mass"],
+                program=dict(resolve="magical", range_m=10, requirements=BASE + ["target is not of huge size or mass",
+                                                                               "displacement stays within the current place"],
                              effect=_eff("displace", flat=flat, spi=True, channel=channel), stages={"refined": {"range_m": 20}}))
 
 

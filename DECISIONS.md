@@ -127,6 +127,16 @@ D18 is amended by these conventions. Real-host transfer, latency and quality rem
 
 ## M8 · player spell rulings R-M8-01 to R-M8-05
 
+**Player approval of the full text, 2026-12-20.** The player approved all five rulings as written in [review/m8/CHATGPT-RULINGS.md](review/m8/CHATGPT-RULINGS.md) at commit c2a0e14, sha256 `3a257856811dc48ecf2b0d3b226a5ec9a3758acb25bf0348cbf6289a7686b850`. The whole document is binding, operational guidance and test obligations included, not only the summaries below. Where a summary below is shorter, the approved text governs. An explicit authored term in a source entry still overrides a default. The approval does not rule on R-M8-06 (anti-magic), which remains open.
+
+Applying the approved text required three corrections, made in the same change:
+- **Radiant Ward (R-M8-04).** Its pool takes only the supernatural contribution of an event, never a mixed hit's mundane part. Before, it took every component; no mixed hit could reach it yet.
+- **Displacement (R-M8-03).** The engine records no relative position, so Force Push and Gust declare that the push stays within the current place. A push that changes place or access stays unsupported.
+- **Tests.** Retry-and-restore tests were added for area damage and spell restraints.
+
+Wind Ward's material-projectile list stays Stone Dart and Thorn Dart. The frost projectiles' authored effects do not explicitly manifest a physical, deflectable projectile.
+
+
 On 2026-12-20 the player ruled on the five questions raised in [the M8 status](review/m8/STATUS.md). The rulings match [ChatGPT's recommendations](review/m8/CHATGPT-RULINGS.md) at c2a0e14, which give the operational detail. They extend D17 and are binding for M8 mappings. An explicit authored term in a source entry overrides any default here.
 
 **R-M8-01 · Area spells.** Each affected target gets independent damage or healing dice unless the spell explicitly specifies shared damage, a split, a total cap or a single SPI. SPI applies once per target where authored. Before RNG, the DM declares the origin, shape and range, plus the exposed entities, cover and exclusions. Each exposed target must actually be present; battle membership alone is not evidence of being in range. The engine validates identity, uniqueness, presence and the authored caps. Payment is made once. Each target gets its own attack or resistance roll where the source requires one; automatic effects gain no roll. D08 mitigation applies per target. Retries and time segmentation never repeat a hit.
