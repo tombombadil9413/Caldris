@@ -438,17 +438,41 @@ def ammunition(db,actor,profile):
     actor["carried_g"]=mass(db,actor)
 
 
-def weapon_terms(db, g):
+def weapon_target_family(db, target):
+    """Classify a native creature by its saved, source-pinned archetype."""
+    from .creatures import source
+
+    creature = target.get("creature") if target is not None else None
+    if not creature or creature["entry"]["version"] != 1:
+        return None
+    row = source(db, creature["entry"])
+    if row["category"] == "undead" and row["living"] is False:
+        return "undead"
+    if (row["category"] in ("wildlife", "giant fauna") and row["living"] is True
+            and row["intelligence_label"] == "animal_or_directive"):
+        return "natural_beast"
+    return None
+
+
+def weapon_terms(db, g, target=None):
     from .bindings import definition
 
     info = item_info(db, g)
     strongest = {}
+    target_family = None
+    classified = False
     if active(g):
         for ref in g.get("enchants", []):
             if ref["id"] in g.get("disabled", {}):
                 continue
             effect = definition(db, ref)["binding"]
             if effect["scope"] == "intrinsic":
+                if "target" in effect:
+                    if not classified:
+                        target_family = weapon_target_family(db, target)
+                        classified = True
+                    if effect["target"] != target_family:
+                        continue
                 # Catalogue intrinsic groups use one reviewed strength per group.
                 # Retain the existing strongest-flat rule for legacy bindings.
                 prior = strongest.get(effect["group"])

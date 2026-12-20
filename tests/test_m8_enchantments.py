@@ -109,6 +109,64 @@ class Enchantments(unittest.TestCase):
         result = self.attack(weapon, [20, 2, 2, 3], target="wraith", harm=dict(HARM, wound="structural", lethal=False))
         self.assertEqual(result["damage"], 5)  # Mundane 4 is halved, supernatural fire 3 is not.
 
+    def test_consecrated_edge_is_one_flat_radiant_component_for_undead(self):
+        self.make("ordinary")
+        ci.import_population(self.db, ROOT/"review/Caldris-Final-Catalogue-Additions-v0.1.zip")
+        self.spawn("undead", "wraith", "Synthetic target")
+        weapon = self.arm("consecrated_edge")
+        with self.assertRaisesRegex(ValueError, "no biological injury"):
+            self.attack(weapon, [], target="undead", harm=dict(HARM, wound="acute", lethal=False))
+        miss = self.attack(weapon, [1], target="undead", harm=dict(HARM, wound="structural", lethal=False))
+        self.assertFalse(miss["hit"])
+        self.assertEqual(len(miss["rolls"]), 1)
+        undead = self.attack(weapon, [20, 2, 2], target="undead",
+                             harm=dict(HARM, wound="structural", lethal=False))
+        self.assertEqual(undead["damage"], 4)  # D08 halves the mundane base; radiant adds exactly two.
+        self.assertEqual(len(undead["rolls"]), 2)
+        ordinary = self.attack(weapon, [20, 2, 2], target="ordinary")
+        self.assertEqual(ordinary["damage"], 4)
+        self.assertEqual(len(ordinary["rolls"]), 2)
+
+    def spawn(self, ident, key, name):
+        revision = kernel.state(self.db)["revision"]
+        return kernel.transact(self.db, dict(id=f"spawn-{ident}", expected_revision=revision,
+                               actions=[dict(op="spawn_creature", actor=ident, creature=version_one("creature."+key),
+                                             place=ref("place"), name=name)]), dm=True)
+
+    def test_huntsman_edge_uses_pinned_target_and_actual_weapon_lot(self):
+        self.make("sapient")
+        ci.import_population(self.db, ROOT/"review/Caldris-Final-Catalogue-Additions-v0.1.zip")
+        self.spawn("wolf", "wolf", "Synthetic target")
+        self.spawn("giant", "giant_rat", "Synthetic target")
+        self.spawn("magical", "shade_fox", "Synthetic target")
+        weapon = self.arm("huntsman_s_point")
+        for target, expected in (("wolf", 5), ("giant", 5), ("magical", 4), ("sapient", 4)):
+            with self.subTest(target=target):
+                got = self.attack(weapon, [20, 2, 2], target=target)
+                self.assertEqual(got["damage"], expected)
+                self.assertEqual(len(got["rolls"]), 2)
+        actor = characters.load(self.db, "pc")
+        line = eq.held(actor, weapon)
+        line.update(lot="bound-dagger", disabled={"enchant.huntsman_s_point": "overload"})
+        actor["gear"].append(dict(entry=weapon, lot="plain-dagger", location="left", count=1))
+        actor["carried_g"] = eq.mass(self.db, actor)
+        encounter.save(self.db, "pc", actor)
+        muted = self.attack(weapon, [20, 1, 1], target="wolf", weapon_lot="bound-dagger")
+        self.assertEqual(muted["damage"], 2)
+        actor = characters.load(self.db, "pc")
+        line = eq.lot(actor, "bound-dagger")
+        line.pop("disabled")
+        encounter.save(self.db, "pc", actor)
+        plain = self.attack(weapon, [20, 1, 1], target="wolf", weapon_lot="plain-dagger")
+        self.assertEqual(plain["damage"], 2)
+        actor = characters.load(self.db, "pc")
+        eq.lot(actor, "bound-dagger")["condition"] = 0
+        encounter.save(self.db, "pc", actor)
+        with self.assertRaisesRegex(ValueError, "unavailable weapon lot"):
+            self.attack(weapon, [], target="wolf", weapon_lot="bound-dagger")
+        with self.assertRaisesRegex(ValueError, "unknown inventory lot"):
+            self.attack(weapon, [], target="wolf", weapon_lot="foreign-dagger")
+
     def test_passive_armor_load_dr_and_resistance_keep_separate_scopes(self):
         self.make("npc")
         actor = characters.load(self.db, "pc")

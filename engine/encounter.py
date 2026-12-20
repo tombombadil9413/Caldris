@@ -958,7 +958,7 @@ def physical(db,a,rolls,consume=True):
                 if "weapon_lot" in a:
                     equipped=eq.lot(actor,a["weapon_lot"])
                     require(equipped["entry"]==a["weapon"] and eq.active(equipped) and eq.where(equipped) in eq.HAND,"unavailable weapon lot")
-                accuracy, intrinsic, binding_penetration, binding_components = eq.weapon_terms(db, equipped)
+                accuracy, intrinsic, binding_penetration, binding_components = eq.weapon_terms(db, equipped, other)
                 weapon=c.record(db,a["weapon"],{"weapon"})
             stat=a["attribute"];skill=a["skill"]
             require(skill in ("Unarmed","Bladed Weapons","Blunt Weapons","Polearms","Archery"),"unknown weapon proficiency")
@@ -1081,9 +1081,12 @@ def physical(db,a,rolls,consume=True):
                 raw = [dict(type=channel, raw=max(0, raw), armor=True, traits=traits)]
                 for effect in binding_components:
                     element = effect["component"]
-                    count, sides = effect["dice"]
-                    raw.append(dict(type=element, raw=rolls.dice(f"Binding damage: {element}", count, sides, 0),
-                                    armor=False, traits=[]))
+                    if "dice" in effect:
+                        count, sides = effect["dice"]
+                        value = rolls.dice(f"Binding damage: {element}", count, sides, 0)
+                    else:
+                        value = effect["component_flat"]
+                    raw.append(dict(type=element, raw=value, armor=False, traits=[]))
                 supernatural = [supernatural, *([True] * len(binding_components))]
         pools=[guard["pool"]] if guard and "pool" in guard else []
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,

@@ -7,6 +7,12 @@ from .resolution import boolean, fields, identifier, integer, label, require
 
 # Exact canonical authored rows and reviewed equipment effects.
 CATALOGUE_BINDINGS = {
+    "enchant.consecrated_edge": ("f71d95b7b8c95227003c0a876aaae6ce90a4b50a5b9c895525333379982187cd",
+                                 {"group": "weapon-undead-radiant", "target": "undead",
+                                  "component": "radiant", "component_flat": 2}),
+    "enchant.huntsman_s_point": ("84a76786fe4539a683d38ac5add6322dff86b8515afd26b0e3988835f0a4e681",
+                                 {"group": "weapon-natural-beast-damage", "target": "natural_beast",
+                                  "damage_flat": 1}),
     "enchant.keen_edge": ("ceb1ed8d10c0fab7d62833bb99f5741a563a5ff623c8eb919382debd8120cdba",
                           {"group": "edged-weapon-damage", "damage_flat": 1,
                            "damage_types": ("piercing", "slashing")}),
