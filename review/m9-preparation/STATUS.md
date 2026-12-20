@@ -1,6 +1,8 @@
 # Independent QA · M9 preparation
 
-**Current at M8 P3 (78a2def).** The five original findings passed independent retests. Two new findings remain open. See the [implementation support report, dependency matrix and replays](M8-IMPLEMENTATION-SUPPORT.md). Earlier entries below preserve milestone history.
+**Current at E1 disposition b6a6569.** Five original cases passed. QA-006 and both QA-007 dose pairs still reproduce. [Independent replay](retest-b6a6569/summary.json).
+
+**At M8 P3 (78a2def).** The five original findings passed independent retests. Two new findings remain open. See the [implementation support report, dependency matrix and replays](M8-IMPLEMENTATION-SUPPORT.md). Earlier entries below preserve milestone history.
 
 **[QA handoff and replay commands](QA-HANDOFF.md)** · The final [O1 retest](check-o1/summary.json) at 61af371 reproduced all five findings. [56 focused tests](o1-tests.log) and the independent [Blindfold expiry probe](sight-o1/summary.json) passed. 67 spell programs, 26 with explicit exclusions. R-M8-06 is pending.
 
