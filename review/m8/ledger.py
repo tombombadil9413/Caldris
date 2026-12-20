@@ -96,6 +96,7 @@ def main(out):
         heads = dict(db.execute("SELECT id,version FROM head").fetchall())
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
+    bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
     tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] == "recipe"})
     ledger = []
     for ident, version, kind, body in rows:
@@ -119,12 +120,14 @@ def main(out):
                              blocked=m["blocked"], tests=tests[ident])
             else:
                 entry.update(status="staged", work_group=spell_group(a), tests=[])
-        elif kind == "recipe" and ident in catalogue_map.CRAFT:
+        elif kind == "recipe" and (ident in catalogue_map.CRAFT or ident in catalogue_map.ALCHEMY):
             # Credited only if the pin matches this exact catalogue row: production_plan refuses any other revision.
-            plan = catalogue_map.production_plan(dict(id=ident, version=version), doc["data"])
+            source = doc["data"].get("formula_source")
+            formula = bodies[(source["id"], source["version"])]["data"] if source else None
+            plan = catalogue_map.production_plan(dict(id=ident, version=version), doc["data"], formula)
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
-                         family_handler="P1.manufacture", plan=plan, tests=tests[ident],
-                         blocked={"facility record": "AUTH-FACILITY"})
+                         family_handler="P2.alchemy" if source else "P1.manufacture", plan=plan, tests=tests[ident],
+                         blocked={"facility record": "AUTH-FACILITY", **({"draft MP, alchemy quality, magical source": "R-M8-07"} if source else {})})
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
         ledger.append(entry)

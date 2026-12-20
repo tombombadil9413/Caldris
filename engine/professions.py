@@ -106,7 +106,8 @@ def recipe(db,ref):
     data=c.record(db,ref,{"recipe"})
     if "production" not in data:
         from .catalogue_map import production_plan
-        plan=production_plan(ref,data)
+        formula=c.record(db,data["formula_source"],{"consumable"}) if "formula_source" in data else None
+        plan=production_plan(ref,data,formula)
         if plan:  # a reviewed catalogue mapping supplies the plan; the authored row stays the source
             data=dict(data,production=plan,requirements=[])
             validate_contract("recipe",data,[])

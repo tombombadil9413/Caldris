@@ -12019,9 +12019,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7926963e1e6260a971bfd73e141132c40e1444c3169e1db99405ca688b812132",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12034,9 +12052,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "70c7beb705176a262274b9f218e878224604e2487520e70c7f863949ae7bdf76",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12049,9 +12085,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "4f1417afa00800c2ea5ddc8eb8a13407ed1798e07bc592609a64afa6160ddbfb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12064,9 +12118,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "4529509d1faaafac6a611d543ae56858dee7a7071a9792785d23dc041ac3ba83",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12079,9 +12151,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cbd44d55ae3d47a9f46338be2ce5a7fdc74fa8163c778340c7d07cc4318634cb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12094,9 +12184,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7bc9b1086f1ef87b62ed3828c68e1e26e9031df6a116a20fe2370875858661a8",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12109,9 +12217,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a667b9a759a47b81a08498445ad191035f142a2f6fd18fcb025ac7e521fe269a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12124,9 +12250,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e541afa793c887076d08d73466971c4d178c96731daf09c91c58ad9a3970d007",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12139,9 +12283,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b8bf406d0195a8da4809bd82703860e3e9b232aa6de560ef7dd6311741c65a7f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12154,9 +12316,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "17b0b32874eeba4d69d86b16492efe04b795e347cd9e507b87f334d8d773caf2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12169,9 +12349,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "45dc4f4db24417b21a249038a91657eea5da9f8d36f0c9cfcd5cb66a3d1a5e84",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12184,9 +12382,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "23ea521cf2cc1ecc4a54d8d88276fa95b7c7d8d1607c3394cc1e064909b8cab5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12199,9 +12415,29 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "32e1ad94e9e7488cba1a253757295b752aacfc18804aa16ac8db57461908c1f1",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
+   "test_m8_production.py::Alchemy.test_batch_time_mana_and_qualified_source",
+   "test_m8_production.py::Alchemy.test_unpinned_and_changed_formulas_fail_closed"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12214,9 +12450,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "debce41140a31734ac8f23bf40e405b87197d92bd3d387e48a42666f11f0dcde",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12229,9 +12483,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "488e3ae3ae7ad324a24a3ce3677ad60f44bb7efc92958a3cd64190d183364479",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12244,9 +12516,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3267b546b007f34ef014004c80ec6f9098ae83080b32b8c809f56c6ffd5ce6cb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12259,9 +12549,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e6ee5bb4941df83719a4510a13e45b4ffc3b341d6fe05195d427f7647eb37449",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12274,9 +12582,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "eef6539dd05d1d99929f8a3014ce15f7bd180e0e683a4e09643254c759f9c210",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12289,9 +12615,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bc480805df5413dc87555c85239751c623a3947a71199e385b8ced19b0fd19ca",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12304,9 +12648,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9053e9b68cc610f20fc6eb627720e1631ca775c8b3fffbbfa8852efec27fe691",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12319,9 +12681,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c1ac67444fc9e97fd023ae282365ece2d05102d99ae788a0c40e9257c9c5c35c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12334,9 +12714,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cc356dda6ee085768f5a20b84228404e578649424e979c78f3263b2ee5ae4692",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12349,9 +12747,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "70f0f023c9e7dfcba4bb67ec33529d30d21b8840f0c70db597bbc0ea156623b0",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12364,9 +12780,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "92ad344e68ba171f47d5a1273e61b550a7e47cba02560a75d450e2f3d47f6e81",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12379,9 +12813,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3ac410e83c460cbe0250a5950e1931d83742d979c90ac651ebedd46e3441b4ac",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12394,9 +12846,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "74b6e53a2708c62298e173db039259a2b7c40e7bcf91895bd73b6f5c11ecf375",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12409,9 +12879,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ab45eaa978511fb6f6f1eb7d7b476cf7241e0c6ef33f3b8b0cca139fcbe9786c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12424,9 +12912,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "eb70310640df40fce48c9eeb6ffc9fd57b1e338b8bd6b62f3cf5077ccc07c1b2",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12439,9 +12945,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "71d600d0255afcaef69c238dbf08e4c50dec219cb22fdbf26c5eced628177d21",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12454,9 +12978,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ac04958911bfe5a8373b7f5afbceedd61727f5f202c02b968e2df9214b6c4954",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12469,9 +13011,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "63cb392ca6f4dc23d748f992839ce4b434099187ff218c90eaab2e2c87ab4928",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12514,9 +13074,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "24a78cacfa97650e78c1fb96fa9e0ac6dda22b788488b3bb573e9bc44e1e2491",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12529,9 +13107,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "909fe0e07410741f42832ef1b0e98c2f8ad4b9fa9c3de32410d0139aa9b90525",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12544,9 +13140,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a6959505538d880762704bac4e1bd52ea190299a0e2f506661ecf7478baf0675",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12559,9 +13173,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a4ff9e032b4b316b061ea5bb229bdd3b4733bc6962531dbb7dd7d29e52131c51",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12574,9 +13206,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9de9e3bfd15235b2ad340518889b0d773bb32986a1c7a04d3c17a93586ce3c50",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12589,9 +13239,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "26da8a91e1b3b9e1f5dcf282bae3d9af6c7cf84e0283bc695d75cb14cb8bd0d7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12604,9 +13272,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d22d8eb53e75ed4e0a94fc3dc623961d5cd6f9dec76c13787c9043a6cc1315ce",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12619,9 +13305,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3a744c01234b97128b3ed7223bc826dab7db92fecca66636623266cc563f75ed",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12634,9 +13338,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c64cc26ba37688557ca9a609a460716d17660ffce0112e03dea87cc9232c8a64",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12649,9 +13371,28 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "1a22eae11e010d86a290fba806f4653157480746278a7194b02ccf92e33a5a72",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
+   "test_m8_production.py::Alchemy.test_batch_time_mana_and_qualified_source"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12664,9 +13405,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "035df168b26fde52ed0a26ffed73afca89d9bb5604657166dd534dbe4bb072eb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12679,9 +13438,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7d91f6c982efd5b13afcd294002618c8aff14ed68c4ac7314a413a20690a25a8",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12694,9 +13471,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a832856e94007b61f9579629e37f545b8e97162600ba204d0cdbbb6c7a7906ce",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12754,9 +13549,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "596f7442c002796a8ae932f6943b03d77db09e02e9c863fbd6718320eeb56ffa",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12769,9 +13582,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a54690b50b6a9ac3639b44f89ddc130264d1a1c67b0a48d7730ee9f3b4379d5d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12784,9 +13615,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5eebad0077fb937fe0e53e7743dc5cfc30297fac18a63a27a06c39c0a8cc7ed0",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12799,9 +13648,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "23e4bec020940c1a3845adcda714bce8892cf0cc3ad919e3d272a9c0cc08eade",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12814,9 +13681,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b90254189031940fa0a5a94a17d47bb271d5ecde8d6bd0c4f2f7471d11da529b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12829,9 +13714,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7ace0bd00f28ce175f58c98d1ebba2ac037ae3b2fdb559ee96861449d1809103",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12844,9 +13747,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d8f982d510ae4a0c408dd2eddb00e8a2b8bd422f7ec7113ab51c618e2dad5fcf",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12859,9 +13780,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c347b60b37c45eb26ea57ff69fd0aacd9900a07dfe83f591a641a493539c50e0",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12874,9 +13813,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "10db993f8bf6c310828c9bd35875e914a791c4e9849ee98c50e962371f186cd6",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12889,9 +13846,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6062d162e15da0618d12aa73812cce596f7af59acc5ac45fb493b8851287bfc3",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12904,9 +13879,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ff78954b954bf7e3de4517fdb7d975ec0551f983e7d031d3b1a8f0a6452be0c5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12919,9 +13912,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "663fe9b448e46ef8b242a267450b113ed4da244cf773f44ceb7decb998601318",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12934,9 +13945,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "47e019b3e18151f531b4942a070893b79c697f89221f628da0d4f99b841425fe",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12949,9 +13978,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "9aa86bba13673e7c635d3611ab9c38d63a18394c0125d026853014e1d2cdf2e9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12964,9 +14011,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f0501b0f78c6b327eea9dfb0411bb6d8c6b744a3751c28d4d601f4ea473b9e71",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12979,9 +14044,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "647d1adaae4e5821255af76ed870770681df18d02c11570dc425ee0924d8e636",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -12994,9 +14077,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e09becf1fcc7d78c29cad9b097bc3cfeb786e39d3bf96a450bbf9f58e7ef4682",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13009,9 +14110,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "20cb6bf1e8ce6bff9c38db2babd98e71989035ae86b9c568b2382a36734d2c73",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13024,9 +14143,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "94fadb522814b435b601eeb728cfc06ea47f8ad6eb136ffc04e7aeb14e8d4f2f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13039,9 +14176,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ad0ca806be37ef15e850bd554ed84cfdb2ef4cd1c0bfdfa34a8ce695fb8eaa05",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13054,9 +14209,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bd6a0b248a39d12f0faf002ff34cf369131d3e5219bf48730790455f9af3542a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13069,9 +14242,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b859c237016ea174ff8f85faa8ce8403679fb973c4b3423949334c4a02bfb593",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 22,
+   "quality_limit": "standard",
+   "mp": 11,
+   "tier": 4,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13084,9 +14275,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5690567bc192c41f2426c32639d4e453768ee0d026efdec31be578fe68062bde",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13099,9 +14308,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7b4f60aa956b4636ae6f45e9e22127cb7bafc881e21589dd9842e1a8ed3d95a9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13114,9 +14341,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "848f88849878e83664a390b7c0e1a99182b68c30d50cc58fffc6e894c4004873",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13129,9 +14374,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "44466fcad6555152ac32c503ebba02d049d388c8532661e54b679c5deb396dcf",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "standard",
+   "mp": 2,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13144,9 +14407,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fc9e50d86872d5e9c5c5bf4c04d09c92de793072092c2c33dc76ae19be72aaff",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 5,
+   "quality_limit": "standard",
+   "mp": 0,
+   "tier": 0,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13159,9 +14440,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "d1fd97a907668ab05a85d5022472c42bc82c9037f30ffbc67c674370218ffbf8",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 18,
+   "quality_limit": "standard",
+   "mp": 7,
+   "tier": 3,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13174,9 +14473,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bb3f084319e46e75a2688877a7196263021f37e61f81b8d1a88a4fe484823412",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 14,
+   "quality_limit": "standard",
+   "mp": 4,
+   "tier": 2,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13189,9 +14506,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "39d2f64fff1e90036cbb65e9e9a007112b1d715252129662234b74c6cd8c4889",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -13204,9 +14539,27 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "05f2fad08319d1448d10d40e94713d3de6ad4145349555ddaf57b2c6d8277d20",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 26,
+   "quality_limit": "standard",
+   "mp": 16,
+   "tier": 5,
+   "severe": "lose_inputs",
+   "exceptional": "target",
+   "extraordinary": "target"
+  },
+  "tests": [
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+  ],
+  "blocked": {
+   "facility record": "AUTH-FACILITY",
+   "draft MP, alchemy quality, magical source": "R-M8-07"
+  }
  },
  {
   "family": "binding-technique",

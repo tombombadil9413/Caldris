@@ -1,4 +1,4 @@
-"""Generate the reviewed manufacturing-recipe pins in engine/catalogue_map.py (batch P1).
+"""Generate the reviewed production pins in engine/catalogue_map.py: manufacturing recipes (P1), formulas (P2).
 
 Pins each manufacturing recipe by the sha256 of the catalogue_source text the importer stores, built by the same
 production_records() path from the pinned archive. A recipe whose terms the engine cannot honour exactly is left
@@ -16,9 +16,30 @@ from engine import catalogue_integration as ci  # noqa: E402
 from engine.characters import SKILLS  # noqa: E402
 from engine.equipment import QUALITIES  # noqa: E402
 from engine.catalogue_map import EXACT_BATCH  # noqa: E402
+from decimal import Decimal  # noqa: E402
 
 ARCHIVE = ROOT / "review/Caldris-Final-Catalogue-Additions-v0.1.zip"
 BEGIN, END = "# BEGIN GENERATED CRAFT PINS\n", "# END GENERATED CRAFT PINS\n"
+ABEGIN, AEND = "# BEGIN GENERATED ALCHEMY PINS\n", "# END GENERATED ALCHEMY PINS\n"
+
+
+def formula_pins():
+    """Formulas whose consumable terms the engine honours exactly; the plan check itself is alchemy_plan."""
+    out, excluded = {}, {}
+    for src in json.loads(ci.archive_files(ARCHIVE, "MANIFEST.json", "files")["consumables.json"], parse_float=Decimal):
+        p = src["production"]
+        reasons = [why for ok, why in (
+            (src["scroll_spell_id"] is None, "scroll inscription has no mana terms (scroll programs pending)"),
+            (p["energy_reservation"] is None, "energy reservation needs a stored-energy program"),
+            (isinstance(p["production_mana_cost_draft"], int), "no production mana terms"),
+            (p["requires_qualified_magical_source"] == bool(p["production_mana_cost_draft"]), "magical source without mana"),
+            (p["batch_additional_work_fraction"] == Decimal("0.6"), "nonstandard batch fraction"),
+            (src["quantity_per_batch_unit"] == 1 and src["quality"] == "standard", "nonstandard unit or quality")) if not ok]
+        if reasons:
+            excluded[p["recipe_id"]] = reasons
+        else:
+            out[p["recipe_id"]] = hashlib.sha256(ci.source_text(src).encode()).hexdigest()
+    return dict(sorted(out.items())), excluded
 
 
 def pins():
@@ -43,9 +64,9 @@ def pins():
     return dict(sorted(out.items())), excluded
 
 
-def block(found):
+def block(found, begin=BEGIN, end=END, name="CRAFT"):
     body = "".join(f'    "{k}": "{v}",\n' for k, v in found.items())
-    return BEGIN + "CRAFT.update({\n" + body + "})\n" + END
+    return begin + name + ".update({\n" + body + "})\n" + end
 
 
 if __name__ == "__main__":
@@ -59,7 +80,14 @@ if __name__ == "__main__":
     else:
         anchor = "def production_plan(ref, data):"
         updated = text.replace(anchor, new + "\n\n" + anchor)
+    formulas, fexcluded = formula_pins()
+    new = block(formulas, ABEGIN, AEND, "ALCHEMY")
+    if ABEGIN in updated:
+        updated = updated.replace(updated[updated.index(ABEGIN):updated.index(AEND) + len(AEND)], new)
+    else:
+        anchor = "def alchemy_plan(ref, data, formula):"
+        updated = updated.replace(anchor, new + "\n\n" + anchor)
     if "--check" in sys.argv:
         sys.exit(0 if updated == text else 1)
     path.write_text(updated)
-    print(json.dumps({"pinned": len(found), "excluded": excluded}, indent=1))
+    print(json.dumps({"pinned": len(found), "excluded": excluded, "formulas": len(formulas), "formulas_excluded": fexcluded}, indent=1))

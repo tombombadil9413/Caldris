@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "b8b97d153d38fd03e6a784511b002f7ad2c9e269",
+ "commit": "943f5e57dcd27776d757bbf895cfd75e5984c391",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -44,7 +44,8 @@
  "derived_records": 180,
  "by_family": {
   "alchemical-formula": {
-   "staged": 80
+   "tested": 75,
+   "staged": 5
   },
   "ancestry": {
    "staged": 10
@@ -89,7 +90,8 @@
   "S-ILLUSION": 2
  },
  "blocked_facets": {
-  "AUTH-FACILITY": 149,
+  "AUTH-FACILITY": 224,
+  "R-M8-07": 75,
   "R-M8-03": 17,
   "B-NONLIVING": 9,
   "R-M8-01": 1,

@@ -322,9 +322,49 @@ The approved CHATGPT-RULINGS text is pinned as binding in DECISIONS.md, with thr
 
 **Regression:** 298 tests, exit 0, on Python 3.12.3 and 3.13.18.
 
+## 4m. Batch P2 · alchemical formulas
+
+**Mapping:** `catalogue_map.ALCHEMY` pins 75 of the 80 formulas to the sha256 of their consumable's catalogue row. `alchemy_plan()` checks the formula recipe against that row:
+- inputs, including a consumed vial;
+- output;
+- work time and facility;
+- skill and attribute;
+- the 60% batch fraction;
+- quality, and unit per batch;
+- that "qualified magical source" holds exactly when the formula needs mana.
+
+The engine already enforces the approved tier DC and work time (spec IX).
+
+**Mana and quality:**
+- The catalogue's per-unit draft MP is charged per unit, which is how the engine already charges alchemy. A magic-dependent formula is paid from the brewer's own mana, so an Unkindled brewer is refused it and can still brew mana-free formulas.
+- Output quality is held to standard until R-M8-07, so exceptional and extraordinary results produce standard.
+
+**Excluded, failing closed:**
+- the three scrolls (light, gust and alarm), which have no inscription mana terms and wait for scroll programs;
+- the mana crystal and the mana elixir, which reserve energy and need a stored-energy program.
+
+Consumable *effects* (the use programs) are a separate, later batch. A brewed item exists but is not yet usable by an engine program.
+
+**Tests:** in `tests/test_m8_production.py`:
+- Every pinned formula is brewed end to end. The brewer has INT 1, SPI 1 (16 MP) and Alchemy rank 3, so +4. The checks cover exact time, exact MP, the exact ingredient debit and the output.
+- A batch of three: time = ⌈work × 2.2⌉ in minutes, three times the MP, quality capped at standard.
+- Unkindled access, both open and refused.
+- Unpinned formulas and changed rows are refused.
+
+**Balance note for M8F:**
+- A level-1 brewer needs SPI 1 to reach the 16 MP a tier V formula costs. The M4 draft (12 MP) cannot brew tier V at all.
+- DC 26 succeeds at +4 only on a natural 20.
+
+**Ledger:**
+- alchemical formulas: tested 75, staged 5;
+- recipes: tested 149, staged 1.
+- The two facilities are added to AUTH-FACILITY: alchemy_bench and alchemy_lab.
+
+**Regression:** 301 tests, exit 0, on Python 3.12.3 and 3.13.18.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche and P1 (see §4b–4l). Next in parallel: alchemy formulas and consumable programs (80 + 80), and per-facet equipment profiles (330).
+1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, the QA tranche, P1 and P2 (see §4b–4m). Next in parallel: consumable use programs (80), and per-facet equipment profiles (330).
 2. **Opposed magic** under R-M8-05: creature resistance, and spell-against-spell opposition (counterspell, dispel).
 3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
 4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.
@@ -349,6 +389,22 @@ The approved CHATGPT-RULINGS text is pinned as binding in DECISIONS.md, with thr
     - Arcane Probe's opposed path: no effect can yet be intentionally concealed.
     - Sanctified Threshold and Consecrated Bastion need boundary state (R-M8-03) and creature tags (M8E).
     - Sever Malediction and Unbinding need curse, possession and binding state.
+
+- **R-M8-07 · Alchemy production terms** (P2 is mapped conservatively meanwhile; 75 formulas carry this facet).
+  - *(a) Mana.* Spec IX names no alchemy MP. The catalogue field is `production_mana_cost_draft`, which equals D10's binding table (2/4/7/11/16 for tiers I–V).
+    - *Question:* is it approved, and is it paid per unit, or once per batch as D10 pays a binding?
+    - *Implemented:* per unit, because the engine already charges alchemy that way and the spec requires full ingredient sets per unit.
+    - *Recommendation:* approve, per unit.
+  - *(b) Quality.* Spec IX gives consumable quality multipliers (crude 0.5 … masterwork 1.5) but no way to reach them. The engine adds no DC for an alchemy quality target, so a masterwork limit would make masterwork potions free.
+    - *Implemented:* standard only.
+    - *Recommendation:* apply crafting's quality DC offsets (−4/−2/0/+3/+6/+9) to alchemy, with exceptional and extraordinary success improving quality one step, as crafting does.
+  - *(c) "Qualified magical source"* (spec IX, "magic-dependent requires qualified source").
+    - *Implemented:* the brewer's own mana pays the draft MP, so the Kindled brewer is the source.
+    - *Open:* whether a mana crystal, a donor or a Kindled collaborator may supply it for an Unkindled alchemist, and whether the consumable's current requires a matching affinity.
+    - *Recommendation:* personal mana or an approved reservoir transfer (D10 already allows donor-funded reservoirs), with no affinity requirement.
+- **Authoring requests (no rule needed):**
+  - The workshop records for the eleven facilities: forge, woodshop, sewing_bench, leather_shop, jewel_bench, artifice_shop, bindery, glassworks, kiln, alchemy_bench and alchemy_lab.
+  - Pottery for Clay Jug: add the skill, or re-author the recipe under an existing one.
 
 - **R-M8-01 · Area exposure without geometry.**
   - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.

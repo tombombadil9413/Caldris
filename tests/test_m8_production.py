@@ -1,4 +1,5 @@
-"""Batch P1: every pinned manufacturing recipe runs end to end through the existing production handlers."""
+"""Batches P1 and P2: every pinned manufacturing recipe and alchemical formula runs end to end through the existing
+production handlers."""
 import copy
 import json
 import unittest
@@ -8,7 +9,8 @@ from engine import author, catalogue_integration as ci, catalogue_map as cm, cha
 from engine import equipment as eq, kernel as k, quantities as q
 
 ROOT = Path(__file__).resolve().parents[1]
-FACILITIES = ("forge", "woodshop", "sewing_bench", "leather_shop", "jewel_bench", "artifice_shop", "bindery", "glassworks", "kiln")
+FACILITIES = ("forge", "woodshop", "sewing_bench", "leather_shop", "jewel_bench", "artifice_shop", "bindery", "glassworks", "kiln",
+              "alchemy_bench", "alchemy_lab")
 
 
 class Manufacturing(unittest.TestCase):
@@ -34,7 +36,7 @@ class Manufacturing(unittest.TestCase):
     def stock(self, who, recipe):
         actor = c.load(self.db, who)
         data = k.lookup(self.db, recipe["id"])["data"]
-        shop = "fixture.workshop." + json.loads(data["catalogue_source"])["facility"]
+        shop = "fixture.workshop." + data["facility"]
         actor["gear"].append(dict(entry={"id": shop, "version": 1}, count=1))
         for n, line in enumerate(data["inputs"]):
             actor["gear"].append(q.put(dict(entry=line["entry"], lot=f"stock{n}"), q.amount(line) * 3))
@@ -131,6 +133,103 @@ class Manufacturing(unittest.TestCase):
             self.tx("start_project", actor="other", project="p", recipe=recipe, station="fixture.workshop.kiln", quality="standard", batch=1)
         plan = cm.production_plan({"id": "recipe.weapon.dagger", "version": 1}, data)
         self.assertEqual((plan["type"], plan["attribute"], plan["base_dc"], plan["severe"]), ("craft", "STR", 15, "lose_inputs"))
+
+
+class Alchemy(Manufacturing):
+    """P2: formulas at the approved tier DC and work time, standard quality, per-unit draft MP (R-M8-07 pending)."""
+    test_every_pinned_recipe_produces_its_output = None
+    test_changed_source_row_and_unmapped_recipe_fail_closed = None
+
+    def brewer(self, key, aptitude="Kindled"):
+        # SPI 1 gives the 16 MP a tier V formula needs; same two attribute points as the M4 draft.
+        doc = {**test_m4.draft(), "stats": {"STR": 0, "AGI": 0, "VIT": 0, "INT": 1, "SPI": 1, "CHA": 0}, "gear": [],
+               "skill_ranks": {"Alchemy": 1}, "aptitude": aptitude}
+        if aptitude == "Unkindled":
+            doc.update(affinities=[], spells=[])
+        self.tx("edit_draft", actor=key, changes=doc, public=None)
+        self.tx("confirm_draft", actor=key, draft_revision=k.state(self.db)["revision"], confirm=True, public=None)
+
+    def brew(self, who, key, batch=1, shop=None):
+        recipe = {"id": key, "version": 1}
+        shop = shop or self.stock(who, recipe)
+        self.tx("learn_recipe", actor=who, source="Synthetic instruction", recipe=recipe)
+        return recipe, shop, self.tx("start_project", actor=who, project="p", recipe=recipe, station=shop, quality="standard", batch=batch)
+
+    def test_every_pinned_formula_brews_its_consumable(self):
+        FORMULAS = (
+            "alchemy.antivenom_basic", "alchemy.arcane_lens", "alchemy.arcane_step", "alchemy.beast_speech", "alchemy.cleanser",
+            "alchemy.cleansing_draught", "alchemy.clear_ink", "alchemy.cold_resist", "alchemy.cooling_salve", "alchemy.dusk_eye",
+            "alchemy.endurance_elixir", "alchemy.farstep", "alchemy.field_clot", "alchemy.fire_burst", "alchemy.fire_ward",
+            "alchemy.firebreak", "alchemy.flash_bead", "alchemy.force_cell", "alchemy.freeze_burst", "alchemy.frost_patch",
+            "alchemy.frost_ward", "alchemy.healing_elixir", "alchemy.healing_major", "alchemy.heat_resist", "alchemy.heat_stone",
+            "alchemy.herbal_poultice", "alchemy.ice_bridge", "alchemy.insect_balm", "alchemy.leather_wax", "alchemy.lock_trace",
+            "alchemy.lung_tonic", "alchemy.mirror_skin", "alchemy.monolith_seal", "alchemy.night_salve", "alchemy.quiet_mind",
+            "alchemy.regrowth_elixir", "alchemy.renewal_salve", "alchemy.repair_resin", "alchemy.resin_patch",
+            "alchemy.restoration_elixir", "alchemy.restorative", "alchemy.river_breath", "alchemy.root_tangle",
+            "alchemy.sanctuary_incense", "alchemy.seed_surge", "alchemy.settling_tea", "alchemy.shadow_body",
+            "alchemy.shadow_pass", "alchemy.sky_current", "alchemy.smoke_veil", "alchemy.soft_step", "alchemy.sound_bead",
+            "alchemy.stamina_tonic", "alchemy.starfire_ampoule", "alchemy.steadfast", "alchemy.steady_hand", "alchemy.still_dust",
+            "alchemy.stone_grip", "alchemy.stone_guard", "alchemy.stone_skin", "alchemy.storm_beacon", "alchemy.storm_dash",
+            "alchemy.track_chalk", "alchemy.trail_eyes", "alchemy.venom_veil", "alchemy.verdant_adapt", "alchemy.verdant_refuge",
+            "alchemy.ward_break", "alchemy.warming_balm", "alchemy.water_clear", "alchemy.willow_draught", "alchemy.windlift",
+            "alchemy.windstride", "alchemy.winter_seed", "alchemy.worldshade",
+        )
+        self.assertEqual(set(FORMULAS), set(cm.ALCHEMY))
+        self.assertEqual(len(FORMULAS), 75)
+        for n, key in enumerate(FORMULAS):
+            with self.subTest(formula=key):
+                who = f"brewer{n}"
+                self.brewer(who)
+                data = k.lookup(self.db, key)["data"]
+                src = json.loads(k.lookup(self.db, data["formula_source"]["id"])["data"]["catalogue_source"])
+                p = src["production"]
+                shop = self.stock(who, {"id": key, "version": 1})
+                before = {line["entry"]["id"]: self.held(who, line["entry"]["id"]) for line in data["inputs"]}
+                mp = c.load(self.db, who)["resources"]["mp"]
+                _, _, started = self.brew(who, key, shop=shop)
+                self.assertEqual((started["required_seconds"], started["spent_mp"]), (p["work_minutes"] * 60, p["production_mana_cost_draft"]))
+                self.assertEqual(c.load(self.db, who)["resources"]["mp"], mp - p["production_mana_cost_draft"])
+                self.tx("work_project", actor=who, project="p", seconds=p["work_minutes"] * 60)
+                # INT 1 + rank 3 = +4: DC 26 succeeds only through the natural-20 degree shift.
+                done = self.tx("finish_project", actor=who, project="p", faces=[20 if p["base_dc"] > 23 else 19])
+                self.assertEqual((done["status"], done["quality"]), ("complete", "standard"))  # standard only until R-M8-07
+                self.assertEqual(self.held(who, src["id"]), q.SCALE)
+                for line in data["inputs"]:
+                    self.assertEqual(before[line["entry"]["id"]] - self.held(who, line["entry"]["id"]), q.amount(line))
+
+    def test_batch_time_mana_and_qualified_source(self):
+        # alchemy.restorative: three units take 15 min x (1 + 0.6 + 0.6) rounded up to whole minutes, three full ingredient
+        # sets and three times the per-unit draft MP; an exceptional result cannot exceed standard quality.
+        self.brewer("b")
+        key = "alchemy.restorative"
+        data = k.lookup(self.db, key)["data"]
+        p = json.loads(k.lookup(self.db, data["formula_source"]["id"])["data"]["catalogue_source"])["production"]
+        _, _, started = self.brew("b", key, batch=3)
+        self.assertEqual(started["required_seconds"], -(-p["work_minutes"] * 60 * 22 // 600) * 60)
+        self.assertEqual(started["spent_mp"], 3 * p["production_mana_cost_draft"])
+        self.tx("work_project", actor="b", project="p", seconds=started["required_seconds"])
+        done = self.tx("finish_project", actor="b", project="p", faces=[20])
+        self.assertEqual(done["quality"], "standard")
+        # Unkindled: a mana-free formula is open to them; a magic-dependent one has no qualified source and is refused.
+        self.brewer("u", "Unkindled")
+        _, _, free = self.brew("u", "alchemy.field_clot")
+        self.assertEqual(free["spent_mp"], 0)
+        self.brewer("u3", "Unkindled")
+        with self.assertRaisesRegex(ValueError, "insufficient personal mana"):
+            self.brew("u3", key)
+
+    def test_unpinned_and_changed_formulas_fail_closed(self):
+        self.make("s")
+        for key in ("alchemy.scroll_light", "alchemy.mana_crystal"):
+            with self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
+                self.tx("learn_recipe", actor="s", source="Synthetic instruction", recipe={"id": key, "version": 1})
+        data = k.lookup(self.db, "alchemy.field_clot")["data"]
+        formula = k.lookup(self.db, "consumable.field_clot")["data"]
+        changed = dict(formula, catalogue_source=formula["catalogue_source"].replace('"base_dc":5', '"base_dc":4'))
+        with self.assertRaisesRegex(ValueError, "needs production mapping review"):
+            cm.production_plan({"id": "alchemy.field_clot", "version": 1}, data, changed)
+        with self.assertRaisesRegex(ValueError, "unreviewed production terms"):
+            cm.production_plan({"id": "alchemy.field_clot", "version": 1}, dict(data, work_seconds=1), formula)
 
 
 if __name__ == "__main__":
