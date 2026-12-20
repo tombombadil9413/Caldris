@@ -44,6 +44,19 @@ class Creatures(sp.M3):
     def src(self, key):
         return cr.source(self.db, {"id": key, "version": 1})
 
+    def test_creature_dm_operations_are_classified_as_dm_adjudication(self):
+        # The CLI adjudicate command and the host consoles route by kernel.dm_actions(); the dispatcher also refuses.
+        self.make()
+        self.assertLessEqual(cr.DM_ACTIONS, k.dm_actions())
+        (version,) = self.db.execute("SELECT version FROM head WHERE id='creature.rat'").fetchone()
+        rev = k.state(self.db)["revision"]
+        spawn = dict(op="spawn_creature", actor="rat1", creature={"id": "creature.rat", "version": version},
+                     place=c.load(self.db, "pc")["place"], name="Synthetic rat")
+        with self.assertRaisesRegex(ValueError, "DM adjudication required"):
+            k.transact(self.db, dict(id="player-spawn", expected_revision=rev, actions=[spawn]))
+        self.assertIsNone(self.db.execute("SELECT 1 FROM actor WHERE id='rat1'").fetchone())
+        self.assertEqual(self.dm(**spawn)["spawned"], "rat1")
+
     def test_every_archetype_spawns_with_its_exact_authored_numbers(self):
         PINNED = (
             "creature.rat", "creature.fox", "creature.wolf", "creature.bear", "creature.boar", "creature.stag",
