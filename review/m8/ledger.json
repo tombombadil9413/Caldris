@@ -17570,7 +17570,7 @@
   "currents": [
    "Arcane"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -17584,7 +17584,9 @@
   "blocked": {
    "structural consequences": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -18014,7 +18016,7 @@
   "currents": [
    "Flame"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -18028,7 +18030,9 @@
   "blocked": {
    "ignition of unattended material": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -18165,6 +18169,7 @@
    "object targets and material consequences": "R-M8-03"
   },
   "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_fireball_independent_rolls_per_target",
    "test_m8_spells.py::AreaDamage.test_exposure_is_validated_before_any_payment"
   ]
@@ -18397,7 +18402,7 @@
   "currents": [
    "Flame"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -18411,7 +18416,9 @@
   "blocked": {
    "ordinary ignition": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -18649,7 +18656,7 @@
   "currents": [
    "Frost"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -18661,7 +18668,9 @@
   ],
   "covers": "40 m, 8 m radius with sufficient snow or ice and slope: 5d6+SPI cold per exposed creature; refined 10 m; mastered narrower downslope path",
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -18890,7 +18899,7 @@
   "currents": [
    "Frost"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -18904,7 +18913,9 @@
   "blocked": {
    "freezing exposed water": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -19634,6 +19645,7 @@
   "covers": "30 m, 5 m radius with moisture: 3d6+SPI cold per exposed creature; refined 7 m; mastered cone or circle",
   "blocked": {},
   "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_caster_may_be_caught_and_mastery_changes_shape"
   ]
  },
@@ -21851,7 +21863,7 @@
   "currents": [
    "Stone"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -21865,7 +21877,9 @@
   "blocked": {
    "structural consequences": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -21883,7 +21897,7 @@
   "currents": [
    "Stone"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -21897,7 +21911,9 @@
   "blocked": {
    "collateral structural hazards": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -22611,7 +22627,7 @@
   "currents": [
    "Storm"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -22623,7 +22639,9 @@
   ],
   "covers": "40 m, line 20 m with line of effect: 3d6+SPI lightning per exposed creature, never twice; refined 30 m line; mastered 4d6",
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -22654,6 +22672,7 @@
   "covers": "25 m: up to two creatures within 5 m of each other, separate attacks, 2d4+SPI lightning each, never the same target twice; refined 35 m; mastered separation 10 m",
   "blocked": {},
   "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_lightning_chain_cap_and_separation"
   ]
  },
@@ -22693,7 +22712,7 @@
   "currents": [
    "Storm"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -22707,7 +22726,9 @@
   "blocked": {
    "ordinary ignition": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",
@@ -22827,7 +22848,7 @@
   "currents": [
    "Storm"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "A1.area-damage",
   "rules": [
@@ -22841,7 +22862,9 @@
   "blocked": {
    "debris displacement": "R-M8-03"
   },
-  "tests": []
+  "tests": [
+   "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ]
  },
  {
   "family": "spell",

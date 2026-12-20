@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "8c684661fbfd1e4c9fc21073fa630a7f6f030138",
+ "commit": "bdefa7a1ee12ad680fa992259d8e782d8dc611aa",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -72,9 +72,8 @@
   },
   "spell": {
    "staged": 262,
-   "mapped": 10,
-   "ready": 8,
-   "tested": 40
+   "tested": 50,
+   "ready": 8
   }
  },
  "spell_work_groups": {
