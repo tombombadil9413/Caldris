@@ -55,8 +55,13 @@ def begin_encounter(db):
 
 
 def end_encounter(db):
+    """The encounter's genuine close (the guard falls: the encounter op, or end_battle without encounter_continues).
+    Its uses and defeat history end with it. An inherited encounter's incomplete-history flag (upgrade) applied only
+    to that encounter, so the closed state is neutral and complete; re-declaration or a continuing battle never
+    reaches here, so the flag holds, and Relentless Assault stays refused, for as long as that encounter lasts."""
     db.execute("DELETE FROM perk_use WHERE scope='encounter'")
     db.execute("DELETE FROM defeat")
+    db.execute("UPDATE scope_serial SET defeats=1")   # issue #18
 
 
 def begin_battle(db):
@@ -201,7 +206,8 @@ def dispatch(db, a):
 def upgrade(db):
     """Schema 8 to 9 for a verified M8.0/M8.1 (or earlier schema-8) save. No limited-use perk was executable
     before M8.2, so the use history is established as empty. An encounter already active receives identity 1 and
-    is marked as lacking defeat history (Relentless Assault is refused inside it); an active battle identity 1."""
+    is marked as lacking defeat history (Relentless Assault is refused inside it) until that encounter genuinely
+    closes (end_encounter); an active battle identity 1."""
     require(db.execute("PRAGMA user_version").fetchone()[0] == 8, "limited-use upgrade needs a schema 8 save")
     active = guard_active(db)
     battle = bool(db.execute("SELECT 1 FROM battle").fetchone())

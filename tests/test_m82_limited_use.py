@@ -551,5 +551,154 @@ class Persistence(Base):
             k.connect(path, 8)                                                       # an M8.1 reader refuses schema 9
 
 
+class Inherited(unittest.TestCase):
+    """Issue #18: encounters inherited from M8.1 saves, built by the original M8.1 reader from the trusted seed through
+    real guarded turns (tests/m82_inherited.py), then verified-restored by this reader. No database is edited by hand;
+    the one fixture placement (a Relentless Assault holder and a weakened target, written through the native save
+    validator) is labelled where it happens."""
+    CLOSE = dict(op="end_battle", actor="hero", resolution="truce", reason="Synthetic truce", public=True)
+    ATTACK = dict(op="attack", actor="hero", target="courier", reason="Synthetic cut", weapon=W("greatsword"),
+                  skill="Bladed Weapons", attribute="STR", modifier=0, advantage=False, disadvantage=False, harm=HARM,
+                  public=True, relentless=dict(reason="A hostile raider presses the attack"))
+    STRIKE = [19, 6, 6] + TRAIL
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        import m82_inherited
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.built = {p: m82_inherited.inherited(p, Path(cls.tmp.name) / p) for p in m82_inherited.PATHS}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        import tempfile
+        self.root = Path(tempfile.mkdtemp(dir=self.tmp.name))
+        self.n = 0
+
+    def restore(self, path, receipt=None):
+        archive, built = self.built[path] if receipt is None else (path, receipt)
+        slot = self.root / f"slot{self.n}"
+        self.n += 1
+        portable.verified_restore(archive, slot, built)
+        db = k.connect(slot / "state.sqlite")
+        self.addCleanup(db.close)
+        return db
+
+    def turn(self, db, action, faces=(), key=None, adjudicate=False):
+        from engine import host
+        q = dict(id=key or f"t{k.state(db)['revision']}", guard=host.look(db, {"viewer": "hero"})["context"]["guard"],
+                 viewer="hero", actions=[action], adjudicate=adjudicate)
+        out = host.turn(db, q, Faces(list(faces)))
+        return q, out
+
+    def ok(self, db, action, faces=(), **kw):
+        q, out = self.turn(db, action, faces, **kw)
+        self.assertTrue(out["committed"], out)
+        return q, out
+
+    def relentless_holder(self, db):
+        """Fixture placement through the native save validator: hero holds the Relentless chain and a greatsword, and
+        the courier is weakened so one hit is a genuine defeat. Nothing here touches the limited-use records."""
+        courier = c.load(db, "courier"); courier["resources"]["hp"] = 5; e.save(db, "courier", courier)
+        hero = c.load(db, "hero")
+        if perk("perk.str.relentless_assault") in hero["perks"]:
+            return
+        hero["stats"]["STR"] = 5
+        hero["xp"] = 250 * 30 * 29
+        hero["perks"].extend([perk("perk.str.heavy_hitter"), perk("perk.str.relentless_assault")])
+        hero["gear"] = [g for g in hero["gear"] if g.get("location") != "both"] + \
+            [dict(entry=W("greatsword"), location="both", count=1)]
+        from engine import equipment as eq
+        hero["carried_g"] = eq.mass(db, hero)
+        e.save(db, "hero", hero)
+
+    def refused_relentless(self, db):
+        q, out = self.turn(db, self.ATTACK, self.STRIKE, adjudicate=True)
+        self.assertEqual((out["committed"], out["error"]), (False, "this encounter's defeat history predates M8.2"))
+
+    def closed(self, db, last, receipt_out):
+        """Immediately after the genuine close: complete neutral history, audit, export, re-restore, exact retry."""
+        self.assertEqual(limited.serial(db)["defeats"], 1)
+        self.assertEqual(db.execute("SELECT count(*) FROM perk_use WHERE scope IN ('encounter','turn','round')").fetchone()[0], 0)
+        self.assertEqual(db.execute("SELECT count(*) FROM defeat").fetchone()[0], 0)
+        self.assertIsNone(limited.scope_id(db, "hero", "encounter"))
+        portable.validate(db)
+        receipt = portable.export(db, self.root / f"closed{self.n}.zip")
+        again = self.restore(self.root / f"closed{self.n}.zip", receipt)
+        self.assertEqual(tuple(limited.serial(again)), tuple(limited.serial(db)))
+        from engine import host
+        before = k.state(again)["revision"]
+        retry = host.turn(again, json.loads(json.dumps(last)), Faces([]))           # the identical closing request
+        self.assertEqual((retry["committed"], retry["retry"], retry["receipt"], k.state(again)["revision"]),
+                         (True, True, receipt_out["receipt"], before))
+        return again
+
+    def next_encounter(self, db):
+        """A legal continuation: the next new encounter has native defeat history and Relentless eligibility."""
+        self.ok(db, dict(op="encounter", actor="hero", active=True))
+        encounter = limited.serial(db)["encounter"]
+        self.assertEqual(limited.serial(db)["defeats"], 1)
+        self.relentless_holder(db)
+        self.ok(db, dict(op="start_battle", actors=["hero", "courier"], public=True), [20, 1])
+        battle = limited.serial(db)["battle"]
+        sp = c.load(db, "hero")["resources"]["sp"]
+        self.ok(db, dict(op="spend_resource", actor="hero", pool="sp", amount=6, reason="Synthetic exertion"))
+        _, out = self.ok(db, self.ATTACK, self.STRIKE, adjudicate=True)
+        self.assertEqual(out["receipt"]["outcomes"][0]["relentless"]["recovered_sp"], 3)
+        self.assertEqual(c.load(db, "hero")["resources"]["sp"], sp - 6 + 3)
+        self.assertTrue(limited.defeated(db, "courier"))
+        self.assertEqual([tuple(r) for r in db.execute("SELECT encounter,actor FROM defeat")], [(encounter, "courier")])
+        self.assertEqual([tuple(r) for r in db.execute("SELECT actor,perk,scope,scope_id FROM perk_use")],
+                         [("hero", "perk.str.relentless_assault", "round", f"B{battle}:R1")])
+        portable.validate(db)
+        portable.export(db, self.root / f"next{self.n}.zip")
+
+    def test_inherited_active_guard_closes_neutral_and_continues(self):
+        db = self.restore("active")
+        self.assertEqual(tuple(limited.serial(db)), (1, 0, 0))
+        portable.validate(db)                                                        # an ongoing inherited encounter
+        self.ok(db, dict(op="encounter", actor="hero", active=True))                 # re-declaration: no reset
+        self.assertEqual(tuple(limited.serial(db)), (1, 0, 0))
+        self.relentless_holder(db)
+        self.ok(db, dict(op="start_battle", actors=["hero", "courier"], public=True), [20, 1])
+        self.assertEqual(tuple(limited.serial(db)), (1, 1, 0))                       # combat inside the same encounter
+        self.refused_relentless(db)
+        self.ok(db, dict(self.CLOSE, encounter_continues=True))
+        self.assertEqual(limited.serial(db)["defeats"], 0)                           # still the inherited encounter
+        last, out = self.ok(db, dict(op="encounter", actor="hero", active=False))
+        self.next_encounter(self.closed(db, last, out))
+
+    def test_inherited_managed_battle_closes_neutral_and_continues(self):
+        db = self.restore("battle")
+        self.assertEqual(tuple(limited.serial(db)), (1, 1, 0))
+        portable.validate(db)
+        self.relentless_holder(db)
+        self.refused_relentless(db)
+        last, out = self.ok(db, self.CLOSE)
+        self.assertEqual(db.execute("SELECT active FROM encounter_guard").fetchone()[0], 0)
+        self.next_encounter(self.closed(db, last, out))
+
+    def test_inherited_battle_continued_restarted_then_explicitly_closed(self):
+        db = self.restore("battle")
+        self.relentless_holder(db)
+        self.ok(db, dict(self.CLOSE, encounter_continues=True))
+        self.assertEqual(tuple(limited.serial(db)), (1, 1, 0))
+        self.ok(db, dict(op="start_battle", actors=["hero", "courier"], public=True), [20, 1])
+        self.assertEqual(tuple(limited.serial(db)), (1, 2, 0))                       # restart: same encounter, no reset
+        self.refused_relentless(db)
+        portable.validate(db)
+        receipt = portable.export(db, self.root / "mid.zip")                         # save and resume mid-encounter
+        mid = self.restore(self.root / "mid.zip", receipt)
+        self.assertEqual(tuple(limited.serial(mid)), (1, 2, 0))
+        self.refused_relentless(mid)
+        self.ok(mid, dict(self.CLOSE, encounter_continues=True))
+        self.assertEqual(limited.serial(mid)["defeats"], 0)
+        last, out = self.ok(mid, dict(op="encounter", actor="hero", active=False))
+        self.next_encounter(self.closed(mid, last, out))
+
+
 if __name__ == "__main__":
     unittest.main()
