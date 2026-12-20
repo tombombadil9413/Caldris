@@ -221,7 +221,12 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
         raw,terms=protect(db,actor,raw,terms,flags,ident)
     shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     # P3: an active resistance effect adds D08's "resistant" trait to that damage type (once: traits do not stack).
-    raw=[dict(r,traits=r["traits"]+["resistant"]) if "resistant" not in r["traits"] and protection(db,ident,"resist:"+r["type"]) else r for r in raw]
+    armor, _ = eq.primary_armor(db, actor)
+    armor_resistance = armor.get("binding_resistance", ())
+    raw = [dict(r, traits=r["traits"]+["resistant"])
+           if "resistant" not in r["traits"] and (r["type"] in armor_resistance
+                                               or protection(db, ident, "resist:"+r["type"]))
+           else r for r in raw]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
     parts=absorb(db,ident,parts,raw,pools,flags)
     amount=int(sum(parts))
@@ -921,6 +926,7 @@ def physical(db,a,rolls,consume=True):
         terms=a["harm"]
         harm_terms(terms)
         guard=None
+        supernatural = op == "attack" and a.get("supernatural") is True
         if op=="trauma":
             if "reaction_spell" in a:  # declared before the event's RNG (D07)
                 parts=a.get("components",[])
@@ -939,7 +945,8 @@ def physical(db,a,rolls,consume=True):
             armor,rating=eq.primary_armor(db,other)
             if armor and not terms.get("bypass_armor"): terms={**terms,"dr":rating}
         else:
-            accuracy=intrinsic=0
+            accuracy=intrinsic=binding_penetration=0
+            binding_components = []
             weapon={"damage":{"count":1,"sides":4},"properties":[],"damage_type":"bludgeoning"}
             if a["weapon"] is None and "creature" in actor:  # M8E: the authored natural attack
                 from .creatures import natural_attack
@@ -951,7 +958,7 @@ def physical(db,a,rolls,consume=True):
                 if "weapon_lot" in a:
                     equipped=eq.lot(actor,a["weapon_lot"])
                     require(equipped["entry"]==a["weapon"] and eq.active(equipped) and eq.where(equipped) in eq.HAND,"unavailable weapon lot")
-                accuracy,intrinsic=eq.weapon_bonus(db,equipped)
+                accuracy, intrinsic, binding_penetration, binding_components = eq.weapon_terms(db, equipped)
                 weapon=c.record(db,a["weapon"],{"weapon"})
             stat=a["attribute"];skill=a["skill"]
             require(skill in ("Unarmed","Bladed Weapons","Blunt Weapons","Polearms","Archery"),"unknown weapon proficiency")
@@ -987,7 +994,8 @@ def physical(db,a,rolls,consume=True):
             if armor and weapon["damage_type"] in ("piercing","slashing","bludgeoning") and a.get("maneuver")!="called":
                 terms={**terms,"dr":armor_dr}
             pen=next((int(x.split("-")[1]) for x in weapon["properties"] if x in ("penetration-1","penetration-2")),0)
-            if pen: terms={**terms,"penetration":pen}
+            if pen or binding_penetration:
+                terms = dict(terms, penetration=(pen or terms["penetration"]) + binding_penetration)
             bonus=c.derived(db,actor)["effective"][stat]
             dc=c.derived(db,other)["physical_defense"]+protection(db,target,"defense")
             defense=a.get("reaction")
@@ -1015,8 +1023,9 @@ def physical(db,a,rolls,consume=True):
             if defense=="spell":
                 require(category!="unaware","an unaware defender cannot react")
                 triggers={"physical_attack","damage"}|({"material_projectile"} if ranged else set())\
-                    |({"supernatural_damage"} if boolean(a.get("supernatural",False)) else set())|({"sight_attack"} if a.get("sight_dependent") is True else set())
-                guard=reaction_spell(db,a["reaction_spell"],target,other,triggers,{weapon["damage_type"]},rolls,ident)
+                    |({"supernatural_damage"} if boolean(a.get("supernatural",False)) or binding_components else set())|({"sight_attack"} if a.get("sight_dependent") is True else set())
+                types = {weapon["damage_type"]} | {effect["component"] for effect in binding_components}
+                guard=reaction_spell(db,a["reaction_spell"],target,other,triggers,types,rolls,ident)
                 dc+=guard.get("defense",0)
                 dis=dis or bool(guard.get("disadvantage"))
             elif defense:
@@ -1067,9 +1076,18 @@ def physical(db,a,rolls,consume=True):
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"]),dice["sides"],damage_bonus+intrinsic)
+            if binding_components:
+                traits = [] if terms["susceptibility"] == "ordinary" else [terms["susceptibility"]]
+                raw = [dict(type=channel, raw=max(0, raw), armor=True, traits=traits)]
+                for effect in binding_components:
+                    element = effect["component"]
+                    count, sides = effect["dice"]
+                    raw.append(dict(type=element, raw=rolls.dice(f"Binding damage: {element}", count, sides, 0),
+                                    armor=False, traits=[]))
+                supernatural = [supernatural, *([True] * len(binding_components))]
         pools=[guard["pool"]] if guard and "pool" in guard else []
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
-                  supernatural=op=="attack" and a.get("supernatural") is True)
+                  supernatural=supernatural)
         out={"damage":harm,"hit":True}
         if op=="attack" and a["weapon"] is None and "creature" in actor:
             from .creatures import on_hit

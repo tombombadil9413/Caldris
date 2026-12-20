@@ -1,6 +1,61 @@
 """Executable binding energy and reviewed, vessel-specific experimental procedures."""
+from hashlib import sha256
+
 from . import characters as c, equipment as eq, encounter, kernel
 from .resolution import boolean, fields, identifier, integer, label, require
+
+
+# Exact canonical authored rows and reviewed equipment effects.
+CATALOGUE_BINDINGS = {
+    "enchant.keen_edge": ("ceb1ed8d10c0fab7d62833bb99f5741a563a5ff623c8eb919382debd8120cdba",
+                          {"group": "edged-weapon-damage", "damage_flat": 1,
+                           "damage_types": ("piercing", "slashing")}),
+    "enchant.piercing_point": ("3ca9f5cf2fa5dc0d85b9b08bd42a270e6101d1103a3ce89c55bcf18979102792",
+                               {"group": "weapon-penetration", "penetration": 1}),
+    "enchant.ember_edge": ("78379d555970ba3a13664798630472267af219f9fe04e21711e5f646dda6aa0c",
+                           {"group": "weapon-fire-damage", "component": "fire", "dice": (1, 4)}),
+    "enchant.winter_edge": ("ecd37664a7c15f424d5db6a8eb3bb48a4f2193363c93dfabacc62a8ae325ef56",
+                            {"group": "weapon-cold-damage", "component": "cold", "dice": (1, 4)}),
+    "enchant.thunder_edge": ("2abf1663a3783ebfe8ab4d6ce6f001db7e76440f99ea6ef6e01dc9a586f88055",
+                             {"group": "weapon-lightning-damage", "component": "lightning", "dice": (1, 4)}),
+    "enchant.force_edge": ("73870ac1d24c73aa5956fc0b837867e107863ab495862c8583404a6d0b231f17",
+                           {"group": "weapon-force-damage", "component": "force", "dice": (1, 4)}),
+    "enchant.reinforced_harness": ("9c0f03bc8d221aa52d285ab0d7b4c8ff048c4efb276093c0e8323fdeaaa8f172",
+                                    {"scope": "wearer", "vessel": "armor", "group": "armor-dr", "armor_dr": 1}),
+    "enchant.glacial_plate": ("c621e179d716816a8e477d6746c47fd7452bf12d4addb7222eb42807b38bcff9",
+                              {"scope": "wearer", "vessel": "armor", "group": "resist-cold", "resistance": "cold"}),
+}
+
+
+def catalogue_effect(ref, data):
+    """Resolve only the published revision of an immutable source row."""
+    mapped = CATALOGUE_BINDINGS.get(ref["id"])
+    if mapped is None or ref["version"] != 1:
+        return None
+    pin, effect = mapped
+    source = data.get("catalogue_source")
+    if not isinstance(source, str) or sha256(source.encode()).hexdigest() != pin:
+        return None
+    return {"scope": "intrinsic", **effect}
+
+
+def definition(db, ref):
+    data = c.record(db, ref, {"enchantment"})
+    effect = catalogue_effect(ref, data) if "catalogue_source" in data else data.get("binding")
+    require(effect is not None, "missing executable binding")
+    return dict(data, binding=effect)
+
+
+def require_vessel(db, item, binding):
+    effect = binding["binding"]
+    if "vessel" in effect:
+        c.record(db, item["entry"], {effect["vessel"]})
+    if effect["scope"] == "intrinsic":
+        vessel = c.record(db, item["entry"], {"weapon"})
+        if "damage_types" in effect:
+            require(vessel["damage_type"] in effect["damage_types"]
+                    and vessel.get("profile", {}).get("skill") in ("bladed", "polearms"),
+                    "binding requires an edged weapon")
 
 
 def validate_energy(spec):
@@ -34,7 +89,7 @@ def validate_state(db, item):
     require(isinstance(state, dict), "invalid binding energy")
     expected = set()
     for ref in item.get("enchants", []):
-        spec = c.record(db, ref, {"enchantment"})["binding"].get("energy")
+        spec = definition(db, ref)["binding"].get("energy")
         if not spec:
             continue
         key = ref["id"]
@@ -52,7 +107,7 @@ def validate_state(db, item):
 
 
 def energy_at(db, item, ref):
-    data = c.record(db, ref, {"enchantment"})["binding"]["energy"]
+    data = definition(db, ref)["binding"]["energy"]
     state = dict(item["energy"][ref["id"]])
     now = kernel.state(db)["seconds"]
     if data["type"] == "charges" and item.get("condition", 1) > 0 and not state["active"]:
@@ -76,7 +131,7 @@ def activate(db, actor, item, ref, rolls):
     key = ref["id"]
     require(eq.active(item) and ref in item.get("enchants", []) and key in item.get("energy", {}),
             "no available activation")
-    binding = c.record(db, ref, {"enchantment"})["binding"]
+    binding = definition(db, ref)["binding"]
     require(not binding.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled effect")
     state = energy_at(db, item, ref)
     require(not state["active"], "already active")

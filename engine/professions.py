@@ -196,14 +196,13 @@ def start(db,actor,a):
         item=eq.lot(actor,vessel)
         require(batch==1 and eq.where(item) in eq.ON_BODY and qty.amount(item)==qty.SCALE and item.get("condition",1)>0 and actor["aptitude"]=="Kindled" and combat.rank(actor,"Enchanting")>0,"ineligible enchanter or vessel")
         require(actor["stats"]["INT"]>=(-3,-1,1,3,5,7)[p["tier"]],"binding INT gate")
-        binding=c.record(db,p["binding"],{"enchantment"})
-        require("binding" in binding and binding["tier"]==p["tier"],"binding recipe mismatch")
-        if binding["binding"]["scope"]=="intrinsic":
-            c.record(db,item["entry"],{"weapon"})
+        binding = bindings.definition(db, p["binding"])
+        require(binding["tier"] == p["tier"], "binding recipe mismatch")
+        bindings.require_vessel(db, item, binding)
         require(all(ref["id"]!=p["binding"]["id"] for ref in item.get("enchants",[])),"binding already present on vessel")
         used=sum(c.record(db,ref,{"enchantment"})["item_capacity"] for ref in item.get("enchants",[]))
         for ref in item.get("enchants", []):
-            prior = c.record(db, ref, {"enchantment"})["binding"]
+            prior = bindings.definition(db, ref)["binding"]
             require(any(prior.get(field) != binding["binding"].get(field) for field in ("group","scope","attribute")),
                     "same family already bound")
         excess = used + binding["item_capacity"] - eq.item_info(db,item)["capacity"]
@@ -248,7 +247,7 @@ def complete(db,actor,key,project,data,quality):
             plan = data["production"]
             binding = plan["binding"]
             g.setdefault("enchants", []).append(binding)
-            if c.record(db, binding, {"enchantment"})["binding"].get("energy"):
+            if bindings.definition(db, binding)["binding"].get("energy"):
                 g.setdefault("energy", {})[binding["id"]] = bindings.new_state(db)
             if "risk" in plan:
                 g["experiment"] = dict(recipe=project["recipe"], result="bound", instability=plan["risk"]["instability"])
@@ -408,7 +407,7 @@ def dispatch(db,a,aid,slot,rng):
     elif op=="set_binding":
         g = eq.lot(actor, a["lot"])
         require(eq.active(g) and a["binding"] in g.get("enchants", []), "binding not worn")
-        effect = c.record(db, a["binding"], {"enchantment"})["binding"]
+        effect = bindings.definition(db, a["binding"])["binding"]
         require(not effect.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled use only")
         key = a["binding"]["id"]
         disabled = g.setdefault("disabled", {})
