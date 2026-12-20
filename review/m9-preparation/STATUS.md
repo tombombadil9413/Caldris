@@ -1,5 +1,7 @@
 # Independent QA · M9 preparation
 
+**Current at M8 P3 (78a2def).** The five original findings passed independent retests. Two new findings remain open. See the [implementation support report, dependency matrix and replays](M8-IMPLEMENTATION-SUPPORT.md). Earlier entries below preserve milestone history.
+
 **[QA handoff and replay commands](QA-HANDOFF.md)** · The final [O1 retest](check-o1/summary.json) at 61af371 reproduced all five findings. [56 focused tests](o1-tests.log) and the independent [Blindfold expiry probe](sight-o1/summary.json) passed. 67 spell programs, 26 with explicit exclusions. R-M8-06 is pending.
 
 [QA1 and baseline](BASELINE.md) verified. [Runner](../../qa/m9/README.md) available. QA1–QA6 preparation runs are published. [Prioritized register](issues.json) · [Offline host trial](../../qa/m9/HOST.md). Formal M9, engine modifications and campaign activation are outside scope.

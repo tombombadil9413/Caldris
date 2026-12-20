@@ -31,8 +31,10 @@ def verify(root):
               result["artifacts"][str(evidence.relative_to((root/latest["digests"]).parent))]==sha(evidence.read_bytes()),
               x["id"])
         events=list(map(json.loads,evidence.read_text().splitlines()))
-        check(any(e["name"]==x["id"] and e["status"]=="failure" for e in events),x["id"])
-    print(dict(runs=runs,hashed_outputs=files,open_reproductions=len(issues),event_counts=counts))
+        expected = {"closed": "pass", "open": "failure"}[x["status"]]
+        matches = [e for e in events if e["name"] == x["id"]]
+        check(bool(matches) and all(e["status"] == expected for e in matches), x["id"])
+    print(dict(runs=runs,hashed_outputs=files,issues_by_status=dict(Counter(x["status"] for x in issues)),event_counts=counts))
 
 
 if __name__=="__main__":

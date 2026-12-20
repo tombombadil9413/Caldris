@@ -1,0 +1,868 @@
+{
+  "alchemical-formula": {
+    "best": [
+      {
+        "rows": 75,
+        "sets": [
+          [
+            "R-M8-07",
+            "facility"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 75,
+        "sets": [
+          [
+            "R-M8-07",
+            "alchemy",
+            "facility"
+          ],
+          [
+            "R-M8-07",
+            "facility",
+            "payment"
+          ],
+          [
+            "R-M8-07",
+            "facility",
+            "reservoir"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 80,
+    "touches": {
+      "R-M8-07": 75,
+      "alchemy": 5,
+      "boundary": 1,
+      "facility": 75,
+      "move": 1,
+      "object": 3,
+      "payment": 5,
+      "reservoir": 2,
+      "ritual": 1,
+      "signal": 1,
+      "targets": 1,
+      "visual": 1
+    }
+  },
+  "ancestry": {
+    "best": [
+      {
+        "rows": 1,
+        "sets": [
+          [
+            "choice"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 5,
+        "sets": [
+          [
+            "check",
+            "choice"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 6,
+        "sets": [
+          [
+            "breath",
+            "check",
+            "choice"
+          ],
+          [
+            "check",
+            "choice",
+            "clock"
+          ],
+          [
+            "check",
+            "choice",
+            "move"
+          ],
+          [
+            "check",
+            "choice",
+            "visual"
+          ],
+          [
+            "check",
+            "choice",
+            "ward"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 10,
+    "touches": {
+      "breath": 1,
+      "check": 9,
+      "choice": 10,
+      "clock": 1,
+      "move": 1,
+      "visual": 1,
+      "ward": 1
+    }
+  },
+  "authored": {
+    "best": [
+      {
+        "rows": 149,
+        "sets": [
+          [
+            "facility"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 277,
+        "sets": [
+          [
+            "facility",
+            "lot"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 357,
+        "sets": [
+          [
+            "facility",
+            "lot",
+            "substitution"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 1199,
+    "touches": {
+      "administer": 26,
+      "anchor": 5,
+      "armor": 25,
+      "binding": 101,
+      "biology": 119,
+      "boundary": 11,
+      "breath": 7,
+      "charge": 37,
+      "check": 148,
+      "choice": 10,
+      "clean": 11,
+      "clock": 7,
+      "condition": 30,
+      "consent": 1,
+      "container": 23,
+      "cost": 20,
+      "cover": 2,
+      "creator": 1,
+      "curse": 2,
+      "derived": 31,
+      "dose": 54,
+      "equipment": 7,
+      "facility": 149,
+      "focus": 2,
+      "focus-check": 30,
+      "form": 4,
+      "growth": 30,
+      "harvest": 95,
+      "heal": 11,
+      "hit": 52,
+      "injury": 17,
+      "knowledge": 4,
+      "language": 1,
+      "life": 11,
+      "lock": 2,
+      "lot": 150,
+      "matter": 21,
+      "mend": 1,
+      "minor": 40,
+      "modify": 4,
+      "move": 113,
+      "nonliving": 28,
+      "object": 119,
+      "opposition": 11,
+      "overcast": 3,
+      "payment": 2,
+      "prepay": 5,
+      "preserve": 8,
+      "progress": 21,
+      "reaction": 21,
+      "recurrence": 8,
+      "reload": 3,
+      "research": 7,
+      "reservoir": 6,
+      "resource": 12,
+      "rest": 10,
+      "ritual": 78,
+      "sense": 52,
+      "shield": 12,
+      "signal": 19,
+      "social": 2,
+      "split": 1,
+      "stacking": 4,
+      "structure": 34,
+      "substitution": 80,
+      "summon": 2,
+      "targets": 58,
+      "thermal": 53,
+      "throw": 6,
+      "trade": 1,
+      "travel": 8,
+      "trigger": 58,
+      "visual": 83,
+      "vitality": 2,
+      "ward": 47,
+      "weapon": 72,
+      "weather": 10,
+      "work": 17,
+      "work-order": 1,
+      "zone": 30
+    }
+  },
+  "binding-technique": {
+    "best": [
+      {
+        "rows": 15,
+        "sets": [
+          [
+            "binding",
+            "check",
+            "vessel"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 100,
+    "touches": {
+      "anchor": 1,
+      "armor": 1,
+      "binding": 100,
+      "biology": 3,
+      "boundary": 1,
+      "breath": 1,
+      "charge": 37,
+      "check": 17,
+      "clean": 2,
+      "condition": 2,
+      "container": 3,
+      "growth": 4,
+      "heal": 2,
+      "hit": 6,
+      "injury": 1,
+      "life": 2,
+      "matter": 4,
+      "move": 4,
+      "object": 3,
+      "opposition": 1,
+      "payment": 2,
+      "preserve": 4,
+      "reaction": 5,
+      "reservoir": 2,
+      "rest": 1,
+      "sense": 10,
+      "signal": 2,
+      "structure": 3,
+      "targets": 1,
+      "thermal": 9,
+      "travel": 1,
+      "trigger": 7,
+      "vessel": 100,
+      "visual": 11,
+      "ward": 4,
+      "weapon": 4,
+      "weather": 3,
+      "work": 3,
+      "zone": 3
+    }
+  },
+  "consumable": {
+    "best": [
+      {
+        "rows": 17,
+        "sets": [
+          [
+            "administer"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 20,
+        "sets": [
+          [
+            "administer",
+            "injury"
+          ],
+          [
+            "administer",
+            "stacking"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 23,
+        "sets": [
+          [
+            "administer",
+            "injury",
+            "stacking"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 80,
+    "touches": {
+      "administer": 26,
+      "anchor": 1,
+      "biology": 2,
+      "boundary": 2,
+      "breath": 2,
+      "check": 4,
+      "clean": 3,
+      "condition": 1,
+      "creator": 1,
+      "derived": 1,
+      "dose": 54,
+      "form": 1,
+      "growth": 3,
+      "heal": 1,
+      "hit": 3,
+      "injury": 6,
+      "life": 1,
+      "move": 6,
+      "object": 12,
+      "opposition": 1,
+      "prepay": 3,
+      "reservoir": 2,
+      "ritual": 1,
+      "sense": 3,
+      "signal": 4,
+      "stacking": 4,
+      "structure": 4,
+      "targets": 5,
+      "thermal": 3,
+      "trigger": 1,
+      "visual": 8,
+      "weapon": 1,
+      "weather": 1,
+      "zone": 3
+    }
+  },
+  "creature": {
+    "best": [
+      {
+        "rows": 1,
+        "sets": [
+          [
+            "biology",
+            "sense"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 8,
+        "sets": [
+          [
+            "biology",
+            "harvest",
+            "move"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 100,
+    "touches": {
+      "biology": 100,
+      "check": 4,
+      "condition": 18,
+      "form": 1,
+      "growth": 4,
+      "harvest": 95,
+      "heal": 3,
+      "hit": 14,
+      "injury": 1,
+      "knowledge": 1,
+      "life": 4,
+      "move": 42,
+      "nonliving": 28,
+      "rest": 1,
+      "sense": 10,
+      "shield": 1,
+      "targets": 10,
+      "thermal": 2,
+      "travel": 3,
+      "trigger": 10,
+      "visual": 10,
+      "ward": 36,
+      "weapon": 2,
+      "zone": 1
+    }
+  },
+  "enchantment": {
+    "best": [
+      {
+        "rows": 15,
+        "sets": [
+          [
+            "binding",
+            "check"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 24,
+        "sets": [
+          [
+            "binding",
+            "check",
+            "sense"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 100,
+    "touches": {
+      "anchor": 1,
+      "armor": 1,
+      "binding": 100,
+      "biology": 3,
+      "boundary": 1,
+      "breath": 1,
+      "charge": 37,
+      "check": 17,
+      "clean": 2,
+      "condition": 2,
+      "container": 3,
+      "growth": 4,
+      "heal": 2,
+      "hit": 6,
+      "injury": 1,
+      "life": 2,
+      "matter": 4,
+      "move": 4,
+      "object": 3,
+      "opposition": 1,
+      "payment": 2,
+      "preserve": 4,
+      "reaction": 5,
+      "reservoir": 2,
+      "rest": 1,
+      "sense": 10,
+      "signal": 2,
+      "structure": 3,
+      "targets": 1,
+      "thermal": 9,
+      "travel": 1,
+      "trigger": 7,
+      "visual": 11,
+      "ward": 4,
+      "weapon": 4,
+      "weather": 3,
+      "work": 3,
+      "zone": 3
+    }
+  },
+  "equipment-materials": {
+    "best": [
+      {
+        "rows": 128,
+        "sets": [
+          [
+            "lot"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 208,
+        "sets": [
+          [
+            "lot",
+            "substitution"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 243,
+        "sets": [
+          [
+            "lot",
+            "substitution",
+            "weapon"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 330,
+    "touches": {
+      "armor": 22,
+      "container": 18,
+      "focus-check": 30,
+      "lot": 150,
+      "reload": 3,
+      "ritual": 3,
+      "sense": 5,
+      "shield": 8,
+      "substitution": 80,
+      "throw": 6,
+      "weapon": 44
+    }
+  },
+  "perk": {
+    "best": [
+      {
+        "rows": 29,
+        "sets": [
+          [
+            "check"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 38,
+        "sets": [
+          [
+            "check",
+            "progress"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 45,
+        "sets": [
+          [
+            "check",
+            "derived",
+            "progress"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 150,
+    "touches": {
+      "armor": 2,
+      "binding": 1,
+      "check": 96,
+      "clock": 6,
+      "condition": 2,
+      "cost": 20,
+      "cover": 2,
+      "derived": 30,
+      "equipment": 7,
+      "focus": 2,
+      "hit": 1,
+      "injury": 4,
+      "life": 2,
+      "modify": 4,
+      "move": 27,
+      "object": 1,
+      "overcast": 3,
+      "progress": 21,
+      "reaction": 14,
+      "research": 7,
+      "reservoir": 1,
+      "resource": 12,
+      "rest": 3,
+      "ritual": 2,
+      "sense": 1,
+      "shield": 3,
+      "social": 2,
+      "targets": 8,
+      "travel": 4,
+      "trigger": 35,
+      "visual": 1,
+      "vitality": 2,
+      "ward": 4,
+      "weapon": 20,
+      "work": 6
+    }
+  },
+  "recipe": {
+    "best": [
+      {
+        "rows": 149,
+        "sets": [
+          [
+            "facility"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 149,
+        "sets": [
+          [
+            "facility",
+            "trade"
+          ],
+          [
+            "facility",
+            "work-order"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 150,
+        "sets": [
+          [
+            "facility",
+            "trade",
+            "work-order"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 150,
+    "touches": {
+      "facility": 149,
+      "trade": 1,
+      "work-order": 1
+    }
+  },
+  "spell": {
+    "best": [
+      {
+        "rows": 15,
+        "sets": [
+          [
+            "sense"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 24,
+        "sets": [
+          [
+            "sense",
+            "visual"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 37,
+        "sets": [
+          [
+            "minor",
+            "object",
+            "visual"
+          ],
+          [
+            "minor",
+            "sense",
+            "visual"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 279,
+    "touches": {
+      "anchor": 3,
+      "biology": 14,
+      "boundary": 8,
+      "breath": 3,
+      "check": 18,
+      "clean": 6,
+      "condition": 7,
+      "consent": 1,
+      "container": 2,
+      "curse": 2,
+      "form": 2,
+      "growth": 19,
+      "heal": 5,
+      "hit": 28,
+      "injury": 5,
+      "knowledge": 3,
+      "language": 1,
+      "life": 2,
+      "lock": 2,
+      "matter": 17,
+      "mend": 1,
+      "minor": 40,
+      "move": 33,
+      "object": 103,
+      "opposition": 9,
+      "prepay": 2,
+      "preserve": 4,
+      "reaction": 2,
+      "recurrence": 8,
+      "reservoir": 1,
+      "rest": 5,
+      "ritual": 72,
+      "sense": 23,
+      "signal": 13,
+      "split": 1,
+      "structure": 27,
+      "summon": 2,
+      "targets": 34,
+      "thermal": 39,
+      "trigger": 5,
+      "visual": 52,
+      "ward": 2,
+      "weapon": 1,
+      "weather": 6,
+      "work": 8,
+      "zone": 23
+    }
+  },
+  "spell-new": {
+    "best": [
+      {
+        "rows": 15,
+        "sets": [
+          [
+            "sense"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 24,
+        "sets": [
+          [
+            "sense",
+            "visual"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 37,
+        "sets": [
+          [
+            "minor",
+            "object",
+            "visual"
+          ],
+          [
+            "minor",
+            "sense",
+            "visual"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 253,
+    "touches": {
+      "anchor": 3,
+      "biology": 14,
+      "boundary": 8,
+      "breath": 3,
+      "check": 18,
+      "clean": 6,
+      "condition": 4,
+      "consent": 1,
+      "container": 2,
+      "curse": 2,
+      "form": 2,
+      "growth": 19,
+      "heal": 5,
+      "hit": 12,
+      "injury": 4,
+      "knowledge": 3,
+      "language": 1,
+      "life": 2,
+      "lock": 2,
+      "matter": 17,
+      "mend": 1,
+      "minor": 40,
+      "move": 30,
+      "object": 80,
+      "opposition": 9,
+      "prepay": 2,
+      "preserve": 4,
+      "reaction": 2,
+      "recurrence": 8,
+      "rest": 5,
+      "ritual": 72,
+      "sense": 23,
+      "signal": 13,
+      "split": 1,
+      "structure": 21,
+      "summon": 2,
+      "targets": 21,
+      "thermal": 34,
+      "trigger": 5,
+      "visual": 52,
+      "ward": 2,
+      "weapon": 1,
+      "weather": 6,
+      "work": 8,
+      "zone": 23
+    }
+  },
+  "spell-partial": {
+    "best": [
+      {
+        "rows": 2,
+        "sets": [
+          [
+            "targets"
+          ]
+        ],
+        "size": 1
+      },
+      {
+        "rows": 8,
+        "sets": [
+          [
+            "hit",
+            "object"
+          ]
+        ],
+        "size": 2
+      },
+      {
+        "rows": 10,
+        "sets": [
+          [
+            "hit",
+            "object",
+            "targets"
+          ]
+        ],
+        "size": 3
+      }
+    ],
+    "rows": 26,
+    "touches": {
+      "condition": 3,
+      "hit": 16,
+      "injury": 1,
+      "move": 3,
+      "object": 23,
+      "reservoir": 1,
+      "structure": 6,
+      "targets": 13,
+      "thermal": 5
+    }
+  }
+}

@@ -5,7 +5,7 @@
     "severity": "incorrect rule",
     "build": "6.0-master-M8.0",
     "commit": "c2a0e144d610adba50599483b5315f3957565fc4",
-    "rule": "M6-03 effective presence, engine/atlas.py check_action, M8 status §4f, radiance.dawn_chorus v1",
+    "rule": "M6-03 effective presence, engine/atlas.py check_action, M8 status \u00a74f, radiance.dawn_chorus v1",
     "reproduce": "python -B qa/m9/run.py --engine ../cal-8 --commit c2a0e144d610adba50599483b5315f3957565fc4 --scenarios spatial --out ../remote",
     "expected": "Reject cross-place recipient before dice, MP or state changes",
     "observed": "A to B travel 100 m. Claimed 1 m. Mend refuses different locations. Dawn Chorus accepts. MP 12 to 2, HP 16 to 21 at revision 9.",
@@ -13,13 +13,13 @@
     "evidence": "remote-c2a0e14/spatial-0/events.jsonl",
     "digests": "remote-c2a0e14/summary.json",
     "proposal": "Validate caster and every recipient with atlas.together before any payment or rolls. Check mixed valid/invalid groups and split journeys atomically.",
-    "status": "open",
+    "status": "closed",
     "retest": "Still fails on d5fab40. See presence-a1/spatial-0/events.jsonl",
     "latest": {
-      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
-      "result": "reproduced",
-      "digests": "retest-95d5fdf/summary.json",
-      "log": "retest-95d5fdf/spatial-0/events.jsonl"
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "fixed",
+      "digests": "retest-78a2def/summary.json",
+      "log": "retest-78a2def/spatial-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -32,6 +32,18 @@
       "result": "reproduced",
       "digests": "check-o1/summary.json",
       "log": "check-o1/spatial-0/events.jsonl"
+    },
+    "at_95d5fdf": {
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
+      "result": "reproduced",
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/spatial-0/events.jsonl"
+    },
+    "correction": {
+      "commit": "b260688c285cbc69eed938a43b1f01d6939977b0",
+      "result": "fixed",
+      "digests": "retest-b260688/summary.json",
+      "log": "retest-b260688/spatial-0/events.jsonl"
     }
   },
   {
@@ -48,12 +60,12 @@
     "proposal": "Validate all exposed actors using atlas.together before consuming action or payment, then apply range and cover rules.",
     "evidence": "presence-a1/area-0/events.jsonl",
     "digests": "presence-a1/summary.json",
-    "status": "open",
+    "status": "closed",
     "latest": {
-      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
-      "result": "reproduced",
-      "digests": "retest-95d5fdf/summary.json",
-      "log": "retest-95d5fdf/area-0/events.jsonl"
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "fixed",
+      "digests": "retest-78a2def/summary.json",
+      "log": "retest-78a2def/area-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -66,6 +78,18 @@
       "result": "reproduced",
       "digests": "check-o1/summary.json",
       "log": "check-o1/area-0/events.jsonl"
+    },
+    "at_95d5fdf": {
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
+      "result": "reproduced",
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/area-0/events.jsonl"
+    },
+    "correction": {
+      "commit": "b260688c285cbc69eed938a43b1f01d6939977b0",
+      "result": "fixed",
+      "digests": "retest-b260688/summary.json",
+      "log": "retest-b260688/area-0/events.jsonl"
     }
   },
   {
@@ -81,15 +105,15 @@
     "observed": "Untrained Bladed Weapons rolls 8 vs 10 and misses. Same face with Archery 3, AGI and caller-supplied 100 m effective range hits for 4 damage at 100 m.",
     "scope": "An authored bladed melee weapon has no ranged profile. Caller-selected skill determines ranged status. Inspect related ammunition, damage bonus, reaction eligibility and thrown modes.",
     "proposal": "Resolve allowed skill, hand use and delivery from held lot and approved profile. Reject conflicting request terms. Exercise positive bow, thrown, finesse and unarmed controls.",
-    "status": "open",
+    "status": "closed",
     "evidence": "weapon-a1/weapon-0/events.jsonl",
     "baseline": "weapon-m72/summary.json",
     "digests": "weapon-a1/summary.json",
     "latest": {
-      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
-      "result": "reproduced",
-      "digests": "retest-95d5fdf/summary.json",
-      "log": "retest-95d5fdf/weapon-0/events.jsonl"
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "fixed",
+      "digests": "retest-78a2def/summary.json",
+      "log": "retest-78a2def/weapon-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -102,6 +126,18 @@
       "result": "reproduced",
       "digests": "check-o1/summary.json",
       "log": "check-o1/weapon-0/events.jsonl"
+    },
+    "at_95d5fdf": {
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
+      "result": "reproduced",
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/weapon-0/events.jsonl"
+    },
+    "correction": {
+      "commit": "b260688c285cbc69eed938a43b1f01d6939977b0",
+      "result": "fixed",
+      "digests": "retest-b260688/summary.json",
+      "log": "retest-b260688/weapon-0/events.jsonl"
     }
   },
   {
@@ -110,20 +146,20 @@
     "severity": "incorrect rule",
     "build": "M8 R1",
     "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
-    "rule": "arcane.arcane_snare v1, R-M8-05, review/m8/STATUS.md §4i and encounter.py movement restriction",
+    "rule": "arcane.arcane_snare v1, R-M8-05, review/m8/STATUS.md \u00a74i and encounter.py movement restriction",
     "reproduce": "python -B qa/m9/run.py --engine ../cal-r1 --commit 105853c89680fa6cbd6adb299eaec8b4a492af10 --scenarios restraint --out ../walk",
     "expected": "An active restraint bars voluntary walking until escape, destruction or expiry",
     "observed": "Background walk commits at revision 12. At second 59 the target has accrued 59/288 travel seconds while still restrained. The condition expires at 60.",
     "scope": "Outside battle via native adjudicated travel. Movement in battle is guarded. No exception for forced transport is tested.",
     "proposal": "Share a voluntary-movement precondition across combat, atlas travel and resumption. Keep escape, transit as a passenger, and forced movement distinct. Check both foreground and background walks after expiry.",
-    "status": "open",
+    "status": "closed",
     "evidence": "check-r1/restraint-0/events.jsonl",
     "digests": "check-r1/summary.json",
     "latest": {
-      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
-      "result": "reproduced",
-      "digests": "retest-95d5fdf/summary.json",
-      "log": "retest-95d5fdf/restraint-0/events.jsonl"
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "fixed",
+      "digests": "retest-78a2def/summary.json",
+      "log": "retest-78a2def/restraint-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -136,6 +172,18 @@
       "result": "reproduced",
       "digests": "check-o1/summary.json",
       "log": "check-o1/restraint-0/events.jsonl"
+    },
+    "at_95d5fdf": {
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
+      "result": "reproduced",
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/restraint-0/events.jsonl"
+    },
+    "correction": {
+      "commit": "b260688c285cbc69eed938a43b1f01d6939977b0",
+      "result": "fixed",
+      "digests": "retest-b260688/summary.json",
+      "log": "retest-b260688/restraint-0/events.jsonl"
     }
   },
   {
@@ -145,21 +193,21 @@
     "build": "M7.2 and M8 A1",
     "commit": "ee255f4f1225bdea94d02277a9d158aa5d25fe72",
     "retest": "d5fab402aeaeb14559d5306962e00cede91ac4ae",
-    "rule": "dm/PROTOCOL.md §2 turn refusals and unique XP source",
+    "rule": "dm/PROTOCOL.md \u00a72 turn refusals and unique XP source",
     "reproduce": "python -B qa/m9/run.py --engine ../cal-a1 --commit d5fab402aeaeb14559d5306962e00cede91ac4ae --scenarios transfer --out ../transfer",
     "expected": "New turn with fresh guard repeating award_xp(hero,2,reward) returns committed=false and rejected=invalid",
     "observed": "CLI exit 1, raw UNIQUE constraint failed for character_award. Semantic state unchanged.",
     "scope": "Duplicate source with a different turn ID. Exact retries still work. No XP duplication.",
     "proposal": "Check prior grant in transaction and use the normal validation path. Retain database uniqueness and avoid hiding unrelated database errors.",
-    "status": "open",
+    "status": "closed",
     "evidence": "transfer-a1/transfer-0/events.jsonl",
     "digests": "transfer-a1/summary.json",
     "baseline": "transfer72/summary.json",
     "latest": {
-      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
-      "result": "reproduced",
-      "digests": "retest-95d5fdf/summary.json",
-      "log": "retest-95d5fdf/transfer-0/events.jsonl"
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "fixed",
+      "digests": "retest-78a2def/summary.json",
+      "log": "retest-78a2def/transfer-0/events.jsonl"
     },
     "r1": {
       "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
@@ -172,6 +220,60 @@
       "result": "reproduced",
       "digests": "check-o1/summary.json",
       "log": "check-o1/transfer-0/events.jsonl"
+    },
+    "at_95d5fdf": {
+      "commit": "95d5fdfe70388640a3ffbe1e920bc7a51ab7cde4",
+      "result": "reproduced",
+      "digests": "retest-95d5fdf/summary.json",
+      "log": "retest-95d5fdf/transfer-0/events.jsonl"
+    },
+    "correction": {
+      "commit": "b260688c285cbc69eed938a43b1f01d6939977b0",
+      "result": "fixed",
+      "digests": "retest-b260688/summary.json",
+      "log": "retest-b260688/transfer-0/events.jsonl"
+    }
+  },
+  {
+    "id": "QA-006",
+    "priority": 1,
+    "severity": "incorrect rule",
+    "build": "M8 P3",
+    "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+    "rule": "Master VI, thrown melee damage, and VIII, weapon.dagger",
+    "reproduce": "python -B qa/m9/run.py --engine ../m8 --commit 78a2def791242c596a043c34a1cab15905564bdc --scenarios acceptance --out ../replay",
+    "expected": "Guarded thrown dagger with AGI +2 deals 5 on a damage die of 3, matching the melee control.",
+    "observed": "The melee hit deals 5. The thrown hit deals 3 on P1, P2 and P3.",
+    "proposal": "Separate thrown hit selection from damage calculation. Route thrown melee damage through the applicable melee profile and preserve ammunition weapon behavior.",
+    "status": "open",
+    "evidence": "support-78a2def/acceptance-0/events.jsonl",
+    "digests": "support-78a2def/summary.json",
+    "latest": {
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "reproduced",
+      "digests": "support-78a2def/summary.json",
+      "log": "support-78a2def/acceptance-0/events.jsonl"
+    }
+  },
+  {
+    "id": "QA-007",
+    "priority": 1,
+    "severity": "incorrect rule",
+    "build": "M8 P3",
+    "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+    "rule": "Authored physical wards and ordinary stride consumables, strongest active effect within family",
+    "reproduce": "python -B qa/m9/run.py --engine ../m8 --commit 78a2def791242c596a043c34a1cab15905564bdc --scenarios acceptance --out ../replay",
+    "expected": "After a weaker dose, preserve the stronger active benefit until its authored expiry.",
+    "observed": "Stone Guard then Stone Skin reduces DR 2 to 1. Storm Dash then Windstride reduces speed bonus 5 to 2. Both stronger effects were still within duration.",
+    "proposal": "Keep independent source expiries; project the greatest eligible benefit for the channel on use and expiry. Exercise both application orders, identical potency, restore and retry.",
+    "status": "open",
+    "evidence": "support-78a2def/acceptance-0/events.jsonl",
+    "digests": "support-78a2def/summary.json",
+    "latest": {
+      "commit": "78a2def791242c596a043c34a1cab15905564bdc",
+      "result": "reproduced",
+      "digests": "support-78a2def/summary.json",
+      "log": "support-78a2def/acceptance-0/events.jsonl"
     }
   }
 ]
