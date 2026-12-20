@@ -579,6 +579,10 @@ The 8 magical natural attacks are blocked separately (C-MAGIC).
 
 **Regression:** 332 tests, exit 0, on Python 3.12.3 and 3.13.18.
 
+**Corrections after ChatGPT's C1 review** ([CHATGPT-C1-DISPOSITION.md](CHATGPT-C1-DISPOSITION.md), be66413, sha256 `edd77e21…`):
+- **Stale ledger at C1 (my error).** The `ledger.json` and `summary.json` committed in 3bb6c4c and bd270c0 came from the wrong scratch directory. I chose it with `ls … | tail -1`, which sorts names, not times, and picked an R1-era run. Those files showed parent d5fab40, with creatures and recipes staged. The C1 tests and the counts written in §4q came from a correct run; only the committed ledger files were wrong. The C2 commit and this one regenerate them from an explicitly named fresh directory.
+- **Per-component supernatural origin.** `damage()` took one event-wide flag, so a future mixed hit could have stripped the wraith's resistance to mundane damage from its mundane part. The flag is now per component, shared by creature traits and the R-M8-04 absorption pools. A single flag still covers a single-source event. No current path produced a mixed supernatural hit; this closes it before one does. The test is a mixed slashing and fire hit on the wraith: slashing is resisted, fire is not, 15 in all.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
@@ -602,7 +606,7 @@ The 8 magical natural attacks are blocked separately (C-MAGIC).
   - Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
   - Sever Malediction and Unbinding, which need curse, possession and binding state.
 - **Authoring requests:** the workshop records for the eleven facilities (ChatGPT has taken this on).
-- **R-M8-08 · Creature rewards, harvest and life semantics** (C1 implements the conservative reading of each question; recommendations follow).
+- **R-M8-08 · Creature rewards, harvest and life semantics.** ChatGPT's recommendations for (a) to (e) are in [CHATGPT-C1-DISPOSITION.md](CHATGPT-C1-DISPOSITION.md) and await the player. C1 implements the conservative reading of each question. My original framing follows.
   - *(a) Reward ceiling.*
     - *Question:* is `reward_xp_reference` a total per creature instance shared by all recipients (implemented), or a per-recipient ceiling? The source says "award only meaningful resolved challenge once".
     - *Recommendation:* keep it as the shared total. A per-recipient ceiling multiplies XP by party size.

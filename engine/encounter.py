@@ -203,14 +203,18 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     if not isinstance(raw,list):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
         raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
+    # Supernatural origin is per component (R-M8-04): a mixed hit's mundane part keeps every protection against
+    # mundane harm. A single flag applies to every component of a single-source event.
+    flags=list(supernatural) if isinstance(supernatural,(list,tuple)) else [bool(supernatural)]*len(raw)
+    require(len(flags)==len(raw) and all(type(f) is bool for f in flags),"one supernatural flag per component")
     if "creature" in actor:  # M8E: natural DR and authored type traits, for every source of harm
         from .creatures import protect
-        raw,terms=protect(db,actor,raw,terms,supernatural)
+        raw,terms=protect(db,actor,raw,terms,flags)
     shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     # P3: an active resistance effect adds D08's "resistant" trait to that damage type (once: traits do not stack).
     raw=[dict(r,traits=r["traits"]+["resistant"]) if "resistant" not in r["traits"] and protection(db,ident,"resist:"+r["type"]) else r for r in raw]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
-    amount=int(sum(absorb(db,ident,parts,raw,pools,[supernatural]*len(raw))))
+    amount=int(sum(absorb(db,ident,parts,raw,pools,flags)))
     if not amount: return 0
     info=c.derived(db,actor)
     interrupt_work(db, ident, actor)

@@ -149,6 +149,11 @@ class Creatures(sp.M3):
         raw = [dict(type="piercing", raw=10, armor=True, traits=[])]
         self.assertEqual(e.damage(self.db, "wr", wraith, raw, "piercing", harm, rolls), 5)
         self.assertEqual(e.damage(self.db, "wr", wraith, raw, "piercing", harm, rolls, supernatural=True), 10)
+        # A mixed hit: the supernatural flag is per component, so the mundane slashing part stays resisted.
+        mixed = [dict(type="slashing", raw=10, armor=True, traits=[]), dict(type="fire", raw=10, armor=False, traits=[])]
+        self.assertEqual(e.damage(self.db, "wr", c.load(self.db, "wr"), mixed, "slashing", harm, rolls, supernatural=[False, True]), 15)
+        with self.assertRaisesRegex(ValueError, "one supernatural flag per component"):
+            e.damage(self.db, "wr", c.load(self.db, "wr"), mixed, "slashing", harm, rolls, supernatural=[True])
         self.spawn("gs", "creature.glass_serpent")           # DR 2, +2 against slashing only, vulnerable blunt
         serpent = c.load(self.db, "gs")
         self.assertEqual(e.damage(self.db, "gs", serpent, [dict(type="slashing", raw=10, armor=True, traits=[])],

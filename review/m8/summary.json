@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "bd270c0b062a81b1884615d36038965254565b46",
+ "parent_commit": "ca396d9a8143a8d0426de14183052190cc644183",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -22,8 +22,8 @@
   "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
   "engine/characters.py": "d7dcb337acbeb042f976e318f18bb85c7ee1217bbee1f15ef9eeb53496fcfa53",
   "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
-  "engine/creatures.py": "f6f5adb4666910fefe943d6915249dbadcc25b7ecf845d210f7d1c04d1b6244a",
-  "engine/encounter.py": "fef9f40908e90f778bd6e21f767add62790d94e3ed9f33cd39456e8bf45b0d2e",
+  "engine/creatures.py": "f627bcb4ae3b31ed54e94ef864f00263680fdba358805c8207de4dc1cbc4cf84",
+  "engine/encounter.py": "70c525044c6a9915d82a70132fde152876579190beba0862905ebf88eaae0ec9",
   "engine/equipment.py": "c2164e6536da2c807d2d474396e42c141f89e8c3e403088f814410cb02e0c698",
   "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
   "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
@@ -55,7 +55,7 @@
   "tests/test_m6.py": "639de4c2247d899a0bb13515689b7dae3b36d222e07cc2062368c80eed7e037e",
   "tests/test_m61.py": "7da0fde087614ca0c715c1eefb48709b592c858bc9eeab8ebbf7635ac88e677d",
   "tests/test_m7.py": "b5f39b20e5a0645569631cea6696e760e656b40f478c7ecb4c5f0bab889fad31",
-  "tests/test_m8_creatures.py": "7603abd50ac0a584d8697bb034ed02c63624490f58d265dce2a3cf4ff63791ee",
+  "tests/test_m8_creatures.py": "b7648c1a7e9d2377c7b91c72ea7a3628e8dc735588b9737bb43abafd3fa09276",
   "tests/test_m8_equipment.py": "1d4e4e12f3344a3d46aa572f2a03d76e0ac09ccbdee990b0595a7fb03215db6d",
   "tests/test_m8_portable.py": "c4fb36d0ba4a2909aa996735d99230070d6fe31dc55eab2a33c6495ef75f95dd",
   "tests/test_m8_production.py": "8b9de03a00731d765b7cd00a3b066461bd343255e6f4dc0d78da6d1c3e6b1fc4",

@@ -347,7 +347,7 @@ def natural_attack(db, actor, skill, stat):
             "properties": [], "damage_type": attack["type"], "reach_m": integer(attack["reach_or_range_m"], 1)}
 
 
-def protect(db, actor, raw, terms_, supernatural):
+def protect(db, actor, raw, terms_, flags):
     """Natural DR and authored type traits for a creature target; applied in encounter.damage for every source."""
     prog = terms(db, actor)
     if not prog:
@@ -355,7 +355,7 @@ def protect(db, actor, raw, terms_, supernatural):
     if terms_["wound"] == "hemorrhage":
         require(not prog["no_bleeding"], "no biological bleeding")
     out = []
-    for r in raw:
+    for r, supernatural in zip(raw, flags):
         traits = list(r["traits"])
         trait = prog["traits"].get(r["type"])
         if trait and trait not in traits:
