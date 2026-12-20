@@ -1,0 +1,21 @@
+{
+  "exact_retry": true,
+  "old_reader": {
+    "archive": "incompatible version",
+    "reader": "M8.1 perk-tranche kit reader (994719b)",
+    "schema9_file": "incompatible foundation database"
+  },
+  "python": "3.13.18",
+  "runtime": {
+    "members": 45,
+    "sha256": "26a3cca4e899ae60db534c54386dda5904f586e9b12adb0d2ecd0791384306e3",
+    "version": 1
+  },
+  "second_wind": {
+    "perk": "perk.vit.second_wind",
+    "recovered_sp": 4,
+    "scope": "encounter",
+    "sp": 12
+  },
+  "sha256": "56c18e37103d6f305aad556cbd82d7d6260952fa17cdc649d6a93b07c8e5028b"
+}

@@ -1,0 +1,35 @@
+{
+  "build": "6.0-master-M8.2",
+  "fingerprint": {
+    "members": 45,
+    "sha256": "26a3cca4e899ae60db534c54386dda5904f586e9b12adb0d2ecd0791384306e3",
+    "version": 1
+  },
+  "kit": {
+    "archive": "Caldris-M82-Limited-Use.zip",
+    "base_kit_sha256": "28d1ae7a5ede69326b7244f858b1d5236457f3b72471c037ca53addf0457e9db",
+    "sha256": "56c18e37103d6f305aad556cbd82d7d6260952fa17cdc649d6a93b07c8e5028b"
+  },
+  "new_layout_members": [
+    "engine/limited.py",
+    "engine/m82-schema.sql"
+  ],
+  "parent_fingerprint": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62",
+  "parent_production_head": "786b15d",
+  "parent_runtime": "994719b",
+  "pythons": {
+    "3.12.3": {
+      "result": "OK",
+      "tests": 477,
+      "warnings": 0
+    },
+    "3.13.18": {
+      "ResourceWarning_lines": 52,
+      "note": "unclosed test-harness sqlite connections at GC; M8.1 baseline full run had 44",
+      "result": "OK",
+      "tests": 477
+    }
+  },
+  "runtime_commit": "61786cfa73cf1b60d07cbdc26900645f0995a245",
+  "schema": 9
+}
