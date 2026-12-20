@@ -1,0 +1,37 @@
+test_all_authored_rows_and_independent_techniques (test_m8_enchantments.Enchantments.test_all_authored_rows_and_independent_techniques) ... ok
+test_components_do_not_roll_on_miss_or_double_on_critical (test_m8_enchantments.Enchantments.test_components_do_not_roll_on_miss_or_double_on_critical) ... ok
+test_consecrated_edge_is_one_flat_radiant_component_for_undead (test_m8_enchantments.Enchantments.test_consecrated_edge_is_one_flat_radiant_component_for_undead) ... ok
+test_huntsman_edge_uses_pinned_target_and_actual_weapon_lot (test_m8_enchantments.Enchantments.test_huntsman_edge_uses_pinned_target_and_actual_weapon_lot) ... ok
+test_keen_edge_and_penetration_obey_actual_vessel_and_capacity (test_m8_enchantments.Enchantments.test_keen_edge_and_penetration_obey_actual_vessel_and_capacity) ... ok
+test_passive_armor_load_dr_and_resistance_keep_separate_scopes (test_m8_enchantments.Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes) ... ok
+test_radiant_ward_absorbs_only_the_supernatural_weapon_component (test_m8_enchantments.Enchantments.test_radiant_ward_absorbs_only_the_supernatural_weapon_component) ... ok
+test_synthetic_technique_uses_native_binding_and_exact_bill (test_m8_enchantments.Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill) ... ok
+test_typed_components_preserve_mundane_protection (test_m8_enchantments.Enchantments.test_typed_components_preserve_mundane_protection) ... ok
+test_fleetfoot_raises_the_base_battle_allowance (test_m8_perks.Automatic.test_fleetfoot_raises_the_base_battle_allowance) ... ok
+test_injury_and_concentration_bonuses_apply_to_the_shared_rolls (test_m8_perks.Automatic.test_injury_and_concentration_bonuses_apply_to_the_shared_rolls) ... ok
+test_mana_recovery_and_font_add_to_hourly_regeneration (test_m8_perks.Automatic.test_mana_recovery_and_font_add_to_hourly_regeneration) ... ok
+test_rest_recovery_rounds_each_perk_and_mana_regeneration (test_m8_perks.Automatic.test_rest_recovery_rounds_each_perk_and_mana_regeneration) ... ok
+test_triple_focus_slots_and_steady_mind_on_each_d05_roll (test_m8_perks.Automatic.test_triple_focus_slots_and_steady_mind_on_each_d05_roll) ... ok
+test_a_changed_catalogue_row_fails_closed (test_m8_perks.Coverage.test_a_changed_catalogue_row_fails_closed) ... ok
+test_every_catalogue_row_is_pinned_mapped_and_classified (test_m8_perks.Coverage.test_every_catalogue_row_is_pinned_mapped_and_classified) ... ok
+test_complete_entries_behind_a_pending_prerequisite_stay_locked (test_m8_perks.Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked) ... ok
+test_every_purchasable_entry_and_its_facets (test_m8_perks.Entries.test_every_purchasable_entry_and_its_facets) ... ok
+test_capacity_carry_mana_and_concentration_slots (test_m8_perks.Purchase.test_capacity_carry_mana_and_concentration_slots) ... ok
+test_points_duplicates_retry_and_resource_maxima (test_m8_perks.Purchase.test_points_duplicates_retry_and_resource_maxima) ... ok
+test_purchase_checks_every_authored_requirement_before_any_change (test_m8_perks.Purchase.test_purchase_checks_every_authored_requirement_before_any_change) ... ok
+test_creation_and_restore_keep_the_same_perks_and_maxima (test_m8_perks.Respec.test_creation_and_restore_keep_the_same_perks_and_maxima) ... ok
+test_dependency_cascade_refund_and_tree_projection (test_m8_perks.Respec.test_dependency_cascade_refund_and_tree_projection) ... ok
+test_claimed_scope_is_verified_and_dm_only (test_m8_perks.Scopes.test_claimed_scope_is_verified_and_dm_only) ... ok
+test_highest_applies_between_excluding_perks_and_advantage_grants (test_m8_perks.Scopes.test_highest_applies_between_excluding_perks_and_advantage_grants) ... ok
+test_resistance_scopes_respect_attribute_and_stacking_rules (test_m8_perks.Scopes.test_resistance_scopes_respect_attribute_and_stacking_rules) ... ok
+test_built_in_shield_blocks_toward_the_declared_direction (test_m8_creatures.PreRoll.test_built_in_shield_blocks_toward_the_declared_direction) ... ok
+test_defensive_actions (test_m8_creatures.PreRoll.test_defensive_actions) ... ok
+test_ineligible_injury_is_refused_before_rng_on_every_damage_path (test_m8_creatures.PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path) ... ok
+test_lawful_injury_classes_still_resolve_on_hit_and_miss (test_m8_creatures.PreRoll.test_lawful_injury_classes_still_resolve_on_hit_and_miss) ... ok
+test_troll_recovers_unless_burned (test_m8_creatures.PreRoll.test_troll_recovers_unless_burned) ... ok
+test_repeated_mode_switches_conserve_the_exact_round_share (test_m8_creatures.Creatures.test_repeated_mode_switches_conserve_the_exact_round_share) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 25.889s
+
+OK

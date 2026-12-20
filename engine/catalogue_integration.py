@@ -192,7 +192,7 @@ def validate_source(db,r):
 
 def binding_review(db,actor_id,lot_id,binding_ref):
     """DM review of an actual vessel; generic form and physical capacity are independent checks."""
-    from . import characters as c,equipment as eq
+    from . import bindings, characters as c, equipment as eq
     actor=c.load(db,actor_id)
     lot=eq.lot(actor,lot_id)
     vessel=lookup(db,**lot["entry"])
@@ -206,6 +206,12 @@ def binding_review(db,actor_id,lot_id,binding_ref):
         form="matching class" if vessel["kind"]==category else "incompatible class"
     elif category=="container" and data.get("container"): form="matching class"
     elif category=="fixture" and eq.outer_location(actor,lot) in eq.ON_BODY: form="incompatible portable vessel"
+    effect = bindings.catalogue_effect(binding_ref, definition["data"])
+    if effect and form == "matching class":
+        try:
+            bindings.require_vessel(db, lot, dict(binding=effect))
+        except ValueError as exc:
+            form = str(exc)
     maximum=eq.item_info(db,lot)["capacity"]
     used=sum(c.record(db,x,{"enchantment"})["item_capacity"] for x in lot.get("enchants",[]))
     duplicate=any(x["id"]==binding_ref["id"] for x in lot.get("enchants",[]))
@@ -214,7 +220,8 @@ def binding_review(db,actor_id,lot_id,binding_ref):
                 within_item_capacity=used+src["item_capacity_cost"]<=maximum,duplicate_on_vessel=duplicate,
                 potential_personal_load=src["personal_arcane_load"]["load"],activation_mode=src["mode"],
                 energy_type=src["energy"]["type"],unkindled_use=src["unkindled_use"],known_technique=technique in actor.get("recipes",[]),
-                meets_natural_int=actor["stats"]["INT"]>=src["min_natural_int"],gameplay_enabled=False)
+                meets_natural_int=actor["stats"]["INT"]>=src["min_natural_int"],
+                reviewed_effect=effect is not None, gameplay_enabled=False)
 
 def population_record(src):
     from .kernel import ROOT

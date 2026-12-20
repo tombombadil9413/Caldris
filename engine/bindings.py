@@ -1,6 +1,94 @@
 """Executable binding energy and reviewed, vessel-specific experimental procedures."""
+from hashlib import sha256
+
 from . import characters as c, equipment as eq, encounter, kernel
 from .resolution import boolean, fields, identifier, integer, label, require
+
+
+# Exact canonical authored rows and reviewed equipment effects.
+CATALOGUE_BINDINGS = {
+    "enchant.consecrated_edge": ("f71d95b7b8c95227003c0a876aaae6ce90a4b50a5b9c895525333379982187cd",
+                                 {"group": "weapon-undead-radiant", "target": "undead",
+                                  "component": "radiant", "component_flat": 2}),
+    "enchant.huntsman_s_point": ("84a76786fe4539a683d38ac5add6322dff86b8515afd26b0e3988835f0a4e681",
+                                 {"group": "weapon-natural-beast-damage", "target": "natural_beast",
+                                  "damage_flat": 1}),
+    "enchant.keen_edge": ("ceb1ed8d10c0fab7d62833bb99f5741a563a5ff623c8eb919382debd8120cdba",
+                          {"group": "edged-weapon-damage", "damage_flat": 1,
+                           "damage_types": ("piercing", "slashing")}),
+    "enchant.piercing_point": ("3ca9f5cf2fa5dc0d85b9b08bd42a270e6101d1103a3ce89c55bcf18979102792",
+                               {"group": "weapon-penetration", "penetration": 1}),
+    "enchant.ember_edge": ("78379d555970ba3a13664798630472267af219f9fe04e21711e5f646dda6aa0c",
+                           {"group": "weapon-fire-damage", "component": "fire", "dice": (1, 4)}),
+    "enchant.winter_edge": ("ecd37664a7c15f424d5db6a8eb3bb48a4f2193363c93dfabacc62a8ae325ef56",
+                            {"group": "weapon-cold-damage", "component": "cold", "dice": (1, 4)}),
+    "enchant.thunder_edge": ("2abf1663a3783ebfe8ab4d6ce6f001db7e76440f99ea6ef6e01dc9a586f88055",
+                             {"group": "weapon-lightning-damage", "component": "lightning", "dice": (1, 4)}),
+    "enchant.force_edge": ("73870ac1d24c73aa5956fc0b837867e107863ab495862c8583404a6d0b231f17",
+                           {"group": "weapon-force-damage", "component": "force", "dice": (1, 4)}),
+    "enchant.reinforced_harness": ("9c0f03bc8d221aa52d285ab0d7b4c8ff048c4efb276093c0e8323fdeaaa8f172",
+                                    {"scope": "wearer", "vessel": "armor", "group": "armor-dr", "armor_dr": 1}),
+    "enchant.glacial_plate": ("c621e179d716816a8e477d6746c47fd7452bf12d4addb7222eb42807b38bcff9",
+                              {"scope": "wearer", "vessel": "armor", "group": "resist-cold", "resistance": "cold"}),
+}
+
+
+def catalogue_effect(ref, data):
+    """Resolve only the published revision of an immutable source row."""
+    mapped = CATALOGUE_BINDINGS.get(ref["id"])
+    if mapped is None or ref["version"] != 1:
+        return None
+    pin, effect = mapped
+    source = data.get("catalogue_source")
+    if not isinstance(source, str) or sha256(source.encode()).hexdigest() != pin:
+        return None
+    return {"scope": "intrinsic", **effect}
+
+
+def definition(db, ref):
+    data = c.record(db, ref, {"enchantment"})
+    effect = catalogue_effect(ref, data) if "catalogue_source" in data else data.get("binding")
+    require(effect is not None, "missing executable binding")
+    return dict(data, binding=effect)
+
+
+def require_vessel(db, item, binding):
+    effect = binding["binding"]
+    if "vessel" in effect:
+        c.record(db, item["entry"], {effect["vessel"]})
+    if effect["scope"] == "intrinsic":
+        vessel = c.record(db, item["entry"], {"weapon"})
+        if "damage_types" in effect:
+            require(vessel["damage_type"] in effect["damage_types"]
+                    and vessel.get("profile", {}).get("skill") in ("bladed", "polearms"),
+                    "binding requires an edged weapon")
+
+
+# Hook (a), M8D shared contract v1. Initial integration is a worn work tunic only.
+# The catalogue entry stays staged until the shared event/cause consumer is installed.
+def item_scope(db, actor, lot_id, ref, purpose):
+    """Return one vetted item scope for the shared check resolver."""
+    fields(ref, ("id", "version"))
+    line = eq.lot(actor, identifier(lot_id))
+    require(ref in line.get("enchants", ()), "binding not on the claimed lot")
+    vessel = c.record(db, line["entry"], {"equipment"})
+    require(line["entry"] == {"id": "item.work_tunic", "version": 1}
+            and vessel.get("profile", {}).get("category") == "clothing"
+            and eq.where(line) == "torso" and line["count"] == 1, "incompatible worn vessel")
+    require(eq.active(line) and ref["id"] not in line.get("disabled", {}), "binding inactive or suppressed")
+    require(ref["id"] == "enchant.steady_heart" and type(ref["version"]) is int and ref["version"] == 1,
+            "unreviewed item scope revision")
+    data = c.record(db, ref, {"enchantment"})
+    raw = data.get("catalogue_source")
+    require(isinstance(raw, str) and sha256(raw.encode()).hexdigest()
+            == "c4c8c4b5f03be67bab91234ce59a929ef96881db817f57e5d8feeda3bed3e6b8",
+            "unreviewed item scope source")
+    require(data["wearer_load"] == data["item_capacity"] == 2 and data["power_source"] == "self_sustaining",
+            "item scope energy or capacity mismatch")
+    require(purpose == "resist_supernatural_fear", "no such item scope purpose")
+    return dict(purpose=purpose, skills=("any",), contexts=("resistance",), attributes=None,
+                grant="bonus", amount=2, against="fear", excludes=(), group=None,
+                cause="supernatural_fear", capability=("bonus", purpose, ("resistance",), "fear", "supernatural_fear"))
 
 
 def validate_energy(spec):
@@ -34,7 +122,7 @@ def validate_state(db, item):
     require(isinstance(state, dict), "invalid binding energy")
     expected = set()
     for ref in item.get("enchants", []):
-        spec = c.record(db, ref, {"enchantment"})["binding"].get("energy")
+        spec = definition(db, ref)["binding"].get("energy")
         if not spec:
             continue
         key = ref["id"]
@@ -52,7 +140,7 @@ def validate_state(db, item):
 
 
 def energy_at(db, item, ref):
-    data = c.record(db, ref, {"enchantment"})["binding"]["energy"]
+    data = definition(db, ref)["binding"]["energy"]
     state = dict(item["energy"][ref["id"]])
     now = kernel.state(db)["seconds"]
     if data["type"] == "charges" and item.get("condition", 1) > 0 and not state["active"]:
@@ -76,7 +164,7 @@ def activate(db, actor, item, ref, rolls):
     key = ref["id"]
     require(eq.active(item) and ref in item.get("enchants", []) and key in item.get("energy", {}),
             "no available activation")
-    binding = c.record(db, ref, {"enchantment"})["binding"]
+    binding = definition(db, ref)["binding"]
     require(not binding.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled effect")
     state = energy_at(db, item, ref)
     require(not state["active"], "already active")

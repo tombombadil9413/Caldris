@@ -1,0 +1,12 @@
+test_all_authored_rows_and_independent_techniques (test_m8_enchantments.Enchantments.test_all_authored_rows_and_independent_techniques) ... ok
+test_components_do_not_roll_on_miss_or_double_on_critical (test_m8_enchantments.Enchantments.test_components_do_not_roll_on_miss_or_double_on_critical) ... ok
+test_keen_edge_and_penetration_obey_actual_vessel_and_capacity (test_m8_enchantments.Enchantments.test_keen_edge_and_penetration_obey_actual_vessel_and_capacity) ... ok
+test_passive_armor_load_dr_and_resistance_keep_separate_scopes (test_m8_enchantments.Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes) ... ok
+test_radiant_ward_absorbs_only_the_supernatural_weapon_component (test_m8_enchantments.Enchantments.test_radiant_ward_absorbs_only_the_supernatural_weapon_component) ... ok
+test_synthetic_technique_uses_native_binding_and_exact_bill (test_m8_enchantments.Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill) ... ok
+test_typed_components_preserve_mundane_protection (test_m8_enchantments.Enchantments.test_typed_components_preserve_mundane_protection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.128s
+
+OK

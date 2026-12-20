@@ -267,8 +267,16 @@ def validate_production_refs(db,entry):
     if plan["type"]=="alchemy":
         for line in data["outputs"]: record(db,line["entry"],{"consumable"})
     if plan["type"]=="enchant":
-        binding=record(db,plan["binding"],{"enchantment"})
-        require("binding" in binding and binding["tier"]==plan["tier"],"invalid recipe binding")
+        from .bindings import definition
+        binding = definition(db, plan["binding"])
+        require(binding["tier"] == plan["tier"], "invalid recipe binding")
+        if "catalogue_source" in binding:
+            from .catalogue_integration import Decimal, json, material_lines
+            terms = json.loads(binding["catalogue_source"], parse_float=Decimal)["binding"]
+            require(data["inputs"] == material_lines(terms["materials_provisional"])
+                    and data["work_seconds"] == terms["base_work_hours"] * 3600
+                    and plan["base_dc"] == terms["completion_dc"] and plan["mp"] == terms["mana_cost_provisional"],
+                    "catalogue binding recipe must use the pinned bill and terms")
 
 def require_available_output(data):
     if "catalogue_source" in data and "uses" in data:

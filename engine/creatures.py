@@ -1053,6 +1053,25 @@ def ability(db, a, rolls):
     return result
 
 
+def upgrade_m80(db):
+    """Issue #17: M8.0 saves written before C3b (3a0e9bb) lack creature.spent and creature.burned. That runtime
+    could not record either, so for a creature with neither field the true state is spent=[] and burned=False, but
+    only outside an encounter: inside one, an ability used under the old runtime would be lost. Then fail closed.
+    Only absent fields are filled; a present field, of any value, is left for strict validation. Used only by the
+    M8.0 archive reader before validation; records of the current build are never upgraded."""
+    rows = [(r["id"], json.loads(r["document"])) for r in db.execute("SELECT id, document FROM actor")]
+    old = [(i, d) for i, d in rows if "creature" in d and not {"spent", "burned"} & d["creature"].keys()]
+    if not old:
+        return 0
+    require(not db.execute("SELECT active FROM encounter_guard").fetchone()[0]
+            and not db.execute("SELECT 1 FROM battle").fetchone(),
+            "early M8.0 creature records inside an encounter need adjudication")
+    for ident, doc in old:
+        doc["creature"].update(spent=[], burned=False)
+        db.execute("UPDATE actor SET document=? WHERE id=?", (k.encode(doc), ident))
+    return len(old)
+
+
 def dispatch(db, a, rolls):
     op = a["op"]
     if op == "spawn_creature":
