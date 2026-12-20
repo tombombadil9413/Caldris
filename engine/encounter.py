@@ -363,6 +363,7 @@ def cast(db,a,rolls):
     entry=c.record(db,ref,{"spell"})
     plan=spell_plan(db,a,caster,ref,entry)
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
+    require(target==ident or plan.get("targets","self_or_willing")=="self_or_willing","this spell targets only its caster at this mastery")
     e=plan["effect"]
     condition=None
     if e["op"]=="release":
@@ -456,8 +457,8 @@ def cast(db,a,rolls):
                 cancel_deadline(db,target);other["life"]="alive"
             result["healed"]=other["resources"]["hp"]-old
         elif e["seconds"] and (not entry["concentration"] or caster["resources"]["hp"]>0):
-            if e["op"]=="absorb":  # an absorption pool cannot stack: a recast replaces the remaining pool
-                for old in db.execute("select id from effect where target=? and spell=? and channel like 'absorb:%'",(target,ref["id"])).fetchall():
+            if e["op"] in ("absorb","check"):  # identical pools and blessings never stack: a recast replaces
+                for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
             key=uuid.uuid4().hex
             due=k.state(db)["seconds"]+e["seconds"]
@@ -514,7 +515,7 @@ def dispatch(db,a,aid,slot,rng):
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
-            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])-protection(db,row[0],"slow")-row[1]))
+            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])-protection(db,row[0],"slow")+protection(db,row[0],"stride:ordinary")-row[1]))
             db.execute("update combatant set moved=moved+? where actor=?",(meters,row[0]))
             result={"moved_m":meters}
         else:

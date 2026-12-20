@@ -259,7 +259,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -274,8 +274,32 @@ def check_terms(db, action, dm=False):
     armor_bonus,dis=impaired_check(db,actor,action)
     if action["skill"] == "Concentration" and derived(db, actor)["arcane_status"] != "stable":
         armor_bonus -= 2
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances")},"modifier":action["modifier"]+armor_bonus,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
+    spell_bonus, advantage = spell_modifiers(db, action, context)
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
+
+
+def spell_modifiers(db, action, context):
+    """Active check-modifier effects the declaring party claims apply. The engine verifies the effect is on this
+    actor, covers this skill and context, and does not stack; the authored circumstance is the adjudicator's."""
+    ids = action.get("effects", [])
+    require(isinstance(ids, list) and len(ids) <= 8 and len(set(ids)) == len(ids), "invalid effect claims")
+    from .catalogue_map import spell_program
+    from .encounter import stop_effect
+    bonus, advantage, spells, groups = 0, False, set(), set()
+    for ident in ids:
+        row = db.execute("select * from effect where id=? and target=? and channel like 'check:%'", (label(ident), action["actor"])).fetchone()
+        require(row, "effect does not apply to this actor")
+        ref = {"id": row["spell"], "version": row["version"]}
+        scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][6:]]
+        require(row["spell"] not in spells and scope.get("exclusive", row["spell"]) not in groups, "these effects do not stack")
+        spells.add(row["spell"]); groups.add(scope.get("exclusive", row["spell"]))
+        require(scope["skills"] == ["any"] or action["skill"] in scope["skills"], "effect does not cover this skill")
+        require(context in scope["contexts"], "effect does not cover this kind of check")
+        if scope["grant"] == "advantage": advantage = True
+        else: bonus += row["power"]
+        if scope["use"] == "once": stop_effect(db, ident)
+    return bonus, advantage
 
 
 def unique_award(db, ident, source, track):

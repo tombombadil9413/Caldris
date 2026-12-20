@@ -160,6 +160,96 @@ SPELLS.update({
 })
 
 
+# Batch S3 · typed check modifiers and movement enhancement (VII.2 checks, D01, D07). The engine verifies the
+# effect, skill, check context and non-stacking; the authored circumstance stays the adjudicator's declaration.
+S3 = ("VII.2", "D01", "D07")
+
+
+def _scope(skills, condition, contexts=("active",), use="duration", grant="bonus", exclusive=None):
+    out = dict(skills=list(skills), contexts=list(contexts), condition=condition, use=use, grant=grant)
+    if exclusive:
+        out["exclusive"] = exclusive
+    return out
+
+
+def _buff(digest, covers, requirements, range_m, effect, scopes, stages, targets="self_or_willing", blocked=None):
+    program = dict(resolve="automatic", range_m=range_m, requirements=requirements + ["authored target and limitations satisfied"],
+                   effect=effect, stages=stages, targets=targets)
+    if scopes:
+        program["scopes"] = scopes
+    return dict(digest=digest, family="S3.check-modifier" if scopes else "S3.movement", rules=S3, covers=covers,
+                blocked=blocked or {}, program=program)
+
+
+SHADOW = "Stealth relying on visual concealment in dim light or shadow"
+SM = ["somatic", "mental"]
+SPELLS.update({
+    "umbra.veil": _buff(
+        "7b7ecedfc164e9200dffe9300d20bea5d0ef1a1ab223cff9154071184735cfa0",
+        "self: +2 Stealth relying on visual concealment in dim light or shadow, 10 min; refined also ordinary light while partially concealed; mastered 1 h; not with Mask Presence on the same check",
+        ["mental"], 0, _eff("check", flat=2, seconds=600, channel="shadow"),
+        {"shadow": _scope(["Stealth"], SHADOW, exclusive="veil-mask"),
+         "partial": _scope(["Stealth"], SHADOW + ", or in ordinary light while partially concealed", exclusive="veil-mask")},
+        {"refined": {"effect": _eff("check", flat=2, seconds=600, channel="partial")},
+         "mastered": {"effect": _eff("check", flat=2, seconds=3600, channel="partial")}}, targets="self"),
+    "umbra.mask_presence": _buff(
+        "79f2b93e99287705db48fb803ad6f0610276cfa8fddf539e433ed38f74837db7",
+        "concentration, self: +2 to pass unnoticed among observers with no specific reason to watch, 10 min; refined willing touched creature; mastered 1 h; not with Veil on the same check",
+        ["mental"], 0, _eff("check", flat=2, seconds=600, channel="unnoticed"),
+        {"unnoticed": _scope(["Stealth", "Deception"], "passing unnoticed among observers with no specific reason to watch", exclusive="veil-mask")},
+        {"refined": {"targets": "self_or_willing"}, "mastered": {"effect": _eff("check", flat=2, seconds=3600, channel="unnoticed")}},
+        targets="self"),
+    "storm.sound_mask": _buff(
+        "1a307998f1aef22bf5dac3694d86f2f436f6e000322fe98a5579dc70cc81d834",
+        "self: +2 sound-based Stealth for ordinary movement, 10 min; refined willing touched creature; mastered 1 h",
+        SM, 0, _eff("check", flat=2, seconds=600, channel="sound"),
+        {"sound": _scope(["Stealth"], "sound-based concealment of ordinary movement; loud impacts remain audible")},
+        {"refined": {"targets": "self_or_willing"}, "mastered": {"effect": _eff("check", flat=2, seconds=3600, channel="sound")}},
+        targets="self"),
+    "hybrid.wild_camouflage": _buff(
+        "9a2038960448c7e9e9a9c2da77dc94fedeb92e22abe871188d23177f5cd41461",
+        "willing touched creature: +3 concealment checks matching local vegetation, 1 h; refined ally within 5 m; mastered 8 h",
+        SM, 0, _eff("check", flat=3, seconds=3600, channel="vegetation"),
+        {"vegetation": _scope(["Stealth"], "concealment matched to the local vegetation by colour and muted scent; a change of habitat may negate")},
+        {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=3, seconds=28800, channel="vegetation")}}),
+    "hybrid.scentless_passage": _buff(
+        "b51e744800688899b8bcba5f0dd454094e4799c7505dcd9156e67c78bce181a1",
+        "willing touched creature: +3 to checks against ordinary scent tracking, 1 h; refined range 5 m; mastered 8 h",
+        SM, 0, _eff("check", flat=3, seconds=3600, channel="scent"),
+        {"scent": _scope(["Stealth", "Survival"], "against ordinary scent tracking; powerful trackers may oppose")},
+        {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=3, seconds=28800, channel="scent")}}),
+    "radiance.bless": _buff(
+        "ca966476b42a588709b7ecc7ade69022ee23bf52b73476180c54f73d3e543255",
+        "willing creature within 10 m: +1 to the next consequential resistance check within 10 min, expended on use; refined 20 m; mastered +2; never stacks",
+        ["verbal", "mental"], 10, _eff("check", flat=1, seconds=600, channel="resistance"),
+        {"resistance": _scope(["any"], "a consequential resistance check", contexts=("resistance",), use="once")},
+        {"refined": {"range_m": 20}, "mastered": {"effect": _eff("check", flat=2, seconds=600, channel="resistance")}}),
+    "radiance.clear_mind": _buff(
+        "288faee83f53a063edb90f53191ff4ce389da8be8e33fd3b916589c3b9fe6c96",
+        "willing touched creature: +2 to the next resistance check against fear within 10 min, expended on use; refined 10 m; mastered 1 h",
+        ["mental"], 0, _eff("check", flat=2, seconds=600, channel="fear"),
+        {"fear": _scope(["any"], "a resistance check specifically against fear", contexts=("resistance",), use="once")},
+        {"refined": {"range_m": 10}, "mastered": {"effect": _eff("check", flat=2, seconds=3600, channel="fear")}}),
+    "radiance.luminous_shroud": _buff(
+        "9fabd10cdfcfe57c09ae8e3a1ba427cd561ae31e048efd0937dee082824cc821",
+        "willing creature within 10 m: +2 resistance checks against hostile supernatural concealment of its surroundings, 10 min; refined glow may be dimmed (no mechanical change); mastered 1 h",
+        ["mental"], 10, _eff("check", flat=2, seconds=600, channel="concealment"),
+        {"concealment": _scope(["any"], "resisting hostile supernatural concealment of the target's immediate surroundings", contexts=("resistance",))},
+        {"mastered": {"effect": _eff("check", flat=2, seconds=3600, channel="concealment")}}),
+    "radiance.courage": _buff(
+        "6a1757816f4717b7ddcbad1dce0d5038b39be5646dc8453a05258ee3628e56ce",
+        "willing creature within 10 m: advantage on resistance checks against ordinary fear effects, 10 min; refined 20 m",
+        ["verbal", "mental"], 10, _eff("check", seconds=600, channel="fear"),
+        {"fear": _scope(["any"], "resisting an ordinary fear effect", contexts=("resistance",), grant="advantage")},
+        {"refined": {"range_m": 20}}, blocked={"mastered additional willing creature": "R-M8-01"}),
+    "storm.wind_step": _buff(
+        "e940ef4c093c2e80587e118caa58dee744a4dad45117919beaa901b1d19f33e8",
+        "self: movement +3 m for 10 min, not stacking; refined willing touched creature; mastered 1 h",
+        SM, 0, _eff("stride", flat=3, seconds=600), None,
+        {"refined": {"targets": "self_or_willing"}, "mastered": {"effect": _eff("stride", flat=3, seconds=3600)}}, targets="self"),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()

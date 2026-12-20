@@ -473,5 +473,110 @@ class Riders(M3):
         self.assertIn("R-M8-02", cm.SPELLS["frost.glacial_spear"]["blocked"].values())
 
 
+class CheckModifiers(M3):
+    """S3: typed scoped check modifiers and movement enhancement."""
+    learn = Protection.learn
+    master = Protection.master
+
+    def put(self, who, spell, target=None, distance=0):
+        req = cm.SPELLS[spell["id"]]["program"]["requirements"]
+        if c.load(self.db, who)["resources"]["mp"] < 4:
+            self.op(dict(op="rest", actor=who, seconds=28800, safe=True))
+        return self.op(dict(op="cast", actor=who, target=target or who, spell=spell, distance_m=distance,
+                            requirements=req, vitality=False, public=True))["effect_id"]
+
+    def check(self, who, skill, effects, faces, context=None, attribute="AGI"):
+        action = dict(op="character_check", actor=who, attribute=attribute, skill=skill, modifier=0, dc=10,
+                      stakes="Synthetic stakes", public=True, effects=effects)
+        if context:
+            action.update(context=context, circumstances="Synthetic adjudicated circumstance")
+        rev = k.state(self.db)["revision"]
+        return k.transact(self.db, dict(id=f"check-{rev}", expected_revision=rev, actions=[action]),
+                          Faces(faces), dm=True)["outcomes"][0]
+
+    def test_veil_scope_self_target_and_exclusivity(self):
+        veil, mask = ref("umbra.veil"), ref("umbra.mask_presence")
+        self.learn("ve", [veil, mask])
+        self.make("other")
+        with self.assertRaisesRegex(ValueError, "only its caster"):
+            self.put("ve", veil, target="other")
+        fx = self.put("ve", veil)
+        self.assertEqual(self.check("ve", "Stealth", [fx], [10])["total"], 12)
+        self.assertEqual(self.check("ve", "Stealth", [], [10])["total"], 10)
+        with self.assertRaisesRegex(ValueError, "cover this skill"):
+            self.check("ve", "Athletics", [fx], [10])
+        with self.assertRaisesRegex(ValueError, "does not apply"):
+            self.check("other", "Stealth", [fx], [10])
+        other = self.put("ve", mask)
+        self.assertIn(other, __import__("engine.encounter", fromlist=["x"]).maintained(self.db, "ve"))  # concentration
+        with self.assertRaisesRegex(ValueError, "do not stack"):
+            self.check("ve", "Stealth", [fx, other], [10])
+        self.assertEqual(self.check("ve", "Deception", [other], [10])["total"], 12)
+        self.assertEqual(self.check("ve", "Stealth", [fx], [10])["total"], 12)   # a duration effect is not expended
+        self.master("ve", veil, 2)
+        refined = self.put("ve", veil)
+        channel = self.db.execute("SELECT channel FROM effect WHERE id=?", (refined,)).fetchone()[0]
+        self.assertEqual(channel, "check:partial")
+        self.op(dict(op="rest", actor="ve", seconds=601, safe=True, release_concentration=True))
+        self.assertEqual(__import__("engine.encounter", fromlist=["x"]).maintained(self.db, "ve"), [])
+        with self.assertRaisesRegex(ValueError, "does not apply"):
+            self.check("ve", "Stealth", [refined], [10])                     # expired
+
+    def test_bless_is_expended_and_never_stacks(self):
+        bless = ref("radiance.bless")
+        self.learn("pr", [bless])
+        self.make("ally")
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            self.put("pr", bless, target="ally", distance=11)
+        first = self.put("pr", bless, target="ally", distance=10)
+        second = self.put("pr", bless, target="ally", distance=10)
+        self.assertEqual(self.db.execute("SELECT id FROM effect WHERE target='ally'").fetchall()[0][0], second)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM effect WHERE target='ally'").fetchone()[0], 1)
+        with self.assertRaisesRegex(ValueError, "does not apply"):
+            self.check("ally", "Endurance", [first], [10], context="resistance")
+        with self.assertRaisesRegex(ValueError, "kind of check"):
+            self.check("ally", "Endurance", [second], [10])
+        self.assertEqual(self.check("ally", "Endurance", [second], [10], context="resistance", attribute="VIT")["total"], 11)
+        with self.assertRaisesRegex(ValueError, "does not apply"):
+            self.check("ally", "Endurance", [second], [10], context="resistance", attribute="VIT")   # expended
+        self.master("pr", bless, 6)
+        fx = self.put("pr", bless, target="ally", distance=20)
+        self.assertEqual(self.check("ally", "Endurance", [fx], [10], context="resistance", attribute="VIT")["total"], 12)
+
+    def test_clear_mind_and_courage(self):
+        clear, courage = ref("radiance.clear_mind"), ref("radiance.courage")
+        self.learn("cm", [clear, courage])
+        fx = self.put("cm", clear)
+        self.assertEqual(self.check("cm", "Concentration", [fx], [9], context="resistance", attribute="SPI")["total"], 11)
+        brave = self.put("cm", courage)
+        out = self.check("cm", "Concentration", [brave], [3, 17], context="resistance", attribute="SPI")
+        self.assertEqual((out["faces"], out["selected"]), ([3, 17], 17))     # advantage, not a numeric bonus
+
+    def test_camouflage_scent_sound_and_shroud_scopes(self):
+        cases = (("hybrid.wild_camouflage", "Stealth", None, 3), ("hybrid.scentless_passage", "Survival", None, 3),
+                 ("storm.sound_mask", "Stealth", None, 2), ("radiance.luminous_shroud", "Investigation", "resistance", 2))
+        for n, (spell, skill, context, bonus) in enumerate(cases):
+            who = f"s{n}"
+            self.learn(who, [ref(spell)], level=2, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA", "SPI"), 0) | {"INT": 2})
+            fx = self.put(who, ref(spell))
+            self.assertEqual(self.check(who, skill, [fx], [10], context=context)["total"], 10 + bonus, spell)
+            self.assertEqual(self.check(who, skill, [fx], [10], context=context)["total"], 10 + bonus, spell)
+
+    def test_wind_step_movement_does_not_stack(self):
+        from engine import encounter as e
+        step = ref("storm.wind_step")
+        self.learn("ws", [step])
+        self.make("other")
+        with self.assertRaisesRegex(ValueError, "only its caster"):
+            self.put("ws", step, target="other")
+        self.put("ws", step)
+        self.put("ws", step)
+        self.assertEqual(e.protection(self.db, "ws", "stride:ordinary"), 3)
+        self.op(dict(op="start_battle", actors=["ws", "other"], tie_order=["ws", "other"], public=True), [20, 1])
+        with self.assertRaises(ValueError):
+            self.op(dict(op="move", actor="ws", meters=14, public=True))
+        self.assertEqual(self.op(dict(op="move", actor="ws", meters=13, public=True))["moved_m"], 13)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -7,7 +7,8 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride"}
+CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage")
 TARGETS=("self","self_or_willing")
 RIDERS=("slow","push","pull")
@@ -21,6 +22,20 @@ def validate_rider(r):
     integer(r["meters"],1,30)
 STAGES=("refined","mastered")
 CHANNELS=("automatic","physical","magical")
+
+
+def validate_scope(name,scope):
+    """A typed check modifier: which skills and check contexts it covers, the authored circumstance it needs,
+    whether it lasts or is expended by one check, and the non-stacking group it belongs to."""
+    from .characters import SKILLS
+    label(name)
+    fields(scope,("skills","contexts","condition","use","grant"),("exclusive",))
+    require(isinstance(scope["skills"],list) and scope["skills"] and len(set(scope["skills"]))==len(scope["skills"]),"invalid skill scope")
+    require(scope["skills"]==["any"] or all(x in SKILLS for x in scope["skills"]),"unknown skill in scope")
+    require(isinstance(scope["contexts"],list) and scope["contexts"] and set(scope["contexts"])<=set(CONTEXTS),"invalid check context")
+    label(scope["condition"])
+    require(scope["use"] in ("duration","once") and scope["grant"] in ("bonus","advantage"),"invalid check modifier")
+    if "exclusive" in scope: label(scope["exclusive"])
 
 
 def validate_effect(e,reaction=False):
@@ -42,7 +57,8 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes"))
+    for name,scope in p.get("scopes",{}).items(): validate_scope(name,scope)
     if "rider" in p: validate_rider(p["rider"])
     integer(p.get("penetration",0),0,20)
     require(p.get("targets","self_or_willing") in TARGETS,"invalid target scope")
@@ -97,6 +113,11 @@ def validate_program(p,tier,concentration=False):
         effects.append(entry["effect"])
     for e in effects:
         validate_effect(e,reaction is not None)
+        if e["op"]=="check":
+            scope=p.get("scopes",{}).get(e["channel"])
+            require(scope and not e["count"] and not e["spi"],"check modifier needs a typed scope and fixed value")
+            require((e["flat"]>0)==(scope["grant"]=="bonus"),"bonus value and grant disagree")
+        if e["op"]=="stride": require(not e["count"] and not e["spi"] and e["flat"]>0,"movement bonus is a fixed distance")
         if tier==0: require(e["op"]=="cosmetic" and not e["count"] and not e["flat"] and not e["spi"],"minor exceeds scope")
         if concentration: require(e["seconds"]>0,"concentration requires persistent operation")
 
