@@ -1,0 +1,1250 @@
+{
+  "format": "caldris.m6.1",
+  "world": "proving-grounds",
+  "revision": 1,
+  "stage": "draft",
+  "synthetic": true,
+  "concept": "Disposable six-location vertical slice; not Hollow Throne canon.",
+  "tone": "Grounded, literary low-stakes civic mystery; magic commonplace, consequences real.",
+  "technology": "Late medieval tools, handwritten accounts, mechanical sluice.",
+  "magic": "Use only reviewed executable mappings; no implied free spell effects.",
+  "contemporary": "Merewick has a damaged sluice, contested repair and an unresolved salvage request. None depends on a protagonist.",
+  "overview": "Small independent river settlement with six locations, three factions, eight named people and three branching world narratives.",
+  "clock": "pg.clock",
+  "calendar": [
+    {
+      "id": "pg.clock",
+      "version": 1,
+      "name": "Proving Grounds test calendar",
+      "epoch_year": 1,
+      "day_seconds": 86400,
+      "months": [
+        {
+          "name": "Trialmonth",
+          "days": 30,
+          "season": "Late spring"
+        }
+      ],
+      "festivals": []
+    }
+  ],
+  "layer": [
+    {
+      "id": "pg.map",
+      "version": 1,
+      "name": "Merewick survey",
+      "unit": "m",
+      "origin": "Town square at 0,0",
+      "axes": "east-north",
+      "anchor": "pg.square"
+    }
+  ],
+  "region": [
+    {
+      "id": "pg.vale",
+      "version": 1,
+      "name": "Merewick Vale",
+      "layer": "pg.map",
+      "geography": "Low river terrace and adjoining alder bank.",
+      "climate": "Cool damp spring; ordinary dry-weather walking for initial fixture.",
+      "resources": [
+        "Reeds",
+        "Firewood",
+        "Metalwork"
+      ],
+      "boundary": [
+        [
+          -200,
+          -200
+        ],
+        [
+          800,
+          -200
+        ],
+        [
+          800,
+          300
+        ],
+        [
+          -200,
+          300
+        ]
+      ],
+      "danger": "ordinary"
+    }
+  ],
+  "place": [
+    {
+      "id": "pg.square",
+      "version": 1,
+      "name": "Merewick square",
+      "region": "pg.vale",
+      "layer": "pg.map",
+      "point": [
+        0,
+        0
+      ],
+      "terrain": "cobbled market",
+      "description": "Rain-dark cobbles surround a well whose iron handle squeals. A noticeboard faces a shuttered toll booth; on market days the awnings smell of onions and wet wool.",
+      "features": [
+        "Public well",
+        "Noticeboard",
+        "Toll booth"
+      ],
+      "resources": [
+        "Market stalls",
+        "Fresh water"
+      ]
+    },
+    {
+      "id": "pg.inn",
+      "version": 1,
+      "name": "The Bent Reed",
+      "region": "pg.vale",
+      "layer": "pg.map",
+      "point": [
+        -90,
+        40
+      ],
+      "terrain": "built",
+      "description": "A low inn with a patched green door. Wet boots line the hearth; a framed ferry schedule has been corrected so often the paper is almost black.",
+      "features": [
+        "Common room",
+        "Guest beds",
+        "Private conversation at rear table"
+      ],
+      "resources": [
+        "Meals",
+        "Lodging"
+      ]
+    },
+    {
+      "id": "pg.smithy",
+      "version": 1,
+      "name": "Ash and Tongs",
+      "region": "pg.vale",
+      "layer": "pg.map",
+      "point": [
+        80,
+        -50
+      ],
+      "terrain": "built",
+      "description": "A brick forge beside a lean-to. Files and half-finished hinges hang in painstaking order, except for one empty hook.",
+      "features": [
+        "Forge",
+        "Merchant counter",
+        "Locked tool chest"
+      ],
+      "resources": [
+        "Repair services",
+        "Ordinary metalwork"
+      ]
+    },
+    {
+      "id": "pg.chapel",
+      "version": 1,
+      "name": "Chapel of the Last Lamp",
+      "region": "pg.vale",
+      "layer": "pg.map",
+      "point": [
+        60,
+        100
+      ],
+      "terrain": "built",
+      "description": "A stone chapel with an unadorned brass lantern above the door. Its side room holds a cot, clean linen and a cupboard of donated supplies.",
+      "features": [
+        "Treatment cot",
+        "Donation register",
+        "Quiet side room"
+      ],
+      "resources": [
+        "Water",
+        "Linen"
+      ]
+    },
+    {
+      "id": "pg.forest",
+      "version": 1,
+      "name": "Alderbank",
+      "region": "pg.vale",
+      "layer": "pg.map",
+      "point": [
+        380,
+        -60
+      ],
+      "terrain": "forest",
+      "description": "A raised footpath passes willow roots, old flood marks and a narrow drainage ditch. The ground becomes treacherous after rain.",
+      "features": [
+        "Sheltered verge",
+        "Track junction",
+        "Ditch"
+      ],
+      "resources": [
+        "Firewood",
+        "Reeds"
+      ]
+    },
+    {
+      "id": "pg.ruin",
+      "version": 1,
+      "name": "The Old Sluice",
+      "region": "pg.vale",
+      "layer": "pg.map",
+      "point": [
+        610,
+        140
+      ],
+      "terrain": "ruin",
+      "description": "A disused flood-control station stands above the stream. A cracked arch opens into the former counting room; a barred passage and an inspection landing descend toward the water.",
+      "features": [
+        "Counting room",
+        "Barred passage",
+        "Inspection landing"
+      ],
+      "resources": [
+        "Salvage only with permission"
+      ]
+    }
+  ],
+  "route": [
+    {
+      "id": "pg.r-square-inn",
+      "version": 1,
+      "name": "Merewick square to The Bent Reed",
+      "origin": "pg.square",
+      "destination": "pg.inn",
+      "direction": "both",
+      "distance_m": 110,
+      "terrain": "road",
+      "modes": [
+        "walk",
+        "forced"
+      ],
+      "geometry": [
+        [
+          0,
+          0
+        ],
+        [
+          -90,
+          40
+        ]
+      ],
+      "conditions": "Public lane; no toll."
+    },
+    {
+      "id": "pg.r-square-smith",
+      "version": 1,
+      "name": "Merewick square to Ash and Tongs",
+      "origin": "pg.square",
+      "destination": "pg.smithy",
+      "direction": "both",
+      "distance_m": 100,
+      "terrain": "road",
+      "modes": [
+        "walk",
+        "forced"
+      ],
+      "geometry": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          -50
+        ]
+      ],
+      "conditions": "Public lane; no toll."
+    },
+    {
+      "id": "pg.r-square-chapel",
+      "version": 1,
+      "name": "Merewick square to Chapel of the Last Lamp",
+      "origin": "pg.square",
+      "destination": "pg.chapel",
+      "direction": "both",
+      "distance_m": 125,
+      "terrain": "road",
+      "modes": [
+        "walk",
+        "forced"
+      ],
+      "geometry": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          100
+        ]
+      ],
+      "conditions": "Public lane; no toll."
+    },
+    {
+      "id": "pg.r-square-forest",
+      "version": 1,
+      "name": "Merewick square to Alderbank",
+      "origin": "pg.square",
+      "destination": "pg.forest",
+      "direction": "both",
+      "distance_m": 410,
+      "terrain": "road",
+      "modes": [
+        "walk",
+        "forced"
+      ],
+      "geometry": [
+        [
+          0,
+          0
+        ],
+        [
+          380,
+          -60
+        ]
+      ],
+      "conditions": "Public bank path; any closure must be communicated and enforced through a supported operation."
+    },
+    {
+      "id": "pg.r-forest-ruin",
+      "version": 1,
+      "name": "Alderbank to The Old Sluice",
+      "origin": "pg.forest",
+      "destination": "pg.ruin",
+      "direction": "both",
+      "distance_m": 340,
+      "terrain": "forest",
+      "modes": [
+        "walk",
+        "forced"
+      ],
+      "geometry": [
+        [
+          380,
+          -60
+        ],
+        [
+          610,
+          140
+        ]
+      ],
+      "conditions": "Narrow walking path. No wagon passage. Flood warning is not automatically a mechanical closure."
+    },
+    {
+      "id": "pg.r-chapel-inn",
+      "version": 1,
+      "name": "Chapel of the Last Lamp to The Bent Reed",
+      "origin": "pg.chapel",
+      "destination": "pg.inn",
+      "direction": "both",
+      "distance_m": 180,
+      "terrain": "road",
+      "modes": [
+        "walk",
+        "forced"
+      ],
+      "geometry": [
+        [
+          60,
+          100
+        ],
+        [
+          -90,
+          40
+        ]
+      ],
+      "conditions": "Public lane; no toll."
+    }
+  ],
+  "culture": [
+    {
+      "id": "pg.culture",
+      "version": 1,
+      "name": "Merewick bankfolk",
+      "regions": [
+        "pg.vale"
+      ],
+      "customs": "Keep written flood marks and witnessed lease receipts; share meals after market.",
+      "languages": [
+        "Common"
+      ],
+      "ancestries": [
+        "ancestry.human"
+      ],
+      "social_order": "Local elected committee and voluntary trade cooperative.",
+      "tensions": "Public maintenance versus trade autonomy."
+    }
+  ],
+  "religion": [
+    {
+      "id": "pg.religion",
+      "version": 1,
+      "name": "Last Lamp tradition",
+      "cultures": [
+        "pg.culture"
+      ],
+      "beliefs": "A lamp marks shelter rather than virtue; the divine is not a mechanical guarantee.",
+      "institutions": "Local chapel and charitable fellowship.",
+      "practices": "Light a lamp at dusk; offer care within available means."
+    }
+  ],
+  "state": [
+    {
+      "id": "pg.state",
+      "version": 1,
+      "name": "Merewick test jurisdiction",
+      "seat": "pg.square",
+      "territory": [
+        "pg.vale"
+      ],
+      "cultures": [
+        "pg.culture"
+      ],
+      "government": "Elected bank committee; synthetic jurisdiction only.",
+      "law": "Witnessed contracts, ordinary property rights and declared public safety authority.",
+      "politics": "Small disputes over levies and receipts.",
+      "economy": "Trade, repair, lodging and path maintenance.",
+      "diplomacy": "External authorities out of slice scope."
+    }
+  ],
+  "era": [
+    {
+      "id": "pg.era",
+      "version": 1,
+      "name": "Years of the Sluice",
+      "start": -10,
+      "end": 0,
+      "history": "Flood control installed then retired after replacement upstream."
+    }
+  ],
+  "history": [
+    {
+      "id": "pg.history",
+      "version": 1,
+      "name": "Sluice retirement",
+      "year": 0,
+      "era": "pg.era",
+      "participants": [
+        "pg.state",
+        "pg.wardens"
+      ],
+      "causes": "Upstream replacement rendered old control works redundant.",
+      "event": "Committee closed the old sluice and retained ownership of its fittings.",
+      "consequences": "Maintenance shifted to safety inspections; workers lost regular posts.",
+      "known_accounts": [
+        "Public committee notice records closure and retained title."
+      ]
+    }
+  ],
+  "trade": [
+    {
+      "id": "pg.trade",
+      "version": 1,
+      "name": "Market and forge lane",
+      "routes": [
+        "pg.r-square-smith",
+        "pg.r-square-inn"
+      ],
+      "goods": [
+        "Meals",
+        "Repairs",
+        "Ordinary tools"
+      ],
+      "constraints": "Finite stock and cash; actual quotes and access required."
+    }
+  ],
+  "faction": [
+    {
+      "id": "pg.wardens",
+      "version": 1,
+      "name": "Bank Wardens",
+      "seat": "pg.square",
+      "territory": [
+        "pg.vale"
+      ],
+      "leadership": "Marshal Edda Voss chairs a three-person committee; the absent committee members are not mechanically instantiated.",
+      "resources": "One public noticeboard, hired watch and flood-marker records.",
+      "entry": "Volunteer patrol with marshal approval; no automatic membership.",
+      "objectives": "Keep paths usable and account for the maintenance fund.",
+      "divisions": "Edda prefers warnings; some ratepayers want fines.",
+      "values": "Public safety, credible evidence, proportional enforcement.",
+      "policies": "No seizure or arrest without actual authority and cause. Issue warnings before imposing closures when safe.",
+      "allies": [
+        "pg.lamp"
+      ],
+      "rivals": [
+        "pg.cooperative"
+      ]
+    },
+    {
+      "id": "pg.cooperative",
+      "version": 1,
+      "name": "Reed and Iron Cooperative",
+      "seat": "pg.smithy",
+      "territory": [
+        "pg.vale"
+      ],
+      "leadership": "Mara Tern keeps accounts; Bram Flint represents the trades.",
+      "resources": "Shared tool leases and voluntary repair contracts; finite stock and cash.",
+      "entry": "Apply to Mara, accept stated dues and vote rules; no membership on mere introduction.",
+      "objectives": "Keep local trades solvent without surrendering price-setting to the Wardens.",
+      "divisions": "Mara wants open books; Bram distrusts outside inspections.",
+      "values": "Honest measures, repayment, independence.",
+      "policies": "No invented credit, wages or faction ranks from profile prose.",
+      "allies": [
+        "pg.lamp"
+      ],
+      "rivals": [
+        "pg.wardens"
+      ]
+    },
+    {
+      "id": "pg.lamp",
+      "version": 1,
+      "name": "Last Lamp Fellowship",
+      "seat": "pg.chapel",
+      "territory": [
+        "pg.vale"
+      ],
+      "leadership": "Sister Linet Ash is steward of the small charity.",
+      "resources": "Donations, donated linen, one treatment cot; limited reserve.",
+      "entry": "Voluntary service, subject to Linet's consent.",
+      "objectives": "Maintain a place for those unable to pay for treatment.",
+      "divisions": "Some donors demand public names; Linet insists on discretion.",
+      "values": "Care, confidentiality, restraint.",
+      "policies": "Do not disclose patient information for convenience; charity is not limitless.",
+      "allies": [
+        "pg.wardens",
+        "pg.cooperative"
+      ],
+      "rivals": []
+    }
+  ],
+  "npc": [
+    {
+      "id": "pg.edda",
+      "version": 1,
+      "name": "Edda Voss",
+      "home": "pg.square",
+      "ancestry": "ancestry.human",
+      "age": 47,
+      "occupation": "Bank marshal",
+      "background": "Former ferryman's mate, elected after a winter flood killed her brother. She knows the paths but not everything that happens on them.",
+      "personality": "Measured, tired of grand gestures; hears objections before ruling.",
+      "voice": "Short questions; calls a claim 'an account' until she can verify it. 'Tell me what you saw, not what you reckon.'",
+      "motivations": "Get a credible inspection done without provoking another feud over the levy.",
+      "values": "Proportionate authority, safety, evidence.",
+      "capabilities": "Local route knowledge and testimony; no assumed combat statistics or automatic arrest power.",
+      "routine": "Square after 8 a.m.; inspections when genuinely arranged; returns home at dusk.",
+      "secrets": [
+        "She delayed a warning last winter because a replacement sign was expensive."
+      ],
+      "boundaries": "Will not deputize a stranger without cause or expose an informant casually.",
+      "preferences": "Plain speech, hot tea, written receipts.",
+      "commitments": "At launch she plans a public flood warning at 10 a.m. and a review next morning.",
+      "factions": [
+        "pg.wardens"
+      ],
+      "relationships": [
+        {
+          "subject": "pg.mara",
+          "basis": "Respects her arithmetic but distrusts her influence."
+        },
+        {
+          "subject": "pg.jory",
+          "basis": "Employs him for inspections, not as a spy."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "The water rose past the second marker yesterday.",
+          "source": "Her own inspection",
+          "certainty": "firsthand"
+        },
+        {
+          "fact": "A worker claims a tool is missing.",
+          "source": "Bram's complaint",
+          "certainty": "reported"
+        }
+      ]
+    },
+    {
+      "id": "pg.mara",
+      "version": 1,
+      "name": "Mara Tern",
+      "home": "pg.inn",
+      "ancestry": "ancestry.human",
+      "age": 38,
+      "occupation": "Innkeeper and cooperative treasurer",
+      "background": "Inherited a debt-laden inn and paid it down through boring, patient bookkeeping.",
+      "personality": "Dry humor, protective of staff, dislikes sentimental promises.",
+      "voice": "Counts on her fingers when annoyed. 'A promise doesn't buy the next sack of flour.'",
+      "motivations": "Collect legitimate dues, keep her staff paid and find the source of a missing receipt.",
+      "values": "Fair prices, punctual payment, privacy.",
+      "capabilities": "Can offer food and lodging and inspect her own accounts if mechanically registered.",
+      "routine": "Inn mornings and evenings; visits smithy at noon when possible.",
+      "secrets": [
+        "The disputed receipt is in her own old ledger, misfiled under the wrong month; she does not know this initially."
+      ],
+      "boundaries": "No free access to private books; may consent to a narrow inspection.",
+      "preferences": "Clean tables, specific requests, people who pay on time.",
+      "commitments": "A funded wage payment is planned for the next morning, if registered.",
+      "factions": [
+        "pg.cooperative"
+      ],
+      "relationships": [
+        {
+          "subject": "pg.bram",
+          "basis": "Long-standing business partner; arguments are often about evidence."
+        },
+        {
+          "subject": "pg.nell",
+          "basis": "Protective employer."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "Her copy of the recent tool-lease receipt cannot be found.",
+          "source": "Search of the desk",
+          "certainty": "firsthand"
+        },
+        {
+          "fact": "Bram says the lease has been settled.",
+          "source": "Bram",
+          "certainty": "reported"
+        }
+      ]
+    },
+    {
+      "id": "pg.bram",
+      "version": 1,
+      "name": "Bram Flint",
+      "home": "pg.smithy",
+      "ancestry": "ancestry.human",
+      "age": 52,
+      "occupation": "Smith",
+      "background": "Built his trade from salvaged ferry fittings. Old burn scars make him sensitive about magical shortcuts.",
+      "personality": "Proud, exacting, generous with apprentices when unobserved.",
+      "voice": "Uses comparisons to metal. 'A hinge either holds or it doesn't.'",
+      "motivations": "Recover a borrowed punch and clear his name without losing a day's work.",
+      "values": "Workmanship, independence, fair exchange.",
+      "capabilities": "Repairs, physical evidence identification; actual services depend on supported station and skills.",
+      "routine": "Forge through the day; lunch break near midday.",
+      "secrets": [
+        "He lent the missing punch to Tovin but never recorded the loan."
+      ],
+      "boundaries": "Does not permit access to locked tools without agreement.",
+      "preferences": "Quiet work and useful questions; dislikes accusations in front of customers.",
+      "commitments": "Wants the punch back before the next day's repair order.",
+      "factions": [
+        "pg.cooperative"
+      ],
+      "relationships": [
+        {
+          "subject": "pg.tovin",
+          "basis": "Privately lent him a tool, now regrets it."
+        },
+        {
+          "subject": "pg.mara",
+          "basis": "Wants her to trust his word."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "Tovin borrowed a square-ended punch two evenings ago.",
+          "source": "Personal handover",
+          "certainty": "firsthand"
+        }
+      ]
+    },
+    {
+      "id": "pg.linet",
+      "version": 1,
+      "name": "Linet Ash",
+      "home": "pg.chapel",
+      "ancestry": "ancestry.human",
+      "age": 61,
+      "occupation": "Chapel steward",
+      "background": "Spent decades treating laborers and ferry travelers; her faith is steady but not theatrical.",
+      "personality": "Patient, incisive, refuses to confuse kindness with acquiescence.",
+      "voice": "Lets silence linger. 'You may tell me no. But tell me truly.'",
+      "motivations": "Keep charity funds adequate and protect the injured without turning the chapel into a court.",
+      "values": "Patient consent, truth, restraint.",
+      "capabilities": "Ordinary care and observation; no free magical healing or unapproved spell mapping.",
+      "routine": "Chapel mornings; visits the housebound after noon if not needed.",
+      "secrets": [
+        "She promised not to identify Tovin as a patient after treating a cut yesterday."
+      ],
+      "boundaries": "Will not disclose private medical facts without consent or a genuine overriding obligation.",
+      "preferences": "Unhurried discussion and clean hands.",
+      "commitments": "Check on donated supplies tomorrow evening.",
+      "factions": [
+        "pg.lamp"
+      ],
+      "relationships": [
+        {
+          "subject": "pg.tovin",
+          "basis": "Treated his cut and respects his confidence."
+        },
+        {
+          "subject": "pg.edda",
+          "basis": "Cooperates on safety but resists intrusive questioning."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "Tovin had a shallow hand cut yesterday; he did not state its cause.",
+          "source": "Direct treatment",
+          "certainty": "firsthand"
+        }
+      ]
+    },
+    {
+      "id": "pg.jory",
+      "version": 1,
+      "name": "Jory Bell",
+      "home": "pg.forest",
+      "ancestry": "ancestry.human",
+      "age": 24,
+      "occupation": "Path inspector",
+      "background": "An energetic local who learned flood marks from Edda but has never experienced a severe flood.",
+      "personality": "Earnest, easily embarrassed; reports details more accurately when not hurried.",
+      "voice": "Starts with the conclusion and corrects himself. 'It was shut. Well—the bottom latch was, anyway.'",
+      "motivations": "Make a name for himself without being blamed for an unsafe path.",
+      "values": "Accuracy, being useful, keeping promises.",
+      "capabilities": "Can inspect paths and recount observations; no assumed tracking bonus.",
+      "routine": "At square at 8 a.m.; walks bank late morning; rests at verge when off duty.",
+      "secrets": [
+        "He saw a lantern at the sluice but did not see who carried it."
+      ],
+      "boundaries": "Will not invent a name to satisfy a superior.",
+      "preferences": "Clear assignments and acknowledgement of careful work.",
+      "commitments": "Leaves for the inspection at 11 a.m. if not reassigned.",
+      "factions": [
+        "pg.wardens"
+      ],
+      "relationships": [
+        {
+          "subject": "pg.edda",
+          "basis": "Trusts her training; worries about disappointing her."
+        },
+        {
+          "subject": "pg.nell",
+          "basis": "Friends who trade news, not automatic knowledge."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "A light moved across the sluice landing before dawn; I could not identify the person.",
+          "source": "Own observation",
+          "certainty": "firsthand"
+        }
+      ]
+    },
+    {
+      "id": "pg.nell",
+      "version": 1,
+      "name": "Nell Reed",
+      "home": "pg.inn",
+      "ancestry": "ancestry.human",
+      "age": 22,
+      "occupation": "Inn worker",
+      "background": "Saved enough wages for a travelling kit; wants to leave town after spring but has not told Mara.",
+      "personality": "Observant, wry, impatient with condescension.",
+      "voice": "Sly understatement. 'There's a difference between being quiet and having nothing to say.'",
+      "motivations": "Collect the wages she is owed and decide whether to take a new job.",
+      "values": "Independence, promises kept, discretion.",
+      "capabilities": "Serves guests and overhears only conversations actually within earshot.",
+      "routine": "Inn during meal hours; free at mid-afternoon unless roster changed.",
+      "secrets": [
+        "She is saving to leave; she believes the lost receipt is a distraction from wages, without evidence."
+      ],
+      "boundaries": "Will not work off shift without agreement; refuses romantic pressure.",
+      "preferences": "Travel stories and genuine bargaining.",
+      "commitments": "Due wages next morning under an explicitly registered agreement.",
+      "factions": [],
+      "relationships": [
+        {
+          "subject": "pg.mara",
+          "basis": "Employer; gratitude mixed with desire for independence."
+        },
+        {
+          "subject": "pg.jory",
+          "basis": "Friend; trusts his honesty more than his conclusions."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "Mara promised wages tomorrow.",
+          "source": "Personal conversation",
+          "certainty": "firsthand"
+        },
+        {
+          "fact": "The cooperative has a disputed receipt.",
+          "source": "Overheard discussion",
+          "certainty": "reported"
+        }
+      ]
+    },
+    {
+      "id": "pg.tovin",
+      "version": 1,
+      "name": "Tovin Hale",
+      "home": "pg.ruin",
+      "ancestry": "ancestry.human",
+      "age": 31,
+      "occupation": "Former sluice keeper",
+      "background": "Lost his contracted post when the sluice was retired; has been taking short repair jobs.",
+      "personality": "Guarded and ashamed, not malicious; defensive if cornered.",
+      "voice": "Answers a question with the smallest truthful fragment. 'I was there. That isn't the same as breaking it.'",
+      "motivations": "Prevent flooding and avoid being accused of theft; return the punch when his repair is finished.",
+      "values": "Useful work, dignity, keeping others safe.",
+      "capabilities": "Knows the structure and borrowed tool; no magical expertise.",
+      "routine": "Works at ruin by daylight when undisturbed; may leave voluntarily when unsafe.",
+      "secrets": [
+        "He opened a stuck inspection latch with the borrowed punch; a loose retaining pin is the actual fault.",
+        "He has no authorization to conduct repairs."
+      ],
+      "boundaries": "Will not deliberately fight an innocent stranger; retreats if threatened, unless physically cornered.",
+      "preferences": "Practical offers and private conversations.",
+      "commitments": "Plans to return the punch tomorrow if he can finish safely.",
+      "factions": [],
+      "relationships": [
+        {
+          "subject": "pg.bram",
+          "basis": "Borrowed a punch and owes its return."
+        },
+        {
+          "subject": "pg.linet",
+          "basis": "Grateful for confidential care."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "The retaining pin is loose; I opened only the inspection latch.",
+          "source": "Personal inspection",
+          "certainty": "firsthand"
+        },
+        {
+          "fact": "Bram lent the punch willingly.",
+          "source": "Personal handover",
+          "certainty": "firsthand"
+        }
+      ]
+    },
+    {
+      "id": "pg.silas",
+      "version": 1,
+      "name": "Silas Mere",
+      "home": "pg.ruin",
+      "ancestry": "ancestry.human",
+      "age": 35,
+      "occupation": "Independent salvage broker",
+      "background": "Buys recovered fittings for resale. His latest debt has made him willing to ignore an ownership dispute.",
+      "personality": "Charming until contradicted; pragmatic, capable of backing down.",
+      "voice": "Offers apparent compromises that favor him. 'We can make this easy for both of us.'",
+      "motivations": "Remove a valuable bronze plate before officials review the sluice.",
+      "values": "Profit, survival, keeping his own word when terms suit him.",
+      "capabilities": "Can negotiate or use a mundane weapon only if a legal stat sheet and inventory are provisioned.",
+      "routine": "Visits the ruin at dusk; otherwise works away from the public square.",
+      "secrets": [
+        "He knows the plate is still claimed by the Wardens; he has no salvage permission.",
+        "He has hidden an empty sack behind a wall; no goods are spawned by the secret."
+      ],
+      "boundaries": "Will bargain or retreat rather than fight to the death; no forced combat.",
+      "preferences": "Clear exit routes and cash offers.",
+      "commitments": "Intends to collect the plate at dusk if circumstances still allow.",
+      "factions": [],
+      "relationships": [
+        {
+          "subject": "pg.tovin",
+          "basis": "Thinks Tovin is a nuisance, not an accomplice."
+        },
+        {
+          "subject": "pg.edda",
+          "basis": "Fears an inspection will end his opportunity."
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "The bronze plate remains claimed; the committee refused a salvage license.",
+          "source": "He received the refusal",
+          "certainty": "firsthand"
+        },
+        {
+          "fact": "A former keeper is sometimes at the sluice.",
+          "source": "Saw Tovin from the path",
+          "certainty": "firsthand"
+        }
+      ]
+    }
+  ],
+  "quest": [
+    {
+      "id": "pg.q-water",
+      "version": 1,
+      "name": "The Second Marker",
+      "tier": 3,
+      "tranche": "world",
+      "driver": "world",
+      "category": "Investigation and civic safety",
+      "premise": "A higher flood mark and a disputed report prompt a warning.",
+      "history": "The decommissioned sluice has not had a proper inspection since its last winter service.",
+      "truth": "The loose retaining pin is a mundane maintenance problem, not sabotage or a magical curse. Tovin's unlicensed work opened a latch but did not cause the fault.",
+      "themes": [
+        "Responsibility",
+        "Evidence",
+        "Public safety"
+      ],
+      "stakes": "Risk of further flooding and access disruption; accusations can ruin livelihoods.",
+      "cast": [
+        {
+          "npc": "pg.edda",
+          "motive": "Obtain a reliable report.",
+          "limits": "No blanket authority over private property."
+        },
+        {
+          "npc": "pg.jory",
+          "motive": "Provide a correct account.",
+          "limits": "Cannot identify the lantern bearer."
+        },
+        {
+          "npc": "pg.tovin",
+          "motive": "Make the structure safe.",
+          "limits": "Has no repair authorization."
+        }
+      ],
+      "secrets": [
+        "The pin is loose; the lantern was carried by Tovin."
+      ],
+      "clues": [
+        {
+          "id": "marker",
+          "source": "pg.forest",
+          "revelation": "A fresh wet line sits above yesterday's second marker.",
+          "condition": "Inspect the bank safely."
+        },
+        {
+          "id": "pin",
+          "source": "pg.ruin",
+          "revelation": "Wear and corrosion surround the loose pin, not fresh tool damage.",
+          "condition": "Examine from safe landing; require mechanical check only if uncertain."
+        },
+        {
+          "id": "account",
+          "source": "pg.tovin",
+          "revelation": "He opened the latch after noticing play in the pin.",
+          "condition": "Earn a voluntary account or obtain lawful testimony."
+        }
+      ],
+      "developments": [
+        {
+          "id": "warning",
+          "condition": "Day 1 10:00; independent, unless replaced by an actual prior decision",
+          "event": "Edda posts the flood warning.",
+          "consequences": "Public notice becomes discoverable; no automatic route closure."
+        },
+        {
+          "id": "inspection",
+          "condition": "Day 1 11:00, if Jory remains available",
+          "event": "Jory undertakes inspection.",
+          "consequences": "Resolve travel and observation; he reports only what he saw."
+        },
+        {
+          "id": "review",
+          "condition": "Day 2 09:00",
+          "event": "Wardens review available evidence.",
+          "consequences": "Authorize a safe response, postpone, or issue an explicit restriction with proper authority; private adjudication if unresolved."
+        }
+      ],
+      "activation": "Discover notice, encounter a relevant witness or inspect the bank. No acceptance required for independent events.",
+      "alternatives": [
+        "Help Edda investigate without blaming Tovin.",
+        "Offer supervised repair or arrange a qualified worker.",
+        "Decline and let the Wardens act on their evidence."
+      ],
+      "rewards": [
+        "Potential agreed inspection payment, only from funded available resources.",
+        "Reputation changes only when justified and recorded."
+      ],
+      "endings": [
+        {
+          "id": "safe",
+          "outcome": "completed",
+          "condition": "A lawful adequate repair and inspection occur.",
+          "consequences": "Reduce access risk; no invented repair or skill credit."
+        },
+        {
+          "id": "restricted",
+          "outcome": "partial",
+          "condition": "Warning/restriction remains while repair is pending.",
+          "consequences": "Affected access changes only through a supported operation."
+        },
+        {
+          "id": "deferred",
+          "outcome": "alternative",
+          "condition": "No competent repair authorized.",
+          "consequences": "Leave danger and pending review in state; do not invent a flood casualty."
+        }
+      ],
+      "deadline": {
+        "kind": "none"
+      },
+      "dependencies": [],
+      "links": [
+        "pg.q-punch"
+      ],
+      "locations": [
+        "pg.square",
+        "pg.forest",
+        "pg.ruin"
+      ]
+    },
+    {
+      "id": "pg.q-punch",
+      "version": 1,
+      "name": "The Missing Punch",
+      "tier": 3,
+      "tranche": "world",
+      "driver": "world",
+      "category": "Commerce and social investigation",
+      "premise": "A smith needs a borrowed tool returned; a missing ledger receipt complicates payment.",
+      "history": "Bram lent the punch informally; the cooperative's lease receipt was misfiled.",
+      "truth": "Two independent mistakes are being conflated. Tovin has the punch with permission; Mara's receipt exists in her old ledger. Nell's wages are a separate obligation.",
+      "themes": [
+        "Trust",
+        "Work",
+        "Accounting"
+      ],
+      "stakes": "A repair order may be delayed; cooperative trust and Nell's wages are at risk if people conflate obligations.",
+      "cast": [
+        {
+          "npc": "pg.bram",
+          "motive": "Recover the punch.",
+          "limits": "Will not tolerate a false accusation."
+        },
+        {
+          "npc": "pg.mara",
+          "motive": "Locate her receipt and keep her staff paid.",
+          "limits": "Only consented inspection of private accounts."
+        },
+        {
+          "npc": "pg.tovin",
+          "motive": "Return the tool once safe.",
+          "limits": "May leave the ruin without it if threatened."
+        },
+        {
+          "npc": "pg.nell",
+          "motive": "Be paid on time.",
+          "limits": "Knows only the promise and heard dispute."
+        }
+      ],
+      "secrets": [
+        "The loan was verbal; the receipt is misfiled rather than stolen."
+      ],
+      "clues": [
+        {
+          "id": "loan",
+          "source": "pg.bram",
+          "revelation": "He lent the punch to Tovin.",
+          "condition": "Ask him privately without assuming theft."
+        },
+        {
+          "id": "receipt",
+          "source": "pg.inn",
+          "revelation": "A receipt bearing the relevant actual agreed terms lies under an old month tab.",
+          "condition": "Mara permits a narrow search."
+        },
+        {
+          "id": "tool",
+          "source": "pg.tovin",
+          "revelation": "He still has the borrowed punch.",
+          "condition": "Speak with him or actually see the object."
+        }
+      ],
+      "developments": [
+        {
+          "id": "search",
+          "condition": "Day 1 12:00, if Mara and Bram are available",
+          "event": "They compare records at the smithy.",
+          "consequences": "A voluntary account may reveal the discrepancy; do not telepathically inform others."
+        },
+        {
+          "id": "wage",
+          "condition": "Day 2 08:00; existing funded contract only",
+          "event": "Registered wage falls due.",
+          "consequences": "Engine settles actual payment or reports a lawful default, not narrative fiat."
+        },
+        {
+          "id": "order",
+          "condition": "Day 2 12:00",
+          "event": "Bram evaluates whether to accept the repair order.",
+          "consequences": "Needs tool and materials; no production credit without valid work."
+        }
+      ],
+      "activation": "Hear the request or examine a disclosed receipt. The wage is independent of the player.",
+      "alternatives": [
+        "Negotiate the return and help reconcile the receipt.",
+        "Keep out of the cooperative's affairs and purchase normally.",
+        "Offer a legal replacement if both parties accept its terms."
+      ],
+      "rewards": [
+        "Negotiated trade/repair or service payment if funded; no guaranteed reward."
+      ],
+      "endings": [
+        {
+          "id": "returned",
+          "outcome": "completed",
+          "condition": "Tool returned and receipt reconciled with consent.",
+          "consequences": "Order can proceed if other prerequisites hold."
+        },
+        {
+          "id": "separate",
+          "outcome": "partial",
+          "condition": "Only one dispute resolved.",
+          "consequences": "Other obligation remains separate and unresolved."
+        },
+        {
+          "id": "declined",
+          "outcome": "alternative",
+          "condition": "Player declines or parties refuse.",
+          "consequences": "NPCs pursue their own plans, wages still due."
+        }
+      ],
+      "deadline": {
+        "kind": "none"
+      },
+      "dependencies": [],
+      "links": [
+        "pg.q-water"
+      ],
+      "locations": [
+        "pg.inn",
+        "pg.smithy",
+        "pg.ruin"
+      ]
+    },
+    {
+      "id": "pg.q-bronze",
+      "version": 1,
+      "name": "A Price for Old Brass",
+      "tier": 3,
+      "tranche": "world",
+      "driver": "world",
+      "category": "Exploration and optional conflict",
+      "premise": "Someone has been asking about the old sluice's fittings.",
+      "history": "After closure the Wardens retained title to the bronze plate; Silas was refused salvage permission.",
+      "truth": "Silas wants the plate, not to destroy the sluice. He is willing to bargain, leave, or resist a lawful attempt to stop him according to actual circumstances.",
+      "themes": [
+        "Ownership",
+        "Desperation",
+        "Restraint"
+      ],
+      "stakes": "A disputed removal may damage local relations; a fight may cause real injury or death.",
+      "cast": [
+        {
+          "npc": "pg.silas",
+          "motive": "Acquire the fitting and escape debt.",
+          "limits": "Will not attack merely because the player arrives; has no plot armor."
+        },
+        {
+          "npc": "pg.edda",
+          "motive": "Protect claimed property.",
+          "limits": "Must establish authority and evidence."
+        },
+        {
+          "npc": "pg.tovin",
+          "motive": "Keep repair access.",
+          "limits": "Not Silas's accomplice."
+        }
+      ],
+      "secrets": [
+        "Silas has no license; the sack is empty."
+      ],
+      "clues": [
+        {
+          "id": "license",
+          "source": "pg.edda",
+          "revelation": "The committee refused his request.",
+          "condition": "Ask about the salvage record lawfully."
+        },
+        {
+          "id": "sack",
+          "source": "pg.ruin",
+          "revelation": "An empty sack is concealed behind the counting-room wall.",
+          "condition": "Inspect reachable space; no invisible container transfer."
+        },
+        {
+          "id": "intent",
+          "source": "pg.silas",
+          "revelation": "He hopes to remove the plate tonight.",
+          "condition": "Obtain a voluntary admission or witness an actual attempt."
+        }
+      ],
+      "developments": [
+        {
+          "id": "approach",
+          "condition": "Day 1 18:00, if Silas is free and the opportunity remains",
+          "event": "Silas heads to the ruin.",
+          "consequences": "Move him only through supported travel; no automatic player movement."
+        },
+        {
+          "id": "attempt",
+          "condition": "After actual arrival, if plate remains and access is possible",
+          "event": "He attempts to arrange removal.",
+          "consequences": "Stop for scoped DM adjudication if effect cannot be represented. Do not invent item transfer."
+        },
+        {
+          "id": "reckoning",
+          "condition": "Day 2 09:00",
+          "event": "Wardens consider evidence of a removal or attempt.",
+          "consequences": "Only known facts and supported property changes enter adjudication."
+        }
+      ],
+      "activation": "Discover the request, follow evidence or witness an attempt; no mandatory fight.",
+      "alternatives": [
+        "Negotiate a lawful salvage arrangement with the actual owner.",
+        "Warn the Wardens and observe what they do.",
+        "Confront Silas with real evidence, allow retreat, or fight only if an actual hostile encounter develops.",
+        "Ignore the affair."
+      ],
+      "rewards": [
+        "Any offered reward requires agreement and funded account; actual recovered property belongs to its established owner."
+      ],
+      "endings": [
+        {
+          "id": "lawful",
+          "outcome": "completed",
+          "condition": "Silas leaves or obtains a lawful arrangement before unauthorized removal.",
+          "consequences": "Ownership and terms remain explicit."
+        },
+        {
+          "id": "loss",
+          "outcome": "failed",
+          "condition": "Plate is actually removed without authorization.",
+          "consequences": "Record property loss and witness-specific knowledge; no automatic accusation."
+        },
+        {
+          "id": "withdrawn",
+          "outcome": "alternative",
+          "condition": "Access changes or Silas chooses to abandon the attempt.",
+          "consequences": "No forced encounter, no reward for an unperformed service."
+        }
+      ],
+      "deadline": {
+        "kind": "none"
+      },
+      "dependencies": [],
+      "links": [
+        "pg.q-water"
+      ],
+      "locations": [
+        "pg.square",
+        "pg.ruin"
+      ]
+    }
+  ],
+  "milestone": []
+}
