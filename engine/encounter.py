@@ -105,11 +105,15 @@ def interrupt_work(db, ident, actor):
         queue_work(db, actor, ident, {"op":"pause_project", "project":actor["assigned_work"]["project"]})
 
 
-def set_life(db,ident,actor,status):
+def set_life(db,ident,actor,status,*,cause=None):
     require(actor.get("life")!="dead" or status=="dead","true death is irreversible")
     if status!="alive" and "creature" in actor and actor.get("life")!="dead":
         from .creatures import terms, zero_hp
         if terms(db,actor)["remains"]: status=zero_hp(db,ident,actor)   # R-M8-10: typed, terminal, no countdown
+    if status == "dying":
+        from .bindings import on_dying
+        if on_dying(db, actor, cause):
+            status = "stable"
     actor["life"]=status
     if status in ("dying","dead","stable"):
         from . import atlas
@@ -255,7 +259,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
             deadline=db.execute("select deadline,due from survival join scheduled on id=deadline where actor=?",(ident,)).fetchone()
             if deadline["due"]-6<=now: set_life(db,ident,actor,"dead")
             else: db.execute("update scheduled set due=due-6 where id=?",(deadline["deadline"],))
-        else: set_life(db,ident,actor,"dying" if terms["lethal"] else "stable")
+        else: set_life(db,ident,actor,"dying" if terms["lethal"] else "stable",cause="lethal_damage")
     else:
         active=maintained(db,ident)
         for key in active:
@@ -268,17 +272,31 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     return amount
 
 
-def consume_turn(db,actor,reaction=False):
+def turn_available(db,actor,reaction=False):
     battle=db.execute("select turn from battle").fetchone()
-    if not battle: return
+    if not battle: return False
     row=db.execute("select * from combatant where actor=?",(actor,)).fetchone()
     require(row,"actor outside encounter")
     if reaction:
         require(not row["reacted"],"reaction spent")
-        db.execute("update combatant set reacted=1 where actor=?",(actor,))
     else:
         require(row["position"]==battle[0] and not row["acted"],"no action available")
-        db.execute("update combatant set acted=1 where actor=?",(actor,))
+    return True
+
+
+def consume_turn(db,actor,reaction=False):
+    if turn_available(db,actor,reaction):
+        column = "reacted" if reaction else "acted"
+        db.execute(f"update combatant set {column}=1 where actor=?",(actor,))
+
+
+def spend_item_reaction(db, defender, actor, prepared):
+    from .bindings import spend_event_charge
+    guard, state = prepared
+    consume_turn(db, defender, True)
+    spend_event_charge(actor, guard, state)
+    actor["rest_until"] = None
+    return guard
 
 
 def recover_mana(db,actor,seconds,view):
@@ -608,7 +626,7 @@ def cast(db,a,rolls):
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -642,6 +660,12 @@ def cast(db,a,rolls):
         from .creatures import biological
         biological(db,other,"ordinary healing")   # R-M8-08 (c), before any payment or dice
     if e["op"]=="damage": harm_for(db,other,a["harm"])   # R-M8-08 (c), before payment or dice
+    item_reaction = None
+    if "reaction_item" in a:
+        from .bindings import item_reaction as prepare_item_reaction
+        require("target_reaction" not in a and target != ident, "declare only one target reaction")
+        triggers = {"physical_attack"} if e["op"] == "damage" and plan["resolve"] == "physical" else set()
+        item_reaction = prepare_item_reaction(db, target, other, a["reaction_item"], triggers)
     consume_turn(db,ident)
     if e["op"]=="transfer":
         from .spells import spi_term
@@ -682,6 +706,8 @@ def cast(db,a,rolls):
             |({"material_projectile"} if ref["id"] in MATERIAL_PROJECTILES and plan["resolve"]!="automatic" else set())\
             |({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"]!="automatic" else set())
         guard=reaction_spell(db,a["target_reaction"],target,other,triggers,{e["channel"]},rolls,ident)
+    elif item_reaction and succeeds:
+        guard = spend_item_reaction(db, target, other, item_reaction)
     crit=False
     if succeeds and plan["resolve"]!="automatic":
         view=c.derived(db,other)
@@ -916,12 +942,22 @@ def dispatch(db,a,aid,slot,rng):
     return result if public else {"concealed":True}
 
 
+def prepare_physical_item(db, attack, defender):
+    if "reaction_item" not in attack:
+        return None
+    from .bindings import item_reaction
+    require(attack.get("reaction") in (None, "item") and "reaction_spell" not in attack
+            and "defending_item" not in attack, "declare only one target reaction")
+    require(attack.get("category") != "unaware", "an unaware defender cannot react")
+    return item_reaction(db, attack["target"], defender, attack["reaction_item"], {"physical_attack"})
+
+
 def physical(db,a,rolls,consume=True):
     op=a["op"]
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -940,6 +976,7 @@ def physical(db,a,rolls,consume=True):
         if "creature" in actor and a.get("weapon") is None:
             from .creatures import rider_scene, terms
             rider_scene(db,bool(((terms(db,actor) or {}).get("rider") or {}).get("numbed")))
+    item_reaction = prepare_physical_item(db, a, other)
     if consume: consume_turn(db,ident)
     if op=="decisive":
         actor["rest_until"]=None
@@ -955,7 +992,7 @@ def physical(db,a,rolls,consume=True):
         from .creatures import terms as creature_terms
         living_body=not ("creature" in other and creature_terms(db,other)["remains"])
         wound(other,"catastrophic" if a["outcome"]=="dead" else "acute" if living_body else "structural")
-        set_life(db,target,other,a["outcome"])
+        set_life(db,target,other,a["outcome"],cause="decisive_dying")
         out={"life":other["life"]}
     else:
         terms=a["harm"]
@@ -1055,7 +1092,10 @@ def physical(db,a,rolls,consume=True):
             dis=dis or armor_dis
             if "heavy" in weapon["properties"] and c.derived(db,actor)["effective"]["STR"]<2: dis=True
             require((defense=="spell")==("reaction_spell" in a),"declare the reaction spell with its reaction")
-            if defense=="spell":
+            if item_reaction:
+                guard = spend_item_reaction(db, target, other, item_reaction)
+                dc += guard["defense"]
+            elif defense=="spell":
                 require(category!="unaware","an unaware defender cannot react")
                 triggers={"physical_attack","damage"}|({"material_projectile"} if ranged else set())\
                     |({"supernatural_damage"} if boolean(a.get("supernatural",False)) or binding_components else set())|({"sight_attack"} if a.get("sight_dependent") is True else set())
@@ -1339,6 +1379,13 @@ def maneuver(db,a,rolls):
     cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2}[name]
     if name in ("sprint","grapple","shove","cleave"): cost+=eq.strenuous_cost(db,actor)
     require(actor["resources"]["sp"]>=cost,"insufficient maneuver stamina")
+    # A later cleave target's ineligible reaction must not roll an earlier attack.
+    if name in ("cleave", "offhand") and isinstance(a.get("attacks"), list):
+        for hit in a["attacks"]:
+            if "reaction_item" in hit:
+                defender = c.load(db, hit["target"])
+                harm_for(db, defender, hit["harm"])
+                prepare_physical_item(db, hit, defender)
     actor["resources"]["sp"]-=cost
     if name!="offhand": consume_turn(db,ident)
     save(db,ident,actor)

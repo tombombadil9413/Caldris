@@ -661,27 +661,35 @@ def natural_attack(db, actor, skill, stat, a, ident=None):
             "properties": [], "damage_type": attack["type"], "reach_m": integer(attack["reach_or_range_m"], 1)}
 
 
-def claim(x):
+def claim(x, *, allow_item=False):
     """Declared resistance terms: the target's claimed check effects, a circumstantial modifier and the circumstance."""
     fields(x, (), ("effects", "modifier", "circumstances", "creature_scope", "trait_scopes"))
     if "modifier" in x: integer(x["modifier"], -20, 20)
     if "circumstances" in x: label(x["circumstances"])
+    if "trait_scopes" in x:
+        claims = x["trait_scopes"]
+        require(isinstance(claims, list) and all(isinstance(t, dict) for t in claims), "invalid trait scope claims")
+        require(allow_item or not any("lot" in t for t in claims), "scope does not cover this native cause")
     return x
 
 
-def resist(db, target, attribute, dc, declared, why, rolls, against=None):
+def resist(db, target, attribute, dc, declared, why, rolls, against=None, *, cause=None, terms=None):
     """A creature-imposed resistance check: the row's attribute and DC, the appropriate resistance skill, and the
     shared check bridge (context "resistance"), so a resistance blessing or tonic the target holds applies."""
-    x = claim(declared or {})
+    t = terms if terms is not None else resistance_terms(db, target, attribute, dc, declared, why, against, cause)
+    return rolls.check(why, attribute, t["attribute_modifier"], t["proficiency"], t["modifier"], dc,
+                       adv=t["advantage"], dis=t["disadvantage"])
+
+
+def resistance_terms(db, target, attribute, dc, declared, why, against, cause=None):
+    x = claim(declared or {}, allow_item=cause is not None)
     action = dict(op="check", actor=target, attribute=attribute, skill=RESIST_SKILL[attribute],
                   modifier=x.get("modifier", 0), dc=dc, stakes=why, public=False, context="resistance",
                   circumstances=x.get("circumstances", why), effects=x.get("effects", []),
                   **({"creature_scope": x["creature_scope"]} if "creature_scope" in x else {}),
                   **({"trait_scopes": x["trait_scopes"]} if "trait_scopes" in x else {}),
                   **({"against": against} if against else {}))
-    t = c.check_terms(db, action, dm=True)
-    return rolls.check(why, attribute, t["attribute_modifier"], t["proficiency"], t["modifier"], dc,
-                       adv=t["advantage"], dis=t["disadvantage"])
+    return c.check_terms(db, action, dm=True, cause=cause)
 
 
 def scene_active(db):
@@ -993,7 +1001,7 @@ def ability(db, a, rolls):
     if form in FORMS:
         return FORMS[form](db, a, rolls)
     fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"),
-           ("harm", "target_reaction", "sight_dependent", "visible", "resistance"))
+           ("harm", "target_reaction", "reaction_item", "sight_dependent", "visible", "resistance"))
     label(a["reason"], 2000)
     ident, target = a["actor"], a["target"]
     require(ident != target, "an innate attack targets another creature")
@@ -1009,11 +1017,16 @@ def ability(db, a, rolls):
             "select 1 from condition_instance where target=? and kind='unseeing'", (ident,)).fetchone(), "target must be visible")
     damaging = spec["form"] == "attack" and spec["dice"][0] > 0
     require("resistance" not in a or spec["form"] == "resisted", "no resistance check to claim against")
-    if "resistance" in a: claim(a["resistance"])
     require(("harm" in a) == damaging, "declare harm terms exactly for a damaging ability")
     if damaging: e.harm_for(db, other, a["harm"])
+    require("reaction_item" not in a, "creature magical resistance resolution is not a physical attack")
     rider_scene(db, "condition:" + str(spec["rider"]) in ENCOUNTER_BOUND)
     require(beast["resources"]["mp"] is not None and beast["resources"]["mp"] >= spec["mp"], "insufficient creature mana")
+    resistance = None
+    if spec["form"] == "resisted":
+        cause = "supernatural_fear" if spec.get("against") == "fear" and spec.get("current") else None
+        resistance = resistance_terms(db, target, spec["attribute"], spec["dc"], a.get("resistance"),
+                                      "Resist " + a["ability"], spec.get("against"), cause)
     e.consume_turn(db, ident)
     payment = e.pay(db, ident, beast, spec["mp"], False, ())
     beast["rest_until"] = None
@@ -1034,7 +1047,7 @@ def ability(db, a, rolls):
         landed, crit = roll["hit"], roll["double_base_dice"]
     else:
         test = resist(db, target, spec["attribute"], spec["dc"], a.get("resistance"), "Resist " + a["ability"], rolls,
-                      spec.get("against"))
+                      spec.get("against"), terms=resistance)
         landed, crit = not test["met_dc"], False
     e.save(db, ident, beast)
     result["applied"] = landed

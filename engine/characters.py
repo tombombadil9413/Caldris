@@ -110,7 +110,7 @@ def perk_values(db, perks, key):
     return out
 
 
-def trait_checks(db, actor, claims, skill, attribute, context, against=None):
+def trait_checks(db, actor, claims, skill, attribute, context, against=None, cause=None, *, enhancements=None):
     """Shared M8C resolver for claimed trait scopes (perks now; ancestry at integration). Each claim names an owned
     source and one of its authored purposes; the engine verifies ownership, skill, attribute, context and against.
     Stacking: flat bonuses of different sources add; a scope's `excludes` names sources it does not stack with on
@@ -120,9 +120,13 @@ def trait_checks(db, actor, claims, skill, attribute, context, against=None):
     from .catalogue_map import perk_program, PERK_GROUP_CAPS
     found=[]
     for claim in claims:
-        fields(claim,("source","purpose"))
+        fields(claim,("source","purpose"),("lot",))
         ref=claim["source"];fields(ref,("id","version"))
-        if "ancestry_selection" in actor and ref==actor.get("ancestry"):
+        if "lot" in claim:
+            from .bindings import item_scope
+            scope=item_scope(db, actor, claim["lot"], ref, claim["purpose"])
+            require(scope["cause"] == cause, "scope does not cover this native cause")
+        elif "ancestry_selection" in actor and ref==actor.get("ancestry"):
             # M8C ancestry: only the one confirmed package's scopes, revalidated against the pinned sources.
             from . import ancestry as heritage
             scope=heritage.scopes(heritage.restored(db,actor)).get(claim["purpose"])
@@ -135,22 +139,37 @@ def trait_checks(db, actor, claims, skill, attribute, context, against=None):
         require(scope["attributes"] is None or attribute in scope["attributes"],"scope does not cover this attribute")
         require(context in scope["contexts"] and (scope["against"] is None or against==scope["against"]),
                 "scope does not cover this kind of check")
-        found.append((ref,scope))
-    keys=[(r["id"],s["purpose"]) for r,s in found]
+        found.append((claim,scope))
+    keys=[(claim["source"]["id"],scope["purpose"],claim.get("lot")) for claim,scope in found]
     require(len(set(keys))==len(keys),"duplicate trait scope claim")
     applied,advantage,groups=[],False,{}
-    for ref,scope in sorted(found,key=lambda x:-x[1]["amount"]):
-        held={r["id"] for r,_ in applied}
-        if any(e in held for e in scope["excludes"]) or any(ref["id"] in s["excludes"] for _,s in applied):
-            continue
-        applied.append((ref,scope))
+    item_powers = {} if enhancements is None else enhancements
+    counted = set()
+    for claim,scope in sorted(found,key=lambda x:(-x[1]["amount"], x[0].get("lot", ""))):
+        source = claim["source"]["id"]
+        # Preserve the held-trait exclusion and cap rules; item capabilities are a separate family.
+        if "lot" in claim:
+            capability = scope["capability"]
+            if capability in counted:
+                continue
+            counted.add(capability)
+            item_powers[capability] = max(item_powers.get(capability, 0), scope["amount"])
+        else:
+            traits = [(r["source"]["id"], s) for r,s in applied if "lot" not in r]
+            if any(key in scope["excludes"] or source in other["excludes"] for key,other in traits):
+                continue
+        applied.append((claim,scope))
     bonus=0
-    for ref,scope in applied:
+    for claim,scope in applied:
+        if "lot" in claim:
+            continue
         if scope["grant"]=="advantage": advantage=True
         elif scope["group"]: groups[scope["group"]]=groups.get(scope["group"],0)+scope["amount"]
         else: bonus+=scope["amount"]
     bonus+=sum(min(v,PERK_GROUP_CAPS.get(g,v)) for g,v in groups.items())
-    return bonus,advantage,[{"source":r,"purpose":s["purpose"]} for r,s in applied]
+    if enhancements is None:
+        bonus += sum(item_powers.values())
+    return bonus,advantage,[claim for claim,_ in applied]
 
 
 def perk_tree(db, actor, tree=None):
@@ -379,7 +398,7 @@ def spellbook(db,actor):
     return result
 
 
-def check_terms(db, action, dm=False):
+def check_terms(db, action, dm=False, *, cause=None):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
     fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes"))
     if "strenuous" in action: boolean(action["strenuous"])
@@ -407,7 +426,16 @@ def check_terms(db, action, dm=False):
         require(action["skill"] in ("Sleight of Hand", "Stealth") and "concealable" in record(db, line["entry"], {"weapon"}).get("properties", []),
                 "not a concealment check with a concealable weapon")
         concealing = True
-    spell_bonus, advantage = spell_modifiers(db, action, context)
+    enhancements = {}
+    trait_bonus, trait_advantage = 0, False
+    if "trait_scopes" in action:
+        require(dm, "DM adjudication required")
+        trait_bonus, trait_advantage, _ = trait_checks(
+            db, actor, action["trait_scopes"], action["skill"], action["attribute"], context,
+            action.get("against"), cause, enhancements=enhancements)
+    spell_bonus, advantage = spell_modifiers(db, action, context, cause=cause, enhancements=enhancements)
+    spell_bonus += trait_bonus + sum(enhancements.values())
+    advantage = advantage or trait_advantage
     from .equipment import physically_demanding
     from .encounter import protection
     if physically_demanding(action):
@@ -434,16 +462,11 @@ def check_terms(db, action, dm=False):
         from .creatures import scoped
         floor, extra = scoped(db, actor, action["creature_scope"], action["skill"], context, action.get("against"))
         spell_bonus += extra
-    if "trait_scopes" in action:   # M8C: DM-adjudicated scopes of held perks (kernel requires a DM transaction)
-        extra, granted, _ = trait_checks(db, actor, action["trait_scopes"], action["skill"], action["attribute"],
-                                         context, action.get("against"))
-        spell_bonus += extra
-        advantage = advantage or granted
     return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
-def spell_modifiers(db, action, context):
+def spell_modifiers(db, action, context, *, cause=None, enhancements=None):
     """Active check-modifier effects the declaring party claims apply. The engine verifies the effect is on this
     actor, covers this skill and context, and does not stack; the authored circumstance is the adjudicator's."""
     ids = action.get("effects", [])
@@ -460,11 +483,20 @@ def spell_modifiers(db, action, context):
             scope = consumable_program(ref, record(db, ref, {"consumable"}))["scopes"][row["channel"][6:]]
         else:
             scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][6:]]
-        require(row["spell"] not in spells and scope.get("exclusive", row["spell"]) not in groups, "these effects do not stack")
-        spells.add(row["spell"]); groups.add(scope.get("exclusive", row["spell"]))
+        # Quiet Mind's pinned magical-fear bonus has the same condition and capability as Steady Heart.
+        # Broader fear or resistance programs keep their authored scope and independent lifetime.
+        shared_fear = (enhancements is not None and cause == "supernatural_fear"
+                       and row["spell"] == "consumable.quiet_mind" and row["channel"] == "check:magical_fear")
+        if not shared_fear:
+            require(row["spell"] not in spells and scope.get("exclusive", row["spell"]) not in groups,
+                    "these effects do not stack")
+            spells.add(row["spell"]); groups.add(scope.get("exclusive", row["spell"]))
         require(scope["skills"] == ["any"] or action["skill"] in scope["skills"], "effect does not cover this skill")
         require(context in scope["contexts"], "effect does not cover this kind of check")
-        if scope["grant"] == "advantage": advantage = True
+        if shared_fear:
+            from .bindings import FEAR_CAPABILITY
+            enhancements[FEAR_CAPABILITY] = max(enhancements.get(FEAR_CAPABILITY, 0), row["power"])
+        elif scope["grant"] == "advantage": advantage = True
         else: bonus += row["power"]
         if scope["use"] == "once": stop_effect(db, ident)
     return bonus, advantage

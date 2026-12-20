@@ -1,5 +1,6 @@
 """Executable binding energy and reviewed, vessel-specific experimental procedures."""
 from hashlib import sha256
+import json
 
 from . import characters as c, equipment as eq, encounter, kernel
 from .resolution import boolean, fields, identifier, integer, label, require
@@ -30,18 +31,35 @@ CATALOGUE_BINDINGS = {
                                     {"scope": "wearer", "vessel": "armor", "group": "armor-dr", "armor_dr": 1}),
     "enchant.glacial_plate": ("c621e179d716816a8e477d6746c47fd7452bf12d4addb7222eb42807b38bcff9",
                               {"scope": "wearer", "vessel": "armor", "group": "resist-cold", "resistance": "cold"}),
+    "enchant.steady_heart": ("c4c8c4b5f03be67bab91234ce59a929ef96881db817f57e5d8feeda3bed3e6b8",
+                            {"scope": "wearer", "group": "supernatural-fear",
+                             "worn_effect": ("item.work_tunic", "torso")}),
+    "enchant.deflection_band": ("46f4373ed2dab1697ef7ce42d1639d79a54c4d1fbced281e195736a60a4f12ba",
+                               {"scope": "wearer", "group": "physical-defense-reaction",
+                                "worn_effect": ("item.work_gloves", "gloves"), "event": "physical_attack"}),
+    "enchant.ward_of_the_last_breath": ("577caac4f91bee1defa012514080c51c59e83b74b203af10cb342939a5819125",
+                                      {"scope": "wearer", "group": "enter-dying",
+                                       "worn_effect": ("item.travel_cloak", "shoulders"), "event": "enter_dying"}),
 }
 
 
 def catalogue_effect(ref, data):
     """Resolve only the published revision of an immutable source row."""
     mapped = CATALOGUE_BINDINGS.get(ref["id"])
-    if mapped is None or ref["version"] != 1:
+    if mapped is None or type(ref["version"]) is not int or ref["version"] != 1:
         return None
     pin, effect = mapped
     source = data.get("catalogue_source")
     if not isinstance(source, str) or sha256(source.encode()).hexdigest() != pin:
         return None
+    if "worn_effect" in effect:
+        row = json.loads(source)
+        require(data["wearer_load"] == row["personal_arcane_load"]["load"]
+                and data["item_capacity"] == row["item_capacity_cost"]
+                and data["power_source"] == row["energy"]["type"], "binding energy or capacity mismatch")
+        if "event" in effect:
+            effect = dict(effect, energy=row["energy"], kindled_only=row["unkindled_use"] != "yes")
+            validate_energy(effect["energy"])
     return {"scope": "intrinsic", **effect}
 
 
@@ -54,6 +72,12 @@ def definition(db, ref):
 
 def require_vessel(db, item, binding):
     effect = binding["binding"]
+    if "worn_effect" in effect:
+        vessel, slot = effect["worn_effect"]
+        data = c.record(db, item["entry"], {"equipment"})
+        require(item["entry"] == {"id": vessel, "version": 1}
+                and data.get("profile", {}).get("category") == "clothing"
+                and (eq.where(item) not in eq.WORN or eq.where(item) == slot), "incompatible worn vessel")
     if "vessel" in effect:
         c.record(db, item["entry"], {effect["vessel"]})
     if effect["scope"] == "intrinsic":
@@ -65,7 +89,8 @@ def require_vessel(db, item, binding):
 
 
 # Hook (a), M8D shared contract v1. Initial integration is a worn work tunic only.
-# The catalogue entry stays staged until the shared event/cause consumer is installed.
+FEAR_CAPABILITY = ("bonus", "resist_supernatural_fear", ("resistance",), "fear", "supernatural_fear")
+
 def item_scope(db, actor, lot_id, ref, purpose):
     """Return one vetted item scope for the shared check resolver."""
     fields(ref, ("id", "version"))
@@ -88,7 +113,58 @@ def item_scope(db, actor, lot_id, ref, purpose):
     require(purpose == "resist_supernatural_fear", "no such item scope purpose")
     return dict(purpose=purpose, skills=("any",), contexts=("resistance",), attributes=None,
                 grant="bonus", amount=2, against="fear", excludes=(), group=None,
-                cause="supernatural_fear", capability=("bonus", purpose, ("resistance",), "fear", "supernatural_fear"))
+                cause="supernatural_fear", capability=FEAR_CAPABILITY)
+
+
+def event_charge(db, actor, item, ref, event):
+    """Validate one native event against an equipped lot and project its current charge."""
+    require(ref in item.get("enchants", ()), "binding not on the claimed lot")
+    data = definition(db, ref)
+    effect = data["binding"]
+    require(effect.get("event") == event, "ineligible item event")
+    require_vessel(db, item, data)
+    require(eq.where(item) == effect["worn_effect"][1] and eq.active(item) and item["count"] == 1
+            and ref["id"] not in item.get("disabled", {}), "binding inactive or suppressed")
+    require(not effect.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled effect")
+    state = energy_at(db, item, ref)
+    require(not state["active"] and state["charges"] >= effect["energy"]["cost_per_activation"],
+            "insufficient charges or already active")
+    return state
+
+
+def item_reaction(db, defender, actor, spec, triggers):
+    fields(spec, ("lot", "binding"))
+    ref = spec["binding"]
+    fields(ref, ("id", "version"))
+    require("physical_attack" in triggers and ref["id"] == "enchant.deflection_band", "ineligible item reaction")
+    encounter.living(actor, True)
+    encounter.turn_available(db, defender, reaction=True)
+    item = eq.lot(actor, identifier(spec["lot"]))
+    state = event_charge(db, actor, item, ref, "physical_attack")
+    return {"lot": spec["lot"], "binding": ref, "defense": 2, "charge": 1}, state
+
+
+def spend_event_charge(actor, guard, state):
+    item = eq.lot(actor, guard["lot"])
+    item["energy"][guard["binding"]["id"]] = dict(state, charges=state["charges"]-guard["charge"])
+
+
+def on_dying(db, actor, cause):
+    """Use the first eligible worn ward at a true living transition."""
+    if cause not in ("lethal_damage", "decisive_dying") or actor.get("life") in ("dying", "dead"):
+        return False
+    ref = {"id": "enchant.ward_of_the_last_breath", "version": 1}
+    candidates = [item for item in actor["gear"] if ref in item.get("enchants", ())]
+    for item in sorted(candidates, key=eq.identity):
+        if eq.where(item) != "shoulders" or not eq.active(item) or ref["id"] in item.get("disabled", {}):
+            continue
+        state = energy_at(db, item, ref)
+        if state["active"] or not state["charges"]:
+            continue
+        state = event_charge(db, actor, item, ref, "enter_dying")
+        spend_event_charge(actor, {"lot": eq.identity(item), "binding": ref, "charge": 1}, state)
+        return True
+    return False
 
 
 def validate_energy(spec):
@@ -122,12 +198,13 @@ def validate_state(db, item):
     require(isinstance(state, dict), "invalid binding energy")
     expected = set()
     for ref in item.get("enchants", []):
-        spec = definition(db, ref)["binding"].get("energy")
+        effect = definition(db, ref)["binding"]
+        spec = effect.get("energy")
         if not spec:
             continue
         key = ref["id"]
         expected.add(key)
-        entry = state[key]
+        entry = state.get(key)
         fields(entry, ("at", "charges", "elapsed", "active"))
         integer(entry["at"], 0, kernel.state(db)["seconds"])
         limit = spec.get("max_charges", 0)
@@ -135,6 +212,7 @@ def validate_state(db, item):
         integer(entry["elapsed"], 0, spec.get("hours_per_charge", 1) * 3600 - 1)
         require(entry["charges"] < limit or not entry["elapsed"], "stored excess recharge")
         if boolean(entry["active"]):
+            require("event" not in effect, "event binding cannot stay active")
             require(key not in item.get("disabled", {}) and item.get("condition", 1) > 0, "disabled energy use")
     require(state.keys() == expected, "unbound charges")
 
@@ -166,6 +244,7 @@ def activate(db, actor, item, ref, rolls):
             "no available activation")
     binding = definition(db, ref)["binding"]
     require(not binding.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled effect")
+    require("event" not in binding, "binding requires its native event")
     state = energy_at(db, item, ref)
     require(not state["active"], "already active")
     energy = binding["energy"]
