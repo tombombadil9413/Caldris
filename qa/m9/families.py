@@ -233,6 +233,8 @@ def classify(raw,ledger):
             terms[k]=" | ".join(a["traits"])
         elif family=="creature":
             tags[k].add("biology")
+            if l["status"] in ("ready", "tested"):
+                scope[k] = "partial" if l.get("blocked") else "mapped"
             if a["harvest_candidates"]: tags[k].add("harvest")
             if not a["living"]: tags[k].add("nonliving")
             if a["attack"]["resolution"]=="magical_attack": tags[k].add("hit")
@@ -242,7 +244,7 @@ def classify(raw,ledger):
             if l["status"]=="tested":
                 tags[k]={"facility"}
                 scope[k]="partial"
-            if a["skill"]=="Pottery": tags[k].add("trade")
+            if a["skill"]=="Pottery" and l["status"] not in ("ready", "tested"): tags[k].add("trade")
             terms[k]=f"{a['skill']} {a['attribute']} DC{a['base_dc']} / {a['facility']} / {a['base_work_minutes']} min"
         elif family=="consumable":
             tags[k].add("dose")
@@ -253,7 +255,8 @@ def classify(raw,ledger):
                 for rule in l.get("blocked",{}).values():
                     tags[k].update({"B-INJURY":{"injury"},"B-WEATHER":{"weather"},
                                     "R-M8-03":{"object"}}.get(rule,set()))
-                if title in ("stone_guard","stone_skin","storm_dash","windstride"):
+                if title in ("stone_guard","stone_skin","storm_dash","windstride") and any(
+                        code == "R-M8-07" for code in (l.get("blocked") or {}).values()):
                     tags[k].add("stacking")
             e=a["effect"]
             terms[k]=" | ".join([a["form"],e["description"],e["limitations"],e["duration_label"],e["quality_scaled_field"]])
@@ -297,7 +300,7 @@ def classify(raw,ledger):
             if p["energy_reservation"]: tags[b].add("reservoir")
             if ledger[b]["status"]=="tested":
                 scope[b]="partial"
-                tags[b]={"facility","R-M8-07"}
+                tags[b]={"facility"} | ({"R-M8-07"} if "R-M8-07" in (ledger[b].get("blocked") or {}).values() else set())
             if a["scroll_spell_id"]: edges[b].add(a["scroll_spell_id"])
             terms[b]=f"{p['facility']} / {p['work_minutes']} min / package {p['packaging_item_id']} / {p['energy_reservation']}"
         if k.startswith("enchant."):
@@ -312,7 +315,14 @@ def classify(raw,ledger):
 def run(lab):
     raw,owner,hashes=sources(lab)
     check(set(hashes.values())==ARCHIVES,"source changed, re-review grouping")
-    ledger={x["id"]:x for x in json.loads((lab.src/"review/m8/ledger.json").read_text()) if x["head"]}
+    entries=json.loads((lab.src/"review/m8/ledger.json").read_text())
+    ledger={x["id"]:x for x in entries if x["head"]}
+    prices=json.loads((lab.src/"catalogues/reference-prices-v2.json").read_text())
+    check(len(raw)==1240 and len(ledger)==1420 and len(prices)==6 and len(entries)==1426,
+          "authored, derived and revision totals")
+    check(set(raw)=={k for k,r in ledger.items() if r["origin"]=="authored"}, "authored heads")
+    check({(r["id"],r["version"]) for r in entries}=={(k,1) for k in ledger}|{(k,2) for k in prices},
+          "all revisions and six price changes")
     tags,edges,terms,scope=classify(raw,ledger)
     def closure(k,seen):
         check(k not in seen,"cycle "+k)
@@ -337,7 +347,9 @@ def run(lab):
         rows.append(dict(id=k,v=l["version"],family=l["family"],origin=l["origin"],status=l["status"],scope=scope[k],
                          direct=" ".join(sorted(tags[k])),requires=" ".join(sorted(edges[k])),
                          lot_refs=" ".join(sorted(refs)),closure=" ".join(sorted(needs[k])),
-                         exclusions=" | ".join(l.get("blocked") or {}),terms=terms[k],row_sha256=l["row_sha256"]))
+                         handler=l.get("family_handler") or "", declared_tests=" | ".join(l.get("tests") or ()),
+                         exclusions=" | ".join(f"{facet}: {code}" for facet,code in (l.get("blocked") or {}).items()),
+                         terms=terms[k],row_sha256=l["row_sha256"]))
     write(lab,"dependencies.csv",rows)
     results={}
     for family in ["spell","perk","creature","enchantment","ancestry","recipe","consumable","equipment-materials",
@@ -360,4 +372,5 @@ def run(lab):
                 best.append(dict(size=n,rows=maximum,sets=[g for x,g in options if x==maximum]))
         results[family]=dict(rows=len(ids),touches=Counter(t for k in ids for t in needs[k]),best=best)
     lab.save("leverage.json",results)
-    lab.emit("coverage","every head classified with reference closure",rows=len(rows),scope=Counter(scope.values()))
+    lab.emit("coverage","every head classified with reference closure",rows=len(rows),authored=len(raw),derived=len(ledger)-len(raw),revisions=len(entries),
+             scope=Counter(scope.values()))

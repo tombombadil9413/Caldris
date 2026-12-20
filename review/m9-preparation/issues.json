@@ -359,5 +359,49 @@
       "digests": "retest-b6a6569/summary.json",
       "log": "retest-b6a6569/acceptance-0/events.jsonl"
     }
+  },
+  {
+    "id": "QA-008",
+    "priority": 1,
+    "severity": "incorrect rule",
+    "build": "M8 R-M8-08 approval",
+    "commit": "d75e6449f3e1e40a2094180c5bf2cd41b8c90d86",
+    "rule": "R-M8-08(b), finite per-remains work opportunity",
+    "expected": "After a failed attempt and restore, a different harvester using identical terms is refused before dice and work.",
+    "observed": "A different harvester succeeded for one unit of bear fur after the original failed attempt.",
+    "proposal": "Bind attempts to material and work opportunity. Allow a genuinely changed basis once, preserve elapsed work and exact finite yield.",
+    "status": "open",
+    "reproduce": "python -B qa/m9/run.py --engine ../cal-r08-before --commit d75e6449f3e1e40a2094180c5bf2cd41b8c90d86 --seed 907 --scenarios creature_audit --out ../replay-before",
+    "evidence": "core-d75e644/creature_audit-0/events.jsonl",
+    "digests": "core-d75e644/summary.json",
+    "original_reproduction": "creatures-d75e644/creature_audit-0/events.jsonl",
+    "latest": {
+      "commit": "d75e6449f3e1e40a2094180c5bf2cd41b8c90d86",
+      "result": "reproduced",
+      "digests": "core-d75e644/summary.json",
+      "log": "core-d75e644/creature_audit-0/events.jsonl"
+    }
+  },
+  {
+    "id": "QA-009",
+    "priority": 1,
+    "severity": "incorrect rule",
+    "build": "M8 R-M8-08 approval",
+    "commit": "d75e6449f3e1e40a2094180c5bf2cd41b8c90d86",
+    "rule": "R-M8-08(c), ordinary recovery requires compatible life and anatomy",
+    "expected": "Reject ordinary Mend on a nonliving iron golem before payment or dice.",
+    "observed": "A 3 on magnitude restored 3 HP to the iron golem and spent 2 MP.",
+    "proposal": "Validate all recovery recipients before payment, prohibit biological HP recovery and wounds without relevant anatomy, preserve ordinary damage and explicit compatible repair.",
+    "status": "open",
+    "reproduce": "python -B qa/m9/run.py --engine ../cal-r08-before --commit d75e6449f3e1e40a2094180c5bf2cd41b8c90d86 --seed 907 --scenarios creature_audit --out ../replay-before",
+    "evidence": "core-d75e644/creature_audit-0/events.jsonl",
+    "digests": "core-d75e644/summary.json",
+    "original_reproduction": "creatures-d75e644/creature_audit-0/events.jsonl",
+    "latest": {
+      "commit": "d75e6449f3e1e40a2094180c5bf2cd41b8c90d86",
+      "result": "reproduced",
+      "digests": "core-d75e644/summary.json",
+      "log": "core-d75e644/creature_audit-0/events.jsonl"
+    }
   }
 ]
