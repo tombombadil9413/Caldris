@@ -819,6 +819,48 @@ class AreaDamage(M3):
     def at(self, who, cover="none", harm=HARM, **kw):
         return dict(target=who, basis="Declared inside the blast radius", harm=harm, cover=cover, **kw)
 
+    AREA_ENTRIES = ("flame.fireball", "flame.inferno", "arcane.force_cataclysm", "frost.glacial_silence",
+                    "hybrid.hail_squall", "frost.avalanche", "storm.skybreaker", "storm.tempest",
+                    "storm.lightning_bolt", "stone.fault_strike", "stone.earthshatter", "storm.lightning_chain",
+                    "flame.combustion_pulse")
+
+    def adept(self, who, spell):
+        """A caster who meets the INT gate through real advancement and study, never a fixture write."""
+        data = c.record(self.db, spell, {"spell"})
+        gate = data["int_gate"]
+        self.make(who, level=2, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA", "SPI"), 0) | {"INT": 3},
+                  affinities=sorted(set(data["currents"]))[:2], spells=[])
+        if gate > 3:
+            self.op(dict(op="award_xp", actor=who, amount=250 * 6 * 5, source=f"{who}-xp", reason="Synthetic advancement"))
+            self.op(dict(op="raise_attribute", actor=who, attribute="INT", points=gate - 3))
+        self.op(dict(op="study_spell", actor=who, spell=spell, method="master", source="Synthetic teacher",
+                     seconds=10 ** 7, public=True), [20])
+        self.assertIn(spell, c.load(self.db, who)["spells"])
+
+    def test_every_area_entry_learned_and_mastered(self):
+        for n, ident in enumerate(self.AREA_ENTRIES):
+            spell, m = ref(ident), cm.SPELLS[ident]
+            program, who = m["program"], f"ev{n}"
+            self.adept(who, spell)
+            req = program["requirements"]
+            shape = program["area"]["shapes"][0]
+            cast = lambda target, faces, distance=program["range_m"]: self.op(dict(
+                op="cast", actor=who, spell=spell, distance_m=distance, requirements=req, public=True, shape=shape,
+                vitality=True, exposed=[self.at(target)]), faces)          # tier 5 costs more than 12 MP at SPI 0
+            self.make(f"t{n}")
+            with self.assertRaisesRegex(ValueError, "out of range"):
+                cast(f"t{n}", [19], distance=program["range_m"] + 1)
+            e = program["effect"]
+            out = cast(f"t{n}", [19] + [e["sides"]] * e["count"] + TRAIL)    # max faces prove the die size
+            self.assertEqual(out["targets"][f"t{n}"]["damage"], min(e["count"] * e["sides"], 10 ** 6), ident)
+            mastered = program["stages"]["mastered"].get("effect")
+            if mastered:
+                self.master(who, spell, 6)
+                self.op(dict(op="rest", actor=who, seconds=28800, safe=True))
+                self.make(f"u{n}")
+                out = cast(f"u{n}", [19] + [1] * mastered["count"] + TRAIL)
+                self.assertEqual(out["targets"][f"u{n}"]["damage"], mastered["count"], ident)
+
     def test_fireball_independent_rolls_per_target(self):
         fire = ref("flame.fireball")
         self.learn("ev", [fire], **self.LV2)
