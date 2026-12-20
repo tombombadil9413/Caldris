@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "3f9fa169450e6d9abff847526e3d7feba047300e",
+ "parent_commit": "5b494fba6d92a9f72bcced2b485cfb4aaa2b56dc",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -22,8 +22,8 @@
   "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
   "engine/characters.py": "2056ee8e6fd65a8270adf4544a189fc5e4192623b9c5aea4861600127c14869c",
   "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
-  "engine/creatures.py": "792bf878c3f38fac65372ad48e5f9acae905e7787f7a45277727a2b7de223e0a",
-  "engine/encounter.py": "67fc9fac7da582c35974447396d499839e42a9acb1f0eb46f9bb6b17a59221c5",
+  "engine/creatures.py": "0859962f782ab73627820182816ae59a20bfd7dea8af4be5ad72a08935f9c41f",
+  "engine/encounter.py": "6247b854036216f8028c29a05820e3265c8fe9df440345ebbc26cab6bfc0471e",
   "engine/equipment.py": "c2164e6536da2c807d2d474396e42c141f89e8c3e403088f814410cb02e0c698",
   "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
   "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
@@ -55,7 +55,7 @@
   "tests/test_m6.py": "639de4c2247d899a0bb13515689b7dae3b36d222e07cc2062368c80eed7e037e",
   "tests/test_m61.py": "7da0fde087614ca0c715c1eefb48709b592c858bc9eeab8ebbf7635ac88e677d",
   "tests/test_m7.py": "0723b573aacc52498d1a3fba8ab68f1b32faa9abd1e85b26e13e91e68a61eea5",
-  "tests/test_m8_creatures.py": "3878590f81b34f10b6af08029b43c133498e8880828faec7acd42523db86ca87",
+  "tests/test_m8_creatures.py": "5950e9b6b7eff567bd6edc94a5444bc9a74927c95b4a7b0a838d0ae753d06b38",
   "tests/test_m8_equipment.py": "1d4e4e12f3344a3d46aa572f2a03d76e0ac09ccbdee990b0595a7fb03215db6d",
   "tests/test_m8_perks.py": "398f7c1b35ad4c9c00aa44b970eb55531fd6a5eaa30c74aaba74498a408a77ea",
   "tests/test_m8_portable.py": "c4fb36d0ba4a2909aa996735d99230070d6fe31dc55eab2a33c6495ef75f95dd",
@@ -155,7 +155,6 @@
   "B-WEATHER": 1,
   "C-AREA": 4,
   "C-TELEPORT": 4,
-  "C-LIFE": 28,
   "C-CHARGE": 4,
   "C-SENSE": 8,
   "AUTH-CONFLICT": 2,

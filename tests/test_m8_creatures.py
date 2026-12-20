@@ -933,6 +933,118 @@ class Lifetimes(Riders):
         self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel='slow:through'").fetchone())
 
 
+
+class ZeroHP(Riders):
+    """R-M8-10: a nonliving body at 0 HP has a typed terminal state on every damage path, never a dying window."""
+    test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
+    test_slow_and_chill_reduce_movement_without_stacking = None
+    test_numbing_and_claimed_resistance_effects = None
+    STRUCT = dict(HARM, wound="structural")
+
+    def low(self, who, hp=1):
+        body = c.load(self.db, who)
+        body["resources"]["hp"] = hp
+        self.db.execute("UPDATE actor SET document=? WHERE id=?", (k.encode(body), who))
+
+    def state(self, who):
+        body = c.load(self.db, who)
+        survival = self.db.execute("SELECT 1 FROM survival WHERE actor=?", (who,)).fetchone()
+        return body.get("life", "alive"), body["creature"].get("remains"), body["resources"]["hp"], bool(survival)
+
+    def test_every_damage_path_reaches_the_category_state(self):
+        self.make("pc")
+        # Attack: creature.skeleton (undead) is destroyed; no survival deadline is created.
+        self.spawn("sk", "creature.skeleton"); self.low("sk")
+        self.hit("pc", "sk", [20, 1, 1], harm=self.STRUCT)
+        self.assertEqual(self.state("sk"), ("dead", "destroyed", 0, False))
+        # Trauma: creature.stone_golem (construct) becomes an inert wreck.
+        self.spawn("sg", "creature.stone_golem"); self.low("sg")
+        self.dm("trauma", [6] + TRAIL, actor="pc", target="sg", reason="Synthetic rockfall", category="traumatic",
+                count=1, sides=6, flat=0, harm=self.STRUCT, public=True)
+        self.assertEqual(self.state("sg"), ("dead", "wreck", 0, False))
+        # Decisive "stable" on creature.bronze_guard (construct): still a wreck, a structural (not biological) wound.
+        self.spawn("bg", "creature.bronze_guard")
+        self.op(dict(op="decisive", actor="pc", target="bg", reason="Synthetic resolution", defenseless=True,
+                     feasible=True, unprotected=True, uncertainty=False, outcome="stable", public=True))
+        self.assertEqual(self.state("bg"), ("dead", "wreck", 0, False))
+        self.assertEqual(c.load(self.db, "bg")["wounds"], ["structural"])
+        # A cast: creature.flame_elemental, creature.astral_colossus and creature.salt_horror are destroyed.
+        for who, key in (("fe", "creature.flame_elemental"), ("ac", "creature.astral_colossus"),
+                         ("sh", "creature.salt_horror")):
+            self.spawn(who, key); self.low(who)
+            d = c.record(self.db, test_m3.DART, {"spell"})
+            self.op(dict(op="cast", actor="pc", target=who, spell=test_m3.DART, distance_m=1, harm=self.STRUCT,
+                         requirements=d["program"]["requirements"], vitality=False, public=True), [20, 6, 6, 6] + TRAIL)
+            self.assertEqual(self.state(who), ("dead", "destroyed", 0, False), key)
+        # Living controls keep the biological window: creature.wolf, and creature.shade_elemental (authored living).
+        for who, key in (("wf", "creature.wolf"), ("se", "creature.shade_elemental")):
+            self.spawn(who, key); self.low(who)
+            self.hit("pc", who, [20, 1, 1])
+            self.assertEqual(self.state(who), ("dying", None, 0, True), key)
+        e.audit_world(self.db)
+        portable.export(self.db, self.root / "z.zip"); portable.restore(self.root / "z.zip", self.root / "z")
+        self.assertEqual(c.load(k.connect(self.root / "z/state.sqlite"), "sg")["creature"]["remains"], "wreck")
+
+    def test_terminal_state_ends_holds_and_allows_no_recovery(self):
+        self.make("pc")
+        self.spawn("wa", "creature.weaver_automaton")        # a construct with an authored grapple (rank 2)
+        self.battle("wa", "pc")
+        terms = dict(attribute="STR", skill="Athletics", modifier=0)
+        self.op(dict(op="maneuver", actor="wa", name="grapple", target="pc", outcome="restrained", public=True,
+                     opposition=dict(attacker=terms, defender=terms, binary="threshold")), [20, 1])
+        self.assertTrue(self.db.execute("SELECT 1 FROM condition_instance WHERE source='wa'").fetchone())
+        self.end("wa")
+        self.low("wa")
+        self.dm("trauma", [6, 6] + TRAIL, actor="pc", target="wa", reason="Synthetic falling beam", category="traumatic",
+                count=2, sides=6, flat=0, harm=self.STRUCT, public=True)
+        self.assertEqual(self.state("wa"), ("dead", "wreck", 0, False))
+        self.assertFalse(self.db.execute("SELECT 1 FROM condition_instance WHERE source='wa'").fetchone())
+        with self.assertRaisesRegex(ValueError, "irreversible|incapacitated"):
+            self.hit("wa", "pc", [20, 1, 1])                     # no voluntary action
+        self.op(dict(op="end_battle", actor="pc", resolution="victory", reason="Synthetic", public=True))
+        with self.assertRaisesRegex(ValueError, "irreversible|nonliving"):
+            test_m3.M3.cast(self, test_m3.MEND, target="wa", faces=[20, 6, 6, 6])
+        with self.assertRaisesRegex(ValueError, "not dying"):
+            self.op(dict(op="stabilize", actor="pc", target="wa", dc=10, binary="threshold", public=True), [20])
+        with self.assertRaisesRegex(ValueError, "irreversible"):
+            self.op(dict(op="rest", actor="wa", seconds=28800, safe=True, injury_recovery_limit=99))
+        # The finite reward and harvest identity hold: one resolution, bounded remains.
+        ceiling = self.src("creature.weaver_automaton")["reward_xp_reference"]
+        reward = lambda n, **kw: self.dm("creature_reward", actor="pc", creature="wa", amount=n, basis="Synthetic",
+                                         **{"resolution": "defeated", "challenge": "Synthetic workshop fight", **kw})
+        reward(ceiling)
+        with self.assertRaisesRegex(ValueError, "ceiling|already"):
+            reward(1)
+        cand = self.src("creature.weaver_automaton")["harvest_candidates"][0]
+        material = {"id": cand["material_id"], "version": 1}
+        take = lambda n: self.dm("harvest", [20], actor="pc", creature="wa", material=material, quantity={"count": n},
+                                 check=dict(attribute="INT", skill="Artifice", dc=10), tools=[],
+                                 feasibility="Synthetic: intact casing", risk="none known", seconds=1800, safe=True,
+                                 basis="Synthetic salvage")
+        with self.assertRaisesRegex(ValueError, "ceiling"):
+            take(int(cand["quantity"]) + 1)
+        self.assertTrue(take(1)["harvested"])
+
+    def test_legacy_or_mistyped_zero_hp_states_fail_closed(self):
+        self.make("pc")
+        self.spawn("sk", "creature.skeleton")
+        self.spawn("wf", "creature.wolf")
+        body = c.load(self.db, "sk")
+        for life in ("dying", "stable", "dead"):             # biological or untyped states from an earlier build
+            with self.assertRaisesRegex(ValueError, "nonliving zero-HP state needs adjudication"):
+                c.validate_actor(self.db, "sk", dict(body, life=life, resources=dict(body["resources"], hp=0)))
+        wreck = dict(body, life="dead", resources=dict(body["resources"], hp=0), creature=dict(body["creature"], remains="wreck"))
+        with self.assertRaisesRegex(ValueError, "invalid nonliving remains"):
+            c.validate_actor(self.db, "sk", wreck)            # an undead body is destroyed, not a wreck
+        wolf = c.load(self.db, "wf")
+        with self.assertRaisesRegex(ValueError, "invalid nonliving remains"):
+            c.validate_actor(self.db, "wf", dict(wolf, life="dead", resources=dict(wolf["resources"], hp=0),
+                                                 creature=dict(wolf["creature"], remains="destroyed")))
+        alive = dict(body, creature=dict(body["creature"], remains="destroyed"))
+        with self.assertRaisesRegex(ValueError, "nonliving zero-HP state needs adjudication"):
+            c.validate_actor(self.db, "sk", alive)
+
+
 class Actions(Riders):
     """C3b: defensive actions, the troll's recovery, sweeps, the manticore's volley and creature heals."""
     test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None

@@ -805,7 +805,7 @@ The 67 blocked clauses need state the engine does not have:
 - Creation and restore.
 - A per-entry test that qualifies a fresh character through real advancement for each of the 41 purchasable perks, buys its prerequisite closure, and runs every facet with positive and negative controls.
 
-**Not done in this tranche.** Combat, magic, once-per-use, crafting, medicine, travel and rest consumers (the P-codes above). The ancestry integration in contract §5, which waits for Codex's adapter per that contract. R-M8-09 is implemented in §4y–§4z. R-M8-10 is next.
+**Not done in this tranche.** Combat, magic, once-per-use, crafting, medicine, travel and rest consumers (the P-codes above). The ancestry integration in contract §5, which waits for Codex's adapter per that contract. R-M8-09 is implemented in §4y–§4z, and R-M8-10 in §4aa.
 
 ## 4y. R-M8-09(g) · exact fractional movement across mode switches
 
@@ -859,6 +859,32 @@ Each row's expiry is an inert (resolved) scheduled anchor whose `due` is the app
 - `test_resistance_checks_pair_each_attribute_with_its_approved_skill`.
 - The earlier dread, numbing and scope tests now declare their encounter.
 
+## 4aa. R-M8-10 · typed nonliving zero-HP state
+
+**Rule (binding R-M8-10).** At 0 HP, a nonliving body enters its typed terminal state at once:
+- *Constructs* (10 rows) become an inert `wreck`.
+- *Every other nonliving row* (elementals, undead, the astral colossus and the salt horror; 18 rows) is `destroyed`.
+
+There is no dying countdown, stabilization, ordinary Mend, rest revival or regeneration. The shade elemental is authored living and keeps the biological window, as does every living creature.
+
+**Engine.**
+- Each creature program now carries `remains`: None for a living row, otherwise `wreck` or `destroyed` from the row's `category`. The C-LIFE blocker is retired.
+- `set_life` intercepts every non-alive transition of a nonliving creature, so attack, trauma, decisive, cast, HP payment and any other path reach the same state. The transition:
+  - records `life: "dead"` and `creature.remains`;
+  - stops concentration and its own grapples (as before);
+  - removes creature-caused holds it is the source of, and ends effects it holds on itself;
+  - clears delayed venom it carries, together with that venom's world-time events;
+  - never creates a survival deadline.
+- A decisive outcome on a nonliving body records a structural (or catastrophic) wound, never a biological one.
+- *Fail-closed restore.* A nonliving sheet must be `alive`, or `dead` with the matching `remains`. A dying, stable or untyped dead state from an earlier build is refused ("nonliving zero-HP state needs adjudication"), and is not silently converted. Remains on a living row, or of the wrong category, are invalid.
+- *Harvest and rewards* keep their single identity. Harvest reads the terminal state as remains, within the finite ceiling, and the reward stays once-only.
+- *No repair or reconstitution method is authored, so none exists.* Any future repair needs a separately authored, compatible method, and must not award XP again.
+
+**Tests (`ZeroHP`, 3).**
+- Attack (skeleton), trauma (stone golem), decisive stable (bronze guard: wreck, structural wound) and cast (flame elemental, astral colossus, salt horror) each reach the category state, with no survival row. The wolf and the shade elemental keep the dying window. The audit and restore pass.
+- The weaver automaton's grapple ends when it is wrecked. Its voluntary action, Mend, stabilization and rest are all refused. Reward and harvest stay finite.
+- Legacy and mistyped states fail closed.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
@@ -888,7 +914,7 @@ Each row's expiry is an inert (resolved) scheduled anchor whose `due` is the app
   - *Astral colossus force blast.* It is read as a single target: the prose names no area and rolls against "magic resistance". Area remains possible; this is not proof.
   - *Mode-switch conversion.* Rounding up can lose under 1 m per switch and never gains movement. ChatGPT recommends carrying the fractional budget across switches exactly. I can implement exact conversion if the player prefers it.
 - **R-M8-08:** clauses (a) to (e) were approved by the player on 2026-12-20 and applied in §4s. These narrow follow-ups remain open:
-  - *C-LIFE.* What is a nonliving body's life state at 0 HP? Is it destroyed at once, dormant, or subject to the ordinary 18 s lethal window (which nothing can stabilize, since Mend and medicine are refused)? The window runs until this is ruled.
+  - *C-LIFE.* What is a nonliving body's life state at 0 HP? Is it destroyed at once, dormant, or subject to the ordinary 18 s lethal window (which nothing can stabilize, since Mend and medicine are refused)? The window runs until this is ruled. **Ruled by R-M8-10 and implemented in §4aa.**
   - *Harvest assistance.* Should a helper aid a harvest check? No general assistance rule exists, so collaboration is not offered.
   - *Missing ground speeds.* Twelve rows name flight or aquatic life with no ground figure, so ground movement is refused for them. Where a land speed is intended, it needs an authored figure. The intent matters most for the world turtle and reef kraken.
   - *Mode changes within a round.* I convert the remaining allowance proportionally, rounded against the creature. Please confirm.

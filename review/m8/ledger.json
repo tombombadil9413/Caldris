@@ -2222,8 +2222,7 @@
    "mode:ground"
   ],
   "blocked": {
-   "action teleport visible 10 m, 4 MP; no ward bypass.": "C-TELEPORT",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "action teleport visible 10 m, 4 MP; no ward bypass.": "C-TELEPORT"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -2261,9 +2260,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -2340,12 +2337,12 @@
    "mode:ground"
   ],
   "blocked": {
-   "may teleport 10 m as separate action 7 MP.": "C-TELEPORT",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "may teleport 10 m as separate action 7 MP.": "C-TELEPORT"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
+   "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
   ]
  },
  {
@@ -2567,9 +2564,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -2604,11 +2599,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state",
    "test_m8_creatures.py::Actions.test_built_in_shield_blocks_toward_the_declared_direction"
   ]
  },
@@ -2794,9 +2788,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -2833,8 +2825,7 @@
    "mode:ground"
   ],
   "blocked": {
-   "tracks distinctive audible/visual signals, no scent": "C-SENSE",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "tracks distinctive audible/visual signals, no scent": "C-SENSE"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -2909,9 +2900,7 @@
    "ability:force",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
@@ -2949,9 +2938,7 @@
    "ability:force",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
@@ -2986,9 +2973,7 @@
    "mode:ground",
    "mode:swim"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -3179,15 +3164,15 @@
    "mode:ground"
   ],
   "blocked": {
-   "can ignite suitable matter.": "C-OBJECT",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "can ignite suitable matter.": "C-OBJECT"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
-   "test_m8_creatures.py::Magic.test_radiant_ward_reacts_to_a_creature_ability"
+   "test_m8_creatures.py::Magic.test_radiant_ward_reacts_to_a_creature_ability",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
   ]
  },
  {
@@ -3297,8 +3282,7 @@
    "mode:ground"
   ],
   "blocked": {
-   "ordinary movement on ice unimpeded": "C-MOVE",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "ordinary movement on ice unimpeded": "C-MOVE"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3374,9 +3358,7 @@
    "mode:ground",
    "rider:chill"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Riders.test_slow_and_chill_reduce_movement_without_stacking",
@@ -3898,9 +3880,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit"
@@ -4467,9 +4447,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -4613,8 +4591,7 @@
    "mode:flight"
   ],
   "blocked": {
-   "water damage": "C-DM",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "water damage": "C-DM"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4728,9 +4705,7 @@
    "ability:natural",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
@@ -4873,9 +4848,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
@@ -4991,11 +4964,11 @@
   ],
   "blocked": {
    "no automatic death from a splash.": "C-DM",
-   "water erosion": "C-DM",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "water erosion": "C-DM"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
   ]
  },
  {
@@ -5033,7 +5006,8 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action"
+   "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
   ]
  },
  {
@@ -5141,13 +5115,13 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
    "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state",
+   "test_m8_creatures.py::ZeroHP.test_legacy_or_mistyped_zero_hp_states_fail_closed",
    "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals",
    "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path",
    "test_m8_creatures.py::PreRoll.test_lawful_injury_classes_still_resolve_on_hit_and_miss"
@@ -5259,8 +5233,7 @@
    "mode:ground"
   ],
   "blocked": {
-   "Stone action shift through loose gravel at half movement; no passage through intact stone.": "C-MOVE",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "Stone action shift through loose gravel at half movement; no passage through intact stone.": "C-MOVE"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5297,11 +5270,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state",
    "test_m8_creatures.py::Scopes.test_forced_movement_resistance"
   ]
  },
@@ -5412,9 +5384,7 @@
    "ability:natural",
    "mode:flight"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
@@ -5643,11 +5613,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::ZeroHP.test_terminal_state_ends_holds_and_allows_no_recovery"
   ]
  },
  {
@@ -5757,9 +5726,7 @@
    "ability:fear",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_resistance_checks_pair_each_attribute_with_its_approved_skill",
@@ -5808,7 +5775,9 @@
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
    "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery",
    "test_m8_creatures.py::Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored",
-   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
+   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull",
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state",
+   "test_m8_creatures.py::ZeroHP.test_legacy_or_mistyped_zero_hp_states_fail_closed"
   ]
  },
  {
@@ -5842,9 +5811,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -5919,8 +5886,7 @@
    "mode:flight"
   ],
   "blocked": {
-   "may pass thin nonwarded walls at half move, cannot end inside.": "C-MOVE",
-   "zero-HP life state of a nonliving body": "C-LIFE"
+   "may pass thin nonwarded walls at half move, cannot end inside.": "C-MOVE"
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -5955,9 +5921,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "zero-HP life state of a nonliving body": "C-LIFE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]

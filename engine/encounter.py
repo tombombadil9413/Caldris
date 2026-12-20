@@ -107,6 +107,9 @@ def interrupt_work(db, ident, actor):
 
 def set_life(db,ident,actor,status):
     require(actor.get("life")!="dead" or status=="dead","true death is irreversible")
+    if status!="alive" and "creature" in actor and actor.get("life")!="dead":
+        from .creatures import terms, zero_hp
+        if terms(db,actor)["remains"]: status=zero_hp(db,ident,actor)   # R-M8-10: typed, terminal, no countdown
     actor["life"]=status
     if status in ("dying","dead","stable"):
         from . import atlas
@@ -941,7 +944,9 @@ def physical(db,a,rolls,consume=True):
             c.known_skill(db,t["skill"],actor["aptitude"])
             test=rolls.check("Decisive uncertainty",t["stat"],c.derived(db,actor)["effective"][t["stat"]],rank(actor,t["skill"]),integer(t["modifier"],-100,100),integer(t["dc"],1))
             if not binary(test,t["binary"]): return {"applied":False}
-        wound(other,"catastrophic" if a["outcome"]=="dead" else "acute")
+        from .creatures import terms as creature_terms
+        living_body=not ("creature" in other and creature_terms(db,other)["remains"])
+        wound(other,"catastrophic" if a["outcome"]=="dead" else "acute" if living_body else "structural")
         set_life(db,target,other,a["outcome"])
         out={"life":other["life"]}
     else:

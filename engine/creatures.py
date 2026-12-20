@@ -45,7 +45,6 @@ BLOCKED = {
     "C-LOCATION": "location-dependent protection on a called strike: DM context",
     "C-STATE": "trait depending on a state the engine does not record (incorporeal)",
     "C-DM": "adjudicated environmental vulnerability",
-    "C-LIFE": "typed life state at 0 HP for a nonliving body (destroyed, dormant, reconstituting): no source rule",
     "AUTH-CONFLICT": "the authored attack block contradicts its own prose: needs an authoring revision",
 }
 
@@ -398,8 +397,6 @@ def program(ref, src):
             blocked["; ".join(text[i:i + n])] = code
         i += n
     blocked.update(extra.get("partial", {}))
-    if src["living"] is not True:
-        blocked["zero-HP life state of a nonliving body"] = "C-LIFE"
     require((key in HOLD_ABILITIES) == any(code == "RESTRAIN" for code, _ in parts), "creature restraint unmapped")
     scopes = SCOPES.get(key, {})
     require(bool(scopes) == any(c_ == "CHECK" for c_, _ in parts), "creature scope unmapped")
@@ -455,6 +452,8 @@ def program(ref, src):
     return dict(scopes={n: dict(v) for n, v in scopes.items()}, builtin_shield=extra.get("builtin_shield", 0), regen=extra.get("regen", 0),
                 volley=dict(extra["volley"]) if "volley" in extra else None, grapple=dict(grapple) if grapple else None, rider=dict(rider) if rider else None, modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
 ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
+                  # R-M8-10: the typed terminal state of a nonliving body at 0 HP (None for a living one)
+                  remains=None if src["living"] is True else ("wreck" if src["category"] == "construct" else "destroyed"),
                 affinities=named if src["resources"]["mp_max"] else [],
                 traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
                 mundane=tuple(extra.get("mundane", ())), immune_conditions=tuple(extra.get("immune_conditions", ())),
@@ -494,7 +493,7 @@ def sheet(db, ref, place, name):
 def validate(db, ident, actor):
     """Creature sheets: the pinned source governs stats, ranks, aptitude and maxima; no creation budgets apply."""
     pin = actor["creature"]
-    fields(pin, ("entry", "mode", "rewarded", "resolution", "harvested", "attempts", "work", "spent", "burned"), ("round_used",))
+    fields(pin, ("entry", "mode", "rewarded", "resolution", "harvested", "attempts", "work", "spent", "burned"), ("round_used", "remains"))
     if "round_used" in pin:   # R-M8-09(g): exact share of this round's movement spent in earlier modes
         require(isinstance(pin["round_used"], list) and len(pin["round_used"]) == 2, "invalid movement share")
         num, den = integer(pin["round_used"][0], 1), integer(pin["round_used"][1], 1)
@@ -502,6 +501,13 @@ def validate(db, ident, actor):
     src = source(db, pin["entry"])
     prog = program(pin["entry"], src)
     require(actor["stats"] == src["attributes"], "creature attributes differ from source")
+    # R-M8-10: a nonliving body is active or in its typed terminal state; a biological dying or stable state, or an
+    # untyped death from an earlier build, fails closed rather than being silently converted.
+    if prog["remains"]:
+        require(actor.get("life", "alive") in ("alive", "dead") and ("remains" in pin) == (actor.get("life") == "dead"),
+                "nonliving zero-HP state needs adjudication")
+    if "remains" in pin:
+        require(pin["remains"] == prog["remains"], "invalid nonliving remains")
     require(actor["skills"] == {s: progress(r) for s, r in prog["ranks"].items() if r}, "creature ranks differ from source")
     require(actor["aptitude"] == ("Kindled" if src["resources"]["mp_max"] else "Unkindled")
             and actor["affinities"] == prog["affinities"] and not actor["spells"] and not actor["perks"], "creature magic differs from source")
@@ -535,6 +541,22 @@ def validate(db, ident, actor):
 def _ceiling(candidate):
     from . import quantities as q
     return q.amount(q.from_source(candidate["quantity"]))
+
+
+def zero_hp(db, ident, actor):
+    """R-M8-10 at 0 HP: no dying countdown, stabilization, Mend, rest revival or regeneration. A construct is an
+    inert wreck, any other nonliving body is destroyed as an active being. It ceases action at once: its holds,
+    self-effects and own riders' sources end. Returns the life state to record (always terminal)."""
+    from . import adjudication as adj
+    from .encounter import stop_effect
+    actor["creature"]["remains"] = terms(db, actor)["remains"]
+    for row in db.execute("select * from condition_instance where source=? and cause='creature'", (ident,)).fetchall():
+        adj.remove_condition(db, row)
+    for (key,) in db.execute("select id from effect where caster=? and target=?", (ident, ident)).fetchall():
+        stop_effect(db, key)
+    for item in actor.pop("delayed", []):   # no poison acts on a body that is no longer active
+        db.execute("update scheduled set resolved=1 where id=?", (VENOM_PREFIX + item["id"],))
+    return "dead"
 
 
 def biological(db, actor, what):
