@@ -17702,9 +17702,22 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "O1.displacement",
+  "rules": [
+   "D01",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "10 m against magical resistance: push a feasible creature exactly max(1,2+SPI) m, no damage; refined 20 m",
+  "blocked": {
+   "mastered: moving two loose objects": "R-M8-03",
+   "objects as targets (willing objects automatic)": "R-M8-03"
+  },
+  "tests": [
+   "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement"
+  ]
  },
  {
   "family": "spell",
@@ -22627,9 +22640,24 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "O1.displacement",
+  "rules": [
+   "D01",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "10 m against magical resistance: push a feasible creature up to max(1,3+SPI) m, no damage; refined 20 m",
+  "blocked": {
+   "mastered: moving two lightweight objects": "R-M8-03",
+   "objects as targets (willing objects automatic)": "R-M8-03",
+   "environmental damage from the displacement": "R-M8-03"
+  },
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
+   "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement"
+  ]
  },
  {
   "family": "spell",
@@ -23195,9 +23223,21 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "O1.sight-hold",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "15 m against magical resistance: the sighted target cannot see for 1 round (its sight-dependent attacks at disadvantage, sight-reliant checks impossible); no escape authored; refined 30 m; mastered 2 rounds",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::SightHolds.test_blindfold_unseeing_for_one_round",
+   "test_m8_spells.py::SightHolds.test_blindfold_mastered_two_rounds"
+  ]
  },
  {
   "family": "spell",
@@ -23543,9 +23583,22 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "O1.sight-hold",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 30 m against magical resistance: disadvantage on sight-dependent attacks, navigation and locating creatures, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 60 m",
+  "blocked": {
+   "mastered: a second creature resolved separately": "ENG-MULTIHOLD"
+  },
+  "tests": [
+   "test_m8_spells.py::SightHolds.test_misdirection_sight_attacks_navigation_and_spirit_escape"
+  ]
  },
  {
   "family": "spell",
@@ -23603,9 +23656,20 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "O1.sight-hold",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 15 m against magical resistance, not fear-immune: cannot see real surroundings, disadvantage on all attacks, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 30 m; mastered alternative 'visual_prison' ignores fear immunity and only blinds",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::SightHolds.test_nightmare_prison_fear_requirement_and_mastered_visual_prison"
+  ]
  },
  {
   "family": "spell",

@@ -7,12 +7,17 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
 CONDITIONS=("dread","pain","blur","double","afterimage","restraint")
-ESCAPES={("STR","Athletics"),("AGI","Acrobatics")}
+ESCAPES={("STR","Athletics"),("AGI","Acrobatics"),("SPI","Spiritual Attunement")}
+# Linked spell holds (cause 'spell', id = the maintaining effect). restrained/hampered bind the body; unseeing,
+# nightmare and misdirected act on the creature's own sight-dependent attacks and checks (O1).
+HOLDS=("restrained","hampered","unseeing","nightmare","misdirected")
+# displace: exact authored distance, or up to it (the caster declares); max(1, flat+SPI) either way.
+DISPLACEMENTS=("exact","up_to")
 
 
 def validate_restraint(r,staged=False):
@@ -22,8 +27,8 @@ def validate_restraint(r,staged=False):
     the earlier restraint applies."""
     fields(r,("condition","escapes"),("hp",)+(("when",) if staged else ()))
     if "when" in r: label(r["when"])
-    require(r["condition"] in ("restrained","hampered"),"unknown restraint condition")
-    require(isinstance(r["escapes"],list) and r["escapes"],"a restraint needs an authored escape")
+    require(r["condition"] in HOLDS,"unknown restraint condition")
+    require(isinstance(r["escapes"],list),"declare the authored escapes (none is an empty list)")
     for x in r["escapes"]:
         fields(x,("attribute","skill","feasibility"))
         require((x["attribute"],x["skill"]) in ESCAPES and isinstance(x["feasibility"],bool),"unreviewed escape contest")
@@ -71,7 +76,10 @@ def validate_scope(name,scope):
 
 
 def validate_effect(e,reaction=False):
-    fields(e,("op","count","sides","flat","spi","seconds","channel"))
+    fields(e,("op","count","sides","flat","spi","seconds","channel"),("rounds",))
+    if "rounds" in e:
+        # "N rounds": ends at the start of the caster's Nth next turn in battle; 6 s per round otherwise.
+        integer(e["rounds"],1,10);require(e["op"]=="condition" and e["seconds"]==6*e["rounds"],"round duration mismatch")
     require(e["op"] in KINDS,"unknown spell operation")
     integer(e["count"],0,100)
     integer(e["sides"],2,100)
@@ -81,7 +89,9 @@ def validate_effect(e,reaction=False):
     label(e["channel"])
     if e["op"]=="condition": require(e["channel"] in CONDITIONS and (e["channel"]=="afterimage")==reaction,"unknown condition channel")
     if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
-    if e["op"] in ("damage","heal","mend","cosmetic","release","transfer"):
+    if e["op"]=="displace":
+        require(e["channel"] in DISPLACEMENTS and not e["count"] and e["spi"] in (True,False) and e["flat"]>0,"invalid displacement")
+    if e["op"] in ("damage","heal","mend","cosmetic","release","transfer","displace"):
         require(e["seconds"]==0,"instantaneous operation has duration")
     elif reaction:
         require((e["op"] in ("defense","absorb") or (e["op"],e["channel"])==("condition","afterimage")) and e["seconds"]==0,"reaction protects only its triggering event")
@@ -93,7 +103,8 @@ def validate_program(p,tier,concentration=False):
     fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint"))
     if "restraint" in p:
         validate_restraint(p["restraint"])
-        require(p["effect"]["op"]=="condition" and p["effect"]["channel"]=="restraint" and concentration,"a restraint is a concentration condition")
+        require(p["effect"]["op"]=="condition" and p["effect"]["channel"]=="restraint" and (concentration or "rounds" in p["effect"]),
+                "a hold is a concentration or round-limited condition")
     if "area" in p:
         validate_area(p["area"])
         require(p["effect"]["op"]=="damage" and p["effect"]["seconds"]==0,"reviewed areas are instantaneous damage")
@@ -129,8 +140,12 @@ def validate_program(p,tier,concentration=False):
         if "group" in delta: fields(delta["group"],("max",));integer(delta["group"]["max"],2,12)
         if "rider" in delta: validate_rider(delta["rider"])
         for name,alt in delta.get("alternatives",{}).items():
-            label(name);fields(alt,("effect",),("rider",))
+            label(name);fields(alt,("effect",),("rider","restraint","requirements"))
             if "rider" in alt: validate_rider(alt["rider"])
+            if "restraint" in alt: validate_restraint(alt["restraint"])
+            if "requirements" in alt:
+                require(isinstance(alt["requirements"],list) and len(set(alt["requirements"]))==len(alt["requirements"]),"invalid requirements")
+                for name in alt["requirements"]: label(name)
             effects.append(alt["effect"])
         require(delta.get("targets","self_or_willing") in TARGETS,"invalid target scope")
         for k in ("range_m","accuracy","penetration"):

@@ -437,6 +437,52 @@ SPELLS.update({
         ["target near viable living roots"], {}),
 })
 
+# Batch O1 · sight holds with spirit escapes, round durations, displacement (R-M8-05 hostile vs magical resistance).
+O1 = ("D01", "D05", "D07", "R-M8-05")
+WILL = dict(attribute="SPI", skill="Spiritual Attunement", feasibility=False)   # "SPI + relevant resistance skill"
+
+
+def _hold(digest, covers, rng, refined_rng, req, condition, escapes, effect, mastered, blocked):
+    return dict(digest=digest, family="O1.sight-hold", rules=O1, covers=covers, blocked=blocked,
+                program=dict(resolve="magical", range_m=rng, requirements=req, effect=effect,
+                             restraint=dict(condition=condition, escapes=escapes),
+                             stages={"refined": {"range_m": refined_rng}, "mastered": mastered}))
+
+
+def _rounds(n):
+    return dict(_cond("restraint", seconds=6 * n), rounds=n)
+
+
+def _displace(digest, covers, channel, flat, blocked):
+    return dict(digest=digest, family="O1.displacement", rules=("D01", "D07", "R-M8-05"), covers=covers, blocked=blocked,
+                program=dict(resolve="magical", range_m=10, requirements=BASE + ["target is not of huge size or mass"],
+                             effect=_eff("displace", flat=flat, spi=True, channel=channel), stages={"refined": {"range_m": 20}}))
+
+
+OBJECT_PAIR = {"mastered: moving two loose objects": "R-M8-03", "objects as targets (willing objects automatic)": "R-M8-03"}
+SPELLS.update({
+    "umbra.blindfold": _hold("6b5e324be90f7fdbd62af343f3aa53709e7cb373eb7c226bfad80ccee6e279d8",
+        "15 m against magical resistance: the sighted target cannot see for 1 round (its sight-dependent attacks at disadvantage, sight-reliant checks impossible); no escape authored; refined 30 m; mastered 2 rounds",
+        15, 30, BASE + ["target is a sighted creature"], "unseeing", [], _rounds(1), {"effect": _rounds(2)}, {}),
+    "umbra.misdirection": _hold("db318052d72c15f2ef8f543de22e9321978805fe54ed61afcc80af0c90d8fccd",
+        "concentration, 30 m against magical resistance: disadvantage on sight-dependent attacks, navigation and locating creatures, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 60 m",
+        30, 60, MENTAL, "misdirected", [WILL], _cond("restraint"), {},
+        {"mastered: a second creature resolved separately": "ENG-MULTIHOLD"}),
+    "umbra.nightmare_prison": _hold("904eb8fbe88870b92a83a1a2ee4303c1285d26c006bb3f1abacf5fcb20cdd0fa",
+        "concentration, 15 m against magical resistance, not fear-immune: cannot see real surroundings, disadvantage on all attacks, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 30 m; mastered alternative 'visual_prison' ignores fear immunity and only blinds",
+        15, 30, BASE + ["target is not immune to fear"], "nightmare", [WILL], _cond("restraint"),
+        {"alternatives": {"visual_prison": {"effect": _cond("restraint"), "requirements": BASE,
+                                            "restraint": {"condition": "unseeing", "escapes": [WILL]}}}}, {}),
+    "arcane.force_push": _displace("3ae346b6c86d6c64d8206ee2f28879156154b75ac644d2d512e4b0b40733dfc5",
+        "10 m against magical resistance: push a feasible creature exactly max(1,2+SPI) m, no damage; refined 20 m",
+        "exact", 2, OBJECT_PAIR),
+    "storm.gust": _displace("cdc4f0b53f7b562f760138fe1908fa23ee678a5203039c952bb9131482c968a2",
+        "10 m against magical resistance: push a feasible creature up to max(1,3+SPI) m, no damage; refined 20 m",
+        "up_to", 3, {"mastered: moving two lightweight objects": "R-M8-03", "objects as targets (willing objects automatic)": "R-M8-03",
+                     "environmental damage from the displacement": "R-M8-03"}),
+})
+
+
 # R-M8-04: spells whose authored delivery is an explicitly material, deflectable projectile.
 MATERIAL_PROJECTILES = frozenset({"stone.stone_dart",     # "Propel available pebble"
                                   "verdance.thorn_dart"})  # "Propel existing thorn or seed"

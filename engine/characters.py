@@ -259,7 +259,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -280,12 +280,19 @@ def check_terms(db, action, dm=False):
     if physically_demanding(action):
         spell_bonus -= protection(db, action["actor"], "condition:pain")
     dreaded = False
+    if "sight" in action:
+        # O1 holds: unable to see makes a sight-reliant check impossible (the DM calls a nonvisual one instead);
+        # misdirection imposes disadvantage on navigation and on locating creatures.
+        require(action["sight"] in ("navigation", "locate", "other"), "unknown sight reliance")
+        holds = {r[0] for r in db.execute("select kind from condition_instance where target=? and cause='spell'", (action["actor"],))}
+        require(not holds & {"unseeing", "nightmare"}, "the creature cannot see")
+        dreaded = "misdirected" in holds and action["sight"] in ("navigation", "locate")
     if "against" in action:
         require(action["against"] in ("intimidation", "fear"), "unknown resisted influence")
         if context == "resistance" and action["against"] == "intimidation":
             from .encounter import expend_dread
-            dreaded = expend_dread(db, action["actor"], 2)
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+            dreaded = expend_dread(db, action["actor"], 2) or dreaded
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
 

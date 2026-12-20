@@ -257,7 +257,7 @@ def spell_plan(db,a,caster,ref,entry):
         require(not any(key in a for key in ("overcast","modification","proposal")),"an authored alternative is not combined with scaling")
         alt=mode.get("alternatives",{}).get(a["alternative"])
         require(alt,"alternative not available at this mastery")
-        mode.update(effect=alt["effect"],**({"rider":alt["rider"]} if "rider" in alt else {}))
+        mode.update(effect=alt["effect"],**{x:alt[x] for x in ("rider","restraint","requirements") if x in alt})
     require(set(a["requirements"])==set(mode["requirements"])|conditional,"unconfirmed casting conditions")
     require(integer(a["distance_m"])<=mode["range_m"],"target out of range")
     affinity=set(entry["currents"])<=set(caster["affinities"])
@@ -306,6 +306,13 @@ def spell_plan(db,a,caster,ref,entry):
         if eligible: discounts[d["group"]]=max(discounts.get(d["group"],0),d["amount"])
     mode["cost"]=(max(1,cost-int(affinity)-sum(discounts.values()))*factor+1)//2 if cost else 0
     return mode
+
+
+def impaired(db,ident,sight):
+    """O1 holds on the attacker itself: a nightmare imposes disadvantage on all its attacks; being unable to see
+    or misdirected does so on attacks declared sight-dependent."""
+    kinds=("nightmare","unseeing","misdirected") if sight else ("nightmare",)
+    return bool(db.execute(f"select 1 from condition_instance where target=? and cause='spell' and kind in ({','.join('?'*len(kinds))}) limit 1",(ident,*kinds)).fetchone())
 
 
 def afflictions(db,ident):
@@ -494,7 +501,7 @@ def cast_area(db,a,rolls):
             physical=plan["resolve"]=="physical"
             view=c.derived(db,other)
             dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,who,"defense" if physical else "resistance")+COVER[t.get("cover","none")]
-            dis=dreaded;dreaded=False
+            dis=dreaded or impaired(db,ident,a.get("sight_dependent") is True);dreaded=False
             if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,who,other)
             roll=rolls.check("Area spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
             hit=roll["hit"];crit=roll["double_base_dice"]
@@ -514,7 +521,7 @@ def cast(db,a,rolls):
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent","amount"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -553,8 +560,13 @@ def cast(db,a,rolls):
         require(target!=ident and other["resources"]["mp"] is not None,"recipient must be another compatible mage")
         require(other["resources"]["mp"]+amount<=c.derived(db,other)["maxima"]["mp"],"transfer exceeds the recipient's capacity")
     rider=plan.get("rider")
-    if rider and rider["kind"]!="slow":
+    if (rider and rider["kind"]!="slow") or e["op"]=="displace":
         require(isinstance(a.get("displacement_feasible"),bool),"declare displacement feasibility before rolling")
+    if e["op"]=="displace":
+        from .spells import spi_term
+        reach=max(1,e["flat"]+spi_term(e,plan["stat"]["SPI"]))
+        meters=reach if e["channel"]=="exact" else integer(a.get("displacement_m"),1,reach)
+        require(target!=ident,"displacement targets another creature")
     succeeds=True
     backlash = boolean(a.get("backlash", False))
     if backlash:
@@ -585,7 +597,7 @@ def cast(db,a,rolls):
         channel="defense" if physical else "resistance"
         dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)+(guard or {}).get("defense",0)
         pain,dreaded=afflictions(db,ident)
-        dis=dreaded or bool((guard or {}).get("disadvantage"))
+        dis=dreaded or bool((guard or {}).get("disadvantage")) or impaired(db,ident,a.get("sight_dependent") is True)
         if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,target,other)
         roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
         succeeds=roll["hit"];crit=roll["double_base_dice"]
@@ -614,6 +626,10 @@ def cast(db,a,rolls):
                     result["displaced_m"]=rider["meters"] if a["displacement_feasible"] else 0
                     result["displacement"]=rider["kind"]
         elif e["op"]=="release": adj.remove_condition(db,condition);result["released"]=True
+        elif e["op"]=="displace":
+            # Away from the caster; no scene geometry, so the feasible distance is recorded, never inferred.
+            result["displaced_m"]=meters if a["displacement_feasible"] else 0
+            result["displacement"]="push"
         elif e["op"]=="transfer":
             # Personal MP only, beyond the casting cost: never vitality, never reservoir charge.
             require(caster["resources"]["mp"]>=amount,"insufficient personal mana to transfer")
@@ -646,8 +662,11 @@ def cast(db,a,rolls):
                 for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
             key=uuid.uuid4().hex
-            due=k.state(db)["seconds"]+e["seconds"]
-            channel=e["op"] if e["op"] in ("defense","resistance") else e["op"]+":"+e["channel"]
+            rounds=e.get("rounds")
+            in_battle=bool(db.execute("select 1 from battle").fetchone())
+            # Round-limited: ends at the start of the caster's Nth next turn (end_turn), one round's backstop.
+            due=k.state(db)["seconds"]+(6*(rounds+1) if rounds and in_battle else e["seconds"])
+            channel=(e["op"] if e["op"] in ("defense","resistance") else e["op"]+":"+e["channel"])+(":round" if rounds else "")
             db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,due,"Private effect expires"))
             db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target,ref["id"],ref["version"],channel,raw,int(entry["concentration"]),key))
             result["effect_id"]=key
@@ -722,7 +741,8 @@ def dispatch(db,a,aid,slot,rng):
                 db.execute("update combatant set reacted=0,acted=0,moved=0,movement_limit=10,standard_weapon=null,standard_lot=null,offhand_used=0")
             db.execute("update battle set turn=?,round=round+?",(pos,int(pos==0)))
             result["active"]=db.execute("select actor from combatant where position=?",(pos,)).fetchone()[0]
-            for ident in [r[0] for r in db.execute("select id from effect where caster=? and channel='slow'",(result["active"],))]:
+            now=k.state(db)["seconds"]
+            for ident in [r[0] for r in db.execute("select e.id from effect e join scheduled s on s.id=e.expiry where e.caster=? and (e.channel='slow' or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
                 stop_effect(db,ident)
     elif op=="maneuver":
         result=maneuver(db,a,rolls)
@@ -874,7 +894,7 @@ def physical(db,a,rolls,consume=True):
             actor["rest_until"]=None
             actor["resources"]["sp"]-=cost
             pain,dreaded=afflictions(db,ident)
-            dis=dis or dreaded
+            dis=dis or dreaded or impaired(db,ident,a.get("sight_dependent") is True)
             if boolean(a.get("sight_dependent",False)) and not (guard or {}).get("disadvantage"): dis=sight_guard(db,target,other) or dis
             mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain
             dice=weapon["damage"]; channel=weapon["damage_type"]

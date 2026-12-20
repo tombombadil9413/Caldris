@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "d5fab402aeaeb14559d5306962e00cede91ac4ae",
+ "commit": "105853c89680fa6cbd6adb299eaec8b4a492af10",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -71,8 +71,8 @@
    "staged": 150
   },
   "spell": {
-   "staged": 258,
-   "tested": 54,
+   "staged": 253,
+   "tested": 59,
    "ready": 8
   }
  },
@@ -83,14 +83,15 @@
   "S-NONLIVING": 22,
   "S-UTILITY": 11,
   "S-PERSIST": 46,
-  "S-CONDITION": 8,
+  "S-CONDITION": 3,
   "S-MINOR": 40,
   "S-ILLUSION": 2
  },
  "blocked_facets": {
-  "R-M8-03": 12,
+  "R-M8-03": 17,
   "B-NONLIVING": 9,
   "R-M8-01": 1,
-  "D02": 1
+  "D02": 1,
+  "ENG-MULTIHOLD": 1
  }
 }

@@ -247,9 +247,34 @@ A hostile restraint resolves against magical resistance. A hit inserts a linked 
 
 **Regression:** 280 tests, OK on Python 3.13.18 and 3.12.3.
 
+## 4j. Batch O1 · sight holds, round durations, displacement (R-M8-05)
+
+These are hostile casts against magical resistance. The holds reuse R1's linked-condition machinery:
+- **`unseeing`:** the creature's sight-dependent attacks are at disadvantage, and checks declared `sight` are refused ("cannot see"), so the DM calls a nonvisual check instead.
+- **`nightmare`:** disadvantage on all of the creature's attacks, plus the unseeing check refusal.
+- **`misdirected`:** disadvantage on sight-dependent attacks and on checks declared `sight: navigation|locate`.
+
+Escapes are the authored "SPI + relevant resistance skill" against INT + Umbra + affinity. Per the R-M8-05 guidance this is SPI + Spiritual Attunement; Concentration is not offered because the source does not call for it.
+
+*Interpretation to confirm:* "unable to see" ⇒ disadvantage on sight-dependent attacks. Nightmare Prison's mastered text ("no attack disadvantage beyond inability to see") implies it, but no core blindness rule exists.
+
+**Round durations:** "N rounds" ends at the start of the caster's Nth next turn in battle, whatever the turn order (schema-free: due = now + 6(N+1), cleared at that turn start when due ≤ now + 6). Out of battle it lasts 6N seconds.
+
+**Displacement (`displace`):** pushes away from the caster: exactly max(1, flat+SPI) m, or up to that, declared. The DM declares feasibility before the roll; an infeasible push records 0 m.
+
+**Entries (5):**
+- **blindfold:** 1 round; Mastered 2 rounds. No escape is authored.
+- **misdirection:** concentration. The Mastered second creature is blocked as `ENG-MULTIHOLD`: two independent holds under one concentration need a reviewed design.
+- **nightmare prison:** requires a target that is not fear-immune. Mastered adds the alternative `visual_prison`, which ignores fear immunity and only blinds. Alternatives may now carry their own hold and requirements.
+- **force push** and **gust:** objects, the Mastered object pairs and environmental damage are blocked under R-M8-03.
+
+**Deferred to creature tags (M8E):** rebuke (supernatural undead, "cannot approach the caster"), calm animal (ordinary animal, attitude). Heat metal waits on R-M8-03 object state.
+
+**Regression:** 285 tests, exit 0, on Python 3.13.18 and 3.12.3.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4, S5, A1 and R1 (see §4b–4i).
+1. **Done:** S2, S1b, S3, S4, S5, A1, R1 and O1 (see §4b–4j).
 2. **Opposed magic** under R-M8-05: creature resistance, and spell-against-spell opposition (counterspell, dispel).
 3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
 4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.

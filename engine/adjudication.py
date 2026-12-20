@@ -9,7 +9,7 @@ DOWNTIME={"advance","train","study_spell","practice_spell","rest","activity","re
 CAUSE={"restrained":"grapple","prone":"shove","displaced":"shove","disarmed":"disarm"}
 ROUTES={"grapple":("release","escape","assist","source_loss","expiry"),"shove":("recover","assist","expiry"),
         "disarm":("recover","assist","expiry"),"spell":("escape","source_loss","expiry")}
-SPELL_CONDITIONS=("restrained","hampered")  # cause 'spell': linked by id to the maintaining effect row
+from .spells import HOLDS as SPELL_CONDITIONS  # cause 'spell': linked by id to the maintaining effect row
 
 
 def condition(db,target,source,kind,cause,seconds=None):
@@ -70,9 +70,12 @@ def spell_escape(db,a,row,actor,rolls):
     program=spell_program(ref,entry)
     restraint=dict(program["restraint"])
     for key in ("refined","mastered")[:("Learned","Refined","Mastered").index(stage)]:
-        later=program.get("stages",{}).get(key,{}).get("restraint",{})
-        if later.get("when") and later["condition"]!=row["kind"]: continue   # its scene condition was not declared
+        delta=program.get("stages",{}).get(key,{})
+        later=delta.get("restraint",{})
+        if later.get("when") and later["condition"]!=row["kind"]: later={}   # its scene condition was not declared
         restraint.update(later)
+        for alt in delta.get("alternatives",{}).values():                     # an authored alternative hold
+            if alt.get("restraint",{}).get("condition")==row["kind"]!=restraint["condition"]: restraint.update(alt["restraint"])
     option=next((x for x in restraint["escapes"] if (x["attribute"],x["skill"])==(ability["attribute"],ability["skill"])),None)
     require(option,"this restraint does not allow that escape")
     if option["feasibility"]: require(ability.get("feasible") is True,"slipping out must be declared feasible")

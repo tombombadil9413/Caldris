@@ -1055,5 +1055,143 @@ class Restraints(M3):
         self.assertTrue(self.escape("foe", [15, 1], attribute="STR", skill="Athletics")["released"])
 
 
+class SightHolds(M3):
+    """O1 (R-M8-05): sight-impairing holds on the creature's own attacks and checks, spirit escapes,
+    round-anchored durations and typed displacement."""
+    learn = Protection.learn
+    master = Protection.master
+    adept = AreaDamage.adept
+
+    def hold(self, spell, target, faces, distance=15, requirements=None, **kw):
+        req = requirements or cm.SPELLS[spell["id"]]["program"]["requirements"]
+        return self.op(dict(op="cast", actor="um", target=target, spell=spell, distance_m=distance, requirements=req,
+                            vitality=True, public=True, **kw), faces)
+
+    def swing_at(self, attacker, faces, **kw):
+        pd = c.derived(self.db, c.load(self.db, "um"))["physical_defense"]
+        face = min(20, pd + 5)
+        return Protection.swing(self, attacker, "um", [face] + list(faces), **kw)["hit"]
+
+    def sighted_check(self, who, sight, faces):
+        action = dict(op="character_check", actor=who, attribute="INT", skill="Survival", modifier=0, dc=10,
+                      stakes="Find the way", public=True, sight=sight)
+        rev = k.state(self.db)["revision"]
+        return k.transact(self.db, dict(id=f"s-{rev}", expected_revision=rev, actions=[action]), Faces(faces), dm=True)["outcomes"][0]
+
+    def holds(self, who):
+        return [r[0] for r in self.db.execute("SELECT kind FROM condition_instance WHERE target=? AND cause='spell'", (who,))]
+
+    def test_blindfold_unseeing_for_one_round(self):
+        from engine import encounter as e
+        blind = ref("umbra.blindfold")
+        self.adept("um", blind)
+        self.make("foe")
+        self.assertFalse(self.hold(blind, "foe", [1])["applied"])
+        out = self.hold(blind, "foe", [19])
+        self.assertEqual(out["restraint"], {"condition": "unseeing"})
+        self.assertFalse(self.swing_at("foe", [1], sight_dependent=True))       # disadvantage: the 1 is kept
+        self.assertTrue(self.swing_at("foe", [2]))                                # not sight-dependent: unaffected
+        with self.assertRaisesRegex(ValueError, "cannot see"):
+            self.sighted_check("foe", "other", [20])
+        with self.assertRaisesRegex(ValueError, "does not allow"):              # Blindfold authors no escape
+            self.op(dict(op="release_condition", actor="foe", target="foe", source="um", condition="unseeing", route="escape",
+                         reason="Blinks hard", public=True, ability=dict(attribute="SPI", skill="Spiritual Attunement")), [20, 1])
+        self.op(dict(op="rest", actor="foe", seconds=6, safe=True))              # out of battle: one round, 6 s
+        self.assertEqual(self.holds("foe"), [])
+        self.assertEqual(self.sighted_check("foe", "other", [12])["selected"], 12)
+        # In battle the round ends at the start of the caster's next turn, whatever the turn order.
+        self.op(dict(op="rest", actor="um", seconds=28800, safe=True))
+        self.op(dict(op="start_battle", actors=["um", "foe"], tie_order=["um", "foe"], public=True), [20, 1])
+        self.hold(blind, "foe", [19])
+        self.op(dict(op="end_turn", actor="um", public=True))
+        self.assertEqual(self.holds("foe"), ["unseeing"])                       # the target's own turn: still blind
+        self.op(dict(op="end_turn", actor="foe", public=True))                   # round 2, the caster's turn begins
+        self.assertEqual(self.holds("foe"), [])
+        e.audit_world(self.db)
+
+    def test_blindfold_mastered_two_rounds(self):
+        blind = ref("umbra.blindfold")
+        self.adept("um", blind)
+        self.make("foe")
+        self.master("um", blind, 6)
+        self.op(dict(op="rest", actor="um", seconds=28800, safe=True))
+        self.op(dict(op="start_battle", actors=["foe", "um"], tie_order=["foe", "um"], public=True), [20, 1])
+        self.op(dict(op="end_turn", actor="foe", public=True))
+        self.hold(blind, "foe", [19], distance=30)
+        for turn in ("um", "foe", "um", "foe"):
+            self.assertEqual(self.holds("foe"), ["unseeing"], turn)
+            self.op(dict(op="end_turn", actor=turn, public=True))
+        self.assertEqual(self.holds("foe"), [])                                  # cleared at the caster's 2nd next turn
+
+    def test_misdirection_sight_attacks_navigation_and_spirit_escape(self):
+        from engine import encounter as e
+        mis = ref("umbra.misdirection")
+        self.adept("um", mis)
+        self.make("foe")
+        self.assertEqual(self.hold(mis, "foe", [19], distance=30)["restraint"]["condition"], "misdirected")
+        self.assertIn(self.db.execute("SELECT id FROM condition_instance WHERE target='foe'").fetchone()[0], e.maintained(self.db, "um"))
+        self.assertFalse(self.swing_at("foe", [1], sight_dependent=True))
+        self.assertTrue(self.swing_at("foe", [2]))
+        self.assertEqual(self.sighted_check("foe", "navigation", [17, 3])["selected"], 3)   # disadvantage
+        self.assertEqual(self.sighted_check("foe", "other", [17])["selected"], 17)          # outside its scope
+        with self.assertRaisesRegex(ValueError, "does not allow"):
+            self.op(dict(op="release_condition", actor="foe", target="foe", source="um", condition="misdirected",
+                         route="escape", reason="Shakes it off", public=True, ability=dict(attribute="STR", skill="Athletics")))
+        esc = dict(op="release_condition", actor="foe", target="foe", source="um", condition="misdirected",
+                   route="escape", reason="Clears the mind", public=True, ability=dict(attribute="SPI", skill="Spiritual Attunement"))
+        self.assertFalse(self.op(esc, [1, 20])["released"])
+        self.assertTrue(self.op(esc, [20, 1])["released"])
+        self.assertEqual((self.holds("foe"), e.maintained(self.db, "um")), ([], []))
+
+    def test_nightmare_prison_fear_requirement_and_mastered_visual_prison(self):
+        prison = ref("umbra.nightmare_prison")
+        self.adept("um", prison)
+        self.make("foe")
+        base = cm.SPELLS["umbra.nightmare_prison"]["program"]["requirements"]
+        plain = [x for x in base if x != "target is not immune to fear"]
+        with self.assertRaisesRegex(ValueError, "unconfirmed"):                  # a fear-immune target is unaffected
+            self.hold(prison, "foe", [19], requirements=plain)
+        with self.assertRaisesRegex(ValueError, "not available"):
+            self.hold(prison, "foe", [19], requirements=plain, alternative="visual_prison")
+        self.assertEqual(self.hold(prison, "foe", [19])["restraint"]["condition"], "nightmare")
+        self.assertFalse(self.swing_at("foe", [1]))                              # every attack at disadvantage
+        with self.assertRaisesRegex(ValueError, "cannot see"):
+            self.sighted_check("foe", "locate", [20])
+        self.op(dict(op="rest", actor="um", seconds=28800, safe=True, release_concentration=True))
+        self.assertEqual(self.holds("foe"), [])
+        self.master("um", prison, 6)
+        self.op(dict(op="rest", actor="um", seconds=28800, safe=True))
+        out = self.hold(prison, "foe", [19], distance=30, requirements=plain, alternative="visual_prison")
+        self.assertEqual(out["restraint"]["condition"], "unseeing")
+        self.assertTrue(self.swing_at("foe", [2]))                                # no attack disadvantage beyond sight
+        self.assertFalse(self.swing_at("foe", [1], sight_dependent=True))
+        esc = dict(op="release_condition", actor="foe", target="foe", source="um", condition="unseeing",
+                   route="escape", reason="Sees through it", public=True, ability=dict(attribute="SPI", skill="Spiritual Attunement"))
+        self.assertTrue(self.op(esc, [20, 1])["released"])
+
+    def test_force_push_and_gust_displacement(self):
+        push, gust = ref("arcane.force_push"), ref("storm.gust")
+        self.learn("pp", [push])
+        self.adept("um", gust)
+        self.make("foe")
+        req = cm.SPELLS["arcane.force_push"]["program"]["requirements"]
+        cast = lambda who, spell, faces, **kw: self.op(dict(op="cast", actor=who, target="foe", spell=spell, distance_m=10,
+                                                          requirements=req, vitality=True, public=True, **kw), faces)
+        with self.assertRaisesRegex(ValueError, "feasibility"):
+            cast("pp", push, [19])
+        with self.assertRaisesRegex(ValueError, "another creature"):
+            self.op(dict(op="cast", actor="pp", target="pp", spell=push, distance_m=0, requirements=req, vitality=True,
+                         public=True, displacement_feasible=True), [19])
+        self.assertFalse(cast("pp", push, [1], displacement_feasible=True)["applied"])
+        self.assertEqual(cast("pp", push, [19], displacement_feasible=True)["displaced_m"], 2)   # max(1, 2+SPI 0)
+        self.assertEqual(cast("pp", push, [19], displacement_feasible=False)["displaced_m"], 0)
+        with self.assertRaises(ValueError):
+            cast("um", gust, [19], displacement_feasible=True, displacement_m=4)                 # beyond max(1, 3+SPI)
+        with self.assertRaises(ValueError):
+            cast("um", gust, [19], displacement_feasible=True)                                   # "up to": declare it
+        out = cast("um", gust, [19], displacement_feasible=True, displacement_m=2)
+        self.assertEqual((out["displaced_m"], out["displacement"], "damage" in out), (2, "push", False))
+
+
 if __name__ == "__main__":
     unittest.main()
