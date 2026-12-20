@@ -98,6 +98,9 @@ def derived(db, actor):
     for ref in actor["perks"]:
         for key,value in record(db,ref,{"perk"}).get("bonuses",{}).items():
             bonus[key] = bonus.get(key,0)+value
+    if "creature" in actor:  # M8E: the archetype's exact HP where it overrides the formula
+        from .creatures import derived_hp
+        base["hp_max"]=derived_hp(db,actor,base["hp_max"])
     maxima = {"hp":base["hp_max"]+bonus.get("hp",0),"sp":base["sp_max"]+bonus.get("sp",0),
               "mp":base["kindled_mp_max"]+bonus.get("mp",0) if actor["aptitude"]=="Kindled" else None}
     capacity=base["base_arcane_capacity"]+bonus.get("capacity",0)
@@ -433,6 +436,7 @@ def dispatch(db,a,rev,rng,aid,slot):
     actor=load(db,ident)
     require(actor.get("life","alive")!="dead","true death is irreversible")
     if op!="rest": require(actor["resources"]["hp"]>0,"actor incapacitated")
+    require("creature" not in actor or op in ("spend_resource","rest"),"creatures do not progress as characters")
     before=derived(db,actor)
     result={}
     if op=="award_xp":
@@ -639,6 +643,9 @@ def validate_draft_fields(doc):
 
 def validate_actor(db,ident,actor):
     identifier(ident)
+    if "creature" in actor:  # M8E: a pinned archetype sheet, not a created character
+        from .creatures import validate
+        validate(db,ident,actor)
     fields(actor["stats"],ATTRIBUTES)
     for n in actor["stats"].values(): integer(n,-3,7)
     for source,adj in actor["modifiers"].items():
@@ -647,7 +654,7 @@ def validate_actor(db,ident,actor):
         for n in adj.values(): integer(n,-99,99)
     aff=actor["affinities"]
     require(isinstance(aff,list) and all(a in CURRENTS for a in aff) and len(set(aff))==len(aff),"invalid affinities")
-    require((actor["aptitude"]=="Kindled" and aff) or (actor["aptitude"]=="Unkindled" and not aff and not actor["spells"]),"aptitude conflict")
+    require((actor["aptitude"]=="Kindled" and (aff or "creature" in actor)) or (actor["aptitude"]=="Unkindled" and not aff and not actor["spells"]),"aptitude conflict")
     distinct(actor["spells"])
     from . import equipment,professions
     equipment.validate(db,actor)
@@ -678,10 +685,11 @@ def validate_actor(db,ident,actor):
         record(db,{"id":name,"version":item["version"]},{"spell"});integer(item["credit"]);integer(item["required"],1)
     for project,item in actor.get("research",{}).items():
         identifier(project);integer(item["next"],0,5);integer(item["elapsed"]);record(db,item["spell"],{"spell"})
-    fields(actor["profile"],PROFILE)
-    for key,value in actor["profile"].items():
-        if key=="age": integer(value)
-        else: label(value,4000)
+    if "creature" not in actor:
+        fields(actor["profile"],PROFILE)
+        for key,value in actor["profile"].items():
+            if key=="age": integer(value)
+            else: label(value,4000)
     for wound in actor.get("wounds",[]): require(wound in ("acute","hemorrhage","structural","catastrophic"),"invalid wound")
     if db.execute("pragma user_version").fetchone()[0]>=4:
         injuries=actor.get("injuries",[])
@@ -692,7 +700,8 @@ def validate_actor(db,ident,actor):
         require(actor.get("wounds",[])==[i["type"] for i in injuries],"injury record mismatch")
     integer(actor.get("mana_seconds",0),0,3599)
     view=derived(db,actor)
-    require(view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
+    creature="creature" in actor
+    require(creature or view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
     require(actor["aptitude"] in ("Kindled","Unkindled"),"invalid saved aptitude")
     require(type(actor["copper"]) is int and actor["copper"] >= 0, "invalid copper")
     integer(actor["bonus_points"])
@@ -706,8 +715,9 @@ def validate_actor(db,ident,actor):
         known_skill(db,name,actor["aptitude"])
         integer(progress["allocated"],0,3)
         integer(progress["earned_units"])
-    record(db,actor["origin"],{"origin"})
-    record(db,actor["ancestry"],{"ancestry"})
+    if not creature:
+        record(db,actor["origin"],{"origin"})
+        record(db,actor["ancestry"],{"ancestry"})
     record(db,actor["place"],{"place"})
     for rel in actor["relationships"]:
         fields(rel,("npc","connection")); label(rel["connection"]); record(db,rel["npc"],{"npc"})

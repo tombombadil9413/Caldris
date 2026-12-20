@@ -163,6 +163,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
             return commerce.offer(db, a)
         require(dm or op in ("deposit", "withdraw"), "DM adjudication required")
         return accounts.dispatch(db, a)
+    from . import creatures
+    if op in creatures.DM_ACTIONS:
+        require(dm,"DM adjudication required")
+        return creatures.dispatch(db,a,encounter.Rolls(rng))
     if op in professions.ACTIONS:
         return professions.dispatch(db,a,aid,slot,rng)
     if op in encounter.ACTIONS:

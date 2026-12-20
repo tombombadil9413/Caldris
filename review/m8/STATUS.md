@@ -473,11 +473,72 @@ Details and tests are in [QA-CORRECTIONS.md](QA-CORRECTIONS.md). The binding dec
 - **Regression:** 319 tests (321 with the hampered-travel follow-up), exit 0, on Python 3.12.3 and 3.13.18. The ledger shows recipes 150 tested, formulas 75 tested and 5 staged, consumables 26 tested and 54 staged. Its summary now names `parent_commit` with input digests, since the commit that holds it is the evidence pin.
 - **Hampered travel (follow-up commit).** A hampered walker now travels at half pace, retimed when the hold starts or ends. Restrained still pauses, and a mount is refused. See QA-CORRECTIONS interpretation 1.
 
+## 4q. Batch C1 · creature sheets (all 100 archetypes)
+
+**Source fidelity.** I checked every archetype against the shared formulas. HP, SP, MP, physical defense and magical resistance all equal the character formulas from their attributes. The only exceptions are the 17 rows with an explicit `hp_override`, which the sheet uses exactly. A creature sheet therefore reuses `derived()`, with that override applied.
+
+**Implemented** in `engine/creatures.py`, with DM operations:
+- **`spawn_creature`** builds a pinned archetype sheet. The row digest is checked against `m6-pins.json` on every read. The sheet holds:
+  - exact attributes;
+  - fixed skill ranks up to 5, stored as the progress that yields that rank, so every rank path reads them unchanged;
+  - full resources;
+  - Kindled only where the row has MP, with affinities limited to the currents the row names (the verdant elemental names none).
+  - It has no origin, ancestry or creation budgets. The audit re-derives all of this from the source.
+- **Natural attack.** A creature attacking without a weapon uses its authored dice, damage type and reach, with its authored attribute and skill. The 8 creatures whose attack is a magical attack are refused until C2.
+- **Natural protection,** in `encounter.damage`, so it applies to every source (attacks, spells, areas, trauma):
+  - authored DR, taking the larger of authored and declared DR;
+  - authored type traits (immune, resistant, vulnerable) under D08;
+  - the wraith's resistance to mundane physical damage;
+  - the glass serpent's +2 DR against slashing only;
+  - poison-damage immunity;
+  - "no biological bleeding" refuses a hemorrhage wound.
+- **Battle movement** uses the authored speed, and sprint doubles it. A character's base stays 10 m.
+- **Progression.** Character progression operations are refused on a creature.
+- **`creature_reward`.**
+  - Its resolution is `defeated` (HP 0 or not alive) or `noncombat`.
+  - The amount is bounded by the row's `reward_xp_reference`, as a total per instance.
+  - Each recipient can be rewarded once.
+- **`harvest`.**
+  - It needs remains (the creature is dead) and a harvester at the same place.
+  - The material must be a listed candidate.
+  - The DM declares the attribute, skill and DC before RNG.
+  - The amount is cumulative up to the row's quantity ceiling.
+  - Each harvester gets one attempt per material. A failure yields nothing.
+
+**Every ability clause is accounted for.** Each `;`-separated clause of each row belongs to exactly one ability with a family code, and a changed row fails on clause coverage. Mapped in C1:
+- TRAIT: 37 clauses;
+- LIFE;
+- unscoped RANK (for example "Stealth rank 2");
+- NOTE, which restates an ordinary rule or a narrative fact.
+
+The rest are blocked by family in the ledger:
+
+| Family | Clauses |
+|---|---|
+| C-MOVE | 37 |
+| C-MAGIC | 20 |
+| C-CHECK | 12 |
+| C-GRAPPLE | 11 |
+| C-SENSE | 8 |
+| C-CONCEAL | 7 |
+| C-RESTRAIN | 5 |
+| C-RIDER | 5 |
+| C-AREA | 4 |
+| C-TELEPORT | 4 |
+| C-CHARGE | 4 |
+| C-HEAL | 4 |
+| C-DM | 4 |
+| Others | smaller counts |
+
+**Tests** (`tests/test_m8_creatures.py`, 7 tests). All 100 spawn with exact HP, SP, MP, defenses, ranks, movement, DR and life, and survive export and restore. A tampered sheet is refused, and so is a changed source clause list. Exact arithmetic against the iron golem: lightning ×1.5, slashing (16 − 6) / 2. Further cases: the wraith with mundane and supernatural hits, the glass serpent with slashing and blunt, flame elemental fire immunity, skeleton poison and hemorrhage. Also covered: natural reach and attribute, eagle battle speed, reward ceiling and once-only use, and harvest remains, ceiling, attempt and yield.
+
+**Regression:** 328 tests, exit 0, on Python 3.12.3 and 3.13.18. The ledger shows creatures 100 tested at C1 scope. The stale R-M8-07 blocker on alchemy recipes was removed.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
-3. **M8E creatures (100):** instantiation and typed abilities.
+3. **M8E creatures:** C1 sheets are done (§4q). Next: C2 innate magical attacks (20 clauses), then C3 riders, grapples, restraints, defenses and checks.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**
@@ -496,6 +557,20 @@ Details and tests are in [QA-CORRECTIONS.md](QA-CORRECTIONS.md). The binding dec
   - Sanctified Threshold and Consecrated Bastion, which need boundary state and creature tags.
   - Sever Malediction and Unbinding, which need curse, possession and binding state.
 - **Authoring requests:** the workshop records for the eleven facilities (ChatGPT has taken this on).
+- **R-M8-08 · Creature rewards, harvest and life semantics** (C1 implements the conservative reading of each question; recommendations follow).
+  - *(a) Reward ceiling.*
+    - *Question:* is `reward_xp_reference` a total per creature instance shared by all recipients (implemented), or a per-recipient ceiling? The source says "award only meaningful resolved challenge once".
+    - *Recommendation:* keep it as the shared total. A per-recipient ceiling multiplies XP by party size.
+  - *(b) Harvest work.* The row requires "successful appropriate work" but gives no skill, DC or time.
+    - *Implemented:* the DM declares the attribute, skill and DC before RNG. Each harvester gets one attempt per material. A failure yields nothing and destroys nothing. Time is advanced separately.
+    - *Question:* should a failure spoil part of the yield, and should harvest take a fixed time?
+  - *(c) Nonliving injury.*
+    - *Implemented:* only an explicit "no biological bleeding" refuses a hemorrhage wound. Other nonliving creatures use ordinary injury classes; I did not infer more from "Nonliving".
+    - *Question:* do constructs and undead take ordinary injury checks at all, and do Mend and natural rest heal them?
+  - *(d) Movement modes.* `movement_m` is used as the battle allowance in every mode. For a flier, the row's lower ground speed (for example the eagle's 4 m) is blocked (C-MOVE), so on the ground the eagle is overstated.
+    - *Recommendation:* add a declared `mode` (ground, flight, swim, climb, burrow) to battle movement, validated against the row.
+  - *(e) Shade elemental.* "Physical resistance while incorporeal" depends on a state the engine does not record. It is blocked (C-STATE).
+    - *Question:* is it always incorporeal?
 
 - **R-M8-01 · Area exposure without geometry.**
   - *Problem.* The engine has place-level presence, not coordinates inside a scene. 76 spells name points, radii or lines.

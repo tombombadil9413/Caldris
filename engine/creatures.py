@@ -1,0 +1,399 @@
+"""M8E batch C1: creature archetypes as pinned, typed sheets.
+
+The authored archive row (pinned at import by catalogue_integration.population_record) supplies every number:
+attributes, skill ranks, resources, defenses, natural DR, movement, life and the natural attack. The program table
+below adds only what the row states in prose, clause by clause: each ';'-separated clause of special_abilities_text
+belongs to exactly one ability, and each ability carries one family code. A changed row changes the clause count
+or the digest and fails closed.
+
+Mapped families in C1: TRAIT (typed susceptibility, condition immunity, type-specific DR), LIFE (nonliving, plant,
+no bleeding, no breathing), RANK (an unscoped skill rank), NOTE (a restatement of an ordinary rule or a purely
+narrative fact that changes no mechanic). Every other family is blocked with its code and stays visible in the
+ledger until its batch maps it.
+"""
+import hashlib
+import json
+from decimal import Decimal
+
+from . import characters as c, kernel as k
+from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer, label, require
+
+PHYSICAL = ("bludgeoning", "piercing", "slashing")
+DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest"}
+MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE"}
+BLOCKED = {
+    "C-MAGIC": "innate magical attack or effect: needs a typed creature ability program (C2)",
+    "C-MOVE": "movement mode or medium (flight, swim, climb, burrow, passage): no scene geometry",
+    "C-CHECK": "scoped skill or resistance modifier: check-scope bridge (C3)",
+    "C-SENSE": "special sense: bounded senses batch",
+    "C-RIDER": "on-hit rider (poison, chill, numbing): C3",
+    "C-GRAPPLE": "grapple at an authored rank, reach or medium: C3",
+    "C-RESTRAIN": "restraining ability with its own escape terms: C3",
+    "C-CHARGE": "straight-approach charge bonus: no scene geometry",
+    "C-PACK": "adjacent-ally bonus: no scene geometry",
+    "C-REACH": "authored reach beyond 1 m for engagement: no scene geometry",
+    "C-DEFEND": "defensive action or reaction (shell, DR surge, built-in shield): C3",
+    "C-MULTI": "multi-target attack action: C3",
+    "C-ATTACK": "secondary physical attack profile: C3",
+    "C-AREA": "breath or pressure-wave area: R-M8-01 area adapter for creature abilities",
+    "C-HEAL": "healing or suppression touch: C3",
+    "C-TELEPORT": "teleport: no scene geometry",
+    "C-CONCEAL": "concealment, mimicry or illusion: C3 with sight holds",
+    "C-OBJECT": "light, ice or ignition affecting objects or terrain: R-M8-03 object state",
+    "C-REGEN": "natural recovery or its absence: C3",
+    "C-CARRY": "transport or pack capacity: transport rules",
+    "C-LOCATION": "location-dependent protection on a called strike: DM context",
+    "C-STATE": "trait depending on a state the engine does not record (incorporeal)",
+    "C-DM": "adjudicated environmental vulnerability",
+}
+
+
+def T(*pairs, **kw):
+    """Typed traits: T(("fire","resistant"), ...); optional immune_conditions, type_dr, mundane."""
+    return dict(traits=dict(pairs), **kw)
+
+
+PD = dict(immune_conditions=("poison", "disease"))      # "immune poison/disease"
+POISON = ("poison", "immune")
+
+# id (without "creature."): (ability codes in clause order, a code followed by *n spanning n clauses), extras.
+PROGRAMS = {
+    "rat": ("RANK C-MOVE", dict(ranks={"Stealth": 2})),
+    "fox": ("C-CHECK C-SENSE", {}),
+    "wolf": ("C-PACK", {}),
+    "bear": ("C-GRAPPLE*2", {}),
+    "boar": ("C-CHARGE", {}),
+    "stag": ("C-CHECK", {}),
+    "lynx": ("RANK C-MOVE", dict(ranks={"Stealth": 3})),
+    "eagle": ("C-MOVE*2 C-SENSE", {}),
+    "crocodile": ("C-MOVE C-GRAPPLE", {}),
+    "snake": ("C-RIDER", {}),
+    "shark": ("C-MOVE C-SENSE", {}),
+    "horse": ("C-CARRY*2", {}),
+    "hound": ("C-CHECK NOTE", {}),
+    "raven": ("C-MOVE*2 NOTE", {}),
+    "otter": ("C-MOVE NOTE", {}),
+    "badger": ("C-MOVE", {}),
+    "elk": ("C-CHECK", {}),
+    "panther": ("RANK C-MOVE NOTE", dict(ranks={"Stealth": 3})),
+    "mule": ("C-CARRY C-CHECK", {}),
+    "bison": ("C-CHARGE", {}),
+    "giant_rat": ("RANK C-MOVE", dict(ranks={"Stealth": 2})),
+    "giant_spider": ("C-RESTRAIN*4", {}),
+    "giant_boar": ("C-CHARGE", {}),
+    "giant_eagle": ("C-MOVE*2 C-GRAPPLE", {}),
+    "giant_crab": ("C-MOVE C-GRAPPLE", {}),
+    "giant_centipede": ("C-RIDER", {}),
+    "giant_frog": ("C-GRAPPLE*2", {}),
+    "giant_lizard": ("C-MOVE C-DM", {}),
+    "giant_bat": ("C-MOVE C-SENSE", {}),
+    "giant_elk": ("C-REACH C-CHECK", {}),
+    "shade_fox": ("C-CONCEAL*3", {}),
+    "lantern_moth": ("C-OBJECT*3", {}),
+    "ember_hound": ("TRAIT C-MAGIC*2", T(("fire", "resistant"))),
+    "rime_wolf": ("TRAIT C-RIDER", T(("cold", "resistant"))),
+    "ironback_boar": ("C-DEFEND", {}),
+    "thunderhawk": ("C-MOVE C-MAGIC", {}),
+    "vinecat": ("C-RESTRAIN", {}),
+    "prism_gecko": ("C-TELEPORT*2", {}),
+    "mist_stag": ("C-CONCEAL*2", {}),
+    "sunwing": ("C-MOVE C-HEAL*2", {}),
+    "glass_serpent": ("TRAIT TRAIT", T(("bludgeoning", "vulnerable"), type_dr={"slashing": 2})),
+    "night_owl": ("C-SENSE C-CHECK", {}),
+    "cinder_tortoise": ("TRAIT C-DEFEND", T(("fire", "resistant"))),
+    "frost_hare": ("TRAIT C-OBJECT*2", T(("cold", "resistant"))),
+    "stone_ram": ("RANK C-CHARGE*2", dict(ranks={"Athletics": 3})),
+    "whisper_ray": ("C-MOVE C-SENSE", {}),
+    "orchid_mantis": ("C-CHECK", {}),
+    "folding_hound": ("C-TELEPORT*2", {}),
+    "sable_moth_swarm": ("C-MOVE C-CONCEAL NOTE", {}),
+    "mercy_serpent": ("C-HEAL*2", {}),
+    "skeleton": ("TRAIT LIFE TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_bleeding=True, **PD)),
+    "armored_skeleton": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
+    "zombie": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
+    "ghoul": ("C-RIDER*2", {}),
+    "wight": ("TRAIT C-MAGIC", T(POISON, **PD)),
+    "wraith": ("LIFE C-MOVE TRAIT C-MOVE", T(mundane=PHYSICAL)),
+    "revenant": ("LIFE TRAIT C-CHECK C-REGEN", T(POISON, **PD)),
+    "bone_colossus": ("TRAIT TRAIT NOTE", T(POISON, ("bludgeoning", "vulnerable"), **PD)),
+    "drowned_dead": ("C-MOVE LIFE C-GRAPPLE", T(no_bleeding=True, no_breathing=True)),
+    "crypt_oracle": ("LIFE C-MAGIC", {}),
+    "clay_servant": ("TRAIT TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_breathing=True, **PD)),
+    "bronze_guard": ("LIFE LIFE C-DEFEND", T(no_bleeding=True)),
+    "stone_golem": ("LIFE TRAIT C-CHECK", T(POISON, **PD)),
+    "iron_golem": ("LIFE TRAIT TRAIT TRAIT", T(POISON, ("slashing", "resistant"), ("lightning", "vulnerable"), **PD)),
+    "wood_sentinel": ("LIFE TRAIT NOTE", T(("fire", "vulnerable"))),
+    "clockwork_hound": ("LIFE C-SENSE TRAIT", T(("lightning", "vulnerable"))),
+    "crystal_sentinel": ("LIFE TRAIT C-MAGIC", T(("bludgeoning", "vulnerable"))),
+    "paper_familiar": ("LIFE C-MOVE TRAIT NOTE", T(("fire", "vulnerable"), partial={"water damage": "C-DM"})),
+    "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
+    "weaver_automaton": ("LIFE C-CHECK C-GRAPPLE", {}),
+    "shade_elemental": ("C-MAGIC*3 C-STATE", {}),
+    "radiant_elemental": ("LIFE C-MAGIC C-HEAL", {}),
+    "flame_elemental": ("LIFE TRAIT C-MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
+    "frost_elemental": ("LIFE TRAIT C-MOVE C-MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
+    "stone_elemental": ("LIFE TRAIT C-MOVE*2", T(POISON, **PD)),
+    "storm_elemental": ("LIFE C-MOVE TRAIT C-MAGIC", T(("lightning", "immune"))),
+    "verdant_elemental": ("LIFE TRAIT C-RESTRAIN", T(("fire", "vulnerable"))),
+    "arcane_elemental": ("LIFE C-MAGIC C-TELEPORT*2", {}),
+    "cave_troll": ("C-REGEN*2", {}),
+    "marsh_hydra": ("C-MULTI*2", {}),
+    "basilisk": ("C-RESTRAIN*2", {}),
+    "manticore": ("C-MOVE C-ATTACK*2", {}),
+    "mire_lurker": ("C-MOVE C-GRAPPLE*2", {}),
+    "carrion_crawler": ("C-RIDER*2", {}),
+    "mimic": ("C-CONCEAL*2 C-GRAPPLE", {}),
+    "burrow_wyrm": ("C-MOVE C-SENSE", {}),
+    "thorn_maw": ("LIFE TRAIT C-GRAPPLE C-MOVE", T(("fire", "vulnerable"))),
+    "mirror_beast": ("C-CONCEAL*2", {}),
+    "salt_horror": ("LIFE TRAIT C-DM", T(POISON, partial={"water erosion": "C-DM"}, **PD)),
+    "reef_kraken": ("C-MOVE C-MULTI C-GRAPPLE NOTE", {}),
+    "ash_dragon": ("C-MOVE TRAIT C-AREA*2", T(("fire", "immune"), ("cold", "vulnerable"))),
+    "white_dragon": ("C-MOVE TRAIT C-AREA", T(("cold", "immune"), ("fire", "vulnerable"))),
+    "storm_dragon": ("C-MOVE TRAIT C-AREA*2", T(("lightning", "immune"))),
+    "elder_treant": ("LIFE TRAIT C-RESTRAIN", T(("fire", "vulnerable"))),
+    "phoenix": ("C-MOVE TRAIT C-HEAL*2", T(("fire", "resistant"))),
+    "world_turtle": ("C-MOVE C-LOCATION*3", {}),
+    "mirror_sphinx": ("C-MOVE C-CONCEAL*2", {}),
+    "astral_colossus": ("LIFE C-MAGIC C-TELEPORT", {}),
+    "abyssal_leviathan": ("C-MOVE C-AREA", {}),
+    "night_court_stag": ("C-CONCEAL*2 C-CHECK", {}),
+}
+EXTRAS = ("traits", "immune_conditions", "type_dr", "mundane", "no_bleeding", "no_breathing", "ranks", "partial")
+TRAITS = ("immune", "resistant", "vulnerable")
+
+
+def clauses(src):
+    return [p.strip() for p in src["special_abilities_text"].split(";")]
+
+
+def abilities(codes):
+    out = []
+    for token in codes.split():
+        code, _, n = token.partition("*")
+        require(code in MAPPED or code in BLOCKED, "unknown creature family")
+        out.append((code, int(n or 1)))
+    return out
+
+
+def source(db, ref):
+    data = c.record(db, ref, {"creature"})
+    require("m6_source" in data, "authored creature archetype required")
+    raw = data["m6_source"]
+    pins = json.loads((k.ROOT / "catalogues/m6-pins.json").read_text())
+    require(pins.get(ref["id"]) == hashlib.sha256(raw.encode()).hexdigest(), "unreviewed creature source")
+    return json.loads(raw, parse_float=Decimal)
+
+
+def program(ref, src):
+    """Fail closed unless every clause of the pinned row is covered, in order, by the reviewed program."""
+    key = ref["id"].removeprefix("creature.")
+    require(ref["id"].startswith("creature.") and key in PROGRAMS, "creature not mapped")
+    codes, extra = PROGRAMS[key]
+    require(set(extra) <= set(EXTRAS), "invalid creature program")
+    parts = abilities(codes)
+    require(sum(n for _, n in parts) == len(clauses(src)), "creature source changed: clause coverage")
+    attack = src["attack"]
+    fields(attack, ("name", "dice_count", "dice_sides", "type", "reach_or_range_m", "resolution", "attribute", "skill",
+                    "skill_rank", "damage_attribute", "action_cost", "mp_cost"))
+    require(attack["action_cost"] == 1 and src["scaling"] == "none", "unmapped creature attack economy")
+    for kind in extra.get("traits", {}).values():
+        require(kind in TRAITS, "invalid creature trait")
+    ranks = {s: integer(r, 0, 6) for s, r in src["skill_ranks"].items()}
+    for skill, r in extra.get("ranks", {}).items():
+        require(skill not in ranks or ranks[skill] <= r, "a stated rank cannot lower the authored rank")
+        ranks[skill] = r
+    text = clauses(src)
+    blocked, i = {}, 0
+    for code, n in parts:
+        if code in BLOCKED:
+            blocked["; ".join(text[i:i + n])] = code
+        i += n
+    blocked.update(extra.get("partial", {}))
+    if attack["resolution"] != "physical_attack":
+        blocked["natural attack: " + attack["name"]] = "C-MAGIC"
+    named = sorted({x for x in CURRENTS if x in src["special_abilities_text"].replace(":", " ").split()}
+                   | ({attack["skill"][8:]} if attack["skill"].startswith("current:") else set()))
+    hp_override = src["resources"]["hp_override"]
+    return dict(ranks=ranks, blocked=blocked, attack=attack, living=src["living"] is True,
+                affinities=named if src["resources"]["mp_max"] else [],
+                traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
+                mundane=tuple(extra.get("mundane", ())), immune_conditions=tuple(extra.get("immune_conditions", ())),
+                no_bleeding=extra.get("no_bleeding", False), no_breathing=extra.get("no_breathing", False),
+                hp_max=None if hp_override is None else integer(hp_override, 1),
+                movement_m=integer(src["movement_m"], 0), natural_dr=integer(src["natural_dr"], 0),
+                reward_xp=integer(src["reward_xp_reference"], 0))
+
+
+def progress(rank):
+    """The character progress record that yields this fixed rank, so every rank path reads creature ranks unchanged."""
+    allocated = min(rank, 3)
+    return {"allocated": allocated, "earned_units": (SKILL_THRESHOLDS[rank] - SKILL_THRESHOLDS[allocated]) * 3600}
+
+
+def terms(db, actor):
+    """The program of a creature sheet (None for a character)."""
+    pin = actor.get("creature")
+    return program(pin["entry"], source(db, pin["entry"])) if pin else None
+
+
+def sheet(db, ref, place, name):
+    src = source(db, ref)
+    prog = program(ref, src)
+    stats = {key: integer(v, -3, 7) for key, v in src["attributes"].items()}
+    kindled = src["resources"]["mp_max"] > 0
+    actor = dict(profile={"name": label(name, 200)}, place=place, relationships=[], stats=stats,
+                 aptitude="Kindled" if kindled else "Unkindled", affinities=prog["affinities"], perks=[], gear=[],
+                 spells=[], xp=0, bonus_points=0, copper=0, carried_g=0, modifiers={}, rest_seconds=0, rest_until=None,
+                 skills={s: progress(r) for s, r in prog["ranks"].items() if r},
+                 creature=dict(entry=ref, rewarded=0, harvested={}, attempts=[]))
+    actor["resources"] = dict(c.derived(db, actor)["maxima"])
+    return actor, src
+
+
+def validate(db, ident, actor):
+    """Creature sheets: the pinned source governs stats, ranks, aptitude and maxima; no creation budgets apply."""
+    pin = actor["creature"]
+    fields(pin, ("entry", "rewarded", "harvested", "attempts"))
+    src = source(db, pin["entry"])
+    prog = program(pin["entry"], src)
+    require(actor["stats"] == src["attributes"], "creature attributes differ from source")
+    require(actor["skills"] == {s: progress(r) for s, r in prog["ranks"].items() if r}, "creature ranks differ from source")
+    require(actor["aptitude"] == ("Kindled" if src["resources"]["mp_max"] else "Unkindled")
+            and actor["affinities"] == prog["affinities"] and not actor["spells"] and not actor["perks"], "creature magic differs from source")
+    require(set(actor["profile"]) == {"name"}, "creature profile is its name")
+    label(actor["profile"]["name"], 200)
+    integer(pin["rewarded"], 0, prog["reward_xp"])
+    candidates = {h["material_id"]: h for h in src["harvest_candidates"]}
+    for material, taken in pin["harvested"].items():
+        require(material in candidates, "unknown harvest material")
+        integer(taken, 1, _ceiling(candidates[material]))
+    require(isinstance(pin["attempts"], list) and len(set(map(tuple, pin["attempts"]))) == len(pin["attempts"]), "invalid harvest attempts")
+    require(actor["xp"] == 0 and actor["bonus_points"] == 0 and actor["copper"] >= 0, "creatures do not progress")
+
+
+def _ceiling(candidate):
+    from . import quantities as q
+    return q.amount(q.from_source(candidate["quantity"]))
+
+
+def derived_hp(db, actor, formula):
+    """Exact authored maximum HP: the override where the archetype gives one, otherwise the shared formula."""
+    pin = actor.get("creature")
+    if not pin:
+        return formula
+    src = source(db, pin["entry"])
+    override = src["resources"]["hp_override"]
+    return formula if override is None else integer(override, 1)
+
+
+def natural_attack(db, actor, skill, stat):
+    """The authored natural attack, used whenever a creature attacks without a weapon."""
+    prog = terms(db, actor)
+    attack = prog["attack"]
+    require(attack["resolution"] == "physical_attack", "creature attack needs its typed ability program (C2)")
+    require(skill == attack["skill"] and stat == attack["attribute"] == attack["damage_attribute"], "use the authored natural attack")
+    return {"damage": {"count": integer(attack["dice_count"], 1), "sides": integer(attack["dice_sides"], 2)},
+            "properties": [], "damage_type": attack["type"], "reach_m": integer(attack["reach_or_range_m"], 1)}
+
+
+def protect(db, actor, raw, terms_, supernatural):
+    """Natural DR and authored type traits for a creature target; applied in encounter.damage for every source."""
+    prog = terms(db, actor)
+    if not prog:
+        return raw, terms_
+    if terms_["wound"] == "hemorrhage":
+        require(not prog["no_bleeding"], "no biological bleeding")
+    out = []
+    for r in raw:
+        traits = list(r["traits"])
+        trait = prog["traits"].get(r["type"])
+        if trait and trait not in traits:
+            traits.append(trait)
+        if r["type"] in prog["mundane"] and not supernatural and "resistant" not in traits:
+            traits.append("resistant")
+        out.append(dict(r, traits=traits))
+    if not terms_.get("bypass_armor"):
+        eligible = [r["type"] for r in out if r["armor"] and "immune" not in r["traits"]]
+        typed = min((prog["type_dr"].get(t, 0) for t in eligible), default=0)
+        terms_ = {**terms_, "dr": max(terms_["dr"], prog["natural_dr"]),
+                  "situational_dr": terms_.get("situational_dr", 0) + typed}
+    return out, terms_
+
+
+def movement(db, actor):
+    prog = terms(db, actor)
+    return prog["movement_m"] if prog else 10
+
+
+def dispatch(db, a, rolls):
+    op = a["op"]
+    if op == "spawn_creature":
+        fields(a, ("op", "actor", "creature", "place", "name"), ("public",))
+        ident = identifier(a["actor"])
+        require(not db.execute("select 1 from actor where id=?", (ident,)).fetchone()
+                and not db.execute("select 1 from creator_draft where id=?", (ident,)).fetchone(), "identifier in use")
+        c.record(db, a["place"], {"place"})
+        actor, _ = sheet(db, a["creature"], a["place"], a["name"])
+        c.validate_actor(db, ident, actor)
+        db.execute("insert into actor values(?,?)", (ident, k.encode(actor)))
+        return {"spawned": ident, "resources": actor["resources"]}
+    if op == "creature_reward":
+        # Reward ceilings are a total per creature instance across recipients, each recipient at most once (R-M8-08).
+        fields(a, ("op", "actor", "creature", "amount", "resolution", "basis"), ("public",))
+        label(a["basis"])
+        beast = c.load(db, a["creature"])
+        require("creature" in beast and "creature" not in c.load(db, a["actor"]), "a character earns from a creature")
+        require(a["resolution"] in ("defeated", "noncombat"), "declare the resolution")
+        if a["resolution"] == "defeated":
+            require(beast["resources"]["hp"] == 0 or beast.get("life", "alive") != "alive", "challenge not resolved")
+        prog = terms(db, beast)
+        amount = integer(a["amount"], 1)
+        require(beast["creature"]["rewarded"] + amount <= prog["reward_xp"], "exceeds the creature's reward ceiling")
+        c.unique_award(db, a["actor"], "creature:" + a["creature"], "xp")
+        hero = c.load(db, a["actor"])
+        hero["xp"] += amount
+        beast["creature"]["rewarded"] += amount
+        from .encounter import save
+        save(db, a["actor"], hero)
+        save(db, a["creature"], beast)
+        return {"awarded": amount, "level": c.derived(db, hero)["level"],
+                "remaining_ceiling": prog["reward_xp"] - beast["creature"]["rewarded"]}
+    if op == "harvest":
+        # Physical remains, feasible anatomy and successful work: the DM declares the check before RNG; the
+        # authored quantity is a ceiling per instance; one attempt per harvester and material (R-M8-08).
+        fields(a, ("op", "actor", "creature", "material", "quantity", "check", "basis"), ("public",))
+        label(a["basis"])
+        from . import atlas, equipment as eq, quantities as q
+        from .encounter import save
+        beast = c.load(db, a["creature"])
+        require("creature" in beast and beast.get("life") == "dead", "harvest needs the creature's remains")
+        atlas.together(db, [a["actor"], a["creature"]])
+        hero = c.load(db, a["actor"])
+        require("creature" not in hero and hero["resources"]["hp"] > 0, "harvester unable")
+        src = source(db, beast["creature"]["entry"])
+        candidate = next((h for h in src["harvest_candidates"] if h["material_id"] == a["material"]["id"]), None)
+        require(candidate and a["material"] == {"id": candidate["material_id"], "version": 1}, "not a harvest candidate")
+        attempt = [a["actor"], candidate["material_id"]]
+        require(attempt not in beast["creature"]["attempts"], "harvest already attempted")
+        line = dict(entry=a["material"], **a["quantity"])
+        total = q.validate(line, k.lookup(db, **a["material"]))
+        taken = beast["creature"]["harvested"].get(candidate["material_id"], 0)
+        require(taken + total <= _ceiling(candidate), "exceeds the harvest ceiling")
+        check = a["check"]
+        fields(check, ("attribute", "skill", "dc"))
+        c.known_skill(db, check["skill"], hero["aptitude"])
+        from .encounter import rank
+        roll = rolls.check("Harvest", check["attribute"], c.derived(db, hero)["effective"][check["attribute"]],
+                           rank(hero, check["skill"]), 0, integer(check["dc"], 1))
+        beast["creature"]["attempts"].append(attempt)
+        if roll["met_dc"]:
+            beast["creature"]["harvested"][candidate["material_id"]] = taken + total
+            lot = "harvest:%s:%s" % (a["creature"], candidate["material_id"])
+            require(not any(eq.identity(g) == lot for g in hero["gear"]), "duplicate inventory lot")
+            hero["gear"].append(q.put(dict(entry=a["material"], lot=lot), total))
+            hero["carried_g"] = eq.mass(db, hero)
+            save(db, a["actor"], hero)
+        save(db, a["creature"], beast)
+        return {"harvested": roll["met_dc"], "roll": roll}
+    raise ValueError("unknown creature action")

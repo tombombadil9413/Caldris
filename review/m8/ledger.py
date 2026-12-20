@@ -22,7 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from engine import catalogue_map, kernel, portable  # noqa: E402
+from engine import catalogue_map, creatures, kernel, portable  # noqa: E402
+from decimal import Decimal  # noqa: E402
 from engine.catalogue_pins import REVIEWED  # noqa: E402
 
 CHECKPOINT = ROOT / "checkpoint/Caldris-6.0-master-M7.2-staging.zip"
@@ -100,7 +101,7 @@ def main(out):
         db.close()
     spell_ids = [r[0] for r in rows if r[2] == "spell"]
     bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
-    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES})
+    tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES or r[2] == "creature"})
     ledger = []
     for ident, version, kind, body in rows:
         doc = json.loads(body)
@@ -130,7 +131,7 @@ def main(out):
             plan = catalogue_map.production_plan(dict(id=ident, version=version), doc["data"], formula)
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P2.alchemy" if source else "P1.manufacture", plan=plan, tests=tests[ident],
-                         blocked={"facility record": "AUTH-FACILITY", **({"draft MP, alchemy quality, magical source": "R-M8-07"} if source else {})})
+                         blocked={"facility record": "AUTH-FACILITY"})
         elif fam == "equipment-materials" and origin == "authored":
             covers, blocked = catalogue_map.equipment_facets(kind, doc["data"])
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
@@ -140,6 +141,14 @@ def main(out):
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
                          blocked={**prog["blocked"], "administer to another creature": "P3-OTHER"})
+        elif kind == "creature" and ident.removeprefix("creature.") in creatures.PROGRAMS:
+            # C1: the pinned row's numbers and natural attack execute; every unmapped prose ability stays blocked.
+            prog = creatures.program(dict(id=ident, version=version), json.loads(doc["data"]["m6_source"], parse_float=Decimal))
+            entry.update(status="tested" if tests[ident] else "mapped", mapping="creatures C1", family_handler="C1.sheet",
+                         covers=["attributes", "skill ranks", "resources", "defenses", "natural DR", "movement", "life",
+                                 "natural attack" if prog["attack"]["resolution"] == "physical_attack" else "sheet only",
+                                 "typed traits", "reward ceiling", "harvest ceiling"],
+                         blocked=prog["blocked"], tests=tests[ident])
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
         ledger.append(entry)

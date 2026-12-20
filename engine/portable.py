@@ -14,7 +14,7 @@ M71_BUILD="6.0-master-M7.1"
 M70_BUILD="6.0-master-M7.0"
 FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,BUILD)
 M8_BUILDS=(BUILD,)
-M8_FILES={"engine/catalogue_map.py"}
+M8_FILES={"engine/catalogue_map.py","engine/creatures.py"}
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.

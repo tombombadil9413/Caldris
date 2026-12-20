@@ -200,10 +200,13 @@ def absorb(db,ident,parts,raw,pools,magical=None):
 def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False):
     harm_terms(terms)
     living(actor)
-    shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     if not isinstance(raw,list):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
         raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
+    if "creature" in actor:  # M8E: natural DR and authored type traits, for every source of harm
+        from .creatures import protect
+        raw,terms=protect(db,actor,raw,terms,supernatural)
+    shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     # P3: an active resistance effect adds D08's "resistant" trait to that damage type (once: traits do not stack).
     raw=[dict(r,traits=r["traits"]+["resistant"]) if "resistant" not in r["traits"] and protection(db,ident,"resist:"+r["type"]) else r for r in raw]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
@@ -749,7 +752,9 @@ def dispatch(db,a,aid,slot,rng):
             actor["rest_until"]=None
             save(db,ident,actor)
         ids=sorted(order,key=lambda ident:-totals[ident])
-        db.executemany("insert into combatant(actor,position,initiative) values(?,?,?)",((p,i,totals[p]) for i,p in enumerate(ids)))
+        from .creatures import movement as base_move
+        db.executemany("insert into combatant(actor,position,initiative,movement_limit) values(?,?,?,?)",
+                       ((p,i,totals[p],base_move(db,c.load(db,p))) for i,p in enumerate(ids)))
         db.execute("insert into battle(singleton,turn,round) values(1,0,1)")
         db.execute("update encounter_guard set active=1")
         result={"order":ids,"round":1}
@@ -783,6 +788,9 @@ def dispatch(db,a,aid,slot,rng):
                     return result if public else {"concealed":True}
                 db.execute("update battle set remaining=6,boundary_pending=0")
                 db.execute("update combatant set reacted=0,acted=0,moved=0,movement_limit=10,standard_weapon=null,standard_lot=null,offhand_used=0")
+                from .creatures import movement as base_move
+                for (who,) in db.execute("select actor from combatant").fetchall():
+                    db.execute("update combatant set movement_limit=? where actor=?",(base_move(db,c.load(db,who)),who))
             db.execute("update battle set turn=?,round=round+?",(pos,int(pos==0)))
             result["active"]=db.execute("select actor from combatant where position=?",(pos,)).fetchone()[0]
             now=k.state(db)["seconds"]
@@ -875,6 +883,10 @@ def physical(db,a,rolls,consume=True):
         else:
             accuracy=intrinsic=0
             weapon={"damage":{"count":1,"sides":4},"properties":[],"damage_type":"bludgeoning"}
+            if a["weapon"] is None and "creature" in actor:  # M8E: the authored natural attack
+                from .creatures import natural_attack
+                weapon=natural_attack(db,actor,a["skill"],a["attribute"])
+                if "distance_m" in a: require(integer(a["distance_m"])<=weapon["reach_m"],"beyond natural reach")
             if a["weapon"] is not None:
                 require(not db.execute("select 1 from condition_instance where target=? and kind='disarmed'",(ident,)).fetchone(),"recover weapon before use")
                 equipped=eq.held(actor,a["weapon"])
@@ -1185,8 +1197,10 @@ def maneuver(db,a,rolls):
     save(db,ident,actor)
     if name=="sprint":
         fields(a,("op","name","actor","public"))
-        db.execute("update combatant set movement_limit=20 where actor=?",(ident,))
-        return {"movement_allowance_m":20}
+        from .creatures import movement as base_move
+        allowance=2*base_move(db,actor)  # sprint doubles the base allowance (10 m for a character)
+        db.execute("update combatant set movement_limit=? where actor=?",(allowance,ident))
+        return {"movement_allowance_m":allowance}
     if name in ("disarm","grapple","shove"):
         fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",))
         target=c.load(db,a["target"]);living(target)
