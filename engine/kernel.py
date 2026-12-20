@@ -233,8 +233,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, social, stories, timeline
-    return timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item"}
+    from . import accounts, creatures, social, stories, timeline
+    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS
+            | {"open_offer", "close_offer", "dm_condition", "damage_item"})
 
 
 def transact(db,q,rng=None,*,dm=False):
