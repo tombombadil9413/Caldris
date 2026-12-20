@@ -694,7 +694,7 @@ def turn_start(db, ident, rolls, ending=False):
     return dealt
 
 
-def validate_delayed(db, items):
+def validate_delayed(db, items, carrier=None):
     from .encounter import harm_terms
     require(isinstance(items, list) and items and db.execute("select 1 from battle").fetchone(), "invalid delayed venom")
     for item in items:
@@ -702,6 +702,19 @@ def validate_delayed(db, items):
         label(item["id"]); harm_terms(item["harm"])
         prog = program(item["source"], source(db, item["source"]))
         require(prog["rider"] and prog["rider"].get("venom") == (item["count"], item["sides"]), "invalid delayed venom")
+        if carrier is not None: injury_eligible(db, carrier, item["harm"])
+
+
+def injury_eligible(db, actor, terms_):
+    """R-M8-08 (c): the declared injury class must suit the target's authored anatomy. Called by every damage
+    path before any RNG, action or payment, so an ineligible declaration is refused identically on hit or miss.
+    A nonliving body takes HP damage and credible structural injury, never a biological wound."""
+    prog = terms(db, actor)
+    if not prog:
+        return
+    if terms_["wound"] == "hemorrhage":
+        require(not prog["no_bleeding"], "no biological bleeding")
+    require(prog["living"] or terms_["wound"] in NONLIVING_WOUNDS, "no biological injury for a nonliving creature")
 
 
 def protect(db, actor, raw, terms_, flags, ident=None):
@@ -709,10 +722,7 @@ def protect(db, actor, raw, terms_, flags, ident=None):
     prog = terms(db, actor)
     if not prog:
         return raw, terms_
-    if terms_["wound"] == "hemorrhage":
-        require(not prog["no_bleeding"], "no biological bleeding")
-    # R-M8-08 (c): a nonliving body takes HP damage and credible structural injury, never a biological wound.
-    require(prog["living"] or terms_["wound"] in NONLIVING_WOUNDS, "no biological injury for a nonliving creature")
+    injury_eligible(db, actor, terms_)   # already enforced before RNG at every entry point; kept as a backstop
     out = []
     for r, supernatural in zip(raw, flags):
         traits = list(r["traits"])
@@ -789,7 +799,7 @@ def ability(db, a, rolls):
     require("resistance" not in a or spec["form"] == "resisted", "no resistance check to claim against")
     if "resistance" in a: claim(a["resistance"])
     require(("harm" in a) == damaging, "declare harm terms exactly for a damaging ability")
-    if damaging: e.harm_terms(a["harm"])
+    if damaging: e.harm_for(db, other, a["harm"])
     require(beast["resources"]["mp"] is not None and beast["resources"]["mp"] >= spec["mp"], "insufficient creature mana")
     e.consume_turn(db, ident)
     payment = e.pay(db, ident, beast, spec["mp"], False, ())
@@ -1110,6 +1120,11 @@ def multi(db, a, rolls):
         require("adjacent" not in a and all(integer(h.get("distance_m"), 0) <= spec["range_m"] for h in hits),
                 "beyond the sweep's range")
     require(not {"weapon", "skill", "attribute", "profile", "op", "actor"} & set().union(*hits), "a sweep uses the natural attack")
+    from .encounter import harm_for
+    for h in hits:   # every head's injury terms are checked before the action is paid or any die is rolled
+        other = c.load(db, h["target"]) if isinstance(h.get("target"), str) else None
+        require(other is not None and isinstance(h.get("harm"), dict), "declare each sweep target's harm terms")
+        harm_for(db, other, h["harm"])
     payment = _pay_action(db, ident, beast, spec)
     attack = terms(db, beast)["attack"]
     out = [e.physical(db, {**h, "op": "attack", "actor": ident, "public": a["public"], "reason": a["reason"],

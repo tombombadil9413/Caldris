@@ -597,7 +597,7 @@ The player approved R-M8-08 on 2026-12-20 (DECISIONS.md, d75e644). This tranche 
   - *Harvest ends a transaction.* Like other timed operations, it must be the last action in its transaction.
   - *Assistance.* The engine has no general check-assistance rule, so collaborative harvest is not offered (see §6).
 - **(c) Nonliving bodies.**
-  - *Wounds.* A creature whose row says `living: false` takes HP damage and `structural` or `catastrophic` injury classes. `acute` and `hemorrhage` are refused before any dice with "no biological injury". No undead row states relevant anatomy, so none is excepted.
+  - *Wounds.* A creature whose row says `living: false` takes HP damage and `structural` or `catastrophic` injury classes. `acute` and `hemorrhage` are refused with "no biological injury". *Corrected in §4w:* as first published this check ran inside `damage()`, after the attack die, so an ineligible declaration committed on a miss and was refused only on a hit. The earlier claim that it ran "before any dice" was wrong. No undead row states relevant anatomy, so none is excepted.
   - *Recovery.* These are all refused for a nonliving creature, before payment or dice: Mend and other heal spells (single target and group), medical stabilization, and natural HP recovery on rest.
   - *Unchanged.* Living plants (thorn maw, verdant elemental, elder treant) and the shade elemental have `living: true` and are unchanged.
   - *Blocked.* The life state at 0 HP for a nonliving body is a new blocked facet, C-LIFE, on every nonliving creature (see §6). Until it is ruled, the existing zero-HP machinery still runs.
@@ -742,6 +742,25 @@ The 67 blocked clauses need state the engine does not have:
 **Tests:** `tests/test_m8_creatures.py::Scopes` (2 tests).
 
 **Regression:** 346 tests OK on Python 3.12.3 and 3.13.18. `gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent 491ae8e).
+
+## 4w. Correction · pre-roll injury eligibility (ChatGPT host QA M8-01, report 8941bfa)
+
+**Defect, confirmed.** An anatomically ineligible injury class (for example `hemorrhage` or `acute` against a skeleton) was checked only in `creatures.protect()`, which `damage()` calls after the attack roll. A forced miss committed; a forced hit consumed RNG calls and was then refused. ChatGPT's paired probe reproduces on the prior engine, and so does the new test below.
+
+**Correction (rule compliance under the approved R-M8-08 (c), not a new rule).**
+- `creatures.injury_eligible(db, target, terms)` holds the two authored checks: `no_bleeding` refuses `hemorrhage`; a `living: false` body refuses every class but `structural` and `catastrophic`.
+- `encounter.harm_for(db, target, terms)` is shape validation (`harm_terms`) plus that check. Every entry point that declares harm now calls it before the action is consumed, any payment is made or any die is rolled:
+  - physical `attack` and `trauma`, including a creature's natural attack and its venom `rider_harm`;
+  - a creature's damaging `creature_ability`;
+  - a sweep (`multi`): every head is checked before the action and SP are paid, so one lawful head cannot roll ahead of an ineligible one;
+  - single-target damage `cast`, now validated before `consume_turn` (it was after);
+  - area `cast`: every exposed creature, before payment.
+- `validate_delayed` checks venom terms against the sheet that carries them, so restored delayed venom cannot hold an ineligible class.
+- `protect()` keeps the same check as a backstop. HP damage, structural damage and every mitigation are unchanged.
+
+**Tests** (`tests/test_m8_creatures.py`, class `PreRoll`). A test-only recording RNG forces face 1 and face 20 on identical requests. For each path above: the same refusal both times, zero RNG calls, revision unchanged and the watched sheets unchanged. Controls: a structural strike on a skeleton commits and consults the attack die on a miss and on a hit, and so does a hemorrhage strike on a living character. My own C2 wight test had relied on the defect (default `acute` on a nonliving target with a missing die); it now declares `structural`. With the engine changes stashed, `PreRoll` fails at the QA's first probe: a forced miss commits.
+
+**Not tested, disclosed.** `decisive` writes its own injury (`acute` for stable/dying outcomes, `catastrophic` for dead) with no harm terms, so it is not this path; the nonliving outcome of `decisive` belongs to the R-M8-10 zero-HP state and will be validated there. `overload.harm` damages only the caster with fixed `acute` terms; casters are created characters, not creature sheets. I did not run a separate negative control per path on the prior engine: the test stops at the first path that fails.
 
 ## 5. Next batches
 

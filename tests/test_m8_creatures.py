@@ -450,7 +450,7 @@ class Magic(Creatures):
         feared = self.use("wight", "fear", [1], harm=None, visible=True)
         self.assertEqual(feared["condition"], "dread")
         self.assertEqual(e.protection(self.db, "pc", "condition:dread"), 1)
-        swing = self.hit("pc", "wight", [20, 1])                                   # disadvantage: the 1 is taken
+        swing = self.hit("pc", "wight", [20, 1], harm=dict(HARM, wound="structural"))   # disadvantage: the 1 is taken
         self.assertFalse(swing["hit"])
         self.assertEqual(e.protection(self.db, "pc", "condition:dread"), 0)
         self.spawn("shade", "creature.shade_elemental")
@@ -466,8 +466,6 @@ class Magic(Creatures):
         self.assertEqual(e.protection(self.db, "pc", "condition:hindered"), 0)
         portable.export(self.db, self.root / "c2.zip"); portable.restore(self.root / "c2.zip", self.root / "c2")
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Riders(Creatures):
@@ -900,3 +898,106 @@ class Scopes(Riders):
         self.end("pc"); self.end("sg"); self.end("ge")
         with self.assertRaisesRegex(ValueError, "no such creature scope"):
             shove("ge", [10, 10], "to forced movement")
+
+
+class Recorder:
+    """A test-only RNG that records every randint call and returns the forced face clamped to the die."""
+    def __init__(self, face):
+        self.face, self.calls = face, []
+
+    def randint(self, lo, hi):
+        self.calls.append((lo, hi))
+        return max(lo, min(self.face, hi))
+
+
+class PreRoll(Actions):
+    """ChatGPT host QA M8-01 (8941bfa): an anatomically ineligible injury declaration is refused before any RNG,
+    action or payment, identically whether the die would hit or miss, on every damage entry point."""
+    test_sweeps_volley_and_heals = None
+    adept = sp.AreaDamage.adept
+    STRUCT = dict(HARM, wound="structural")
+
+    def probe(self, action, face, dm=False):
+        rev = k.state(self.db)["revision"]
+        rng = Recorder(face)
+        try:
+            out = k.transact(self.db, dict(id=f"probe-{rev}-{face}", expected_revision=rev, actions=[action]), rng, dm=dm)
+            return out["outcomes"][0], rng.calls, k.state(self.db)["revision"] - rev
+        except ValueError as err:
+            return str(err), rng.calls, k.state(self.db)["revision"] - rev
+
+    def refused(self, action, message, dm=False, watch=("pc", "sk")):
+        """Paired forced-miss and forced-hit probes: same refusal, no die consulted, no revision or sheet change."""
+        before = {w: c.load(self.db, w) for w in watch}
+        for face in (1, 20):
+            out, calls, moved = self.probe(action, face, dm)
+            self.assertIsInstance(out, str, (action["op"], face))
+            self.assertIn(message, out)
+            self.assertEqual((calls, moved), ([], 0), (action["op"], face))
+        self.assertEqual({w: c.load(self.db, w) for w in watch}, before)
+
+    def swing(self, who, target, harm, **kw):
+        return dict(op="attack", actor=who, target=target, reason="Synthetic contest", weapon=None, skill="Unarmed",
+                    attribute="STR", modifier=0, advantage=False, disadvantage=False, harm=harm, public=True, **kw)
+
+    def test_ineligible_injury_is_refused_before_rng_on_every_damage_path(self):
+        self.make("pc")
+        self.spawn("sk", "creature.skeleton")                 # nonliving and authored no_bleeding
+        # Ordinary physical attack: acute and hemorrhage on a skeleton (the QA probe's exact shape).
+        self.refused(self.swing("pc", "sk", HARM), "no biological injury")
+        self.refused(self.swing("pc", "sk", dict(HARM, wound="hemorrhage")), "no biological bleeding")
+        # Circumstantial trauma.
+        trauma = dict(op="trauma", actor="pc", target="sk", reason="Synthetic rockfall", category="traumatic",
+                      count=1, sides=6, flat=0, harm=HARM, public=True)
+        self.refused(trauma, "no biological injury", dm=True)
+        # A creature's natural attack, and its venom rider's separate harm terms.
+        self.spawn("sn", "creature.snake")
+        self.refused(self.swing("sn", "sk", self.STRUCT, rider_harm=dict(HARM, lethal=False)), "no biological injury",
+                     watch=("pc", "sk", "sn"))
+        # A creature's innate magical attack.
+        self.spawn("eh", "creature.ember_hound")
+        self.refused(dict(op="creature_ability", actor="eh", target="sk", ability="flame", distance_m=1, harm=HARM,
+                          reason="Synthetic contest", public=True), "no biological injury", watch=("sk", "eh"))
+        # A sweep: one lawful head and one ineligible head; nothing is paid and neither head rolls.
+        self.make("ally")
+        self.spawn("hy", "creature.marsh_hydra")
+        self.battle("hy", "pc", "ally", "sk")
+        heads = [dict(target="ally", harm=HARM, modifier=0, advantage=False, disadvantage=False),
+                 dict(target="sk", harm=HARM, modifier=0, advantage=False, disadvantage=False)]
+        self.refused(dict(op="creature_ability", actor="hy", ability="sweep", attacks=heads, adjacent=True,
+                          reason="Synthetic contest", public=True), "no biological injury", watch=("ally", "sk", "hy"))
+        self.op(dict(op="end_battle", actor="hy", resolution="truce", reason="Synthetic", public=True))
+        # A single-target damage spell.
+        d = c.record(self.db, test_m3.DART, {"spell"})
+        self.refused(dict(op="cast", actor="pc", target="sk", spell=test_m3.DART, distance_m=1, harm=HARM,
+                          requirements=d["program"]["requirements"], vitality=False, public=True), "no biological injury")
+        # An area spell: a lawful exposure alongside an ineligible one.
+        fire = {"id": "flame.fireball", "version": 1}
+        self.adept("ev", fire)
+        at = lambda who, harm: dict(target=who, basis="Declared inside the blast radius", harm=harm, cover="none")
+        self.refused(dict(op="cast", actor="ev", spell=fire, distance_m=20, vitality=False, public=True, shape="radius",
+                          requirements=sp.cm.SPELLS["flame.fireball"]["program"]["requirements"],
+                          exposed=[at("pc", HARM), at("sk", HARM)]), "no biological injury", watch=("pc", "sk", "ev"))
+        # Delayed venom carried on a nonliving sheet is invalid state, not a deferred refusal (valid only in battle).
+        self.battle("sn", "pc", "sk")
+        venom = cr.terms(self.db, c.load(self.db, "sn"))["rider"]["venom"]
+        item = dict(id="v1", source=c.load(self.db, "sn")["creature"]["entry"], count=venom[0], sides=venom[1], harm=HARM)
+        with self.assertRaisesRegex(ValueError, "no biological injury"):
+            cr.validate_delayed(self.db, [item], c.load(self.db, "sk"))
+        cr.validate_delayed(self.db, [item], c.load(self.db, "pc"))
+
+    def test_lawful_injury_classes_still_resolve_on_hit_and_miss(self):
+        self.make("pc", stats=dict.fromkeys(("AGI", "VIT", "INT", "SPI", "CHA"), 0) | {"STR": 2}, perks=[])
+        self.make("ally")
+        self.spawn("sk", "creature.skeleton")
+        for face, landed in ((1, False), (20, True)):
+            out, calls, moved = self.probe(self.swing("pc", "sk", self.STRUCT), face)
+            self.assertEqual((out["hit"], moved), (landed, 1))
+            self.assertEqual(calls[0], (1, 20))                # the attack die is consulted for a lawful declaration
+        self.assertLess(c.load(self.db, "sk")["resources"]["hp"], self.src("creature.skeleton")["resources"]["hp_max"])
+        for face, landed in ((1, False), (20, True)):           # hemorrhage on a living, bleeding target stays lawful
+            out, calls, moved = self.probe(self.swing("pc", "ally", dict(HARM, wound="hemorrhage")), face)
+            self.assertEqual((out["hit"], moved), (landed, 1))
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3142,7 +3142,8 @@
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
-   "test_m8_creatures.py::Magic.test_conflicting_attack_blocks_stay_blocked"
+   "test_m8_creatures.py::Magic.test_conflicting_attack_blocks_stay_blocked",
+   "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path"
   ]
  },
  {
@@ -4086,7 +4087,8 @@
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals",
+   "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path"
   ]
  },
  {
@@ -5142,7 +5144,9 @@
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
    "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery",
-   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals",
+   "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path",
+   "test_m8_creatures.py::PreRoll.test_lawful_injury_classes_still_resolve_on_hit_and_miss"
   ]
  },
  {
@@ -5179,7 +5183,8 @@
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored"
+   "test_m8_creatures.py::Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored",
+   "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path"
   ]
  },
  {
@@ -27403,6 +27408,7 @@
    "object targets and material consequences": "R-M8-03"
   },
   "tests": [
+   "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path",
    "test_m8_qa.py::QA.test_qa003_fireball_refuses_a_departed_traveller_before_payment",
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_fireball_independent_rolls_per_target",

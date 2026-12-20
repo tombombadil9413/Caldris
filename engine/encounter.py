@@ -139,6 +139,15 @@ def harm_terms(terms):
     if "overkill" in terms: boolean(terms["overkill"])
 
 
+def harm_for(db,target,terms):
+    """Shape and anatomical eligibility of declared harm terms against one target, before any RNG, action or
+    payment (R-M8-08 c). damage() repeats the anatomical check as a backstop."""
+    harm_terms(terms)
+    if "creature" in target:
+        from .creatures import injury_eligible
+        injury_eligible(db,target,terms)
+
+
 def wound(actor,kind,terms=None):
     actor.setdefault("injuries",[]).append(adj.injury(kind,terms or {}))
     actor.setdefault("wounds",[]).append(kind)
@@ -554,6 +563,7 @@ def cast_area(db,a,rolls):
     for t,other in people.items():
         living(other)
         require(other.get("place")==caster.get("place"),"exposed creature is not present")
+    for t in exposed: harm_for(db,people[t["target"]],t["harm"])   # R-M8-08 (c), before payment or dice
     consume_turn(db,ident)
     payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
     e=plan["effect"];spi=spi_term(e,plan["stat"]["SPI"])
@@ -620,8 +630,8 @@ def cast(db,a,rolls):
     if e["op"] in ("heal","mend"):
         from .creatures import biological
         biological(db,other,"ordinary healing")   # R-M8-08 (c), before any payment or dice
+    if e["op"]=="damage": harm_for(db,other,a["harm"])   # R-M8-08 (c), before payment or dice
     consume_turn(db,ident)
-    if e["op"]=="damage": harm_terms(a["harm"])
     if e["op"]=="transfer":
         from .spells import spi_term
         limit=max(1,e["flat"]+spi_term(e,plan["stat"]["SPI"]))
@@ -889,6 +899,9 @@ def physical(db,a,rolls,consume=True):
     require(not ({"rider_harm","rider_resistance","profile"}&a.keys()) or (a["weapon"] is None and "creature" in actor),"rider terms belong to a natural attack")
     living(actor,True);living(other)
     label(a["reason"],2000)
+    if op in ("attack","trauma"):
+        harm_for(db,other,a["harm"])
+        if "rider_harm" in a: harm_for(db,other,a["rider_harm"])
     if consume: consume_turn(db,ident)
     if op=="decisive":
         actor["rest_until"]=None

@@ -691,7 +691,7 @@ def validate_actor(db,ident,actor):
     require(actor.get("life","alive") in ("alive","stable","dying","dead"),"invalid life state")
     if "delayed" in actor:
         from .creatures import validate_delayed
-        validate_delayed(db,actor["delayed"])
+        validate_delayed(db,actor["delayed"],actor)
     from .adjudication import validate_life
     validate_life(db,ident,actor)
     for pending in actor.get("pending_learning_awards",[]):
