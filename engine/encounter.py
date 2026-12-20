@@ -58,6 +58,7 @@ def stop_effect(db,ident):
     require(row,"unknown active effect")
     if row[0]: db.execute("update scheduled set resolved=1 where id=?",(row[0],))
     db.execute("delete from effect where id=?",(ident,))
+    db.execute("delete from condition_instance where id=? and cause='spell'",(ident,))
 
 
 def stop_concentration(db,caster):
@@ -70,6 +71,7 @@ def on_due(db,event):
         actor=c.load(db,row[0])
         set_life(db,row[0],actor,"dead");save(db,row[0],actor)
     db.execute("delete from condition_instance where expiry=?",(event,))
+    db.execute("delete from condition_instance where cause='spell' and id in (select id from effect where expiry=?)",(event,))
     db.execute("delete from effect where expiry=?",(event,))
 
 
@@ -228,6 +230,17 @@ def timed_activity(db,ident,actor,seconds,safe):
     return out,elapsed
 
 
+def staged_restraint(delta,declared,conditional):
+    """A stage restraint with an authored `when` applies only if the DM declared that condition; otherwise the
+    stage's restraint is dropped and the earlier one stands (e.g. Root Grip restrains only where roots suffice)."""
+    r=delta.get("restraint")
+    if not r or "when" not in r: return delta
+    if r["when"] in declared:
+        conditional.add(r["when"])
+        return dict(delta,restraint={x:v for x,v in r.items() if x!="when"})
+    return {x:v for x,v in delta.items() if x!="restraint"}
+
+
 def spell_plan(db,a,caster,ref,entry):
     require(ref in caster["spells"] and caster["aptitude"]=="Kindled","requires known Kindled spell")
     from .catalogue_map import spell_program
@@ -237,14 +250,15 @@ def spell_plan(db,a,caster,ref,entry):
     require(stats["INT"]>=entry["int_gate"],"INT gate unmet")
     stage=c.mastery_stage(caster,ref)
     mode=dict(p,accuracy=0,penetration=p.get("penetration",0))
+    declared=set(a.get("requirements",()));conditional=set()
     for key in ("refined","mastered")[:("Learned","Refined","Mastered").index(stage)]:
-        mode.update(p.get("stages",{}).get(key,{}))
+        mode.update(staged_restraint(p.get("stages",{}).get(key,{}),declared,conditional))
     if "alternative" in a:
         require(not any(key in a for key in ("overcast","modification","proposal")),"an authored alternative is not combined with scaling")
         alt=mode.get("alternatives",{}).get(a["alternative"])
         require(alt,"alternative not available at this mastery")
         mode.update(effect=alt["effect"],**({"rider":alt["rider"]} if "rider" in alt else {}))
-    require(set(a["requirements"])==set(mode["requirements"]),"unconfirmed casting conditions")
+    require(set(a["requirements"])==set(mode["requirements"])|conditional,"unconfirmed casting conditions")
     require(integer(a["distance_m"])<=mode["range_m"],"target out of range")
     affinity=set(entry["currents"])<=set(caster["affinities"])
     prof=min(rank(caster,current) for current in entry["currents"])
@@ -622,6 +636,12 @@ def cast(db,a,rolls):
                 cancel_deadline(db,target);other["life"]="alive"
             result["healed"]=other["resources"]["hp"]-old
         elif e["seconds"] and (not entry["concentration"] or caster["resources"]["hp"]>0):
+            restraint=plan.get("restraint")
+            if restraint:
+                require(target!=ident,"a caster cannot restrain themselves")
+                require(not db.execute("select 1 from condition_instance where target=? and source=? and kind=?",(target,ident,restraint["condition"])).fetchone(),"condition already applied by source")
+                hp=restraint.get("hp")
+                raw=max(hp["min"],hp["base"]+(plan["stat"]["SPI"] if hp["spi"] else 0)) if hp else 0
             if e["op"] in ("absorb","check"):  # identical pools and blessings never stack: a recast replaces
                 for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
@@ -631,6 +651,9 @@ def cast(db,a,rolls):
             db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,due,"Private effect expires"))
             db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target,ref["id"],ref["version"],channel,raw,int(entry["concentration"]),key))
             result["effect_id"]=key
+            if restraint:
+                db.execute("insert into condition_instance values(?,?,?,?,?,null)",(key,target,ident,restraint["condition"],"spell"))
+                result["restraint"]={"condition":restraint["condition"],**({"hp":raw} if hp else {})}
     caster["rest_until"]=None
     save(db,ident,caster)
     if target!=ident: save(db,target,other)
@@ -680,7 +703,8 @@ def dispatch(db,a,aid,slot,rng):
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
-            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])-protection(db,row[0],"slow")+protection(db,row[0],"stride:ordinary")-row[1]))
+            hampered=db.execute("select 1 from condition_instance where target=? and kind='hampered'",(row[0],)).fetchone()
+            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,row[2])//(2 if hampered else 1)-protection(db,row[0],"slow")+protection(db,row[0],"stride:ordinary")-row[1]))
             db.execute("update combatant set moved=moved+? where actor=?",(meters,row[0]))
             result={"moved_m":meters}
         else:
@@ -1034,7 +1058,8 @@ def audit_world(db):
     if db.execute("pragma user_version").fetchone()[0]>=4:
         require(not db.execute("select 1 from scheduled q left join survival s on s.deadline=q.id where q.prompt='Survival deadline' and q.resolved=0 and s.actor is null limit 1").fetchone(),"orphan survival deadline")
         for cond in db.execute("select c.*,s.resolved,s.due from condition_instance c left join scheduled s on c.expiry=s.id"):
-            require(adj.CAUSE.get(cond["kind"])==cond["cause"] and cond["target"]!=cond["source"],"invalid condition provenance")
+            linked=cond["cause"]=="spell" and cond["kind"] in adj.SPELL_CONDITIONS and db.execute("select 1 from effect where id=? and target=? and caster=?",(cond["id"],cond["target"],cond["source"])).fetchone()
+            require((adj.CAUSE.get(cond["kind"])==cond["cause"] or linked) and cond["target"]!=cond["source"],"invalid condition provenance")
             if cond["expiry"]: require(cond["resolved"]==0 and cond["due"]>=now,"invalid condition expiry")
     members=list(db.execute("select * from combatant order by position"))
     battle=db.execute("select * from battle").fetchone()

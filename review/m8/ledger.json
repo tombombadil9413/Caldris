@@ -17390,9 +17390,22 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.spell-restraint",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 20 m, against magical resistance: force restraint, the target is restrained for 1 min; escape STR+Athletics or a feasible AGI+Acrobatics against the caster's INT+current+affinity; restraint HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
+  "blocked": {
+   "destroying the restraint by damage": "R-M8-03"
+  },
+  "tests": [
+   "test_m8_spells.py::Restraints.test_arcane_snare_hold_escape_and_end"
+  ]
  },
  {
   "family": "spell",
@@ -19060,9 +19073,22 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.spell-restraint",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 20 m on a suitable surface, against magical resistance: encasing ice restrains for 1 min; escape as ruled; ice HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
+  "blocked": {
+   "destroying the restraint by damage": "R-M8-03"
+  },
+  "tests": [
+   "test_m8_spells.py::Restraints.test_restraint_expires_with_its_effect"
+  ]
  },
  {
   "family": "spell",
@@ -22294,9 +22320,23 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.spell-restraint",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 15 m on mineral ground, against magical resistance: mineral restraints restrain for 1 min; escape as ruled; barrier HP max(3,8+SPI) recorded; refined 25 m; mastered HP +4",
+  "blocked": {
+   "destroying the restraint by damage": "R-M8-03"
+  },
+  "tests": [
+   "test_m8_spells.py::Restraints.test_stone_snare_escape_costs_the_action_in_battle",
+   "test_m8_spells.py::Restraints.test_stone_snare_hp"
+  ]
  },
  {
   "family": "spell",
@@ -24307,9 +24347,20 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.spell-restraint",
+  "rules": [
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 10 m near living roots, against magical resistance: movement halved until escape, 1 min; refined 20 m; mastered restrained instead where the DM declares roots sufficient to restrain, otherwise halved",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::Restraints.test_root_grip_halves_movement_then_mastered_restrains"
+  ]
  },
  {
   "family": "spell",

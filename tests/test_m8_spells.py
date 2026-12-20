@@ -927,5 +927,133 @@ class AreaDamage(M3):
         self.assertEqual((out["targets"]["a"]["damage"], out["targets"]["b"]["damage"]), (4, 8))
 
 
+class Restraints(M3):
+    """R1 (R-M8-05): linked restraint conditions, opposed escape, concentration and expiry."""
+    learn = Protection.learn
+    master = Protection.master
+    LV2 = AreaDamage.LV2
+
+    def bind(self, spell, target, faces, distance=15, vitality=False):
+        req = cm.SPELLS[spell["id"]]["program"]["requirements"]
+        return self.op(dict(op="cast", actor="sn", target=target, spell=spell, distance_m=distance, requirements=req,
+                            vitality=vitality, public=True), faces)
+
+    def escape(self, who, faces, **ability):
+        return self.op(dict(op="release_condition", actor=who, target=who, source="sn", condition="restrained",
+                            route="escape", reason="Struggles free", public=True, ability=ability), faces)
+
+    def restraint(self, who):
+        return self.db.execute("SELECT * FROM condition_instance WHERE target=? AND cause='spell'", (who,)).fetchone()
+
+    def test_arcane_snare_hold_escape_and_end(self):
+        from engine import encounter as e
+        snare = ref("arcane.arcane_snare")
+        self.learn("sn", [snare], **self.LV2)
+        self.make("foe")
+        with self.assertRaisesRegex(ValueError, "restrain themselves"):
+            self.op(dict(op="cast", actor="sn", target="sn", spell=snare, distance_m=0, vitality=False, public=True,
+                         requirements=cm.SPELLS["arcane.arcane_snare"]["program"]["requirements"]), [19])
+        self.assertFalse(self.bind(snare, "foe", [2])["applied"])                 # resisted: nothing applied
+        out = self.bind(snare, "foe", [19])
+        self.assertEqual(out["restraint"], {"condition": "restrained", "hp": 12})
+        self.assertIn(out["effect_id"], e.maintained(self.db, "sn"))
+        with self.assertRaisesRegex(ValueError, "choose concentration"):
+            self.bind(snare, "foe", [19], vitality=True)
+        req = cm.SPELLS["arcane.arcane_snare"]["program"]["requirements"]
+        again = self.op(dict(op="cast", actor="sn", target="foe", spell=snare, distance_m=15, requirements=req,
+                             vitality=True, dismiss=out["effect_id"], public=True), [19])
+        self.assertEqual(e.maintained(self.db, "sn"), [again["effect_id"]])     # recast replaces the hold
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM condition_instance WHERE target='foe'").fetchone()[0], 1)
+        with self.assertRaisesRegex(ValueError, "declared feasible"):
+            self.escape("foe", [20, 1], attribute="AGI", skill="Acrobatics")
+        with self.assertRaisesRegex(ValueError, "does not allow"):
+            self.escape("foe", [20, 1], attribute="SPI", skill="Concentration")
+        held = self.escape("foe", [10, 5], attribute="STR", skill="Athletics")    # 10 vs 5+INT 3+affinity 2: tie
+        self.assertEqual((held["released"], held["escape"], held["hold"]), (False, 10, 10))
+        self.assertIsNotNone(self.restraint("foe"))
+        freed = self.escape("foe", [12, 1], attribute="AGI", skill="Acrobatics", feasible=True)
+        self.assertTrue(freed["released"])
+        self.assertIsNone(self.restraint("foe"))
+        self.assertEqual(e.maintained(self.db, "sn"), [])                          # the escape ended the effect
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True))            # allowed: nothing maintained
+        self.bind(snare, "foe", [19])
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True, release_concentration=True))
+        self.assertIsNone(self.restraint("foe"))                                   # concentration ended it
+
+    def test_stone_snare_escape_costs_the_action_in_battle(self):
+        from engine import encounter as e
+        snare = ref("stone.stone_snare")
+        self.learn("sn", [snare])
+        self.make("foe")
+        self.make("ally")
+        self.bind(snare, "foe", [19])
+        self.op(dict(op="start_battle", actors=["foe", "ally", "sn"], tie_order=["foe", "ally", "sn"], public=True),
+                [20, 10, 1])
+        with self.assertRaises(ValueError):
+            self.op(dict(op="move", actor="foe", meters=1, public=True))           # restrained: no movement
+        with self.assertRaisesRegex(ValueError, "does not allow"):              # refused declaration: action kept
+            self.escape("foe", [20, 1], attribute="SPI", skill="Concentration")
+        self.assertFalse(self.escape("foe", [2, 15], attribute="STR", skill="Athletics")["released"])
+        with self.assertRaises(ValueError):
+            self.escape("foe", [20, 1], attribute="STR", skill="Athletics")      # one attempt per action
+        self.op(dict(op="end_turn", actor="foe", public=True))
+        with self.assertRaisesRegex(ValueError, "unauthorized"):                 # allies break it (R-M8-03), not assist
+            self.op(dict(op="release_condition", actor="ally", target="foe", source="sn", condition="restrained",
+                         route="assist", adjacent=True, reason="Pulls at the stone", public=True))
+        self.op(dict(op="end_turn", actor="ally", public=True))
+        with self.assertRaisesRegex(ValueError, "unauthorized"):
+            self.op(dict(op="release_condition", actor="sn", target="foe", source="sn", condition="restrained",
+                         reason="Lets go", public=True))
+        e.audit_world(self.db)
+        self.op(dict(op="end_battle", actor="sn", resolution="truce", reason="Synthetic end", public=True))
+
+    def test_restraint_expires_with_its_effect(self):
+        prison = ref("frost.ice_prison")
+        self.learn("sn", [prison], **self.LV2)
+        self.make("foe")
+        self.assertEqual(self.bind(prison, "foe", [19])["restraint"]["hp"], 12)
+        self.op(dict(op="rest", actor="foe", seconds=61, safe=True))
+        self.assertIsNone(self.restraint("foe"))
+        self.master("sn", prison, 6)
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True))
+        self.assertEqual(self.bind(prison, "foe", [19], distance=30)["restraint"]["hp"], 17)   # mastered +5
+
+    def test_stone_snare_hp(self):
+        snare = ref("stone.stone_snare")
+        self.learn("sn", [snare])
+        self.make("foe")
+        self.assertEqual(self.bind(snare, "foe", [19])["restraint"]["hp"], 8)
+        self.master("sn", snare, 6)
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True, release_concentration=True))
+        self.assertEqual(self.bind(snare, "foe", [19], distance=25)["restraint"]["hp"], 12)    # mastered +4
+
+    def test_root_grip_halves_movement_then_mastered_restrains(self):
+        grip = ref("verdance.root_grip")
+        self.learn("sn", [grip])
+        self.make("foe")
+        out = self.bind(grip, "foe", [19], distance=10)
+        self.assertEqual(out["restraint"], {"condition": "hampered"})
+        self.op(dict(op="start_battle", actors=["foe", "sn"], tie_order=["foe", "sn"], public=True), [20, 1])
+        with self.assertRaises(ValueError):
+            self.op(dict(op="move", actor="foe", meters=6, public=True))
+        self.assertEqual(self.op(dict(op="move", actor="foe", meters=5, public=True))["moved_m"], 5)
+        self.op(dict(op="end_turn", actor="foe", public=True))
+        self.op(dict(op="end_battle", actor="sn", resolution="truce", reason="Synthetic end", public=True))
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True, release_concentration=True))
+        self.master("sn", grip, 6)
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True))
+        thin = self.bind(grip, "foe", [19], distance=20)                         # roots viable, not sufficient
+        self.assertEqual(thin["restraint"]["condition"], "hampered")
+        self.op(dict(op="rest", actor="sn", seconds=28800, safe=True, release_concentration=True))
+        req = cm.SPELLS["verdance.root_grip"]["program"]["requirements"] + ["roots sufficient to restrain"]
+        with self.assertRaisesRegex(ValueError, "unconfirmed"):
+            self.op(dict(op="cast", actor="sn", target="foe", spell=grip, distance_m=20, vitality=False,
+                         requirements=req + ["invented"], public=True), [19])
+        dense = self.op(dict(op="cast", actor="sn", target="foe", spell=grip, distance_m=20, vitality=False,
+                             requirements=req, public=True), [19])
+        self.assertEqual(dense["restraint"]["condition"], "restrained")
+        self.assertTrue(self.escape("foe", [15, 1], attribute="STR", skill="Athletics")["released"])
+
+
 if __name__ == "__main__":
     unittest.main()

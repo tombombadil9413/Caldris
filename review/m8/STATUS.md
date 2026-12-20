@@ -234,10 +234,23 @@ The caster may catch themselves. The size is recorded; the DM declares exposure 
 
 **Entries (13):** fireball, inferno, force cataclysm, glacial silence, hail squall, avalanche, skybreaker, tempest, lightning bolt, fault strike, earthshatter, lightning chain and combustion pulse. A per-entry test walks every one at Learned and Mastered: the casters for tier-4 and tier-5 entries get INT through `award_xp`, `raise_attribute` and `study_spell`. Object, ignition, freezing and structural consequences stay blocked under R-M8-03 until object state exists.
 
+## 4i. Batch R1 · spell restraints (R-M8-05)
+
+A hostile restraint resolves against magical resistance. A hit inserts a linked condition (`cause: spell`, id = the maintaining effect) and records restraint HP where authored: max(min, base+SPI) with stage increments.
+- **Escape** (`release_condition`, route `escape`, an action): the escaper rolls d20 + attribute + skill rank against the caster's d20 + INT + current rank + 2×affinity. Ties hold. AGI+Acrobatics needs a declared feasibility, and the escapes are only those the entry authors.
+- **Refused routes:** a refused declaration rolls back, so the action is kept. Assist and the caster's "release" route are refused: the caster ends the hold by dismissing concentration, and allies end it by destroying it, which is blocked under R-M8-03.
+- **Ending the hold:** a successful escape, concentration ending, expiry and recast-with-dismiss all end the effect and its condition together, and `audit_world` passes.
+- **Scene conditions:** a stage restraint may name `when`, a scene condition the DM declares among the requirements. Mastered Root Grip restrains only with "roots sufficient to restrain" declared, and otherwise stays halved movement (as authored: "restrained … if roots sufficient").
+- **Duplicate guard:** a second hold by the same source on the same target is refused. With one concentration slot this is reached only through recast-with-dismiss, which replaces the hold.
+
+**Entries (4):** arcane snare, ice prison, stone snare, root grip. Destroying a restraint by damage stays blocked (R-M8-03, 3 entries).
+
+**Regression:** 280 tests, OK on Python 3.13.18 and 3.12.3.
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b, S3, S4, S5 and A1 (see §4b–4h).
-2. **Spell restraints and opposed magic** under R-M8-05: escape contests and restraint HP.
+1. **Done:** S2, S1b, S3, S4, S5, A1 and R1 (see §4b–4i).
+2. **Opposed magic** under R-M8-05: creature resistance, and spell-against-spell opposition (counterspell, dispel).
 3. **Persistent and recurring areas** (firestorm, wall of flame, vortices): one exposure per round per target, SPI on the first hit only.
 4. **Object state (R-M8-03):** walls, barriers, ignition, locks and terrain, built as a bounded persistent feature adapter.
 5. **Detection and knowledge senses** (about 15 S-PERSIST entries) recorded as typed active senses that cite observations.

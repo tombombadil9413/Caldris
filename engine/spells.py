@@ -11,7 +11,24 @@ KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmeti
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
-CONDITIONS=("dread","pain","blur","double","afterimage")
+CONDITIONS=("dread","pain","blur","double","afterimage","restraint")
+ESCAPES={("STR","Athletics"),("AGI","Acrobatics")}
+
+
+def validate_restraint(r,staged=False):
+    """R-M8-05 spell restraint: the condition it imposes, its authored HP (if destructible) and the escape
+    contests the source allows. AGI/Acrobatics needs a declared feasibility to slip out. A mastery stage's
+    restraint may name `when`: an authored scene condition that the DM declares among the requirements; without it
+    the earlier restraint applies."""
+    fields(r,("condition","escapes"),("hp",)+(("when",) if staged else ()))
+    if "when" in r: label(r["when"])
+    require(r["condition"] in ("restrained","hampered"),"unknown restraint condition")
+    require(isinstance(r["escapes"],list) and r["escapes"],"a restraint needs an authored escape")
+    for x in r["escapes"]:
+        fields(x,("attribute","skill","feasibility"))
+        require((x["attribute"],x["skill"]) in ESCAPES and isinstance(x["feasibility"],bool),"unreviewed escape contest")
+    if "hp" in r:
+        fields(r["hp"],("base","min","spi"));integer(r["hp"]["base"],1,500);integer(r["hp"]["min"],1,500);boolean(r["hp"]["spi"])
 # R-M8-04: triggers follow the incoming attack's actual nature, not whether a spell or a weapon produced it.
 TRIGGERS=("physical_attack","material_projectile","supernatural_damage","damage","sight_attack","fall")
 TARGETS=("self","self_or_willing")
@@ -73,7 +90,10 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint"))
+    if "restraint" in p:
+        validate_restraint(p["restraint"])
+        require(p["effect"]["op"]=="condition" and p["effect"]["channel"]=="restraint" and concentration,"a restraint is a concentration condition")
     if "area" in p:
         validate_area(p["area"])
         require(p["effect"]["op"]=="damage" and p["effect"]["seconds"]==0,"reviewed areas are instantaneous damage")
@@ -103,7 +123,8 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint"))
+        if "restraint" in delta: validate_restraint(delta["restraint"],True)
         if "area" in delta: validate_area(delta["area"])
         if "group" in delta: fields(delta["group"],("max",));integer(delta["group"]["max"],2,12)
         if "rider" in delta: validate_rider(delta["rider"])

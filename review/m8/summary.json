@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "commit": "bdefa7a1ee12ad680fa992259d8e782d8dc611aa",
+ "commit": "d5fab402aeaeb14559d5306962e00cede91ac4ae",
  "map_version": 1,
  "sources": {
   "spell": {
@@ -71,8 +71,8 @@
    "staged": 150
   },
   "spell": {
-   "staged": 262,
-   "tested": 50,
+   "staged": 258,
+   "tested": 54,
    "ready": 8
   }
  },
@@ -81,14 +81,14 @@
   "S-RITUAL": 58,
   "S-ANTIMAGIC": 8,
   "S-NONLIVING": 22,
-  "S-CONDITION": 12,
   "S-UTILITY": 11,
   "S-PERSIST": 46,
+  "S-CONDITION": 8,
   "S-MINOR": 40,
   "S-ILLUSION": 2
  },
  "blocked_facets": {
-  "R-M8-03": 9,
+  "R-M8-03": 12,
   "B-NONLIVING": 9,
   "R-M8-01": 1,
   "D02": 1

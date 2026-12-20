@@ -8,7 +8,8 @@ DOWNTIME={"advance","train","study_spell","practice_spell","rest","activity","re
           "start_project","queue_project","work_project","finish_project","resolve_project","unbind_item","learn_recipe"}
 CAUSE={"restrained":"grapple","prone":"shove","displaced":"shove","disarmed":"disarm"}
 ROUTES={"grapple":("release","escape","assist","source_loss","expiry"),"shove":("recover","assist","expiry"),
-        "disarm":("recover","assist","expiry")}
+        "disarm":("recover","assist","expiry"),"spell":("escape","source_loss","expiry")}
+SPELL_CONDITIONS=("restrained","hampered")  # cause 'spell': linked by id to the maintaining effect row
 
 
 def condition(db,target,source,kind,cause,seconds=None):
@@ -42,6 +43,8 @@ def release(db,a,rolls):
                 (ident not in (source,target) and route=="assist" and a.get("adjacent") is True),"invalid condition assistance or escape")
         require(actor["place"]==c.load(db,target)["place"],"target out of reach")
         e.consume_turn(db,ident)
+        if row["cause"]=="spell":
+            return spell_escape(db,a,row,actor,rolls)
         if row["cause"]=="grapple":
             total=[]
             for who,person in (("escape",actor),("grappler",other)):
@@ -49,6 +52,37 @@ def release(db,a,rolls):
             if total[0]<=total[1]: return {"released":False}
     remove_condition(db,row)
     return {"released":True}
+
+
+def spell_escape(db,a,row,actor,rolls):
+    """R-M8-05: one genuine attempt per action; the escaper's declared authored contest against the caster's INT,
+    current proficiency and affinity. Ties keep the restraint."""
+    from . import encounter as e
+    from .catalogue_map import spell_program
+    effect=db.execute("select * from effect where id=?",(row["id"],)).fetchone()
+    require(effect,"restraint has no maintaining effect")
+    ref={"id":effect["spell"],"version":effect["version"]}
+    entry=c.record(db,ref,{"spell"})
+    caster=c.load(db,effect["caster"])
+    ability=a.get("ability")
+    fields(ability,("attribute","skill"),("feasible",))
+    stage=c.mastery_stage(caster,ref)
+    program=spell_program(ref,entry)
+    restraint=dict(program["restraint"])
+    for key in ("refined","mastered")[:("Learned","Refined","Mastered").index(stage)]:
+        later=program.get("stages",{}).get(key,{}).get("restraint",{})
+        if later.get("when") and later["condition"]!=row["kind"]: continue   # its scene condition was not declared
+        restraint.update(later)
+    option=next((x for x in restraint["escapes"] if (x["attribute"],x["skill"])==(ability["attribute"],ability["skill"])),None)
+    require(option,"this restraint does not allow that escape")
+    if option["feasibility"]: require(ability.get("feasible") is True,"slipping out must be declared feasible")
+    stats=c.derived(db,caster)["effective"]
+    affinity=set(entry["currents"])<=set(caster["affinities"])
+    mine=rolls.dice("Escape",1,20,c.derived(db,actor)["effective"][ability["attribute"]]+e.rank(actor,ability["skill"]))
+    theirs=rolls.dice("Restraint hold",1,20,stats["INT"]+min(e.rank(caster,x) for x in entry["currents"])+2*affinity)
+    if mine<=theirs: return {"released":False,"escape":mine,"hold":theirs}
+    e.stop_effect(db,row["id"])
+    return {"released":True,"escape":mine,"hold":theirs}
 
 
 def validate_life(db,ident,actor):

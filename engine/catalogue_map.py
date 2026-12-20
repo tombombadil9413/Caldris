@@ -400,6 +400,43 @@ SPELLS.update({
         blocked={"ignition of unattended material": "R-M8-03"}),
 })
 
+# Batch R1 · spell restraints under ruling R-M8-05: hostile attack against magical resistance, a linked
+# restraint condition ended by concentration, expiry or an opposed escape. Destroying a restraint by damage
+# needs the R-M8-03 object adapter and stays blocked until it exists.
+R1 = ("D01", "D05", "D07", "R-M8-05")
+BREAK = {"attribute": "STR", "skill": "Athletics", "feasibility": False}
+SLIP = {"attribute": "AGI", "skill": "Acrobatics", "feasibility": True}
+
+
+def _restraint(digest, covers, rng, refined_rng, condition, hp, mastered, req, blocked):
+    r = dict(condition=condition, escapes=[BREAK, SLIP], **({"hp": hp} if hp else {}))
+    return dict(digest=digest, family="R1.spell-restraint", rules=R1, covers=covers, blocked=blocked,
+                program=dict(resolve="magical", range_m=rng, requirements=BASE + list(req),
+                             effect=_cond("restraint", seconds=60), restraint=r,
+                             stages={"refined": {"range_m": refined_rng}, "mastered": mastered(r)}))
+
+
+def _more_hp(n):
+    return lambda r: {"restraint": dict(r, hp=dict(r["hp"], base=r["hp"]["base"] + n))}
+
+
+DESTROY = {"destroying the restraint by damage": "R-M8-03"}
+SPELLS.update({
+    "arcane.arcane_snare": _restraint("4b3ca6b770adabe262a56364dc28c1052ba5c891ac477b39c8399e12f9b76b8f",
+        "concentration, 20 m, against magical resistance: force restraint, the target is restrained for 1 min; escape STR+Athletics or a feasible AGI+Acrobatics against the caster's INT+current+affinity; restraint HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
+        20, 30, "restrained", {"base": 12, "min": 4, "spi": True}, _more_hp(5), ["target is not an enormous being"], DESTROY),
+    "frost.ice_prison": _restraint("dd67add6205b1e78993487fe42b1ada632e74077a92d8fe7281e628f3ae7e010",
+        "concentration, 20 m on a suitable surface, against magical resistance: encasing ice restrains for 1 min; escape as ruled; ice HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
+        20, 30, "restrained", {"base": 12, "min": 4, "spi": True}, _more_hp(5), ["target on a suitable surface"], DESTROY),
+    "stone.stone_snare": _restraint("737aa5d09ecbc8d69a22056cbac5ef9583a88159cdcce1a5f897457211f06755",
+        "concentration, 15 m on mineral ground, against magical resistance: mineral restraints restrain for 1 min; escape as ruled; barrier HP max(3,8+SPI) recorded; refined 25 m; mastered HP +4",
+        15, 25, "restrained", {"base": 8, "min": 3, "spi": True}, _more_hp(4), ["target on mineral ground"], DESTROY),
+    "verdance.root_grip": _restraint("b214bbb2ecc3214159521bc326ead1c5fe8604f19411bd6731387c25b194a38d",
+        "concentration, 10 m near living roots, against magical resistance: movement halved until escape, 1 min; refined 20 m; mastered restrained instead where the DM declares roots sufficient to restrain, otherwise halved",
+        10, 20, "hampered", None, lambda r: {"restraint": dict(r, condition="restrained", when="roots sufficient to restrain")},
+        ["target near viable living roots"], {}),
+})
+
 # R-M8-04: spells whose authored delivery is an explicitly material, deflectable projectile.
 MATERIAL_PROJECTILES = frozenset({"stone.stone_dart",     # "Propel available pebble"
                                   "verdance.thorn_dart"})  # "Propel existing thorn or seed"
