@@ -505,30 +505,34 @@ Details and tests are in [QA-CORRECTIONS.md](QA-CORRECTIONS.md). The binding dec
   - The amount is cumulative up to the row's quantity ceiling.
   - Each harvester gets one attempt per material. A failure yields nothing.
 
-**Every ability clause is accounted for.** Each `;`-separated clause of each row belongs to exactly one ability with a family code, and a changed row fails on clause coverage. Mapped in C1:
-- TRAIT: 37 clauses;
-- LIFE;
-- unscoped RANK (for example "Stealth rank 2");
-- NOTE, which restates an ordinary rule or a narrative fact.
+**Every ability clause is accounted for.** Each of the 257 `;`-separated clauses belongs to exactly one ability with a family code, and a changed row fails on clause coverage. These counts are clauses; the ledger's `blocked_facets` counts abilities, where one ability may span several clauses.
 
-The rest are blocked by family in the ledger:
+Mapped in C1 (84 clauses):
 
 | Family | Clauses |
 |---|---|
-| C-MOVE | 37 |
-| C-MAGIC | 20 |
+| TRAIT | 39 |
+| LIFE | 29 |
+| NOTE (restates an ordinary rule, or a narrative fact) | 11 |
+| RANK (unscoped) | 5 |
+
+Blocked (173 clauses):
+
+| Family | Clauses |
+|---|---|
+| C-MOVE | 41 |
+| C-MAGIC | 15 |
+| C-GRAPPLE | 14 |
+| C-CONCEAL | 14 |
 | C-CHECK | 12 |
-| C-GRAPPLE | 11 |
+| C-RESTRAIN | 9 |
 | C-SENSE | 8 |
-| C-CONCEAL | 7 |
-| C-RESTRAIN | 5 |
-| C-RIDER | 5 |
-| C-AREA | 4 |
-| C-TELEPORT | 4 |
-| C-CHARGE | 4 |
-| C-HEAL | 4 |
-| C-DM | 4 |
-| Others | smaller counts |
+| C-RIDER, C-TELEPORT, C-HEAL | 7 each |
+| C-OBJECT, C-AREA | 6 each |
+| C-CHARGE | 5 |
+| Others | 3 or fewer |
+
+The 8 magical natural attacks are blocked separately (C-MAGIC).
 
 **Tests** (`tests/test_m8_creatures.py`, 7 tests). All 100 spawn with exact HP, SP, MP, defenses, ranks, movement, DR and life, and survive export and restore. A tampered sheet is refused, and so is a changed source clause list. Exact arithmetic against the iron golem: lightning ×1.5, slashing (16 − 6) / 2. Further cases: the wraith with mundane and supernatural hits, the glass serpent with slashing and blunt, flame elemental fire immunity, skeleton poison and hemorrhage. Also covered: natural reach and attribute, eagle battle speed, reward ceiling and once-only use, and harvest remains, ceiling, attempt and yield.
 
@@ -538,7 +542,7 @@ The rest are blocked by family in the ledger:
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
-3. **M8E creatures:** C1 sheets are done (§4q). Next: C2 innate magical attacks (20 clauses), then C3 riders, grapples, restraints, defenses and checks.
+3. **M8E creatures:** C1 sheets are done (§4q). Next: C2 innate magical attacks (15 clauses, plus 8 natural attacks), then C3 riders, grapples, restraints, defenses and checks.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**
