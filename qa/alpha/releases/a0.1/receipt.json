@@ -1,0 +1,31 @@
+{
+  "archive": "Caldris-A0.1-Alder-Relay-Candidate.zip",
+  "sha256": "fc6b374a6eaac3aef688de6d4794be4cfb0d4cbca8e756bd10729217431566b7",
+  "seed": {
+    "build": "6.0-master-M8.0",
+    "file": "Alder-Relay-seed.zip",
+    "sha256": "49f9cf075bcc091b8f52c177072826cad7fdacce46094ba717b2e493ea67ef5b",
+    "resume": {
+      "mode": "synthetic",
+      "revision": 17,
+      "seconds": 0,
+      "scene": null,
+      "waiting": null,
+      "save_uid": "6734ae96b7f24df38d0a3285899e2054"
+    },
+    "runtime": {
+      "version": 1,
+      "sha256": "4f5300d20f05fcb1929a9b1244fabb8d7c751237d71f136032039d56b134c60c",
+      "members": 42
+    }
+  },
+  "engine": "0df4b501b462e4e7fbecd9f3662b72f87fdb5c15",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "bytes": 827036,
+  "checks": {
+    "pass": 7,
+    "commit": 13,
+    "blocked": 3
+  }
+}

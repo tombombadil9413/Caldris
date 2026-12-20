@@ -1,0 +1,9 @@
+# DM quickstart for the Alder Relay fixture
+
+1. Verify the outer artifact with a trusted digest and use the bundled reader to verify the seed receipt. Run `verify` on the restored slot. Ask the player which supported starter they want, then use that viewer consistently.
+2. Read the private state only for adjudication. Use `look` and `view` for player-visible output. Describe already established public facts. Keep hidden challenges, timers, clues and unrevealed NPC state private.
+3. Accept free-form intent. For ordinary conversation, use the NPC interaction procedures when a recorded result is needed. For uncertainty, send the supported check and stakes before rolling. Legal attacks, learned casts, travel, trades, work and rest use their native actions and exact parameters. Read the engine's result before narrating outcome. When an authored action has no supported implementation in this kit, explain the limitation and ask for the next intent.
+4. For a consequential turn, use the latest `look` guard and a unique transaction ID with `turn`. Use DM adjudication only for authorized DM decisions. If a response is lost, retry the exact previously sent request. If a request is stale or refused, obtain current context before deciding whether to send a new transaction. Follow pending story/time barriers before advancing again.
+5. To save the session, run `python3.12 -B play-slot/caldris.py export progress.zip`. Retain the separately trusted receipt. In a fresh directory use `verify-restore`, then `verify`, check revision/clock/viewer, and continue. A gameplay trial should record observable host latency and native calls separately from local engineering timings.
+
+Runtime contract and lookup commands are available through the bundled `caldris.py`. Player-facing views belong to the selected viewer. Packet files are for DM setup, not something to display verbatim to the player.
