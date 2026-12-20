@@ -1,0 +1,13 @@
+{
+ "production_merge": "464d9705c41ab06c054e1eb3562675765743fa7f",
+ "parents": "f70d85facc065927be025bbac37c26035f6f31c8 421e196d8e6e35e850c663d9481bf1a44eaf5dfc",
+ "approved_runtime": "1a5012951e366d508d88a02b4370c025d635a6e0",
+ "reviewed_delivery": "421e196d8e6e35e850c663d9481bf1a44eaf5dfc",
+ "build": "6.0-master-M8.1",
+ "schema": 8,
+ "runtime": {"version": 1, "sha256": "5088dbd786187b552df8bb74a119b018038a7c1d72faac46306f97288a1a9cc6", "members": 43},
+ "runtime_match": true,
+ "files_differing_from_delivery": ["DECISIONS.md", "spec/NEXT_CLAUDE_M81_PERK_TRANCHE.md"],
+ "previous_m81_runtime_save": {"made_on": "7102203 (runtime adf7f4f8...)", "archive_sha256": "c0e8148ca852e4634fc671805c8cddd09381d2ee8e8b4824aa9a3f63c522ea63",
+   "result": "verified_restore and validate on 464d970; legal DM resistance check committed (rev 5 -> 6); exact retry returned the original receipt; re-export under 5088dbd7..."}
+}

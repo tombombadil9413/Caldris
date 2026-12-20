@@ -1547,6 +1547,7 @@
   "mapping": "catalogue_map v1",
   "family_handler": "P3.effect",
   "tests": [
+   "test_m81_item_consumers.py::Consumers.test_steady_heart_keeps_distinct_sources_and_maxes_identical_magical_fear",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
   ],
   "blocked": {
@@ -6344,11 +6345,18 @@
   "dependencies": [
    "arcane.shield@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.physical-defense-reaction",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m81_item_consumers.py::Consumers.test_deflection_recharges_spends_on_miss_and_replays_exactly"
+  ]
  },
  {
   "family": "enchantment",
@@ -7682,14 +7690,20 @@
   "dependencies": [
    "radiance.courage@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "pending": {
-   "native item-scope consumer (hook a present, unwired)": "E-HOOK-A"
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.supernatural-fear",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
   },
-  "executable": false,
-  "acquisition": "none"
+  "tests": [
+   "test_m81_item_consumers.py::Consumers.test_steady_heart_native_fear_and_duplicate_lots",
+   "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
+   "test_m8d_candidates.py::ItemIntents.test_scope_binding_refusals_and_original_record"
+  ]
  },
  {
   "family": "enchantment",
@@ -7784,6 +7798,9 @@
   "status": "staged",
   "work_group": "enchantment: family triage pending",
   "tests": [],
+  "pending": {
+   "stable incoming fire-component identity (no ruling yet)": "E-COMPONENT-KEY"
+  },
   "executable": false,
   "acquisition": "none"
  },
@@ -7957,11 +7974,18 @@
   "dependencies": [
    "radiance.mend@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.enter-dying",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m81_item_consumers.py::Consumers.test_ward_uses_one_charge_on_lethal_transition_without_healing_or_reaction"
+  ]
  },
  {
   "family": "enchantment",
@@ -12205,6 +12229,7 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
+   "test_m81_item_consumers.py::Consumers.test_legal_repair_preserves_partial_recharge",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -17210,6 +17235,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
+   "test_m81_item_consumers.py::Consumers.test_steady_heart_keeps_distinct_sources_and_maxes_identical_magical_fear",
    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
@@ -29164,6 +29190,7 @@
   "covers": "2d6+SPI fire; line of effect required; refined range 15 m; mastered may bend around one partial cover obstacle",
   "blocked": {},
   "tests": [
+   "test_m81_item_consumers.py::Consumers.test_deflection_physical_spell_and_nonphysical_refusal",
    "test_m8_spells.py::Registry.test_revised_source_row_stops_executing",
    "test_m8_spells.py::SingleTargetDamage.test_fire_lash_requirements_change_at_mastery"
   ]
@@ -32164,6 +32191,7 @@
   "covers": "willing creature within 10 m: +1 to the next consequential resistance check within 10 min, expended on use; refined 20 m; mastered +2; never stacks",
   "blocked": {},
   "tests": [
+   "test_m81_item_consumers.py::Consumers.test_steady_heart_keeps_distinct_sources_and_maxes_identical_magical_fear",
    "test_m8_creatures.py::Riders.test_numbing_and_claimed_resistance_effects",
    "test_m8_spells.py::CheckModifiers.test_bless_is_expended_and_never_stacks"
   ]
@@ -34449,6 +34477,7 @@
   "covers": "15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m; mastered also the next intimidation-resistance check, expended separately",
   "blocked": {},
   "tests": [
+   "test_m81_item_consumers.py::Consumers.test_deflection_physical_spell_and_nonphysical_refusal",
    "test_m8_spells.py::AttackConditions.test_dread_disadvantage_on_next_attack_only",
    "test_m8_spells.py::Rulings.test_mastered_dread_also_burdens_one_intimidation_resistance"
   ]

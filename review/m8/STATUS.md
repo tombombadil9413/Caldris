@@ -2,7 +2,9 @@
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
-**Current baseline (2026-12-20): M8.1.**
+**Current baseline (2026-12-20): M8.1 with native item consumers.** Production runtime `1a50129`, fingerprint `5088dbd7…` with 43 members ([M81-ITEM-CONSOLIDATION.md](M81-ITEM-CONSOLIDATION.md)). The earlier M8.1 consolidation is recorded below.
+
+**Earlier M8.1 baseline.**
 - Production `m8-catalogues` is the approved M8.1 consolidation, build `6.0-master-M8.1`, runtime `adf7f4f8…` with 43 members. See [M81-CONSOLIDATION.md](M81-CONSOLIDATION.md).
 - §1 below records the original M7.2 starting baseline and is historical.
 - Readiness counts come from the regenerated `summary.json`. The ledger now also records `executable`, `acquisition` and `evidence` for ancestries, enchantments and binding techniques.

@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "f66a656c55143370c2f9391fd272bd56e335910f",
+ "parent_commit": "464d9705c41ab06c054e1eb3562675765743fa7f",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -17,18 +17,18 @@
   "engine/ancestry.py": "fd1b4d7dbe34d9994ee87a11d4cddefe69a41df340ba2bf71cba42e6d0850280",
   "engine/atlas.py": "75e063ef76a30021b8a181f56dbab388fec4e1e1fb0ac20a7f8706376326f283",
   "engine/author.py": "5a3f8e80a635182567e25c92aad92d4d96b16c63fe8ebd0ae3721dcdbd089bcb",
-  "engine/bindings.py": "7cb4c2b9d8f87527c458b46b3ff0ba736a028cb723a447f234ba69d9209be3c7",
+  "engine/bindings.py": "ddd108d7a8400af24247b3369e4ed9e845e78b7c8a6025d0319222b81808f354",
   "engine/catalogue_integration.py": "af494287c0530ed1c84147c692f9f83cefd4610bf229f57b0b428dfec6d3f551",
   "engine/catalogue_map.py": "c1a4f193390c5438f6466f2b397e3559ea3ddbc4d9a1a7575e0f307814e055f5",
   "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
-  "engine/characters.py": "25e77b48ca62b8754132709c0e21e25cb4f844fee50509032a39f6554924d635",
+  "engine/characters.py": "e7cd83062167a2b43d4c5b3287bfc66bdd8364af97567714844f6f1ff325a059",
   "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
-  "engine/creatures.py": "e7bedc79e563bee6937a1eb09a208773c4ec3d3233767a2ad232123d09f44cd0",
-  "engine/encounter.py": "87cb5fba2eb91c9d90b74611d7974bf1e81c77890ed883bab6eed09646f8c11d",
-  "engine/equipment.py": "3db051ada9768fcff89330391cf4f82a7efbd1aa2b70941a7e59a8de7b0590ec",
+  "engine/creatures.py": "7d147f599ae7bfde66292ec441bb1ac57f11c87462b0fd90bcd89205978964e5",
+  "engine/encounter.py": "92e3160261fb50455eb668821f887374f6d2776c95647658c7bf8617d895a7cc",
+  "engine/equipment.py": "c989d026379607d0fa69074abcd7b81a90959739aa3aadc3c5c8b0a7d7a07f35",
   "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
   "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
-  "engine/kernel.py": "7b4e94621437218fe169540baf204332570378884e9631a97567fcb81dfc73aa",
+  "engine/kernel.py": "16cf204a4066e8188dafa12e9d00554629dde15de4a3175cdd1f6bb0b46b0269",
   "engine/liabilities.py": "74d90f93be3f1c6e5d349febedee4ce042e6ac85b0db4d43c4d50a990b20ec67",
   "engine/overload.py": "e52a207eb93b504fe5e24a993d2d3927e016da7faf39130e304855fa1c7a40b8",
   "engine/perk_review.py": "da6091fd3cc31f4be5bb94ecad64b1f5cbc2159622f198e1e767865b15706051",
@@ -56,6 +56,7 @@
   "tests/test_m6.py": "639de4c2247d899a0bb13515689b7dae3b36d222e07cc2062368c80eed7e037e",
   "tests/test_m61.py": "7da0fde087614ca0c715c1eefb48709b592c858bc9eeab8ebbf7635ac88e677d",
   "tests/test_m7.py": "0723b573aacc52498d1a3fba8ab68f1b32faa9abd1e85b26e13e91e68a61eea5",
+  "tests/test_m81_item_consumers.py": "b0ccea991bee6c7783d7afd249f8f799dc6ec91d2a1594c4c6810bfde24b11d1",
   "tests/test_m8_ancestry.py": "8e8bb1226206dce66a014d56b292ee574c7d365189f16b49f5b295d428edb3a2",
   "tests/test_m8_ancestry_runtime.py": "f805a5dfc1a539551d80043a606bf4f7c28ff170c0c606214d2388220e234e0c",
   "tests/test_m8_creatures.py": "8dff34dc7c4347dd0e5c52e755ee8fcd248deb2a958ecffc92671fa721329dca",
@@ -125,9 +126,9 @@
    "tested": 100
   },
   "enchantment": {
-   "staged": 90,
+   "staged": 87,
    "mapped": 6,
-   "tested": 4
+   "tested": 7
   },
   "equipment-materials": {
    "tested": 336
@@ -181,7 +182,7 @@
   "C-STATE": 6,
   "C-PACK": 1,
   "C-LOCATION": 1,
-  "B-ACQUIRE": 10,
+  "B-ACQUIRE": 13,
   "DM-CONTEXT": 151,
   "B-DETECT": 9,
   "S-RITUAL": 3,
@@ -204,7 +205,7 @@
  "pending_facets": {
   "A-OPPOSITION": 6,
   "inherits that package's pending facets": 1,
-  "E-HOOK-A": 1,
+  "E-COMPONENT-KEY": 1,
   "P-COMBAT": 43,
   "P-ONCE": 10,
   "P-MEDICINE": 4,
@@ -231,8 +232,8 @@
    "native": 10
   },
   "enchantment": {
-   "none": 90,
-   "synthetic prebound": 10
+   "none": 87,
+   "synthetic prebound": 13
   }
  }
 }

@@ -196,8 +196,9 @@ def main(out):
                          blocked={"acquisition (binding technique)": "B-ACQUIRE"}, tests=tests[ident])
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
-            if kind == "enchantment" and ident == "enchant.steady_heart":
-                entry.update(pending={"native item-scope consumer (hook a present, unwired)": "E-HOOK-A"})
+            if kind == "enchantment" and ident == "enchant.thermal_shunt":
+                # M81-ITEM-CONSUMERS: the call site exposes damage kinds, not a stable per-event component key.
+                entry.update(pending={"stable incoming fire-component identity (no ruling yet)": "E-COMPONENT-KEY"})
             if fam in ("enchantment", "binding-technique", "ancestry"):
                 entry.update(executable=False, acquisition="none")
         ledger.append(entry)

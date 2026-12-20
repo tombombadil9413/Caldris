@@ -256,3 +256,17 @@ This records the state after the approved M8.1 consolidation (DECISIONS.md, "M8.
 
   Every other row is unchanged.
 - **Workflow.** Developer assignments are now sequential, one at a time, issued by ChatGPT. The candidate branches `m8-ancestry`, `m8-enchantments` and `m8-integration-candidate` are incorporated as of this baseline. Future work starts from production `m8-catalogues`, not from cherry-picks of those branches.
+
+## v3 · state amendment at the item-consumer baseline (2026-12-20)
+
+Records the approved promotion of Codex's item consumers (DECISIONS.md, "M8.1 — native item-consumer consolidation", 8066a7b). The runtime is `1a50129`, with fingerprint `5088dbd7…` and 43 members. Build `6.0-master-M8.1` is unchanged. No interface in §§1–5 changes.
+
+| Hook | State |
+|---|---|
+| Hook (a) item claims (`lot`, `cause`) in `trait_checks`, and the `creatures.resist` cause | **Implemented.** Steady Heart's cause comes only from the pinned supernatural fear ability, never from request prose. Item claims are DM-gated. Identical capabilities take the strongest; every energized load still counts (D09). |
+| Hook (b) `reaction_item` at physical-attack call sites | **Implemented** for Deflection Band: physical attacks, eligible physical-resolution spells and creature physical attacks. Attacks resolved against magical resistance are refused before RNG. |
+| Hook (c) `on_dying` at `set_life` | **Implemented** for Ward of the Last Breath: a living bearer newly entering a survivable dying state only. |
+| Charges | Exact settlement at the authored intervals on the existing lot energy record. Charges start at zero. |
+| Thermal Shunt | **Staged.** The call site exposes damage kinds, not a stable per-event component key (`E-COMPONENT-KEY`). The recommendation, not a ruling, is a key fixed before RNG. |
+
+Shared-engine ownership reverts to Claude after this delegated tranche. Developer assignments stay sequential.
