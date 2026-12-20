@@ -2604,11 +2604,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "may block with built-in shield +2 directional defense, standard reaction costs.": "C-DEFEND",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_built_in_shield_blocks_toward_the_declared_direction"
   ]
  },
  {
@@ -2719,11 +2719,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Natural recovery: regain 2 HP at turn start if alive and not damaged by fire since previous turn; cannot recover vitality debt or stabilize at 0.": "C-REGEN"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_troll_recovers_unless_burned"
   ]
  },
  {
@@ -2742,7 +2741,7 @@
   ],
   "status": "tested",
   "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -2755,13 +2754,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:shell",
    "mode:ground"
   ],
-  "blocked": {
-   "action withdraw into shell, +3 DR but cannot move or attack until next action releases.": "C-DEFEND"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_defensive_actions"
   ]
  },
  {
@@ -3923,7 +3922,7 @@
   ],
   "status": "tested",
   "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3936,13 +3935,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:stone_hide",
    "mode:ground"
   ],
-  "blocked": {
-   "Stone: once per encounter action increase DR by 2 until next turn start, 4 MP.": "C-DEFEND"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_defensive_actions"
   ]
  },
  {
@@ -4050,11 +4049,10 @@
    "mode:ground",
    "mode:flight"
   ],
-  "blocked": {
-   "action spine volley one target 20 m AGI+rank4 vs defense, 2d6 pierce, 3 SP; no STR damage on ranged volley.": "C-ATTACK"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
   ]
  },
  {
@@ -4073,7 +4071,7 @@
   ],
   "status": "tested",
   "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4086,13 +4084,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:sweep",
    "mode:ground"
   ],
-  "blocked": {
-   "Action multihead sweep: make two attacks against distinct adjacent targets, 4 SP; no extra independent turns.": "C-MULTI"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
   ]
  },
  {
@@ -4639,7 +4637,7 @@
   ],
   "status": "tested",
   "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4652,14 +4650,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:heal",
    "mode:ground",
    "mode:flight"
   ],
-  "blocked": {
-   "Radiance heal living touched target 4d6+SPI, 11 MP; no resurrection of self or others.": "C-HEAL"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
   ]
  },
  {
@@ -4727,11 +4725,11 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
+   "ability:heal",
    "ability:natural",
    "mode:ground"
   ],
   "blocked": {
-   "may heal living touched target 2d6+SPI, 4 MP.": "C-HEAL",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
@@ -4827,7 +4825,7 @@
   ],
   "status": "tested",
   "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4840,11 +4838,10 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:sweep",
    "mode:swim"
   ],
-  "blocked": {
-   "action sweep two distinct targets within 5 m, 4 SP": "C-MULTI"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -4879,7 +4876,6 @@
   ],
   "blocked": {
    "+2 resistance against fear": "C-CHECK",
-   "no regeneration from injuries.": "C-REGEN",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
@@ -5151,7 +5147,8 @@
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
-   "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery"
+   "test_m8_creatures.py::Creatures.test_nonliving_bodies_take_no_biological_recovery",
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
   ]
  },
  {
@@ -5438,7 +5435,7 @@
   ],
   "status": "tested",
   "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5451,13 +5448,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:heal",
    "mode:flight"
   ],
-  "blocked": {
-   "Radiance: action heal willing touched living creature 1d6+SPI HP, 2 MP; recoverable cap applies.": "C-HEAL"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Actions.test_sweeps_volley_and_heals"
   ]
  },
  {

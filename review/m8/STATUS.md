@@ -670,11 +670,49 @@ All 28 clauses in these three families are mapped: 7 RIDER, 14 GRAPPLE and 7 RES
 
 **Regression:** 340 tests OK on Python 3.12.3 and 3.13.18. `gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent 16a48b7).
 
+## 4u. Batch C3b · defensive actions, recovery, sweeps, the volley and heals
+
+All 17 clauses in these families are mapped. Each authored number is checked against the pinned prose, and a changed row fails closed.
+
+**Defensive actions (DEFEND, 3 clauses).**
+- *Ironback boar, `stone_hide`.* Once per encounter, an action and 4 MP give +2 DR until its next turn starts. The once-per-encounter use is recorded on the sheet and refreshes at `start_battle`.
+- *Cinder tortoise, `shell`.* An action withdraws it: +3 DR, and movement, attacks and other abilities are refused. Its next `shell` action releases it.
+  - The source states no duration, so the shell has no expiry and is held only within a battle. `end_battle` releases it, and the audit allows an expiry-less shell only on an active combatant.
+- *Bronze guard, built-in shield.* It uses the `shield_block` reaction at the standard 2 SP, adding +2 to defense. "Directional" means the DM must declare `interceptable: true`. It needs no shield item.
+- *How the DR applies.* The surge and shell DR is added to the creature's DR in `protect()`, for armor-eligible components only.
+
+**Recovery (REGEN, 2 clauses).**
+- *Cave troll.* At the start of each turn it regains 2 HP if it is alive, above 0 HP and took no fire damage since its previous turn. "Fire damage" means a fire component that dealt HP after mitigation. Recovery is capped by the recoverable ceiling, so vitality debt is never recovered, and it never starts from 0 HP.
+- *Revenant.* "No regeneration from injuries" restates the ordinary rule and is now a NOTE.
+
+**Sweeps (MULTI, 3 clauses).**
+- *Marsh hydra:* two natural attacks on distinct adjacent targets, declared `adjacent`.
+- *Reef kraken:* two natural attacks on distinct targets within 5 m.
+- *Both:* one action and 4 SP, with each attack resolved through the shared attack path (reactions, DR, riders).
+
+**Volley (VOLLEY, 2 clauses).** The manticore's spine volley is a natural attack profile (`profile: "volley"`):
+- Archery, AGI, rank 4, 2d6 piercing, with no attribute damage;
+- a hard 20 m limit and 3 SP added to the attack's cost;
+- through the shared path, so dodge, parry, shields and ward reactions apply.
+
+**Heals (HEAL, 5 clauses).** Each is a touch (0 m) heal of a living target within the recoverable ceiling, through the shared `restore()`:
+- sunwing: willing target, 1d6 + SPI, 2 MP;
+- phoenix: 4d6 + SPI, 11 MP;
+- radiant elemental: 2d6 + SPI, 4 MP.
+
+A dead target is refused ("no resurrection"), and a nonliving one is refused under R-M8-08 (c). The mercy serpent's poison suppression stays blocked (C-HEAL), because the engine has no poison state to suppress.
+
+**Defect fixed (found while reading `damage()`):** a concentrating creature that took damage crashed the concentration check, which looked up the creature id as a spell. A creature's innate hold has no spell, so no current focus applies. The new test in `Holds` fails without the fix (verified by reverting the line).
+
+**Tests:** `tests/test_m8_creatures.py::Actions` (4 tests).
+
+**Regression:** 344 tests OK on Python 3.12.3 and 3.13.18. `gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent 665ea04).
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
-3. **M8E creatures:** C1 sheets (§4q), C2 innate magic (§4r) and R-M8-08 (§4s) are done. Next: C3 riders, grapples, restraints, defenses and checks.
+3. **M8E creatures:** C1 sheets (§4q), C2 innate magic (§4r), R-M8-08 (§4s), C3a (§4t) and C3b (§4u) are done. Next: C3c scoped checks (C-CHECK). After that, the families that need missing state stay blocked: concealment, teleport, area, senses, object state, carriage, charge, pack, reach, location and DM-adjudicated vulnerability.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**

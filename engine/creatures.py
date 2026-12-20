@@ -20,7 +20,7 @@ from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer,
 
 PHYSICAL = ("bludgeoning", "piercing", "slashing")
 DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest"}
-MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN"}
+MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL"}
 BLOCKED = {
     "C-MAGIC": "innate magical attack or effect: needs a typed creature ability program (C2)",
     "C-MOVE": "movement mode or medium (flight, swim, climb, burrow, passage): no scene geometry",
@@ -96,15 +96,15 @@ PROGRAMS = {
     "lantern_moth": ("C-OBJECT*3", {}),
     "ember_hound": ("TRAIT MAGIC*2", T(("fire", "resistant"))),
     "rime_wolf": ("TRAIT RIDER", T(("cold", "resistant"))),
-    "ironback_boar": ("C-DEFEND", {}),
+    "ironback_boar": ("DEFEND", {}),
     "thunderhawk": ("MODE MAGIC", {}),
     "vinecat": ("RESTRAIN", {}),
     "prism_gecko": ("C-TELEPORT*2", {}),
     "mist_stag": ("C-CONCEAL*2", {}),
-    "sunwing": ("MODE C-HEAL*2", {}),
+    "sunwing": ("MODE HEAL*2", {}),
     "glass_serpent": ("TRAIT TRAIT", T(("bludgeoning", "vulnerable"), type_dr={"slashing": 2})),
     "night_owl": ("C-SENSE C-CHECK", {}),
-    "cinder_tortoise": ("TRAIT C-DEFEND", T(("fire", "resistant"))),
+    "cinder_tortoise": ("TRAIT DEFEND", T(("fire", "resistant"))),
     "frost_hare": ("TRAIT C-OBJECT*2", T(("cold", "resistant"))),
     "stone_ram": ("RANK C-CHARGE*2", dict(ranks={"Athletics": 3})),
     "whisper_ray": ("MODE C-SENSE", {}),
@@ -118,12 +118,12 @@ PROGRAMS = {
     "ghoul": ("RIDER*2", {}),
     "wight": ("TRAIT MAGIC", T(POISON, **PD)),
     "wraith": ("LIFE MODE TRAIT C-MOVE", T(mundane=PHYSICAL)),
-    "revenant": ("LIFE TRAIT C-CHECK C-REGEN", T(POISON, **PD)),
+    "revenant": ("LIFE TRAIT C-CHECK NOTE", T(POISON, **PD)),
     "bone_colossus": ("TRAIT TRAIT NOTE", T(POISON, ("bludgeoning", "vulnerable"), **PD)),
     "drowned_dead": ("MODE LIFE GRAPPLE", T(no_bleeding=True, no_breathing=True)),
     "crypt_oracle": ("LIFE MAGIC", {}),
     "clay_servant": ("TRAIT TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_breathing=True, **PD)),
-    "bronze_guard": ("LIFE LIFE C-DEFEND", T(no_bleeding=True)),
+    "bronze_guard": ("LIFE LIFE DEFEND", T(no_bleeding=True, builtin_shield=2)),
     "stone_golem": ("LIFE TRAIT C-CHECK", T(POISON, **PD)),
     "iron_golem": ("LIFE TRAIT TRAIT TRAIT", T(POISON, ("slashing", "resistant"), ("lightning", "vulnerable"), **PD)),
     "wood_sentinel": ("LIFE TRAIT NOTE", T(("fire", "vulnerable"))),
@@ -133,17 +133,17 @@ PROGRAMS = {
     "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
     "weaver_automaton": ("LIFE C-CHECK GRAPPLE", {}),
     "shade_elemental": ("MAGIC*3 C-STATE", {}),
-    "radiant_elemental": ("LIFE MAGIC C-HEAL", {}),
+    "radiant_elemental": ("LIFE MAGIC HEAL", {}),
     "flame_elemental": ("LIFE TRAIT MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
     "frost_elemental": ("LIFE TRAIT C-MOVE MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
     "stone_elemental": ("LIFE TRAIT C-MOVE*2", T(POISON, **PD)),
     "storm_elemental": ("LIFE MODE TRAIT MAGIC", T(("lightning", "immune"))),
     "verdant_elemental": ("LIFE TRAIT RESTRAIN", T(("fire", "vulnerable"))),
     "arcane_elemental": ("LIFE MAGIC C-TELEPORT*2", {}),
-    "cave_troll": ("C-REGEN*2", {}),
-    "marsh_hydra": ("C-MULTI*2", {}),
+    "cave_troll": ("REGEN*2", T(regen=2)),
+    "marsh_hydra": ("MULTI*2", {}),
     "basilisk": ("RESTRAIN NOTE", {}),
-    "manticore": ("MODE C-ATTACK*2", {}),
+    "manticore": ("MODE VOLLEY*2", T(volley=dict(range_m=20, rank=4, dice=(2, 6), type="piercing", sp=3))),
     "mire_lurker": ("MODE GRAPPLE*2", {}),
     "carrion_crawler": ("RIDER*2", {}),
     "mimic": ("C-CONCEAL*2 GRAPPLE", {}),
@@ -151,12 +151,12 @@ PROGRAMS = {
     "thorn_maw": ("LIFE TRAIT GRAPPLE C-MOVE", T(("fire", "vulnerable"))),
     "mirror_beast": ("C-CONCEAL*2", {}),
     "salt_horror": ("LIFE TRAIT C-DM", T(POISON, partial={"water erosion": "C-DM"}, **PD)),
-    "reef_kraken": ("MODE C-MULTI GRAPPLE NOTE", {}),
+    "reef_kraken": ("MODE MULTI GRAPPLE NOTE", {}),
     "ash_dragon": ("MODE TRAIT C-AREA*2", T(("fire", "immune"), ("cold", "vulnerable"))),
     "white_dragon": ("MODE TRAIT C-AREA", T(("cold", "immune"), ("fire", "vulnerable"))),
     "storm_dragon": ("MODE TRAIT C-AREA*2", T(("lightning", "immune"))),
     "elder_treant": ("LIFE TRAIT RESTRAIN", T(("fire", "vulnerable"))),
-    "phoenix": ("MODE TRAIT C-HEAL*2", T(("fire", "resistant"))),
+    "phoenix": ("MODE TRAIT HEAL*2", T(("fire", "resistant"))),
     "world_turtle": ("MODE C-LOCATION*3", {}),
     "mirror_sphinx": ("MODE C-CONCEAL*2", {}),
     "astral_colossus": ("LIFE MAGIC C-TELEPORT", {}),
@@ -258,11 +258,30 @@ HOLD_ABILITIES = {
     "verdant_elemental": {"roots": _hold(None, 5, "VIT", 16, 4, ("STR", "Athletics", 16), 60, scene="existing roots")},
     "elder_treant": {"roots": _hold("Verdance", 10, "VIT", 22, 11, ("STR", "Athletics", 22), 60, targets=3, scene="existing roots")},
 }
+# C3b · defensive actions, multi-target sweeps and touch heals, each transcribed from a fully specified clause.
+ACTIONS = {
+    "ironback_boar": {"stone_hide": dict(form="surge", current="Stone", mp=4, dr=2)},       # once per encounter
+    "cinder_tortoise": {"shell": dict(form="shell", current=None, mp=0, dr=3)},
+    "marsh_hydra": {"sweep": dict(form="multi", current=None, count=2, sp=4, adjacent=True, range_m=None)},
+    "reef_kraken": {"sweep": dict(form="multi", current=None, count=2, sp=4, adjacent=False, range_m=5)},
+    "sunwing": {"heal": dict(form="heal", current="Radiance", range_m=0, dice=(1, 6), mp=2, willing=True)},
+    "phoenix": {"heal": dict(form="heal", current="Radiance", range_m=0, dice=(4, 6), mp=11, willing=False)},
+    "radiant_elemental": {"heal": dict(form="heal", current="Radiance", range_m=0, dice=(2, 6), mp=4, willing=False)},
+}
 RIDER_SECONDS = 12   # "next attack"/"next action" has no stated window: through the target's next turn in any order
 
 
 def abilities_of(key, src):
     out = {name: dict(spec) for name, spec in ABILITIES.get(key, {}).items()}
+    for name, spec in ACTIONS.get(key, {}).items():
+        prose = src["special_abilities_text"].replace(" ", "")
+        stated = {"surge": lambda: "onceperencounter" in prose and "DRby%d" % spec["dr"] in prose,
+                  "shell": lambda: "+%dDR" % spec["dr"] in prose,
+                  "multi": lambda: "two" in prose and "%dSP" % spec["sp"] in prose
+                  and (spec["range_m"] is None or "within%dm" % spec["range_m"] in prose),
+                  "heal": lambda: "%dd%d+SPI" % spec["dice"] in prose and "touched" in prose}[spec["form"]]()
+        require(stated and (not spec.get("mp") or "%dMP" % spec["mp"] in prose), "creature source changed: " + name)
+        out[name] = dict(spec)
     for name, spec in HOLD_ABILITIES.get(key, {}).items():
         prose = src["special_abilities_text"].replace(" ", "")
         resisted = ("%sresistanceDC%d" % (spec["attribute"], spec["dc"]), "%sDC%d" % (spec["attribute"], spec["dc"]))
@@ -284,12 +303,14 @@ def abilities_of(key, src):
                               spi=a["damage_attribute"] == "SPI", mp=integer(a["mp_cost"], 0),
                               rider="hindered" if key == "shade_elemental" else None)
     for spec in out.values():
-        require(spec["current"] in CURRENTS or (spec["current"] is None and spec["form"] == "restrain"), "invalid ability current")
+        require(spec["current"] in CURRENTS or (spec["current"] is None and spec["form"] in ("restrain", "shell", "multi")),
+                "invalid ability current")
         require(spec["form"] != "resisted" or spec["skill"] == RESIST_SKILL[spec["attribute"]], "invalid resistance skill")
     return out
 
 
-EXTRAS = ("traits", "immune_conditions", "type_dr", "mundane", "no_bleeding", "no_breathing", "ranks", "partial")
+EXTRAS = ("traits", "immune_conditions", "type_dr", "mundane", "no_bleeding", "no_breathing", "ranks", "partial",
+          "builtin_shield", "regen", "volley")
 TRAITS = ("immune", "resistant", "vulnerable")
 
 
@@ -343,6 +364,18 @@ def program(ref, src):
     if src["living"] is not True:
         blocked["zero-HP life state of a nonliving body"] = "C-LIFE"
     require((key in HOLD_ABILITIES) == any(code == "RESTRAIN" for code, _ in parts), "creature restraint unmapped")
+    for code, family in (("DEFEND", ("surge", "shell")), ("MULTI", ("multi",)), ("HEAL", ("heal",))):
+        has = any(s["form"] in family for s in ACTIONS.get(key, {}).values()) or (code == "DEFEND" and "builtin_shield" in extra)
+        require(has == any(c_ == code for c_, _ in parts), "creature action unmapped")
+    require(("regen" in extra) == any(c_ == "REGEN" for c_, _ in parts) and ("volley" in extra) == any(c_ == "VOLLEY" for c_, _ in parts),
+            "creature action unmapped")
+    prose = src["special_abilities_text"].replace(" ", "")
+    if "builtin_shield" in extra: require("built-inshield+%d" % extra["builtin_shield"] in prose, "creature source changed: shield")
+    if "regen" in extra: require("regain%dHPatturnstart" % extra["regen"] in prose, "creature source changed: recovery")
+    if "volley" in extra:
+        v = extra["volley"]
+        require("%dm" % v["range_m"] in prose and "AGI+rank%d" % v["rank"] in prose and "%dd%dpierce" % v["dice"] in prose
+                and "%dSP" % v["sp"] in prose, "creature source changed: volley")
     if key in CONFLICTED:
         blocked["natural attack: " + attack["name"]] = "AUTH-CONFLICT"
     else:
@@ -376,7 +409,8 @@ def program(ref, src):
     require(next(iter(modes.values()))[0] == base and all(
         speed == base or "%d m" % speed in src["special_abilities_text"] for speed, _ in modes.values()),
         "creature source changed: movement modes")
-    return dict(grapple=dict(grapple) if grapple else None, rider=dict(rider) if rider else None, modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
+    return dict(builtin_shield=extra.get("builtin_shield", 0), regen=extra.get("regen", 0),
+                volley=dict(extra["volley"]) if "volley" in extra else None, grapple=dict(grapple) if grapple else None, rider=dict(rider) if rider else None, modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
 ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
                 affinities=named if src["resources"]["mp_max"] else [],
                 traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
@@ -409,7 +443,7 @@ def sheet(db, ref, place, name):
                  spells=[], xp=0, bonus_points=0, copper=0, carried_g=0, modifiers={}, rest_seconds=0, rest_until=None,
                  skills={s: progress(r) for s, r in prog["ranks"].items() if r},
                  creature=dict(entry=ref, mode=next(iter(prog["modes"])), rewarded=0, resolution=None, harvested={},
-                              attempts=[], work={}))
+                              attempts=[], work={}, spent=[], burned=False))
     actor["resources"] = dict(c.derived(db, actor)["maxima"])
     return actor, src
 
@@ -417,7 +451,7 @@ def sheet(db, ref, place, name):
 def validate(db, ident, actor):
     """Creature sheets: the pinned source governs stats, ranks, aptitude and maxima; no creation budgets apply."""
     pin = actor["creature"]
-    fields(pin, ("entry", "mode", "rewarded", "resolution", "harvested", "attempts", "work"))
+    fields(pin, ("entry", "mode", "rewarded", "resolution", "harvested", "attempts", "work", "spent", "burned"))
     src = source(db, pin["entry"])
     prog = program(pin["entry"], src)
     require(actor["stats"] == src["attributes"], "creature attributes differ from source")
@@ -427,6 +461,8 @@ def validate(db, ident, actor):
     require(set(actor["profile"]) == {"name"}, "creature profile is its name")
     label(actor["profile"]["name"], 200)
     require(pin["mode"] in prog["modes"], "unavailable movement mode")
+    require(isinstance(pin["spent"], list) and set(pin["spent"]) <= set(prog["abilities"]) and type(pin["burned"]) is bool,
+            "invalid creature encounter state")
     integer(pin["rewarded"], 0, prog["reward_xp"])
     if pin["resolution"] is None:
         require(pin["rewarded"] == 0, "a reward needs its resolution")
@@ -470,10 +506,22 @@ def derived_hp(db, actor, formula):
     return formula if override is None else integer(override, 1)
 
 
-def natural_attack(db, actor, skill, stat, a):
+def shelled(db, ident):
+    return bool(db.execute("select 1 from effect where target=? and channel='dr:shell'", (ident,)).fetchone())
+
+
+def natural_attack(db, actor, skill, stat, a, ident=None):
     """The authored natural attack, used whenever a creature attacks without a weapon. Rider terms are declared
-    with the attack, before any RNG: the harm terms of delayed venom, and the target's resistance claims."""
+    with the attack, before any RNG: the harm terms of delayed venom, and the target's resistance claims.
+    profile "volley" selects the manticore's authored ranged attack instead."""
     prog = terms(db, actor)
+    require(not (ident and shelled(db, ident)), "withdrawn into its shell: no attack until released")
+    if a.get("profile") is not None:
+        v = prog["volley"]
+        require(a["profile"] == "volley" and v, "unknown natural attack profile")
+        require((skill, stat) == ("Archery", "AGI") and not {"rider_harm", "rider_resistance"} & a.keys(), "use the authored volley")
+        return {"damage": {"count": v["dice"][0], "sides": v["dice"][1]}, "properties": [], "damage_type": v["type"],
+                "reach_m": v["range_m"], "rank": v["rank"], "sp": v["sp"], "profile": {"effective_range_m": v["range_m"]}}
     attack = prog["attack"]
     rider = prog["rider"] or {}
     require(("rider_harm" in a) == ("venom" in rider), "declare harm terms exactly for a venom rider")
@@ -583,15 +631,26 @@ def _venom(db, target, other, item, rolls):
     return damage(db, target, other, [dict(type="poison", raw=raw, armor=False, traits=[])], "poison", item["harm"], rolls)
 
 
-def turn_start(db, ident, rolls):
-    """Delayed venom resolves at the start of its target's turn (or when the battle ends first)."""
+def turn_start(db, ident, rolls, ending=False):
+    """A turn's start: delayed venom resolves (or when the battle ends first); an own-turn DR surge ends; a troll
+    with no fire damage since its previous turn regains its authored HP (never vitality debt, never from 0)."""
+    from .encounter import save, stop_effect
     actor = c.load(db, ident)
     pending = actor.pop("delayed", [])
-    if not pending:
-        return []
     dealt = [_venom(db, ident, actor, item, rolls) for item in pending]
-    from .encounter import save
-    save(db, ident, actor)
+    changed = bool(pending)
+    if not ending and "creature" in actor:
+        for (key,) in db.execute("select id from effect where caster=? and channel='dr:turn'", (ident,)).fetchall():
+            stop_effect(db, key)
+        prog = terms(db, actor)
+        if prog["regen"]:
+            if not actor["creature"]["burned"] and actor.get("life", "alive") == "alive" and actor["resources"]["hp"] > 0:
+                cap = max(0, c.derived(db, actor)["maxima"]["hp"] - actor.get("vitality", 0))
+                actor["resources"]["hp"] = min(cap, actor["resources"]["hp"] + prog["regen"])
+            actor["creature"]["burned"] = False
+            changed = True
+    if changed:
+        save(db, ident, actor)
     return dealt
 
 
@@ -605,7 +664,7 @@ def validate_delayed(db, items):
         require(prog["rider"] and prog["rider"].get("venom") == (item["count"], item["sides"]), "invalid delayed venom")
 
 
-def protect(db, actor, raw, terms_, flags):
+def protect(db, actor, raw, terms_, flags, ident=None):
     """Natural DR and authored type traits for a creature target; applied in encounter.damage for every source."""
     prog = terms(db, actor)
     if not prog:
@@ -626,8 +685,10 @@ def protect(db, actor, raw, terms_, flags):
     if not terms_.get("bypass_armor"):
         eligible = [r["type"] for r in out if r["armor"] and "immune" not in r["traits"]]
         typed = min((prog["type_dr"].get(t, 0) for t in eligible), default=0)
+        from .encounter import protection
+        surge = protection(db, ident, "dr:turn") + protection(db, ident, "dr:shell") if ident else 0
         terms_ = {**terms_, "dr": max(terms_["dr"], prog["natural_dr"]),
-                  "situational_dr": terms_.get("situational_dr", 0) + typed}
+                  "situational_dr": terms_.get("situational_dr", 0) + typed + surge}
     return out, terms_
 
 
@@ -645,6 +706,7 @@ def declare_mode(db, actor, a, moved, limit):
     if not prog:
         require("mode" not in a and "medium" not in a, "characters move on the ground")
         return moved, limit, None
+    require(not shelled(db, a["actor"]), "withdrawn into its shell: no movement until released")
     mode = a.get("mode")
     spec = prog["modes"].get(mode)
     require(spec, "no authored speed for that movement mode")
@@ -663,8 +725,11 @@ def ability(db, a, rolls):
     """C2: one innate magical ability as an action, paid from the creature's own mana (never vitality)."""
     from . import encounter as e
     peek = terms(db, c.load(db, a["actor"])) if isinstance(a.get("actor"), str) else None
-    if peek and (peek["abilities"].get(a.get("ability")) or {}).get("form") == "restrain":
-        return restrain(db, a, rolls)
+    form = (peek["abilities"].get(a.get("ability")) or {}).get("form") if peek else None
+    if peek:
+        require(form == "shell" or not shelled(db, a["actor"]), "withdrawn into its shell: release it first")
+    if form in FORMS:
+        return FORMS[form](db, a, rolls)
     fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"),
            ("harm", "target_reaction", "sight_dependent", "visible", "resistance"))
     label(a["reason"], 2000)
@@ -935,3 +1000,112 @@ def escape(db, a, row, actor, rolls):
     else:
         adj.remove_condition(db, row)
     return {"released": True}
+
+
+def _pay_action(db, ident, beast, spec):
+    from . import encounter as e
+    require(not spec.get("mp") or (beast["resources"]["mp"] or 0) >= spec["mp"], "insufficient creature mana")
+    require(not spec.get("sp") or beast["resources"]["sp"] >= spec["sp"], "insufficient creature stamina")
+    e.consume_turn(db, ident)
+    payment = e.pay(db, ident, beast, spec["mp"], False, ()) if spec.get("mp") else {"mp": 0, "hp": 0}
+    if spec.get("sp"):
+        beast["resources"]["sp"] -= spec["sp"]
+        payment["sp"] = spec["sp"]
+    beast["rest_until"] = None
+    e.save(db, ident, beast)
+    return payment
+
+
+def surge(db, a, rolls):
+    """Ironback boar: once per encounter, an action and 4 MP for +2 DR until its next turn starts."""
+    fields(a, ("op", "actor", "ability", "reason", "public"))
+    label(a["reason"], 2000)
+    ident = a["actor"]
+    beast = c.load(db, ident)
+    spec = terms(db, beast)["abilities"][a["ability"]]
+    require(db.execute("select 1 from combatant where actor=?", (ident,)).fetchone(), "once per encounter: in a battle")
+    require(a["ability"] not in beast["creature"]["spent"], "already used this encounter")
+    beast["creature"]["spent"].append(a["ability"])
+    payment = _pay_action(db, ident, beast, spec)
+    key = _effect(db, ident, ident, beast["creature"]["entry"], "dr:turn", spec["dr"])
+    return {"ability": a["ability"], "payment": payment, "dr_bonus": spec["dr"], "effect_id": key}
+
+
+def shell(db, a, rolls):
+    """Cinder tortoise: an action to withdraw (+3 DR, no movement or attack) and the next action to release."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "ability", "reason", "public"))
+    label(a["reason"], 2000)
+    ident = a["actor"]
+    beast = c.load(db, ident)
+    spec = terms(db, beast)["abilities"][a["ability"]]
+    require(db.execute("select 1 from combatant where actor=?", (ident,)).fetchone(), "the shell is a battle action")
+    payment = _pay_action(db, ident, beast, spec)
+    row = db.execute("select id from effect where target=? and channel='dr:shell'", (ident,)).fetchone()
+    if row:
+        e.stop_effect(db, row[0])
+        return {"ability": a["ability"], "payment": payment, "withdrawn": False}
+    entry = beast["creature"]["entry"]
+    key = __import__("uuid").uuid4().hex   # no stated duration: until released, or the battle ends
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",
+               (key, ident, ident, entry["id"], entry["version"], "dr:shell", spec["dr"], 0, None))
+    return {"ability": a["ability"], "payment": payment, "withdrawn": True, "dr_bonus": spec["dr"]}
+
+
+def multi(db, a, rolls):
+    """Marsh hydra and reef kraken: one action and 4 SP for two natural attacks on distinct targets."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "ability", "attacks", "reason", "public"), ("adjacent",))
+    label(a["reason"], 2000)
+    ident = a["actor"]
+    beast = c.load(db, ident)
+    spec = terms(db, beast)["abilities"][a["ability"]]
+    hits = a["attacks"]
+    require(isinstance(hits, list) and len(hits) == spec["count"] and all(isinstance(h, dict) for h in hits),
+            "wrong number of sweep attacks")
+    require(len({h.get("target") for h in hits}) == len(hits), "sweep targets must be distinct")
+    if spec["adjacent"]:
+        require(a.get("adjacent") is True, "the sweep needs adjacent targets")
+    else:
+        require("adjacent" not in a and all(integer(h.get("distance_m"), 0) <= spec["range_m"] for h in hits),
+                "beyond the sweep's range")
+    require(not {"weapon", "skill", "attribute", "profile", "op", "actor"} & set().union(*hits), "a sweep uses the natural attack")
+    payment = _pay_action(db, ident, beast, spec)
+    attack = terms(db, beast)["attack"]
+    out = [e.physical(db, {**h, "op": "attack", "actor": ident, "public": a["public"], "reason": a["reason"],
+                           "weapon": None, "skill": attack["skill"], "attribute": attack["attribute"]}, rolls, consume=False)
+           for h in hits]
+    return {"ability": a["ability"], "payment": payment, "attacks": out}
+
+
+def heal(db, a, rolls):
+    """Sunwing, phoenix and radiant elemental: a touch heal of a living target within its recoverable ceiling.
+    No resurrection: a dead target cannot be healed."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"), ("willing",))
+    label(a["reason"], 2000)
+    ident = a["actor"]
+    beast = c.load(db, ident)
+    e.living(beast, True)
+    spec = terms(db, beast)["abilities"][a["ability"]]
+    require(integer(a["distance_m"], 0) <= spec["range_m"], "a touch heal: out of range")
+    require(not spec["willing"] or a.get("willing") is True, "the recipient must be willing")
+    other = beast if a["target"] == ident else c.load(db, a["target"])
+    require(other.get("life", "alive") != "dead", "no resurrection")
+    biological(db, other, "a living-target heal")
+    payment = _pay_action(db, ident, beast, spec)
+    beast = c.load(db, ident)
+    if a["target"] == ident: other = beast
+    stat = c.derived(db, beast)["effective"]
+    raw = max(0, rolls.dice("Creature heal", spec["dice"][0], spec["dice"][1], stat["SPI"]))
+    healed = e.restore(db, a["target"], other, {"op": "heal"}, raw, False)
+    e.save(db, a["target"], other)
+    return {"ability": a["ability"], "payment": payment, "healed": healed}
+
+
+def builtin_shield(db, actor):
+    prog = terms(db, actor)
+    return prog["builtin_shield"] if prog else 0
+
+
+FORMS = {"restrain": restrain, "surge": surge, "shell": shell, "multi": multi, "heal": heal}

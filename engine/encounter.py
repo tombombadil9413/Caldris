@@ -209,12 +209,15 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     require(len(flags)==len(raw) and all(type(f) is bool for f in flags),"one supernatural flag per component")
     if "creature" in actor:  # M8E: natural DR and authored type traits, for every source of harm
         from .creatures import protect
-        raw,terms=protect(db,actor,raw,terms,flags)
+        raw,terms=protect(db,actor,raw,terms,flags,ident)
     shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     # P3: an active resistance effect adds D08's "resistant" trait to that damage type (once: traits do not stack).
     raw=[dict(r,traits=r["traits"]+["resistant"]) if "resistant" not in r["traits"] and protection(db,ident,"resist:"+r["type"]) else r for r in raw]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
-    amount=int(sum(absorb(db,ident,parts,raw,pools,flags)))
+    parts=absorb(db,ident,parts,raw,pools,flags)
+    amount=int(sum(parts))
+    if amount and "creature" in actor and any(v>0 and r["type"]=="fire" for v,r in zip(parts,raw)):
+        actor["creature"]["burned"]=True   # C3: a troll's recovery stops after fire damage
     if not amount: return 0
     info=c.derived(db,actor)
     interrupt_work(db, ident, actor)
@@ -239,7 +242,8 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
         active=maintained(db,ident)
         for key in active:
             row=db.execute("select spell,version from effect where id=?",(key,)).fetchone()
-            currents=c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]  # a current focus needs the spell's currents
+            # a current focus needs the spell's currents; a creature's innate hold has no spell, so no focus applies
+            currents=[] if row[0].startswith("creature.") else c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]
             roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2))
             if not roll["met_dc"]: stop_effect(db,key)
     return amount
@@ -772,6 +776,7 @@ def dispatch(db,a,aid,slot,rng):
             if ident in ambush: face=max(face,rolls.dice("Initiative advantage",1,20))
             require("assigned_work" not in actor,"pause production before battle")
             actor.pop("draw_round",None)
+            if "creature" in actor: actor["creature"]["spent"]=[]   # C3: once-per-encounter abilities refresh
             totals[ident]=face+c.derived(db,actor)["effective"]["AGI"]
             actor["rest_until"]=None
             save(db,ident,actor)
@@ -792,7 +797,8 @@ def dispatch(db,a,aid,slot,rng):
         if op=="end_battle":
             require(a["resolution"] in ("withdrawal","surrender","victory","truce") and label(a["reason"]),"adjudicated encounter resolution required")
             from .creatures import turn_start
-            venom={who:dealt for (who,) in db.execute("select actor from combatant order by position").fetchall() if (dealt:=turn_start(db,who,rolls))}
+            venom={who:dealt for (who,) in db.execute("select actor from combatant order by position").fetchall() if (dealt:=turn_start(db,who,rolls,True))}
+            for (key,) in db.execute("select id from effect where channel='dr:shell'").fetchall(): stop_effect(db,key)
             db.execute("delete from combatant");db.execute("delete from battle");db.execute("update encounter_guard set active=0")
             result={"ended":True,**({"venom":venom} if venom else {})}
         elif op=="move":
@@ -870,7 +876,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural","thrown","rider_harm","rider_resistance"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -880,7 +886,7 @@ def physical(db,a,rolls,consume=True):
     ident=a["actor"];target=a["target"]
     require(ident!=target,"use separate attacker and defender")
     actor=c.load(db,ident); other=c.load(db,target)
-    require(not ({"rider_harm","rider_resistance"}&a.keys()) or (a["weapon"] is None and "creature" in actor),"rider terms belong to a natural attack")
+    require(not ({"rider_harm","rider_resistance","profile"}&a.keys()) or (a["weapon"] is None and "creature" in actor),"rider terms belong to a natural attack")
     living(actor,True);living(other)
     label(a["reason"],2000)
     if consume: consume_turn(db,ident)
@@ -924,7 +930,7 @@ def physical(db,a,rolls,consume=True):
             weapon={"damage":{"count":1,"sides":4},"properties":[],"damage_type":"bludgeoning"}
             if a["weapon"] is None and "creature" in actor:  # M8E: the authored natural attack
                 from .creatures import natural_attack
-                weapon=natural_attack(db,actor,a["skill"],a["attribute"],a)
+                weapon=natural_attack(db,actor,a["skill"],a["attribute"],a,ident)
                 if "distance_m" in a: require(integer(a["distance_m"])<=weapon["reach_m"],"beyond natural reach")
             if a["weapon"] is not None:
                 require(not db.execute("select 1 from condition_instance where target=? and kind='disarmed'",(ident,)).fetchone(),"recover weapon before use")
@@ -936,7 +942,7 @@ def physical(db,a,rolls,consume=True):
                 weapon=c.record(db,a["weapon"],{"weapon"})
             stat=a["attribute"];skill=a["skill"]
             require(skill in ("Unarmed","Bladed Weapons","Blunt Weapons","Polearms","Archery"),"unknown weapon proficiency")
-            require(a["weapon"] is not None or skill=="Unarmed","invalid unarmed proficiency")
+            require(a["weapon"] is not None or skill=="Unarmed" or a.get("profile")=="volley","invalid unarmed proficiency")
             profile=weapon.get("profile",{})
             # QA-004: the proficiency and delivery come from the held weapon's authored profile, never the request.
             thrown=boolean(a.get("thrown",False))
@@ -1004,7 +1010,12 @@ def physical(db,a,rolls,consume=True):
                 require(defense in ("dodge","parry","shield_block") and (defense!="parry" or not ranged),"invalid defense reaction")
                 living(other,True);consume_turn(db,target,True)
                 reaction_cost=2
-                if defense=="shield_block" or "defending_item" in a:
+                from .creatures import builtin_shield
+                built=builtin_shield(db,other) if defense=="shield_block" else 0
+                if built:   # C3 bronze guard: a built-in shield, +2, only toward the declared direction
+                    require(a.get("interceptable") is True and "defending_item" not in a,"declare that the built-in shield faces the attack")
+                    dc+=built
+                elif defense=="shield_block" or "defending_item" in a:
                     item=a["defending_item"]
                     eq.held(other,item)
                     if defense=="shield_block":
@@ -1018,7 +1029,7 @@ def physical(db,a,rolls,consume=True):
                 elif defense=="parry": dc+=3
             maneuver=a.get("maneuver","standard")
             require(maneuver in ("standard","heavy","called") or (not consume and maneuver=="offhand"),"unsupported maneuver")
-            cost={"standard":0,"heavy":2,"called":3,"offhand":0}[maneuver]
+            cost={"standard":0,"heavy":2,"called":3,"offhand":0}[maneuver]+weapon.get("sp",0)   # C3 volley: 3 SP
             if boolean(a.get("strenuous",maneuver=="heavy")): cost+=eq.strenuous_cost(db,actor)
             require(actor["resources"]["sp"]>=cost,"insufficient stamina")
             actor["rest_until"]=None
@@ -1028,7 +1039,7 @@ def physical(db,a,rolls,consume=True):
             if boolean(a.get("sight_dependent",False)) and not (guard or {}).get("disadvantage"): dis=sight_guard(db,target,other) or dis
             mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain
             dice=weapon["damage"]; channel=weapon["damage_type"]
-            hit=rolls.check("Standard attack",stat,bonus,rank(actor,skill),mod-2*(maneuver=="heavy"),dc+5*(maneuver=="called"),"attack",adv,dis)
+            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+5*(maneuver=="called"),"attack",adv,dis)
             if a["weapon"] is not None and "versatile" in weapon["properties"] and eq.where(equipped)=="both":
                 step={4:6,6:8,8:10,10:12}
                 require(dice["sides"] in step,"versatile die needs authored step")
@@ -1205,7 +1216,9 @@ def audit_world(db):
     now=k.state(db)["seconds"]
     require(not db.execute("select 1 from scheduled where resolved=0 and due<?",(now,)).fetchone(),"overdue unresolved event")
     for row in db.execute("select e.*,s.due,s.resolved from effect e left join scheduled s on e.expiry=s.id"):
-        require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
+        if row["expiry"] is None and row["channel"]=="dr:shell":   # C3: held until released or the battle ends
+            require(db.execute("select 1 from combatant where actor=?",(row["target"],)).fetchone() and row["caster"]==row["target"],"orphan shell")
+        else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
         c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature"})
     for row in db.execute("select a.id,a.document,s.deadline,q.due,q.resolved,q.decision from actor a left join survival s on a.id=s.actor left join scheduled q on s.deadline=q.id"):

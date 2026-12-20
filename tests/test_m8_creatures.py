@@ -35,8 +35,8 @@ class Creatures(sp.M3):
         return self.dm("spawn_creature", actor=ident, creature={"id": key, "version": 1},
                        place=c.load(self.db, near)["place"], name="Synthetic " + key[9:])
 
-    def hit(self, who, target, faces, harm=HARM, attribute="STR", **kw):
-        return self.op(dict(op="attack", actor=who, target=target, reason="Synthetic contest", weapon=None, skill="Unarmed",
+    def hit(self, who, target, faces, harm=HARM, attribute="STR", skill="Unarmed", **kw):
+        return self.op(dict(op="attack", actor=who, target=target, reason="Synthetic contest", weapon=None, skill=skill,
                             attribute=attribute, modifier=0, advantage=False, disadvantage=False, harm=harm, public=True, **kw),
                        list(faces) + TRAIL)
 
@@ -679,6 +679,9 @@ class Holds(Riders):
         self.assertEqual(c.load(self.db, "vc")["resources"]["mp"], mp - 4)
         with self.assertRaisesRegex(ValueError, "already concentrating"):
             self.hold("vc", "vines", vines, [1], scene="existing vines")
+        cat = c.load(self.db, "vc")                          # damage tests a creature's concentration (no spell focus)
+        e.damage(self.db, "vc", cat, [dict(type="slashing", raw=4, armor=True, traits=[])], "slashing", HARM, e.Rolls(Faces([20])))
+        self.assertEqual(len(e.maintained(self.db, "vc")), 1)
         self.op(dict(op="advance", seconds=61))              # concentration up to 1 min
         self.assertEqual(self.held("pc"), [])
         resisted = self.hold("vc", "vines", vines, [20], scene="existing vines")
@@ -714,3 +717,128 @@ class Holds(Riders):
         with self.assertRaisesRegex(ValueError, "vines"):
             cr.program({"id": "creature.vinecat", "version": 1},
                        dict(src, special_abilities_text=src["special_abilities_text"].replace("DC15, escape", "DC14, escape")))
+
+
+class Actions(Riders):
+    """C3b: defensive actions, the troll's recovery, sweeps, the manticore's volley and creature heals."""
+    test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
+    test_slow_and_chill_reduce_movement_without_stacking = None
+    test_numbing_and_claimed_resistance_effects = None
+
+    def act(self, who, name, faces=(), **kw):
+        return self.op(dict(op="creature_ability", actor=who, ability=name, reason="Synthetic contest", public=True, **kw),
+                       list(faces))
+
+    def slash(self, who, raw, kind="slashing"):
+        body = c.load(self.db, who)
+        out = e.damage(self.db, who, body, [dict(type=kind, raw=raw, armor=True, traits=[])], kind,
+                       dict(HARM, wound="structural" if not cr.terms(self.db, body)["living"] else "acute"), e.Rolls(random.Random(0)))
+        e.save(self.db, who, body)
+        return out
+
+    def test_defensive_actions(self):
+        self.make("pc")
+        self.spawn("ib", "creature.ironback_boar")           # natural DR from the row, +2 until its next turn start
+        self.spawn("ct", "creature.cinder_tortoise")         # +3 DR in its shell, no movement or attack
+        base_ib, base_ct = cr.terms(self.db, c.load(self.db, "ib"))["natural_dr"], cr.terms(self.db, c.load(self.db, "ct"))["natural_dr"]
+        with self.assertRaisesRegex(ValueError, "in a battle"):
+            self.act("ib", "stone_hide")
+        self.battle("ib", "ct", "pc")
+        mp = c.load(self.db, "ib")["resources"]["mp"]
+        self.assertEqual(self.act("ib", "stone_hide")["dr_bonus"], 2)
+        self.assertEqual(c.load(self.db, "ib")["resources"]["mp"], mp - 4)
+        self.assertEqual(self.slash("ib", 10), 10 - base_ib - 2)
+        self.end("ib")
+        withdrawn = self.act("ct", "shell")
+        self.assertTrue(withdrawn["withdrawn"])
+        self.assertEqual(self.slash("ct", 10), 10 - base_ct - 3)
+        self.end("ct")
+        self.end("pc")                                       # the boar's turn starts: the surge ends
+        self.assertEqual(self.slash("ib", 10), 10 - base_ib)
+        with self.assertRaisesRegex(ValueError, "already used this encounter"):
+            self.act("ib", "stone_hide")
+        self.end("ib")
+        with self.assertRaisesRegex(ValueError, "shell"):
+            self.op(dict(op="move", actor="ct", meters=1, mode="ground", public=True))
+        with self.assertRaisesRegex(ValueError, "shell"):
+            self.hit("ct", "pc", [19, 4])
+        self.assertFalse(self.act("ct", "shell")["withdrawn"])  # the next action releases it
+        self.assertEqual(self.slash("ct", 10), 10 - base_ct)
+        self.end("ct"); self.end("pc")
+        self.op(dict(op="end_battle", actor="ib", resolution="truce", reason="Synthetic", public=True))
+        self.battle("ib", "pc")                              # a new encounter refreshes the once-per-encounter use
+        self.assertEqual(self.act("ib", "stone_hide")["dr_bonus"], 2)
+
+    def test_built_in_shield_blocks_toward_the_declared_direction(self):
+        self.make("pc")
+        self.spawn("bg", "creature.bronze_guard")
+        self.battle("pc", "bg")
+        sp_before = c.load(self.db, "bg")["resources"]["sp"]
+        with self.assertRaisesRegex(ValueError, "faces the attack"):
+            self.hit("pc", "bg", [10, 4], reaction="shield_block", harm=dict(HARM, wound="structural"))
+        pd = c.derived(self.db, c.load(self.db, "bg"))["physical_defense"]
+        pc = c.load(self.db, "pc")
+        total = c.derived(self.db, pc)["effective"]["STR"] + e.rank(pc, "Unarmed")
+        out = self.hit("pc", "bg", [pd + 1 - total, 4], reaction="shield_block", interceptable=True,
+                       harm=dict(HARM, wound="structural"))
+        self.assertFalse(out["hit"])                         # would meet the bare defense; +2 turns it aside
+        self.assertEqual(c.load(self.db, "bg")["resources"]["sp"], sp_before - 2)   # standard reaction cost
+
+    def test_troll_recovers_unless_burned(self):
+        self.make("pc")
+        self.spawn("tr", "creature.cave_troll")
+        self.battle("tr", "pc")
+        self.slash("tr", 20)
+        hp = c.load(self.db, "tr")["resources"]["hp"]
+        self.end("tr"); self.end("pc")                       # turn start: +2
+        self.assertEqual(c.load(self.db, "tr")["resources"]["hp"], hp + 2)
+        self.end("tr")
+        self.slash("tr", 5, kind="fire")
+        burned = c.load(self.db, "tr")["resources"]["hp"]
+        self.end("pc")                                       # fire since its previous turn: no recovery this time
+        self.assertEqual(c.load(self.db, "tr")["resources"]["hp"], burned)
+        self.end("tr"); self.end("pc")
+        self.assertEqual(c.load(self.db, "tr")["resources"]["hp"], burned + 2)
+
+    def test_sweeps_volley_and_heals(self):
+        self.make("pc"); self.make("ally")
+        self.spawn("hy", "creature.marsh_hydra")             # two attacks on distinct adjacent targets, 4 SP
+        self.battle("hy", "pc", "ally")
+        sweep = [dict(target=t, harm=HARM, modifier=0, advantage=False, disadvantage=False) for t in ("pc", "ally")]
+        with self.assertRaisesRegex(ValueError, "adjacent"):
+            self.act("hy", "sweep", attacks=sweep)
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            self.act("hy", "sweep", attacks=[sweep[0], sweep[0]], adjacent=True)
+        sp_before = c.load(self.db, "hy")["resources"]["sp"]
+        out = self.act("hy", "sweep", [19, 1, 1, 19, 1, 1] + TRAIL, attacks=sweep, adjacent=True)
+        self.assertEqual([x["hit"] for x in out["attacks"]], [True, True])
+        self.assertEqual(c.load(self.db, "hy")["resources"]["sp"], sp_before - 4)
+        with self.assertRaisesRegex(ValueError, "no action available"):
+            self.hit("hy", "pc", [19, 4, 4])                 # one action
+        self.op(dict(op="end_battle", actor="hy", resolution="truce", reason="Synthetic", public=True))
+        self.spawn("mt", "creature.manticore")               # spine volley 20 m, AGI + rank 4, 2d6 piercing, 3 SP
+        volley = lambda faces, **kw: self.hit("mt", "pc", faces, **{"attribute": "AGI", "skill": "Archery", "profile": "volley", **kw})
+        with self.assertRaisesRegex(ValueError, "beyond natural reach"):
+            volley([19, 3, 3], distance_m=21)
+        hp = c.load(self.db, "pc")["resources"]["hp"]
+        sp_before = c.load(self.db, "mt")["resources"]["sp"]
+        out = volley([19, 3, 3], distance_m=20)
+        self.assertEqual((out["hit"], out["damage"]), (True, 6))   # no attribute damage on the ranged volley
+        self.assertEqual((c.load(self.db, "pc")["resources"]["hp"], c.load(self.db, "mt")["resources"]["sp"]), (hp - 6, sp_before - 3))
+        with self.assertRaisesRegex(ValueError, "use the authored volley"):
+            volley([19, 3, 3], distance_m=5, attribute="STR")
+        self.spawn("sw", "creature.sunwing")                 # touch: willing living creature, 1d6+SPI, 2 MP
+        spi = self.src("creature.sunwing")["attributes"]["SPI"]
+        with self.assertRaisesRegex(ValueError, "willing"):
+            self.act("sw", "heal", [4], target="pc", distance_m=0)
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            self.act("sw", "heal", [4], target="pc", distance_m=1, willing=True)
+        healed = self.act("sw", "heal", [4], target="pc", distance_m=0, willing=True)
+        self.assertEqual((healed["healed"], healed["payment"]["mp"]), (4 + spi, 2))   # within the recoverable ceiling
+        self.spawn("sk", "creature.skeleton")
+        self.spawn("ph", "creature.phoenix")
+        with self.assertRaisesRegex(ValueError, "does not repair a nonliving creature"):
+            self.act("ph", "heal", [4, 4, 4, 4], target="sk", distance_m=0)
+        self.kill("sk")
+        with self.assertRaisesRegex(ValueError, "no resurrection"):
+            self.act("ph", "heal", [4, 4, 4, 4], target="sk", distance_m=0)
