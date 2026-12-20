@@ -124,3 +124,29 @@ The player accepted the corrected M6.1 baseline at 643a632 and authorized M7 aft
 **Review before a waiting decision.** ChatGPT accepted, in [the M7 review](review/m7/CHATGPT-RESPONSE.md), one narrow ordering exception: a migration review may be settled while a legacy player decision is waiting. The decision and its terms stay unchanged, time does not advance and no other pending work is delivered in between. No other pending kind changes priority.
 
 D18 is amended by these conventions. Real-host transfer, latency and quality remain release requirements. No campaign activation.
+
+## M8 · player spell rulings R-M8-01 to R-M8-05
+
+On 2026-12-20 the player ruled on the five questions raised in [the M8 status](review/m8/STATUS.md). The rulings match [ChatGPT's recommendations](review/m8/CHATGPT-RULINGS.md) at c2a0e14, which give the operational detail. They extend D17 and are binding for M8 mappings. An explicit authored term in a source entry overrides any default here.
+
+**R-M8-01 · Area spells.** Each affected target gets independent damage or healing dice unless the spell explicitly specifies shared damage, a split, a total cap or a single SPI. SPI applies once per target where authored. Before RNG, the DM declares the origin, shape and range, plus the exposed entities, cover and exclusions. Each exposed target must actually be present; battle membership alone is not evidence of being in range. The engine validates identity, uniqueness, presence and the authored caps. Payment is made once. Each target gets its own attack or resistance roll where the source requires one; automatic effects gain no roll. D08 mitigation applies per target. Retries and time segmentation never repeat a hit.
+
+**R-M8-02 · Glacial Spear.** The spear deals cold damage only. Penetration applies only to an explicitly defined physical component, and none is defined, so it never applies to the baseline spell. Any split would need a new source revision.
+
+**R-M8-03 · Objects and terrain.** Consequential effects use bounded, persistent object state, not narrative assertion:
+- Only mechanically relevant objects get stable IDs, with kind, material, location, authored HP or protection, state, ownership, expiry and provenance.
+- No generic object HP or destruction table is invented.
+- An unsupported consequence remains blocked.
+- Genuinely cosmetic effects may stay narrative.
+
+**R-M8-04 · Reactions.** Eligibility follows the actual nature of the incoming attack, not whether a spell or a weapon produced it:
+- **Arcane Shield** covers attack rolls against physical defense.
+- **Wind Ward** covers material, deflectable projectiles however they are launched. It excludes immaterial force or energy, melee and non-projectile areas.
+- **Radiant Ward** covers damaging supernatural attacks, spells or typed creature abilities alike. In a mixed hit it absorbs only the magical contribution.
+
+**R-M8-05 · Hostile and opposed magic.**
+- **Hostile.** A hostile spell is an INT spell attack (current proficiency, affinity) against magical resistance.
+- **Opposed_magic resisted by a creature.** The caster's INT, current proficiency and affinity are contested against the target's SPI and the appropriate resistance skill.
+- **Spell-versus-spell opposition** (counterspell, dispel). The challenger's INT, current proficiency and affinity are contested against the originating magic's pinned terms, not the victim's SPI.
+- Ties favor the defender or the existing state. Natural faces shift degree only (D01).
+- **Escaping a spell restraint.** Each genuine attempt costs an action. The escaper rolls STR + Athletics, or AGI + Acrobatics where slipping out is feasible, against the caster's terms. The alternative is to destroy the restraint against its authored HP.

@@ -12,7 +12,8 @@ CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
 CONDITIONS=("dread","pain","blur","double","afterimage")
-TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage","sight_attack","fall")
+# R-M8-04: triggers follow the incoming attack's actual nature, not whether a spell or a weapon produced it.
+TRIGGERS=("physical_attack","material_projectile","supernatural_damage","damage","sight_attack","fall")
 TARGETS=("self","self_or_willing")
 RIDERS=("slow","push","pull")
 

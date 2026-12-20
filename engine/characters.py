@@ -259,7 +259,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -279,7 +279,13 @@ def check_terms(db, action, dm=False):
     from .encounter import protection
     if physically_demanding(action):
         spell_bonus -= protection(db, action["actor"], "condition:pain")
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
+    dreaded = False
+    if "against" in action:
+        require(action["against"] in ("intimidation", "fear"), "unknown resisted influence")
+        if context == "resistance" and action["against"] == "intimidation":
+            from .encounter import expend_dread
+            dreaded = expend_dread(db, action["actor"], 2)
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
 

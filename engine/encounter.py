@@ -134,7 +134,7 @@ PHYSICAL=("bludgeoning","piercing","slashing")
 
 def eligible(group,kind):
     """Typed damage groups for wards and absorption pools. 'spell' is used only by spell-triggered reactions."""
-    return group in ("spell","event") or kind==group or (group=="physical" and kind in PHYSICAL)
+    return group=="event" or kind==group or (group=="physical" and kind in PHYSICAL)
 
 
 def absorb(db,ident,parts,raw,pools):
@@ -296,9 +296,17 @@ def spell_plan(db,a,caster,ref,entry):
 
 def afflictions(db,ident):
     """The attacker's own dread (disadvantage on its next attack roll, then expended) and pain (attack penalty)."""
-    dread=db.execute("select id from effect where target=? and channel='condition:dread' order by id limit 1",(ident,)).fetchone()
-    if dread: stop_effect(db,dread[0])
-    return protection(db,ident,"condition:pain"),bool(dread)
+    return protection(db,ident,"condition:pain"),expend_dread(db,ident,1)
+
+
+def expend_dread(db,ident,part):
+    """Dread parts are bits of the effect's power: 1 = the next attack roll, 2 = the next intimidation-resistance
+    check (Mastered). Each is expended separately; the effect ends when nothing is left."""
+    row=db.execute("select id,power from effect where target=? and channel='condition:dread' and (power & ?)!=0 order by id limit 1",(ident,part)).fetchone()
+    if not row: return False
+    if row["power"]==part: stop_effect(db,row["id"])
+    else: db.execute("update effect set power=power-? where id=?",(part,row["id"]))
+    return True
 
 
 def sight_guard(db,target,actor):
@@ -487,7 +495,10 @@ def cast(db,a,rolls):
     guard=None
     if "target_reaction" in a:
         require(e["op"]=="damage" and target!=ident and succeeds,"no incoming spell damage to react to")
-        triggers={"spell_damage","damage"}|({"physical_attack"} if plan["resolve"]=="physical" else set())|({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"]!="automatic" else set())
+        from .catalogue_map import MATERIAL_PROJECTILES
+        triggers={"supernatural_damage","damage"}|({"physical_attack"} if plan["resolve"]=="physical" else set())\
+            |({"material_projectile"} if ref["id"] in MATERIAL_PROJECTILES and plan["resolve"]!="automatic" else set())\
+            |({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"]!="automatic" else set())
         guard=reaction_spell(db,a["target_reaction"],target,other,triggers,{e["channel"]},rolls,ident)
     crit=False
     if succeeds and plan["resolve"]!="automatic":
@@ -646,7 +657,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent","supernatural"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -746,7 +757,8 @@ def physical(db,a,rolls,consume=True):
             require((defense=="spell")==("reaction_spell" in a),"declare the reaction spell with its reaction")
             if defense=="spell":
                 require(category!="unaware","an unaware defender cannot react")
-                triggers={"physical_attack","damage"}|({"ranged_weapon_attack"} if ranged else set())|({"sight_attack"} if a.get("sight_dependent") is True else set())
+                triggers={"physical_attack","damage"}|({"material_projectile"} if ranged else set())\
+                    |({"supernatural_damage"} if boolean(a.get("supernatural",False)) else set())|({"sight_attack"} if a.get("sight_dependent") is True else set())
                 guard=reaction_spell(db,a["reaction_spell"],target,other,triggers,{weapon["damage_type"]},rolls,ident)
                 dc+=guard.get("defense",0)
                 dis=dis or bool(guard.get("disadvantage"))

@@ -470,7 +470,10 @@ class Riders(M3):
         self.assertEqual((learned["damage"], mastered["damage"]), (3, 18))
         self.make("dummy")
         self.assertTrue(self.hit(spell, "gs", 60, [19, 1, 1, 1], target="dummy")["applied"])
-        self.assertIn("R-M8-02", cm.SPELLS["frost.glacial_spear"]["blocked"].values())
+        m = cm.SPELLS["frost.glacial_spear"]                       # R-M8-02: cold only, no penetration
+        self.assertIn("R-M8-02", m["rules"])
+        self.assertNotIn("penetration", json.dumps(m["program"]))
+        self.assertEqual(self.hit(spell, "gs", 60, [19, 6, 6, 6], harm=dict(HARM, dr=2), target="dummy")["damage"], 16)
 
 
 class CheckModifiers(M3):
@@ -744,6 +747,62 @@ class GroupAndTransfer(M3):
             self.op({**base, "amount": 1}, [])                          # 3 MP pays the cast, none left to move
         with self.assertRaisesRegex(ValueError, "out of range"):
             self.op({**base, "distance_m": 1, "amount": 1})
+
+
+class Rulings(M3):
+    """R-M8-04 attack nature and the R-M8-05 Dread intimidation rider."""
+    learn = Protection.learn
+    master = Protection.master
+    guard = Protection.guard
+    swing = Protection.swing
+    bolt = Protection.bolt
+
+    def test_wind_ward_follows_material_delivery_not_origin(self):
+        ward = ref("storm.wind_ward")
+        self.learn("caster", [ref("stone.stone_dart"), FORCE])
+        self.learn("ww", [ward])
+        out = self.bolt("caster", "ww", ref("stone.stone_dart"), [9], target_reaction=self.guard(ward, "ww"))
+        self.assertEqual((out["applied"], out["reaction"]["defense"]), (False, 3))   # propelled pebble: deflectable
+        with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+            self.bolt("caster", "ww", FORCE, [19], target_reaction=self.guard(ward, "ww"))   # immaterial force
+
+    def test_arcane_shield_covers_physical_defense_spell_attacks(self):
+        shield = ref("arcane.shield")
+        self.learn("caster", [FORCE])
+        self.learn("sh", [shield])
+        out = self.bolt("caster", "sh", FORCE, [7], target_reaction=self.guard(shield, "sh"))
+        self.assertEqual(out["reaction"]["defense"], 2)
+
+    def test_radiant_ward_supernatural_ability_but_not_mundane_attack(self):
+        ward = ref("radiance.radiant_ward")
+        self.make("wraith")
+        self.learn("rw", [ward])
+        pd = c.derived(self.db, c.load(self.db, "rw"))["physical_defense"]
+        with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+            self.swing("wraith", "rw", [pd], reaction="spell", reaction_spell=self.guard(ward, "rw"))
+        out = self.swing("wraith", "rw", [3, pd, 4], reaction="spell", reaction_spell=self.guard(ward, "rw"), supernatural=True)
+        self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (1, 3))
+
+    def test_mastered_dread_also_burdens_one_intimidation_resistance(self):
+        dread = ref("umbra.dread")
+        self.learn("um", [dread])
+        self.make("foe")
+        self.make("victim")
+        self.master("um", dread, 6)
+        req = cm.SPELLS["umbra.dread"]["program"]["requirements"]
+        self.op(dict(op="cast", actor="um", target="foe", spell=dread, distance_m=30, requirements=req, vitality=False, public=True), [19])
+        resist = self._resist
+        self.assertEqual(resist([17, 3])["selected"], 3)                 # disadvantage, expended
+        self.assertEqual(resist([17])["selected"], 17)
+        pd = c.derived(self.db, c.load(self.db, "victim"))["physical_defense"]
+        self.assertFalse(self.swing("foe", "victim", [pd + 5, 2])["hit"])  # the attack part remains until used
+
+    def _resist(self, faces):
+        action = dict(op="character_check", actor="foe", attribute="SPI", skill="Concentration", modifier=0, dc=10,
+                      stakes="Resist a threat", public=True, context="resistance", circumstances="Intimidation attempt",
+                      against="intimidation")
+        rev = k.state(self.db)["revision"]
+        return k.transact(self.db, dict(id=f"r-{rev}", expected_revision=rev, actions=[action]), Faces(faces), dm=True)["outcomes"][0]
 
 
 if __name__ == "__main__":

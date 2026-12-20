@@ -85,9 +85,8 @@ SPELLS.update({
         "physical_attack", _eff("defense", flat=2, spi="half"), ALLY5, {"effect": _eff("defense", flat=3, spi="half")}),
     "storm.wind_ward": _reaction(
         "384dc59b466bba53049c0ef46c51987461829cf5a748d0e58677b972156c6524",
-        "reaction: +3 defense against one incoming ranged weapon (projectile) attack; refined +4; mastered may protect a willing ally within 5 m",
-        "ranged_weapon_attack", _eff("defense", flat=3), {"effect": _eff("defense", flat=4)}, ALLY5,
-        blocked={"spell projectiles": "R-M8-04"}),
+        "reaction: +3 defense against one incoming material, deflectable projectile (ranged weapon or propelled material spell); refined +4; mastered may protect a willing ally within 5 m",
+        "material_projectile", _eff("defense", flat=3), {"effect": _eff("defense", flat=4)}, ALLY5),
     "flame.fire_ward": _ward("b08d52593e30d40ddf80a0a1d9ef9338d4e9f5535e2d02188d4b8bb3468addeb", "fire"),
     "frost.frost_ward": _ward("1eb98c6ca2aae92345c929171b9a3f1e6a537ca9f21bed31d60c17001be1fc37", "cold"),
     "stone.stone_ward": _ward("abf0de7388ce3f541d6802fd5ace8a0e3da9bdaccfb035f1521728caca34c3f3", "physical",
@@ -96,10 +95,9 @@ SPELLS.update({
                                  ["available plant matter"], "physical (bludgeoning, piercing, slashing)"),
     "radiance.radiant_ward": _reaction(
         "e7cdd1d51e46d31441fb5abb0e69e19225274c8d6691e6c15eaebbfd77224184",
-        "reaction: absorb max(0,1d4+SPI) of one incoming spell's damage; refined 1d6; mastered may protect a willing creature within 5 m",
-        "spell_damage", _eff("absorb", 1, 4, spi=True, channel="spell"),
-        {"effect": _eff("absorb", 1, 6, spi=True, channel="spell")}, ALLY5,
-        blocked={"nonspell supernatural attacks": "R-M8-04"}),
+        "reaction: absorb max(0,1d4+SPI) of one incoming damaging supernatural attack (a spell or a declared supernatural ability); refined 1d6; mastered may protect a willing creature within 5 m",
+        "supernatural_damage", _eff("absorb", 1, 4, spi=True, channel="event"),
+        {"effect": _eff("absorb", 1, 6, spi=True, channel="event")}, ALLY5),
     "stone.stoneskin": dict(
         digest="f44289d843dc23ce00f6db446cbad1fc15d3b33c78c3285a11856b6c7ec61763", family="S2.absorption-pool", rules=S2,
         covers="touch: pool absorbs max(0,1d6+SPI) physical HP loss after mitigation over 10 min until discharged; refined 1d8; mastered 1 h; recast replaces",
@@ -127,6 +125,7 @@ SPELLS.update({
 
 # Batch S1b · single-target attack damage with typed on-hit riders (VII.3, VII.5, D01, D07, D08).
 S1 = ("VII.3", "VII.5", "D01", "D07", "D08")
+S1G = S1 + ("R-M8-02",)
 SPELLS.update({
     "frost.ice_lance": dict(
         digest="30fd1dbb99634d0bbd990d5818b5ccf6f7a8efac2474ab7b2daa2c2934f7fd6f", family="S1.single-target-damage", rules=S1,
@@ -152,9 +151,9 @@ SPELLS.update({
                              "mastered": {"alternatives": {"pull": {"effect": _dmg(2, 6, "bludgeoning", spi=False),
                                                                     "rider": {"kind": "pull", "meters": 2}}}}})),
     "frost.glacial_spear": dict(
-        digest="ccd1ff8daf4e3933c436e41411d8efe911e86474293bb7467daaefd325cb8724", family="S1.single-target-damage", rules=S1,
-        covers="creature targets: 3d6+SPI cold; refined +1 accuracy; mastered range 60 m",
-        blocked={"penetration 2 against a physical ice component": "R-M8-02", "object targets": "B-NONLIVING"},
+        digest="ccd1ff8daf4e3933c436e41411d8efe911e86474293bb7467daaefd325cb8724", family="S1.single-target-damage", rules=S1G,
+        covers="creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m",
+        blocked={"object targets": "B-NONLIVING"},
         program=dict(resolve="physical", range_m=40, requirements=BASE, effect=_dmg(3, 6, "cold"),
                      stages={"refined": {"accuracy": 1}, "mastered": {"range_m": 60}})),
 })
@@ -251,8 +250,8 @@ SPELLS.update({
 
 
 # Batch S4 · attack-side conditions (VI attacks, D01 advantage/disadvantage, D05 concentration, D07 reactions).
-# "hostile" resolution is read as an INT spell attack against magical resistance (proposed ruling R-M8-05; the
-# authored Rebuke states that reading explicitly). Sight dependence is the attack's declared property.
+# "hostile" resolution is an INT spell attack against magical resistance (player ruling R-M8-05). Sight
+# dependence is the attack's declared property.
 S4 = ("VI", "D01", "D05", "D07", "R-M8-05")
 
 
@@ -263,10 +262,11 @@ def _cond(channel, flat=0, seconds=60):
 SPELLS.update({
     "umbra.dread": dict(
         digest="d9ea3c3e3329b8f9f4c85cb5e7ec3063d3e06aac6398b15cad0ba61d8f07e94c", family="S4.attack-condition", rules=S4,
-        covers="15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m",
-        blocked={"mastered next intimidation-resistance disadvantage": "R-M8-05"},
+        covers="15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m; mastered also the next intimidation-resistance check, expended separately",
+        blocked={},
         program=dict(resolve="magical", range_m=15, requirements=["mental", "target aware and not fear-immune", "authored target and limitations satisfied"],
-                     effect=_cond("dread", seconds=6), stages={"refined": {"range_m": 30}})),
+                     effect=_cond("dread", 1, seconds=6),
+                     stages={"refined": {"range_m": 30}, "mastered": {"effect": _cond("dread", 3, seconds=6)}})),
     "umbra.phantom_pain": dict(
         digest="f1ea90b79cff8f32ed674a00bfaf6bd05dac6d426ee6c144340000e4b9b067f2", family="S4.attack-condition", rules=S4,
         covers="concentration, 15 m, against magical resistance: -2 to the target's attack rolls and physically demanding checks for 1 min; refined 30 m; mastered -3",
@@ -327,6 +327,11 @@ SPELLS.update({
         program=dict(resolve="automatic", range_m=0, requirements=BASE, effect=_eff("transfer", flat=4, spi=True),
                      stages={"refined": {"range_m": 5}, "mastered": {"effect": _eff("transfer", flat=8, spi=True)}})),
 })
+
+
+# R-M8-04: spells whose authored delivery is an explicitly material, deflectable projectile.
+MATERIAL_PROJECTILES = frozenset({"stone.stone_dart",     # "Propel available pebble"
+                                  "verdance.thorn_dart"})  # "Propel existing thorn or seed"
 
 
 def row_digest(authored):
