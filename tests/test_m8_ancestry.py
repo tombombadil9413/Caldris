@@ -101,12 +101,40 @@ class Ancestry(unittest.TestCase):
                 selection = self.selection(key, choices)
                 self.assertIsNone(ancestry.check_contribution(selection, skill=skill, purpose=scope))
 
+    def test_m8c_scope_shape_and_context(self):
+        restricted_skills = {
+            "dwarf": ("Lore",), "elf": ("Investigation",),
+            "human": ("Lore",), "riverborn": ("Swimming",),
+        }
+        resistance = {
+            "resist_ordinary_heat_exposure", "resist_ordinary_cold_exposure",
+            "resist_forced_displacement_on_solid_ground", "resist_external_supernatural_sleep",
+            "resist_grip_loss_from_ordinary_impact", "resist_ordinary_foodborne_illness",
+        }
+        for key, choices, _, purpose, amount in CASES:
+            with self.subTest(purpose=purpose):
+                scope = ancestry.scopes(self.selection(key, choices))[purpose]
+                context = "resistance" if purpose in resistance else "active"
+                skills = restricted_skills.get(key, ("any",)) if context == "active" else ("any",)
+                self.assertEqual(scope, dict(purpose=purpose, skills=skills, contexts=(context,),
+                                             attributes=None, grant="bonus", amount=amount, against=None,
+                                             excludes=(), group=None))
+        choices = {"locomotion": "surefooted", "sense": "scent"}
+        first = self.selection("beastkin", choices)
+        second = self.selection("beastkin", dict(reversed(list(choices.items()))))
+        self.assertEqual(first, second)
+        self.assertEqual(set(ancestry.scopes(first)), {
+            "scent_based_tracking", "footing_on_uneven_natural_ground",
+        })
+
     def test_mixed_selects_one_complete_package(self):
         members = ["ancestry.beastkin", "ancestry.orc", "ancestry.human"]
         settings = {"heritages": members, "package": "ancestry.beastkin",
                     "package_choices": {"sense": "hearing", "locomotion": "climbing"}}
         selection = self.selection("mixed_heritage", settings)
         self.assertEqual(ancestry.player_view(self.db, selection)["heritages"], ["Beastkin", "Orc", "Human"])
+        self.assertEqual(ancestry.scopes(selection), ancestry.scopes(
+            self.selection("beastkin", settings["package_choices"])))
         check = ancestry.check_contribution
         self.assertEqual(check(selection, skill="Investigation", purpose="hearing_based_detection").amount, 2)
         self.assertIsNone(check(selection, skill="Endurance", purpose="resist_ordinary_foodborne_illness"))

@@ -38,6 +38,7 @@ class Check:
     amount: int = 2
     skill: str | None = None
     choice: tuple[str, str] | None = None
+    context: str = "active"
 
 
 @dataclass(frozen=True)
@@ -56,11 +57,11 @@ CHECKS = {
         Check("surefooted-lineage", "footing_on_uneven_natural_ground", choice=("locomotion", "surefooted")),
     ),
     "ancestry.draconic": (
-        Check("warm-lineage", "resist_ordinary_heat_exposure", choice=("thermal", "warm")),
-        Check("cold-lineage", "resist_ordinary_cold_exposure", choice=("thermal", "cold")),
+        Check("warm-lineage", "resist_ordinary_heat_exposure", choice=("thermal", "warm"), context="resistance"),
+        Check("cold-lineage", "resist_ordinary_cold_exposure", choice=("thermal", "cold"), context="resistance"),
     ),
     "ancestry.dwarf": (
-        Check("grounded-stance", "resist_forced_displacement_on_solid_ground"),
+        Check("grounded-stance", "resist_forced_displacement_on_solid_ground", context="resistance"),
         Check("mineral-familiarity", "identify_natural_stone_or_ore_by_examination", skill="Lore"),
     ),
     "ancestry.elf": (
@@ -68,7 +69,7 @@ CHECKS = {
     ),
     "ancestry.fae_blooded": (
         Check("glamour-awareness", "compare_observable_visual_illusion_contradiction"),
-        Check("unfettered-sleep", "resist_external_supernatural_sleep"),
+        Check("unfettered-sleep", "resist_external_supernatural_sleep", context="resistance"),
     ),
     "ancestry.halfling": (
         Check("careful-footing", "balance_on_narrow_stable_surface"),
@@ -77,8 +78,8 @@ CHECKS = {
         Check("adaptable-practice", "consequential_unfamiliar_tools_or_local_methods", amount=1),
     ),
     "ancestry.orc": (
-        Check("steady-under-strain", "resist_grip_loss_from_ordinary_impact"),
-        Check("hardy-constitution", "resist_ordinary_foodborne_illness"),
+        Check("steady-under-strain", "resist_grip_loss_from_ordinary_impact", context="resistance"),
+        Check("hardy-constitution", "resist_ordinary_foodborne_illness", context="resistance"),
     ),
     "ancestry.riverborn": (
         Check("water-adaptation", "swim_in_ordinary_current", skill="Swimming"),
@@ -158,20 +159,25 @@ def player_text(view):
     return "\n".join(lines + view["traits"] + view["limitations"])
 
 
-def check_contribution(selection, *, skill, purpose):
-    """Return the eligible ancestry contribution for the shared resolver, or None.
-
-    The caller owns context verification and stacking. Never infer a scope
-    from free-form stakes, a player-supplied modifier, or the ancestry alone.
-    """
+def scopes(selection):
+    """Project only the normalized package and lineage choices into M8C scopes."""
     choices = dict(selection.choices)
+    result = {}
     for effect in CHECKS[selection.package]:
-        if effect.purpose != purpose:
-            continue
-        expected_skill = choices["skill"] if effect.trait == "adaptable-practice" else effect.skill
-        if expected_skill is not None and skill != expected_skill:
-            return None
         if effect.choice and choices.get(effect.choice[0]) != effect.choice[1]:
-            return None
-        return effect
+            continue
+        skill = choices["skill"] if effect.trait == "adaptable-practice" else effect.skill
+        result[effect.purpose] = dict(
+            purpose=effect.purpose, skills=(skill if skill is not None else "any",),
+            contexts=(effect.context,), attributes=None, grant="bonus", amount=effect.amount,
+            against=None, excludes=(), group=None,
+        )
+    return result
+
+
+def check_contribution(selection, *, skill, purpose):
+    """Isolated fixture helper. The runtime consumes scopes via its shared resolver."""
+    scope = scopes(selection).get(purpose)
+    if scope and (scope["skills"] == ("any",) or skill in scope["skills"]):
+        return next(effect for effect in CHECKS[selection.package] if effect.purpose == purpose)
     return None
