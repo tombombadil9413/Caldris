@@ -1,0 +1,143 @@
+"""M8 readiness ledger: one machine-readable row per authored or derived catalogue record.
+
+Usage: python -B review/m8/ledger.py OUT_DIR   (writes ledger.json and summary.json)
+
+Status vocabulary (no generic success labels):
+  staged   source-validated and imported; no executable mapping yet
+  mapped   an executable mapping exists but no entry-specific test names it
+  tested   mapped and named by an entry-specific test; awaiting independent review
+  ready    tested and covered by a prior independent review (the eight M3-reviewed programs)
+  blocked  a precise blocker or ruling ID prevents mapping
+Partial coverage is explicit: a tested entry can still list blocked facets.
+"""
+import ast
+import hashlib
+import json
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from engine import catalogue_map, kernel, portable  # noqa: E402
+from engine.catalogue_pins import REVIEWED  # noqa: E402
+
+CHECKPOINT = ROOT / "checkpoint/Caldris-6.0-master-M7.2-staging.zip"
+CHECKPOINT_SHA = "bcbf31f5dd083c1a869d9b29cc370b8f0412d998fe856646c4461443e2b78e45"
+SOURCES = {
+    "spell": "dm/Caldris-v0.2.zip",
+    "perk": "review/Caldris-Perks-v0.1.zip",
+    "equipment-materials": "review/Caldris-Equipment-Materials-v0.1.zip",
+    "enchantment": "review/Caldris-Enchantments-v0.1.zip",
+    "final-additions": "review/Caldris-Final-Catalogue-Additions-v0.1.zip",
+}
+GEAR = {"weapon", "armor", "shield", "focus", "equipment", "material"}
+
+
+def family(kind, ident):
+    if kind == "recipe":
+        prefix = ident.split(".")[0]
+        return {"recipe": ("recipe", "authored", "final-additions"),
+                "binding": ("binding-technique", "derived", "enchantment"),
+                "alchemy": ("alchemical-formula", "derived", "final-additions")}[prefix]
+    if kind in GEAR:
+        return ("equipment-materials", "authored", "equipment-materials")
+    if kind in ("consumable", "creature", "ancestry"):
+        return (kind, "authored", "final-additions")
+    return (kind, "authored", {"spell": "spell", "perk": "perk", "enchantment": "enchantment"}[kind])
+
+
+def spell_group(a):
+    """Deterministic triage of an unmapped spell into an M8B work group. Triage, not a blocker."""
+    target, res = a["target"].lower(), a["resolution"]
+    if a["tier"] == 0:
+        return "S-MINOR"
+    if res == "opposed_magic":
+        return "S-ANTIMAGIC"
+    if any(w in target for w in ("radius", "point", "line", "area", "cone", "up to two")):
+        return "S-AREA"
+    if res in ("hostile", "hostile_area", "illusion"):
+        return "S-CONDITION" if res != "illusion" else "S-ILLUSION"
+    if "ritual" in a["casting_time"]:
+        return "S-RITUAL"
+    if res == "spell_attack_physical":
+        return "S1-RIDER"
+    if any(w in target for w in ("object", "container", "item", "text", "doorway", "site", "anchor", "fire", "plane")):
+        return "S-NONLIVING"
+    return "S-PERSIST" if a["duration"] not in ("instantaneous", "instant") else "S-UTILITY"
+
+
+def tests_naming(ids):
+    """Map entry IDs to the test functions whose source mentions them literally."""
+    found = {i: [] for i in ids}
+    for path in sorted((ROOT / "tests").glob("test_*.py")):
+        tree = ast.parse(path.read_text())
+        for cls in [n for n in tree.body if isinstance(n, ast.ClassDef)]:
+            for fn in [n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]:
+                text = ast.get_source_segment(path.read_text(), fn)
+                for i in ids:
+                    if f'"{i}"' in text or f"'{i}'" in text:
+                        found[i].append(f"{path.name}::{cls.name}.{fn.name}")
+    return found
+
+
+def main(out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=False)
+    sources = {k: dict(path=v, sha256=hashlib.sha256((ROOT / v).read_bytes()).hexdigest(),
+                       bytes=(ROOT / v).stat().st_size) for k, v in SOURCES.items()}
+    with tempfile.TemporaryDirectory() as tmp:
+        restored = portable.verified_restore(CHECKPOINT, Path(tmp) / "s", CHECKPOINT_SHA)
+        db = sqlite3.connect(Path(tmp) / "s/state.sqlite")
+        rows = db.execute("SELECT id,version,kind,body FROM content ORDER BY kind,id,version").fetchall()
+        heads = dict(db.execute("SELECT id,version FROM head").fetchall())
+        db.close()
+    spell_ids = [r[0] for r in rows if r[2] == "spell"]
+    tests = tests_naming(set(spell_ids))
+    ledger = []
+    for ident, version, kind, body in rows:
+        doc = json.loads(body)
+        fam, origin, src = family(kind, ident)
+        entry = dict(family=fam, origin=origin, kind=kind, id=ident, version=version, head=heads[ident] == version,
+                     source=sources[src]["path"], source_sha256=sources[src]["sha256"],
+                     row_sha256=hashlib.sha256(kernel.encode(doc).encode()).hexdigest(),
+                     dependencies=[f"{d['id']}@{d['version']}" for d in doc.get("dependencies", [])])
+        if kind == "spell":
+            a = doc["data"]["authored"]
+            entry.update(authored_sha256=catalogue_map.row_digest(a), tier=a["tier"], currents=a["currents"])
+            m = catalogue_map.SPELLS.get(ident)
+            if ident in REVIEWED:
+                entry.update(status="ready", mapping="content program (M3 review)", family_handler="M3.living-target",
+                             rules=["VII.3", "VII.5", "D01", "D08"], tests=tests[ident] or ["test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"],
+                             blocked={"object targets": "B-NONLIVING"} if "object" in a["target"] else {})
+            elif m:
+                entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
+                             family_handler=m["family"], rules=list(m["rules"]), covers=m["covers"],
+                             blocked=m["blocked"], tests=tests[ident])
+            else:
+                entry.update(status="staged", work_group=spell_group(a), tests=[])
+        else:
+            entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
+        ledger.append(entry)
+    authored = [e for e in ledger if e["origin"] == "authored"]
+    summary = dict(
+        checkpoint=dict(file=CHECKPOINT.name, sha256=restored["sha256"], runtime=restored["runtime"]),
+        commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+        map_version=catalogue_map.MAP_VERSION, sources=sources,
+        records=len(ledger), identities=len({(e["id"]) for e in ledger}),
+        authored_records=len(authored), authored_identities=len({e["id"] for e in authored}),
+        derived_records=len(ledger) - len(authored),
+        by_family={f: dict(Counter(e["status"] for e in ledger if e["family"] == f))
+                   for f in sorted({e["family"] for e in ledger})},
+        spell_work_groups=dict(Counter(e.get("work_group") for e in ledger if e["kind"] == "spell" and e["status"] == "staged")),
+        blocked_facets=dict(Counter(v for e in ledger for v in e.get("blocked", {}).values())))
+    (out / "ledger.json").write_text(json.dumps(ledger, indent=1) + "\n")
+    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    return summary
+
+
+if __name__ == "__main__":
+    print(json.dumps(main(sys.argv[1]), indent=1))

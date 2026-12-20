@@ -282,7 +282,8 @@ class M3(unittest.TestCase):
 
     def test_unsupported_entry_archived_but_never_silently_cast(self):
         self.make(spells=[])
-        row=self.db.execute("select id,version from content where kind='spell' and json_extract(body,'$.data.authored') is not null and json_extract(body,'$.data.program') is null limit 1").fetchone()
+        from engine.catalogue_map import SPELLS
+        row=next(r for r in self.db.execute("select id,version from content where kind='spell' and json_extract(body,'$.data.authored') is not null and json_extract(body,'$.data.program') is null order by id") if r[0] not in SPELLS)
         ref2=dict(row)
         actor=self.actor();actor["spells"].append(ref2);e.save(self.db,"pc",actor)
         with self.assertRaisesRegex(ValueError,"mapping"):

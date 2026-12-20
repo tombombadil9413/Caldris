@@ -200,15 +200,16 @@ def timed_activity(db,ident,actor,seconds,safe):
 
 def spell_plan(db,a,caster,ref,entry):
     require(ref in caster["spells"] and caster["aptitude"]=="Kindled","requires known Kindled spell")
-    require("program" in entry,"authored spell awaits executable mapping")
+    from .catalogue_map import spell_program
+    p=spell_program(ref,entry)
+    require(p,"authored spell awaits executable mapping")
     stats=c.derived(db,caster)["effective"]
     require(stats["INT"]>=entry["int_gate"],"INT gate unmet")
-    p=entry["program"]
-    require(set(a["requirements"])==set(p["requirements"]),"unconfirmed casting conditions")
     stage=c.mastery_stage(caster,ref)
-    mode=dict(p,accuracy=0)
+    mode=dict(p,accuracy=0,penetration=p.get("penetration",0))
     for key in ("refined","mastered")[:("Learned","Refined","Mastered").index(stage)]:
         mode.update(p.get("stages",{}).get(key,{}))
+    require(set(a["requirements"])==set(mode["requirements"]),"unconfirmed casting conditions")
     require(integer(a["distance_m"])<=mode["range_m"],"target out of range")
     affinity=set(entry["currents"])<=set(caster["affinities"])
     prof=min(rank(caster,current) for current in entry["currents"])
@@ -345,7 +346,9 @@ def cast(db,a,rolls):
         result["backlash"] = harm(db, ident, caster, rolls.dice("Failed control", 1, 4), rolls)
     if succeeds and other.get("life")!="dead":
         raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+(plan["stat"]["SPI"] if e["spi"] else 0))) if e["count"] else max(0,e["flat"]+(plan["stat"]["SPI"] if e["spi"] else 0))
-        if e["op"]=="damage": result["damage"]=damage(db,target,other,raw,e["channel"],a["harm"],rolls)
+        if e["op"]=="damage":
+            terms=dict(a["harm"],penetration=a["harm"]["penetration"]+plan["penetration"])  # Spell penetration adds once.
+            result["damage"]=damage(db,target,other,raw,e["channel"],terms,rolls)
         elif e["op"]=="release": adj.remove_condition(db,condition);result["released"]=True
         elif e["op"] in ("heal","mend"):
             old=other["resources"]["hp"]

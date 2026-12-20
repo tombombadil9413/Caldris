@@ -79,7 +79,8 @@ def readiness(db,launch):
             for r in data[key]:
                 require((r["id"],r["version"]) in catalogue,"unpinned starting choice")
                 content=kernel.lookup(db,r["id"],r["version"])["data"]
-                require("m6_source" not in content and (key!="spells" or "program" in content),"unmapped starting choice")
+                from .catalogue_map import spell_program
+                require("m6_source" not in content and (key!="spells" or spell_program(r,content)),"unmapped starting choice")
     world.reviewed(launch,"launch")
     return dict(ready=True,campaign_active=False,edition=revision)
 

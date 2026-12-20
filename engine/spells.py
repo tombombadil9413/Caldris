@@ -29,7 +29,8 @@ def validate_effect(e):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration"))
+    integer(p.get("penetration",0),0,20)
     require(p["resolve"] in CHANNELS,"unsupported spell defense")
     integer(p["range_m"])
     require(isinstance(p["requirements"],list) and len(set(p["requirements"]))==len(p["requirements"]),"invalid requirements")
@@ -43,9 +44,12 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect"))
-        for k in ("range_m","accuracy"):
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration"))
+        for k in ("range_m","accuracy","penetration"):
             if k in delta: integer(delta[k])
+        if "requirements" in delta:
+            require(isinstance(delta["requirements"],list) and len(set(delta["requirements"]))==len(delta["requirements"]),"invalid requirements")
+            for name in delta["requirements"]: label(name)
         if "effect" in delta: effects.append(delta["effect"])
     for intensity,entry in p.get("overcast",{}).items():
         require(intensity in ("enhanced","greater","extreme"),"unknown Overcast intensity")
