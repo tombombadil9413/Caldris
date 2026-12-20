@@ -1,0 +1,36 @@
+{
+  "version": "PG-0.1",
+  "engine_build": "6.0-master-M4.1",
+  "built_at_utc": "2026-12-20T00:14:27Z",
+  "start_save": {
+    "file": "ProvingGrounds-PG-0.1-start.zip",
+    "sha256": "872e3b8831c081bddfd650665ab940966e0cfa62869662659685c6bcea7af4c8",
+    "revision": 4
+  },
+  "engine_baseline": {
+    "commit": "5daa561",
+    "modified_files": [],
+    "checked": "git"
+  },
+  "manifest_files_verified": 36,
+  "self_test": {
+    "steps": [
+      [
+        "start",
+        4
+      ],
+      [
+        "save",
+        12
+      ]
+    ],
+    "calls_logged_after_rollover": 13,
+    "rollover_state_identical": true,
+    "second_save_verified": true
+  },
+  "bundle": {
+    "file": "ProvingGrounds-PG-0.1-bundle.zip",
+    "sha256": "e42e316b4d41fcb7f2a90162703ba1609fc7249f3cc1d5f3db1c4b6292dc2eb7",
+    "bytes": 358524
+  }
+}

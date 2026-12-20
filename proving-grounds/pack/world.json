@@ -1,0 +1,95 @@
+{
+  "_authorship": "ENGINEERING SEED. Names, facts and structure are provisional placeholders so the engine has something to run. ChatGPT holds creative authority: replace any text here through a pull request. Mechanics-bearing fields are marked in docs/AUTHORING.md. No material from any confidential campaign is included.",
+  "calendar": {
+    "id": "pg.calendar",
+    "name": "Reckoning of the Reach",
+    "origin": "Year 1 is the year the Marrow Ford ferry charter was sealed",
+    "months": ["Thawmonth", "Greenmonth", "Highsun", "Reapmonth", "Duskmonth", "Frostmonth"],
+    "start_day_label": "Day 1 of Greenmonth, dawn"
+  },
+  "world": {
+    "id": "pg.world",
+    "name": "The Marrow Reach (proving ground)",
+    "history": ["A river charter divided the Reach among ferrymen, smiths and lamp-keepers; none of the three fully trusts the others."],
+    "cultures": ["Reachfolk: river-trading, practical, suspicious of debts they did not write."],
+    "editorial_stage": "engineering seed awaiting ChatGPT authorship"
+  },
+  "places": [
+    {"id": "pg.place.marrow_ford", "name": "Marrow Ford", "x_km": 0, "y_km": 0, "terrain": "river crossing village",
+     "public": "A shallow stone ford with a ferry rope beside it. Four roads meet in a muddy square lined with an inn, a chandler and a notice post."},
+    {"id": "pg.place.lantern_quay", "name": "Lantern Quay", "x_km": 4, "y_km": 2, "terrain": "river port",
+     "public": "Timber wharves on the broad river, warehouses behind them, lamps on tall poles. Ferrymen's Compact tallies hang on every door."},
+    {"id": "pg.place.cinder_row", "name": "Cinder Row", "x_km": -5, "y_km": 2, "terrain": "smithing hamlet",
+     "public": "A single street of forges and slag heaps below a quarry cut. The air tastes of coal and cold iron."},
+    {"id": "pg.place.greywater_tarn", "name": "Greywater Tarn", "x_km": -4, "y_km": -5, "terrain": "upland lake and ruin",
+     "public": "A still grey lake under bare hills. A roofless chapel stands on the northern shore beside a lone chimney of smoke."},
+    {"id": "pg.place.saint_verrins_rest", "name": "Saint Verrin's Rest", "x_km": 2, "y_km": -3, "terrain": "hospice and shrine",
+     "public": "A low whitewashed hospice around a courtyard. A great iron lamp hangs over the gate and a line of patients waits below it."},
+    {"id": "pg.place.drowned_cellars", "name": "The Drowned Cellars", "x_km": 4.3, "y_km": 2.3, "terrain": "flooded undercroft",
+     "public": "Stairs behind a Quay warehouse descend to vaulted cellars half under black water. Old tallies are scratched into the arches."}
+  ],
+  "routes": [
+    {"id": "pg.route.ford_quay", "a": "pg.place.marrow_ford", "b": "pg.place.lantern_quay", "distance_m": 4500, "terrain": "cart road", "modes": ["walk", "cart"]},
+    {"id": "pg.route.ford_row", "a": "pg.place.marrow_ford", "b": "pg.place.cinder_row", "distance_m": 5400, "terrain": "cart road", "modes": ["walk", "cart"]},
+    {"id": "pg.route.ford_rest", "a": "pg.place.marrow_ford", "b": "pg.place.saint_verrins_rest", "distance_m": 3600, "terrain": "footpath", "modes": ["walk"]},
+    {"id": "pg.route.row_tarn", "a": "pg.place.cinder_row", "b": "pg.place.greywater_tarn", "distance_m": 7000, "terrain": "hill track", "modes": ["walk"]},
+    {"id": "pg.route.rest_tarn", "a": "pg.place.saint_verrins_rest", "b": "pg.place.greywater_tarn", "distance_m": 6300, "terrain": "hill track", "modes": ["walk"]},
+    {"id": "pg.route.quay_cellars", "a": "pg.place.lantern_quay", "b": "pg.place.drowned_cellars", "distance_m": 500, "terrain": "stairs and wharf", "modes": ["walk"]}
+  ],
+  "factions": [
+    {"id": "pg.faction.ferrymen_compact", "name": "Ferrymen's Compact", "seat": "pg.place.lantern_quay",
+     "objectives": ["Keep every crossing and cargo under Compact tally", "Collect the toll, settle every dispute in the Compact's favour quietly"],
+     "members": ["pg.npc.odrun_pell", "pg.npc.tamsin_reedwright", "pg.npc.corvane_hale"]},
+    {"id": "pg.faction.cinderguild", "name": "The Cinderguild", "seat": "pg.place.cinder_row",
+     "objectives": ["Protect the Guild's iron price and its apprentices' contracts", "Break the Compact's habit of holding Guild cargo at the Quay"],
+     "members": ["pg.npc.brannoch_ashe", "pg.npc.dessa_quill"]},
+    {"id": "pg.faction.lamp_order", "name": "Order of the Lamp", "seat": "pg.place.saint_verrins_rest",
+     "objectives": ["Keep the gate lamp burning through the winter sickness", "Heal anyone who comes, ask no questions, record every debt of mercy"],
+     "members": ["pg.npc.maren_vask"]}
+  ],
+  "narratives": [
+    {"id": "pg.quest.silt_barge", "name": "The Silt-Marked Barge", "tier": 2,
+     "truth": "Ivo Calder swapped a Cinderguild iron shipment for ballast stone inside the Drowned Cellars at Corvane Hale's order. Hale is covering a private Compact shortfall and intends to sell the iron downriver.",
+     "motives": ["Hale needs coin before the Compact audit", "Ivo wants Hale's protection from his own creditors", "Brannoch Ashe needs the iron or the Guild defaults on a contract"],
+     "clues": ["The barge rode too high on its arrival tally", "Cellar stonework shows fresh drag marks and iron scale", "Tamsin saw Hale's men carrying lamp-covered crates after dusk", "Ivo has more cash than a fence should"],
+     "alternatives": ["Expose Hale to the Compact audit", "Take the iron back quietly and leave Hale a face-saving exit", "Sell out the Guild to the Compact", "Let it stand and collect favours from both sides"],
+     "developments": ["Hour 60: Ivo moves the crates out of the Cellars", "Hour 96: Compact audit begins at the Quay", "Hour 150: the iron is gone downriver"],
+     "consequences": ["Brannoch's contract defaults if iron is not recovered", "Hale becomes an enemy if exposed publicly"],
+     "reviews": ["pending ChatGPT editorial review"]},
+    {"id": "pg.quest.dark_lamp", "name": "The Lamp That Will Not Light", "tier": 2,
+     "truth": "The great gate lamp is kept lit by a Radiance rite that Pasha Windrow, a former lamp-keeper, maintained from the Tarn chapel. He withdrew after a quarrel with the Order and stopped the rite. Nobody at the Rest knows the lamp ever depended on him.",
+     "motives": ["Pasha wants an apology and a hearing", "Maren Vask wants the lamp lit without admitting the Order's fault", "The winter sickness is worsening"],
+     "clues": ["The lamp's oil is fine and the wick is new", "Old lamp-keeper rolls name Pasha Windrow", "A thin lamp-coloured light still burns in the Tarn chapel at night", "Maren avoids speaking of the lamp's history"],
+     "alternatives": ["Persuade Pasha to resume the rite", "Learn the rite yourself from Pasha", "Break the Order's pride by exposing the quarrel", "Fight through the chapel stalkers and relight the lamp with your own Radiance"],
+     "developments": ["Hour 48: the gate lamp visibly dims", "Hour 120: the lamp goes out", "Hour 144: Maren must decide whether to turn patients away"],
+     "consequences": ["Lamp out means patients die and the Order loses standing", "Pasha restored means the Order owes him a public seat"],
+     "reviews": ["pending ChatGPT editorial review"]},
+    {"id": "pg.quest.quill_debt", "name": "Dessa's Debt", "tier": 1,
+     "truth": "Dessa Quill borrowed 600 copper from Ivo Calder to buy an apprentice's tools and cover her father's burial. Ivo sold the debt to the Compact. Brannoch will dismiss her from the Guild if she defaults. She is hiding in the Rest's hospice.",
+     "motives": ["Dessa wants to keep her indenture", "Brannoch wants discipline without losing a good apprentice", "Ivo wants the principal back with interest"],
+     "clues": ["Dessa's forge station sits unused and swept", "A hospice patient matches her description", "Ivo's tally book lists her under Compact accounts", "Brannoch speaks of her in the past tense"],
+     "alternatives": ["Pay the 600 copper", "Persuade Brannoch to forgive the debt as a Guild loss", "Persuade Ivo to forgive it for a favour", "Help Dessa leave the Reach"],
+     "developments": ["Hour 72: Brannoch's ultimatum (player decision)", "Hour 120: the Compact collects the debt through Hale"],
+     "consequences": ["Dessa dismissed means she leaves the Reach", "Debt paid by the player earns her loyalty and Brannoch's respect"],
+     "reviews": ["pending ChatGPT editorial review"]}
+  ],
+  "events": [
+    {"id": "pg.event.ferry_horn", "at_hours": 10, "public": true, "decision": false, "notice": "The Marrow Ford ferry horn sounds twice. Word spreads that the Compact has doubled the evening toll."},
+    {"id": "pg.event.lamp_dims", "at_hours": 48, "public": true, "decision": false, "notice": "At Saint Verrin's Rest the gate lamp has dimmed to a dull orange. The patients are noticing."},
+    {"id": "pg.event.ivo_moves_cargo", "at_hours": 60, "public": false, "decision": false, "notice": "DM: Ivo Calder moves the swapped crates out of the Drowned Cellars toward a downriver barge."},
+    {"id": "pg.event.brannoch_ultimatum", "at_hours": 72, "public": true, "decision": true, "notice": "A Cinderguild runner finds you: Brannoch Ashe will dismiss Dessa Quill at dusk unless someone answers for her debt. Will you answer for her (yes), refuse (no), or ask for more time (delay)?"},
+    {"id": "pg.event.compact_audit", "at_hours": 96, "public": true, "decision": false, "notice": "Compact clerks arrive at Lantern Quay with ledgers. Every cargo tally is to be audited."},
+    {"id": "pg.event.lamp_out", "at_hours": 120, "public": true, "decision": false, "notice": "The gate lamp at Saint Verrin's Rest goes out. A hush falls over the courtyard."},
+    {"id": "pg.event.debt_collected", "at_hours": 120, "public": false, "decision": false, "notice": "DM: if Dessa's debt is unsettled, Corvane Hale's men collect it from the hospice."},
+    {"id": "pg.event.iron_gone", "at_hours": 150, "public": false, "decision": false, "notice": "DM: the swapped iron is sold downriver; recovery is no longer possible."}
+  ],
+  "observations": [
+    {"id": "pg.obs.ford.1", "scope": "pg.place.marrow_ford", "public": true, "certainty": "firsthand", "source": "scene", "body": "A notice post lists the Compact's tolls. Someone has scratched 'who writes the tally?' beneath it."},
+    {"id": "pg.obs.ford.2", "scope": "pg.place.marrow_ford", "public": true, "certainty": "firsthand", "source": "scene", "body": "Tamsin Reedwright is mending a ferry line by the rope post and watching the road to the Quay."},
+    {"id": "pg.obs.quay.1", "scope": "pg.place.lantern_quay", "public": true, "certainty": "firsthand", "source": "scene", "body": "A barge from Cinder Row sits at the third wharf, noticeably high in the water. Compact tallymen guard its hatches."},
+    {"id": "pg.obs.row.1", "scope": "pg.place.cinder_row", "public": true, "certainty": "firsthand", "source": "scene", "body": "One forge station stands cold and swept. The apprentices avoid looking at it."},
+    {"id": "pg.obs.tarn.1", "scope": "pg.place.greywater_tarn", "public": true, "certainty": "firsthand", "source": "scene", "body": "Dark shapes move along the lakeshore at the edge of sight. A thin warm light shows in the chapel roofline."},
+    {"id": "pg.obs.rest.1", "scope": "pg.place.saint_verrins_rest", "public": true, "certainty": "firsthand", "source": "scene", "body": "The gate lamp burns low. Sister Maren Vask moves along the line of waiting patients with a bowl of water."},
+    {"id": "pg.obs.cellars.1", "scope": "pg.place.drowned_cellars", "public": true, "certainty": "firsthand", "source": "scene", "body": "Fresh drag marks cross the dry stone near the third arch. Black water laps at a half-sunk stair."}
+  ]
+}

@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 *.sqlite
 *.sqlite-*
+
+# Proving Grounds runtime state
+proving-grounds/play/
+proving-grounds/saves/
+__pycache__/

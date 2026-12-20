@@ -1,0 +1,866 @@
+{
+  "_authorship": "ENGINEERING SEED. Personalities are minimal placeholders; ChatGPT holds creative authority over voice, motive and history. Stats, skills, spells and gear are mechanics-bearing and must satisfy the creation budgets (see docs/AUTHORING.md). `profile` may omit fields; the builder fills 'Unspecified'.",
+  "ancestries": [
+    {
+      "id": "pg.ancestry.reachborn",
+      "name": "Reachborn",
+      "traits": [
+        "Baseline people of the Marrow Reach; no mechanical modifiers"
+      ],
+      "limits": "Placeholder baseline ancestry for the proving ground."
+    },
+    {
+      "id": "pg.ancestry.tarn_beast",
+      "name": "Tarn creature",
+      "traits": [
+        "Wild predator of the upland shore; no mechanical modifiers"
+      ],
+      "limits": "Placeholder for hostile creatures."
+    }
+  ],
+  "perks": [
+    {
+      "id": "pg.perk.hardy",
+      "name": "Hardy (test perk)",
+      "tree": "VIT",
+      "natural_minima": {
+        "VIT": 1
+      },
+      "point_cost": 1,
+      "bonuses": {
+        "hp": 4
+      },
+      "trigger": "Always on. Proving-grounds test fixture, not a campaign perk."
+    },
+    {
+      "id": "pg.perk.attuned",
+      "name": "Attuned (test perk)",
+      "tree": "SPI",
+      "natural_minima": {
+        "SPI": 1
+      },
+      "point_cost": 1,
+      "bonuses": {
+        "mp": 4
+      },
+      "trigger": "Always on. Proving-grounds test fixture, not a campaign perk."
+    },
+    {
+      "id": "pg.perk.light_foot",
+      "name": "Light Foot (test perk)",
+      "tree": "AGI",
+      "natural_minima": {
+        "AGI": 1
+      },
+      "point_cost": 2,
+      "bonuses": {
+        "defense": 1
+      },
+      "trigger": "Always on. Proving-grounds test fixture, not a campaign perk."
+    }
+  ],
+  "test_spells": [
+    {
+      "id": "pg.spell.test_ward",
+      "name": "Test Ward (fixture)",
+      "currents": [
+        "Arcane"
+      ],
+      "tier": 1,
+      "mp": 2,
+      "program": {
+        "resolve": "automatic",
+        "range_m": 10,
+        "requirements": [],
+        "effect": {
+          "op": "defense",
+          "count": 0,
+          "sides": 6,
+          "flat": 3,
+          "spi": false,
+          "seconds": 60,
+          "channel": "physical"
+        }
+      },
+      "note": "Synthetic concentration fixture used to exercise the maintained-effect rules. Not part of the v0.2 catalogue."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "pg.npc.odrun_pell",
+      "name": "Odrun Pell",
+      "home": "pg.place.lantern_quay",
+      "faction": "pg.faction.ferrymen_compact",
+      "role": "toll-master and chandler",
+      "voice": "Dry, exact, counts while he talks.",
+      "motives": [
+        "Keep the Quay quiet before the audit",
+        "Never be seen to bend the tally"
+      ],
+      "boundaries": [
+        "Will not discuss Hale's private business",
+        "Does not extend credit to strangers"
+      ],
+      "profile": {
+        "age": 52,
+        "gender": "male",
+        "appearance": "Heavy shoulders, ink-stained fingers, spectacles on a cord",
+        "occupation": "Compact toll-master",
+        "background": "Thirty years on the Quay ledger",
+        "ambitions": "Retire with his tally unblemished"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 0,
+          "AGI": 0,
+          "VIT": 0,
+          "INT": 1,
+          "SPI": 0,
+          "CHA": 2
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Commerce": 3,
+          "Persuasion": 2,
+          "Leadership": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "material.salt",
+            "count": 30
+          },
+          {
+            "entry": "material.tallow",
+            "count": 25
+          },
+          {
+            "entry": "material.hemp",
+            "count": 20
+          },
+          {
+            "entry": "material.leather",
+            "count": 6
+          },
+          {
+            "entry": "material.linen",
+            "count": 10
+          },
+          {
+            "entry": "material.pitch",
+            "count": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.tamsin_reedwright",
+      "name": "Tamsin Reedwright",
+      "home": "pg.place.marrow_ford",
+      "faction": "pg.faction.ferrymen_compact",
+      "role": "ferry pilot and gossip",
+      "voice": "Quick, wry, speaks in river idioms.",
+      "motives": [
+        "Keep her ferry licence",
+        "Quietly dislikes what she saw at the Quay"
+      ],
+      "boundaries": [
+        "Will not testify against the Compact in the open"
+      ],
+      "profile": {
+        "age": 24,
+        "gender": "female",
+        "appearance": "Wiry, sunburnt, braid tied with rope yarn",
+        "occupation": "Ferry pilot",
+        "background": "Born on the water",
+        "ambitions": "Own a boat outright"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 1,
+          "AGI": 2,
+          "VIT": 0,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Swimming": 2,
+          "Athletics": 1,
+          "Survival": 1,
+          "Persuasion": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.knife",
+            "count": 1
+          },
+          {
+            "entry": "item.hemp_rope_30_m",
+            "count": 1
+          },
+          {
+            "entry": "armor.clothing",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.corvane_hale",
+      "name": "Warden Corvane Hale",
+      "home": "pg.place.lantern_quay",
+      "faction": "pg.faction.ferrymen_compact",
+      "role": "Compact enforcer",
+      "voice": "Courteous, flat, never raises his voice.",
+      "motives": [
+        "Cover a private Compact shortfall",
+        "Be the one who fixes the Quay's problems"
+      ],
+      "boundaries": [
+        "Will not be bribed in front of witnesses",
+        "Never fights unless cornered or ordered"
+      ],
+      "profile": {
+        "age": 41,
+        "gender": "male",
+        "appearance": "Tall, grey at the temples, mail shirt under a Compact tabard",
+        "occupation": "Compact warden",
+        "background": "Former river-guard captain",
+        "ambitions": "Clear his private debt before the audit"
+      },
+      "sheet": {
+        "level": 3,
+        "stats": {
+          "STR": 2,
+          "AGI": 1,
+          "VIT": 1,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Bladed Weapons": 3,
+          "Armor Handling": 2,
+          "Intimidation": 1,
+          "Leadership": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.longsword",
+            "count": 1
+          },
+          {
+            "entry": "armor.mail_shirt",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.brannoch_ashe",
+      "name": "Brannoch Ashe",
+      "home": "pg.place.cinder_row",
+      "faction": "pg.faction.cinderguild",
+      "role": "forge foreman",
+      "voice": "Blunt, slow, fond of proverbs about iron.",
+      "motives": [
+        "Recover the Guild's iron",
+        "Protect his apprentices without looking soft"
+      ],
+      "boundaries": [
+        "Will not break a Guild contract",
+        "Will not forgive a lie"
+      ],
+      "profile": {
+        "age": 58,
+        "gender": "male",
+        "appearance": "Broad, scarred forearms, one cloudy eye",
+        "occupation": "Cinderguild foreman",
+        "background": "Forty years at the anvil",
+        "ambitions": "Hand the forge to a worthy apprentice"
+      },
+      "sheet": {
+        "level": 3,
+        "stats": {
+          "STR": 2,
+          "AGI": 0,
+          "VIT": 2,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Smithing": 3,
+          "Blunt Weapons": 1,
+          "Leadership": 1,
+          "Commerce": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.warhammer",
+            "count": 1
+          },
+          {
+            "entry": "armor.leather",
+            "count": 1
+          },
+          {
+            "entry": "material.iron",
+            "count": 30
+          },
+          {
+            "entry": "material.steel",
+            "count": 8
+          },
+          {
+            "entry": "material.charcoal",
+            "count": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.dessa_quill",
+      "name": "Dessa Quill",
+      "home": "pg.place.saint_verrins_rest",
+      "faction": "pg.faction.cinderguild",
+      "role": "apprentice in hiding",
+      "voice": "Guarded, proud, apologises too much.",
+      "motives": [
+        "Keep her indenture",
+        "Hide from the debt"
+      ],
+      "boundaries": [
+        "Will not beg",
+        "Will not name Ivo unless protected"
+      ],
+      "profile": {
+        "age": 19,
+        "gender": "female",
+        "appearance": "Small, burn scars on both hands, hair cropped for the forge",
+        "occupation": "Cinderguild apprentice",
+        "background": "Smith's daughter, orphaned this spring",
+        "ambitions": "Become a journeyman"
+      },
+      "sheet": {
+        "level": 1,
+        "stats": {
+          "STR": 1,
+          "AGI": 1,
+          "VIT": 0,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Smithing": 2,
+          "Blunt Weapons": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.club",
+            "count": 1
+          },
+          {
+            "entry": "armor.clothing",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.maren_vask",
+      "name": "Sister Maren Vask",
+      "home": "pg.place.saint_verrins_rest",
+      "faction": "pg.faction.lamp_order",
+      "role": "hospice healer",
+      "voice": "Gentle, tired, deflects with practical questions.",
+      "motives": [
+        "Keep the lamp lit without admitting the Order's quarrel",
+        "Save as many patients as she can"
+      ],
+      "boundaries": [
+        "Will not turn away a patient",
+        "Will not say Pasha Windrow's name aloud"
+      ],
+      "profile": {
+        "age": 37,
+        "gender": "female",
+        "appearance": "Plain grey habit, lamp-soot on her cuffs",
+        "occupation": "Order of the Lamp healer",
+        "background": "Twelve winters at the Rest",
+        "ambitions": "See the winter through"
+      },
+      "sheet": {
+        "level": 3,
+        "stats": {
+          "STR": 0,
+          "AGI": 0,
+          "VIT": 1,
+          "INT": 1,
+          "SPI": 2,
+          "CHA": 0
+        },
+        "aptitude": "Kindled",
+        "affinities": [
+          "Radiance"
+        ],
+        "skill_ranks": {
+          "Medicine": 3,
+          "Radiance": 1,
+          "Persuasion": 1
+        },
+        "spells": [
+          "radiance.mend",
+          "radiance.sun_dart"
+        ],
+        "gear": [
+          {
+            "entry": "weapon.quarterstaff",
+            "count": 1
+          },
+          {
+            "entry": "armor.clothing",
+            "count": 1
+          },
+          {
+            "entry": "material.yarrow",
+            "count": 20
+          },
+          {
+            "entry": "material.comfrey",
+            "count": 20
+          },
+          {
+            "entry": "material.willow_bark",
+            "count": 20
+          },
+          {
+            "entry": "material.sage",
+            "count": 15
+          },
+          {
+            "entry": "material.mint",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.pasha_windrow",
+      "name": "Old Pasha Windrow",
+      "home": "pg.place.greywater_tarn",
+      "faction": null,
+      "role": "hermit and former lamp-keeper",
+      "voice": "Rambling, sharp when slighted, calls everyone 'child'.",
+      "motives": [
+        "Be asked, not ordered, to return",
+        "Keep the chapel's last light alive"
+      ],
+      "boundaries": [
+        "Will not teach the rite to anyone he has not tested",
+        "Will not return to the Rest without a public apology"
+      ],
+      "profile": {
+        "age": 71,
+        "gender": "male",
+        "appearance": "Gaunt, white beard braided with wire, lamp-glass spectacles",
+        "occupation": "Hermit",
+        "background": "Lamp-keeper at the Rest for thirty winters",
+        "ambitions": "To be remembered as more than a wick-trimmer"
+      },
+      "sheet": {
+        "level": 3,
+        "stats": {
+          "STR": 0,
+          "AGI": 0,
+          "VIT": 0,
+          "INT": 1,
+          "SPI": 2,
+          "CHA": 1
+        },
+        "aptitude": "Kindled",
+        "affinities": [
+          "Radiance",
+          "Flame"
+        ],
+        "skill_ranks": {
+          "Radiance": 2,
+          "Flame": 1,
+          "Lore": 2,
+          "Concentration": 1
+        },
+        "spells": [
+          "radiance.mend",
+          "flame.firebolt"
+        ],
+        "gear": [
+          {
+            "entry": "weapon.quarterstaff",
+            "count": 1
+          },
+          {
+            "entry": "armor.clothing",
+            "count": 1
+          },
+          {
+            "entry": "material.glowmoss",
+            "count": 6
+          },
+          {
+            "entry": "material.veilcap",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.npc.ivo_calder",
+      "name": "Ivo Calder",
+      "home": "pg.place.lantern_quay",
+      "faction": null,
+      "role": "fence and moneylender",
+      "voice": "Warm, quick, always selling something.",
+      "motives": [
+        "Stay under Hale's protection",
+        "Collect on his debts"
+      ],
+      "boundaries": [
+        "Never carries the goods himself",
+        "Does not lie about prices, only about sources"
+      ],
+      "profile": {
+        "age": 33,
+        "gender": "male",
+        "appearance": "Neat, ringed fingers, forgettable face",
+        "occupation": "Fence and moneylender",
+        "background": "Quay-born, never apprenticed",
+        "ambitions": "Move upriver and be respectable"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 0,
+          "AGI": 2,
+          "VIT": 0,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 1
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Sleight of Hand": 2,
+          "Deception": 2,
+          "Stealth": 1,
+          "Commerce": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.dagger",
+            "count": 1
+          },
+          {
+            "entry": "armor.clothing",
+            "count": 1
+          },
+          {
+            "entry": "material.resin",
+            "count": 10
+          },
+          {
+            "entry": "material.veilcap",
+            "count": 6
+          },
+          {
+            "entry": "material.glowmoss",
+            "count": 4
+          }
+        ]
+      }
+    }
+  ],
+  "foes": [
+    {
+      "id": "pg.foe.toll_thug_a",
+      "name": "Compact toll-thug",
+      "home": "pg.place.lantern_quay",
+      "habitat": "river port",
+      "conduct": "Hired muscle; flees below a quarter of its health.",
+      "attacks": [
+        "Cudgel 1d6 bludgeoning"
+      ],
+      "resistances": [],
+      "ancestry": "pg.ancestry.reachborn",
+      "profile": {
+        "age": 28,
+        "gender": "male",
+        "appearance": "Broad, tabard worn over a gambeson",
+        "occupation": "Hired muscle"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 2,
+          "AGI": 0,
+          "VIT": 1,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Blunt Weapons": 2,
+          "Intimidation": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.cudgel",
+            "count": 1
+          },
+          {
+            "entry": "armor.gambeson",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.foe.toll_thug_b",
+      "name": "Compact toll-thug",
+      "home": "pg.place.lantern_quay",
+      "habitat": "river port",
+      "conduct": "Hired muscle; fights beside its partner.",
+      "attacks": [
+        "Cudgel 1d6 bludgeoning"
+      ],
+      "resistances": [],
+      "ancestry": "pg.ancestry.reachborn",
+      "profile": {
+        "age": 31,
+        "gender": "female",
+        "appearance": "Stocky, scarred knuckles, Compact tabard",
+        "occupation": "Hired muscle"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 2,
+          "AGI": 0,
+          "VIT": 1,
+          "INT": 0,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Blunt Weapons": 2,
+          "Intimidation": 1
+        },
+        "spells": [],
+        "gear": [
+          {
+            "entry": "weapon.cudgel",
+            "count": 1
+          },
+          {
+            "entry": "armor.gambeson",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg.foe.tarn_stalker_a",
+      "name": "Tarn stalker",
+      "home": "pg.place.greywater_tarn",
+      "habitat": "upland shore and chapel ruin",
+      "conduct": "Territorial pack hunter; breaks off if wounded.",
+      "attacks": [
+        "Bite and claw (unarmed)"
+      ],
+      "resistances": [],
+      "ancestry": "pg.ancestry.tarn_beast",
+      "profile": {
+        "age": 4,
+        "gender": "none",
+        "appearance": "Lean grey-furred predator with a water-pale muzzle",
+        "occupation": "Predator"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 1,
+          "AGI": 1,
+          "VIT": 1,
+          "INT": -3,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Unarmed": 2,
+          "Stealth": 1,
+          "Athletics": 1
+        },
+        "spells": [],
+        "gear": []
+      }
+    },
+    {
+      "id": "pg.foe.tarn_stalker_b",
+      "name": "Tarn stalker",
+      "home": "pg.place.greywater_tarn",
+      "habitat": "upland shore and chapel ruin",
+      "conduct": "Territorial pack hunter; follows the alpha.",
+      "attacks": [
+        "Bite and claw (unarmed)"
+      ],
+      "resistances": [],
+      "ancestry": "pg.ancestry.tarn_beast",
+      "profile": {
+        "age": 3,
+        "gender": "none",
+        "appearance": "Smaller, mangy, keeps to the reeds",
+        "occupation": "Predator"
+      },
+      "sheet": {
+        "level": 2,
+        "stats": {
+          "STR": 1,
+          "AGI": 1,
+          "VIT": 1,
+          "INT": -3,
+          "SPI": 0,
+          "CHA": 0
+        },
+        "aptitude": "Unkindled",
+        "affinities": [],
+        "skill_ranks": {
+          "Unarmed": 2,
+          "Stealth": 1,
+          "Athletics": 1
+        },
+        "spells": [],
+        "gear": []
+      }
+    }
+  ],
+  "pc": {
+    "id": "pg.pc.wayfarer",
+    "start_place": "pg.place.marrow_ford",
+    "note": "Preconfigured player character. Name, history and personality are placeholders for ChatGPT and the player to author; do not rewrite mechanics without a rebuild.",
+    "profile": {
+      "name": "The Wayfarer (provisional)",
+      "age": 27,
+      "gender": "unspecified",
+      "appearance": "Travel-worn coat, a lamp-soot stain on one cuff",
+      "culture": "Reachfolk",
+      "upbringing": "Unspecified",
+      "status": "Unaffiliated traveller",
+      "background": "Arrived at Marrow Ford this morning with a purse and no obligations",
+      "education": "Informal",
+      "occupation": "Wandering healer and sellsword",
+      "history": "Unspecified",
+      "ambitions": "To be decided in play",
+      "circumstances": "Unfamiliar with the Reach"
+    },
+    "relationships": [
+      {
+        "npc": "pg.npc.tamsin_reedwright",
+        "connection": "Crossed the river on her ferry this morning"
+      }
+    ],
+    "sheet": {
+      "level": 3,
+      "stats": {
+        "STR": 0,
+        "AGI": 1,
+        "VIT": 1,
+        "INT": 0,
+        "SPI": 2,
+        "CHA": 0
+      },
+      "aptitude": "Kindled",
+      "affinities": [
+        "Radiance"
+      ],
+      "skill_ranks": {
+        "Bladed Weapons": 2,
+        "Medicine": 1,
+        "Persuasion": 1,
+        "Concentration": 1,
+        "Radiance": 1,
+        "Arcane": 1
+      },
+      "spells": [
+        "radiance.mend",
+        "radiance.sun_dart",
+        "arcane.force_dart",
+        "pg.spell.test_ward"
+      ],
+      "perks": [
+        "pg.perk.hardy"
+      ],
+      "gear": [
+        {
+          "entry": "weapon.shortsword",
+          "count": 1
+        },
+        {
+          "entry": "armor.gambeson",
+          "count": 1
+        },
+        {
+          "entry": "shield.buckler",
+          "count": 1
+        },
+        {
+          "entry": "focus.sunwood_healing_staff",
+          "count": 1
+        },
+        {
+          "entry": "item.linen_bandage_roll",
+          "count": 3
+        },
+        {
+          "entry": "item.torch",
+          "count": 3
+        },
+        {
+          "entry": "item.hardtack_ration",
+          "count": 4
+        },
+        {
+          "entry": "item.waterskin_full",
+          "count": 1
+        },
+        {
+          "entry": "item.hemp_rope_10_m",
+          "count": 1
+        }
+      ]
+    }
+  }
+}
