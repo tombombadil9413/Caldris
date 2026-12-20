@@ -1285,7 +1285,9 @@ def escape(db, a, row, actor, rolls):
     fields(ability, ("attribute", "skill"))
     attribute, skill, dc = spec["escape"]
     require((ability["attribute"], ability["skill"]) == (attribute, skill), "this restraint does not allow that escape")
-    roll = rolls.check("Escape", attribute, c.derived(db, actor)["effective"][attribute], e.rank(actor, skill), 0, dc)
+    # Escape Artist: +3 against a mundane hold only (an authored hold with no current).
+    bonus = c.perk_effect(db, actor, "escape_mundane") if spec["current"] is None and a["actor"] == a["target"] else 0
+    roll = rolls.check("Escape", attribute, c.derived(db, actor)["effective"][attribute], e.rank(actor, skill), bonus, dc)
     if not roll["met_dc"]:
         return {"released": False}
     if row["cause"] == "spell":

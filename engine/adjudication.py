@@ -59,6 +59,9 @@ def release(db,a,rolls):
             from .creatures import grapple_rank
             for who,person in (("escape",actor),("grappler",other)):
                 hold=grapple_rank(db,person) if who=="grappler" else e.rank(person,"Athletics")   # C3 authored rank
+                # M8.1 perks: Escape Artist for the escaper themself (not an assistant), Iron Grip for the grappler.
+                if who=="grappler": hold+=c.perk_effect(db,person,"maintain_grapple")
+                elif ident==target: hold+=c.perk_effect(db,person,"escape_mundane")
                 total.append(rolls.dice(who,1,20,c.derived(db,person)["effective"]["STR"]+hold))
             if total[0]<=total[1]: return {"released":False}
     remove_condition(db,row)

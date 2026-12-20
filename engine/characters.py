@@ -100,6 +100,23 @@ def perk_bonuses(db, perks):
     return bonus
 
 
+def perk_effects(db, actor):
+    """M8.1 perk tranche: the native effect facets of the actor's pinned catalogue perks, {key: [values]}. Fixture
+    perks carry none. A changed catalogue row fails closed in perk_program."""
+    from .catalogue_map import perk_program
+    out = {}
+    for ref in actor.get("perks", []):
+        prog = perk_program(ref, record(db, ref, {"perk"}))
+        for key, value in (prog or {}).get("effects", {}).items():
+            out.setdefault(key, []).append(value)
+    return out
+
+
+def perk_effect(db, actor, key):
+    """The summed integer value of one effect facet (distinct perks own distinct keys today)."""
+    return sum(perk_effects(db, actor).get(key, []))
+
+
 def perk_values(db, perks, key):
     """One value per owned catalogue perk carrying this maxima facet, for facets rounded per source."""
     from .catalogue_map import perk_program
@@ -699,7 +716,8 @@ def dispatch(db,a,rev,rng,aid,slot):
         duration=previous+result["seconds"]-start
         pools=actor["resources"]
         maxima=before["maxima"]
-        if duration>=600: pools["sp"]=maxima["sp"]
+        # Efficient Exertion: full SP after 5 minutes of safe rest instead of 10.
+        if duration>=min([600]+perk_effects(db,actor).get("sp_rest_seconds",[])): pools["sp"]=maxima["sp"]
         blocks=duration//28800-previous//28800
         if blocks: actor["vitality"]=0
         # Rapid Recovery / Seasoned Body: each perk's share of normal maximum HP is rounded down on its own.

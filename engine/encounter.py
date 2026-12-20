@@ -3,6 +3,7 @@ import json
 import uuid
 from . import characters as c, kernel as k, equipment as eq, adjudication as adj
 from .resolution import boolean, check, fields, integer, label, require
+from .catalogue_map import BOWS
 
 ACTIONS={"cast","attack","trauma","decisive","dismiss","activity","award_mastery","practice_spell",
          "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload","creature_ability"}
@@ -498,7 +499,9 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
     for focus,charge in draws.items(): actor["charges"][focus]-=charge
     current=actor["resources"]["mp"]
     missing=max(0,cost-current)
-    hp=2*missing
+    rule=set(c.perk_effects(db,actor).get("vitality_rule",[]))
+    # Blood Mastery replaces Blood Channel's rule: 1 HP per missing MP; Blood Channel: 1 for the first, then 2.
+    hp=missing if "mastery" in rule else 2*missing-1 if "channel" in rule and missing else 2*missing
     require(not hp or boolean(allow_vitality),"vitality payment requires consent")
     require(actor["resources"]["hp"]>=hp,"insufficient combined resources")
     actor["resources"]["mp"]=max(0,current-cost)
@@ -1046,6 +1049,11 @@ def physical(db,a,rolls,consume=True):
                 require(a["weapon"] is not None and "thrown" in weapon["properties"] and profile.get("effective_range_m"),"weapon is not authored as thrown")
                 require("distance_m" in a,"declare the throwing distance")
             ranged=skill=="Archery" or thrown
+            # M8.1 perk tranche: held-perk effects apply only where this attack's own profile is the trigger.
+            effects=c.perk_effects(db,actor)
+            perk=lambda key:sum(effects.get(key,[]))
+            melee_weapon=a["weapon"] is not None and not ranged
+            heavy_melee=melee_weapon and "heavy" in weapon["properties"]
             # QA-006 (master VI): bows and crossbows use AGI with no attribute damage; a thrown melee weapon keeps
             # its melee attribute choice (STR, or AGI with finesse) and its applicable melee damage.
             archery=skill=="Archery"
@@ -1064,7 +1072,8 @@ def physical(db,a,rolls,consume=True):
                     equipped.pop("unloaded",None)
             armor,armor_dr=eq.primary_armor(db,other)
             if armor and weapon["damage_type"] in ("piercing","slashing","bludgeoning") and a.get("maneuver")!="called":
-                terms={**terms,"dr":armor_dr}
+                # Armor Breaker: +2 penetration against the worn armor alone (never natural DR, wards or barriers).
+                terms={**terms,"dr":max(0,armor_dr-perk("heavy_melee_armor_penetration")) if heavy_melee else armor_dr}
             pen=next((int(x.split("-")[1]) for x in weapon["properties"] if x in ("penetration-1","penetration-2")),0)
             if pen or binding_penetration:
                 terms = dict(terms, penetration=(pen or terms["penetration"]) + binding_penetration)
@@ -1083,9 +1092,14 @@ def physical(db,a,rolls,consume=True):
             adv=adv or category=="unaware"
             cover=a.get("cover","none")
             require(cover in ("none","partial","substantial"),"direct attack blocked by cover")
-            dc+={"none":0,"partial":2,"substantial":5}[cover]
+            cover_bonus={"none":0,"partial":2,"substantial":5}[cover]
+            if ranged and a["weapon"] is not None:   # Deadeye: partial or substantial cover only, minimum 0
+                cover_bonus=max(0,cover_bonus-perk("ranged_cover_reduction"))
+            dc+=cover_bonus
             if ranged and ("effective_range_m" in a or "distance_m" in a):
                 reach=integer(profile.get("effective_range_m") or a["effective_range_m"],1);distance=integer(a["distance_m"])
+                if a["weapon"] is not None and a["weapon"]["id"] in BOWS and effects.get("bow_effective_range_pct"):
+                    reach=reach*max(effects["bow_effective_range_pct"])//100   # Longshot: round down; maximum stays 2x
                 require(distance<=2*reach,"beyond maximum range")
                 dis=dis or distance>reach
             armor_mod,armor_dis=eq.impaired_check(db,actor,{"skill":skill,"strenuous":True})
@@ -1134,9 +1148,16 @@ def physical(db,a,rolls,consume=True):
             pain,dreaded=afflictions(db,ident)
             dis=dis or dreaded or impaired(db,ident,a.get("sight_dependent") is True)
             if boolean(a.get("sight_dependent",False)) and not (guard or {}).get("disadvantage"): dis=sight_guard(db,target,other) or dis
-            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain
+            stationary=0
+            if ranged and a["weapon"] is not None and "distance_m" in a and integer(a["distance_m"])>2:
+                moved=db.execute("select moved from combatant where actor=?",(ident,)).fetchone()
+                if moved is not None and moved[0]==0: stationary=perk("stationary_ranged_accuracy")   # Marksman's Eye
+            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain+stationary
+            called=5
+            if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]):
+                called-=perk("called_strike_dc_reduction")   # Precision Strike: finesse melee or ranged weapon
             dice=weapon["damage"]; channel=weapon["damage_type"]
-            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+5*(maneuver=="called"),"attack",adv,dis)
+            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+called*(maneuver=="called"),"attack",adv,dis)
             if a["weapon"] is not None and "versatile" in weapon["properties"] and eq.where(equipped)=="both":
                 step={4:6,6:8,8:10,10:12}
                 require(dice["sides"] in step,"versatile die needs authored step")
@@ -1150,7 +1171,10 @@ def physical(db,a,rolls,consume=True):
             damage_bonus=0 if archery else bonus
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
-            raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"]),dice["sides"],damage_bonus+intrinsic)
+            # Brutal Critical: one extra base die after natural-20 doubling (STR melee weapon). Heavy Hitter: +2 once.
+            brutal=perk("brutal_critical_dice") if hit["double_base_dice"] and stat=="STR" and melee_weapon else 0
+            raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"])+brutal,dice["sides"],
+                           damage_bonus+intrinsic+(perk("heavy_melee_damage") if heavy_melee else 0))
             if binding_components:
                 traits = [] if terms["susceptibility"] == "ordinary" else [terms["susceptibility"]]
                 raw = [dict(type=channel, raw=max(0, raw), armor=True, traits=traits)]
@@ -1196,7 +1220,9 @@ def work(db,a,rolls):
         biological(db,target,"medical stabilization")
         consume_turn(db,ident)
         check=rolls.check("Stabilization","INT",c.derived(db,actor)["effective"]["INT"],rank(actor,"Medicine"),0,integer(a["dc"],1))
-        passed=binary(check,a["binary"])
+        # Steady Hands needs no change: stabilization already takes one combat action, the authored minimum.
+        # Clinical Authority: a near success on this nonmagical treatment counts as an ordinary success.
+        passed=binary(check,a["binary"]) or (check["degree"]=="near success" and c.perk_effect(db,actor,"treatment_near_success")>0)
         if passed:
             set_life(db,a["target"],target,"stable")
             save(db,a["target"],target)
@@ -1377,6 +1403,10 @@ def maneuver(db,a,rolls):
     row=db.execute("select * from combatant where actor=?",(ident,)).fetchone()
     require(row,"maneuver requires an active battle")
     cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2}[name]
+    effects=c.perk_effects(db,actor)
+    discount={"sprint":"sprint_sp_reduction","grapple":"grapple_sp_reduction","cleave":"cleave_sp_reduction",
+              "offhand":"offhand_sp_reduction"}.get(name)
+    if discount: cost=max(0,cost-sum(effects.get(discount,[])))   # M8.1 perks, before the armor surcharge
     if name in ("sprint","grapple","shove","cleave"): cost+=eq.strenuous_cost(db,actor)
     require(actor["resources"]["sp"]>=cost,"insufficient maneuver stamina")
     # A later cleave target's ineligible reaction must not roll an earlier attack.
@@ -1413,6 +1443,11 @@ def maneuver(db,a,rolls):
                 from .creatures import scoped
                 floor,extra=scoped(db,participant,t["creature_scope"],t["skill"],"forced")
                 level=max(level,floor)
+            mine=c.perk_effects(db,participant)
+            keys=({"grapple":("grapple_initiate",),"shove":("shove_attack",)} if who=="attacker" else
+                  {"disarm":("resist_disarm",),"grapple":("resist_grapple_shove",),
+                   "shove":("resist_grapple_shove",)+(("resist_prone",) if a["outcome"]=="prone" else ())}).get(name,())
+            extra+=sum(sum(mine.get(key,[])) for key in keys)
             bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+integer(t["modifier"],-100,100)
             scores.append(rolls.dice("Opposed maneuver "+who,1,20,bonus))
         # Opposed ties favor the existing situation. Natural adjustments remain D01.
@@ -1421,6 +1456,8 @@ def maneuver(db,a,rolls):
             adj.condition(db,a["target"],ident,a["outcome"],name,a.get("duration_seconds"))
             save(db,a["target"],target)
         out={"applied":won}
+        if won and name=="shove" and a["outcome"]=="displaced" and effects.get("shove_extra_displacement_m"):
+            out["extra_displacement_m"]=sum(effects["shove_extra_displacement_m"])   # Forceful Blow, if space permits
         if won and "pull_m" in a: out["pulled_m"]=a["pull_m"]   # the frog's tongue: the declared feasible pull
         return out
     fields(a,("op","name","actor","attacks","public"),("adjacent",))

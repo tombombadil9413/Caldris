@@ -756,6 +756,8 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m81_perk_tranche.py::Physical.test_armor_breaker_reduces_worn_armor_only",
+   "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack",
    "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule"
   ]
  },
@@ -3898,6 +3900,7 @@
    "web HP4 DR0.": "C-OBJECT"
   },
   "tests": [
+   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Holds.test_web_and_vines_restrain_with_their_authored_escape"
   ]
@@ -5745,6 +5748,7 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Holds.test_web_and_vines_restrain_with_their_authored_escape",
    "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three"
@@ -15225,18 +15229,15 @@
   "dependencies": [
    "perk.agi.escape_artist@1"
   ],
-  "status": "pending",
+  "status": "partial",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {
-   "stand from prone free; +2 resist being knocked prone": "P-COMBAT"
+   "stand from prone without movement once per turn": "P-ONCE"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi.escape_artist@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -15251,17 +15252,15 @@
   "dependencies": [
    "perk.agi.marksmans_eye@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "cover bonus 2 less on ranged weapon attacks": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi.marksmans_eye@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -15277,15 +15276,18 @@
   "dependencies": [
    "perk.agi.quick_draw@1"
   ],
-  "status": "pending",
+  "status": "locked",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "light off-hand attack costs 1 SP": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
+  "tests": [
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
   "locked_by": [
    "perk.agi.quick_draw@1"
   ]
@@ -15303,15 +15305,17 @@
   "dependencies": [
    "perk.agi.surefooted@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+3 escape a grapple or mundane restraint": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape",
+   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15418,17 +15422,15 @@
   "dependencies": [
    "perk.agi.deadeye@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "bow and crossbow effective range x1.5": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi.deadeye@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -15442,15 +15444,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "d4ed41ab7f5a3a6a6660d2018855d08bd1ec631d5706eaf4af46f268b47af2c7",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+1 ranged attack beyond engaged range without moving": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot",
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_needs_a_stationary_shooter_in_battle",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -15473,10 +15478,7 @@
    "1d6 precision damage with advantage, once per round": "P-ONCE"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi.precision_strike@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -15569,15 +15571,17 @@
   "dependencies": [
    "perk.agi.quick_draw@1"
   ],
-  "status": "pending",
+  "status": "locked",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "Called Strike adds 3 not 5 with finesse or ranged": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
+  "tests": [
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
   "locked_by": [
    "perk.agi.quick_draw@1"
   ]
@@ -15601,7 +15605,10 @@
    "free weapon or focus switch once per turn": "P-COMBAT"
   },
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held"
+  ]
  },
  {
   "family": "perk",
@@ -15672,6 +15679,8 @@
   "pending": {},
   "blocked": {},
   "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape",
+   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
@@ -15874,9 +15883,8 @@
   "blocked": {
    "x1.25 field camp work": "C-ACTIVITY"
   },
-  "tests": [],
-  "locked_by": [
-   "perk.vit.long_haul@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held"
   ]
  },
  {
@@ -15892,15 +15900,17 @@
   "dependencies": [
    "perk.agi_vit.survivalist@1"
   ],
-  "status": "pending",
+  "status": "locked",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "terrain travel multiplier +0.10 on foot": "P-TRAVEL"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
+  "tests": [
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
   "locked_by": [
    "perk.agi_vit.survivalist@1"
   ]
@@ -16478,17 +16488,15 @@
   "dependencies": [
    "perk.int.steady_hands@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "near success counts as success for treatment": "P-MEDICINE"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.steady_hands@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -16511,6 +16519,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
+   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization",
    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
@@ -16535,9 +16544,8 @@
    "x1.25 mundane non-consumable crafting": "P-CRAFT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.methodical_craftsman@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held"
   ]
  },
  {
@@ -16649,15 +16657,17 @@
   "dependencies": [
    "perk.int.efficient_craftsman@1"
   ],
-  "status": "pending",
+  "status": "locked",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "superior and masterwork quality DC 2 less": "P-CRAFT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
+  "tests": [
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
   "locked_by": [
    "perk.int.efficient_craftsman@1"
   ]
@@ -16683,10 +16693,7 @@
    "+3 or 25% less work once per project": "P-CRAFT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.master_artisan@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -16725,15 +16732,16 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "8c5fb471628179578496eb71ff424d3ec4161a7b9b5f4638759a5e83eb59d9fa",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 mundane non-consumable crafting from a known design": "P-CRAFT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Crafting.test_methodical_craftsman_aids_mundane_non_consumable_crafts_only",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -16852,17 +16860,18 @@
   "dependencies": [
    "perk.int.clinical_eye@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
    "check:nonmagical treatment"
   ],
-  "pending": {
-   "routine stabilization in half the time": "P-MEDICINE"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17051,15 +17060,17 @@
   "dependencies": [
    "perk.spi.mana_well@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "1 HP for the first missing MP, then 2": "P-MAGIC"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17074,17 +17085,15 @@
   "dependencies": [
    "perk.spi.blood_channel@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "1 HP per missing MP": "P-MAGIC"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.spi.blood_channel@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -17334,6 +17343,8 @@
   "pending": {},
   "blocked": {},
   "tests": [
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs",
    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
@@ -17544,19 +17555,17 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 penetration, heavy melee, worn armor": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
-  ],
-  "locked_by": [
-   "perk.str.heavy_hitter@1"
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Physical.test_armor_breaker_reduces_worn_armor_only",
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -17572,17 +17581,15 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "extra base die on a natural-20 STR melee hit": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.heavy_hitter@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Physical.test_brutal_critical_adds_one_die_on_a_natural_twenty_only",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -17606,10 +17613,7 @@
    "1d6+STR while maintaining a grapple": "P-COMBAT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.wrestling_expert@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -17632,10 +17636,7 @@
   "blocked": {
    "charge attack after 5 m straight movement": "C-MANEUVER"
   },
-  "tests": [],
-  "locked_by": [
-   "perk.str.forceful_blow@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -17648,15 +17649,16 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "c4696d44eeaeb91bc580d0235324102c2cdcfda7ff1583ca2f6b3f92204a9c48",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 opposed shove; +1 m on success": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17669,15 +17671,22 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "03c3c4eec9e6ddfbd3c4410f280197b0376a137886a2a491d03ef5d65c909be7",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 flat damage, heavy melee weapon hit": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m81_perk_tranche.py::Physical.test_heavy_hitter_only_on_heavy_melee_weapons",
+   "test_m81_perk_tranche.py::Physical.test_brutal_critical_adds_one_die_on_a_natural_twenty_only",
+   "test_m81_perk_tranche.py::Physical.test_armor_breaker_reduces_worn_armor_only",
+   "test_m81_perk_tranche.py::Maneuvers.test_sweeping_strike_cleave_costs_two_and_still_resolves_both_attacks",
+   "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack",
+   "test_m81_perk_tranche.py::Persistence.test_export_restore_and_exact_retry_of_a_perk_driven_attack",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17690,15 +17699,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "9be2b1a88922e269fd1cfa2f03e275045e99627b2ae9166303cbe3289d6c3bd1",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 resist disarm; +2 maintain a grapple against escape": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
+   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them",
+   "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -17817,10 +17829,7 @@
    "recover 3 SP on a genuine defeat, once per round": "P-ONCE"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.heavy_hitter@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -17936,17 +17945,15 @@
   "dependencies": [
    "perk.str.heavy_hitter@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "Cleave costs 2 SP less": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.heavy_hitter@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_sweeping_strike_cleave_costs_two_and_still_resolves_both_attacks",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -17970,10 +17977,7 @@
   "blocked": {
    "two-handed heavy weapon in one hand": "C-GRIP"
   },
-  "tests": [],
-  "locked_by": [
-   "perk.str.armor_breaker@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -18014,17 +18018,16 @@
   "dependencies": [
    "perk.str.iron_grip@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 initiate grapple; grapple costs 1 SP": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.iron_grip@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
+   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -18077,7 +18080,6 @@
   "blocked": {},
   "tests": [],
   "locked_by": [
-   "perk.str.heavy_hitter@1",
    "perk.agi.quick_draw@1"
   ]
  },
@@ -18131,10 +18133,7 @@
    "ally +2 after a successful shove": "P-COMBAT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.forceful_blow@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -18188,8 +18187,7 @@
   "blocked": {},
   "tests": [],
   "locked_by": [
-   "perk.str.laborers_strength@1",
-   "perk.int.methodical_craftsman@1"
+   "perk.str.laborers_strength@1"
   ]
  },
  {
@@ -18240,10 +18238,7 @@
    "2 MP for 1d6 force on a melee hit": "P-COMBAT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.heavy_hitter@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -18266,10 +18261,7 @@
    "ignore loose-debris footing; +2 against displacement": "P-COMBAT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str_vit.juggernaut@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -18285,17 +18277,15 @@
    "perk.str.heavy_hitter@1",
    "perk.vit.deep_reserves@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "heavy armor strenuous surcharge 1 SP less": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.heavy_hitter@1"
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -18318,6 +18308,9 @@
   "pending": {},
   "blocked": {},
   "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
+   "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack",
+   "test_m81_perk_tranche.py::Recovery.test_efficient_exertion_restores_sp_after_five_minutes",
    "test_m8_perks.py::Coverage.test_a_changed_catalogue_row_fails_closed",
    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
@@ -18335,15 +18328,17 @@
   "dependencies": [
    "perk.vit.deep_reserves@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "Sprint 1 SP less; full SP after 5 minutes' rest": "P-REST"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
+   "test_m81_perk_tranche.py::Recovery.test_efficient_exertion_restores_sp_after_five_minutes",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -18409,12 +18404,12 @@
   "dependencies": [
    "perk.vit.hold_the_line@1"
   ],
-  "status": "pending",
+  "status": "partial",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {
-   "+2 resist grapples and shoves; Hold the Line free": "P-COMBAT"
+   "Hold the Line costs 0 SP": "P-COMBAT"
   },
   "blocked": {},
   "tests": [],
@@ -18510,15 +18505,16 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ce1bb37064b8fa13762a44fbf54ca4847371b27f03eb5c9e843ddabe951476f3",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "walking distance +20%": "P-TRAVEL"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m81_perk_tranche.py::Travel.test_long_haul_is_solo_walking_only_and_pinned_for_audit",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+  ]
  },
  {
   "family": "perk",
@@ -18714,10 +18710,7 @@
    "ignore the 75-100% load walking penalty": "P-TRAVEL"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.vit.long_haul@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -18765,10 +18758,7 @@
    "one physical maneuver 1 SP less per turn": "P-COMBAT"
   },
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.vit.efficient_exertion@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",

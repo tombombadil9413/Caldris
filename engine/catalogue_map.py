@@ -987,6 +987,41 @@ def spell_program(ref, entry):
 #   checks   - scopes a DM adjudication may claim for a check (characters.trait_checks): skills, attributes,
 #              contexts, grant (bonus/advantage), amount, against; excludes names perks that do not stack with it
 #              on the same check (highest applies); cap bounds the sum of a named group.
+#   effects  - M8.1 perk tranche: native consumers keyed by PERK_EFFECTS; the engine applies them only where its own
+#              state establishes the trigger (attack profile, maneuver, rest, payment, journey), never from prose.
+PERK_EFFECTS = {
+    "heavy_melee_damage": "flat damage on a hit with a heavy melee weapon (encounter.physical)",
+    "heavy_melee_armor_penetration": "penetration against worn physical armor, heavy melee weapon hit",
+    "brutal_critical_dice": "extra base die after natural-20 doubling, STR melee weapon hit",
+    "called_strike_dc_reduction": "Called Strike DC reduction with a finesse melee or ranged weapon",
+    "ranged_cover_reduction": "partial/substantial cover bonus reduction on ranged weapon attacks",
+    "stationary_ranged_accuracy": "ranged weapon attack beyond engaged range (2 m) without having moved this turn",
+    "bow_effective_range_pct": "bow and crossbow effective range percentage (round down)",
+    "heavy_armor_surcharge_reduction": "heavy armor strenuous surcharge reduction when meeting its Strength",
+    "cleave_sp_reduction": "Cleave maneuver SP reduction",
+    "offhand_sp_reduction": "light off-hand attack SP reduction",
+    "grapple_sp_reduction": "grapple initiation SP reduction",
+    "grapple_initiate": "opposed grapple initiation bonus",
+    "shove_attack": "opposed shove bonus",
+    "shove_extra_displacement_m": "extra displacement allowance on a won displacing shove",
+    "resist_disarm": "opposed resistance to disarm",
+    "maintain_grapple": "grappler's opposed total against an escape",
+    "resist_grapple_shove": "opposed resistance to grapples and shoves",
+    "resist_prone": "opposed resistance to a shove that knocks prone",
+    "escape_mundane": "escape a grapple or a mundane (current-less) creature hold",
+    "sprint_sp_reduction": "Sprint SP reduction",
+    "sp_rest_seconds": "safe rest duration that restores full SP",
+    "vitality_rule": "vitality-casting HP per missing MP: channel (1 then 2) or mastery (1 each)",
+    "walk_speed_pct": "solo overland walking speed percentage before terrain and weather",
+    "treatment_near_success": "a near success on native nonmagical stabilization counts as success",
+    "routine_stabilization_time": "halved stabilization time; native stabilization already takes the one-action minimum",
+    "mundane_craft_check": "completion check bonus: craft recipe, no mana, every output a non-consumable object",
+    "mundane_craft_quality_dc_reduction": "superior and masterwork quality DC reduction on that same check",
+    "foot_terrain_bonus": "solo on-foot terrain multiplier bonus in forest, hills or swamp (cap 100)",
+}
+# Bows and crossbows by pinned catalogue id (a sling is an Archery weapon but neither).
+BOWS = frozenset({"weapon.shortbow", "weapon.longbow", "weapon.composite_bow", "weapon.light_crossbow",
+                  "weapon.heavy_crossbow", "weapon.hand_crossbow"})
 PERK_PENDING = {
     "P-COMBAT": "attack, maneuver or reaction consumer exists; wiring is a later tranche",
     "P-MAGIC": "casting, vitality, Overcast, modification or learning consumer exists; wiring is a later tranche",
@@ -1021,27 +1056,28 @@ RES = ("resistance",)
 PERK_GROUP_CAPS = {"vit_ambient": 3}   # Weathered: "compatible with Resilient but total perk bonus ... capped at +3"
 
 
-def _p(maxima=None, checks=(), pending=None, blocked=None):
+def _p(maxima=None, checks=(), pending=None, blocked=None, effects=None):
+    assert set(effects or {}) <= set(PERK_EFFECTS)
     return dict(maxima=dict(maxima or {}), checks={c["purpose"]: c for c in checks},
-                pending=dict(pending or {}), blocked=dict(blocked or {}))
+                pending=dict(pending or {}), blocked=dict(blocked or {}), effects=dict(effects or {}))
 
 
 PERKS = {
     # STR
     "perk.str.powerful_build": _p({"carry_kg": 20}),
-    "perk.str.heavy_hitter": _p(pending={"+2 flat damage, heavy melee weapon hit": "P-COMBAT"}),
-    "perk.str.iron_grip": _p(pending={"+2 resist disarm; +2 maintain a grapple against escape": "P-COMBAT"}),
-    "perk.str.forceful_blow": _p(pending={"+2 opposed shove; +1 m on success": "P-COMBAT"}),
+    "perk.str.heavy_hitter": _p(effects={"heavy_melee_damage": 2}),
+    "perk.str.iron_grip": _p(effects={"resist_disarm": 2, "maintain_grapple": 2}),
+    "perk.str.forceful_blow": _p(effects={"shove_attack": 2, "shove_extra_displacement_m": 1}),
     "perk.str.shield_arm": _p(pending={"+2 brace a shield against displacement": "P-COMBAT"},
                               blocked={"shield bash costs 1 SP": "C-MANEUVER"}),
     "perk.str.laborers_strength": _p(blocked={"x1.25 manual digging, hauling, demolition": "C-ACTIVITY"}),
-    "perk.str.armor_breaker": _p(pending={"+2 penetration, heavy melee, worn armor": "P-COMBAT"}),
-    "perk.str.sweeping_strike": _p(pending={"Cleave costs 2 SP less": "P-COMBAT"}),
-    "perk.str.wrestling_expert": _p(pending={"+2 initiate grapple; grapple costs 1 SP": "P-COMBAT"}),
+    "perk.str.armor_breaker": _p(effects={"heavy_melee_armor_penetration": 2}),
+    "perk.str.sweeping_strike": _p(effects={"cleave_sp_reduction": 2}),
+    "perk.str.wrestling_expert": _p(effects={"grapple_initiate": 2, "grapple_sp_reduction": 1}),
     "perk.str.driving_charge": _p(blocked={"charge attack after 5 m straight movement": "C-MANEUVER"}),
     "perk.str.shield_ram": _p(blocked={"shield bash with a free shove": "C-MANEUVER"}),
     "perk.str.siegebreaker": _p(blocked={"double damage against structures": "C-OBJECT"}),
-    "perk.str.brutal_critical": _p(pending={"extra base die on a natural-20 STR melee hit": "P-COMBAT"}),
+    "perk.str.brutal_critical": _p(effects={"brutal_critical_dice": 1}),
     "perk.str.relentless_assault": _p(pending={"recover 3 SP on a genuine defeat, once per round": "P-ONCE"}),
     "perk.str.crushing_hold": _p(pending={"1d6+STR while maintaining a grapple": "P-COMBAT"}),
     "perk.str.linebreaker": _p(blocked={"follow a Driving Charge target": "C-MANEUVER"}),
@@ -1055,19 +1091,19 @@ PERKS = {
     "perk.agi.quick_draw": _p(pending={"free weapon or focus switch once per turn": "P-COMBAT"}),
     "perk.agi.surefooted": _p(checks=[_sc("balance, land safely or traverse unstable footing", ("Acrobatics",),
                                           ("active", "resistance"))]),
-    "perk.agi.marksmans_eye": _p(pending={"+1 ranged attack beyond engaged range without moving": "P-COMBAT"}),
+    "perk.agi.marksmans_eye": _p(effects={"stationary_ranged_accuracy": 1}),
     "perk.agi.silent_step": _p(checks=[_sc("move quietly", ("Stealth",))]),
-    "perk.agi.dual_weapon_expert": _p(pending={"light off-hand attack costs 1 SP": "P-COMBAT"}),
+    "perk.agi.dual_weapon_expert": _p(effects={"offhand_sp_reduction": 1}),
     "perk.agi.evasive_reflexes": _p(pending={"one more reaction per round for Dodge or Parry": "P-COMBAT"}),
-    "perk.agi.deadeye": _p(pending={"cover bonus 2 less on ranged weapon attacks": "P-COMBAT"}),
+    "perk.agi.deadeye": _p(effects={"ranged_cover_reduction": 2}),
     "perk.agi.ghostwalk": _p(blocked={"normal movement no stealth penalty": "C-STEALTH"}),
-    "perk.agi.escape_artist": _p(pending={"+3 escape a grapple or mundane restraint": "P-COMBAT"}),
-    "perk.agi.precision_strike": _p(pending={"Called Strike adds 3 not 5 with finesse or ranged": "P-COMBAT"}),
+    "perk.agi.escape_artist": _p(effects={"escape_mundane": 3}),
+    "perk.agi.precision_strike": _p(effects={"called_strike_dc_reduction": 2}),
     "perk.agi.riposte": _p(pending={"counterattack after a Parry-caused miss": "P-COMBAT"}),
-    "perk.agi.longshot": _p(pending={"bow and crossbow effective range x1.5": "P-COMBAT"}),
+    "perk.agi.longshot": _p(effects={"bow_effective_range_pct": 150}),
     "perk.agi.opportunist": _p(pending={"1d6 precision damage with advantage, once per round": "P-ONCE"}),
     "perk.agi.vanishing_act": _p(blocked={"Stealth as part of movement to genuine concealment": "C-STEALTH"}),
-    "perk.agi.acrobatic_recovery": _p(pending={"stand from prone free; +2 resist being knocked prone": "P-COMBAT"}),
+    "perk.agi.acrobatic_recovery": _p(effects={"resist_prone": 2}, pending={"stand from prone without movement once per turn": "P-ONCE"}),
     "perk.agi.perfect_evasion": _p(pending={"+4 defense after a Dodge is beaten": "P-COMBAT"}),
     "perk.agi.phantom_step": _p(blocked={"5 m after Vanishing Act": "C-STEALTH"}),
     "perk.agi.peerless_precision": _p(pending={"Called Strike ignores 3 DR and gains +2": "P-COMBAT"}),
@@ -1076,20 +1112,20 @@ PERKS = {
     "perk.vit.deep_reserves": _p({"sp": 4}),
     "perk.vit.resilient": _p({"injury": 2}, [_sc("environmental hazard", contexts=RES, attributes=("VIT",),
                                                  group="vit_ambient")]),
-    "perk.vit.long_haul": _p(pending={"walking distance +20%": "P-TRAVEL"}),
+    "perk.vit.long_haul": _p(effects={"walk_speed_pct": 120}),
     "perk.vit.second_wind": _p(pending={"recover 4 SP once per encounter": "P-ONCE"}),
     "perk.vit.weathered": _p(checks=[_sc("harmful ambient heat or cold", contexts=RES, attributes=("VIT",),
                                          group="vit_ambient")]),
     "perk.vit.rapid_recovery": _p({"rest_hp_pct": 15}),
     "perk.vit.pain_tolerance": _p(pending={"pain penalties from physical injuries reduced by 2": "P-COMBAT"}),
-    "perk.vit.efficient_exertion": _p(pending={"Sprint 1 SP less; full SP after 5 minutes' rest": "P-REST"}),
+    "perk.vit.efficient_exertion": _p(effects={"sprint_sp_reduction": 1, "sp_rest_seconds": 300}),
     "perk.vit.iron_constitution": _p(checks=[_sc("disease, infection or poison", contexts=RES, attributes=("VIT",),
                                                  amount=3, excludes=("perk.vit.resilient",))]),
     "perk.vit.steady_march": _p(checks=[_sc("extended travel", ("Endurance",), ("active", "resistance"))],
                                 pending={"ignore the 75-100% load walking penalty": "P-TRAVEL"}),
     "perk.vit.hold_the_line": _p(pending={"reaction for advantage against displacement or prone": "P-COMBAT"}),
     "perk.vit.refuse_death": _p(pending={"+2 rounds of dying window once per encounter": "P-ONCE"}),
-    "perk.vit.immovable": _p(pending={"+2 resist grapples and shoves; Hold the Line free": "P-COMBAT"}),
+    "perk.vit.immovable": _p(effects={"resist_grapple_shove": 2}, pending={"Hold the Line costs 0 SP": "P-COMBAT"}),
     "perk.vit.seasoned_body": _p({"rest_hp_pct": 10}),
     "perk.vit.unflagging": _p(pending={"one physical maneuver 1 SP less per turn": "P-COMBAT"}),
     "perk.vit.survivors_instinct": _p(checks=[_sc("noncombat hazard with severe injury or death at stake",
@@ -1102,21 +1138,21 @@ PERKS = {
     "perk.int.analyze": _p(checks=[_sc("reconstruct physical evidence or find document inconsistencies",
                                        ("Investigation",))]),
     "perk.int.clinical_eye": _p(checks=[_sc("diagnosis and course of treatment", ("Medicine",))]),
-    "perk.int.methodical_craftsman": _p(pending={"+2 mundane non-consumable crafting from a known design": "P-CRAFT"}),
+    "perk.int.methodical_craftsman": _p(effects={"mundane_craft_check": 2}),
     "perk.int.experimental_mind": _p(blocked={"+2 theory-stage research checks": "C-RESEARCH"}),
     "perk.int.field_scholar": _p(checks=[_sc("directly examined remains, inscriptions or records", ("Lore",))]),
     "perk.int.polymath": _p(pending={"x1.2 theoretical nonmagical skill study": "P-PROGRESS"}),
     "perk.int.forensic_reconstruction": _p(blocked={"10 minutes' examination, once per scene": "C-STATE"}),
     "perk.int.steady_hands": _p(checks=[_sc("nonmagical treatment", ("Medicine",))],
-                                pending={"routine stabilization in half the time": "P-MEDICINE"}),
+                                effects={"routine_stabilization_time": 50}),
     "perk.int.efficient_craftsman": _p(pending={"x1.25 mundane non-consumable crafting": "P-CRAFT"}),
     "perk.int.spell_architect": _p(pending={"creative modification DC 2 less": "P-MAGIC"}),
     "perk.int.archivist": _p(checks=[_sc("locate a relevant accessible source", ("Investigation", "Lore"))],
                              blocked={"x1.5 searching organized records": "C-ACTIVITY"}),
     "perk.int.master_researcher": _p(blocked={"x1.5 original research": "C-RESEARCH"}),
     "perk.int.arcane_innovator": _p(pending={"modification surcharge 1 less": "P-MAGIC"}),
-    "perk.int.master_artisan": _p(pending={"superior and masterwork quality DC 2 less": "P-CRAFT"}),
-    "perk.int.clinical_authority": _p(pending={"near success counts as success for treatment": "P-MEDICINE"}),
+    "perk.int.master_artisan": _p(effects={"mundane_craft_quality_dc_reduction": 2}),
+    "perk.int.clinical_authority": _p(effects={"treatment_near_success": 1}),
     "perk.int.living_index": _p(checks=[_sc("recall previously studied or documented information", ("Lore",),
                                             grant="advantage")]),
     "perk.int.revolutionary_mind": _p(blocked={"research stage retry at 10% work": "C-RESEARCH"}),
@@ -1136,12 +1172,12 @@ PERKS = {
     "perk.spi.overcast": _p(pending={"Enhanced Overcast": "P-MAGIC"}),
     "perk.spi.dual_focus": _p({"extra_concentration": 1}),
     "perk.spi.deep_capacity": _p({"capacity": 6}),
-    "perk.spi.blood_channel": _p(pending={"1 HP for the first missing MP, then 2": "P-MAGIC"}),
+    "perk.spi.blood_channel": _p(effects={"vitality_rule": "channel"}),
     "perk.spi.spiritual_ward": _p(pending={"reaction for +3 magical resistance": "P-COMBAT"}),
     "perk.spi.font_of_power": _p({"mp": 8, "mp_regen": 1}),
     "perk.spi.greater_overcast": _p(pending={"Greater Overcast": "P-MAGIC"}),
     "perk.spi.triple_focus": _p({"extra_concentration": 1}),
-    "perk.spi.blood_mastery": _p(pending={"1 HP per missing MP": "P-MAGIC"}),
+    "perk.spi.blood_mastery": _p(effects={"vitality_rule": "mastery"}),
     "perk.spi.spiritual_anchor": _p(checks=[_sc("forced possession or involuntary spiritual displacement",
                                                 contexts=RES, attributes=("SPI",), grant="advantage")],
                                     pending={"Spiritual Ward costs 1 SP": "P-COMBAT"}),
@@ -1181,7 +1217,7 @@ PERKS = {
     # Hybrids
     "perk.str_agi.weaponmaster": _p(pending={"versatile weapon +1 attack two-handed or +1 Parry one-handed": "P-COMBAT"}),
     "perk.str_agi.adaptive_blade": _p(blocked={"change grip after a hit": "C-GRIP"}),
-    "perk.str_vit.juggernaut": _p(pending={"heavy armor strenuous surcharge 1 SP less": "P-COMBAT"}),
+    "perk.str_vit.juggernaut": _p(effects={"heavy_armor_surcharge_reduction": 1}),
     "perk.str_vit.iron_advance": _p(pending={"ignore loose-debris footing; +2 against displacement": "P-COMBAT"}),
     "perk.str_int.master_artificer": _p(checks=[_sc("design a nonmagical mechanical device", ("Artifice",))],
                                         pending={"+2 construction checks and x1.25 construction": "P-CRAFT"}),
@@ -1195,7 +1231,7 @@ PERKS = {
     "perk.agi_vit.survivalist": _p(checks=[_sc("traverse hazardous natural terrain or locate a campsite",
                                                ("Survival",))],
                                    blocked={"x1.25 field camp work": "C-ACTIVITY"}),
-    "perk.agi_vit.trailblazer": _p(pending={"terrain travel multiplier +0.10 on foot": "P-TRAVEL"}),
+    "perk.agi_vit.trailblazer": _p(effects={"foot_terrain_bonus": 10}),
     "perk.agi_int.surgical_precision": _p(checks=[_sc("nonmagical procedure needing precise instruments",
                                                       ("Medicine",), excludes=("perk.int.steady_hands",))]),
     "perk.agi_int.fine_surgery": _p(pending={"near-success extra work halved, or +1": "P-MEDICINE"}),
@@ -1236,7 +1272,7 @@ PERKS = {
 
 def perk_status(prog):
     """complete: every facet executable; partial: some executable facets; pending/blocked: none yet."""
-    live = prog["maxima"] or prog["checks"]
+    live = prog["maxima"] or prog["checks"] or prog["effects"]
     if not prog["pending"] and not prog["blocked"]:
         return "complete"
     return "partial" if live else ("blocked" if prog["blocked"] and not prog["pending"] else "pending")

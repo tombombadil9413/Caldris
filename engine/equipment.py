@@ -539,5 +539,9 @@ def impaired_check(db,actor,action):
 def strenuous_cost(db,actor):
     armor,_=primary_armor(db,actor)
     rank=c.skill_rank(actor["skills"].get("Armor Handling",{"allocated":0,"earned_units":0}))
-    encumbrance=c.derived(db,actor)["encumbrance"]
-    return int(armor.get("dr",0)>=5 and rank<4)+int(encumbrance=="burdened")
+    view=c.derived(db,actor)
+    surcharge=int(armor.get("dr",0)>=5 and rank<4)
+    # Juggernaut: heavy armor whose Strength requirement is met; never stacks with Armor Handling's removal.
+    if surcharge and (armor.get("min_str") is None or view["effective"]["STR"]>=armor["min_str"]):
+        surcharge=max(0,surcharge-c.perk_effect(db,actor,"heavy_armor_surcharge_reduction"))
+    return surcharge+int(view["encumbrance"]=="burdened")

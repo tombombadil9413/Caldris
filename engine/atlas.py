@@ -153,7 +153,7 @@ def audit(db):
             require(r["mode"] in route["modes"] and (not terms.get("returning") or route["direction"]=="both")
                     and terms["route_version"]==route["version"] and terms["origin_version"]==world.item(db,r["origin"])["version"]
                     and terms["destination_version"]==world.item(db,edge[0])["version"],"invalid travel pin")
-            require(r["duration"]==duration(route,r["mode"],terms["weather_percent"],terms.get("vessel_km_day")),"wrong travel duration")
+            require(r["duration"]==duration(route,r["mode"],terms["weather_percent"],terms.get("vessel_km_day"),pinned_pace(terms)),"wrong travel duration")
             integer(r["started"],0,kernel.state(db)["seconds"])
             if r["active_since"] is not None:
                 integer(r["active_since"],r["started"],kernel.state(db)["seconds"])
@@ -178,7 +178,7 @@ def accessible(db,key):
     return not db.execute("SELECT 1 FROM local_state WHERE item=? AND feature='access' AND value='closed'",(key,)).fetchone()
 
 
-def plan(db, actor, route, mode, weather_percent=100, vessel_km_day=None, pace="standard"):
+def plan(db, actor, route, mode, weather_percent=100, vessel_km_day=None, pace="standard", party=None):
     sheet = characters.load(db,actor)
     encounter.living(sheet,True)
     require(presence(db,actor)["kind"]=="place" and accessible(db,route),"route unavailable")
@@ -194,17 +194,43 @@ def plan(db, actor, route, mode, weather_percent=100, vessel_km_day=None, pace="
                          (world.item(db,here)["region"],)).fetchone()
     if weather and weather["until_at"] > kernel.state(db)["seconds"]:
         require(int(weather["value"]) == weather_percent, "inconsistent regional weather")
-    return dict(destination=link[0],seconds=duration(data,mode,weather_percent,vessel_km_day),distance_m=data["distance_m"])
+    # M8.1 perks (Long Haul, Trailblazer): only a traveller who personally holds the perk and travels alone; a
+    # declared party keeps its group pace.
+    effects = {k: v for k, v in characters.perk_effects(db, sheet).items() if k in PACE} if party is None else {}
+    out = dict(destination=link[0],seconds=duration(data,mode,weather_percent,vessel_km_day,effects),distance_m=data["distance_m"])
+    if effects:
+        out["perk_pace"] = effects   # pinned on the journey so a later respec cannot change its audit
+    return out
 
 
-def duration(data,mode,weather_percent,vessel_km_day):
+PACE = ("walk_speed_pct", "foot_terrain_bonus")
+
+
+def pinned_pace(terms):
+    """The perk pace pinned at departure, checked against the reviewed perk values (absent on older journeys)."""
+    from .catalogue_map import PERKS
+    pace = terms.get("perk_pace", {})
+    allowed = {key: {p["effects"][key] for p in PERKS.values() if key in p["effects"]} for key in PACE}
+    require(isinstance(pace, dict) and set(pace) <= set(PACE) and all(
+        isinstance(v, list) and v and all(x in allowed[k] for x in v) for k, v in pace.items()), "invalid travel pace pin")
+    return pace
+
+
+def duration(data,mode,weather_percent,vessel_km_day,effects=None):
     if mode in world.VESSELS:
         speed = integer(vessel_km_day,*world.VESSELS[mode])
     else:
         require(vessel_km_day is None, "vessel speed inapplicable")
         speed = world.SPEED[mode]
-    denominator = speed * 1000 * world.TERRAIN[data["terrain"]] * integer(weather_percent,1,100)
-    seconds = (data["distance_m"]*86400*10000 + denominator-1)//denominator
+    effects = effects or {}
+    # Long Haul: sustainable walking speed (walk mode only, not forced march), before terrain and weather.
+    percent = max(effects.get("walk_speed_pct", [100])) if mode == "walk" else 100
+    terrain = world.TERRAIN[data["terrain"]]
+    # Trailblazer: on foot in forest, hills or swamp, terrain multiplier +0.10 up to 1.0, before weather.
+    if mode in ("walk", "forced") and data["terrain"] in ("forest", "hills", "swamp") and effects.get("foot_terrain_bonus"):
+        terrain = min(100, terrain + max(effects["foot_terrain_bonus"]))
+    denominator = speed * 1000 * terrain * integer(weather_percent,1,100) * percent
+    seconds = (data["distance_m"]*86400*10000*100 + denominator-1)//denominator
     return integer(seconds,1)
 
 
@@ -413,7 +439,7 @@ def travel(db, a, event):
     divisor = carried(db, actor, a["mode"], a.get("passenger"))
     require(not db.execute("SELECT active FROM encounter_guard").fetchone()[0], "travel during combat")
     require(not db.execute("SELECT 1 FROM journey WHERE actor=?", (actor,)).fetchone(), "already travelling")
-    terms = plan(db,**{k:v for k,v in a.items() if k not in ("op","background","party","onboard","passenger")})
+    terms = plan(db,**{k:v for k,v in a.items() if k not in ("op","background","onboard","passenger")})
     now=kernel.state(db)["seconds"]
     due = integer(now+terms["seconds"]*divisor)
     sheet = characters.load(db,actor)
@@ -434,6 +460,8 @@ def travel(db, a, event):
         pins["passenger"]=a["passenger"]
     if divisor!=1:
         pins["pace_divisor"]=divisor
+    if "perk_pace" in terms:
+        pins["perk_pace"]=terms["perk_pace"]
     db.execute("INSERT INTO scheduled VALUES(?,?,?,0,0,0)", (event,due,"Arrival"))
     db.execute("INSERT INTO journey VALUES(?,?,?,?,?,?)", (actor,a["route"],terms["destination"],due,event,a["mode"]))
     db.execute("""INSERT INTO journey_state(actor,origin,started,duration,active_since,status,terms)
