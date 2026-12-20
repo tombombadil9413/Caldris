@@ -25,3 +25,7 @@ Subsequent d5fab40 records all five player rulings in DECISIONS.md via a05c6b4. 
 ## Priority 1 · QA-004 · Ranged longsword
 
 [Baseline](weapon-m72/weapon-0/events.jsonl) and [A1](weapon-a1/weapon-0/events.jsonl) both commit an Archery attack with a real catalogue longsword and self-declared 100 m range. A roll of 8 misses with Bladed Weapons but hits with the substituted +3. Derive legal attack modes from equipment before evaluating proficiency or reactions. This can distort combat simulations. No change made to production.
+
+## QA4 · Balance
+
+[Baseline](builds-m72/balance-0/matrix.csv) and [A1](builds-a1/balance-0/matrix.csv) matched byte for byte. Each has 26 native creation and progression histories at five levels, exact distributions, 10,000 seeded physical threshold trials per row and Wilson intervals. Native shortbow, leather, ammunition, Force Dart and Mend controls passed. The L1 extreme build averages 5.475 Dart damage against defense 13 versus 3.525 for the archmage but has only 16 HP versus 24. This is a sensitivity result. Real opponents, authored perk combinations and artifact programs remain outside the supported comparison.
