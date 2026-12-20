@@ -184,6 +184,55 @@ class Enchantments(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unreviewed creature source"):
                 eq.weapon_target_family(self.db, target)
 
+    def test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause(self):
+        actor = characters.load(self.db, "pc")
+        binding = version_one("enchant.steady_heart")
+        line = dict(entry=version_one("item.work_tunic"), count=1, location="torso",
+                    lot="first-tunic", enchants=[binding])
+        actor["gear"].append(line)
+        purpose = "resist_supernatural_fear"
+        scope = bindings.item_scope(self.db, actor, "first-tunic", binding, purpose)
+        self.assertEqual(scope, dict(purpose=purpose, skills=("any",), contexts=("resistance",),
+                                     attributes=None, grant="bonus", amount=2, against="fear",
+                                     excludes=(), group=None, cause="supernatural_fear",
+                                     capability=("bonus", purpose, ("resistance",), "fear", "supernatural_fear")))
+        actor["gear"].append(dict(line, lot="second-tunic"))
+        actor["aptitude"] = "Unkindled"  # The pinned self-sustaining binding permits it.
+        self.assertEqual(bindings.item_scope(self.db, actor, "second-tunic", binding, purpose), scope)
+        for lot, requested, reason in (("foreign", purpose, "unknown inventory lot"),
+                                       ("first-tunic", "ordinary_fear", "no such item scope")):
+            with self.assertRaisesRegex(ValueError, reason):
+                bindings.item_scope(self.db, actor, lot, binding, requested)
+        for wrong in (dict(location="pouch"), dict(location="fingers"),
+                      dict(entry=ref("equipment")), dict(condition=0),
+                      dict(disabled={binding["id"]: "overload"})):
+            with self.subTest(wrong=wrong):
+                original = line.copy()
+                line.update(wrong)
+                with self.assertRaisesRegex(ValueError, "incompatible worn vessel|inactive or suppressed"):
+                    bindings.item_scope(self.db, actor, "first-tunic", binding, purpose)
+                line.clear()
+                line.update(original)
+
+        line["enchants"] = []
+        with self.assertRaisesRegex(ValueError, "binding not on the claimed lot"):
+            bindings.item_scope(self.db, actor, "first-tunic", binding, purpose)
+        wrong_revision = dict(binding, version=2)
+        line["enchants"] = [wrong_revision]
+        with self.assertRaisesRegex(ValueError, "unreviewed item scope revision"):
+            bindings.item_scope(self.db, actor, "first-tunic", wrong_revision, purpose)
+        line["enchants"] = [binding]
+        self.db.execute("BEGIN")
+        try:
+            row = kernel.lookup(self.db, binding["id"], 1)
+            row["data"]["catalogue_source"] += " "
+            self.db.execute("UPDATE content SET body=? WHERE id=? AND version=1",
+                            (kernel.encode(row), binding["id"]))
+            with self.assertRaisesRegex(ValueError, "unreviewed item scope source"):
+                bindings.item_scope(self.db, actor, "first-tunic", binding, purpose)
+        finally:
+            self.db.rollback()
+
     def test_passive_armor_load_dr_and_resistance_keep_separate_scopes(self):
         self.make("npc")
         actor = characters.load(self.db, "pc")

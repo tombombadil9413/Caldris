@@ -64,6 +64,33 @@ def require_vessel(db, item, binding):
                     "binding requires an edged weapon")
 
 
+# Hook (a), M8D shared contract v1. Initial integration is a worn work tunic only.
+# The catalogue entry stays staged until the shared event/cause consumer is installed.
+def item_scope(db, actor, lot_id, ref, purpose):
+    """Return one vetted item scope for the shared check resolver."""
+    fields(ref, ("id", "version"))
+    line = eq.lot(actor, identifier(lot_id))
+    require(ref in line.get("enchants", ()), "binding not on the claimed lot")
+    vessel = c.record(db, line["entry"], {"equipment"})
+    require(line["entry"] == {"id": "item.work_tunic", "version": 1}
+            and vessel.get("profile", {}).get("category") == "clothing"
+            and eq.where(line) == "torso" and line["count"] == 1, "incompatible worn vessel")
+    require(eq.active(line) and ref["id"] not in line.get("disabled", {}), "binding inactive or suppressed")
+    require(ref["id"] == "enchant.steady_heart" and type(ref["version"]) is int and ref["version"] == 1,
+            "unreviewed item scope revision")
+    data = c.record(db, ref, {"enchantment"})
+    raw = data.get("catalogue_source")
+    require(isinstance(raw, str) and sha256(raw.encode()).hexdigest()
+            == "c4c8c4b5f03be67bab91234ce59a929ef96881db817f57e5d8feeda3bed3e6b8",
+            "unreviewed item scope source")
+    require(data["wearer_load"] == data["item_capacity"] == 2 and data["power_source"] == "self_sustaining",
+            "item scope energy or capacity mismatch")
+    require(purpose == "resist_supernatural_fear", "no such item scope purpose")
+    return dict(purpose=purpose, skills=("any",), contexts=("resistance",), attributes=None,
+                grant="bonus", amount=2, against="fear", excludes=(), group=None,
+                cause="supernatural_fear", capability=("bonus", purpose, ("resistance",), "fear", "supernatural_fear"))
+
+
 def validate_energy(spec):
     mode = spec["type"]
     common = ("type", "requires_personal_mp")
