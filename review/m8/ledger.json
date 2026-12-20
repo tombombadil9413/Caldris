@@ -22901,9 +22901,20 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S2.reaction-protection",
+  "rules": [
+   "VII.3",
+   "D02",
+   "D07",
+   "D08"
+  ],
+  "covers": "reaction, declared before the roll: disadvantage on one aware incoming sight-dependent attack; refined willing creature within 3 m; mastered within 10 m",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::AttackConditions.test_afterimage_reaction_only_against_sight_attacks"
+  ]
  },
  {
   "family": "spell",
@@ -22941,9 +22952,22 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S4.sight-defense",
+  "rules": [
+   "VI",
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, self: the first declared sight-dependent attack against the target each round has disadvantage, 1 min; refined willing touched creature; mastered first two",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::AttackConditions.test_blur_first_sight_attack_each_round",
+   "test_m8_spells.py::AttackConditions.test_mirror_double_spent_after_blur"
+  ]
  },
  {
   "family": "spell",
@@ -23041,9 +23065,23 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S4.attack-condition",
+  "rules": [
+   "VI",
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "15 m, against magical resistance: disadvantage on the target's next attack roll within one round, then expended; refined 30 m",
+  "blocked": {
+   "mastered next intimidation-resistance disadvantage": "R-M8-05"
+  },
+  "tests": [
+   "test_m8_spells.py::AttackConditions.test_dread_disadvantage_on_next_attack_only"
+  ]
  },
  {
   "family": "spell",
@@ -23211,9 +23249,21 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S4.sight-defense",
+  "rules": [
+   "VI",
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, self: the next declared sight-dependent attack against the caster has disadvantage, then the duplicate vanishes, 1 min; refined placement up to 5 m (no mechanical change); mastered withstands two; never stacks with Blur",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::AttackConditions.test_mirror_double_spent_after_blur"
+  ]
  },
  {
   "family": "spell",
@@ -23331,9 +23381,21 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S4.attack-condition",
+  "rules": [
+   "VI",
+   "D01",
+   "D05",
+   "D07",
+   "R-M8-05"
+  ],
+  "covers": "concentration, 15 m, against magical resistance: -2 to the target's attack rolls and physically demanding checks for 1 min; refined 30 m; mastered -3",
+  "blocked": {},
+  "tests": [
+   "test_m8_spells.py::AttackConditions.test_phantom_pain_penalises_attacks_and_demanding_checks"
+  ]
  },
  {
   "family": "spell",

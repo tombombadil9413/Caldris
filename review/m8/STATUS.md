@@ -1,4 +1,4 @@
-# M8 status · inventory, baseline and spell batches S1–S3
+# M8 status · inventory, baseline and spell batches S1–S4
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
@@ -49,7 +49,7 @@ The authored families reconcile with the handoff:
 I verified the source archives: digests are recorded in `summary.json`, and the spell, equipment and enchantment importers re-check their internal manifests.
 
 **Current executable status, as counted rather than claimed.**
-- **Spells:** 8 are `ready` (the M3-reviewed programs), 28 are `tested` (batches S1, S1b, S2 and S3), and 284 are `staged`. The ledger was regenerated at `f5eff12`. The regression is 258 tests OK on Python 3.13.18 and 3.12.3.
+- **Spells:** 8 are `ready` (the M3-reviewed programs), 33 are `tested` (batches S1–S4), and 279 are `staged`. The ledger was regenerated at `ab95dcc`. The regression is 263 tests OK on Python 3.13.18 and 3.12.3.
 - **Other families:** every entry is listed as `staged` with family triage pending. Some gear facets already execute through M4/M5 handlers: weapon dice and type, armor DR, shield defense, and mass, price and quantity. Their per-entry readiness will be established, not assumed, when each family's batch audits them.
 
 Triage of the staged spells into work groups (deterministic from authored fields; this is triage, not a blocker):
@@ -187,10 +187,28 @@ The authored circumstance, such as "dim light or shadow", stays the adjudicator'
 | `radiance.courage` | Advantage against ordinary fear, Refined 20 m; Mastered second creature blocked (R-M8-01 multi-target) |
 | `storm.wind_step` | Full: movement +3 m without stacking; Refined willing touched creature; Mastered 1 h |
 
+## 4e. Batch S4 · attack-side conditions and sight-dependent defenses
+
+The `condition` op now has a closed channel set. Attacks and spell attacks read two kinds of state:
+- **The attacker's own afflictions.** Dread gives disadvantage on its next attack roll, expended or expiring after one round. Pain gives −N to attack rolls and to physically demanding checks. "Physically demanding" uses the one existing M4 definition.
+- **The defender's protections against a declared sight-dependent attack.** Blur covers the first N such attacks each round. A mirror duplicate is spent per attack and vanishes at zero, and it never stacks with Blur. The afterimage reaction covers one attack.
+
+Advantage and disadvantage use the existing two-die resolution, so they cancel and do not stack.
+
+| Entry | Coverage |
+|---|---|
+| `umbra.dread` | Against magical resistance (R-M8-05); Refined 30 m. The Mastered intimidation-resistance rider is blocked (R-M8-05). |
+| `umbra.phantom_pain` | Full: concentration, −2 (Mastered −3), Refined 30 m |
+| `umbra.blur` | Full: Refined willing touched creature; Mastered first two attacks per round |
+| `umbra.mirror_double` | Full: Mastered two duplicates; Refined placement is positional only |
+| `umbra.afterimage` | Full: reaction; Refined willing creature within 3 m; Mastered 10 m |
+
 ## 5. Next batches
 
-1. **Done:** S2, S1b and S3 (see §4b–4d).
-2. **S-CONDITION and attack-side modifiers:** restraints with escape DC and barrier HP, blindness, dread, phantom pain, blur and mirror double. These extend the existing grapple condition machinery.
+1. **Done:** S2, S1b, S3 and S4 (see §4b–4e).
+2. **Spell restraints** (snare, prison, root grip), after R-M8-05.
+3. **Fall reactions** (featherfall, water cushion), with a declared trauma cause.
+4. **Multi-target restoration** (`dawn_chorus`) and **mana transfer**.
 3. **S-AREA:** typed exposure without scene geometry. This needs a ruling first (§6, R-M8-01).
 4. **Detection and sensing** (S-PERSIST senses) and **anti-magic** (D05).
 5. **Perks** (M8C), which unlock the perk-tree view and Overcast. They proceed in parallel, because they do not depend on the spell rulings.
@@ -211,4 +229,10 @@ The authored circumstance, such as "dim light or shadow", stays the adjudicator'
   - *Implemented reading.* "Physical attack" (`arcane.shield`) covers any attack roll against physical defense, including spell attacks that target it.
   - *Narrowed for now.* "Physical projectile" (`storm.wind_ward`) covers ranged weapon attacks only. Spell projectiles such as `force_dart` are excluded until ruled.
   - *Narrowed for now.* "Supernatural attack" (`radiance.radiant_ward`) covers spell damage only. Creature abilities will join it once creature attacks are typed (M8E).
+- **R-M8-05 · Meaning of `hostile` and `opposed_magic`.**
+  - *The gap.* The authored source does not define `hostile` (22 spells) or `opposed_magic` (8 spells).
+  - *Implemented reading.* `hostile` is an INT spell attack against magical resistance. `radiance.rebuke` states this explicitly.
+  - *Proposed reading.* `opposed_magic` is the opposed contest several Umbra entries spell out: the target's SPI plus resistance skill against the caster's INT plus current plus affinity, with ties to the defender.
+  - *Current dependence.* `umbra.dread` and `umbra.phantom_pain` rely on the `hostile` reading and carry R-M8-05 in their rule IDs, so a different ruling flips exactly those mappings back to review.
+  - *Escape from spell restraints.* Arcane Snare, Ice Prison and Stone Snare say only "physical opposition", so their escape contests also need this ruling.
 - **R-M8-03 · Object and terrain targets** (B-NONLIVING). These need an object-state model, or a declaration that such effects are DM-adjudicated narrative with no mechanical state.
