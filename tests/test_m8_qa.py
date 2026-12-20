@@ -9,7 +9,7 @@ import test_m8_spells as sp
 from test_m3 import Faces, HARM
 from test_m6 import pack
 from test_m8_spells import ref, TRAIL
-from engine import atlas, catalogue_map as cm, characters as c, equipment as eq, host, kernel as k, world
+from engine import atlas, catalogue_map as cm, characters as c, equipment as eq, host, kernel as k, portable, world
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -170,6 +170,57 @@ class QA(sp.M3):
             self.dm("travel", actor="foe", route="ab", mode="wagon", background=True)
         self.dm("travel", actor="foe", route="ab", mode="wagon", background=True, passenger="Bound and carted")
         self.assertEqual(atlas.presence(self.db, "foe")["kind"], "travel")         # carriage is distinct
+
+    def grip(self, faces=(19,)):
+        grip = ref("verdance.root_grip")
+        return self.op(dict(op="cast", actor="sn", target="foe", spell=grip, distance_m=10, vitality=False, public=True,
+                            requirements=cm.SPELLS["verdance.root_grip"]["program"]["requirements"]), list(faces))
+
+    def test_qa005_a_hampered_walker_travels_at_half_pace(self):
+        # Hampered halves movement; it is not total restraint. A hampered walker departs at half pace, a mount stays
+        # refused, and the pace returns to full when the hold ends, keeping the progress made.
+        self.learn("sn", [ref("verdance.root_grip")])
+        self.make("foe")
+        self.world("sn", "foe")
+        self.assertEqual(self.grip()["restraint"], {"condition": "hampered"})
+        with self.assertRaisesRegex(ValueError, "movement restricted: hampered"):
+            self.dm("travel", actor="foe", route="ab", mode="horse", background=True)
+        start = k.state(self.db)["seconds"]
+        self.walk("foe")
+        j = atlas.presence(self.db, "foe")
+        full = j["duration"]
+        self.assertEqual((j["terms"]["pace_divisor"], self.db.execute("SELECT due FROM journey WHERE actor='foe'").fetchone()[0]),
+                         (2, start + 2 * full))
+        self.tick(30)
+        self.assertEqual(atlas.presence(self.db, "foe")["elapsed"], 15)
+        portable.export(self.db, self.root / "half.zip"); portable.restore(self.root / "half.zip", self.root / "half")
+        self.assertEqual(atlas.presence(k.connect(self.root / "half/state.sqlite"), "foe")["elapsed"], 15)
+        self.tick(30)                                                            # the 1 min hold expires
+        j = atlas.presence(self.db, "foe")
+        self.assertEqual((j["elapsed"], "pace_divisor" in j["terms"]), (30, False))
+        self.assertEqual(self.db.execute("SELECT due FROM journey WHERE actor='foe'").fetchone()[0], start + 60 + full - 30)
+        self.tick(full - 30)
+        self.assertEqual(atlas.presence(self.db, "foe"), dict(kind="place", place="b", version=1))
+
+    def test_qa005_a_hold_on_a_walker_halves_pace_until_released(self):
+        self.learn("sn", [ref("verdance.root_grip")])
+        self.make("foe")
+        self.world("sn", "foe")
+        self.walk("foe", party="pair")
+        self.walk("sn", party="pair")
+        self.tick(30)
+        self.grip()                                                              # cast on a fellow traveller
+        j = atlas.presence(self.db, "foe")
+        self.assertEqual((j["status"], j["terms"]["pace_divisor"], j["elapsed"]), ("moving", 2, 30))
+        self.tick(20)
+        self.assertEqual(atlas.presence(self.db, "foe")["elapsed"], 40)
+        esc = dict(op="release_condition", actor="foe", target="foe", source="sn", condition="hampered",
+                   route="escape", reason="Tears free", public=True, ability=dict(attribute="STR", skill="Athletics"))
+        self.assertTrue(self.op(esc, [20, 1])["released"])
+        j = atlas.presence(self.db, "foe")
+        self.assertEqual((j["status"], "pace_divisor" in j["terms"], j["elapsed"]), ("moving", False, 40))
+        self.tick(j["duration"] - 40)
+        self.assertEqual(atlas.presence(self.db, "foe")["kind"], "place")
 
     def test_qa005_walking_resumes_after_expiry_and_a_hold_pauses_a_journey(self):
         self.learn("sn", [ref("arcane.arcane_snare")], **sp.AreaDamage.LV2)

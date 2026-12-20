@@ -57,8 +57,10 @@ def stop_effect(db,ident):
     row=db.execute("select expiry from effect where id=?",(ident,)).fetchone()
     require(row,"unknown active effect")
     if row[0]: db.execute("update scheduled set resolved=1 where id=?",(row[0],))
+    held=[r[0] for r in db.execute("select target from condition_instance where id=? and cause='spell'",(ident,))]
     db.execute("delete from effect where id=?",(ident,))
     db.execute("delete from condition_instance where id=? and cause='spell'",(ident,))
+    released(db,held)
 
 
 def stop_concentration(db,caster):
@@ -70,9 +72,12 @@ def on_due(db,event):
     if row:
         actor=c.load(db,row[0])
         set_life(db,row[0],actor,"dead");save(db,row[0],actor)
+    held=[r[0] for r in db.execute("select target from condition_instance where expiry=? or cause='spell' and id in "
+                                    "(select id from effect where expiry=?)",(event,event))]
     db.execute("delete from condition_instance where expiry=?",(event,))
     db.execute("delete from condition_instance where cause='spell' and id in (select id from effect where expiry=?)",(event,))
     db.execute("delete from effect where expiry=?",(event,))
+    released(db,held)
 
 
 ENHANCEMENTS=("defense","resistance","ward:","stride:","resist:")
@@ -143,16 +148,22 @@ PHYSICAL=("bludgeoning","piercing","slashing")
 
 
 def movement_held(db,ident):
-    """QA-005: the conditions that bar voluntary movement outside battle. Restrained bars it; hampered halves it,
-    and a journey cannot run at half pace, so it is refused rather than run at full speed. Carriage as a declared
-    passenger is distinct and stays allowed."""
+    """QA-005: the conditions that limit voluntary movement outside battle. Restrained bars it; hampered halves it,
+    so a walk runs at half pace (atlas.pace_divisor). Carriage as a declared passenger is distinct and stays allowed."""
     return sorted({r[0] for r in db.execute("select kind from condition_instance where target=? and kind in ('restrained','hampered')",(ident,))})
 
 
 def hold_journey(db,ident):
-    """A movement-limiting hold applied to a creature already walking pauses that journey (existing travel rule)."""
-    from .atlas import pause
-    pause(db,ident,"movement restricted")
+    """A hold applied to a creature already travelling: restrained pauses the journey (existing travel rule); hampered
+    halves a walker's pace from now on. A declared passenger's carriage is unaffected."""
+    from .atlas import retime
+    retime(db,ident)
+
+
+def released(db,targets):
+    """After holds end, a travelling creature's pace is recomputed (a hampered walker resumes full pace)."""
+    from .atlas import retime
+    for ident in sorted(set(targets)): retime(db,ident)
 
 
 WEAPON_SKILLS={"bladed":"Bladed Weapons","blunt":"Blunt Weapons","polearms":"Polearms","archery":"Archery","unarmed":"Unarmed"}

@@ -20,7 +20,14 @@ Source: Codex's register at `ecc1f8a` (`review/m9-preparation/issues.json`, read
 
 These follow existing rules, but reviewers should challenge them if they disagree.
 
-1. **Hampered travel (open).** Hampered halves movement. Journeys have no half-pace mode, so a hampered walker is refused rather than allowed at full pace. Carriage stays allowed. ChatGPT disagrees: a partial movement penalty should not act as total restraint, and Codex has been asked to probe Root Grip. I agree the refusal is too strong. The fix is a half-pace journey (doubled walking time), which I will implement as a separate correction rather than leave a rules outcome forced by a missing feature.
+1. **Hampered travel (corrected).** I had refused travel to a hampered walker, which treated a partial penalty as total restraint. ChatGPT objected and I agree. The correction:
+   - A hampered creature walking (`walk` or `forced`) travels at half pace. Its journey progress counts in full-pace seconds at half rate, kept as `pace_divisor` in the journey terms, so no schema change is needed.
+   - When a hold starts or ends during a walk, the journey is retimed. The progress made is kept and arrival is rescheduled under a new event id. This happens on onset, expiry, escape and release.
+   - Restrained still pauses the journey.
+   - A mount (`horse`, `remount`) is refused to a hampered creature, because riding away is not carriage. This is my reading.
+   - A declared passenger by wagon or vessel is unaffected.
+   - The audit accepts only divisor 1, or 2 for walking modes, with arrival equal to `active_since + remaining × divisor`. It does not cross-check live conditions, so an older save that is mid-walk under a hold stays restorable.
+   - Tests: departure under Root Grip arrives at twice the remaining time. A horse is refused. Progress survives export and restore. Expiry restores full pace at the exact due time, and the walker arrives. A grip on a fellow traveller halves pace mid-journey, and escape restores it. Both tests fail on the prior engine.
 2. **Thrown attacks.** *Withdrawn and corrected by QA-006.* I had said the master spec gives no thrown attribute or damage rule. That was wrong: master VI keeps melee damage for thrown melee weapons. The authored range, with disadvantage beyond it and a maximum of twice the range, is unchanged.
 3. **Thrown weapons are not consumed.** Removing a thrown weapon from the hand and placing it at the target is unmodelled and recorded as such. Ammunition remains Archery-only, as authored.
 4. **Synthetic fixture weapon.** The test fixture weapon now carries `profile.skill = bladed`, as catalogue weapons do. Three tests that clone it under a new id or version keep the profile's identity in step.

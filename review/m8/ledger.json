@@ -31666,6 +31666,8 @@
   "covers": "concentration, 10 m near living roots, against magical resistance: movement halved until escape, 1 min; refined 20 m; mastered restrained instead where the DM declares roots sufficient to restrain, otherwise halved",
   "blocked": {},
   "tests": [
+   "test_m8_qa.py::QA.test_qa005_a_hampered_walker_travels_at_half_pace",
+   "test_m8_qa.py::QA.test_qa005_a_hold_on_a_walker_halves_pace_until_released",
    "test_m8_spells.py::Restraints.test_root_grip_halves_movement_then_mastered_restrains"
   ]
  },

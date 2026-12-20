@@ -470,13 +470,13 @@ Details and tests are in [QA-CORRECTIONS.md](QA-CORRECTIONS.md). The binding dec
 - **R-M8-07(c).** `start_project` accepts optional `reservoirs` (`[{focus, limit}]`, the same draw rules as casting) for an alchemy bill. An Unkindled brewer can brew a magic-dependent formula from a donor-charged reservoir. A shortfall is refused and never taken from vitality.
 - **Pottery.** It is a trade skill, so Clay Jug is mapped: 150 of 150 manufacturing recipes.
 - **Shield STR.** The minimum-STR reading in §4o is now player-approved.
-- **Regression:** 319 tests, exit 0, on Python 3.12.3 and 3.13.18. The ledger shows recipes 150 tested, formulas 75 tested and 5 staged, consumables 26 tested and 54 staged. Its summary now names `parent_commit` with input digests, since the commit that holds it is the evidence pin.
-- **Open.** Hampered walkers are still refused travel (QA-CORRECTIONS interpretation 1). A half-pace journey is the next correction.
+- **Regression:** 319 tests (321 with the hampered-travel follow-up), exit 0, on Python 3.12.3 and 3.13.18. The ledger shows recipes 150 tested, formulas 75 tested and 5 staged, consumables 26 tested and 54 staged. Its summary now names `parent_commit` with input digests, since the commit that holds it is the evidence pin.
+- **Hampered travel (follow-up commit).** A hampered walker now travels at half pace, retimed when the hold starts or ends. Restrained still pauses, and a mount is refused. See QA-CORRECTIONS interpretation 1.
 
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
-2. **Next correction:** the half-pace journey for hampered walkers.
+2. **Done:** the half-pace journey for hampered walkers.
 3. **M8E creatures (100):** instantiation and typed abilities.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.

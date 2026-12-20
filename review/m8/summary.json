@@ -8,13 +8,13 @@
    "version": 1
   }
  },
- "parent_commit": "b6a656941a74418bf1a53677981d49222677901e",
+ "parent_commit": "0e275a45009984346e1537c10a4690c3fdc62e70",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "engine/accounts.py": "017c17d3183e919b8476a54517da5b7e5aafe6d0a5cbc83e25d3a438041b78c9",
-  "engine/adjudication.py": "35e84064aad6769dc207fedd8532f6fa2889f2d5b4b438f982265d269e9ed196",
-  "engine/atlas.py": "bf871155eefa3cfb6240f8a64db9aa09e58e4a1b0279518614dc4ad745a888e9",
+  "engine/adjudication.py": "95785b18bc9d7ee3bd07244ea67b7bbe2306215d19b589c54d7c9f179c410512",
+  "engine/atlas.py": "fe6b95a6501cba7f8383267b4f3c638f0005e7fce3e7c57727d927c681163589",
   "engine/author.py": "537091962260099866f2b3342432f2586923163a7b7882c061f40ddf3eece5b4",
   "engine/bindings.py": "e6916c5ddc1a9fef46c02ba58b8cfd76bcd92bc766451972b2133396673619b8",
   "engine/catalogue_integration.py": "85f4cfbe342806d4dfaca99717413f2efe222e35e8ca394cfa7feae2a7403bd0",
@@ -22,7 +22,7 @@
   "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
   "engine/characters.py": "e42098f87342084cfa857d43c829f60148b7216aa2b84fc40997e4d2ff671a02",
   "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
-  "engine/encounter.py": "5f4a7675bb32fe997f699d9cd690e7e8d4a2b217990d39c70660a3937bb922b5",
+  "engine/encounter.py": "12a34c5ba11031adeb778a27bb28fe2be9ceae3523124b2d627eb0872820341c",
   "engine/equipment.py": "c2164e6536da2c807d2d474396e42c141f89e8c3e403088f814410cb02e0c698",
   "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
   "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
@@ -57,7 +57,7 @@
   "tests/test_m8_equipment.py": "1d4e4e12f3344a3d46aa572f2a03d76e0ac09ccbdee990b0595a7fb03215db6d",
   "tests/test_m8_portable.py": "c4fb36d0ba4a2909aa996735d99230070d6fe31dc55eab2a33c6495ef75f95dd",
   "tests/test_m8_production.py": "8b9de03a00731d765b7cd00a3b066461bd343255e6f4dc0d78da6d1c3e6b1fc4",
-  "tests/test_m8_qa.py": "7b5515d2abd78cdf6f39901ae7dac030aaa8924c89c28a662d401a5cab5d5cc4",
+  "tests/test_m8_qa.py": "7f48403d5bc78e4201447309bcd4717adc08f8fbd7169a79bdc66f1a6677bc9f",
   "tests/test_m8_spells.py": "6deb8473e37dae5f95b1f6275e6c86580278635517696ca9305f6e3f5c45b631",
   "tests/test_pg_review.py": "db1798b3d2ff8332f70f034d2441cf5355e9a646cb9fb0bd71382b870f14757c"
  },

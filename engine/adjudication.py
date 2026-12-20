@@ -30,6 +30,8 @@ def condition(db,target,source,kind,cause,seconds=None,live=True):
 def remove_condition(db,row):
     if row["expiry"]: db.execute("update scheduled set resolved=1 where id=?",(row["expiry"],))
     db.execute("delete from condition_instance where id=?",(row["id"],))
+    from .encounter import released
+    released(db,[row["target"]])
 
 
 def release(db,a,rolls):

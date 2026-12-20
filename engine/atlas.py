@@ -159,7 +159,9 @@ def audit(db):
                 integer(r["active_since"],r["started"],kernel.state(db)["seconds"])
             require((r["active_since"] is not None)==(j["status"]=="moving"),"invalid travel clock")
             if j["status"]=="moving":
-                require(r["active_since"]+r["duration"]-r["elapsed"]==r["due"],"invalid arrival time")
+                divisor=terms.get("pace_divisor",1)
+                require(divisor==1 or divisor==2 and r["mode"] in WALKING,"invalid travel pace")
+                require(r["active_since"]+(r["duration"]-r["elapsed"])*divisor==r["due"],"invalid arrival time")
         scheduled=db.execute("SELECT resolved FROM scheduled WHERE id=?",(r["event"],)).fetchone()
         require(bool(scheduled[0])==(j["status"]!="moving"),"invalid travel callback")
 
@@ -244,8 +246,8 @@ def presence(db,actor):
     if r["status"]=="legacy":
         return dict(kind="travel",status="legacy",destination=r["destination"],route=r["route"])
     elapsed=r["elapsed"]
-    if r["active_since"] is not None:
-        elapsed+=kernel.state(db)["seconds"]-r["active_since"]
+    if r["active_since"] is not None:  # progress, in full-pace seconds; a hampered walker advances at half pace
+        elapsed+=(kernel.state(db)["seconds"]-r["active_since"])//json.loads(r["terms"]).get("pace_divisor",1)
     return dict(kind="travel",status=r["status"],origin=r["origin"],destination=r["destination"],mode=r["mode"],
                 route=r["route"],elapsed=elapsed,duration=r["duration"],remaining=r["duration"]-elapsed,
                 generation=r["generation"],terms=json.loads(r["terms"]),reason=r["reason"])
@@ -319,13 +321,54 @@ def pause(db,actor,reason):
                (j["elapsed"],reason,actor))
 
 
+WALKING=("walk","forced")
+
+
+def pace_divisor(db, actor, mode, passenger):
+    """QA-005 and its half-pace correction. Restrained: only as a declared passenger by wagon or vessel. Hampered
+    halves the creature's own movement, so a hampered walker travels at half pace (divisor 2) rather than being
+    refused; a mount is not the creature's own movement and stays refused. Returns None when travel is barred."""
+    held = encounter.movement_held(db, actor)
+    if not held:
+        return 1
+    if passenger is not None and (mode in world.VESSELS or mode=="wagon"):
+        return 1
+    return 2 if held==["hampered"] and mode in WALKING else None
+
+
 def carried(db, actor, mode, passenger):
-    """QA-005: a creature under a movement-limiting hold departs or resumes only as a declared passenger."""
     from .resolution import label
     held = encounter.movement_held(db, actor)
-    if held:
-        require(mode in world.VESSELS or mode=="wagon", "movement restricted: "+", ".join(held))
-        label(passenger)
+    if held and (mode in world.VESSELS or mode=="wagon"):
+        label(passenger)                                  # carriage needs a declared carrier
+    divisor = pace_divisor(db, actor, mode, passenger)
+    require(divisor is not None, "movement restricted: "+", ".join(held))
+    return divisor
+
+
+def retime(db, actor):
+    """A hold that starts or ends during a walk changes its pace: progress so far is kept and arrival rescheduled
+    under a new event id. A hold that bars the current mode pauses the journey (existing travel rule)."""
+    j=presence(db,actor)
+    if j.get("status")!="moving":
+        return
+    divisor=pace_divisor(db,actor,j["mode"],j["terms"].get("passenger"))
+    if divisor is None:
+        pause(db,actor,"movement restricted")
+        return
+    terms=j["terms"]
+    if terms.get("pace_divisor",1)==divisor:
+        return
+    terms.pop("pace_divisor",None)
+    if divisor!=1: terms["pace_divisor"]=divisor
+    now=kernel.state(db)["seconds"]
+    old=db.execute("SELECT event FROM journey WHERE actor=?",(actor,)).fetchone()[0]
+    event=f"{old}~{now}"
+    due=integer(now+(j["duration"]-j["elapsed"])*divisor)
+    db.execute("UPDATE scheduled SET resolved=1 WHERE id=?",(old,))
+    db.execute("INSERT INTO scheduled VALUES(?,?,?,0,0,0)",(event,due,"Arrival"))
+    db.execute("UPDATE journey SET event=?,due=? WHERE actor=?",(event,due,actor))
+    db.execute("UPDATE journey_state SET active_since=?,elapsed=?,terms=? WHERE actor=?",(now,j["elapsed"],kernel.encode(terms),actor))
 
 
 def resume(db,a,event):
@@ -336,7 +379,7 @@ def resume(db,a,event):
     require(j.get("status")=="paused" and integer(a["generation"])==j["generation"],"stale travel decision")
     label(a["basis"])
     sheet=characters.load(db,actor)
-    carried(db, actor, j["mode"], a.get("passenger"))
+    divisor=carried(db, actor, j["mode"], a.get("passenger"))
     if not sheet["resources"]["hp"]:
         require(j["mode"] in world.VESSELS or j["mode"]=="wagon","unsupported passenger")
         label(a.get("passenger"))
@@ -351,8 +394,11 @@ def resume(db,a,event):
         terms["returning"]=True
         destination=j["origin"]
         elapsed=j["duration"]-elapsed
+    terms.pop("pace_divisor",None)
+    if divisor!=1: terms["pace_divisor"]=divisor
+    if a.get("passenger") is not None: terms["passenger"]=a["passenger"]
     now=kernel.state(db)["seconds"]
-    due=integer(now+j["duration"]-elapsed)
+    due=integer(now+(j["duration"]-elapsed)*divisor)
     db.execute("INSERT INTO scheduled VALUES(?,?,?,0,0,0)",(event,due,"Arrival"))
     db.execute("UPDATE journey SET event=?,due=?,destination=? WHERE actor=?",(event,due,destination,actor))
     db.execute("""UPDATE journey_state SET active_since=?,generation=generation+1,elapsed=?,terms=?,
@@ -364,12 +410,12 @@ def travel(db, a, event):
     from .resolution import label
     fields(a, ("op","actor","route","mode"), ("weather_percent","vessel_km_day","pace","background","party","onboard","passenger"))
     actor = a["actor"]
-    carried(db, actor, a["mode"], a.get("passenger"))
+    divisor = carried(db, actor, a["mode"], a.get("passenger"))
     require(not db.execute("SELECT active FROM encounter_guard").fetchone()[0], "travel during combat")
     require(not db.execute("SELECT 1 FROM journey WHERE actor=?", (actor,)).fetchone(), "already travelling")
     terms = plan(db,**{k:v for k,v in a.items() if k not in ("op","background","party","onboard","passenger")})
     now=kernel.state(db)["seconds"]
-    due = integer(now+terms["seconds"])
+    due = integer(now+terms["seconds"]*divisor)
     sheet = characters.load(db,actor)
     record=world.item(db,a["route"])
     pins=dict(weather_percent=a.get("weather_percent",100),pace=a.get("pace","standard"),
@@ -386,6 +432,8 @@ def travel(db, a, event):
         pins["party"]=label(a["party"])
     if "passenger" in a:
         pins["passenger"]=a["passenger"]
+    if divisor!=1:
+        pins["pace_divisor"]=divisor
     db.execute("INSERT INTO scheduled VALUES(?,?,?,0,0,0)", (event,due,"Arrival"))
     db.execute("INSERT INTO journey VALUES(?,?,?,?,?,?)", (actor,a["route"],terms["destination"],due,event,a["mode"]))
     db.execute("""INSERT INTO journey_state(actor,origin,started,duration,active_since,status,terms)
@@ -395,7 +443,7 @@ def travel(db, a, event):
     discover(db,actor,a["route"],"discovered")
     if boolean(a.get("background",False)):
         return {"concealed":True}
-    out = kernel.advance(db,terms["seconds"])
+    out = kernel.advance(db,terms["seconds"]*divisor)
     if out["seconds"]<due or db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
         pause(db,actor,"interruption")
     out["arrived"] = presence(db,actor).get("place")==terms["destination"]
