@@ -78,7 +78,7 @@ class Coverage(Perks):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 66, "partial": 13, "pending": 50, "blocked": 21})
+        self.assertEqual(counts, {"complete": 76, "partial": 11, "pending": 38, "blocked": 25})   # M8.2
 
     def test_a_changed_catalogue_row_fails_closed(self):
         data = copy.deepcopy(c.record(self.db, perk("vit.hardy"), {"perk"}))
@@ -109,7 +109,7 @@ class Purchase(Perks):
         with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
             self.buy("pc", "vit.iron_constitution")
         with self.assertRaisesRegex(ValueError, "not yet executable"):
-            self.buy("pc", "vit.second_wind")                                     # pending: once-per-encounter use
+            self.buy("pc", "int.well_read")                                       # pending: no consumer yet
         self.assertEqual(c.load(self.db, "pc"), before)
         self.buy("pc", "int.clinical_eye")
         self.buy("pc", "int.field_scholar")
@@ -280,8 +280,8 @@ class Respec(Perks):
         self.assertEqual(len(tree), 150 + 1)                                       # the native fixture perk too
         self.assertEqual(tree["perk.vit.resilient"]["state"], "learned")
         self.assertEqual(tree["perk.vit.hardy"]["state"], "available")
-        self.assertEqual(tree["perk.vit.second_wind"]["state"], "locked")
-        self.assertIn("not yet executable", tree["perk.vit.second_wind"]["reasons"])
+        self.assertEqual(tree["perk.int.well_read"]["state"], "locked")
+        self.assertIn("not yet executable", tree["perk.int.well_read"]["reasons"])
         self.assertIn("natural attribute below minimum", tree["perk.str.armor_breaker"]["reasons"])
         text = views.view(self.db, dict(view="perk_tree", viewer="pc", args=dict(tree="VIT")))["text"]
         self.assertIn("Iron Constitution [VIT tier 2] · learned · cost 1", text)
@@ -303,7 +303,7 @@ class Respec(Perks):
 
     def test_creation_and_restore_keep_the_same_perks_and_maxima(self):
         self.op(dict(op="edit_draft", actor="x", changes={**test_m3.draft(), "gear": [], "spells": [],
-                                                          "perks": [perk("vit.second_wind")],
+                                                          "perks": [perk("int.well_read")],
                                                           "stats": ZERO | {"VIT": 1, "INT": 1}}))
         self.assertEqual(c.draft_view(self.db, "x")["invalid"], "perk not yet executable")
         self.make("pc", perks=[perk("vit.hardy"), perk("int.analyze")], stats=ZERO | {"VIT": 1, "INT": 1})
@@ -365,9 +365,13 @@ class Entries(Perks):
             "perk.str.sweeping_strike", "perk.str.wrestling_expert", "perk.str.brutal_critical", "perk.agi.marksmans_eye",
             "perk.agi.deadeye", "perk.agi.escape_artist", "perk.agi.longshot", "perk.vit.long_haul",
             "perk.vit.efficient_exertion", "perk.int.methodical_craftsman", "perk.int.steady_hands", "perk.int.clinical_authority",
-            "perk.spi.blood_channel", "perk.spi.blood_mastery", "perk.str_vit.juggernaut")
-        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator", "perk.agi.dual_weapon_expert",
-                                  "perk.agi.precision_strike", "perk.agi_vit.trailblazer", "perk.int.master_artisan")
+            "perk.spi.blood_channel", "perk.spi.blood_mastery", "perk.str_vit.juggernaut",
+            # M8.2 limited-use lifecycle (tests/test_m82_limited_use.py) and the chain Quick Draw unlocks
+            "perk.vit.second_wind", "perk.vit.hold_the_line", "perk.vit.immovable", "perk.vit.refuse_death",
+            "perk.vit.indomitable", "perk.vit.unflagging", "perk.str.relentless_assault", "perk.agi.quick_draw",
+            "perk.agi.precision_strike", "perk.agi.dual_weapon_expert", "perk.agi.opportunist", "perk.spi.mana_nexus")
+        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
+                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan")
         self.assertEqual({k for k, p in cm.PERKS.items() if cm.perk_status(p) == "complete"},
                          set(PURCHASABLE) | set(LOCKED_BY_PREREQUISITE))
         for i, key in enumerate(PURCHASABLE):
@@ -402,8 +406,8 @@ class Entries(Perks):
                             self.check(who, skill, wrong, claim, **extra)
 
     def test_complete_entries_behind_a_pending_prerequisite_stay_locked(self):
-        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator", "perk.agi.dual_weapon_expert",
-                                  "perk.agi.precision_strike", "perk.agi_vit.trailblazer", "perk.int.master_artisan")
+        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
+                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan")
         for key in LOCKED_BY_PREREQUISITE:
             with self.subTest(key):
                 prereq = c.record(self.db, {"id": key, "version": 1}, {"perk"})["prerequisites"][0]

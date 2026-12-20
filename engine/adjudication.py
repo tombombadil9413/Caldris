@@ -5,7 +5,8 @@ from . import characters as c,kernel as k
 from .resolution import fields,integer,label,require
 
 DOWNTIME={"advance","train","study_spell","practice_spell","rest","activity","research","charge_reservoir",
-          "start_project","queue_project","work_project","finish_project","resolve_project","unbind_item","learn_recipe"}
+          "start_project","queue_project","work_project","finish_project","resolve_project","unbind_item","learn_recipe",
+          "meditate"}
 CAUSE={"restrained":"grapple","prone":"shove","displaced":"shove","disarmed":"disarm"}
 ROUTES={"grapple":("release","escape","assist","source_loss","expiry"),"shove":("recover","assist","expiry"),
         "disarm":("recover","assist","expiry"),"spell":("escape","source_loss","expiry"),

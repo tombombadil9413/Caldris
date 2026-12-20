@@ -403,6 +403,7 @@ def dispatch(db,a,aid,slot,rng):
             free_draw=(before in eq.HAND and dest=="carried") or (before=="carried" and dest in eq.HAND)
             if outer.startswith("ground/"): pass
             elif free_draw and actor.get("draw_round")!=battle["round"]: actor["draw_round"]=battle["round"]
+            elif free_draw and quick_draw(db,ident,actor,line): pass
             else: combat.consume_turn(db,ident)
         eq.move(db,actor,a)
     elif op=="transfer_item":
@@ -532,3 +533,16 @@ def settle_due(db,event):
     require(assignment["project"]==key,"production assignment mismatch")
     actor["projects"][key]["worked"]+=assignment["due"]-assignment["since"]
     combat.save(db,ident,actor)
+
+
+def quick_draw(db, ident, actor, line):
+    """M8.2 Quick Draw: once per turn, a weapon or handheld focus moves between hand and carried as a free minor
+    action once the round's native free draw is spent; with that draw it completes one switch. Never a packed
+    item (the native carried/hand rule) or armor (torso is refused above)."""
+    from . import limited
+    if kernel.lookup(db, line["entry"]["id"], line["entry"]["version"])["kind"] not in ("weapon", "focus"):
+        return False
+    use = limited.available(db, ident, actor, "quick_draw")
+    if use:
+        limited.spend(db, ident, use)
+    return bool(use)

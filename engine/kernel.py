@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=8):
+def connect(path,version_required=9):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -37,6 +37,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/m5-schema.sql").read_text())
         db.executescript((ROOT/"engine/m6-schema.sql").read_text())
         db.executescript((ROOT/"engine/m61-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m82-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -169,6 +170,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         return creatures.dispatch(db,a,encounter.Rolls(rng))
     if op in professions.ACTIONS:
         return professions.dispatch(db,a,aid,slot,rng)
+    from . import limited
+    if op in limited.ACTIONS:
+        return limited.dispatch(db,a)
     if op in encounter.ACTIONS:
         return encounter.dispatch(db,a,aid,slot,rng)
     if op in characters.ACTIONS:
@@ -248,6 +252,12 @@ def item_scope_adjudication(action):
     return isinstance(claims, list) and any(isinstance(claim, dict) and "lot" in claim for claim in claims)
 
 
+def relentless_claim(action):
+    """M8.2: whether a hostile creature posing a meaningful threat (not helpless, not staged) is a DM ruling."""
+    hits=[action]+[h for h in (action.get("attacks") if isinstance(action.get("attacks"),list) else []) if isinstance(h,dict)]
+    return any("relentless" in h for h in hits)
+
+
 def transact(db,q,rng=None,*,dm=False):
     from . import scope
     fields(q,("id","expected_revision","actions"),("guard",))
@@ -257,6 +267,7 @@ def transact(db,q,rng=None,*,dm=False):
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
     require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
                       and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a))
+                      and not relentless_claim(a)
                       for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")
@@ -277,7 +288,7 @@ def transact(db,q,rng=None,*,dm=False):
                 # M7: a migration review precedes any legacy player decision that may depend on it.
                 review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
             require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
-            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project","harvest") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project","harvest","meditate") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

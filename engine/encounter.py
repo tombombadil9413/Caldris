@@ -108,6 +108,9 @@ def interrupt_work(db, ident, actor):
 
 def set_life(db,ident,actor,status,*,cause=None):
     require(actor.get("life")!="dead" or status=="dead","true death is irreversible")
+    from . import limited
+    if status!="alive" and actor.get("life","alive")=="alive":
+        limited.record_defeat(db,ident)   # M8.2: alive to 0 HP inside an encounter (Relentless Assault's history)
     if status!="alive" and "creature" in actor and actor.get("life")!="dead":
         from .creatures import terms, zero_hp
         if terms(db,actor)["remains"]: status=zero_hp(db,ident,actor)   # R-M8-10: typed, terminal, no countdown
@@ -115,6 +118,13 @@ def set_life(db,ident,actor,status,*,cause=None):
         from .bindings import on_dying
         if on_dying(db, actor, cause):
             status = "stable"
+    window=18
+    if status=="dying" and cause=="lethal_damage" and actor.get("life","alive")=="alive":
+        # Refuse Death: the initial dying window from non-instantly-lethal damage, after any ward has declined to
+        # stabilize; once per encounter, automatic (conditional). Later damage keeps the native D02 shortening.
+        use=limited.available(db,ident,actor,"refuse_death_seconds")
+        if use:
+            limited.spend(db,ident,use);window+=use[1]
     actor["life"]=status
     if status in ("dying","dead","stable"):
         from . import atlas
@@ -128,7 +138,7 @@ def set_life(db,ident,actor,status,*,cause=None):
     cancel_deadline(db,ident)
     if status=="dying":
         event=uuid.uuid4().hex
-        due=k.state(db)["seconds"]+18
+        due=k.state(db)["seconds"]+window
         db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",
                    (event,due,"Survival deadline",))
         db.execute("insert into survival values(?,?)",(ident,event))
@@ -136,7 +146,9 @@ def set_life(db,ident,actor,status,*,cause=None):
 
 def harm_terms(terms):
     fields(terms,("dr","penetration","susceptibility","wound","lethal","injury_dc","binary"),
-           ("concentration_loss","further","overkill","location","severity","threat","structural","bypass_armor","situational_dr"))
+           ("concentration_loss","further","overkill","location","severity","threat","structural","bypass_armor","situational_dr",
+            "indomitable"))
+    require(terms.get("indomitable",True) is True,"Indomitable is declared as true or omitted")
     integer(terms["dr"]); integer(terms["penetration"])
     boolean(terms.get("bypass_armor",False));integer(terms.get("situational_dr",0))
     require(terms["susceptibility"] in ("ordinary","resistant","immune","vulnerable"),"declare typed susceptibility")
@@ -217,6 +229,12 @@ def absorb(db,ident,parts,raw,pools,magical=None):
 def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False):
     harm_terms(terms)
     living(actor)
+    indomitable=None
+    if terms.get("indomitable"):
+        # Indomitable, declared for the target before this event's RNG: rerolls a failed injury resistance check
+        # once per encounter with the same modifiers; spent only if that check is made and fails.
+        from . import limited
+        indomitable=limited.require_available(db,ident,actor,"indomitable","Indomitable")
     if not isinstance(raw,list):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
         raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
@@ -251,6 +269,10 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     elif amount*2>=info["maxima"]["hp"] or amount>=prior:
         perks=c.perk_bonuses(db,actor.get("perks",[]))
         test=rolls.check("Resist injury","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"])
+        if not binary(test,terms["binary"]) and indomitable:
+            from . import limited
+            limited.spend(db,ident,indomitable)
+            test=rolls.check("Resist injury (Indomitable reroll)","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"])
         if not binary(test,terms["binary"]): wound(actor,terms["wound"],terms)
     if actor["resources"]["hp"]==0:
         if traumatic and terms["lethal"] and terms.get("overkill") and 2*(amount-prior)>=info["maxima"]["hp"]:
@@ -820,6 +842,9 @@ def dispatch(db,a,aid,slot,rng):
         ambush=a.get("ambush",[])
         continuing=bool(db.execute("select active from encounter_guard").fetchone()[0])
         require(set(ambush)<=set(ids),"unknown ambush participant")
+        from . import limited
+        if not continuing: limited.begin_encounter(db)   # M8.2: restarting combat in a continuing encounter keeps it
+        limited.begin_battle(db)
         totals={}
         for ident in ids:
             actor=c.load(db,ident);living(actor,True)
@@ -856,13 +881,15 @@ def dispatch(db,a,aid,slot,rng):
             from .creatures import end_encounter, end_turn_marks
             end_turn_marks(db)
             db.execute("delete from combatant");db.execute("delete from battle")
+            from . import limited
+            limited.end_battle(db)
             from .creatures import battle_end_venom
             venom=battle_end_venom(db,rolls)
             # R-M8-09(b): ending the battle ends the encounter unless the DM declares it continues (the scene goes
             # on, its guard stays and its riders survive); the encounter op then ends it.
             continues=boolean(a.get("encounter_continues",False))
             if not continues:
-                end_encounter(db);db.execute("update encounter_guard set active=0")
+                end_encounter(db);limited.end_encounter(db);db.execute("update encounter_guard set active=0")
             result={"ended":True,**({"venom":venom} if venom else {}),**({"encounter_continues":True} if continues else {})}
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
@@ -955,12 +982,67 @@ def prepare_physical_item(db, attack, defender):
     return item_reaction(db, attack["target"], defender, attack["reaction_item"], {"physical_attack"})
 
 
+def relentless_terms(db,a,ident,actor,target,other):
+    """Relentless Assault, validated before any RNG: a DM-adjudicated claim (kernel.relentless_claim) that the target
+    is a hostile creature posing a meaningful threat, plus every natively checkable condition: a melee attack in a
+    managed battle against a combatant who is alive and above 0 HP, not defenseless, and not already defeated in
+    this encounter (whose defeat history must be complete). Spent only if this attack reduces the target to 0 HP."""
+    from . import limited
+    claim=a["relentless"]
+    fields(claim,("reason",));label(claim["reason"],2000)
+    require(a["op"]=="attack" and not (a.get("skill")=="Archery" or a.get("thrown") is True),"Relentless Assault needs a melee attack")
+    require(db.execute("select 1 from combatant where actor=?",(target,)).fetchone(),"Relentless Assault needs a combatant target")
+    require(other.get("life","alive")=="alive" and other["resources"]["hp"]>0,"no defeat of an already incapacitated creature")
+    require(a.get("category","ready")!="defenseless","no reward for a helpless victim")
+    require(limited.serial(db)["defeats"]==1,"this encounter's defeat history predates M8.2")
+    require(not limited.defeated(db,target),"no reward for a repeat defeat in this encounter")
+    return limited.require_available(db,ident,actor,"relentless_sp","Relentless Assault")
+
+
+def relentless_reward(db,ident,use):
+    from . import limited
+    actor=c.load(db,ident)
+    cap=c.derived(db,actor)["maxima"]["sp"]
+    gain=max(0,min(use[1],cap-actor["resources"]["sp"]))
+    actor["resources"]["sp"]+=gain
+    save(db,ident,actor)
+    return {**limited.spend(db,ident,use),"recovered_sp":gain}
+
+
+def unflagging(db,ident,actor,cost):
+    """Unflagging: once per turn, one paid physical maneuver costs 1 SP less after every other discount and the
+    armor surcharge, never below 1. A maneuver already at 1 SP (or free) leaves the use unspent. Battle turns only."""
+    from . import limited
+    if cost<2: return cost,None
+    use=limited.available(db,ident,actor,"unflagging_sp")
+    return (cost-use[1],use) if use else (cost,None)
+
+
+def hold_the_line(db,a):
+    """Hold the Line, the defender's declared reaction before the opposed roll: against a shove (displacement or
+    prone) or a grapple that declares a pull, 1 SP (0 with Immovable) and the reaction give advantage on the
+    defender's roll. Validated and paid before any RNG; the use is the reaction itself (no limited-use record)."""
+    require(a["hold_the_line"] is True,"Hold the Line is declared as true or omitted")
+    require(isinstance(a.get("target"),str) and a["target"]!=a["actor"],"invalid opposed target")
+    require(a["name"]=="shove" or "pull_m" in a,"Hold the Line answers displacement or being knocked prone")
+    who=a["target"];body=c.load(db,who);living(body,True)
+    require(c.perk_effect(db,body,"hold_the_line_sp"),"Hold the Line not held")
+    cost=0 if c.perk_effect(db,body,"hold_the_line_free") else c.perk_effect(db,body,"hold_the_line_sp")
+    require(db.execute("select 1 from combatant where actor=?",(who,)).fetchone(),"actor outside encounter")
+    consume_turn(db,who,True)
+    require(body["resources"]["sp"]>=cost,"insufficient reaction stamina")
+    body["resources"]["sp"]-=cost
+    body["rest_until"]=None
+    save(db,who,body)
+    return {"reaction":"hold_the_line","sp":cost}
+
+
 def physical(db,a,rolls,consume=True):
     op=a["op"]
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -979,6 +1061,7 @@ def physical(db,a,rolls,consume=True):
         if "creature" in actor and a.get("weapon") is None:
             from .creatures import rider_scene, terms
             rider_scene(db,bool(((terms(db,actor) or {}).get("rider") or {}).get("numbed")))
+    relentless=relentless_terms(db,a,ident,actor,target,other) if "relentless" in a else None
     item_reaction = prepare_physical_item(db, a, other)
     if consume: consume_turn(db,ident)
     if op=="decisive":
@@ -1142,9 +1225,14 @@ def physical(db,a,rolls,consume=True):
             require(maneuver in ("standard","heavy","called") or (not consume and maneuver=="offhand"),"unsupported maneuver")
             cost={"standard":0,"heavy":2,"called":3,"offhand":0}[maneuver]+weapon.get("sp",0)   # C3 volley: 3 SP
             if boolean(a.get("strenuous",maneuver=="heavy")): cost+=eq.strenuous_cost(db,actor)
+            unflagged=None
+            if maneuver in ("heavy","called"): cost,unflagged=unflagging(db,ident,actor,cost)
             require(actor["resources"]["sp"]>=cost,"insufficient stamina")
             actor["rest_until"]=None
             actor["resources"]["sp"]-=cost
+            if unflagged:
+                from . import limited
+                limited.spend(db,ident,unflagged)
             pain,dreaded=afflictions(db,ident)
             dis=dis or dreaded or impaired(db,ident,a.get("sight_dependent") is True)
             if boolean(a.get("sight_dependent",False)) and not (guard or {}).get("disadvantage"): dis=sight_guard(db,target,other) or dis
@@ -1175,6 +1263,15 @@ def physical(db,a,rolls,consume=True):
             brutal=perk("brutal_critical_dice") if hit["double_base_dice"] and stat=="STR" and melee_weapon else 0
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"])+brutal,dice["sides"],
                            damage_bonus+intrinsic+(perk("heavy_melee_damage") if heavy_melee else 0))
+            opportunist=None
+            if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]) and adv and not dis:
+                # Opportunist: once per round, 1d6 precision damage on a hit with a finesse or ranged weapon made
+                # with advantage on the roll; added before DR as its own roll, never doubled by the critical.
+                from . import limited
+                opportunist=limited.available(db,ident,actor,"opportunist_d6")
+                if opportunist:
+                    limited.spend(db,ident,opportunist)
+                    raw=max(0,raw)+rolls.dice("Opportunist precision damage",opportunist[1],6,0)
             if binding_components:
                 traits = [] if terms["susceptibility"] == "ordinary" else [terms["susceptibility"]]
                 raw = [dict(type=channel, raw=max(0, raw), armor=True, traits=traits)]
@@ -1191,6 +1288,9 @@ def physical(db,a,rolls,consume=True):
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
                   supernatural=supernatural)
         out={"damage":harm,"hit":True}
+        if op=="attack" and opportunist: out["opportunist"]=True
+        if relentless and other["resources"]["hp"]==0:
+            out["relentless"]=relentless_reward(db,ident,relentless)
         if op=="attack" and a["weapon"] is None and "creature" in actor:
             from .creatures import on_hit
             rider=on_hit(db,ident,actor,target,other,a,harm,rolls)
@@ -1408,7 +1508,9 @@ def maneuver(db,a,rolls):
               "offhand":"offhand_sp_reduction"}.get(name)
     if discount: cost=max(0,cost-sum(effects.get(discount,[])))   # M8.1 perks, before the armor surcharge
     if name in ("sprint","grapple","shove","cleave"): cost+=eq.strenuous_cost(db,actor)
+    cost,unflagged=unflagging(db,ident,actor,cost)
     require(actor["resources"]["sp"]>=cost,"insufficient maneuver stamina")
+    braced=hold_the_line(db,a) if name in ("shove","grapple") and "hold_the_line" in a else None
     # A later cleave target's ineligible reaction must not roll an earlier attack.
     if name in ("cleave", "offhand") and isinstance(a.get("attacks"), list):
         for hit in a["attacks"]:
@@ -1417,6 +1519,9 @@ def maneuver(db,a,rolls):
                 harm_for(db, defender, hit["harm"])
                 prepare_physical_item(db, hit, defender)
     actor["resources"]["sp"]-=cost
+    if unflagged:
+        from . import limited
+        limited.spend(db,ident,unflagged)
     if name!="offhand": consume_turn(db,ident)
     save(db,ident,actor)
     if name=="sprint":
@@ -1426,7 +1531,7 @@ def maneuver(db,a,rolls):
         db.execute("update combatant set movement_limit=? where actor=?",(allowance,ident))
         return {"movement_allowance_m":allowance}
     if name in ("disarm","grapple","shove"):
-        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m") if name=="grapple" else ()))
+        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m") if name=="grapple" else ())+(("hold_the_line",) if name in ("shove","grapple") else ()))
         target=c.load(db,a["target"]);living(target)
         require(a["target"]!=ident,"invalid opposed target")
         require(a["outcome"] in {"disarm":("disarmed",),"grapple":("restrained",),"shove":("displaced","prone")}[name],"invalid maneuver outcome")
@@ -1449,13 +1554,16 @@ def maneuver(db,a,rolls):
                    "shove":("resist_grapple_shove",)+(("resist_prone",) if a["outcome"]=="prone" else ())}).get(name,())
             extra+=sum(sum(mine.get(key,[])) for key in keys)
             bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+integer(t["modifier"],-100,100)
-            scores.append(rolls.dice("Opposed maneuver "+who,1,20,bonus))
+            score=rolls.dice("Opposed maneuver "+who,1,20,bonus)
+            if who=="defender" and braced:   # Hold the Line: advantage on the defender's resistance roll
+                score=max(score,rolls.dice("Opposed maneuver defender advantage (Hold the Line)",1,20,bonus))
+            scores.append(score)
         # Opposed ties favor the existing situation. Natural adjustments remain D01.
         won=scores[0]>scores[1]
         if won:
             adj.condition(db,a["target"],ident,a["outcome"],name,a.get("duration_seconds"))
             save(db,a["target"],target)
-        out={"applied":won}
+        out={"applied":won,**({"hold_the_line":braced} if braced else {})}
         if won and name=="shove" and a["outcome"]=="displaced" and effects.get("shove_extra_displacement_m"):
             out["extra_displacement_m"]=sum(effects["shove_extra_displacement_m"])   # Forceful Blow, if space permits
         if won and "pull_m" in a: out["pulled_m"]=a["pull_m"]   # the frog's tongue: the declared feasible pull

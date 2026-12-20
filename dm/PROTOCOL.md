@@ -69,6 +69,17 @@ python caldris.py --text view '{"view":"journal","viewer":"pc"}'
 
 Views: sheet, spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items; its text lists only disclosed names, connections and distances; `svg` is null when nothing is drawable yet, and the text still stands), calendar (`args` calendar), and creator (the viewer's own open draft, before confirmation). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
 
+### Limited-use perks (M8.2)
+
+The engine records each use against a native scope. A scope is a battle turn or round, the current encounter, or the actor's completed safe 8-hour rests. You never name a scope. The sheet's `limited_uses` shows each held use as available, spent, or having no current scope.
+
+- `use_perk` (Second Wind) is an action inside an encounter.
+- `meditate` (Mana Nexus) takes ten uninterrupted minutes outside combat. It is terminal, and an interruption restores nothing.
+- Declare `indomitable: true` in the target's harm terms before an event's dice. Declare `hold_the_line: true` on a shove, or on a grapple that declares a pull. A declaration whose use or reaction is unavailable is refused.
+- `relentless: {"reason": ...}` on a melee attack needs `adjudicate: true`: it is your ruling that the target is a hostile, meaningful threat.
+- Opportunist, Refuse Death, Quick Draw and Unflagging apply automatically when the engine's own state meets their trigger.
+- Restarting a battle in a continuing encounter resets no encounter use. Only ending the encounter does.
+
 ## 5. Save
 
 Export about every ten meaningful turns, at milestones, on request and before ending a chat:
