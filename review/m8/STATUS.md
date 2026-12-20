@@ -807,6 +807,18 @@ The 67 blocked clauses need state the engine does not have:
 
 **Not done in this tranche.** Combat, magic, once-per-use, crafting, medicine, travel and rest consumers (the P-codes above). The ancestry integration in contract §5, which waits for Codex's adapter per that contract. R-M8-09 and R-M8-10 implementation, which is next in my queue.
 
+## 4y. R-M8-09(g) · exact fractional movement across mode switches
+
+**Rule (binding 09g).** A mode switch keeps the exact fraction of the round's movement budget already spent. Only the final legal metre count is rounded down. Before this change, each switch converted the remaining metres and rounded the used allowance up, so every switch could lose up to 1 m.
+
+**Engine.**
+- A combatant creature may carry `round_used` = `[num, den]`, the exact share of the round spent in earlier modes. `validate` requires integers ≥ 1 with num ≤ den, and a combatant row.
+- On a switch, the share spent in the old mode (`moved / old budget`, which already includes the hampered, slow and stride terms) is added to `round_used`. In the new mode the creature may move `floor((1 − used) × new budget) − moved`.
+- `round_used` clears at the next round start and at `end_battle`. It survives export and restore.
+- Authored speeds, medium, sprint, hampered and restrained rules are unchanged. No transition cost is invented.
+
+**Test.** `test_repeated_mode_switches_conserve_the_exact_round_share`. An eagle (flight 18 m, ground 4 m) flies 5 m, then walks 1 m. The recorded share is 5/18, and the restored archive carries the same value. Flying 9 m is refused. Flying 8 m is accepted (17/36 × 18 = 8.5, floored); the superseded round-up conversion would have left 4 m. A further metre of walking is refused, since 4/36 of 4 m is no legal metre. The share clears at the next round and at battle end.
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).

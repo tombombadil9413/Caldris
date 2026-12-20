@@ -812,15 +812,27 @@ def dispatch(db,a,aid,slot,rng):
             from .creatures import turn_start
             venom={who:dealt for (who,) in db.execute("select actor from combatant order by position").fetchall() if (dealt:=turn_start(db,who,rolls,True))}
             for (key,) in db.execute("select id from effect where channel='dr:shell'").fetchall(): stop_effect(db,key)
+            for (who,) in db.execute("select actor from combatant").fetchall():
+                body=c.load(db,who)
+                if (body.get("creature") or {}).pop("round_used",None) is not None: save(db,who,body)
             db.execute("delete from combatant");db.execute("delete from battle");db.execute("update encounter_guard set active=0")
             result={"ended":True,**({"venom":venom} if venom else {})}
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
-            from .creatures import declare_mode
-            moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
+            from .creatures import declare_mode, round_share
             hampered=db.execute("select 1 from condition_instance where target=? and kind='hampered'",(row[0],)).fetchone()
-            meters=integer(a["meters"],0,max(0,eq.movement(db,mover,limit)//(2 if hampered else 1)-protection(db,row[0],"slow")-protection(db,row[0],"slow:through")+protection(db,row[0],"stride:ordinary")-moved))
+            budget=lambda cap:max(0,eq.movement(db,mover,cap)//(2 if hampered else 1)-protection(db,row[0],"slow")-protection(db,row[0],"slow:through")+protection(db,row[0],"stride:ordinary"))
+            before=budget(row[2])
+            moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
+            used=round_share(mover)
+            if change:   # R-M8-09(g): bank the exact share spent in the old mode; the new mode starts its own count
+                from fractions import Fraction
+                used+=Fraction(moved,before) if before else 0
+                if used: mover["creature"]["round_used"]=[used.numerator,used.denominator]
+                moved=0
+            from math import floor
+            meters=integer(a["meters"],0,max(0,floor((1-used)*budget(limit))-moved))
             db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters,limit,row[0]))
             result={"moved_m":meters}
             if change:
@@ -840,7 +852,9 @@ def dispatch(db,a,aid,slot,rng):
                 db.execute("update combatant set reacted=0,acted=0,moved=0,movement_limit=10,standard_weapon=null,standard_lot=null,offhand_used=0")
                 from .creatures import movement as base_move
                 for (who,) in db.execute("select actor from combatant").fetchall():
-                    db.execute("update combatant set movement_limit=? where actor=?",(base_move(db,c.load(db,who)),who))
+                    body=c.load(db,who)
+                    if (body.get("creature") or {}).pop("round_used",None) is not None: save(db,who,body)
+                    db.execute("update combatant set movement_limit=? where actor=?",(base_move(db,body),who))
             for (key,) in db.execute("select id from effect where target=? and channel='slow:through'",(a["actor"],)).fetchall():
                 stop_effect(db,key)   # C3 chill: through the target's next turn
             for held in db.execute("select * from condition_instance where target=? and cause='creature' and expiry is not null",(a["actor"],)).fetchall():

@@ -490,7 +490,11 @@ def sheet(db, ref, place, name):
 def validate(db, ident, actor):
     """Creature sheets: the pinned source governs stats, ranks, aptitude and maxima; no creation budgets apply."""
     pin = actor["creature"]
-    fields(pin, ("entry", "mode", "rewarded", "resolution", "harvested", "attempts", "work", "spent", "burned"))
+    fields(pin, ("entry", "mode", "rewarded", "resolution", "harvested", "attempts", "work", "spent", "burned"), ("round_used",))
+    if "round_used" in pin:   # R-M8-09(g): exact share of this round's movement spent in earlier modes
+        require(isinstance(pin["round_used"], list) and len(pin["round_used"]) == 2, "invalid movement share")
+        num, den = integer(pin["round_used"][0], 1), integer(pin["round_used"][1], 1)
+        require(num <= den and db.execute("select 1 from combatant where actor=?", (ident,)).fetchone(), "invalid movement share")
     src = source(db, pin["entry"])
     prog = program(pin["entry"], src)
     require(actor["stats"] == src["attributes"], "creature attributes differ from source")
@@ -753,8 +757,9 @@ def movement(db, actor):
 
 def declare_mode(db, actor, a, moved, limit):
     """A creature's move declares its mode (and the medium where the row restricts one). Changing mode within a
-    round converts the unused share of the allowance at the new speed: no authored transition cost, no new penalty,
-    and rounding never grants movement. Returns the converted (moved, limit)."""
+    round carries the exact unused share of the round to the new speed (R-M8-09 g): the encounter records the share
+    spent so far and floors only the final legal metre. No transition cost, no penalty, no extra movement.
+    Returns (moved, limit, change); on a change the caller banks the old mode's share and resets moved."""
     prog = terms(db, actor)
     if not prog:
         require("mode" not in a and "medium" not in a, "characters move on the ground")
@@ -769,9 +774,17 @@ def declare_mode(db, actor, a, moved, limit):
     change = None
     if mode != actor["creature"]["mode"]:
         change = {"from": actor["creature"]["mode"], "to": mode}
-        moved, limit = -(-moved * spec["speed"] // old), limit * spec["speed"] // old
+        require(limit * spec["speed"] % old == 0, "inexact mode allowance")
+        limit = limit * spec["speed"] // old   # the same multiple of the new mode's speed (a sprint stays doubled)
         actor["creature"]["mode"] = mode
     return moved, limit, change
+
+
+def round_share(actor):
+    """R-M8-09(g): the exact fraction of the round's movement already spent in earlier modes this round."""
+    from fractions import Fraction
+    used = (actor.get("creature") or {}).get("round_used")
+    return Fraction(used[0], used[1]) if used else Fraction(0)
 
 
 def ability(db, a, rolls):

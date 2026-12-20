@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "e8989202106d7edb8c979aaf6c21c3edab58b1a7",
+ "parent_commit": "b6d701055d22691f0f16fa57a628066b1508f5a2",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -22,8 +22,8 @@
   "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
   "engine/characters.py": "0a9000cde1f19167cb7ece34fce70aa04327484d8fd498c96230ec6e07eacd27",
   "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
-  "engine/creatures.py": "7a2e8aac19b5eaba497e5e0ce479229b69bc59a64f49c0f3761a7e3b6c55b985",
-  "engine/encounter.py": "8e6216a4ce88b67db01efc56ee0e8d8fdf24f0d3a99490ea2b8c0df2835533e2",
+  "engine/creatures.py": "9f515c085bd4894a5ccd8997641761a762daa4aa6498a812d0f04c3297a6f26a",
+  "engine/encounter.py": "0b04a5494f9f4f9a84faae45de282f7c60a6dfd171c4ee330acfce8d29c51063",
   "engine/equipment.py": "c2164e6536da2c807d2d474396e42c141f89e8c3e403088f814410cb02e0c698",
   "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
   "engine/host.py": "e9d9c3e6508bad7d5f6c31d059d51aa75ec44138fb8a2f364272d7c398f2af1c",
@@ -55,7 +55,7 @@
   "tests/test_m6.py": "639de4c2247d899a0bb13515689b7dae3b36d222e07cc2062368c80eed7e037e",
   "tests/test_m61.py": "7da0fde087614ca0c715c1eefb48709b592c858bc9eeab8ebbf7635ac88e677d",
   "tests/test_m7.py": "0723b573aacc52498d1a3fba8ab68f1b32faa9abd1e85b26e13e91e68a61eea5",
-  "tests/test_m8_creatures.py": "56cebf03307d969df3fbc0c2bd3a610da7b7f1b92446de1b623679ea6bb96ae0",
+  "tests/test_m8_creatures.py": "d0b46786a2f2faeda38e6b2b8c3b14242b922d173bdc686bb55ccda98fa493bb",
   "tests/test_m8_equipment.py": "1d4e4e12f3344a3d46aa572f2a03d76e0ac09ccbdee990b0595a7fb03215db6d",
   "tests/test_m8_perks.py": "398f7c1b35ad4c9c00aa44b970eb55531fd6a5eaa30c74aaba74498a408a77ea",
   "tests/test_m8_portable.py": "c4fb36d0ba4a2909aa996735d99230070d6fe31dc55eab2a33c6495ef75f95dd",

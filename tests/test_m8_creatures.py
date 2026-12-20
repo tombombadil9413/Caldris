@@ -185,7 +185,7 @@ class Creatures(sp.M3):
         with self.assertRaises(ValueError):
             move("eg", speed + 1, mode="flight")
         self.assertEqual(move("eg", 9, mode="flight")["moved_m"], 9)
-        # Landing converts the unused half of the round at the ground speed: 4 x 9/18 = 2 m remain, never more.
+        # Landing carries the unused half of the round to the ground speed: 4 x 9/18 = 2 m remain, never more.
         with self.assertRaises(ValueError):
             move("eg", 3, mode="ground")
         out = move("eg", 2, mode="ground")
@@ -200,6 +200,7 @@ class Creatures(sp.M3):
             move("eg", 5, mode="ground")                     # a grounded eagle walks 4 m, not its best speed
         self.assertEqual(move("eg", 4, mode="ground")["moved_m"], 4)
         self.op(dict(op="end_battle", actor="eg", resolution="truce", reason="Synthetic", public=True))
+
         self.spawn("bat", "creature.giant_bat")              # "Flight" with no ground figure: ground fails closed
         self.spawn("bdg", "creature.badger")                 # burrow 2 m "through loose soil, not solid stone"
         self.op(dict(op="start_battle", actors=["bat", "bdg"], tie_order=["bat", "bdg"], public=True), [20, 1])
@@ -220,6 +221,28 @@ class Creatures(sp.M3):
             cr.program({"id": "creature.badger", "version": 1},
                        dict(src, special_abilities_text="Burrow through loose soil 3 m per round, not solid stone."))
 
+    def test_repeated_mode_switches_conserve_the_exact_round_share(self):
+        # R-M8-09(g): flight 18 m, ground 4 m. Fly 5 (5/18), walk 1 (1/4), then fly: 17/36 of the round is left,
+        # 18 x 17/36 = 8.5, floored to 8. The superseded round-up conversion left only 4 m here.
+        self.make("pc")
+        self.spawn("eg", "creature.eagle")
+        self.op(dict(op="start_battle", actors=["eg", "pc"], tie_order=["eg", "pc"], public=True), [20, 1])
+        move = lambda m, mode: self.op(dict(op="move", actor="eg", meters=m, mode=mode, public=True))
+        move(5, "flight"); move(1, "ground")
+        self.assertEqual(c.load(self.db, "eg")["creature"]["round_used"], [5, 18])
+        with self.assertRaises(ValueError):
+            move(9, "flight")
+        portable.export(self.db, self.root / "m.zip"); portable.restore(self.root / "m.zip", self.root / "m")
+        self.assertEqual(c.load(k.connect(self.root / "m/state.sqlite"), "eg")["creature"]["round_used"], [5, 18])
+        self.assertEqual(move(8, "flight")["moved_m"], 8)
+        with self.assertRaises(ValueError):
+            move(1, "ground")                                # 35/36 spent: 4/36 m of walking is no legal metre
+        self.assertEqual(move(0, "ground")["moved_m"], 0)
+        self.op(dict(op="end_turn", actor="eg", public=True)); self.op(dict(op="end_turn", actor="pc", public=True))
+        self.assertNotIn("round_used", c.load(self.db, "eg")["creature"])     # a new round starts a full share
+        self.assertEqual(move(4, "ground")["moved_m"], 4)
+        self.op(dict(op="end_battle", actor="eg", resolution="truce", reason="Synthetic", public=True))
+        self.assertNotIn("round_used", c.load(self.db, "eg")["creature"])
     def test_rewards_are_a_bounded_once_only_ceiling(self):
         self.make("pc")
         self.make("ally")
