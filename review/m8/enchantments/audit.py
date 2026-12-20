@@ -50,6 +50,32 @@ FAMILIES = {
 }
 
 
+# A candidate is independently exercised but still awaits the production event/claim bridge.
+CANDIDATES = {
+    "enchant.steady_heart": "candidate; pinned Wight fear cause and equipped-lot scope/stacking bridge",
+    "enchant.deflection_band": "candidate; incoming physical attack, reaction budget and lot charge",
+    "enchant.thermal_shunt": "candidate; reaction before damage, designated fire component and D08 trait",
+    "enchant.ward_of_the_last_breath": "candidate; living dying transition, stabilize once and lot charge",
+}
+SPECIAL_DEPS = {
+    "enchant.firesafe_apron": "environmental heat scope plus undefined incidental heat reduction",
+    "enchant.forged_memory": "ordinary heat durability provenance; generic exposure is insufficient",
+    "enchant.ghost_edge": "sight eligibility and first melee attack identity across unresolved encounter/re-entry",
+    "enchant.reservoir_i": "bound storage, donor proof and cap/loss decisions",
+    "enchant.reservoir_ii": "bound storage, donor proof, strongest same-vessel and cap/loss decisions",
+}
+DEPENDENCIES = {
+    "Scoped checks and circumstances": "shared equipped/used lot resolver and authored circumstance",
+    "Eligible reaction or automatic trigger": "native event identity, event timing and exact lot charge",
+    "Healing or bodily state": "specific native bodily or treatment state and time",
+    "Bounded senses, illusion or light": "bounded world sensing, light, concealment or illusion primitive",
+    "Targeted ability or opposed resolution": "authored item activation, range, target and effect-specific opposition",
+    "Authored object, contents or environmental state": "typed persistent object/environment state and exact use",
+    "Movement or paired gate": "specific travel/movement or paired placed gate event",
+    "Spatial container": "native bound container capacity and nested-spatial prohibition",
+}
+
+
 def read_source(path):
     expected = "4bcbafc024208f264c088ed9b286430131d8a39dd44624c28ead1c93ab0efcd7"
     if sha256(path.read_bytes()).hexdigest() != expected:
@@ -71,15 +97,20 @@ def main():
         program = catalogue_effect(dict(id=effect["id"], version=effect["version"]), effect["data"])
         if (program is not None) != (effect["id"] in CATALOGUE_BINDINGS):
             raise ValueError("mapping source pin did not match")
+        key = effect["id"]
+        family = groups[key]
+        remaining = "" if program else CANDIDATES.get(key) or SPECIAL_DEPS.get(key) or DEPENDENCIES[family]
         output.append(dict(
             enchantment=effect["id"], binding_technique=recipe["id"], revision=effect["version"],
             source_sha256=sha256(source_text(original).encode()).hexdigest(),
-            family=groups[effect["id"]], vessel_class=original["vessel_category"], mode=original["mode"],
+            family=family, vessel_class=original["vessel_category"], mode=original["mode"],
             item_capacity=original["item_capacity_cost"], wearer_load=original["personal_arcane_load"]["load"],
             energy=source_text(original["energy"]), unkindled=original["unkindled_use"],
             binding_mp=original["binding"]["mana_cost_provisional"], work_seconds=recipe["data"]["work_seconds"],
             completion_dc=original["binding"]["completion_dc"], exact_bill=source_text(recipe["data"]["inputs"]),
             effect_status="native consumer verified with synthetic bindings" if program else "staged",
+            candidate_status="isolated candidate tested" if key in CANDIDATES else "",
+            remaining_native_dependency=remaining,
             technique_status="staged; needs reviewed vessel/facility and project procedure",
             effect=original["effect"], limitations=original["limitations"]))
     writer = csv.DictWriter(sys.stdout, fieldnames=list(output[0]), lineterminator="\n")
