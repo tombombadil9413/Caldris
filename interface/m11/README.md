@@ -1,5 +1,7 @@
 # Caldris inside ChatGPT · M11 prototype
 
+**SUSPENDED — player direction, 2026-12-20.** Preserve this isolated prototype at engineering checkpoint `db28d8afa0b5508b96232ae144a69dd35298c620` and its evidence. Stop further M11 feature development, tunnel provisioning, connector registration, host trials and deployment. No merge or production dependency. Codex redirects to M0–M10 independent QA; resume M11 only on explicit player authorization after core release work. Instructions below are historical, not authorization to execute.
+
 The first M11 slice opens Rowan Vale's synthetic character sheet, inventory and spellbook. It also displays the engine's map, journal, relationships and finances, plus a read-only preview of a separate synthetic character draft. The map switches between a surveyed area and outskirts known by name. The journal and relationships offer **Older** and **Newest** navigation. In Inventory, **Hold in right hand** and **Stow item** move a one-unit lot using the M7.2 guarded turn. Each panel includes the complete player-facing engine text. The same tools work for text-only MCP clients.
 
 [Desktop character](evidence/character-1024.png) · [Phone character](evidence/character-390.png) · [Phone map](evidence/map-390.png) · [Integration test output](evidence/m11d.log)
