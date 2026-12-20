@@ -1,0 +1,86 @@
+{
+ "profile": {
+  "name": "Wren Hollis",
+  "age": 28,
+  "gender": "Unspecified",
+  "appearance": "Unspecified",
+  "culture": "Unspecified",
+  "upbringing": "Unspecified",
+  "status": "Unspecified",
+  "background": "Former sluice-keeper's hand",
+  "education": "Unspecified",
+  "occupation": "Day labourer",
+  "history": "Unspecified",
+  "ambitions": "Earn a place in Merewick",
+  "circumstances": "Newly arrived at the Bent Reed"
+ },
+ "origin": {
+  "id": "pg.origin",
+  "version": 1
+ },
+ "ancestry": {
+  "id": "pg.human",
+  "version": 1
+ },
+ "place": {
+  "id": "pg.inn",
+  "version": 1
+ },
+ "relationships": [],
+ "level": 1,
+ "stats": {
+  "STR": 1,
+  "AGI": 0,
+  "VIT": 1,
+  "INT": 0,
+  "SPI": 0,
+  "CHA": 0
+ },
+ "aptitude": "Unkindled",
+ "affinities": [],
+ "perks": [
+  {
+   "id": "perk.vit.hardy",
+   "version": 1
+  }
+ ],
+ "spells": [],
+ "gear": [
+  {
+   "entry": {
+    "id": "armor.clothing",
+    "version": 1
+   },
+   "count": 1
+  },
+  {
+   "entry": {
+    "id": "weapon.shortsword",
+    "version": 1
+   },
+   "count": 1
+  },
+  {
+   "entry": {
+    "id": "item.waterskin_full",
+    "version": 1
+   },
+   "count": 1
+  },
+  {
+   "entry": {
+    "id": "item.hardtack_ration",
+    "version": 1
+   },
+   "count": 1
+  }
+ ],
+ "skill_ranks": {
+  "Athletics": 1,
+  "Stealth": 1,
+  "Survival": 1,
+  "Swimming": 1,
+  "Medicine": 1,
+  "Bladed Weapons": 2
+ }
+}

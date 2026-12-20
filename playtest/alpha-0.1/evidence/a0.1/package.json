@@ -1,0 +1,35 @@
+{
+  "archive": "Caldris-Controlled-Alpha-A0.1.zip",
+  "sha256": "10123820876f31598407208939b0f25e1a01ec62e9458fa1ccf827ae7cbf7902",
+  "archive_bytes": 690529,
+  "entries": 66,
+  "seed_sha256": "7b66564de3b61d1ab33d6de3b4888348409f56775356e76e193a0f4953a29c6a",
+  "seed_resume": {
+    "mode": "synthetic",
+    "revision": 8,
+    "save_uid": "27d6860cf2cd4f8d94d97a9ed6a89c8a",
+    "scene": null,
+    "seconds": 28800,
+    "waiting": null
+  },
+  "runtime": {
+    "members": 42,
+    "sha256": "1085c2152eb83c7f07ffe9d0c92d9babf79a747e27c9011dfc808cef35690574",
+    "version": 1
+  },
+  "build": "6.0-master-M8.0",
+  "python": "3.13.18",
+  "checks": [
+    "outer digest before extraction",
+    "member digests",
+    "reader fingerprint equals seed",
+    "verified seed restore",
+    "sheet equals rowan.json",
+    "map text (console and native CLI, no SVG yet)",
+    "one-call turn",
+    "stale rejection with fresh context",
+    "wrong save digest refused",
+    "verified restore in new slot",
+    "exact retry after restore returns original receipt"
+  ]
+}

@@ -1,0 +1,592 @@
+{
+ "kit": "Caldris-Controlled-Alpha-A0.1",
+ "source": {
+  "ledger": "review/m8/ledger.json",
+  "catalogue_checkpoint": "Caldris-6.0-master-M7.2-staging.zip"
+ },
+ "classes": [
+  "full",
+  "partial",
+  "fixture-only",
+  "unavailable"
+ ],
+ "synthetic": [
+  {
+   "id": "pg.human",
+   "kind": "ancestry",
+   "class_": "fixture-only",
+   "note": "Legacy synthetic test profile with no traits. The ten authored ancestries are staged and not offered."
+  },
+  {
+   "id": "pg.sewing_kit",
+   "kind": "equipment",
+   "class_": "fixture-only",
+   "note": "Synthetic portable sewing bench for the kit's one crafting plan; no authored workshop records exist."
+  },
+  {
+   "id": "pg.origin",
+   "kind": "origin",
+   "class_": "fixture-only",
+   "note": "Synthetic origin listing exactly the offered rows."
+  }
+ ],
+ "families": {
+  "spells": {
+   "counts": {
+    "unavailable": 281,
+    "full": 39
+   },
+   "in_kit": [
+    {
+     "id": "arcane.shield",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "flame.fire_lash",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "flame.fire_ward",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "frost.frost_ward",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "frost.ice_lance",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "frost.water_cushion",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "hybrid.hail_squall",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "hybrid.scentless_passage",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "hybrid.wild_camouflage",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.bless",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.clear_mind",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.luminous_shroud",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.mend",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.radiant_lance",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.radiant_ward",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "radiance.sun_dart",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "stone.stone_fist",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "stone.stone_ward",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "stone.stoneskin",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "storm.featherfall",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "storm.lightning_bolt",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "storm.lightning_chain",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "storm.sound_mask",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "storm.wind_step",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "storm.wind_ward",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.afterimage",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.blindfold",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.blur",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.dread",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.mask_presence",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.mirror_double",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.nightmare_prison",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.phantom_pain",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "umbra.veil",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "verdance.bark_guard",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "verdance.barkskin",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "verdance.root_grip",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "verdance.thorn_dart",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "verdance.vine_lash",
+     "class": "full",
+     "note": ""
+    }
+   ],
+   "unavailable_reasons": {
+    "S-AREA": 63,
+    "S-RITUAL": 58,
+    "S-ANTIMAGIC": 8,
+    "S-NONLIVING": 22,
+    "partial on the runtime (a blocked facet), not offered": 26,
+    "S-UTILITY": 11,
+    "S-PERSIST": 46,
+    "S-CONDITION": 3,
+    "tier 4 or higher, beyond native creation": 2,
+    "S-MINOR": 40,
+    "S-ILLUSION": 2
+   }
+  },
+  "perks": {
+   "counts": {
+    "unavailable": 109,
+    "full": 41
+   },
+   "in_kit": [
+    {
+     "id": "perk.agi.fleetfoot",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.agi.light_fingers",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.agi.silent_step",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.agi.surefooted",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.agi_cha.infiltrator",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.agi_int.surgical_precision",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.bargain_broker",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.inspiring_presence",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.intimidating_bearing",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.liars_face",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.measured_threat",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.merchants_eye",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.negotiator",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.silver_tongue",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.cha.stagecraft",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.int.analyze",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.int.clinical_eye",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.int.field_scholar",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.int_cha.statesman",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.arcane_vessel",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.attuned_sense",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.deep_capacity",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.dual_focus",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.font_of_power",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.inner_resolve",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.mana_recovery",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.mana_well",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.steady_mind",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi.triple_focus",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.spi_cha.hierophant",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.str.powerful_build",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.deep_reserves",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.hardy",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.iron_constitution",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.rapid_recovery",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.resilient",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.seasoned_body",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.survivors_instinct",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit.weathered",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit_int.master_physician",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "perk.vit_spi.templar",
+     "class": "full",
+     "note": ""
+    }
+   ],
+   "unavailable_reasons": {
+    "pending": 74,
+    "blocked": 21,
+    "partial": 12,
+    "locked": 2
+   }
+  },
+  "equipment": {
+   "counts": {
+    "unavailable": 320,
+    "full": 10
+   },
+   "in_kit": [
+    {
+     "id": "armor.clothing",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "armor.leather",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "item.bread",
+     "class": "full",
+     "note": "DM adjudicates: contextual use"
+    },
+    {
+     "id": "item.hardtack_ration",
+     "class": "full",
+     "note": "DM adjudicates: contextual use"
+    },
+    {
+     "id": "item.linen_bandage_roll",
+     "class": "full",
+     "note": "DM adjudicates: contextual use"
+    },
+    {
+     "id": "item.waterskin_full",
+     "class": "full",
+     "note": "DM adjudicates: contextual use"
+    },
+    {
+     "id": "material.linen",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "weapon.dagger",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "weapon.quarterstaff",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "weapon.shortsword",
+     "class": "full",
+     "note": ""
+    }
+   ],
+   "unavailable_reasons": {
+    "executable on the runtime, outside this kit's scope": 261,
+    "partial on the runtime (a blocked facet), not offered": 59
+   }
+  },
+  "creatures": {
+   "counts": {
+    "unavailable": 97,
+    "full": 3
+   },
+   "in_kit": [
+    {
+     "id": "creature.giant_rat",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "creature.lynx",
+     "class": "full",
+     "note": ""
+    },
+    {
+     "id": "creature.skeleton",
+     "class": "full",
+     "note": ""
+    }
+   ],
+   "unavailable_reasons": {
+    "partial on the runtime (a blocked facet), not offered": 49,
+    "executable on the runtime, outside this kit's scope": 48
+   }
+  },
+  "consumables": {
+   "counts": {
+    "unavailable": 79,
+    "partial": 1
+   },
+   "in_kit": [
+    {
+     "id": "consumable.herbal_poultice",
+     "class": "partial",
+     "note": "administer to another creature (P3-OTHER)"
+    }
+   ],
+   "unavailable_reasons": {
+    "consumable: family triage pending": 54,
+    "partial on the runtime (a blocked facet), not offered": 25
+   }
+  },
+  "professions": {
+   "counts": {
+    "unavailable": 149,
+    "fixture-only": 1
+   },
+   "in_kit": [
+    {
+     "id": "recipe.item.linen_bandage_roll",
+     "class": "fixture-only",
+     "note": "facility record: runs only on the synthetic Sewing kit (pg.sewing_kit) workshop"
+    }
+   ],
+   "unavailable_reasons": {
+    "partial on the runtime (a blocked facet), not offered": 149
+   }
+  }
+ }
+}
