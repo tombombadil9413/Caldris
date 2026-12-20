@@ -20,7 +20,7 @@ from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer,
 
 PHYSICAL = ("bludgeoning", "piercing", "slashing")
 DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest"}
-MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL"}
+MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL", "CHECK"}
 BLOCKED = {
     "C-MAGIC": "innate magical attack or effect: needs a typed creature ability program (C2)",
     "C-MOVE": "movement mode or medium (flight, swim, climb, burrow, passage): no scene geometry",
@@ -63,24 +63,24 @@ POISON = ("poison", "immune")
 # id (without "creature."): (ability codes in clause order, a code followed by *n spanning n clauses), extras.
 PROGRAMS = {
     "rat": ("RANK C-MOVE", dict(ranks={"Stealth": 2})),
-    "fox": ("C-CHECK C-SENSE", {}),
+    "fox": ("CHECK C-SENSE", {}),
     "wolf": ("C-PACK", {}),
     "bear": ("GRAPPLE*2", {}),
     "boar": ("C-CHARGE", {}),
-    "stag": ("C-CHECK", {}),
+    "stag": ("CHECK", {}),
     "lynx": ("RANK MODE", dict(ranks={"Stealth": 3})),
     "eagle": ("MODE*2 C-SENSE", {}),
     "crocodile": ("MODE GRAPPLE", {}),
     "snake": ("RIDER", {}),
     "shark": ("MODE C-SENSE", {}),
     "horse": ("C-CARRY*2", {}),
-    "hound": ("C-CHECK NOTE", {}),
+    "hound": ("CHECK NOTE", {}),
     "raven": ("MODE*2 NOTE", {}),
     "otter": ("MODE NOTE", {}),
     "badger": ("MODE", {}),
-    "elk": ("C-CHECK", {}),
+    "elk": ("CHECK", {}),
     "panther": ("RANK MODE NOTE", dict(ranks={"Stealth": 3})),
-    "mule": ("C-CARRY C-CHECK", {}),
+    "mule": ("C-CARRY CHECK", {}),
     "bison": ("C-CHARGE", {}),
     "giant_rat": ("RANK MODE", dict(ranks={"Stealth": 2})),
     "giant_spider": ("RESTRAIN*3 C-OBJECT", {}),
@@ -91,7 +91,7 @@ PROGRAMS = {
     "giant_frog": ("GRAPPLE*2", {}),
     "giant_lizard": ("MODE C-DM", {}),
     "giant_bat": ("MODE C-SENSE", {}),
-    "giant_elk": ("C-REACH C-CHECK", {}),
+    "giant_elk": ("C-REACH CHECK", {}),
     "shade_fox": ("C-CONCEAL*3", {}),
     "lantern_moth": ("C-OBJECT*3", {}),
     "ember_hound": ("TRAIT MAGIC*2", T(("fire", "resistant"))),
@@ -103,12 +103,12 @@ PROGRAMS = {
     "mist_stag": ("C-CONCEAL*2", {}),
     "sunwing": ("MODE HEAL*2", {}),
     "glass_serpent": ("TRAIT TRAIT", T(("bludgeoning", "vulnerable"), type_dr={"slashing": 2})),
-    "night_owl": ("C-SENSE C-CHECK", {}),
+    "night_owl": ("C-SENSE CHECK", {}),
     "cinder_tortoise": ("TRAIT DEFEND", T(("fire", "resistant"))),
     "frost_hare": ("TRAIT C-OBJECT*2", T(("cold", "resistant"))),
     "stone_ram": ("RANK C-CHARGE*2", dict(ranks={"Athletics": 3})),
     "whisper_ray": ("MODE C-SENSE", {}),
-    "orchid_mantis": ("C-CHECK", {}),
+    "orchid_mantis": ("CHECK", {}),
     "folding_hound": ("C-TELEPORT*2", {}),
     "sable_moth_swarm": ("MODE C-CONCEAL NOTE", {}),
     "mercy_serpent": ("C-HEAL*2", {}),
@@ -118,20 +118,20 @@ PROGRAMS = {
     "ghoul": ("RIDER*2", {}),
     "wight": ("TRAIT MAGIC", T(POISON, **PD)),
     "wraith": ("LIFE MODE TRAIT C-MOVE", T(mundane=PHYSICAL)),
-    "revenant": ("LIFE TRAIT C-CHECK NOTE", T(POISON, **PD)),
+    "revenant": ("LIFE TRAIT CHECK NOTE", T(POISON, **PD)),
     "bone_colossus": ("TRAIT TRAIT NOTE", T(POISON, ("bludgeoning", "vulnerable"), **PD)),
     "drowned_dead": ("MODE LIFE GRAPPLE", T(no_bleeding=True, no_breathing=True)),
     "crypt_oracle": ("LIFE MAGIC", {}),
     "clay_servant": ("TRAIT TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_breathing=True, **PD)),
     "bronze_guard": ("LIFE LIFE DEFEND", T(no_bleeding=True, builtin_shield=2)),
-    "stone_golem": ("LIFE TRAIT C-CHECK", T(POISON, **PD)),
+    "stone_golem": ("LIFE TRAIT CHECK", T(POISON, **PD)),
     "iron_golem": ("LIFE TRAIT TRAIT TRAIT", T(POISON, ("slashing", "resistant"), ("lightning", "vulnerable"), **PD)),
     "wood_sentinel": ("LIFE TRAIT NOTE", T(("fire", "vulnerable"))),
     "clockwork_hound": ("LIFE C-SENSE TRAIT", T(("lightning", "vulnerable"))),
     "crystal_sentinel": ("LIFE TRAIT MAGIC", T(("bludgeoning", "vulnerable"))),
     "paper_familiar": ("LIFE MODE TRAIT NOTE", T(("fire", "vulnerable"), partial={"water damage": "C-DM"})),
     "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
-    "weaver_automaton": ("LIFE C-CHECK GRAPPLE", {}),
+    "weaver_automaton": ("LIFE CHECK GRAPPLE", {}),
     "shade_elemental": ("MAGIC*3 C-STATE", {}),
     "radiant_elemental": ("LIFE MAGIC HEAL", {}),
     "flame_elemental": ("LIFE TRAIT MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
@@ -268,6 +268,39 @@ ACTIONS = {
     "phoenix": {"heal": dict(form="heal", current="Radiance", range_m=0, dice=(4, 6), mp=11, willing=False)},
     "radiant_elemental": {"heal": dict(form="heal", current="Radiance", range_m=0, dice=(2, 6), mp=4, willing=False)},
 }
+# C3c · scoped check modifiers. The DM claims a scope for a check whose circumstance it covers (before RNG); the
+# engine verifies the creature, skill and kind of check. rank: the stated rank stands in for a lower sheet rank;
+# bonus: added. "forced" is the defender's side of a shove (forced movement). mode: the scope needs that mode.
+def _scope(skills, contexts, rank=None, bonus=None, mode=None, against=None):
+    return dict(skills=skills, contexts=contexts, rank=rank, bonus=bonus, mode=mode, against=against)
+
+
+SCOPES = {
+    "fox": {"scent tracking": _scope(("Survival",), ("active",), rank=2)},
+    "stag": {"leaping obstacles": _scope(("Athletics",), ("active",), rank=2)},
+    "elk": {"sustained travel": _scope(("Endurance",), ("active", "resistance"), rank=3)},
+    "hound": {"scent tracking": _scope(("Survival",), ("active",), rank=3)},
+    "mule": {"terrain checks on rocky paths": _scope(("any",), ("active",), bonus=2)},
+    "giant_elk": {"against forced movement": _scope(("Athletics",), ("forced",), rank=3)},
+    "night_owl": {"in flight": _scope(("Stealth",), ("active",), rank=4, mode="flight")},
+    "orchid_mantis": {"in suitable vegetation": _scope(("Stealth",), ("active",), bonus=2)},
+    "revenant": {"against fear": _scope(("any",), ("resistance",), bonus=2, against="fear")},
+    "stone_golem": {"to forced movement": _scope(("any",), ("forced",), bonus=2)},
+    "weaver_automaton": {"for its fixed textile task": _scope(("Artifice",), ("active",), rank=3)},
+}
+
+
+def scoped(db, actor, name, skill, context, against=None):
+    """The claimed creature scope's (rank floor, bonus) for this check; refused unless it covers it."""
+    spec = ((terms(db, actor) or {}).get("scopes") or {}).get(name)
+    require(spec, "no such creature scope")
+    require(spec["skills"] == ("any",) or skill in spec["skills"], "scope does not cover this skill")
+    require(context in spec["contexts"] and (spec["against"] is None or against == spec["against"]),
+            "scope does not cover this kind of check")
+    require(spec["mode"] is None or actor["creature"]["mode"] == spec["mode"], "scope needs the creature's " + str(spec["mode"]))
+    return spec["rank"] or 0, spec["bonus"] or 0
+
+
 RIDER_SECONDS = 12   # "next attack"/"next action" has no stated window: through the target's next turn in any order
 
 
@@ -364,6 +397,12 @@ def program(ref, src):
     if src["living"] is not True:
         blocked["zero-HP life state of a nonliving body"] = "C-LIFE"
     require((key in HOLD_ABILITIES) == any(code == "RESTRAIN" for code, _ in parts), "creature restraint unmapped")
+    scopes = SCOPES.get(key, {})
+    require(bool(scopes) == any(c_ == "CHECK" for c_, _ in parts), "creature scope unmapped")
+    for name, spec in scopes.items():
+        text = src["special_abilities_text"].replace(" ", "")
+        require(name.replace(" ", "") in text.lower() and ("rank%d" % spec["rank"] in text if spec["rank"] else "+%d" % spec["bonus"] in text),
+                "creature source changed: " + name)
     for code, family in (("DEFEND", ("surge", "shell")), ("MULTI", ("multi",)), ("HEAL", ("heal",))):
         has = any(s["form"] in family for s in ACTIONS.get(key, {}).values()) or (code == "DEFEND" and "builtin_shield" in extra)
         require(has == any(c_ == code for c_, _ in parts), "creature action unmapped")
@@ -409,7 +448,7 @@ def program(ref, src):
     require(next(iter(modes.values()))[0] == base and all(
         speed == base or "%d m" % speed in src["special_abilities_text"] for speed, _ in modes.values()),
         "creature source changed: movement modes")
-    return dict(builtin_shield=extra.get("builtin_shield", 0), regen=extra.get("regen", 0),
+    return dict(scopes={n: dict(v) for n, v in scopes.items()}, builtin_shield=extra.get("builtin_shield", 0), regen=extra.get("regen", 0),
                 volley=dict(extra["volley"]) if "volley" in extra else None, grapple=dict(grapple) if grapple else None, rider=dict(rider) if rider else None, modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
 ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
                 affinities=named if src["resources"]["mp_max"] else [],
@@ -539,7 +578,7 @@ def natural_attack(db, actor, skill, stat, a, ident=None):
 
 def claim(x):
     """Declared resistance terms: the target's claimed check effects, a circumstantial modifier and the circumstance."""
-    fields(x, (), ("effects", "modifier", "circumstances"))
+    fields(x, (), ("effects", "modifier", "circumstances", "creature_scope"))
     if "modifier" in x: integer(x["modifier"], -20, 20)
     if "circumstances" in x: label(x["circumstances"])
     return x
@@ -552,6 +591,7 @@ def resist(db, target, attribute, dc, declared, why, rolls, against=None):
     action = dict(op="check", actor=target, attribute=attribute, skill=RESIST_SKILL[attribute],
                   modifier=x.get("modifier", 0), dc=dc, stakes=why, public=False, context="resistance",
                   circumstances=x.get("circumstances", why), effects=x.get("effects", []),
+                  **({"creature_scope": x["creature_scope"]} if "creature_scope" in x else {}),
                   **({"against": against} if against else {}))
     t = c.check_terms(db, action, dm=True)
     return rolls.check(why, attribute, t["attribute_modifier"], t["proficiency"], t["modifier"], dc,

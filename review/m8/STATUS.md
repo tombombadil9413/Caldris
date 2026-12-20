@@ -708,11 +708,46 @@ A dead target is refused ("no resurrection"), and a nonliving one is refused und
 
 **Regression:** 344 tests OK on Python 3.12.3 and 3.13.18. `gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent 665ea04).
 
+## 4v. Batch C3c · scoped creature checks
+
+11 of the 12 C-CHECK clauses are mapped; the night court stag's "magical resistance +2 vs fear" stays blocked (fear is not tagged on attacks against magical resistance).
+- *Claiming a scope.* The DM claims a creature scope for a check (`creature_scope`), before RNG. The engine verifies three things: the creature has that scope, it covers this skill, and it covers this kind of check.
+- *Rank scopes.* A stated rank stands in for a lower sheet rank and never lowers one. These are the fox, stag, elk, hound, giant elk, night owl and weaver automaton.
+- *Bonus scopes.* A stated +N is added: the mule, orchid mantis, revenant and stone golem.
+- *Forced movement.* "Against forced movement" (giant elk) and "to forced movement" (stone golem) apply to the defender's side of a shove.
+- *Resistance claims.* The revenant's "+2 resistance against fear" applies only to a resistance check declared against fear. It also rides a creature-imposed resistance claim, such as the wight's fear, through the shared bridge.
+- *Night owl.* "Stealth rank 4 in flight" needs flight, but the row authors no flight mode, so the scope is refused (fails closed). It is listed in [CREATURE-AUTHORING-REQUESTS.md](CREATURE-AUTHORING-REQUESTS.md).
+
+**Creature clauses now:** 190 of 257 mapped (13 of them notes) and 67 blocked. ChatGPT counted 134 mapped at 16a48b7.
+
+The 67 blocked clauses need state the engine does not have:
+- concealment (14);
+- object state (7);
+- teleport (7);
+- senses (8);
+- areas (6);
+- passage (6);
+- charge (5);
+- carriage (3);
+- location (3);
+- poison suppression (2), DM-adjudicated vulnerability (2) and one each of pack, reach, incorporeal state and fear-tagged resistance.
+
+**Authoring requests:** [CREATURE-AUTHORING-REQUESTS.md](CREATURE-AUTHORING-REQUESTS.md) gives the exact pinned rows for:
+- the modes without a speed;
+- the night owl's flight;
+- the shade elemental's state;
+- the two attack-block conflicts;
+- the nonliving categories for C-LIFE.
+
+**Tests:** `tests/test_m8_creatures.py::Scopes` (2 tests).
+
+**Regression:** 346 tests OK on Python 3.12.3 and 3.13.18. `gen_production.py --check` exits 0. The ledger was regenerated into a fresh, named directory (parent 491ae8e).
+
 ## 5. Next batches
 
 1. **Done:** S2, S1b, S3, S4, S5, A1, R1, O1, P1, P2, P3, E1, and the QA tranches (see §4b–4p).
 2. **Done:** the half-pace journey for hampered walkers.
-3. **M8E creatures:** C1 sheets (§4q), C2 innate magic (§4r), R-M8-08 (§4s), C3a (§4t) and C3b (§4u) are done. Next: C3c scoped checks (C-CHECK). After that, the families that need missing state stay blocked: concealment, teleport, area, senses, object state, carriage, charge, pack, reach, location and DM-adjudicated vulnerability.
+3. **M8E creatures:** C1 sheets (§4q), C2 innate magic (§4r), R-M8-08 (§4s), C3a (§4t), C3b (§4u) and C3c (§4v) are done. From here, the families that need missing state stay blocked: concealment, teleport, area, senses, object state, carriage, charge, pack, reach, location and DM-adjudicated vulnerability.
 4. **Perk and ancestry modifiers:** check and derived modifiers, reusing the P3 check-scope bridge (M8C).
 5. **Anti-magic under R-M8-06** (now approved): counterspell, dispel tier reach, the pinned opposition basis (schema 9 or a side table) and the retry limit.
 6. **Later:**

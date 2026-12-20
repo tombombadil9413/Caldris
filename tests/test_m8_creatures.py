@@ -842,3 +842,61 @@ class Actions(Riders):
         self.kill("sk")
         with self.assertRaisesRegex(ValueError, "no resurrection"):
             self.act("ph", "heal", [4, 4, 4, 4], target="sk", distance_m=0)
+
+
+class Scopes(Riders):
+    """C3c: scoped creature check modifiers, claimed by the DM and verified by the engine."""
+    test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored = None
+    test_slow_and_chill_reduce_movement_without_stacking = None
+    test_numbing_and_claimed_resistance_effects = None
+
+    def claim(self, who, skill, attribute, faces, **kw):
+        action = dict(op="character_check", actor=who, attribute=attribute, skill=skill, modifier=0, dc=10,
+                      stakes="Synthetic stakes", public=True, **kw)
+        rev = k.state(self.db)["revision"]
+        return k.transact(self.db, dict(id=f"check-{rev}", expected_revision=rev, actions=[action]), Faces(faces), dm=True)["outcomes"][0]
+
+    def test_scoped_checks_apply_only_where_authored(self):
+        self.make("pc")
+        self.spawn("fx", "creature.fox")                     # sheet Survival 1; "Survival rank 2 for scent tracking"
+        self.spawn("ml", "creature.mule")                    # "+2 to terrain checks on rocky paths"
+        self.spawn("ow", "creature.night_owl")               # "Stealth rank 4 in flight", but no authored flight mode
+        self.spawn("rv", "creature.revenant")                # "+2 resistance against fear"
+        self.assertEqual(self.claim("fx", "Survival", "VIT", [10])["total"], 10 - 2 + 1)
+        self.assertEqual(self.claim("fx", "Survival", "VIT", [10], creature_scope="scent tracking")["total"], 10 - 2 + 2)
+        with self.assertRaisesRegex(ValueError, "cover this skill"):
+            self.claim("fx", "Athletics", "STR", [10], creature_scope="scent tracking")
+        with self.assertRaisesRegex(ValueError, "no such creature scope"):
+            self.claim("ml", "Survival", "VIT", [10], creature_scope="scent tracking")
+        self.assertEqual(self.claim("ml", "Athletics", "STR", [10], creature_scope="terrain checks on rocky paths")["total"],
+                         10 + 3 + 1 + 2)
+        with self.assertRaisesRegex(ValueError, "flight"):
+            self.claim("ow", "Stealth", "AGI", [10], creature_scope="in flight")   # fails closed: no flight speed authored
+        with self.assertRaisesRegex(ValueError, "kind of check"):
+            self.claim("rv", "Endurance", "VIT", [10], creature_scope="against fear")   # an active check, not resistance
+        self.assertEqual(self.claim("rv", "Spiritual Attunement", "SPI", [10], creature_scope="against fear", context="resistance",
+                                    circumstances="Synthetic fear", against="fear")["total"], 10 + 3 + 0 + 2)
+        # The wight's fear on the revenant: the scope rides the resistance claim through the shared bridge.
+        self.spawn("wt", "creature.wight")
+        out = self.op(dict(op="creature_ability", actor="wt", target="rv", ability="fear", distance_m=5, visible=True,
+                           reason="Synthetic contest", public=True, resistance={"creature_scope": "against fear"}), [16 - 3 - 2])
+        self.assertFalse(out["applied"])                     # 11 + SPI 3 + 2 meets DC16; without the scope it would not
+
+    def test_forced_movement_resistance(self):
+        self.make("pc")
+        self.spawn("sg", "creature.stone_golem")             # "+2 resistance to forced movement"
+        self.spawn("ge", "creature.giant_elk")               # "Athletics rank 3 against forced movement" (sheet 2)
+        self.battle("pc", "sg", "ge")
+        pc = c.load(self.db, "pc")
+        push = c.derived(self.db, pc)["effective"]["STR"] + e.rank(pc, "Athletics")
+        terms = dict(attribute="STR", skill="Athletics", modifier=0)
+        shove = lambda target, faces, scope=None: self.op(dict(
+            op="maneuver", actor="pc", name="shove", target=target, outcome="displaced", public=True,
+            opposition=dict(attacker=terms, defender=dict(terms, **({"creature_scope": scope} if scope else {})), binary="threshold")), faces)
+        # The golem defends with STR 5 + Athletics 3 + 2 = 10: a push total of exactly 10 ties and fails.
+        self.assertFalse(shove("sg", [10 - push + 10, 10], "to forced movement")["applied"])
+        self.end("pc"); self.end("sg"); self.end("ge")
+        self.assertTrue(shove("ge", [10 - push + 10, 2], "against forced movement")["applied"])   # 2 + 5 + 3 = 10 < total
+        self.end("pc"); self.end("sg"); self.end("ge")
+        with self.assertRaisesRegex(ValueError, "no such creature scope"):
+            shove("ge", [10, 10], "to forced movement")

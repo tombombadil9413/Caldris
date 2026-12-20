@@ -1273,10 +1273,15 @@ def maneuver(db,a,rolls):
         authored=grapple_terms(db,actor,a) if name=="grapple" else None   # C3: the creature's authored grapple
         scores=[]
         for who,participant in (("attacker",actor),("defender",target)):
-            t=a["opposition"][who];fields(t,("attribute","skill","modifier"))
+            t=a["opposition"][who];fields(t,("attribute","skill","modifier"),("creature_scope",) if who=="defender" and name=="shove" else ())
             c.known_skill(db,t["skill"],participant["aptitude"])
             level=authored if who=="attacker" and authored is not None else rank(participant,t["skill"])
-            bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+integer(t["modifier"],-100,100)
+            extra=0
+            if "creature_scope" in t:   # C3c: resisting forced movement (giant elk, stone golem)
+                from .creatures import scoped
+                floor,extra=scoped(db,participant,t["creature_scope"],t["skill"],"forced")
+                level=max(level,floor)
+            bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+integer(t["modifier"],-100,100)
             scores.append(rolls.dice("Opposed maneuver "+who,1,20,bonus))
         # Opposed ties favor the existing situation. Natural adjustments remain D01.
         won=scores[0]>scores[1]

@@ -3100,9 +3100,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Endurance rank 3 for sustained travel.": "C-CHECK"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -3258,11 +3256,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "Survival rank 2 for scent tracking": "C-CHECK",
    "excellent hearing.": "C-SENSE"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
  {
@@ -3599,11 +3597,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "Reach 3 m": "C-REACH",
-   "Athletics rank 3 against forced movement.": "C-CHECK"
+   "Reach 3 m": "C-REACH"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Scopes.test_forced_movement_resistance"
   ]
  },
  {
@@ -3860,9 +3858,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Scent tracking Survival rank 3": "C-CHECK"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -4350,11 +4346,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "Pack capacity 100 kg": "C-CARRY",
-   "sure-footed +2 to terrain checks on rocky paths.": "C-CHECK"
+   "Pack capacity 100 kg": "C-CARRY"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
  {
@@ -4428,11 +4424,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "Umbra: sees ordinary darkness 30 m": "C-SENSE",
-   "Stealth rank 4 in flight.": "C-CHECK"
+   "Umbra: sees ordinary darkness 30 m": "C-SENSE"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
  {
@@ -4504,9 +4500,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Verdance: blends into existing flowers, +2 Stealth in suitable vegetation only.": "C-CHECK"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -4875,11 +4869,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "+2 resistance against fear": "C-CHECK",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
  {
@@ -5219,9 +5213,7 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Athletics rank 2 for leaping obstacles.": "C-CHECK"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -5297,11 +5289,11 @@
    "mode:ground"
   ],
   "blocked": {
-   "+2 resistance to forced movement.": "C-CHECK",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_creatures.py::Scopes.test_forced_movement_resistance"
   ]
  },
  {
@@ -5643,7 +5635,6 @@
    "mode:ground"
   ],
   "blocked": {
-   "Artifice rank 3 for its fixed textile task": "C-CHECK",
    "zero-HP life state of a nonliving body": "C-LIFE"
   },
   "tests": [
@@ -5762,7 +5753,8 @@
   },
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action"
+   "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
+   "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
  },
  {
