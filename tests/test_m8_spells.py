@@ -819,11 +819,6 @@ class AreaDamage(M3):
     def at(self, who, cover="none", harm=HARM, **kw):
         return dict(target=who, basis="Declared inside the blast radius", harm=harm, cover=cover, **kw)
 
-    AREA_ENTRIES = ("flame.fireball", "flame.inferno", "arcane.force_cataclysm", "frost.glacial_silence",
-                    "hybrid.hail_squall", "frost.avalanche", "storm.skybreaker", "storm.tempest",
-                    "storm.lightning_bolt", "stone.fault_strike", "stone.earthshatter", "storm.lightning_chain",
-                    "flame.combustion_pulse")
-
     def adept(self, who, spell):
         """A caster who meets the INT gate through real advancement and study, never a fixture write."""
         data = c.record(self.db, spell, {"spell"})
@@ -838,7 +833,11 @@ class AreaDamage(M3):
         self.assertIn(spell, c.load(self.db, who)["spells"])
 
     def test_every_area_entry_learned_and_mastered(self):
-        for n, ident in enumerate(self.AREA_ENTRIES):
+        entries = ("flame.fireball", "flame.inferno", "arcane.force_cataclysm", "frost.glacial_silence",
+                   "hybrid.hail_squall", "frost.avalanche", "storm.skybreaker", "storm.tempest",
+                   "storm.lightning_bolt", "stone.fault_strike", "stone.earthshatter", "storm.lightning_chain",
+                   "flame.combustion_pulse")
+        for n, ident in enumerate(entries):
             spell, m = ref(ident), cm.SPELLS[ident]
             program, who = m["program"], f"ev{n}"
             self.adept(who, spell)
