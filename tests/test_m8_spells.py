@@ -664,5 +664,87 @@ class AttackConditions(M3):
         self.assertEqual((out["hit"], out["reaction"]["disadvantage"]), (False, True))
 
 
+class GroupAndTransfer(M3):
+    """S5: fall reactions, named-group restoration and mana transfer."""
+    learn = Protection.learn
+    master = Protection.master
+    guard = Protection.guard
+
+    def fall(self, target, faces, cause="fall", **kw):
+        return self.op(dict(op="trauma", actor="pusher", target=target, reason="A fall from the gallery", category="traumatic",
+                            harm=dict(HARM, lethal=False), count=3, sides=6, flat=0, public=True, cause=cause, **kw),
+                       list(faces) + TRAIL)
+
+    def test_featherfall_and_water_cushion_absorb_a_declared_fall(self):
+        self.make("pusher")
+        self.make("jumper")
+        for spell in ("storm.featherfall", "frost.water_cushion"):
+            who = spell.split(".")[1]
+            self.learn(who, [ref(spell)])
+            g = self.guard(ref(spell), who, distance=8, willing=True)
+            with self.assertRaisesRegex(ValueError, "ineligible reaction trigger"):
+                self.fall("jumper", [3, 3, 6, 6, 6], cause="other", reaction_spell=g)
+            with self.assertRaisesRegex(ValueError, "out of range"):
+                self.fall("jumper", [3, 3], reaction_spell={**g, "distance_m": 11})
+            with self.assertRaisesRegex(ValueError, "willing"):
+                self.fall("jumper", [3, 3], reaction_spell={**g, "willing": False})
+            out = self.fall("jumper", [3, 3, 2, 2, 2], reaction_spell=g)
+            self.assertEqual((out["damage"], out["reaction"]["absorbed"]), (0, 6))
+            self.assertEqual(out["reaction"]["payment"]["mp"], 4)
+        self.assertIn("available water positioned plausibly", cm.SPELLS["frost.water_cushion"]["program"]["requirements"])
+
+    def test_dawn_chorus_named_recipients(self):
+        chorus = ref("radiance.dawn_chorus")
+        self.make("dc", level=4, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA", "SPI"), 0) | {"INT": 3},
+                  affinities=["Radiance"])
+        self.op(dict(op="raise_attribute", actor="dc", attribute="INT", points=2))   # real advancement to INT 5
+        study = dict(op="study_spell", actor="dc", spell=chorus, method="master", source="Synthetic teacher",
+                     seconds=10 ** 6, public=True)
+        self.op(study, [20])                                            # real study time and learning check
+        self.assertIn(chorus, c.load(self.db, "dc")["spells"])
+        self.make("pusher")
+        for who in ("a", "b", "c", "d", "e"):
+            self.make(who)
+            self.fall(who, [6, 6, 6])                                  # 18 nonlethal: 6 HP left
+        self.op(dict(op="trauma", actor="pusher", target="c", reason="Collapse", category="traumatic",
+                     harm=HARM, count=1, sides=6, flat=0, public=True), [6] + TRAIL)   # c is now dying
+        self.assertEqual(c.load(self.db, "c")["life"], "dying")
+        req = cm.SPELLS["radiance.dawn_chorus"]["program"]["requirements"]
+        base = dict(op="cast", actor="dc", spell=chorus, requirements=req, vitality=False, public=True)
+        named = lambda *ids, d=15, w=True: [dict(target=i, distance_m=d, willing=w) for i in ids]
+        with self.assertRaisesRegex(ValueError, "every recipient"):
+            self.op({**base, "target": "a", "distance_m": 0})
+        for bad, why in ((named("a", "b", "c", "d", "e"), "too many"), (named("a", "a"), "distinct"),
+                         (named("a", w=False), "willing"), (named("a", d=16), "out of range")):
+            with self.assertRaisesRegex(ValueError, why):
+                self.op({**base, "targets": bad}, [1] * 10)
+        out = self.op({**base, "targets": named("a", "b", "c")}, [1, 1, 2, 2, 3, 3])
+        self.assertEqual(out["healed"], {"a": 2, "b": 4, "c": 6})      # a separate roll per recipient
+        self.assertEqual(out["payment"]["mp"], 10)                     # Radiance affinity: 11-1
+        self.assertEqual(c.load(self.db, "c")["life"], "alive")        # Mend stabilisation, then healing
+
+    def test_mana_transfer_personal_mana_within_capacity(self):
+        transfer = ref("arcane.mana_transfer")
+        self.learn("mt", [transfer])
+        self.make("mage")
+        self.op(dict(op="spend_resource", actor="mage", pool="mp", amount=6, reason="fixture"))
+        req = cm.SPELLS["arcane.mana_transfer"]["program"]["requirements"]
+        base = dict(op="cast", actor="mt", target="mage", spell=transfer, distance_m=0, requirements=req, vitality=False, public=True)
+        with self.assertRaisesRegex(ValueError, "invalid|range|integer"):
+            self.op({**base, "amount": 5})                              # limit max(1,4+SPI 0)
+        with self.assertRaisesRegex(ValueError, "another compatible mage"):
+            self.op({**base, "target": "mt", "amount": 2})
+        out = self.op({**base, "amount": 4})
+        self.assertEqual((out["transferred_mp"], out["payment"]["mp"]), (4, 3))   # Arcane affinity: 4-1
+        self.assertEqual((c.load(self.db, "mt")["resources"]["mp"], c.load(self.db, "mage")["resources"]["mp"]), (5, 10))
+        with self.assertRaisesRegex(ValueError, "capacity"):
+            self.op({**base, "amount": 3})
+        self.op(dict(op="spend_resource", actor="mt", pool="mp", amount=2, reason="fixture"))
+        with self.assertRaisesRegex(ValueError, "personal mana"):
+            self.op({**base, "amount": 1}, [])                          # 3 MP pays the cast, none left to move
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            self.op({**base, "distance_m": 1, "amount": 1})
+
+
 if __name__ == "__main__":
     unittest.main()

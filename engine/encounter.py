@@ -134,7 +134,7 @@ PHYSICAL=("bludgeoning","piercing","slashing")
 
 def eligible(group,kind):
     """Typed damage groups for wards and absorption pools. 'spell' is used only by spell-triggered reactions."""
-    return group=="spell" or kind==group or (group=="physical" and kind in PHYSICAL)
+    return group in ("spell","event") or kind==group or (group=="physical" and kind in PHYSICAL)
 
 
 def absorb(db,ident,parts,raw,pools):
@@ -379,9 +379,57 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
     return {"mp":min(current,cost),"hp":hp,**({"reservoirs":draws} if draws else {})}
 
 
+def restore(db,target,other,e,raw,self_sacrifice):
+    """Heal or Mend one living creature within its recoverable ceiling (D02)."""
+    old=other["resources"]["hp"]
+    if e["op"]=="mend":
+        other["injuries"]=[i for i in other.get("injuries",[]) if i["type"] not in ("acute","hemorrhage")]
+        other["wounds"]=[i["type"] for i in other["injuries"]]
+        if other.get("life")=="dying": set_life(db,target,other,"stable")
+    cap=max(0,c.derived(db,other)["maxima"]["hp"]-other.get("vitality",0))
+    other["resources"]["hp"]=0 if self_sacrifice and old==0 else min(cap,old+raw)
+    if other["resources"]["hp"]>0:
+        cancel_deadline(db,target);other["life"]="alive"
+    return other["resources"]["hp"]-old
+
+
+def cast_group(db,a,rolls):
+    """A reviewed restoration on several distinct, declared, willing creatures, each in range; one payment, a
+    separate roll and SPI per creature. No area inference: every recipient is named."""
+    from .spells import spi_term
+    fields(a,("op","actor","targets","spell","requirements","vitality","public"),("reservoirs",))
+    ident=a["actor"];caster=c.load(db,ident);living(caster,True)
+    ref=a["spell"];entry=c.record(db,ref,{"spell"})
+    group=a["targets"]
+    require(isinstance(group,list) and group,"declare the recipients")
+    for t in group:
+        fields(t,("target","distance_m","willing"))
+        require(t["willing"] is True,"recipients must be willing")
+    ids=[t["target"] for t in group]
+    require(len(set(ids))==len(ids),"recipients must be distinct")
+    plan=spell_plan(db,{**a,"distance_m":max(integer(t["distance_m"]) for t in group)},caster,ref,entry)
+    require(plan.get("group") and len(group)<=plan["group"]["max"],"too many recipients for this mastery")
+    e=plan["effect"]
+    people={t:(caster if t==ident else c.load(db,t)) for t in ids}
+    for other in people.values(): living(other)
+    consume_turn(db,ident)
+    payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
+    healed={}
+    for t,other in people.items():
+        spi=spi_term(e,plan["stat"]["SPI"])
+        raw=max(0,rolls.dice("Spell magnitude",e["count"],e["sides"],e["flat"]+spi))
+        healed[t]=restore(db,t,other,e,raw,t==ident and payment["hp"])
+    caster["rest_until"]=None
+    for t,other in people.items():
+        if t!=ident: save(db,t,other)
+    save(db,ident,caster)
+    return {"applied":True,"payment":payment,"healed":healed}
+
+
 def cast(db,a,rolls):
+    if "targets" in a: return cast_group(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","injury_id","alternative","displacement_feasible","sight_dependent","amount"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -390,6 +438,7 @@ def cast(db,a,rolls):
     entry=c.record(db,ref,{"spell"})
     plan=spell_plan(db,a,caster,ref,entry)
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
+    require(not plan.get("group"),"declare every recipient of a group restoration")
     require(target==ident or plan.get("targets","self_or_willing")=="self_or_willing","this spell targets only its caster at this mastery")
     e=plan["effect"]
     condition=None
@@ -411,6 +460,12 @@ def cast(db,a,rolls):
             require(a.get("dismiss") in active,"choose concentration to dismiss")
     consume_turn(db,ident)
     if e["op"]=="damage": harm_terms(a["harm"])
+    if e["op"]=="transfer":
+        from .spells import spi_term
+        limit=max(1,e["flat"]+spi_term(e,plan["stat"]["SPI"]))
+        amount=integer(a.get("amount"),1,limit)
+        require(target!=ident and other["resources"]["mp"] is not None,"recipient must be another compatible mage")
+        require(other["resources"]["mp"]+amount<=c.derived(db,other)["maxima"]["mp"],"transfer exceeds the recipient's capacity")
     rider=plan.get("rider")
     if rider and rider["kind"]!="slow":
         require(isinstance(a.get("displacement_feasible"),bool),"declare displacement feasibility before rolling")
@@ -470,6 +525,11 @@ def cast(db,a,rolls):
                     result["displaced_m"]=rider["meters"] if a["displacement_feasible"] else 0
                     result["displacement"]=rider["kind"]
         elif e["op"]=="release": adj.remove_condition(db,condition);result["released"]=True
+        elif e["op"]=="transfer":
+            # Personal MP only, beyond the casting cost: never vitality, never reservoir charge.
+            require(caster["resources"]["mp"]>=amount,"insufficient personal mana to transfer")
+            caster["resources"]["mp"]-=amount;other["resources"]["mp"]+=amount
+            result["transferred_mp"]=amount
         elif e["op"] in ("heal","mend"):
             old=other["resources"]["hp"]
             if e["op"]=="mend":
@@ -588,7 +648,8 @@ def physical(db,a,rolls,consume=True):
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
                ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","sight_dependent"))
     elif op=="trauma":
-        fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell"))
+        fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
+        require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
         require(a["category"] in ("traumatic","catastrophic environment"),"exceptional justification required")
     else:
         fields(a,common+("defenseless","feasible","unprotected","uncertainty","outcome"),("test",))
@@ -621,7 +682,7 @@ def physical(db,a,rolls,consume=True):
                 parts=a.get("components",[])
                 require(isinstance(parts,list) and all(isinstance(p,dict) for p in parts),"invalid components")
                 kinds={label(p.get("type")) for p in parts} or set(PHYSICAL)
-                guard=reaction_spell(db,a["reaction_spell"],target,other,{"damage"},kinds,rolls,ident)
+                guard=reaction_spell(db,a["reaction_spell"],target,other,{"damage"}|({"fall"} if a.get("cause")=="fall" else set()),kinds,rolls,ident)
             if "components" in a:
                 require(not any(key in a for key in ("count","sides","flat")),"choose one damage definition")
                 raw=[]

@@ -7,12 +7,12 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
 CONDITIONS=("dread","pain","blur","double","afterimage")
-TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage","sight_attack")
+TRIGGERS=("physical_attack","ranged_weapon_attack","spell_damage","damage","sight_attack","fall")
 TARGETS=("self","self_or_willing")
 RIDERS=("slow","push","pull")
 
@@ -52,7 +52,7 @@ def validate_effect(e,reaction=False):
     label(e["channel"])
     if e["op"]=="condition": require(e["channel"] in CONDITIONS and (e["channel"]=="afterimage")==reaction,"unknown condition channel")
     if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
-    if e["op"] in ("damage","heal","mend","cosmetic","release"):
+    if e["op"] in ("damage","heal","mend","cosmetic","release","transfer"):
         require(e["seconds"]==0,"instantaneous operation has duration")
     elif reaction:
         require((e["op"] in ("defense","absorb") or (e["op"],e["channel"])==("condition","afterimage")) and e["seconds"]==0,"reaction protects only its triggering event")
@@ -61,7 +61,11 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group"))
+    if "group" in p:
+        fields(p["group"],("max",))
+        integer(p["group"]["max"],2,12)
+        require(p["resolve"]=="automatic" and p["effect"]["op"] in ("heal","mend"),"group casting is reviewed for restoration only")
     for name,scope in p.get("scopes",{}).items(): validate_scope(name,scope)
     if "rider" in p: validate_rider(p["rider"])
     integer(p.get("penetration",0),0,20)
@@ -84,7 +88,8 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group"))
+        if "group" in delta: fields(delta["group"],("max",));integer(delta["group"]["max"],2,12)
         if "rider" in delta: validate_rider(delta["rider"])
         for name,alt in delta.get("alternatives",{}).items():
             label(name);fields(alt,("effect",),("rider",))

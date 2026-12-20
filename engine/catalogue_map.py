@@ -292,6 +292,43 @@ SPELLS.update({
 })
 
 
+# Batch S5 · fall reactions, named-group restoration and mana transfer (D02, D03, D07).
+S5 = ("D02", "D03", "D07", "D08")
+
+
+def _fall(digest, covers, requirements):
+    absorb = lambda n: _eff("absorb", n, 6, spi=True, channel="event")
+    return dict(digest=digest, family="S2.reaction-protection", rules=S5, covers=covers, blocked={},
+                program=dict(resolve="automatic", range_m=10, requirements=requirements, effect=absorb(2),
+                             reaction={"trigger": "fall"}, targets="self_or_willing",
+                             stages={"refined": {"range_m": 20}, "mastered": {"effect": absorb(3)}}))
+
+
+SPELLS.update({
+    "storm.featherfall": _fall(
+        "bc8b53987855ee7d8f88bac081d778697d3c4cc2780522e86c8e64159fb11574",
+        "reaction to a declared fall: absorb max(0,2d6+SPI) of that fall's damage for a willing creature within 10 m; refined 20 m; mastered 3d6",
+        MENTAL),
+    "frost.water_cushion": _fall(
+        "e094f64e67fe69ed59394d4e44f5db24181ce861c65533562db39d7ab01a93ae",
+        "reaction to a declared fall: available water absorbs max(0,2d6+SPI) of that impact for a willing creature within 10 m; refined 20 m; mastered 3d6",
+        MENTAL + ["available water positioned plausibly"]),
+    "radiance.dawn_chorus": dict(
+        digest="1f2335b2481924c2297153c5330874f853123f0d94d58c4cb802acd4f1078166", family="S5.group-restoration", rules=S5,
+        covers="up to 4 distinct declared willing living creatures within 15 m: each Mend-stabilised and restored max(0,2d6+SPI), rolled and SPI-scaled per creature, within the recoverable ceiling; refined 25 m; mastered 6 creatures",
+        blocked={},
+        program=dict(resolve="automatic", range_m=15, requirements=["verbal", "somatic", "authored target and limitations satisfied"],
+                     effect=_eff("mend", 2, 6, spi=True, channel="acute"), group={"max": 4},
+                     stages={"refined": {"range_m": 25}, "mastered": {"group": {"max": 6}}})),
+    "arcane.mana_transfer": dict(
+        digest="7a3d305be3732875b53ed31b1ad1660b496bec27beb2f514e9fd6fca2781a59e", family="S5.mana-transfer", rules=S5,
+        covers="touch: move a chosen 1..max(1,4+SPI) personal MP, beyond the casting cost, to another willing Kindled creature without exceeding its maximum; refined 5 m; mastered limit +4",
+        blocked={"reservoir recipients": "B-NONLIVING"},
+        program=dict(resolve="automatic", range_m=0, requirements=BASE, effect=_eff("transfer", flat=4, spi=True),
+                     stages={"refined": {"range_m": 5}, "mastered": {"effect": _eff("transfer", flat=8, spi=True)}})),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()
