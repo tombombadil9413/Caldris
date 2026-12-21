@@ -1,6 +1,6 @@
 # M8 Stream B candidate
 
-Common source base `8d5e4b90328de7d43299d6b83750a85ab3ad021b`. Directive `839d133`. Tested engine revision `ce6f3a62e714b1e3f28c5b435c03a0694e95fb20`. Delivery branch `m8-completion-codex`. Candidate development ran on schema 10 with the inherited M8.3 save format and 47-member runtime. The integration lead owns final layout and build numbering. Production remains on the accepted line and the campaign is inactive.
+Common source base `8d5e4b90328de7d43299d6b83750a85ab3ad021b`. Directive `839d133`. Tested engine revision `2812fa87ff6555358884396f1f41cb1ccf06ee20`. Delivery branch `m8-completion-codex`. Candidate development ran on schema 10 with the inherited M8.3 save format and 47-member runtime. The integration lead owns final layout and build numbering. Production remains on the accepted line and the campaign is inactive.
 
 ## Coverage and acquisition
 
@@ -33,3 +33,16 @@ Common source base `8d5e4b90328de7d43299d6b83750a85ab3ad021b`. Directive `839d13
 [Stream B regressions](../../../tests/test_m8_stream_b.py) cover source revisions and projections, unapproved authority, wrong vessel, suppression and load, exact fractional input debit, insufficient materials rollback, interrupted applications, move/restore/replay, required work and scope exclusivity. Existing focused suites also exercise prebound charge budgets and frozen readers.
 
 Independent verification on the common baseline found Animal Vigor accepted the sapient Elder Treant, and a malformed shove defender rolled the attacker's die before refusal. The second case preserved database state and logged no dice row. Both findings are owned by Stream A, with pin, severity and expected behavior recorded in the interface notes. [Reproduction output](evidence/baseline-reproductions.json)
+
+On the separate Stream A checkpoint `44cf6e512d69398af4db567822e9065671c1d336`, the Elder Treant cast was gated before effects and the malformed shove consumed zero draws. Animal Vigor remains staged on that checkpoint. [Independent Stream A retest](evidence/stream-a-44cf6e5-retest.json)
+
+## Local benchmark
+
+The branch runtime fingerprint is `84e60362180764a3f3ed811794b8426e11aa11dcf66687df57d31cd47fd7ac3c` (47 members). Sixty samples per operation, Python 3.12.14 and SQLite 3.53.1. The fixtures used 20 or 10,000 unrelated characters and the same number of future events. Fixtures and per-sample resets were outside timing. Both fixtures verified that unrelated documents and future events were untouched.
+
+| Transaction | Median / p95 at 20 | Median / p95 at 10,000 |
+|---|---:|---:|
+| Leather Wax application | 11.01 / 21.73 ms | 8.23 / 15.06 ms |
+| Forged Memory wear | 10.43 / 19.95 ms | 8.94 / 15.48 ms |
+
+Measured during regression activity on the same host, so the difference between fixture sizes should not be read as a speedup. Neither run measured ChatGPT host, device, or cross-conversation performance. [Benchmark data](evidence/local-benchmark.json)

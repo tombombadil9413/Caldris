@@ -1,0 +1,13 @@
+{
+  "animal_vigor_nonanimal": {
+    "accepted": false,
+    "error": "authored spell awaits executable mapping"
+  },
+  "malformed_opposition": {
+    "error": "missing or unexpected fields",
+    "draws": 0,
+    "state_unchanged": true,
+    "resources_unchanged": true,
+    "dice_row_exists": false
+  }
+}
