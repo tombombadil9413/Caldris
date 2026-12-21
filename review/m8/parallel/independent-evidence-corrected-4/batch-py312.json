@@ -1,0 +1,19 @@
+{
+  "python": "3.12.14",
+  "benchmark": [
+    {
+      "actions": 1,
+      "observations": 60,
+      "median_ms": 4.396,
+      "p95_ms": 12.11,
+      "state_reads_including_caller": 3
+    },
+    {
+      "actions": 64,
+      "observations": 60,
+      "median_ms": 6.797,
+      "p95_ms": 30.095,
+      "state_reads_including_caller": 66
+    }
+  ]
+}

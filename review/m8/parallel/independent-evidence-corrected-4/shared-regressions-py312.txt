@@ -1,0 +1,9 @@
+test_study_research_and_individual_practice (test_m3.M3.test_study_research_and_individual_practice) ... ok
+test_a_benefit_reserved_at_block_start_survives_its_expiry_mid_block (test_stream_a_rituals.Rituals.test_a_benefit_reserved_at_block_start_survives_its_expiry_mid_block) ... ok
+test_an_interrupted_rest_cancels_the_reservation_and_never_extends_the_effect (test_stream_a_rituals.Rituals.test_an_interrupted_rest_cancels_the_reservation_and_never_extends_the_effect) ... ok
+test_harvest_spoilage_tools_and_interrupted_work (test_m8_creatures.Creatures.test_harvest_spoilage_tools_and_interrupted_work) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.180s
+
+OK

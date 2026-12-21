@@ -1,0 +1,31 @@
+{
+  "delivery": "36374eb676b93312f23c3522f2c5140819c16296",
+  "checksums": {
+    "Caldris-M8-Integration-Phase1-Kit.zip": "c59018a6bba5229beff25d8dc00bac7bfd8a56d1a66b5e979cbb2f297ec4e5c4",
+    "Caldris-M8-Integration-Phase1-Kit-Corrected.zip": "1af01c76bfee59b3c3a548509e3fae42062b0335275ac38dde8bc2c641c3d8f8",
+    "Caldris-M8-Integration-Phase1-Kit-Corrected-2.zip": "3ac7c08dc73c876e9b6b7b41fa1947d5c7b65d8e153e49032f013aecb259ad7d",
+    "Caldris-M8-Integration-Phase1-Kit-Corrected-3.zip": "a98d9e5356fdeb44da39e651ed9ac22b37fdaa447d5707ca7ae09d4ebf4779d5",
+    "Caldris-M8-Integration-Phase1-Kit-Corrected-4.zip": "b4af085e3e97b0b8d98c44c97a92100c798f9091f8f5f2bd629c48e04c7c31dc"
+  },
+  "matched_members": {
+    "runtime": 539,
+    "prior-reader-271e3b7": 45,
+    "prior-reader-7e24772": 45
+  },
+  "original_catalogues_unchanged": 5,
+  "total_members": 644,
+  "source": {
+    "runtime_commit": "80fbc7c9480ffb5037ddbf58bb2d51893924f858",
+    "runtime_fingerprint": {
+      "members": 50,
+      "sha256": "28fd44e44820caa674dcd7fab95c288f448430253a6f4bac5e1b31740f286044",
+      "version": 1
+    },
+    "seeds": {
+      "caster": "96fcc6c3eb77a026df8f5b8d539297aaf955cdca85c6ca03833972ab4f5578d2",
+      "dose": "84b03fadc216587ee3f7702a5a0c204d925665c119b6744d4ce9b7063930867c",
+      "reaction": "0d50d36db4df1acab4978670d84e8afe14abcbf284979b0d8f9f463e56c8c54a",
+      "workshop": "04e04b79cbd007787cc4614195e2e00b6de94e4b6b45d4c42212ce434c6ad9b2"
+    }
+  }
+}

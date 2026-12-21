@@ -1,0 +1,23 @@
+test_ambiguous_or_partial_early_records_fail_closed (test_m8_ancestry_runtime.M80Reader.test_ambiguous_or_partial_early_records_fail_closed) ... ok
+test_current_build_records_are_never_upgraded (test_m8_ancestry_runtime.M80Reader.test_current_build_records_are_never_upgraded) ... ok
+test_frozen_seed_restores_and_plays_after_the_upgrade (test_m8_ancestry_runtime.M80Reader.test_frozen_seed_restores_and_plays_after_the_upgrade) ... ok
+test_inherited_active_guard_closes_neutral_and_continues (test_m82_limited_use.Inherited.test_inherited_active_guard_closes_neutral_and_continues) ... ok
+test_inherited_battle_continued_restarted_then_explicitly_closed (test_m82_limited_use.Inherited.test_inherited_battle_continued_restarted_then_explicitly_closed) ... ok
+test_inherited_managed_battle_closes_neutral_and_continues (test_m82_limited_use.Inherited.test_inherited_managed_battle_closes_neutral_and_continues) ... ok
+test_m82_save_with_live_holds_upgrades_exactly (test_m83_features.Persistence.test_m82_save_with_live_holds_upgrades_exactly)
+The frozen M8.2 (schema 9) save built by review/m8/m83/build_m82_fixture.py at 90a73ec. ... ok
+test_m83_archive_upgrades_and_legacy_magic_fails_closed (test_stream_a_antimagic.Layout.test_m83_archive_upgrades_and_legacy_magic_fails_closed) ... ok
+test_an_interruption_before_arrival_still_rolls_the_application_back (test_qa_p2_final.ArrivalDuringTimedActions.test_an_interruption_before_arrival_still_rolls_the_application_back) ... ok
+test_bound_charge_completing_at_the_arrival_second_conserves_mana (test_qa_p2_final.ArrivalDuringTimedActions.test_bound_charge_completing_at_the_arrival_second_conserves_mana) ... ok
+test_stationary_timed_actions_are_refused_on_foot_and_advance_keeps_the_arrival (test_qa_p2_final.ArrivalDuringTimedActions.test_stationary_timed_actions_are_refused_on_foot_and_advance_keeps_the_arrival) ... ok
+test_the_shared_hold_composes_an_action_with_scheduled_writes (test_qa_p2_final.ArrivalDuringTimedActions.test_the_shared_hold_composes_an_action_with_scheduled_writes) ... ok
+test_wax_completing_at_the_arrival_second (test_qa_p2_final.ArrivalDuringTimedActions.test_wax_completing_at_the_arrival_second) ... ok
+test_prompt_survives_a_timed_application_completing_at_the_decision (test_qa_p2_final.DecisionPrompt.test_prompt_survives_a_timed_application_completing_at_the_decision) ... ok
+test_prompt_survives_an_ordinary_advance (test_qa_p2_final.DecisionPrompt.test_prompt_survives_an_ordinary_advance) ... ok
+test_a_solo_traveller_escapes_and_resumes_full_pace_without_losing_distance (test_qa_p2_final.SoloSelfEscape.test_a_solo_traveller_escapes_and_resumes_full_pace_without_losing_distance) ... ok
+test_assistance_from_another_place_is_still_refused_before_dice (test_qa_p2_final.SoloSelfEscape.test_assistance_from_another_place_is_still_refused_before_dice) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 61.885s
+
+OK

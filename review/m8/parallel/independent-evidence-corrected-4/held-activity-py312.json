@@ -1,0 +1,18 @@
+[
+  {
+    "additional_lots": 0,
+    "attempts": 40,
+    "median_ms": 8.148,
+    "p95_ms": 22.358,
+    "actor_update_trace_entries": 8,
+    "sql_statements": 98
+  },
+  {
+    "additional_lots": 80,
+    "attempts": 40,
+    "median_ms": 21.371,
+    "p95_ms": 52.332,
+    "actor_update_trace_entries": 8,
+    "sql_statements": 898
+  }
+]
