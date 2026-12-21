@@ -1,0 +1,169 @@
+"""Run inside the extracted kit. Every native command names its database with --db. Uses only bundled code."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RUNTIME = ROOT / "runtime"
+CLI = str(RUNTIME / "caldris.py")
+results = {}
+tmp = Path(tempfile.mkdtemp(prefix="caldris-kit-"))
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit("KIT FAILURE: " + message)
+
+
+def cli(*args, db=None, expected=0, runtime=RUNTIME, cwd=None):
+    prefix = ["--db", str(db)] if db else []
+    done = subprocess.run([sys.executable, "-B", str(runtime / "caldris.py"), *prefix, *args], cwd=cwd or tmp,
+                          capture_output=True, text=True, timeout=300)
+    require(done.returncode == expected, f"{args[:2]}: {done.stderr or done.stdout}")
+    text = done.stdout.strip() or done.stderr.strip()
+    return json.loads(text) if text.startswith(("{", "[")) else {"text": text}
+
+
+def restore(name):
+    seed = ROOT / "seeds" / f"seed-{name}.zip"
+    digest = json.loads((ROOT / "seeds" / f"seed-{name}.receipt.json").read_text())["sha256"]
+    slot = tmp / f"slot-{name}"
+    info = cli("verify-restore", str(seed), str(slot), digest)
+    cli("verify", db=slot / "state.sqlite")
+    return slot / "state.sqlite", info
+
+
+def turn(db, key, actions, viewer, dm=False, expected=0, request=None):
+    guard = cli("look", json.dumps({"viewer": viewer}), db=db)["context"]["guard"]
+    q = request or dict(id=key, guard=guard, viewer=viewer, actions=actions, adjudicate=dm)
+    out = cli("turn", json.dumps(q), db=db, expected=expected)
+    return out, q
+
+
+def revision(db):
+    return cli("status", db=db)["revision"]
+
+
+# 0. Integrity: every shipped file against the archive-embedded runtime identity.
+source = json.loads((ROOT / "SOURCE.json").read_text())
+for name, digest in source["seeds"].items():
+    require(hashlib.sha256((ROOT / "seeds" / f"seed-{name}.zip").read_bytes()).hexdigest() == digest, "seed digest " + name)
+results["runtime_commit"] = source["runtime_commit"]
+
+# 1. Migration inputs: the frozen M8.2 holds and M8.3 ward restore through the verified chain into this runtime.
+for name in ("m82-holds", "m83-ward"):
+    receipt = json.loads((ROOT / "migration-inputs" / f"{name}.receipt.json").read_text())
+    slot = tmp / f"mig-{name}"
+    info = cli("verify-restore", str(ROOT / "migration-inputs" / f"{name}.zip"), str(slot), receipt["sha256"])
+    cli("verify", db=slot / "state.sqlite")
+    results["migrated_" + name] = info.get("runtime", {}).get("sha256", "accepted")
+
+# 2. Prior readers refuse every schema 11 archive cleanly and create no destination.
+seed = ROOT / "seeds/seed-workshop.zip"
+digest = json.loads((ROOT / "seeds/seed-workshop.receipt.json").read_text())["sha256"]
+for label in ("prior-reader-271e3b7", "prior-reader-7e24772"):
+    dest = tmp / ("refused-" + label)
+    done = subprocess.run([sys.executable, "-B", str(ROOT / label / "caldris.py"), "verify-restore", str(seed), str(dest), digest],
+                          cwd=tmp, capture_output=True, text=True)
+    require(done.returncode != 0 and not dest.exists(), f"{label} must refuse and create no destination")
+    results["refused_" + label] = (done.stderr or done.stdout).strip().splitlines()[-1][:200]
+
+# 3. Fixed workshop: DM-only administration before replay, exact retry, authorized permit, Keen Edge.
+db, _ = restore("workshop")
+facility = dict(op="introduce_facility", id="demonstration", type={"id": "bench", "version": 1},
+                place={"id": "fixture.place", "version": 1}, operator="pc", grade="basic", batch_limit=4, slots=1, operational=True)
+before = revision(db)
+refused, _ = turn(db, "player-intro", [facility], "pc", dm=False, expected=0)
+require(refused["rejected"] == "invalid" and "DM adjudication required" in refused["error"], "player facility refusal")
+require(revision(db) == before, "refused request changed the revision")
+done, request = turn(db, "dm-intro", [facility], "pc", dm=True)
+require(done["committed"] and revision(db) == before + 1, "DM introduction")
+replay, _ = turn(db, "dm-intro", None, "pc", request=request, dm=True)
+require(replay["retry"] and replay["receipt"] == done["receipt"], "exact DM retry")
+unauth, _ = turn(db, "dm-intro", None, "pc", request=dict(request, adjudicate=False), expected=0)
+require(unauth["rejected"] == "invalid" and "receipt" not in unauth, "unauthorized replay refused before receipt lookup")
+grant = dict(op="grant_facility", id="primary", facility="demonstration", principal="pc", grantor="pc", begins=0)
+turn(db, "dm-grant", [grant], "pc", dm=True)
+station = dict(kind="fixed", id="demonstration", type={"id": "bench", "version": 1}, grant="primary")
+edge = dict(op="start_project", actor="pc", project="edge", recipe={"id": "binding.keen_edge", "version": 1},
+            vessel="dagger", quality="standard", batch=1, station="fixture.equipment", public=True)
+bad, _ = turn(db, "no-bench", [edge], "pc", expected=0)
+require("fixed workshop" in bad["error"], "a portable station cannot run the fixed-workshop technique")
+started, _ = turn(db, "edge-start", [dict(edge, station=station)], "pc")
+require(started["receipt"]["outcomes"][0]["spent_mp"] == 2, "Keen Edge start pays exactly 2 MP")
+results["workshop"] = "DM-only administration, exact retry, refused replay, native Keen Edge start"
+saved = cli("export", str(tmp / "workshop-progress.zip"), db=db)
+slot = tmp / "workshop-fresh"
+cli("verify-restore", str(tmp / "workshop-progress.zip"), str(slot), saved["sha256"])
+again, _ = turn(slot / "state.sqlite", "dm-intro", None, "pc", request=request, dm=True)
+require(again["retry"] and again["receipt"] == done["receipt"], "exact retry after restore")
+
+# 4. Area dose: DM-only before replay; targets prevalidated before any roll.
+db, _ = restore("dose")
+harm = dict(dr=0, penetration=0, susceptibility="ordinary", wound="acute", lethal=False, injury_dc=14, binary="threshold")
+area = dict(point="Stone slab", distance_m=10, exposed=[dict(target="npc", basis="Near", separation_m=1, harm=harm),
+                                                       dict(target="third", basis="Near", separation_m=2, harm=harm)])
+dose = dict(op="use_item", actor="pc", public=True, lot="burst", area=area)
+before = revision(db)
+out, _ = turn(db, "dose-player", [dose], "pc", expected=0)
+require("DM" in out["error"] and revision(db) == before, "player area dose refused")
+bad = dict(dose, area=dict(area, exposed=[area["exposed"][0], dict(area["exposed"][1], separation_m=99)]))
+out, _ = turn(db, "dose-bad", [bad], "pc", dm=True, expected=0)
+require(revision(db) == before and "range" in out["error"], "malformed second participant refused before any roll")
+out, request = turn(db, "dose-dm", [dose], "pc", dm=True)
+require(set(out["receipt"]["outcomes"][0]["targets"]) == {"npc", "third"}, "both targets resolved")
+replay, _ = turn(db, "dose-dm", None, "pc", request=request, dm=True)
+require(replay["retry"] and replay["receipt"] == out["receipt"], "exact area retry")
+results["area_dose"] = "DM-only, prevalidated, exact retry"
+
+# 5. Ritual, reservoir compartment and mana accounting.
+db, _ = restore("caster")
+spell = {"id": "verdance.accelerate_recovery", "version": 1}
+requirements = ["prepared site", "appropriate materials"]
+cast = dict(target="ally", spell=spell, distance_m=0, vitality=False, requirements=json.loads(
+    subprocess.check_output([sys.executable, "-B", "-c", "import sys,json;sys.path.insert(0,'.');from engine import catalogue_map as c;"
+                             "print(json.dumps(c.SPELLS['verdance.accelerate_recovery']['program']['requirements']))"],
+                            cwd=RUNTIME, text=True)), reservoirs=[dict(focus="store", compartment="bound", limit=1)])
+sheet0 = cli("sheet", "druid", db=db)
+begun, _ = turn(db, "ritual-begin", [dict(op="ritual", actor="druid", step="begin", cast=cast, attested=requirements, public=True)], "druid", dm=True)
+reserved = begun["receipt"]["outcomes"][0]["reserved_mp"]
+sheet1 = cli("sheet", "druid", db=db)
+require(sheet1["resources"]["mp"] == sheet0["resources"]["mp"], "a ritual reservation is not a debit")
+blocked, _ = turn(db, "ritual-cast", [dict(op="cast", actor="druid", **cast, public=True)], "druid", expected=0)
+require("ritual in progress" in blocked["error"], "no other activity during a ritual")
+finished, _ = turn(db, "ritual-go", [dict(op="ritual", actor="druid", step="continue", seconds=5000, public=True)], "druid")
+outcome = finished["receipt"]["outcomes"][0]
+require(outcome["ritual"] == "completed", "ritual completed")
+paid = outcome["cast"]["payment"]
+total = paid["mp"] + sum(paid.get("reservoirs", {}).values()) + sum(d["mp"] for d in paid.get("compartments", []))
+require(total == reserved, "the reserved quote is paid exactly once across compartments")
+results["ritual_reservoir"] = dict(reserved=reserved, paid=total)
+
+# 6. Charged reaction: Clear Thought spends exactly one charge and one reaction before the fear roll.
+db, _ = restore("reaction")
+fear = dict(op="creature_ability", target="pc", ability="fear", distance_m=5, visible=True, reason="Synthetic contest", public=True)
+clear = dict(lot="tunic", binding={"id": "enchant.clear_thought", "version": 1})
+before = revision(db)
+bad, _ = turn(db, "fear-bad", [dict(fear, actor="wt", resistance_reaction=dict(clear, binding={"id": "enchant.deflection_band", "version": 1}))], "pc", dm=True, expected=0)
+require("ineligible" in bad["error"] and revision(db) == before, "wrong reaction refused before RNG and payment")
+first, _ = turn(db, "fear-1", [dict(fear, actor="wt", resistance_reaction=clear)], "pc", dm=True)
+require(first["receipt"]["outcomes"][0]["resistance_reaction"]["modifier"] == 3, "Clear Thought +3")
+turn(db, "wt-end", [dict(op="end_turn", actor="wt", public=True)], "pc")
+dup, _ = turn(db, "fear-2", [dict(fear, actor="wt2", resistance_reaction=clear)], "pc", dm=True, expected=0)
+require("reaction spent" in dup["error"], "no duplicate reaction")
+results["clear_thought"] = "one charge, one reaction, refused duplicate"
+
+# 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
+env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
+done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces"],
+                      cwd=RUNTIME / "tests", env=env, capture_output=True, text=True)
+tail = (done.stderr or done.stdout).strip().splitlines()
+require(done.returncode == 0, "scripted scenarios failed: " + "\n".join(tail[-15:]))
+results["scripted_scenarios"] = tail[-3:]
+results["python"] = sys.version.split()[0]
+(ROOT / "VERIFIED.json").write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
+print(json.dumps(results, indent=1, sort_keys=True))
