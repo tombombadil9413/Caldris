@@ -1,0 +1,825 @@
+{
+ "base": "8d5e4b9",
+ "families": {
+  "perk": {
+   "after": {
+    "blocked": 22,
+    "locked": 8,
+    "partial": 14,
+    "pending": 33,
+    "tested": 73
+   },
+   "before": {
+    "blocked": 24,
+    "locked": 5,
+    "partial": 11,
+    "pending": 38,
+    "tested": 72
+   }
+  },
+  "spell": {
+   "after": {
+    "ready": 8,
+    "staged": 195,
+    "tested": 117
+   },
+   "before": {
+    "ready": 8,
+    "staged": 248,
+    "tested": 64
+   }
+  }
+ },
+ "rows": [
+  {
+   "after": "locked",
+   "authored_sha256": null,
+   "before": "pending",
+   "blocked": {},
+   "family_handler": "M8C.perk",
+   "id": "perk.int.arcane_innovator",
+   "locked_by": [
+    "perk.int.spell_architect@1"
+   ],
+   "pending": {},
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked",
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
+   ]
+  },
+  {
+   "after": "partial",
+   "authored_sha256": null,
+   "before": "blocked",
+   "blocked": {
+    "+2 theory-stage checks of original mundane research": "C-RESEARCH"
+   },
+   "family_handler": "M8C.perk",
+   "id": "perk.int.experimental_mind",
+   "pending": {},
+   "tests": [
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment"
+   ]
+  },
+  {
+   "after": "partial",
+   "authored_sha256": null,
+   "before": "blocked",
+   "blocked": {
+    "x1.5 original mundane research": "C-RESEARCH"
+   },
+   "family_handler": "M8C.perk",
+   "id": "perk.int.master_researcher",
+   "locked_by": [
+    "perk.int.experimental_mind@1"
+   ],
+   "pending": {},
+   "tests": [
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_master_researcher_credits_research_time"
+   ]
+  },
+  {
+   "after": "partial",
+   "authored_sha256": null,
+   "before": "pending",
+   "blocked": {},
+   "family_handler": "M8C.perk",
+   "id": "perk.int.perfect_understanding",
+   "locked_by": [
+    "perk.int.polymath@1"
+   ],
+   "pending": {
+    "halve extra work after a failed known-recipe learning check": "P-CRAFT"
+   },
+   "tests": [
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
+   ]
+  },
+  {
+   "after": "locked",
+   "authored_sha256": null,
+   "before": "pending",
+   "blocked": {},
+   "family_handler": "M8C.perk",
+   "id": "perk.int.spell_architect",
+   "locked_by": [
+    "perk.int.experimental_mind@1"
+   ],
+   "pending": {},
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked",
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
+   ]
+  },
+  {
+   "after": "locked",
+   "authored_sha256": null,
+   "before": "pending",
+   "blocked": {},
+   "family_handler": "M8C.perk",
+   "id": "perk.int_spi.archmage",
+   "locked_by": [
+    "perk.int.experimental_mind@1"
+   ],
+   "pending": {},
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked",
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment",
+    "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": null,
+   "before": "pending",
+   "blocked": {},
+   "family_handler": "M8C.perk",
+   "id": "perk.spi.reservoir_keeper",
+   "pending": {},
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_stream_a_perks.py::MagicPerks.test_reservoir_keeper_transfer_rate_conserves_mana"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "7e5908d53142342afcd18ae6fe81b8e934d414c6eec1ebb68962b4b2a73a2e4a",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "arcane.detect_magic",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "61f9bd17325e077da4d2f4f66e098dab432a1fe3d70e390cd911121ce9f3c150",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "arcane.spatial_sense",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "1c990068d009ffe1babf5cb71fe0cabce68e0bc6eef674eddfeb6f1610ad109a",
+   "before": "staged",
+   "blocked": {
+    "retaliation on the first adjacent melee hit each round (1d4 fire; refined 1d6)": "no retaliation consumer (Q-S-02)"
+   },
+   "family_handler": "W1.ward",
+   "id": "flame.fire_shield",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_fire_ward_self_only"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "170b91ce34304bc37e209c5ef4980d1c9a2b251318749a5df7ee243044018f79",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "flame.heat_sense",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "ed63770957dc8be24016b8f8d1f4f7f36cf1f0fc4c9a50bbee13979daced3d08",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "frost.cold_trace",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "cc9e0ea08caf32a64937baf7bb737d56610d80a77b01ef87c30e2a0b24efbab6",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.arcane.arcane_glimmer",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "691a51008869f3ee5714c9451afd78e5b7ecc2fbfddc4d9c9e749213700ac535",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.arcane.feather_lift",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "89f5719d371abf6ce9269ca0d62edb15bd7f91e0e98bacae596f98705a99a1f8",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.arcane.force_tap",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "385d9118b4ecb2cccf3032c191b469efe64e3ba1961c34a117aa72b7aa363311",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.arcane.static_align",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "67cbfd69590b1aa1391771703690046a637848c75d8202b00ce634282ca14185",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.arcane.tiny_orbit",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "36fabd7d1660cabdcb71ede668b36f7e586b8bb8361f5258015f8003028c14a2",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.flame.candlelight",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+    "test_stream_a_spells.py::MinorTechniques.test_range_and_target_follow_the_row"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "451eec0c94b94c4ea06b769798b666da9dfdf53d8e2c4f57f765f31261842e4e",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.flame.cool_trinket",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "b51fb1ee11e666916c5dd2a7fa2801c804a705cf34d95f016915850373196785",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.flame.ember_color",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "048521d37167d0fff64db60a478f6fd869d25f0adc21d55fe24b2b0e574a9697",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.flame.warm_sip",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "c78c0b5ca0cd14be24c59d5cab967f63d5a6e2a54a37987bf0ffdb40310431f8",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.flame.wax_softener",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "9d595071c31e20b14127c5ce6f20b4895ad954cae8c2333a607616c46ba91247",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.frost.cool_sip",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "2074de3ac7ddea05e67530d79cc5e5c3dd75e722aed588e26d6c84fcc060f816",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.frost.dew_drop",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "35615f0fe81a80487636fd76aa42b23f2772ad680d553e8e42cc895a7ca84b18",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.frost.frost_pattern",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "f2097077daddf8e534b4994266df2079c0073f3c4e13dba698db9a0a130c2f09",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.frost.ice_bead",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "81715c45b27c708cce0c4e34f02d18a717da6ab8a176d0c9f088eb649b8c844e",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.frost.mist_puff",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "edb9b540c5fdbab7f7bb81aec73694913f62e211a8bc6ef00cd15f1cb272953e",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.radiance.clear_speck",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "4d76404d9bee9b5bc735fcfc8deb18152392053ab62dad4356f32ad0d79b2eea",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.radiance.glow",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+    "test_stream_a_spells.py::MinorTechniques.test_range_and_target_follow_the_row"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "b8fab32bb96d7761377518f83cffc3c7cd73fd01bdf074e403ded8cd6a8208dc",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.radiance.greeting_spark",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "b80722d48c1c68d7635b8f9b9cfb299a7d5d59ae4d4eee46620c7a50de0c4d0a",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.radiance.soothe",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+    "test_stream_a_spells.py::MinorTechniques.test_range_and_target_follow_the_row"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "4e57bc4d67bf39896e0fec61e63d2169ce6ce529b7c9a719decb84a34b46e5d8",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.radiance.sun_dot",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "afaa222cd1d09f90bf232e345ecc6a6b0117fe444ce4743a13443bc4281ea757",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.stone.clay_pinch",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "a4a9a1891114bfdc16b1627268f4009e1a6d196cb5cf84c1f87927cbe109427a",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.stone.dust_sweep",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "4ac112bfd49e99b4617a2eea47f3a46d204d11123051830249089d96159c4b3a",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.stone.mineral_glint",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "211a8c2d434e589da6b28f60e034b83380f74f63aa197371d2a901a0eae8115c",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.stone.pebble_polish",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "2b4ed176bc76369b6bc8809276a17f4cdd9a50372f4b3c4a9f0ab38e41d6ec62",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.stone.sand_script",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "c9840380859a90222b5e5e412e1424b5aee0ce4c6e754b13dafad1bb56149bc2",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.storm.air_ribbon",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "3a03b78b054d32dee0d440a44c0af55d8c6de87e3656edee8e000d526955007f",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.storm.dry_fingertips",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "531a15e4df528248b0c17447d2cc096224bcd2c2be0c23895fda038d84de0872",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.storm.gentle_breeze",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "97fc96383e22156ba863f6883aeda915d4c331f149028bb2119b4624d2535696",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.storm.paper_flutter",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "48f36257bf0c6950244e3c96aef2cd440280093d7ccd3dd8827aa197820e5b47",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.storm.soft_chime",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+    "test_stream_a_spells.py::MinorTechniques.test_refused_in_battle_before_any_change"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "90012b4eee9f57a5dee50f703eaca620e854a93e8cd2ca8ec4a7688bf47420ce",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.umbra.dimwick",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "16e18f2d4e9d1165db5015e9deb0f3deecb88b114d5cd70cbc02d76d80d861e4",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.umbra.dusk_tint",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "021fe6c32a459545d35339f1ff8cfda27f8b1337236a8437f3c12b3198217af6",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.umbra.paper_silhouette",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "5b1f2e311142f1c137884d1025419c1a6481d5b232cfacccf2c19f52bfef407d",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.umbra.shadow_doodle",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "9150847d70dc2eb4a65e63397131784078dba5db26f64a4fd0a8dab8742bbe65",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.umbra.soft_outline",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "483f852e8eb09c956e3f0f7f582377336174bb870aec70222d39443130954d44",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.verdance.bud_opening",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "b509678faf3f01adbd20a43e56698f01329e91961469dffd51e57c2dc92a90d4",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.verdance.freshen_leaf",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "ec1797e080e1b3306b8a1823d587e8d89246464cd508b65ff2d1914e5d21e42d",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.verdance.garden_scent",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "89bf9dd34ecddd82f5cd823f1d12104710097f1288d85de2e17047fbcf4a3fbc",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.verdance.leaf_curl",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "279bf61cf6e7991b01186229b0ce181cde8b2e9d29f6eeb4d9c2f1026ad3cc7a",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "M0.minor-technique",
+   "id": "minor.verdance.seed_turn",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "112841f8ad8be75e07ecb55e0c0acd6098bef20a565f7153bf35d9b385f03906",
+   "before": "staged",
+   "blocked": {
+    "objects as targets": "R-M8-03"
+   },
+   "family_handler": "W1.ward-burden",
+   "id": "stone.bulwark",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_bulwark_ward_burden_lifecycle",
+    "test_stream_a_spells.py::WardsAndBurdens.test_burden_validation_and_restore",
+    "test_stream_a_spells.py::WardsAndBurdens.test_burden_reduces_battle_movement"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "4bb7af877c4a2b9223f6158c2b2772f68047ed7e39afd9bf2c66878b178ce02a",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "stone.seismic_listen",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry",
+    "test_stream_a_spells.py::Senses.test_sense_is_self_only_needs_its_requirements_and_shows_in_spellbook"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "d3b4da2cc71abf2d0e1191dae9f8a1a54fa4261a6819c6daaf3bb8debecc9257",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "stone.stone_sense",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "66030679ee54fe56401952c4da71aea0b68fc842467d0a02510f81491bf2067d",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "storm.echo_locate",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "fe15e3dce3b65994d92c73bc18bb46749fc9c01a080432922f06c0ca85c7ec89",
+   "before": "staged",
+   "blocked": {
+    "-2 hearing checks for one round on hit targets": "no scoped hostile check penalty (Q-S-02)"
+   },
+   "family_handler": "A1.area-damage",
+   "id": "storm.thunderclap",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_area_damage"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "68072ebfccdbb20d9d0bfa5df07bf623b00abe961e56411a4c642ff231a91cb2",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "umbra.shadow_sight",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "staged",
+   "authored_sha256": "91eaf0143af74b7989b6f72829aefd3bb944bc593178ec8aff86b91e920c19fa",
+   "before": "tested",
+   "blocked": {},
+   "family_handler": null,
+   "id": "verdance.animal_vigor",
+   "pending": {},
+   "tests": []
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "67ebf904aa2e12bd01864610d7b5288d477dd2c13ff7ecee23b6c184d062e9e3",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S3.check-modifier",
+   "id": "verdance.natural_adaptation",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_natural_adaptation_scoped_bonus"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "b421b5678b5ae364fd8bfdd8b9a1c39b4a162e3aa4b5a2ebbc21c29fa8e5a6f1",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "verdance.plant_sense",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  },
+  {
+   "after": "tested",
+   "authored_sha256": "d7af3a2bc668ec666e73146a1e5ba19892f73223e345899f703d56c646073cf0",
+   "before": "staged",
+   "blocked": {},
+   "family_handler": "S7.sense",
+   "id": "verdance.scent_trail",
+   "pending": {},
+   "tests": [
+    "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+   ]
+  }
+ ]
+}
