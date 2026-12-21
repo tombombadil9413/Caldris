@@ -1,0 +1,25 @@
+{
+ "area_dose": "DM-only, prevalidated, exact retry",
+ "clear_thought": "one charge, one reaction, refused duplicate",
+ "migrated_m82-holds": "304b1fb658d9ec2f419bba9d4e623d6830fcb2bf8a8ae5deef8d6f3db6d681b8",
+ "migrated_m83-ward": "9147da46f183b3cc6979f94e61853aca75da0d41ce9d1d4d6f623b2041d429a6",
+ "python": "3.13.18",
+ "qa_p2_probe": {
+  "remote_counterspell": "different locations",
+  "remote_dispel": "different locations",
+  "unpaid_capture": "capture has no paid manufacturing receipt"
+ },
+ "refused_prior-reader-271e3b7": "{\"error\":\"incompatible version\"}",
+ "refused_prior-reader-7e24772": "{\"error\":\"incompatible version\"}",
+ "ritual_reservoir": {
+  "paid": 3,
+  "reserved": 3
+ },
+ "runtime_commit": "26bafbde04ad33f21a93dc667b5045f68b24525e",
+ "scripted_scenarios": [
+  "Ran 96 tests in 35.493s",
+  "",
+  "OK"
+ ],
+ "workshop": "DM-only administration, exact retry, refused replay, native Keen Edge start"
+}
