@@ -1,0 +1,29 @@
+{
+  "activation": {
+    "active": false,
+    "changed_origins_change_statement": true,
+    "changed_review_changes_statement": true,
+    "launch_sha256": "db8733d4034939c273eed463aac1d5fdbf847f15c28bd26f62d4a52085d39083",
+    "manifest": "0fbc20f27a28a81c1f5886bebcbfd417843d29cc1c29b81b8546257e86056bb4",
+    "mode": "staging",
+    "origin_count": 12,
+    "play_allowed": false,
+    "read_only_database_unchanged": true,
+    "same_manifest_and_launch_different_save_changes_statement": true,
+    "verified_restore": "trusted-digest"
+  },
+  "installed_verifier": {
+    "commit": "71876a2d541e0ae4615396d710c4cb55bc90903f",
+    "members": 584,
+    "python": "3.12.14",
+    "regression": [
+      "Ran 61 tests in 116.874s",
+      "OK"
+    ],
+    "runtime_fingerprint": "12e86ddd4365c984e24300e3ede16ed45d833ac393530790a41aedcf33b033d4"
+  },
+  "member_digests_verified": 11,
+  "package_members": 12,
+  "private_drive_delivery": "pending explicit authorization",
+  "python_3_13_focused_tests": 14
+}
