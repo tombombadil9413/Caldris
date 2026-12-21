@@ -166,3 +166,39 @@ bound compartment is covered only for the counter.
 **Tests rerun.** Clean worktree at the corrected pin: both full suites on Python 3.12 and 3.13 (results in the delivery note
 `review/m8/parallel/integration-evidence-2/KIT-DELIVERY.md`), `gen_production.py --check` 0, ledger regenerated (three reservoir rows
 gained entry-specific tests; no status regression). The corrected runtime commit is the last commit touching `engine/` listed there.
+
+## 8. Residual QA-P2-01 (independent retest `a886529`): Arcane Seal anchor, and the anchor audit
+
+Accepted. Arcane Seal's `effect` row names the caster as its target; the seal lives on a `feature` row bound to the sealed
+container. The section 7 fallback therefore checked the dispeller against the sealer. Reproduced with the retest probe
+(`review/m8/parallel/independent_seal_probe.py`, copied unchanged): before the fix the remote dispel drew two dice, spent 3 MP and
+removed the seal; after it, it is refused with zero draws, zero MP, no revision change and the seal intact, and the same-place
+control still succeeds.
+
+**Audit of every dispellable (basis-pinned) persistent effect.** `antimagic.pin_basis` has exactly four callers, so these are the only
+effects Dispel can reach:
+
+| Effect kind | Created in | `effect.target` | Authoritative anchor | Before | Now |
+| --- | --- | --- | --- | --- | --- |
+| Persistent spell effect on a creature (Barkskin, buffs, conditions) | `encounter.py` cast path | affected creature | that creature's effective presence | correct | unchanged |
+| Ritual recovery effect | `encounter.py` recovery | recipient | recipient's effective presence | correct | unchanged |
+| Persistent area zone | `encounter.py` → `zones.py` | **caster** | `zone.place` | correct (section 7) | unchanged |
+| Arcane Seal | `features.py` seal | **caster** | the seal `feature` and its subject container's place | **wrong** | fixed |
+
+Retaliation and burden sub-effects, creature riders, dose effects and production effects carry no basis and cannot be dispelled
+(fail closed, unchanged). M8.3 enclosure features are defined in the schema but created by no spell. Restraint holds anchor to a
+condition, not an effect.
+
+**Correction.** `antimagic.anchor` resolves, in order: a zone row (fixed place); a feature row naming the effect (its place,
+which must agree with its subject container's place, or its subject creature); otherwise the affected creature. A `zone:` or `seal:`
+channel with no anchor row, a zone and a feature both claiming one effect, or a seal whose container disagrees is refused
+(`missing effect anchor` / `inconsistent effect anchor`). The check runs before the sensory check, quote, payment, action use and
+any draw. Counterspell is unchanged (it opposes a live cast, which is anchored to its caster).
+
+**Regression tests** (`SealAnchor`): the anchor of a seal is the container although the row names the sealer; a dispeller who left
+with the sealer is refused with revision, dice, actor and seal unchanged and no attempt recorded; a dispeller at the container
+succeeds while the sealer is elsewhere, the non-DM attestation is refused before replay, the DM retry is exact and an unauthorised
+replay gets no receipt; a disagreeing and a missing seal anchor fail closed. Creature, zone, counterspell, bound-reservoir and capture
+controls from section 7 are retained. The kit verifier also runs the seal probe.
+
+Results: see `review/m8/parallel/integration-evidence-3/KIT-DELIVERY.md`. The section 7 kit and the original kit are preserved.
