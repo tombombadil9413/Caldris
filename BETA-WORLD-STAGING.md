@@ -5,9 +5,10 @@ workflow. It does not authorize play or campaign activation, and it does not aut
 Git. ChatGPT owns the world's content; Codex performs the independent intake audit. Nothing here authors, edits or
 replaces creative material.
 
-**Status at publication.** The private source (`Caldris_6.0_DM_Creative_Baseline_v1.0.zip`, *The Hollow Throne*) is
-not available in the engineering environment. The workflow is verified with nonprivate synthetic content only
-(`tests/test_beta_staging.py`). Nothing here claims compatibility with the actual world.
+**Status.** The private creative baseline has been converted with `beta/convert_baseline.py` and staged with this
+workflow in a private workspace. Only redacted results are published (`review/beta/launch-1/`). The tests use
+nonprivate synthetic content only (`tests/test_beta_staging.py`, `tests/test_beta_conversion.py`). Activation is a
+separate, player-authorized step: see `BETA-LAUNCH.md`.
 
 ## 1. Inputs required from the creative author (source request)
 
