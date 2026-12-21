@@ -1,0 +1,118 @@
+{
+  "actual_world": {
+    "independent_conversion_and_opening": {
+      "activation_statement_unchanged_after_origin_subset": true,
+      "campaign_active": false,
+      "canon_fields_added": 30,
+      "canon_fields_edited_or_removed": 0,
+      "origin_count": 12,
+      "origin_reachable_place_count_range": [
+        168,
+        168
+      ],
+      "origins_with_route_reachability_to_quest": 12,
+      "provisional_gate_count": 6,
+      "quest_locations_and_links_valid": true,
+      "structured_quest_prerequisites": 0
+    },
+    "independent_package": {
+      "activation_statement_available": true,
+      "campaign_active": false,
+      "digests_verified": 10,
+      "mode": "staging",
+      "package_members": 11,
+      "play_allowed": false,
+      "trusted_restore": "trusted-digest"
+    },
+    "manifest": "0fbc20f27a28a81c1f5886bebcbfd417843d29cc1c29b81b8546257e86056bb4",
+    "manifest_members_verified": 17,
+    "readiness": {
+      "campaign_active": false,
+      "edition": 1,
+      "ready": true
+    },
+    "source_members": 18,
+    "source_sha256": "a12febae5c51bf4e7f7409716848dd1dd7e8bcba97cd2e6d8ef19cdc05e26b65",
+    "stage": {
+      "actors": 0,
+      "armed_timers": 0,
+      "canon_by_kind": {
+        "calendar": 1,
+        "culture": 10,
+        "era": 6,
+        "faction": 31,
+        "history": 21,
+        "layer": 7,
+        "milestone": 12,
+        "npc": 170,
+        "place": 168,
+        "quest": 33,
+        "region": 17,
+        "religion": 7,
+        "route": 182,
+        "state": 6,
+        "trade": 8
+      },
+      "content_revisions": 1442,
+      "mode": "staging"
+    }
+  },
+  "host_candidate_2": {
+    "detached_checksum_passed": true,
+    "native_bug_report_probe": {
+      "case_insensitive": true,
+      "description_trailing_spaces_preserved": true,
+      "fallback_filed": true,
+      "incomplete_report_markdown_missing": false,
+      "incomplete_report_retry_claimed_saved": true,
+      "native_bare": true,
+      "pending_decision_retained": true,
+      "replay_after_trusted_restore": true,
+      "save_unchanged": true,
+      "storage": "local persistent folder"
+    },
+    "payloads": 579,
+    "python": "3.12.14",
+    "runtime_fingerprint": "20311f187be77bd82c7f8b28eafb138d9b165f8bddd9b94a8da4a7766a585585",
+    "source_commit": "394a1e7163cc37a4aa1d6ac28065ede78c7a1193",
+    "target_tests": [
+      "Ran 47 tests in 61.414s",
+      "OK"
+    ]
+  },
+  "host_candidate_3": {
+    "detached_checksum_passed": true,
+    "native_bug_report_probe": {
+      "case_insensitive": true,
+      "description_trailing_spaces_preserved": true,
+      "fallback_filed": true,
+      "incomplete_report_markdown_missing": false,
+      "incomplete_report_retry_claimed_saved": true,
+      "native_bare": true,
+      "pending_decision_retained": true,
+      "replay_after_trusted_restore": true,
+      "save_unchanged": true,
+      "storage": "local persistent folder"
+    },
+    "payloads": 584,
+    "python": "3.12.14",
+    "python_3_13_focused": {
+      "known_sqlite_connection_warnings": true,
+      "regression": [
+        "Ran 31 tests in 53.324s",
+        "OK"
+      ],
+      "suite": [
+        "bug reports",
+        "activation",
+        "conversion"
+      ]
+    },
+    "runtime_fingerprint": "ea9906d12822b394f2a9bab45b10514814792cd1a177866f52c0862cc1ed74d9",
+    "source_commit": "dc888fa03363a8eb24662f6139088b8af5ca65c4",
+    "target_tests": [
+      "Ran 58 tests in 108.223s",
+      "OK"
+    ]
+  }
+}
