@@ -1,0 +1,60 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "fixtures": [
+    {
+      "unrelated_actors": 20,
+      "future_events": 20,
+      "metrics": {
+        "leather_wax": {
+          "n": 60,
+          "median_ms": 7.161,
+          "p95_ms": 12.507,
+          "max_ms": 14.663,
+          "max_result_bytes": 36
+        },
+        "forged_memory": {
+          "n": 60,
+          "median_ms": 7.289,
+          "p95_ms": 17.989,
+          "max_ms": 26.441,
+          "max_result_bytes": 48
+        }
+      },
+      "runtime": {
+        "version": 1,
+        "sha256": "7853c3b0ffbd37b6f4f2382716cd03b722dd7ac5758a4630e094579e0f1e5a60",
+        "members": 47
+      },
+      "schema": 10,
+      "build": "6.0-master-M8.3"
+    },
+    {
+      "unrelated_actors": 10000,
+      "future_events": 10000,
+      "metrics": {
+        "leather_wax": {
+          "n": 60,
+          "median_ms": 7.687,
+          "p95_ms": 13.677,
+          "max_ms": 22.321,
+          "max_result_bytes": 36
+        },
+        "forged_memory": {
+          "n": 60,
+          "median_ms": 7.252,
+          "p95_ms": 12.739,
+          "max_ms": 17.192,
+          "max_result_bytes": 48
+        }
+      },
+      "runtime": {
+        "version": 1,
+        "sha256": "7853c3b0ffbd37b6f4f2382716cd03b722dd7ac5758a4630e094579e0f1e5a60",
+        "members": 47
+      },
+      "schema": 10,
+      "build": "6.0-master-M8.3"
+    }
+  ]
+}

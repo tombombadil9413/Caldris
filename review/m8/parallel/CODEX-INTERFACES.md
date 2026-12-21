@@ -28,3 +28,10 @@ Stream B proposes specific `ordinary_heat` and `ordinary_rain` events on existin
 ## B6 — Incidental wear authority amendment
 
 B5's optional player-operation cause was replaced. The existing DM-only `damage_item` already forwards its `event` to the owned durability handler. That path accepts `ordinary_heat`, `ordinary_rain`, `exposure_heat`, and `exposure_rain`, inheriting the corresponding `ordinary` or `exposure` bounds. Ordinary player `wear_item` refuses all four, so a request cannot relabel an impact or forge a trusted cause. No kernel handoff is needed for this family.
+
+## B7 — Independent baseline reproductions for Stream A
+
+Exact tested base `8d5e4b90328de7d43299d6b83750a85ab3ad021b`. See [reproducer](reproduce_stream_b_baseline.py) and [output](evidence/baseline-reproductions.json).
+
+1. **High · Animal Vigor eligibility.** A legal Learn/cast fixture targeting the sapient Elder Treant created a live effect and spent 4 MP. Reject unqualified recipients before any costs or effects. Wolf is the positive control. Keep marginal categories under Q-M83-03 until ruled. Stream A owns this spell and its native caller.
+2. **Medium · malformed opposition draws from the live RNG.** Invalid defender terms in a shove rejected the transaction after one attacker draw. State, stamina and dice records rolled back. Prepare and validate both term objects, attributes, skill, bounded modifier, scope and feasibility before either draw. Add a zero-draw assertion on a malformed second participant, alongside a paired successful control. This also applies to B2's proposed ancestry hook placement.
