@@ -365,3 +365,53 @@ unchanged, and so are the other backlog items.
 
 The kit verifier runs Codex's personal-beta probe unchanged and requires each corrected outcome. Results:
 `integration-evidence-7/KIT-DELIVERY.md`.
+
+## 13. AW-01: launch readiness and authored ancestry packages (independent gate `1954dc4`)
+
+Reproduced with Codex's `independent-evidence-authored-world/authored_world_probe.py`, copied unchanged with the gate
+report, the intake checklist and their evidence. Scope is limited to AW-01. The mechanical corrections in sections 7–12
+are unchanged, and BB-09 stays in the backlog.
+
+**Cause.** `scope.readiness` treated any starting choice carrying `m6_source` as unmapped. Every imported authored
+ancestry carries `m6_source`, which is the pinned provenance the M8 ancestry runtime checks at creation. So a Dwarf
+origin that the creator accepts was refused by `world-ready`.
+
+**Correction.** For a starting ancestry that carries `m6_source`, or that uses one of the reviewed ancestry keys,
+readiness now calls `ancestry.executable`. That function uses the runtime's own checks and selects or writes nothing:
+
+- the source must be the reviewed one: key, version 1, SHA-256 and identity, the same check as character creation;
+- at least one complete selection must be executable:
+  - for a single package, it must have no unresolved trait;
+  - for mixed heritage, at least two reviewed heritages must be present, one of which has no unresolved trait.
+
+The other paths are unchanged:
+
+- a legacy fixture ancestry follows the old rule;
+- spells and gear follow the old rule;
+- the baseline pin check still refuses content altered after install (`altered catalogue pin`).
+
+A record that reuses a reviewed ancestry key without its source used to pass as a legacy fixture. It is now refused.
+
+**Result.** Human, Elf, Halfling and Draconic are refused, naming the blocking trait (Human: `acclimation`), as the creator
+already does. Dwarf, Orc, Beastkin and mixed heritage are ready.
+
+**Tests.** `tests/test_aw01_readiness.py` adds 7 tests. Six fail on the previous engine; the seventh is the legacy-fixture
+control, which passes on both. They cover:
+
+- supported packages ready;
+- blocked packages refused;
+- the legacy fixture ancestry still ready;
+- a package altered before install refused (`unreviewed ancestry source`);
+- a reviewed key with its source removed refused;
+- a package altered after install refused by the baseline;
+- mixed heritage refused when no reviewed heritage can supply an executable package.
+
+**Kit check.** Codex's probe asserted the defect: only the legacy control origin was expected to pass. The kit verifier
+first runs it unchanged and requires that it stops only at the now-ready Dwarf origin, before any output. It then runs a
+temporary copy that changes only that expectation, so that Human is refused and Dwarf and the control are ready. That
+copy must complete Codex's whole staging and opening path: staging import, guarded expansion, a native Dwarf draft,
+quest, route, private combat stop, portable crafting, journal privacy, restore and retry. Results:
+`integration-evidence-8/KIT-DELIVERY.md`.
+
+The intake checklist (`review/m8/AUTHORED-WORLD-BETA-INTAKE.md`) is Codex's and is unchanged. Its AW-01 paragraph
+describes delivery `5316d0f`.

@@ -17,9 +17,10 @@ paid once across the personal and bound reservoir compartments, a Clear Thought 
 verified-restores, runs the independent QA probes unchanged (`independent_probe.py`, `independent_seal_probe.py`,
 `independent_phase2_completion.py`, `independent-evidence-final/recheck.py`,
 `independent-evidence-corrected-4/shared_timing.py`,
-`independent-evidence-personal-beta/beta_boundaries.py`) and requires each corrected refusal or projection, and finally runs the
+`independent-evidence-personal-beta/beta_boundaries.py`; `independent-evidence-authored-world/authored_world_probe.py` as
+published, which must stop only at the now-ready authored origin, then with that one expectation changed) and requires each corrected refusal or projection, and finally runs the
 scripted-face scenario modules (`test_integration`, `test_m8_round2_b`, `test_stream_a_interfaces`,
-`test_qa_p2_consolidated`, `test_qa_p2_final`, `test_qa_p2_beta`, `test_qa_p2_live`). It writes `VERIFIED.json`.
+`test_qa_p2_consolidated`, `test_qa_p2_final`, `test_qa_p2_beta`, `test_qa_p2_live`, `test_aw01_readiness`). It writes `VERIFIED.json`.
 
 Dice in the `turn` scenarios are the native RNG, so they assert structure and conservation, not faces. Exact-face
 assertions are in the scripted modules.

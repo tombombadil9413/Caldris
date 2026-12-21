@@ -37,3 +37,5 @@ The delivery carried these items into Beta 0.1 planning. The second table record
 | BB-09 | Noncritical · Harvest with an event already due | With a player decision due at the current second, starting fresh harvest work rolls back before any dice with an integer-range error. The action has earned zero seconds and should leave no work row while returning the scheduler stop. In the reproduced case, a zero-second advance exposes the decision. Answering and retrying completes in exactly 1,800 seconds with one roll. There is no extra time, consumed material or invalid save. |
 
 BB-01, BB-02, BB-04, BB-06 and BB-07 remain carried. BB-08 retains its native travel coverage. AW-01 is a separate authored-world handoff blocker. [Gate report](parallel/INTEGRATION-INDEPENDENT-QA-AUTHORED-WORLD.md) · [BB-09 evidence](parallel/independent-evidence-authored-world/harvest-zero-py312.json)
+
+AW-01 (launch readiness rejected a playable authored ancestry) is corrected on `m8-parallel-integrated`, pending independent retest: [INTEGRATION-REPORT section 13](parallel/INTEGRATION-REPORT.md). BB-09 is unchanged.

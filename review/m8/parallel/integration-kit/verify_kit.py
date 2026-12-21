@@ -265,11 +265,37 @@ results["qa_p2_live"] = {"portable_worked": fore["worked"],
                          "harvest_exact_clock": gate["harvest_private_exact"]["clock"],
                          "battle_private_round": gate["battle_private"]["restored_battle"]}
 
+# 6g. AW-01: Codex's authored-world probe. Run unchanged, it must stop only because the authored Dwarf origin is
+# now launch-ready (it asserted the defect). A copy changing only that expectation (Human refused, Dwarf and the
+# legacy control ready) must then complete the whole staging and opening path.
+world_probe = RUNTIME / "review/m8/parallel/independent-evidence-authored-world/authored_world_probe.py"
+world_env = dict(os.environ, PYTHONPATH=f"{RUNTIME / 'review/m8/parallel'}:{RUNTIME / 'review/m8/parallel/independent-evidence-personal-beta'}:{RUNTIME}:{RUNTIME / 'tests'}")
+as_published = subprocess.run([sys.executable, "-B", str(world_probe)], cwd=RUNTIME, env=world_env, capture_output=True, text=True)
+require(as_published.returncode != 0 and "AssertionError: ('world-ready', '{\"campaign_active\":false,\"edition\":1,\"ready\":true}" in as_published.stderr
+        and as_published.stdout == "", "AW-01: the published probe must stop only at the now-ready authored origin")
+text = world_probe.read_text()
+expectation = 'success=row["id"] == "test.control-origin")'
+require(text.count(expectation) == 1 and text.count("parents[4]") == 1, "AW-01: unexpected probe text")
+adapted = tmp / "authored_world_probe_aw01.py"
+adapted.write_text(text.replace(expectation, 'success=row["id"] != "test.human-origin")')
+                   .replace("Path(__file__).resolve().parents[4]", repr(str(RUNTIME)).join(("Path(", ")"))))
+world = subprocess.run([sys.executable, "-B", str(adapted)], cwd=RUNTIME, env=world_env, capture_output=True, text=True)
+require(world.returncode == 0, "AW-01 adapted world probe failed: " + (world.stdout + world.stderr)[-800:])
+rows = [json.loads(line) for line in world.stdout.splitlines()]
+ready_rows = [r["readiness"] for r in rows if "readiness" in r]
+require(len(ready_rows) == 2 and all(r["test.dwarf-origin"]["ready"] and r["test.control-origin"]["ready"]
+        and "not yet executable" in r["test.human-origin"]["error"] for r in ready_rows),
+        "AW-01: staging and synthetic readiness must accept Dwarf and the control and refuse Human")
+path = next(r for r in rows if "played_ancestry" in r)
+require(path["played_ancestry"] == "ancestry.dwarf" and path["unavailable_ancestry_refused"] == "ancestry.human"
+        and path["quest"] == "resolved", "AW-01: authored opening path")
+results["aw_01"] = {"readiness": ready_rows[0], "opening_path": {k: path[k] for k in ("played_ancestry", "quest", "production")}}
+
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
 env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
 done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces",
                        "test_qa_p2_consolidated", "test_qa_p2_final",
-                       "test_qa_p2_beta", "test_qa_p2_live"],
+                       "test_qa_p2_beta", "test_qa_p2_live", "test_aw01_readiness"],
                       cwd=RUNTIME / "tests", env=env, capture_output=True, text=True)
 tail = (done.stderr or done.stdout).strip().splitlines()
 require(done.returncode == 0, "scripted scenarios failed: " + "\n".join(tail[-15:]))
