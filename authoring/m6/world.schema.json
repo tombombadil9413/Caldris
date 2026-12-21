@@ -119,6 +119,54 @@
       "items": {
         "type": "object",
         "properties": {
+          "weekdays": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "uniqueItems": true
+          },
+          "anchor": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": -10000000,
+                "maximum": 10000000
+              },
+              "month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "second": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86399
+              },
+              "weekday": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day",
+              "second"
+            ],
+            "additionalProperties": false
+          },
           "id": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
@@ -382,6 +430,29 @@
       "items": {
         "type": "object",
         "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "settlement",
+              "district",
+              "building",
+              "room",
+              "site",
+              "wilderness",
+              "landmark",
+              "other"
+            ]
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "x-target": "place"
+          },
+          "public_description": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 8000
+          },
           "id": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
@@ -1595,6 +1666,27 @@
           "deadline": {
             "type": "object",
             "properties": {
+              "trigger": {
+                "type": "string",
+                "enum": [
+                  "absolute",
+                  "acceptance",
+                  "conditional"
+                ]
+              },
+              "duration": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "past": {
+                "type": "string",
+                "enum": [
+                  "reject",
+                  "historical",
+                  "adjudicate"
+                ]
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -1602,7 +1694,8 @@
                   "fixed",
                   "flexible",
                   "conditional",
-                  "immediate"
+                  "immediate",
+                  "relative"
                 ]
               },
               "at": {
@@ -1765,6 +1858,58 @@
       "items": {
         "type": "object",
         "properties": {
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "absolute",
+              "conditional"
+            ]
+          },
+          "past": {
+            "type": "string",
+            "enum": [
+              "reject",
+              "historical",
+              "adjudicate"
+            ]
+          },
+          "after": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "x-target": "milestone"
+            },
+            "uniqueItems": true
+          },
+          "effect": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "private",
+                  "feature",
+                  "record"
+                ]
+              },
+              "feature": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
           "id": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_.-]{0,95}$"

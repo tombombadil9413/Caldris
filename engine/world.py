@@ -43,7 +43,8 @@ POINT = many(number(-10**9,10**9),2,2,False)
 PASS = obj(by=TEXT, notes=TEXT)
 REVIEW = obj(authorship=PASS, critical=PASS)
 PREFIX = dict(id=ID, version=POS, name=TEXT)
-NODE = obj(**PREFIX, region=ref("region"), layer=ref("layer"), point=POINT,
+NODE = obj(optional=("category","parent","public_description"),category=choice("settlement district building room site wilderness landmark other"),
+           parent=ref("place"), public_description=TEXT, **PREFIX, region=ref("region"), layer=ref("layer"), point=POINT,
            terrain=TEXT, description=TEXT, features=many(TEXT), resources=many(TEXT))
 ARC = obj(optional=("review","checkpoint"), **PREFIX,
           tier=number(1,5), tranche=choice(TRANCHES), driver=choice("world character emergent"),
@@ -53,12 +54,14 @@ ARC = obj(optional=("review","checkpoint"), **PREFIX,
           developments=many(obj(id=ID, condition=TEXT, event=TEXT, consequences=TEXT),1),
           activation=TEXT, alternatives=many(TEXT,2), rewards=many(TEXT),
           endings=many(obj(id=ID, outcome=choice(ENDINGS), condition=TEXT, consequences=TEXT),2),
-          deadline=obj(optional=("at","condition","ending"), kind=choice("none fixed flexible conditional immediate"),
+          deadline=obj(optional=("at","condition","ending","trigger","duration","past"),trigger=choice("absolute acceptance conditional"),
+                       duration=POS,past=choice("reject historical adjudicate"), kind=choice("none fixed flexible conditional immediate relative"),
                        at=number(),condition=TEXT,ending=ID),
           dependencies=many(obj(quest=ref("quest"),ending=ID)), links=many(ref("quest")),
           locations=many(ref("place")), checkpoint=TEXT, review=REVIEW)
 KINDS = {
-    "calendar":obj(**PREFIX, epoch_year=YEAR, day_seconds=number(86400,86400),
+    "calendar":obj(optional=("anchor","weekdays"),weekdays=many(TEXT,1,100),
+                   anchor=obj(optional=("weekday",),year=YEAR,month=POS,day=POS,second=number(0,86399),weekday=POS),**PREFIX, epoch_year=YEAR, day_seconds=number(86400,86400),
                    months=many(obj(name=TEXT,days=number(1,10000),season=TEXT),1),
                    festivals=many(obj(name=TEXT,month=POS,day=POS))),
     "layer":obj(optional=("anchor",), **PREFIX, unit=choice("m km"), origin=TEXT,
@@ -88,7 +91,9 @@ KINDS = {
               relationships=many(obj(subject=ref("npc"),basis=TEXT)), knowledge=many(obj(fact=TEXT,source=TEXT,
                   certainty=choice("firsthand reported rumored inferred unknown")))),
     "quest":ARC,
-    "milestone":obj(**PREFIX, subject=ref("*"), at=number(), condition=TEXT, development=TEXT,
+    "milestone":obj(optional=("trigger","effect","after","past"),trigger=choice("absolute conditional"),
+                    past=choice("reject historical adjudicate"),after=many(ref("milestone"),0,64),
+                    effect=obj(optional=("feature","value"),kind=choice("private feature record"),feature=ID,value=TEXT),**PREFIX, subject=ref("*"), at=number(), condition=TEXT, development=TEXT,
                     consequences=TEXT, scope=ref("place")),
 }
 CONTRACT = obj(optional=("review",), format=choice("caldris.m6.1"), world=ID, revision=POS,
@@ -96,6 +101,7 @@ CONTRACT = obj(optional=("review",), format=choice("caldris.m6.1"), world=ID, re
                concept=TEXT, tone=TEXT, technology=TEXT, magic=TEXT, contemporary=TEXT,
                overview=TEXT, clock=ref("calendar"),
                **{k:many(v, int(k in ("calendar","layer","region","place")),unique=False) for k,v in KINDS.items()})
+LAUNCH=obj(edition=POS,manifest=TEXT,origins=many(obj(id=ID,version=POS),1),review=REVIEW)
 SCHEMA = {"$schema":"https://json-schema.org/draft/2020-12/schema", **CONTRACT}
 
 
@@ -160,6 +166,10 @@ def validate(pack):
     for key,(kind,x) in rows.items():
         if kind == "calendar":
             distinct(x["months"],"name",key)
+            if "anchor" in x:
+                a=x["anchor"]
+                require(a["month"]<=len(x["months"]) and a["day"]<=x["months"][a["month"]-1]["days"],"invalid civil anchor")
+                require(("weekday" in a)==("weekdays" in x) and a.get("weekday",1)<=len(x.get("weekdays",[1])),"invalid weekday alignment")
             for f in x["festivals"]:
                 require(f["month"] <= len(x["months"]) and f["day"] <= x["months"][f["month"]-1]["days"],
                         f"{key} nonexistent festival day")
@@ -167,7 +177,20 @@ def validate(pack):
             graph[key] = [x["parent"]] if "parent" in x else []
             poly = x["boundary"]
             require(sum(a*d-b*c for (a,b),(c,d) in zip(poly,poly[1:]+poly[:1])), f"{key} degenerate boundary")
+        elif kind == "milestone":
+            graph[key]=x.get("after",[])
+            require(("trigger" in x)==("effect" in x),"trigger requires explicit consequence")
+            if "effect" in x:
+                effect=x["effect"]
+                require(set(effect)==({"kind","feature","value"} if effect["kind"]=="feature" else {"kind"}),"invalid consequence")
+                require(effect.get("feature")!="weather" and len(effect.get("value",""))<=2000,"invalid feature or expiry")
+                for dep in graph[key]:
+                    require(get(dep).get("trigger")=="absolute" and get(dep)["at"]<=x["at"],"invalid event dependency")
+            else:
+                require(not graph[key] and "past" not in x,"missing trigger")
         elif kind == "place":
+            graph[key]=[x["parent"]] if "parent" in x else []
+            require("parent" not in x or get(x["parent"])["layer"]==x["layer"],"cross-layer containment")
             require(get(x["region"])["layer"] == x["layer"], f"{key} region on another layer")
         elif kind == "state":
             require(get(x["seat"])["region"] in x["territory"], f"{key} seat outside territory")
@@ -216,6 +239,12 @@ def validate(pack):
             rule = deadline["kind"]
             require(("at" in deadline) == (rule == "fixed") and ("condition" in deadline) == (rule in ("conditional","flexible"))
                     and ("ending" in deadline) == (rule != "none"), f"{key} inconsistent deadline")
+            trigger=deadline.get("trigger")
+            require((rule=="relative")==("duration" in deadline) and (rule!="relative" or trigger=="acceptance"),"invalid relative clock")
+            require(trigger is None or (trigger=="absolute" and rule=="fixed") or
+                    (trigger=="acceptance" and rule in ("fixed","immediate","relative")) or
+                    (trigger=="conditional" and rule in ("conditional","flexible")),"invalid commitment trigger")
+            require("past" not in deadline or rule=="fixed","invalid past deadline")
             if rule != "none":
                 require(deadline["ending"] in {e["id"] for e in x["endings"]}, f"{key} unknown deadline ending")
     from graphlib import TopologicalSorter
@@ -250,7 +279,8 @@ def item(db, key, kind=None):
     return json.loads(row[1])
 
 
-def install(db, pack):
+def install(db, pack, *, catalogue=(), expected=None, reconstruct=False):
+    from . import author, timeline, scope
     report = validate(pack)
     require(pack["stage"] == "reviewed", "draft may be checked but cannot be installed")
     require(pack["synthetic"] == (kernel.state(db)["mode"] == "synthetic"), "wrong staging environment")
@@ -258,25 +288,44 @@ def install(db, pack):
     try:
         key, rev = pack["world"],pack["revision"]
         old = db.execute("SELECT * FROM edition ORDER BY revision DESC LIMIT 1").fetchone()
+        if expected is not None and not old:
+            require(expected==scope.guard(db),"stale installation guard")
+        if not old:
+            require(not kernel.state(db)["waiting"] and not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(),"pending settlement")
         if old and old["body"] == kernel.encode(pack):
+            require(all(kernel.lookup(db,r["id"],r["version"])==r for r in catalogue),"conflicting catalogue replay")
             db.rollback()
             return report
         if old:
+            if not reconstruct:
+                require(expected==scope.guard(db),"stale or missing edition guard")
+                require(not kernel.state(db)["waiting"] and not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(),"pending settlement")
             require(old["world"] == key and rev == old["revision"]+1, "immutable edition or wrong world")
             previous = json.loads(old["body"])
             for field in ("clock","concept","tone","technology","magic","contemporary"):
                 require(pack[field] == previous[field], f"cannot rewrite {field}")
             require(set(entries(previous)) <= set(entries(pack)), "cannot rewrite or delete established canon")
         db.execute("INSERT INTO edition VALUES(?,?,?)", (key,rev,kernel.encode(pack)))
+        additions={"quest":[],"milestone":[]}
         for ident,kind,ver,body in entries(pack):
             if db.execute("SELECT 1 FROM canon WHERE id=?", (ident,)).fetchone():
                 continue
             require(not db.execute("SELECT 1 FROM head WHERE id=?", (ident,)).fetchone(), "world ID shadows content")
+            if kind=="npc":
+                require(not db.execute("SELECT 1 FROM persona WHERE id=?",(ident,)).fetchone(),"existing persona collision")
             db.execute("INSERT INTO canon VALUES(?,?,?,?,?,?)", (ident,kind,ver,body,key,rev))
+            if kind in additions:
+                additions[kind].append(json.loads(body))
             if kind == "route":
                 db.executemany("INSERT INTO edge VALUES(?,?,?)",edges(json.loads(body)))
             elif kind == "quest":
                 db.execute("INSERT INTO arc(id,status) VALUES(?,'dormant')", (ident,))
+        if catalogue:
+            author.author_import(db,catalogue,nested=True)
+        scope.pin(db,pack)
+        if pack["synthetic"]:
+            timeline.initialize(db,additions)
+        scope.rotate(db)
         db.commit()
     except BaseException:
         db.rollback()
@@ -302,10 +351,10 @@ def branch(db, destination, baseline=None):
             else:
                 row = db.execute("SELECT body FROM edition WHERE revision=?", (baseline,)).fetchone()
                 require(row,"unknown baseline")
-                source = [json.loads(x[0]) for x in db.execute("SELECT body FROM content ORDER BY version,id")]
-                if source:
-                    author.author_import(copy, source)
-                install(copy,json.loads(row[0]))
+                from . import scope
+                for edition in db.execute("SELECT revision,body FROM edition WHERE revision<=? ORDER BY revision",(baseline,)):
+                    source=scope.sources(db,edition["revision"])
+                    install(copy,json.loads(edition["body"]),catalogue=source,reconstruct=True)
             state = portable.validate(copy)
         finally:
             copy.close()
@@ -328,9 +377,17 @@ def audit(db):
                 and pack["synthetic"] == (kernel.state(db)["mode"] == "synthetic") and previous <= current
                 and (not prior or prior["world"] == row["world"] and prior["revision"]+1 == row["revision"]),
                 "invalid edition chain")
+        for identity,kind,version,body in current-previous:
+            require(db.execute("SELECT 1 FROM canon WHERE id=? AND edition=? AND world=?",
+                    (identity,row["revision"],row["world"])).fetchone(),"wrong introduction edition")
         previous, prior = current, row
     require(previous == set(map(tuple,db.execute("SELECT id,kind,version,body FROM canon"))), "canon mismatch")
     expected = {e for r in db.execute("SELECT body FROM canon WHERE kind='route'") for e in edges(json.loads(r[0]))}
     require(expected == set(map(tuple,db.execute("SELECT * FROM edge"))), "route index mismatch")
     from . import stories
     stories.audit(db)
+    if db.execute("PRAGMA user_version").fetchone()[0]>=8:
+        from . import scope,timeline,atlas
+        scope.audit(db)
+        timeline.audit(db)
+        atlas.audit(db)

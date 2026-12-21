@@ -34,6 +34,8 @@ def person(db, key):
 def validate_profile(profile):
     fields(profile, ("name",), PROFILE)
     for key, value in profile.items():
+        if value is None and key!="name":
+            continue
         if key == "age":
             integer(value)
         else:
@@ -51,6 +53,7 @@ def profile(db, a, rev):
     sheet = a.get("sheet", old["sheet"] if old else None)
     if sheet is not None:
         identifier(sheet)
+        db.execute("DELETE FROM attendance WHERE person=?",(key,))
     require(not old or not old["sheet"] or old["sheet"] == sheet, "identity already bound")
     db.execute("INSERT INTO persona VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET "
                "sheet=excluded.sheet,profile=excluded.profile,rev=excluded.rev",
@@ -59,7 +62,7 @@ def profile(db, a, rev):
 
 def validate_memory(db, observer, data, *, legacy=False):
     fields(data, ("participants", "fact", "certainty", "source", "significance", "consequences", "confidential"),
-           ("from_observer", "from_event", "transmission"))
+           ("from_observer", "from_event", "from_canon", "transmission"))
     people = data["participants"]
     require(isinstance(people, list) and 0 < len(people) <= 64 and len(people) == len(set(people)), "invalid participants")
     for key in people:
@@ -72,19 +75,28 @@ def validate_memory(db, observer, data, *, legacy=False):
         require(observer in people, "firsthand memory requires presence")
     if not legacy and data["certainty"] in ("reported","rumored"):
         require("transmission" in data, "record source and transmission")
-    if {"from_observer", "from_event", "transmission"} & data.keys():
-        require({"from_observer", "from_event"} <= data.keys(), "missing transmission source")
-        require(data["certainty"] in ("reported", "rumored") and data["from_observer"] != observer, "invalid transmission")
-        origin = db.execute("SELECT body,rowid FROM memory WHERE observer=? AND event=?",
-                            (data["from_observer"], data["from_event"])).fetchone()
-        require(origin and json.loads(origin[0])["certainty"] != "unknown", "missing source knowledge")
-
+    if {"from_observer","from_event","from_canon","transmission"} & data.keys():
+        require(data["certainty"] in ("reported","rumored"),"invalid transmission")
+        if "from_canon" in data:
+            pin=data["from_canon"]
+            fields(pin,("id","version","index"))
+            require(not {"from_observer","from_event"} & data.keys() and pin["id"]!=observer,"ambiguous source")
+            require(db.execute("SELECT 1 FROM npc_link WHERE person=?",(pin["id"],)).fetchone(),"unknown source")
+            source=characters.record(db,dict(id=pin["id"],version=pin["version"]),{"npc"})
+            fact=source["knowledge"][integer(pin["index"],0,len(source["knowledge"])-1)]
+        else:
+            require({"from_observer","from_event"}<=data.keys() and data["from_observer"]!=observer,"missing transmission source")
+            origin=db.execute("SELECT body FROM memory WHERE observer=? AND event=?",
+                              (data["from_observer"],data["from_event"])).fetchone()
+            require(origin,"missing source knowledge")
+            fact=json.loads(origin[0])
+        require(fact["certainty"]!="unknown","missing source knowledge")
         if legacy and "transmission" not in data:
             return
         info = data.get("transmission")
         fields(info, ("mode","opportunity","source_fact"), ("distortion",))
         label(info["opportunity"], 1000)
-        require(info["source_fact"] == json.loads(origin[0])["fact"], "unrelated source fact")
+        require(info["source_fact"] == fact["fact"], "unrelated source fact")
         if info["mode"] == "distorted":
             require(data["certainty"] == "rumored", "distortion must be declared rumor")
             label(info.get("distortion"))
@@ -145,13 +157,18 @@ def request(db, a, aid, slot, rev, rng):
     require(channel in ("present","messenger","correspondence","magic","other"), "impossible channel")
     if channel != "present":
         label(a.get("opportunity"))
+    else:
+        from . import atlas
+        if target["sheet"]:
+            atlas.together(db,[a["actor"],target["sheet"]])
+        else:
+            here=atlas.presence(db,a["actor"])
+            require(here["kind"]=="place" and db.execute(
+                "SELECT 1 FROM attendance WHERE person=? AND place=?",(a["target"],here["place"])).fetchone(),
+                "unverified opportunity")
     if target["sheet"]:
-        if channel=="present":
-            require(not db.execute("SELECT 1 FROM journey WHERE actor IN (?,?)", (a["actor"],target["sheet"])).fetchone(),
-                    "communication during transit requires a documented channel")
         recipient = characters.load(db, target["sheet"])
         encounter.living(recipient)
-        require(channel != "present" or actor["place"] == recipient["place"], "remote channel required")
         if recipient["resources"]["hp"] == 0:
             label(a.get("conscious_exception"))
             require(recipient["life"] == "stable", "communication impossible")
@@ -167,6 +184,11 @@ def request(db, a, aid, slot, rev, rng):
     attribute = terms.get("attribute", "INT" if terms["skill"] == "Investigation" else "CHA")
     check = dict(terms, op="character_check", attribute=attribute, actor=a["actor"], public=public)
     return kernel.act(db, check, aid, slot, rev, rng, dm=True)
+
+
+def faction_base(db,key):
+    from . import world
+    return world.item(db,key,"faction")
 
 
 def validate_faction(data):
@@ -209,6 +231,8 @@ def validate_observation(kind, display, observed):
 def dispatch(db, a, aid, slot, rev, rng):
     op = a["op"]
     if op == "persona":
+        if db.execute("SELECT 1 FROM canon WHERE id=?",(a["id"],)).fetchone():
+            require(db.execute("SELECT 1 FROM npc_link WHERE person=?",(a["id"],)).fetchone(),"introduce canonical NPC first")
         profile(db, a, rev)
     elif op == "social_request":
         return request(db, a, aid, slot, rev, rng)
@@ -230,6 +254,9 @@ def dispatch(db, a, aid, slot, rev, rng):
     elif op == "membership":
         fields(a, ("op", "faction", "member", "rank", "title", "basis", "voluntary"), ("transition", "authority"))
         faction, member = identifier(a["faction"]), identifier(a["member"])
+        if not db.execute("SELECT 1 FROM faction_state WHERE id=?",(faction,)).fetchone():
+            source=faction_base(db,faction)
+            db.execute("INSERT INTO faction_state VALUES(?,?)",(faction,kernel.encode(dict(canon=source["version"]))))
         rank = a["rank"]
         old = db.execute("SELECT rank FROM membership WHERE faction=? AND member=?", (faction, member)).fetchone()
         current = old and old[0] not in ("outsider", "former")
@@ -291,8 +318,8 @@ def dm_context(db, q):
         fields(q, ("faction",), ("member",))
         key = identifier(q["faction"])
         row = db.execute("SELECT profile FROM faction_state WHERE id=?", (key,)).fetchone()
-        require(row, "unknown faction")
-        result = dict(profile=json.loads(row[0]))
+        base=json.loads(row[0]) if row else None
+        result=dict(profile=base if base and "canon" not in base else faction_base(db,key))
         if "member" in q:
             member = identifier(q["member"])
             membership = db.execute("SELECT rank,title,basis FROM membership WHERE member=? AND faction=?", (member, key)).fetchone()
@@ -310,10 +337,30 @@ def dm_context(db, q):
     fields(q, ("observer",), ("subject", "cached", "event"))
     observer = identifier(q["observer"])
     row = person(db, observer)
-    token = [kernel.state(db)["save_uid"], observer, row["rev"], q.get("subject"), q.get("event")]
-    if q.get("cached") == token:
-        return {"cache": token, "unchanged": True}
-    result = dict(cache=token, profile=json.loads(row["profile"]), sheet=row["sheet"])
+    from . import atlas,scope,stories,world
+    result=dict(profile={},sheet=row["sheet"])
+    if db.execute("SELECT 1 FROM npc_link WHERE person=?",(observer,)).fetchone():
+        x=world.item(db,observer,"npc")
+        result["profile"]={k:v for k,v in x.items() if k in PROFILE}
+        result["profile"]["secrets"]="\n".join(x["secrets"])
+        result["home"]=x["home"]
+        result["beliefs"]=[dict(b,audience=observer,pin=dict(id=observer,version=x["version"],index=i))
+                           for i,b in enumerate(x["knowledge"][:8])]
+        result["omitted"]=[k for k in ("knowledge","relationships","factions") if len(x[k])>8]
+        result["ties"]=x["relationships"][:8]
+        result["affiliations"]=x["factions"][:8]
+        result["agenda"]=stories.context(db,observer)["scheduled"]
+    result["profile"].update(json.loads(row["profile"]))
+    if row["sheet"]:
+        result["presence"]=atlas.presence(db,row["sheet"])
+    else:
+        present=db.execute("SELECT place FROM attendance WHERE person=?",(observer,)).fetchone()
+        result["presence"]=dict(kind="place",place=present[0]) if present else None
+    result["memberships"]=[dict(r) for r in db.execute(
+        "SELECT faction,rank,title,basis FROM membership WHERE member=? ORDER BY faction LIMIT 8",(observer,))]
+    if "affiliations" in result:
+        result["affiliations"]=[k for k in result["affiliations"] if not db.execute(
+            "SELECT 1 FROM membership WHERE member=? AND faction=?",(observer,k)).fetchone()]
     if "subject" in q:
         relation = db.execute("SELECT * FROM relationship WHERE observer=? AND subject=?",
                               (observer, identifier(q["subject"]))).fetchone()
@@ -322,10 +369,11 @@ def dm_context(db, q):
         memory = db.execute("SELECT body FROM memory WHERE observer=? AND event=?", (observer, identifier(q["event"]))).fetchone()
         result["memory"] = json.loads(memory[0]) if memory else None
     else:
-        result["recent"] = [dict(event=r[0], at=r[1], fact=r[2], certainty=r[3]) for r in db.execute(
-            "SELECT event,at,substr(json_extract(body,'$.fact'),1,160),json_extract(body,'$.certainty') "
+        result["recent"] = [dict(event=r[0], at=r[1], fact=r[2], certainty=r[3],truncated=bool(r[4])) for r in db.execute(
+            "SELECT event,at,substr(json_extract(body,'$.fact'),1,160),json_extract(body,'$.certainty'),length(json_extract(body,'$.fact'))>160 "
             "FROM memory WHERE observer=? ORDER BY rowid DESC LIMIT 5", (observer,))]
-    return result
+    stamp=scope.token(db,"dm",observer,[row["rev"],q.get("subject"),q.get("event")],result)
+    return dict(cache=stamp,**({"unchanged":True} if q.get("cached")==stamp else result))
 
 
 def audit(db, migrate=False):
@@ -380,7 +428,11 @@ def audit(db, migrate=False):
         for key in DIMENSIONS:
             integer(row[key], 0 if key == "fear" else -100, 100)
     for row in db.execute("SELECT * FROM faction_state"):
-        validate_faction(json.loads(row["profile"]))
+        profile_data=json.loads(row["profile"])
+        if "canon" in profile_data:
+            require(profile_data==dict(canon=faction_base(db,row["id"])["version"]),"invalid faction pin")
+        else:
+            validate_faction(profile_data)
     histories = {}
     if modern:
         for entry in db.execute("SELECT * FROM membership_log ORDER BY seq"):

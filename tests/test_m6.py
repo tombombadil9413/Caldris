@@ -1,7 +1,7 @@
 import json
 import subprocess
 import sys
-from engine import atlas, characters, kernel, portable, stories, world, catalogue_integration
+from engine import scope, atlas, characters, kernel, portable, stories, world, catalogue_integration
 from test_m5 import Fixture, ROOT
 
 
@@ -46,12 +46,12 @@ class Contracts(Fixture):
         self.advance(10)
         x["revision"] += 1
         x["quest"].append(dict(x["quest"][0],id="new",tranche="adaptive",checkpoint="Test change"))
-        world.install(self.db,x)
+        world.install(self.db,x,expected=scope.guard(self.db))
         world.install(self.db,x)
         x["revision"] += 1
         x["quest"][0]["truth"] = "retcon"
         with self.assertRaises(ValueError):
-            world.install(self.db,x)
+            world.install(self.db,x,expected=scope.guard(self.db))
         uid = kernel.state(self.db)["save_uid"]
         for edition in (1,None):
             dest = self.root/str(edition)
@@ -98,6 +98,8 @@ class Contracts(Fixture):
         x["route"][0]["direction"] = "both"
         world.install(self.db,x)
         self.dm("locate_fixture",actor="pc",place="a")
+        for key in ("grid","a"):
+            self.dm("discover",viewer="pc",id=key,degree="surveyed",basis="map")
         items=["area","a","b","ab"]
         svg = atlas.render(self.db,"grid",items,"pc")
         self.assertIn("&lt;test&amp;&gt;",svg)
@@ -105,7 +107,7 @@ class Contracts(Fixture):
         self.assertNotIn("polyline",svg)
         self.assertEqual(atlas.routes(self.db,"a","pc"),[])
         for key in ("ab","b"):
-            self.dm("discover",viewer="pc",id=key,degree="documented",basis="map")
+            self.dm("discover",viewer="pc",id=key,degree="documented",basis="map",facts=["connection","geometry"] if key=="ab" else ["name","point"])
         self.assertEqual(atlas.routes(self.db,"b","pc")[0]["destination"],"a")
         self.assertIn("polyline",atlas.render(self.db,"grid",items,"pc"))
         with self.assertRaises(ValueError):
@@ -128,6 +130,7 @@ class Contracts(Fixture):
         self.assertNotIn("meeting",kernel.encode(result))
         self.restore()
         self.tx("answer",actor=None,public=None,id=result["notices"][0]["id"],choice="Proceed")
+        self.dm("resume_travel",actor="pc",generation=1,basis="continue")
         self.advance(86340)
         self.assertEqual(self.worker()["place"]["id"],"b")
         portable.validate(self.db)

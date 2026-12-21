@@ -270,7 +270,9 @@ class Society(Fixture):
         self.assertIn("hesitated", visible)
         for secret in ("private", "trust", "respect", "5", "hero", "promise"):
             self.assertNotIn(secret, visible)
-        self.assertEqual(social.dm_context(self.db, query), result)
+        restored=social.dm_context(self.db, query)
+        self.assertNotEqual(restored.pop("cache"),result.pop("cache"))
+        self.assertEqual(restored,result)
 
     def test_provenance_and_duplicate_stimulus(self):
         with self.assertRaises(ValueError):
@@ -285,6 +287,7 @@ class Society(Fixture):
         portable.validate(self.db)
 
     def test_autonomy_dice_and_hidden_retries(self):
+        self.dm("attend",id="witness",place=self.worker()["place"]["id"],basis="meeting")
         terms = dict(op="social_request", actor="pc", target="witness", public=True, reason="request access")
         for rule in ("acceptable", "unacceptable"):
             self.assertEqual(self.batch(terms | dict(feasibility=rule))[0]["accepted"], rule == "acceptable")
@@ -341,7 +344,7 @@ class Transfer(Fixture):
         destination = self.root/"upgraded"
         step = subprocess.check_output([sys.executable, str(ROOT/"caldris.py"), "--db", str(source),
                                         "migrate-m41", str(destination)], text=True)
-        self.assertEqual(json.loads(step)["schema"], 7)
+        self.assertEqual(json.loads(step)["schema"], 8)
         self.assertEqual(source.read_bytes(), original)
         self.db = kernel.connect(destination)
         self.addCleanup(self.db.close)

@@ -125,6 +125,8 @@ def market_price(row, record, seller_id, line, lot):
 def calculate(db, buyer_id, seller_id, lines, customer=None, commit=False, before=None):
     require(buyer_id != seller_id, "distinct counterparties required")
     buyer, seller = c.load(db, buyer_id), c.load(db, seller_id)
+    from . import atlas
+    require(atlas.accessible(db,buyer["place"]["id"]),"market unavailable")
     require(buyer["place"] == seller["place"] and not db.execute(
         "SELECT 1 FROM journey WHERE actor IN (?,?)", (buyer_id,seller_id)).fetchone(), "counterparties must be present")
     require(isinstance(lines, list) and 0 < len(lines) <= 64, "invalid invoice")

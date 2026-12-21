@@ -148,13 +148,21 @@ def validate_record(r,refs):
     return ident,ver,kind
 
 
-def author_import(db,records):
+def reference(db,ident,version):
+    if db.execute("PRAGMA user_version").fetchone()[0]>=8:
+        row=db.execute("SELECT kind FROM identity_ref WHERE id=? AND version=?",(ident,version)).fetchone()
+        require(row,"unknown entry")
+        return row
+    return lookup(db,ident,version)
+
+
+def author_import(db,records,*,nested=False):
     require(isinstance(records,list) and 0<len(records)<=10000,"invalid import batch")
     refs=[]
     origins=[]
     with_transaction=db.in_transaction
-    require(not with_transaction,"import requires its own transaction")
-    db.execute("begin immediate")
+    require(with_transaction==nested,"wrong import transaction")
+    if not nested: db.execute("begin immediate")
     try:
         for r in records:
             ident,ver,kind=validate_record(r,refs)
@@ -171,15 +179,19 @@ def author_import(db,records):
             db.execute("insert into content values(?,?,?,?)",(ident,ver,kind,body))
             db.execute("insert into head values(?,?) on conflict(id) do update set version=excluded.version",(ident,ver))
         for ident,ver,kind in set(refs):
-            target=lookup(db,ident,ver)
+            target=reference(db,ident,ver)
             require(kind is None or target["kind"]==kind,"wrong reference kind")
         for origin in origins: validate_origin(db,origin)
         for r in records:
             validate_production_refs(db,r)
             if r["kind"]=="perk": validate_perk_graph(db,r)
-        db.commit()
+        if not nested:
+            if db.execute("PRAGMA user_version").fetchone()[0]>=8:
+                from . import scope
+                scope.rotate(db)
+            db.commit()
     except BaseException:
-        db.rollback()
+        if not nested: db.rollback()
         raise
     return {"accepted":len(records)}
 
@@ -207,7 +219,7 @@ def audit_content(db):
         if entry["kind"]=="perk": validate_perk_graph(db,entry)
         if entry["kind"]=="origin": validate_origin(db,entry["data"])
     for ident,version,kind in set(refs):
-        target=lookup(db,ident,version)
+        target=reference(db,ident,version)
         require(kind is None or kind==target["kind"],"wrong authored dependency kind")
     require(not db.execute("select c.id from content c left join head h on c.id=h.id group by c.id having h.version is null or h.version!=max(c.version) or count(*)!=max(c.version) limit 1").fetchone(),"invalid catalogue revision chain")
 

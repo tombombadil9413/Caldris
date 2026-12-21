@@ -101,7 +101,8 @@ class Directive(unittest.TestCase):
         comp=[dict(type="a",raw=5,armor=True,traits=["resistant","resistant"]),
               dict(type="b",raw=3,armor=True,traits=["resistant","vulnerable"]),
               dict(type="c",raw=8,armor=False,traits=["immune","vulnerable"])]
-        self.assertEqual(adjudication.mitigation(comp,4,1),[1,2,0])
+        from fractions import Fraction
+        self.assertEqual(adjudication.mitigation(comp,4,1),[Fraction(25,16),Fraction(15,8),0])
         self.make();self.make("npc")
         result=self.op(dict(op="trauma",actor="pc",target="npc",reason="mixed fixture",category="traumatic",
             components=[dict(type=x["type"],count=0,sides=4,flat=x["raw"],armor=x["armor"],traits=x["traits"]) for x in comp],

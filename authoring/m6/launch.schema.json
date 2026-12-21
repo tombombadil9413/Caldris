@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "edition": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "manifest": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 8000
+    },
+    "origins": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "authorship": {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "notes": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            }
+          },
+          "required": [
+            "by",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "critical": {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            },
+            "notes": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 8000
+            }
+          },
+          "required": [
+            "by",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "authorship",
+        "critical"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "edition",
+    "manifest",
+    "origins",
+    "review"
+  ],
+  "additionalProperties": false
+}

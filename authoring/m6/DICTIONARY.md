@@ -33,6 +33,12 @@ The collection keys below are singular. Each holds an array of objects. Each ID 
 | id | yes | stable ID |
 | version | yes | integer 1 … 9007199254740991 |
 | name | yes | nonblank text |
+| anchor | no | civil instant at elapsed second zero |
+| anchor.year | if anchored | integer year |
+| anchor.month / day | if anchored | one-based month and day |
+| anchor.second | if anchored | integer 0 … 86399 |
+| weekdays | no | 1 … 100 distinct names |
+| anchor.weekday | with weekdays | one-based index into weekdays |
 | epoch_year | yes | integer -10000000 … 10000000 |
 | day_seconds | yes | integer 86400 … 86400 |
 | months | yes | list [1 … 10000] of object |
@@ -78,6 +84,9 @@ The collection keys below are singular. Each holds an array of objects. Each ID 
 | id | yes | stable ID |
 | version | yes | integer 1 … 9007199254740991 |
 | name | yes | nonblank text |
+| category | no | settlement / district / building / room / site / wilderness / landmark / other |
+| parent | no | place on same layer, no cycles or implicit traversal |
+| public_description | no | text released through an explicit description fact |
 | region | yes | ID linked to region |
 | layer | yes | ID linked to layer |
 | point | yes | list [2 … 2] of integer -1000000000 … 1000000000 |
@@ -271,7 +280,10 @@ The collection keys below are singular. Each holds an array of objects. Each ID 
 | endings[].condition | yes | nonblank text |
 | endings[].consequences | yes | nonblank text |
 | deadline | yes | object |
-| deadline.kind | yes | none / fixed / flexible / conditional / immediate |
+| deadline.kind | yes | none / fixed / flexible / conditional / immediate / relative |
+| deadline.trigger | for launch unless none | absolute / acceptance / conditional |
+| deadline.duration | relative only | positive seconds after acceptance |
+| deadline.past | fixed only | reject / historical / adjudicate |
 | deadline.at | no | integer 0 … 9007199254740991 |
 | deadline.condition | no | nonblank text |
 | deadline.ending | no | stable ID |
@@ -302,3 +314,18 @@ The collection keys below are singular. Each holds an array of objects. Each ID 
 | development | yes | nonblank text |
 | consequences | yes | nonblank text |
 | scope | yes | ID linked to place |
+| trigger | for launch | absolute / conditional |
+| effect.kind | with trigger | feature / private / record |
+| effect.feature | feature only | stable feature ID, excluding weather |
+| effect.value | feature only | text up to 2,000 characters |
+| after | no | up to 64 earlier or simultaneous absolute milestone IDs |
+| past | no | reject / historical / adjudicate |
+
+## Launch
+
+| Field | Required | Value |
+|---|---|---|
+| edition | yes | installed revision |
+| manifest | yes | SHA-256 returned by dm-manifest |
+| origins | yes | nonempty list of pinned catalogue id and version pairs |
+| review | yes | same authorship and critical pass structure as edition |

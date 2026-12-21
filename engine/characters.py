@@ -31,9 +31,17 @@ BONUSES = {"insight":1,"instructor":1,"breakthrough":1,"professional":1,"milesto
 
 def record(db, ref, kinds):
     fields(ref, ("id","version"))
-    if kinds == {"place"} and db.execute("PRAGMA user_version").fetchone()[0] >= 7:
-        row = db.execute("SELECT body FROM canon WHERE kind='place' AND id=? AND version=?",
-                         (label(ref["id"]),integer(ref["version"],1))).fetchone()
+    if kinds in ({"place"},{"npc"}) and db.execute("PRAGMA user_version").fetchone()[0]>=8:
+        row=db.execute("""SELECT r.kind,r.source,coalesce(c.body,w.body) body FROM identity_ref r
+            LEFT JOIN content c ON c.id=r.catalogue_id AND c.version=r.version
+            LEFT JOIN canon w ON w.id=r.canon_id AND w.edition=r.edition AND w.world=r.world AND w.version=r.version
+            WHERE r.id=? AND r.version=?""",(label(ref["id"]),integer(ref["version"],1))).fetchone()
+        require(row and row["kind"] in kinds and row["body"],"invalid place or NPC reference")
+        data=json.loads(row["body"])
+        return data if row["source"]=="world" else data["data"]
+    if kinds in ({"place"},{"npc"}) and db.execute("PRAGMA user_version").fetchone()[0] >= 7:
+        row = db.execute("SELECT body FROM canon WHERE kind=? AND id=? AND version=?",
+                         (next(iter(kinds)),label(ref["id"]),integer(ref["version"],1))).fetchone()
         if row:
             return json.loads(row[0])
     entry = kernel.lookup(db, label(ref["id"]), integer(ref["version"],1))
@@ -213,6 +221,10 @@ def rank_range(progress):
 def sheet(db, ident):
     actor=load(db,ident)
     conditions=[dict(row) for row in db.execute("select id,kind,cause,source,expiry from condition_instance where target=?",(ident,))]
+    if db.execute("PRAGMA user_version").fetchone()[0]>=8:
+        from . import atlas
+        if atlas.presence(db,ident)["kind"]=="travel":
+            actor["place"]=None
     return {**actor, "cash_position":liabilities.summary(db, ident, actor["copper"]), "conditions":conditions,**derived(db,actor),"recoverable_hp":max(0,derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)),"id":ident,"skills":{
         name:{**progress,"total_sxp_units":SKILL_THRESHOLDS[progress["allocated"]]*3600+progress["earned_units"],"rank_range":rank_range(progress)} for name,progress in actor["skills"].items()},
         "spellbook":spellbook(db,actor)}
@@ -342,6 +354,10 @@ def dispatch(db,a,rev,rng,aid,slot):
                 "draft changed, incomplete or invalid")
         actor,_=starting_actor(db,result["document"])
         db.execute("insert into actor values(?,?)",(ident,kernel.encode(actor)))
+        if db.execute("SELECT 1 FROM canon WHERE id=?",(actor["place"]["id"],)).fetchone():
+            from . import atlas
+            require(atlas.accessible(db,actor["place"]["id"]),"closed starting place")
+            atlas.discover(db,ident,actor["place"]["id"],"discovered",basis="starting location")
         db.execute("delete from creator_draft where id=?",(ident,))
         return {"created":ident}
     if op=="encounter":
@@ -510,20 +526,23 @@ def migrate(source, destination, expected=1):
                     from .equipment import apply_prices
                     apply_prices(new)
                 from . import accounts, social
-                new.executescript((kernel.ROOT/"engine/m6-schema.sql").read_text())
-                for row in new.execute("SELECT * FROM posting"):
-                    for side in ("debit", "credit"):
-                        if row[side] is not None:
-                            accounts.accumulate(new, row[side], side, row["category"], int(row["amount"]))
-                social.audit(new, migrate=True)
+                if expected < 7:
+                    new.executescript((kernel.ROOT/"engine/m6-schema.sql").read_text())
+                    for row in new.execute("SELECT * FROM posting"):
+                        for side in ("debit", "credit"):
+                            if row[side] is not None:
+                                accounts.accumulate(new, row[side], side, row["category"], int(row["amount"]))
+                    social.audit(new, migrate=True)
+                    new.commit()
+                new.executescript((kernel.ROOT/"engine/m61-schema.sql").read_text())
+                from . import atlas
+                atlas.upgrade(new)
                 new.commit()
-                if original["waiting"] and kernel.state(new)["waiting"] is None:
-                    original={**original,"waiting":None}
                 require(original==validate(new),"migration altered resume state")
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":7,"resume":original}
+    return {"schema":8,"resume":original}
 
 
 def validate_saved_characters(db):

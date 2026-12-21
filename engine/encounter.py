@@ -94,6 +94,9 @@ def set_life(db,ident,actor,status):
     require(actor.get("life")!="dead" or status=="dead","true death is irreversible")
     actor["life"]=status
     if status in ("dying","dead","stable"):
+        from . import atlas
+        atlas.pause(db,ident,"incapacitated")
+    if status in ("dying","dead","stable"):
         interrupt_work(db, ident, actor)
         actor["resources"]["hp"]=0
         stop_concentration(db,ident)
@@ -110,8 +113,9 @@ def set_life(db,ident,actor,status):
 
 def harm_terms(terms):
     fields(terms,("dr","penetration","susceptibility","wound","lethal","injury_dc","binary"),
-           ("concentration_loss","further","overkill","location","severity","threat","structural"))
+           ("concentration_loss","further","overkill","location","severity","threat","structural","bypass_armor","situational_dr"))
     integer(terms["dr"]); integer(terms["penetration"])
+    boolean(terms.get("bypass_armor",False));integer(terms.get("situational_dr",0))
     require(terms["susceptibility"] in ("ordinary","resistant","immune","vulnerable"),"declare typed susceptibility")
     require(terms["wound"] in ("acute","hemorrhage","structural","catastrophic"),"invalid injury class")
     boolean(terms["lethal"]);integer(terms["injury_dc"],1)
@@ -129,11 +133,10 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False):
     harm_terms(terms)
     living(actor)
     shield=protection(db,ident,"ward:"+channel)
-    if isinstance(raw,list):
-        amount=sum(adj.mitigation(raw,terms["dr"],terms["penetration"]))
-    else:
+    if not isinstance(raw,list):
         traits=[] if terms["susceptibility"]=="ordinary" else [terms["susceptibility"]]
-        amount=adj.mitigation([dict(type=channel,raw=raw,armor=True,traits=traits)],terms["dr"]+shield,terms["penetration"])[0]
+        raw=[dict(type=channel,raw=raw,armor=True,traits=traits)]
+    amount=int(sum(adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])))
     if not amount: return 0
     info=c.derived(db,actor)
     interrupt_work(db, ident, actor)
@@ -487,10 +490,10 @@ def physical(db,a,rolls,consume=True):
                     fields(comp,("type","count","sides","flat","armor","traits"))
                     value=rolls.dice("Typed damage",integer(comp["count"],0,100),integer(comp["sides"],2,100),integer(comp["flat"],0))
                     raw.append({key:comp[key] for key in ("type","armor","traits")}|{"raw":value})
-                armor,rating=eq.primary_armor(db,other)
-                if armor: terms={**terms,"dr":rating}
             else: raw=rolls.dice("Circumstantial traumatic damage",integer(a["count"],0,100),integer(a["sides"],2,100),integer(a["flat"],0))
             channel="physical"
+            armor,rating=eq.primary_armor(db,other)
+            if armor and not terms.get("bypass_armor"): terms={**terms,"dr":rating}
         else:
             accuracy=intrinsic=0
             weapon={"damage":{"count":1,"sides":4},"properties":[],"damage_type":"bludgeoning"}
