@@ -665,7 +665,7 @@ def cast(db,a,rolls,ritual=False):
         from .antimagic import dispel
         return dispel(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible","counter"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible","counter","willing"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -679,7 +679,13 @@ def cast(db,a,rolls,ritual=False):
     require(not plan.get("antimagic"),"anti-magic targets an observed effect or a live cast")
     scope=plan.get("targets","self_or_willing")
     require(scope!="feature","this spell targets a closed container feature")
-    require(target==ident or scope in ("self_or_willing","willing_living"),"this spell targets only its caster at this mastery")
+    require(target==ident or scope in ("self_or_willing","willing_living","willing_animal"),"this spell targets only its caster at this mastery")
+    require(("willing" in a)==(scope=="willing_animal"),"declare the animal's willingness" if scope=="willing_animal" else "no willingness declaration applies")
+    if scope=="willing_animal":   # A6: reviewed pinned eligibility, then the separate authored willingness, before payment
+        from .creatures import animal_eligible
+        require(target!=ident,"this spell targets an animal")
+        animal_eligible(db,other,False)
+        require(a["willing"] is True,"the animal must be willing")
     if scope=="willing_living":
         from .creatures import biological
         biological(db,other,"this spell")   # R-M8-08 (c): a living body, before payment or dice

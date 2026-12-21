@@ -37,7 +37,8 @@ def validate_restraint(r,staged=False):
 # R-M8-04: triggers follow the incoming attack's actual nature, not whether a spell or a weapon produced it.
 TRIGGERS=("physical_attack","material_projectile","supernatural_damage","damage","sight_attack","fall")
 # M8.3: willing_living (a living body, R-M8-08(c)); feature (a closed container feature, never a creature).
-TARGETS=("self","self_or_willing","willing_living","feature")
+# Round two A6: willing_animal (a reviewed animal creature sheet, its willingness declared).
+TARGETS=("self","self_or_willing","willing_living","feature","willing_animal")
 RIDERS=("slow","push","pull")
 SHAPES=("radius","line","cone","chain")
 

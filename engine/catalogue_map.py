@@ -410,8 +410,15 @@ SPELLS.update({
                         contexts=("active", "resistance"))},
         {"refined": {"range_m": 10}, "mastered": {"effect": _eff("check", flat=2, seconds=28800, channel="cold")}},
         blocked={"objects as targets": "R-M8-03"}),
-    # verdance.animal_vigor stays staged: "one willing animal touched" has no source-supported eligibility test
-    # (DECISIONS 3cc8751: living creature alone is not sufficient; no category substitution). See Q-M83-03.
+    "verdance.animal_vigor": _buff(   # round two A6: reviewed pinned animal eligibility (creatures.ANIMAL_ELIGIBILITY)
+        "91eaf0143af74b7989b6f72829aefd3bb944bc593178ec8aff86b91e920c19fa",
+        "one willing touched animal (a reviewed animal creature sheet, its willingness declared): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
+        SM, 0, _eff("check", flat=2, seconds=3600, channel="endurance"),
+        {"endurance": _scope(["Endurance"], "an ordinary endurance check (never removing exhaustion or guarding against forced travel injury)",
+                             contexts=("active", "resistance"))},
+        {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=2, seconds=28800, channel="endurance")}},
+        targets="willing_animal",
+        blocked={"magical beasts and monstrosities": "A6 per-row review (refused as ambiguous)"}),
     "radiance.comfort": dict(
         digest="dd5018160d63e9897162dd012f3c61e368dceb41d224fb1d60f8d73f03c57643", family="S3.relief", rules=S3,
         covers="willing touched living creature: the pain-condition penalty on its checks is reduced by 1 (never below 0), 1 h; refined by 2; mastered 8 h; strongest relief only",

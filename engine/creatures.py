@@ -1413,3 +1413,128 @@ def builtin_shield(db, actor):
 
 
 FORMS = {"restrain": restrain, "surge": surge, "shell": shell, "multi": multi, "heal": heal}
+
+
+# BEGIN GENERATED ANIMAL ELIGIBILITY
+# Round two A6 (Q-M83-03): a reviewed, derived per-creature classification pinned to the exact source row digest of
+# each revision; the source rows are never mutated. "ordinary" implies animal. "animal": an animal, not an ordinary
+# one. "review": marginal (magical beasts, monstrosities); refused as ambiguous before payment until reviewed row by
+# row. "no": sapient, nonliving or elemental. Controls: wolf ordinary, Elder Treant no.
+ANIMAL_ELIGIBILITY = {
+    "creature.abyssal_leviathan": ("no", "sapient", {1: "6b48330e7e609d6f8a9e31667bee680ed46d5cd4e041299b3ef204499d962a41"}),
+    "creature.arcane_elemental": ("no", "sapient", {1: "56a410802b4f69075b8f042817f42285ada9097ad5bdd87ee21ac243cbcc8926"}),
+    "creature.armored_skeleton": ("no", "nonliving", {1: "c2df18db9ba94d3c8cea27c8109159e319e188275ff5903d5311d555554f483b"}),
+    "creature.ash_dragon": ("no", "sapient", {1: "30a2355ac14b50ba541e3beaea8597c6f87157927e86cab8e9c0b521323d33a0"}),
+    "creature.astral_colossus": ("no", "sapient", {1: "c821b0f90ac8588fac1b8d85564f7c851f5cf2fc726f112126822e603b2f65be"}),
+    "creature.badger": ("ordinary", "mundane living wildlife", {1: "4d3365d36abed52e2be219998bb1ca1b537938958154b8deaa604b7e973c82a9"}),
+    "creature.basilisk": ("review", "monstrosity: marginal, awaits per-row review", {1: "d65161fdb11499840cd225a22efb70805742d03707225a5101b060f363cd3d38"}),
+    "creature.bear": ("ordinary", "mundane living wildlife", {1: "288a9b626af77210cba50c70bbf67657dc3a1b6d6c426841c3e2963b929a6507"}),
+    "creature.bison": ("ordinary", "mundane living wildlife", {1: "c06934962a326fea25ab25d1a1ead0f0a6ca11981f2404990bd083c1303248ef"}),
+    "creature.boar": ("ordinary", "mundane living wildlife", {1: "61a1c7fc3c6f009d121080980c8607ebda1a19b2f0e59a4907c9f65627e10e00"}),
+    "creature.bone_colossus": ("no", "nonliving", {1: "e509ce17ed87ebc2717d01c4bece790440153e75ae1e401302bf82fb0d0e9a53"}),
+    "creature.bronze_guard": ("no", "nonliving", {1: "950b9198c894f6a5ecef13ce2ef95ee88e482bad407676081f159ebf383b580b"}),
+    "creature.burrow_wyrm": ("review", "monstrosity: marginal, awaits per-row review", {1: "6a54281f719fd1a2eadb45b93cf4114581b62b55f69275e6e9f721082d29bef2"}),
+    "creature.carrion_crawler": ("review", "monstrosity: marginal, awaits per-row review", {1: "afd5cbb63dbe608a6723816bf9c3d563a6e7bebfd38da6edb014d17f324a034b"}),
+    "creature.cave_troll": ("review", "monstrosity: marginal, awaits per-row review", {1: "2121b454eb029d87a8e16b02c0ee792502c3d312ddd8c0f1f7974b062cbbb6f1"}),
+    "creature.cinder_tortoise": ("review", "magical beast: marginal, awaits per-row review", {1: "ca83b6f798c52354a1f4d3d9ac78da74314e38e40d2891ea4f86ad28866295a6"}),
+    "creature.clay_servant": ("no", "nonliving", {1: "b1e42ac896ae668bc77f0be2d51f163441cf0168c4feec3f1d41428ea5757afa"}),
+    "creature.clockwork_hound": ("no", "nonliving", {1: "6bcb74060c244d7d6f6bf5a8a19ed1230dc13bb5b73b2ab0269c340643aded50"}),
+    "creature.crocodile": ("ordinary", "mundane living wildlife", {1: "e4789347caee7da40b4c1e0d52e149e5d9efda0535301455cbe69f9895d9f00a"}),
+    "creature.crypt_oracle": ("no", "sapient", {1: "fec381ac096fc40489a72ee5384d938aa708e350bbf310fea5f724588f4efeed"}),
+    "creature.crystal_sentinel": ("no", "nonliving", {1: "673a396252ff52fe5e890da89c4ace9a1c4911957113918aee5a3bd4ca1c448a"}),
+    "creature.drowned_dead": ("no", "nonliving", {1: "51bcaf465432a5593b8d274079784a2b484235122e53aa8f13651b06d3daf8f4"}),
+    "creature.eagle": ("ordinary", "mundane living wildlife", {1: "fde4131f668371753590e8a50373d88de858adb3b14ab443408798baac413a95"}),
+    "creature.elder_treant": ("no", "sapient", {1: "63e149cc7bc3e46dfa4ccb5f4ae406c6cdbb4cd15ff26d3f46d788f35cf78418"}),
+    "creature.elk": ("ordinary", "mundane living wildlife", {1: "efe4bd8458b71d07cedaf3c8a8318ebf1816eb59459e8e88db534ad6825aee9b"}),
+    "creature.ember_hound": ("review", "magical beast: marginal, awaits per-row review", {1: "25ce8a508be45be4a1bb92f29b63ba4d7f7f67027b786d9134320d07d8c083d8", 2: "b376d355752e2f7fbfbcf42ff891abdb9cd5f996d8be9e897b44019e24dd17e9"}),
+    "creature.flame_elemental": ("no", "nonliving", {1: "0322a99e12df390403825dbb428cc26560aa2e204184ee7431a7d754ddf5096a"}),
+    "creature.folding_hound": ("review", "magical beast: marginal, awaits per-row review", {1: "2e827617e157e75e46a6cf5592dcd524ba7374212ad9e41fcf02e5104a2fda29"}),
+    "creature.fox": ("ordinary", "mundane living wildlife", {1: "05abd6322bb63542a8ec84b123a7ec513e4af9cb33bf28063f9a4cd886786bc2"}),
+    "creature.frost_elemental": ("no", "nonliving", {1: "c75a6ac5604675870e4e4ce755538113ce9e137acbdec286e7ef4f716eefd5c4"}),
+    "creature.frost_hare": ("review", "magical beast: marginal, awaits per-row review", {1: "c8f99acdc67604912926cfbe5bda7305ec80ae9d78ad158317f390d95091b3ad"}),
+    "creature.ghoul": ("no", "nonliving", {1: "72002bd7ef7291dfc54809a0e3dff7e1a705ddc148fdbf79ea5e55e193bc11af"}),
+    "creature.giant_bat": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "1882df71b95654bd680dcbd15b609646d0af81bd8ebce4f030dc4ace6bb6974e"}),
+    "creature.giant_boar": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "149503ce9617ccbca3e95f6b1fe00e5847d5badc13958a52a19ca00a4c5d0393"}),
+    "creature.giant_centipede": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "f66e3ce2dd3f5b4673784a7090c197486e69b18a8eb64ffb3a284314e0e86a8d"}),
+    "creature.giant_crab": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "17135992b7e7436582460976ee25765cffd9e9439c12161079a277d1a13b06ae"}),
+    "creature.giant_eagle": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "66dbd9e8b5d4434149a9fe13b9ff089680387cae09fa8aea87760b83e3951271"}),
+    "creature.giant_elk": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "cf74a6ab48d5e1ca1ca95dec21226283c0d9404f48050d693dc72abb8e36bfa9"}),
+    "creature.giant_frog": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "da30af4114a078a4ec4581083ee1c943718bd36daa44e97b418bdd49e79a6b2d"}),
+    "creature.giant_lizard": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "8f9d77c309b93fe71f2289af5bb2b79af396582e4edb3a90da9a6a173d8c4bd8"}),
+    "creature.giant_rat": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "2eed55498bb3de0eaa12a8260855a5165700a1a9804d0c2383a4ab1e63211444"}),
+    "creature.giant_spider": ("animal", "living nonmagical giant fauna; not ordinary in scale", {1: "1d915e8ab2d2bf576139d1c20c6854243eb990c2c1133d6f79ced6a9e1008db9"}),
+    "creature.glass_serpent": ("review", "magical beast: marginal, awaits per-row review", {1: "922fee91e3f504063aca9555c04050e732919c97292514ac0abcd29b64944639"}),
+    "creature.horse": ("ordinary", "mundane living wildlife", {1: "155f3608001c45132392154466a7dc6f4cf24d2f7edcdfc688fb50439571ca3b"}),
+    "creature.hound": ("ordinary", "mundane living wildlife", {1: "178c2994e829bef1996ae22eb2aae510220d67d49e88e593baec1941a8218d61"}),
+    "creature.iron_golem": ("no", "nonliving", {1: "5b384ef1eac5590daed662863474d6949062a41e05487a1bb9a5e0182615f47f"}),
+    "creature.ironback_boar": ("review", "magical beast: marginal, awaits per-row review", {1: "5a71c33c780f2c2d81c8d17e7efb54402cfc5c16982cbcbbcc8e46702278f441"}),
+    "creature.lantern_moth": ("review", "magical beast: marginal, awaits per-row review", {1: "c1847feb6187be310591e53051664549f7fb2c31d517ebce1717ebc7ad12a94b"}),
+    "creature.lynx": ("ordinary", "mundane living wildlife", {1: "77b73a5174855bae036715c27ee4b25ba891ce525abfbfd312e2825916561395"}),
+    "creature.manticore": ("no", "sapient", {1: "fb2ef78394518948807e4ba9398c4b4451a6eb6dd1d88a74b16bc867eac26dcd"}),
+    "creature.marsh_hydra": ("review", "monstrosity: marginal, awaits per-row review", {1: "3aca2bdfcd7b41ef0e9aaae4fa9e781148432d9c94d5c91f827de45d0ab157fb"}),
+    "creature.mercy_serpent": ("review", "magical beast: marginal, awaits per-row review", {1: "30327035107689b2e2c1b4168999266c0f3b22a460a3d43030f1a3a8c1aec621"}),
+    "creature.mimic": ("review", "monstrosity: marginal, awaits per-row review", {1: "6488ada773cf96107e9a048a1e191584cb49e5294d6030d40aefb4a8c4a09edd"}),
+    "creature.mire_lurker": ("review", "monstrosity: marginal, awaits per-row review", {1: "277fada98f232d5b0037c8a7c06f3e8a1271087d9e90b66063685692f077b987"}),
+    "creature.mirror_beast": ("review", "monstrosity: marginal, awaits per-row review", {1: "ff9743db7af6d455dfa0dee7bfa1c590ceb7e65441e35825d2fbd49a72a2d5c1"}),
+    "creature.mirror_sphinx": ("no", "sapient", {1: "8e4889a8a497258255e3c246b2e0169d5cbc8f01232bf20d8e84fda4e5cd4ae1"}),
+    "creature.mist_stag": ("review", "magical beast: marginal, awaits per-row review", {1: "b40b08c48f92ae8e2e27531a49b965f1c8e80d9cd6d790e02b28f74fad2442f8"}),
+    "creature.mule": ("ordinary", "mundane living wildlife", {1: "8035953407e56962d0e625bd7b8ff58336ae7f2627b39602f1098b55d4adf621"}),
+    "creature.night_court_stag": ("no", "sapient", {1: "4b9209dcd2c19b540a698563e1eb24c82451ea2d9a1266aee9376e0e192c0f1d"}),
+    "creature.night_owl": ("review", "magical beast: marginal, awaits per-row review", {1: "a00ba1c599b3140c253fd2e356aa465ef1c7b6d1b1010d6681c89da46a58dc3a", 2: "206ba0d7737304772fa46e3492f47499335dd941af96c4ec0d16b40e68b5d244"}),
+    "creature.obsidian_sentinel": ("no", "nonliving", {1: "aa503c707343b0b8b74b2dee4708892d198ac018fb829c884ec21b15a99ed4c6"}),
+    "creature.orchid_mantis": ("review", "magical beast: marginal, awaits per-row review", {1: "e64bd384c31f06f72302466bea7d1ef2d139ca7e68d22b61f1b0d78fd98557b4"}),
+    "creature.otter": ("ordinary", "mundane living wildlife", {1: "acdce6029c0e924467da64ba40f848ea161b88c9112111326bf8f88affe69800"}),
+    "creature.panther": ("ordinary", "mundane living wildlife", {1: "2ec20653915d0f669dd56cd3024854ba5536e90b85c63142b38dcc17a1f33751"}),
+    "creature.paper_familiar": ("no", "nonliving", {1: "a2c094736e6e5d5862c2f42120d89a66b27431ffc9708a6bdea0971c61b29727"}),
+    "creature.phoenix": ("no", "sapient", {1: "c3f270e06bdab912c7eb124e25b56829a5b67706a2a9628d5534779c5b0277ec"}),
+    "creature.prism_gecko": ("review", "magical beast: marginal, awaits per-row review", {1: "89eaaf69925b291fd97fe7e1fd64115382d70c7a18c8fafba4e763c14bcedcc9"}),
+    "creature.radiant_elemental": ("no", "nonliving", {1: "230325232b0f5265d6c5230abda41d905c6bda378707496ff4a182f598b8a1b7"}),
+    "creature.rat": ("ordinary", "mundane living wildlife", {1: "eb2a107db60b5ca54153e5be25aea33198f22e34a0cbcce72db11cbc22dffb5d"}),
+    "creature.raven": ("ordinary", "mundane living wildlife", {1: "8f031240650631853dd45e761f7a9696444840b27cf420992938a98a9b34362b"}),
+    "creature.reef_kraken": ("review", "monstrosity: marginal, awaits per-row review", {1: "9c00ad7c9a6d8262dc21129b94345297cebeb04172a56129d2a36ac963f7f844"}),
+    "creature.revenant": ("no", "sapient", {1: "86784c38609a2edbbf8e225e07f0fef452898bde9a487f5dbb399adc6d0c8682"}),
+    "creature.rime_wolf": ("review", "magical beast: marginal, awaits per-row review", {1: "9770827dfbbb8f59e3c735e8bf344ca5470399a3b2c98881e03c3530b7723cd0"}),
+    "creature.sable_moth_swarm": ("review", "magical beast: marginal, awaits per-row review", {1: "efcb71d7eb73c911c825f47e444c30397de1bb99bce5d1845782562fe7dd099f"}),
+    "creature.salt_horror": ("no", "nonliving", {1: "ad6da11d3821a482c94163745b83d5fd27db7d38b95d0c0f14dc2f27403b6d14"}),
+    "creature.shade_elemental": ("no", "elemental nature", {1: "8e7307946299dfc09abf138ae549b591e7fa53d08d815f506e9a2e4b56e4236f"}),
+    "creature.shade_fox": ("review", "magical beast: marginal, awaits per-row review", {1: "b21e77702c55c8998a250214e337f6f1fca431a57ba8303d4718afe496aa7ff4"}),
+    "creature.shark": ("ordinary", "mundane living wildlife", {1: "a8c89330afc71507e42e6177fc39240b60705844139a9abdffe3786372e35424"}),
+    "creature.skeleton": ("no", "nonliving", {1: "43887699c28eef08bcbc3ed0e91e740cd5b82affe901af65a490fd717a1af26e"}),
+    "creature.snake": ("ordinary", "mundane living wildlife", {1: "d34e66a3236fe24d591d0163d9b0bd1d7e9784195e92dd9171f3c96f41fe4b8c"}),
+    "creature.stag": ("ordinary", "mundane living wildlife", {1: "4dc9a50c1102aad83eb0e66f4b5eecb21157c43878d1ea92bcd797ed6d9d9c97"}),
+    "creature.stone_elemental": ("no", "nonliving", {1: "4dfbb308f3b2cf818b8c869d22fadc3962aae5669ede0454d00a7daf54b81a9a"}),
+    "creature.stone_golem": ("no", "nonliving", {1: "43faceed84aa882d37c10957e3b07b5431870ce90eaab5980ab748f51f8ba3c3"}),
+    "creature.stone_ram": ("review", "magical beast: marginal, awaits per-row review", {1: "d9217396746f9d38d50cade68a3fbb3b6112f787d7fc3d6fb3d7f7da24a35a79"}),
+    "creature.storm_dragon": ("no", "sapient", {1: "bedaade372b1d630e95d75fbe188432fdef384125a701f2144324aca0e721057"}),
+    "creature.storm_elemental": ("no", "nonliving", {1: "fb20747d034c141b768621f0c9a454185814106bee6dc0dc279b034e833c10c3"}),
+    "creature.sunwing": ("review", "magical beast: marginal, awaits per-row review", {1: "bad7c3ef1168bc95d97b8b6873b21fc1e66f9503861fb052b391db7d9789b79c"}),
+    "creature.thorn_maw": ("review", "monstrosity: marginal, awaits per-row review", {1: "426e41e9e8a8851d2101ce8e18c1e8892597bb54ffb9d8007166ba7907562ca5"}),
+    "creature.thunderhawk": ("review", "magical beast: marginal, awaits per-row review", {1: "a95ad2cbc3210a494cc0dbef7b7575b3f4837ece89d4c6cb3b2e38367a5d6621", 2: "9215a6e251090647a98b66eb15b3b540da8a7f861d806b46189700eeaf72c8bd"}),
+    "creature.verdant_elemental": ("no", "elemental nature", {1: "1dc24b2bcb776a03e729e4cc9b5cfd2856d6323a7f2d52db4a384d8358730bd7"}),
+    "creature.vinecat": ("review", "magical beast: marginal, awaits per-row review", {1: "15e37663ab54077423ba0c3ea68511d580947edc86b208c3fcb18cc465c9b4d2"}),
+    "creature.weaver_automaton": ("no", "nonliving", {1: "a0e03bc4ca8f0c8859f28df5aa7e4c1479e094e5e889cdfdfe2846ada58482f0"}),
+    "creature.whisper_ray": ("review", "magical beast: marginal, awaits per-row review", {1: "711ef9dbc2e19122f7defcad3b536ccd0f2af0a8107bcae139ef01c26c638b24"}),
+    "creature.white_dragon": ("no", "sapient", {1: "972a18481641b9daba16e7160c868f12023e30719073040bd9bb3d1e4dfa5705"}),
+    "creature.wight": ("no", "sapient", {1: "cbcf8defbb908ed6d54158f807182ea88c82e4e434e88b104090dd5e55988eeb"}),
+    "creature.wolf": ("ordinary", "mundane living wildlife", {1: "3b806b5d7830fac45fc4d23b705616266c5e4f6caf9bacc82ad846d4e2d15419"}),
+    "creature.wood_sentinel": ("no", "nonliving", {1: "577cf171ced85e34ffede2cedea34d174951280f32d46e3ee5c6288b7426b51f"}),
+    "creature.world_turtle": ("no", "sapient", {1: "550aa400d2135e35ad686d61f6ea694b0370417673d78fd59d1a082ab359932d", 2: "b0a5350fff5d5be868208c0ed10bcc7ce94ac8d45b1f9753b3896237b5cfa548"}),
+    "creature.wraith": ("no", "sapient", {1: "a51520680b8d0aa8ca665a7461a4fce071b6e3a903e98db4986ee143e0489457"}),
+    "creature.zombie": ("no", "nonliving", {1: "ef214e6647d47be07a7c97607706694c325b8bc9708d022ebff92f4a975afd4e"}),
+}
+# END GENERATED ANIMAL ELIGIBILITY
+
+
+def animal_eligible(db, actor, ordinary, what="this spell"):
+    """A6: the target is a reviewed animal (or ordinary animal) creature sheet whose pinned source still matches."""
+    require("creature" in actor and actor.get("life", "alive") != "dead", what + " needs a living animal target")
+    entry = actor["creature"]["entry"]
+    review = ANIMAL_ELIGIBILITY.get(entry["id"])
+    require(review, "no reviewed animal eligibility for this creature")
+    data = c.record(db, entry, {"creature"})
+    digest = hashlib.sha256(data["m6_source"].encode()).hexdigest()
+    require(review[2].get(entry["version"]) == digest, "unreviewed animal eligibility for this creature revision")
+    require(review[0] != "review", "ambiguous animal eligibility: refused until reviewed")
+    require(review[0] == "ordinary" if ordinary else review[0] in ("ordinary", "animal"),
+            what + " needs " + ("an ordinary animal" if ordinary else "an animal") + " target")
+    require(terms(db, actor)["living"], what + " needs a living animal target")

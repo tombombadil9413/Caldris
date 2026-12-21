@@ -247,18 +247,50 @@ class Modifiers(Base):
         self.assertEqual(self.check("pc", "Survival", [fx]) - self.check("pc", "Survival", []), 2)
         self.unchanged(lambda: self.put("fl", WARMTH, "pc", 6), "out of range")
 
-    def test_animal_vigor_stays_gated_without_source_eligibility(self):
-        """DECISIONS 3cc8751: "one willing animal touched" is not "any living creature"; the row stays staged."""
+    def vigor(self, target, **kw):
         VIGOR = sp.ref("verdance.animal_vigor")
-        self.assertNotIn("verdance.animal_vigor", cm.SPELLS)
+        return self.op(dict(dict(op="cast", actor="vd", target=target, spell=VIGOR, distance_m=0, willing=True,
+                                 requirements=cm.SPELLS["verdance.animal_vigor"]["program"]["requirements"],
+                                 vitality=False, public=True), **kw))
+
+    def test_animal_vigor_needs_reviewed_pinned_animal_eligibility(self):
+        """Round two A6: a reviewed, digest-pinned animal classification; wolf positive, Elder Treant negative,
+        marginal rows and characters refused before payment; willingness stays a separate declaration."""
+        from engine import creatures as cr
+        VIGOR = sp.ref("verdance.animal_vigor")
         self.learn("vd", [VIGOR], **LV2)
         self.make("pc")
-        self.spawn("wolf", "creature.wolf", near="pc")
+        for ident, entry in (("wolf", "creature.wolf"), ("treant", "creature.elder_treant"),
+                             ("hound", "creature.ember_hound"), ("frog", "creature.giant_frog")):
+            self.spawn(ident, entry, near="pc")
+        self.assertEqual(cr.ANIMAL_ELIGIBILITY["creature.wolf"][0], "ordinary")
+        self.assertEqual(cr.ANIMAL_ELIGIBILITY["creature.elder_treant"][0], "no")
         mp = c.load(self.db, "vd")["resources"]["mp"]
+        self.unchanged(lambda: self.vigor("treant"), "needs an animal target")
+        self.unchanged(lambda: self.vigor("hound"), "ambiguous animal eligibility")
+        self.unchanged(lambda: self.vigor("pc"), "needs a living animal target")
+        self.unchanged(lambda: self.vigor("wolf", willing=False), "must be willing")
+        req = cm.SPELLS["verdance.animal_vigor"]["program"]["requirements"]
         self.unchanged(lambda: self.op(dict(op="cast", actor="vd", target="wolf", spell=VIGOR, distance_m=0,
-                                            requirements=["somatic", "mental"], vitality=False, public=True)),
-                       "awaits executable mapping")
+                                            requirements=req, vitality=False, public=True)), "declare the animal's willingness")
         self.assertEqual(c.load(self.db, "vd")["resources"]["mp"], mp)
+        out = self.vigor("wolf")
+        self.assertEqual(self.db.execute("SELECT target, channel, power FROM effect WHERE id=?", (out["effect_id"],)).fetchone()[:],
+                         ("wolf", "check:endurance", 2))
+        self.vigor("frog")   # an animal, though not an ordinary one
+
+    def test_animal_eligibility_is_pinned_to_each_reviewed_source_revision(self):
+        import json as _json
+        from engine import creatures as cr, kernel as kk
+        pins = _json.loads((kk.ROOT / "catalogues/m6-pins.json").read_text())
+        creatures = [key for key in pins if key.startswith("creature.")]
+        self.assertEqual(sorted(cr.ANIMAL_ELIGIBILITY), sorted(creatures))
+        for key, (kind, basis, revisions) in cr.ANIMAL_ELIGIBILITY.items():
+            self.assertIn(kind, ("ordinary", "animal", "review", "no"))
+            self.assertEqual(revisions[1], pins[key])
+            if 2 in revisions: self.assertEqual(revisions[2], cr.AMENDMENT_PINS[key])
+        counts = {kind: sum(v[0] == kind for v in cr.ANIMAL_ELIGIBILITY.values()) for kind in ("ordinary", "animal", "review", "no")}
+        self.assertEqual(counts, {"ordinary": 20, "animal": 10, "review": 30, "no": 40})
 
     def test_comfort_reduces_pain_on_checks_only(self):
         COMFORT = sp.ref("radiance.comfort")
