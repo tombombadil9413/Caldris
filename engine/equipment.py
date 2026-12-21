@@ -11,6 +11,7 @@ from .resolution import ATTRIBUTES, fields, identifier, integer, require
 QUALITIES = ("crude", "poor", "standard", "fine", "superior", "masterwork")
 CAPACITY = (1, 3, 6, 10, 16, 24)
 DURABILITY_PERCENT = (50, 75, 100, 125, 150, 200)
+LEATHER_WAX_SECONDS = 86400
 WORN = {"head","neck","shoulders","back","torso","wrists","gloves","fingers","waist","legs","feet"}
 HAND = {"left","right","both"}
 ON_BODY = HAND | WORN | {"carried","pouch","backpack"}
@@ -238,7 +239,7 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -249,6 +250,11 @@ def validate(db,actor):
         data=c.record(db,g["entry"],c.GEAR)
         if loc in WORN | HAND or "condition" in g or g.get("enchants"):
             require(total==qty.SCALE,"individual item required")
+        if "leather_wax_until" in g:
+            require(total == qty.SCALE and info["maximum"] is not None and leather_vessel(data),
+                    "wax requires an individual leather item")
+            integer(g["leather_wax_until"], LEATHER_WAX_SECONDS,
+                    c.kernel.state(db)["seconds"] + LEATHER_WAX_SECONDS)
         if "unloaded" in g:
             require(g["unloaded"] is True and "reload" in data.get("properties",[]) and total==qty.SCALE,"only a reload weapon is unloaded")
         if loc in HAND:
@@ -353,23 +359,43 @@ def transfer_tree(db, source, target, root, name, units):
         take_subunits(source, line, amount)
 
 
+def leather_vessel(data):
+    return data.get("profile", {}).get("default_material_id") == "material.leather"
+
+
+def require_leather_vessel(db, line):
+    data = c.record(db, line["entry"], c.GEAR - {"material", "consumable"})
+    info = item_info(db, line)
+    require(qty.amount(line) == qty.SCALE and leather_vessel(data)
+            and info["condition"], "wax requires an intact individual leather item")
+
+
 def condition(db,line,a):
     info=item_info(db,line)
     require(info["maximum"] is not None and qty.amount(line)==qty.SCALE,"individual item with tracked durability required")
-    amount=integer(a["points"],1)*100
+    points=integer(a["points"],1)
     if line.get("energy"):
         from .bindings import energy_at
         for ref in line["enchants"]:
             if ref["id"] in line["energy"]:
                 line["energy"][ref["id"]] = energy_at(db, line, ref)
     if a["op"]=="wear_item":
+        from .bindings import mitigated_wear
         bounds={"ordinary":(1,3),"demanding":(3,6),"impact":(5,15),"exposure":(5,20),"deliberate":(1,10**10)}
         require(a["event"] in bounds,"unknown wear event")
-        integer(a["points"],*bounds[a["event"]])
-        line["condition"]=max(0,info["condition"]-amount)
+        integer(points,*bounds[a["event"]])
+        cause = a.get("cause")
+        if "cause" in a:
+            require(cause in ("ordinary_heat", "ordinary_rain") and a["event"] in ("ordinary", "exposure"),
+                    "incidental wear cause required")
+        points = mitigated_wear(db, line, cause, points)
+        if cause == "ordinary_rain" and "leather_wax_until" in line:
+            if line.pop("leather_wax_until") > c.kernel.state(db)["seconds"]:
+                points = max(0, points - 2)
+        line["condition"]=max(0,info["condition"]-points*100)
     else:
         require(info["condition"]>0,"broken item requires reconstruction")
-        line["condition"]=min(info["maximum"],info["condition"]+amount)
+        line["condition"]=min(info["maximum"],info["condition"]+points*100)
     if line.get("energy") and not line["condition"]:
         from .bindings import stop
         for key in line["energy"]:

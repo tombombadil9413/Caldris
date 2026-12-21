@@ -163,12 +163,15 @@ def select(db, reference, choices, *, origin_ancestries):
 
 def confirm(db, reference, choices, *, origin_ancestries):
     """A selection the creator may confirm: valid and executable as a whole. Returns the persisted form."""
-    source(db, reference)
+    fields(reference, ("id", "version"))
+    require(isinstance(reference["id"], str), "unmapped ancestry revision")
     require(reference in origin_ancestries, "ineligible starting ancestry")
     def refuse(package):
         blocked = BLOCKED.get(package)
         require(not blocked, "ancestry trait not yet executable: " + ", ".join(sorted(blocked or ())))
-    refuse(reference["id"])   # named before any choice is asked for
+    if reference["id"] in BLOCKED:
+        source(db, reference)
+        refuse(reference["id"])  # named before any choice is asked for
     selection = select(db, reference, choices, origin_ancestries=origin_ancestries)
     refuse(selection.package)
     return saved(selection)
@@ -187,7 +190,9 @@ def restored(db, actor):
         choices = dict(heritages=stored["heritages"], package=stored["package"], package_choices=stored["choices"])
     else:
         choices = stored["choices"]
-    out = confirm(db, reference, choices, origin_ancestries=[reference])
+    from .characters import record
+    origin = record(db, actor["origin"], {"origin"})
+    out = confirm(db, reference, choices, origin_ancestries=origin["ancestries"])
     require(out == stored, "ancestry selection mismatch")
     return Selection(reference["id"], tuple(out["heritages"]), out["package"], tuple(sorted(out["choices"].items())))
 
@@ -253,3 +258,17 @@ def scopes(selection):
             against=None, excludes=(), group=None,
         )
     return result
+
+def opposition(db, actor, claim, skill, attribute, *, cause):
+    """Stream B adapter for a trusted pre-roll opposition cause supplied by a shared consumer."""
+    from .characters import trait_checks
+
+    fields(claim, ("source", "purpose"))
+    allowed = {
+        "forced_displacement_solid_ground": "resist_forced_displacement_on_solid_ground",
+        "ordinary_impact_grip_loss": "resist_grip_loss_from_ordinary_impact",
+    }
+    require(cause in allowed and claim["purpose"] == allowed[cause],
+            "ancestry scope does not cover this opposition")
+    require(claim["source"] == actor.get("ancestry") and "ancestry_selection" in actor, "ancestry scope not held")
+    return trait_checks(db, actor, [claim], skill, attribute, "resistance")

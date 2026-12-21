@@ -118,7 +118,7 @@ def recipe(db,ref):
 
 def consumable(ref,data):
     """The executable terms of a consumable: an authored M4 use, or a reviewed catalogue program (batch P3)."""
-    if "use" in data:
+    if "catalogue_source" not in data and "use" in data:
         return dict(use=data["use"],blocked={})
     from .catalogue_map import consumable_program
     return consumable_program(ref,data)
@@ -153,6 +153,22 @@ def duration(data,batch):
     if data["production"]["type"]=="alchemy":
         return ((data["work_seconds"]*(5+3*(batch-1))+299)//300)*60
     return data["work_seconds"]*batch
+
+
+def repair_duration(db, data, treatment):
+    """Resin applies once to a compatible ordinary repair with an exactly representable work interval."""
+    from .catalogue_map import repair_resin
+    plan = data["production"]
+    require(plan["type"] == "repair" and plan["mp"] == 0, "resin requires an ordinary repair")
+    repair_resin(treatment, c.record(db, treatment, {"consumable"}))
+    item = c.record(db, plan["vessel_entry"], c.GEAR - {"consumable", "material"})
+    material = item.get("profile", {}).get("default_material_id")
+    require(material, "repair target needs an authored inorganic material")
+    profile = c.record(db, {"id": material, "version": 1}, {"material"})["profile"]
+    require(profile["category"] in ("crystal", "metal", "mineral"), "repair target needs an authored inorganic material")
+    seconds = duration(data, 1)
+    require(seconds % 4 == 0, "resin work interval is not a whole number of seconds")
+    return seconds * 3 // 4
 
 
 def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
@@ -225,9 +241,19 @@ def start(db,actor,a):
         require(spec and eq.QUALITIES.index(quality) <= eq.QUALITIES.index(spec["quality_limit"]), "unavailable composite")
         inputs = [line for line in data["inputs"] if line != spec["replaces"]] + spec["components"]
         data = dict(data, inputs=inputs)
+    required = duration(data, batch)
+    resin = None
+    if "resin" in a:
+        resin = eq.lot(actor, identifier(a["resin"]))
+        require(eq.where(resin) in eq.HAND | {"carried", "pouch"} and eq.identity(resin) not in (a["station"], vessel),
+                "resin lot is not accessible")
+        required = repair_duration(db, data, resin["entry"])
+        eq.take(actor, resin, 1)
     spent = debit(db,actor,data,batch,a["station"],vessel,a.get("reservoirs",()))
     project=dict(recipe=a["recipe"],station=a["station"],batch=batch,quality=quality,vessel=vessel,
-                 required=duration(data,batch),worked=0,status="working")
+                 required=required,worked=0,status="working")
+    if resin is not None:
+        project["resin"] = resin["entry"]
     if composite:
         project["composite"] = True
     if "risk" in p:
@@ -291,6 +317,8 @@ def project_action(db,actor,a,rolls):
             b=c.record(db,p["binding"],{"enchantment"})
             currents=_json.loads(b["catalogue_source"])["currents"] if "catalogue_source" in b else b.get("currents",[])
             aid=eq.focus_bonus(db,actor,"enchanting",currents)
+        if "resin" in project and "last_degree" not in project:
+            aid += 2  # The one authored check; subsequent rework uses its ordinary interval and check.
         quality_dc=QUALITY_DC[q] if p["type"] in ("craft","alchemy") else 0
         if mundane_object(db,data):
             # M8.1 perks: Methodical Craftsman (+2; the known recipe and validated station are the design and tools),
@@ -343,7 +371,7 @@ def validate_projects(db,actor):
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite"))
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin"))
         require(proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
         if boolean(proj.get("composite", False)):
@@ -359,14 +387,70 @@ def validate_projects(db,actor):
         label(proj["station"])
         if proj["vessel"] is not None: identifier(proj["vessel"])
         require((proj["vessel"] is not None)==(data["production"]["type"] in ("repair","enchant")),"vessel mismatch")
-        integer(proj["worked"],0,integer(proj["required"],duration(data,batch)))
+        base_required = duration(data, batch)
+        if "resin" in proj:
+            require(batch == 1, "resin treats one repair")
+            base_required = repair_duration(db, data, proj["resin"])
+            if "last_degree" not in proj:
+                require(proj["required"] == base_required, "unsettled resin work interval mismatch")
+        integer(proj["worked"],0,integer(proj["required"],base_required))
         require(proj["status"] in ("working","complete","failed","choice"),"invalid project state")
         require(proj["status"]=="working" or proj["worked"]==proj["required"],"incomplete settled project")
         require(("extension_percent" in proj)==(proj["status"]=="choice"),"invalid rework state")
         if proj["status"]=="choice": require(proj["extension_percent"] in (10,25),"invalid rework terms")
 
 
-def dispatch(db,a,aid,slot,rng):
+def area_dose(db, actor, ident, declaration, terms, factor, rolls):
+    """Resolve a DM's bounded exposure declaration through the existing D08 harm transaction."""
+    fields(declaration, ("point", "distance_m", "exposed"), ("excluded",))
+    label(declaration["point"])
+    integer(declaration["distance_m"], 0, terms["distance"])
+    exposed, excluded = declaration["exposed"], declaration.get("excluded", [])
+    require(isinstance(exposed, list) and 1 <= len(exposed) <= 64
+            and isinstance(excluded, list) and len(excluded) <= 64, "bounded area declaration required")
+    people = {}
+    for target in exposed:
+        fields(target, ("target", "basis", "separation_m", "harm"))
+        who = identifier(target["target"])
+        require(who not in people, "duplicate exposure")
+        label(target["basis"])
+        integer(target["separation_m"], 0, terms["radius"])
+        other = actor if who == ident else c.load(db, who)
+        combat.living(other)
+        require(other["place"] == actor["place"], "exposed creature is not present")
+        combat.harm_for(db, other, target["harm"])
+        require(target["harm"]["penetration"] == 0, "dose does not penetrate armor")
+        people[who] = other
+    excluded_ids = set()
+    for target in excluded:
+        fields(target, ("target", "reason"))
+        who = identifier(target["target"])
+        require(who not in people and who not in excluded_ids, "conflicting area exposure")
+        label(target["reason"])
+        excluded_ids.add(who)
+    from .atlas import together
+    together(db, [ident, *people])
+    # Determine both resistance and damage terms before the first roll. An area dose has no caster SPI.
+    modifiers = {who: c.derived(db, other)["effective"][terms["stat"]] for who, other in people.items()}
+    combat.consume_turn(db, ident)
+    results = {}
+    for target in exposed:
+        who = target["target"]
+        other = people[who]
+        resisted = rolls.check("Resist manufactured burst", terms["stat"], modifiers[who], 0, 0, terms["dc"])["met_dc"]
+        raw = rolls.dice("Manufactured burst damage", terms["count"], 6) * factor // 100
+        dealt = combat.damage(db, who, other, raw // (2 if resisted else 1), terms["channel"],
+                              target["harm"], rolls, supernatural=True)
+        results[who] = {"resisted": resisted, "damage": dealt}
+    for who, other in people.items():
+        if who != ident:
+            combat.save(db, who, other)
+    actor["rest_until"] = None
+    return {"targets": results, "radius_m": terms["radius"]}
+
+
+
+def dispatch(db,a,aid,slot,rng,*,dm=False):
     from .adjudication import projection
     a=dict(a);visibility=a.pop("roll_visibility",{})
     op=a["op"]
@@ -374,8 +458,10 @@ def dispatch(db,a,aid,slot,rng):
             "learn_recipe":("recipe","source"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe",)}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area"),"wear_item":("cause",)}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
+    if "area" in a:
+        require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")
     public=boolean(a["public"])
     ident=a["actor"];actor=c.load(db,ident)
     combat.living(actor,True)
@@ -451,36 +537,52 @@ def dispatch(db,a,aid,slot,rng):
         g=eq.lot(actor,a["lot"])
         require(eq.where(g) in {"carried","pouch"}|eq.HAND,"consumable not accessible")
         data=c.record(db,g["entry"],{"consumable"})
-        prog=consumable(g["entry"],data)
-        require(prog,"missing executable consumable")
         factor=(50,75,100,115,130,150)[eq.QUALITIES.index(g.get("quality","standard"))]
-        if prog.get("application"):
-            # An entry-specific application time replaces the action: quiet time outside battle, then the effect.
-            combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
+        if "area" in a:
+            from .catalogue_map import area_dose as dose_terms
+            result = area_dose(db, actor, ident, a["area"], dose_terms(g["entry"], data), factor, rolls)
         else:
-            combat.consume_turn(db,ident)
-        if "use" in prog:
-            use=prog["use"]
-            pool=use["pool"];maxima=c.derived(db,actor)["maxima"]
-            require(maxima[pool] is not None,"unavailable resource")
-            cap=maxima[pool]-(actor.get("vitality",0) if pool=="hp" else 0)
-            spent=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(ident,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
-            if spent:
-                gain=0  # the authored interval: another dose has no effect, and is still consumed
+            prog=consumable(g["entry"],data)
+            require(prog,"missing executable consumable")
+            treated = None
+            if "wear_treatment" in prog:
+                treated = eq.lot(actor, identifier(a.get("target_lot")))
+                require(eq.where(treated) in eq.ON_BODY, "treatment target is not accessible")
+                eq.require_leather_vessel(db, treated)
             else:
-                magnitude=rolls.dice("Manufactured potency",use["count"],use["sides"],use["flat"])
-                gain=min(cap-actor["resources"][pool],(magnitude*factor+99*(use["rounding"]=="up"))//100)
-                if prog.get("lockout"): consumable_effect(db,ident,g["entry"],"lockout:"+g["entry"]["id"],0,prog["lockout"])
-            actor["resources"][pool]+=gain
-            result={"pool":pool,"restored":gain}
-        else:
-            effects={}
-            for e in prog["effects"]:
-                seconds=e["seconds"]*factor//100 if prog["scaled"] else e["seconds"]
-                channel=e["op"]+":"+e["channel"]
-                effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds),seconds=seconds)
-            result={"effects":effects}
-        if prog["blocked"]: result["not_modelled"]=sorted(prog["blocked"])
+                require("target_lot" not in a, "unexpected treatment target")
+            if prog.get("application"):
+                # A decision can stop world advancement before the required application time.
+                _, elapsed = combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
+                require(elapsed == prog["application"], "application interrupted before completion")
+            else:
+                combat.consume_turn(db,ident)
+            if treated is not None:
+                expires = kernel.state(db)["seconds"] + eq.LEATHER_WAX_SECONDS
+                treated["leather_wax_until"] = expires
+                result = {"treated": eq.identity(treated), "expires": expires}
+            elif "use" in prog:
+                use=prog["use"]
+                pool=use["pool"];maxima=c.derived(db,actor)["maxima"]
+                require(maxima[pool] is not None,"unavailable resource")
+                cap=maxima[pool]-(actor.get("vitality",0) if pool=="hp" else 0)
+                spent=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(ident,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
+                if spent:
+                    gain=0  # the authored interval: another dose has no effect, and is still consumed
+                else:
+                    magnitude=rolls.dice("Manufactured potency",use["count"],use["sides"],use["flat"])
+                    gain=min(cap-actor["resources"][pool],(magnitude*factor+99*(use["rounding"]=="up"))//100)
+                    if prog.get("lockout"): consumable_effect(db,ident,g["entry"],"lockout:"+g["entry"]["id"],0,prog["lockout"])
+                actor["resources"][pool]+=gain
+                result={"pool":pool,"restored":gain}
+            else:
+                effects={}
+                for e in prog["effects"]:
+                    seconds=e["seconds"]*factor//100 if prog["scaled"] else e["seconds"]
+                    channel=e["op"]+":"+e["channel"]
+                    effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds),seconds=seconds)
+                result={"effects":effects}
+            if prog["blocked"]: result["not_modelled"]=sorted(prog["blocked"])
         eq.take(actor,g,1)
     actor["carried_g"]=eq.mass(db,actor);c.clamp(db,actor,ident);combat.save(db,ident,actor)
     if rolls.records: db.execute("insert into dice values(?,?,?,?)",(aid,slot,kernel.encode(a),kernel.encode(rolls.records)))

@@ -798,7 +798,7 @@ def alchemy_plan(ref, data, formula):
     from .resolution import require
     pin = ALCHEMY.get(ref["id"])
     text = formula.get("catalogue_source") if formula else None
-    if not pin or not text or ref["version"] != 1:
+    if not pin or not isinstance(text, str) or type(ref["version"]) is not int or ref["version"] != 1:
         return None
     require(hashlib.sha256(text.encode()).hexdigest() == pin, "source revision needs production mapping review")
     src = _json.loads(text, parse_float=Decimal)
@@ -810,7 +810,8 @@ def alchemy_plan(ref, data, formula):
             and isinstance(mp, int) and p["requires_qualified_magical_source"] == (mp > 0)
             and src["quality"] == "standard" and src["quantity_per_batch_unit"] == 1 and src["scroll_spell_id"] is None
             and data["inputs"] == inputs and data["outputs"] == [dict(entry=cref(src["id"]), count=1)]
-            and data["work_seconds"] == p["work_minutes"] * 60 and data["facility"] == p["facility"], "unreviewed production terms")
+            and data["work_seconds"] == p["work_minutes"] * 60 and data["facility"] == p["facility"]
+            and data["skill"] == p["skill"], "unreviewed production terms")
     return dict(type="alchemy", attribute="INT", base_dc=p["base_dc"], quality_limit="masterwork", mp=mp, tier=src["tier"],
                 severe="lose_inputs", exceptional="improve", extraordinary="improve")
 
@@ -819,17 +820,24 @@ def production_plan(ref, data, formula=None):
     """The reviewed plan for a pinned catalogue recipe, else None. A changed source row is refused, not guessed."""
     import json as _json
     from .equipment import QUALITIES
+    from .catalogue_integration import material_lines, ref as cref
+    from decimal import Decimal
     from .characters import SKILLS
     from .resolution import ATTRIBUTES, require
     if ref["id"] in ALCHEMY:
         return alchemy_plan(ref, data, formula)
     pin = CRAFT.get(ref["id"])
     text = data.get("catalogue_source")
-    if not pin or not text or ref["version"] != 1:
+    if not pin or not isinstance(text, str) or type(ref["version"]) is not int or ref["version"] != 1:
         return None
     require(hashlib.sha256(text.encode()).hexdigest() == pin, "source revision needs production mapping review")
-    src = _json.loads(text)
-    require(src["skill"] in SKILLS and src["attribute"] in ATTRIBUTES and src["batch_rule"] == EXACT_BATCH
+    src = _json.loads(text, parse_float=Decimal)
+    require(src["id"] == ref["id"] and src["revision"] == ref["version"]
+            and data["inputs"] == material_lines(src["inputs"])
+            and data["outputs"] == [dict(entry=cref(row["item_id"]), count=row["quantity"]) for row in src["outputs"]]
+            and data["work_seconds"] == src["base_work_minutes"] * 60
+            and data["skill"] == src["skill"] and data["facility"] == src["facility"]
+            and src["skill"] in SKILLS and src["attribute"] in ATTRIBUTES and src["batch_rule"] == EXACT_BATCH
             and src["byproducts"] == [] and len(src["outputs"]) == 1 and src["base_quality"] == "standard"
             and src["quality_dc_modifiers"] == dict(zip(QUALITIES, (-4, -2, 0, 3, 6, 9))), "unreviewed production terms")
     return dict(type="craft", attribute=src["attribute"], base_dc=src["base_dc"], quality_limit="masterwork", mp=0, tier=0,
@@ -868,6 +876,7 @@ def _checks(*pairs, blocked=None, application=0, extra=()):
 
 
 CONSUMABLE_PROGRAMS = {
+    "consumable.leather_wax": dict(wear_treatment="leather_wax", application=600, blocked={}),
     "consumable.restorative": _restore("hp", 1, 6, 2),
     "consumable.healing_major": _restore("hp", 2, 6, 3, {"acute minor bleeding treatment": "B-INJURY"}),
     "consumable.healing_elixir": _restore("hp", 3, 6, 4, {"stabilize and treat acute injuries": "B-INJURY"}),
@@ -913,6 +922,7 @@ CONSUMABLE_PINS.update({
     "consumable.healing_major": "76a84b86deced3f8c6bcc6017fd5947f54567e2dbb9ba5842d25312892323a53",
     "consumable.heat_resist": "4de473e2da28195f6848ddb838151119d241e08a2ab1a9112f9eb603b7e2cf1b",
     "consumable.herbal_poultice": "ea461ed5e0de7514e3d665af497283a382831bbc9efd98dd0e0250ebed0f80af",
+    "consumable.leather_wax": "de18754455e2d3b46bab79fe9488c93f0bceb8797e9f5355ec7189bea59bb2c6",
     "consumable.lock_trace": "c29095723ee5451a30483e715781a515f06e3ec9fc8bb75b139e4be2173e02c5",
     "consumable.quiet_mind": "fc02cbbf38c4c12b894fe6e3458af6cedf72f306835b9dd737ca20178f5d84c8",
     "consumable.restoration_elixir": "c08224d08d75441c8908c215c96e1566d3635b10708d2aa2840653216b8adde5",
@@ -940,7 +950,7 @@ def consumable_program(ref, data):
     from .resolution import require
     pin = CONSUMABLE_PINS.get(ref["id"])
     text = data.get("catalogue_source")
-    if not pin or not text or ref["version"] != 1:
+    if not pin or not isinstance(text, str) or type(ref["version"]) is not int or ref["version"] != 1:
         return None
     require(hashlib.sha256(text.encode()).hexdigest() == pin, "source revision needs consumable mapping review")
     src = _json.loads(text)
@@ -949,13 +959,52 @@ def consumable_program(ref, data):
     scaled = effect["quality_scaled_field"]
     require(src["scroll_spell_id"] is None and src["form"] not in ("throw", "scroll") and act["consumes_unit"] is True
             and effect["personal_arcane_load"] == 0 and data["uses"] == 1
-            and (act["seconds_override"] or 0) == prog.get("application", 0), "unreviewed consumable terms")
-    if "use" in prog:
+            and (act["seconds_override"] or 0) == (0 if "wear_treatment" in prog else prog.get("application", 0)),
+            "unreviewed consumable terms")
+    if "wear_treatment" in prog:
+        from .equipment import LEATHER_WAX_SECONDS
+        require(src["form"] == "oil" and scaled == "none" and effect["duration_seconds"] == LEATHER_WAX_SECONDS,
+                "unreviewed wear treatment")
+    elif "use" in prog:
         require(RESTORE_POOLS.get(scaled) == prog["use"]["pool"] and effect["duration_seconds"] == 0, "unreviewed consumable terms")
     else:
         require(scaled in ("duration", "none") and all(e["seconds"] == effect["duration_seconds"] for e in prog["effects"]),
                 "unreviewed consumable terms")
     return dict(prog, scaled=scaled == "duration")
+
+
+REPAIR_RESIN_PIN = "f708a3c4ded43f0da0ef679f96eca8f38e7f9bb1708e5e5ec93ffc7bdcfae2dc"
+
+
+def repair_resin(ref, data):
+    from .resolution import require
+    source = data.get("catalogue_source")
+    require(ref["id"] == "consumable.repair_resin" and type(ref["version"]) is int and ref["version"] == 1
+            and isinstance(source, str) and hashlib.sha256(source.encode()).hexdigest() == REPAIR_RESIN_PIN
+            and data.get("uses") == 1, "unreviewed repair treatment")
+
+
+# These terms are separate from the live map until the kernel forwards authenticated DM authority.
+# Field order is damage type, dice, resistance attribute/DC, radius and maximum throw distance.
+AREA_DOSES = {
+    "consumable.fire_burst": ("bf1ee6c96a5081d2c2d8ee34158c22bea92b01c20ff4e2a2d0ee00b031b6fc74",
+                              ("fire", 2, "AGI", 15, 2, 10)),
+    "consumable.freeze_burst": ("2637dad8eca3000e149843224b7f21aa64897dc417a2137e22997c426898b5f7",
+                                ("cold", 2, "VIT", 15, 2, 10)),
+    "consumable.starfire_ampoule": ("48759f8f6bc5eae2cfe73654cf4869f9a76b4725a5c62f52d77bdf0187286544",
+                                    ("fire", 5, "AGI", 22, 4, 15)),
+}
+
+
+def area_dose(ref, data):
+    from .resolution import require
+    terms = AREA_DOSES.get(ref["id"])
+    source = data.get("catalogue_source")
+    require(terms and type(ref["version"]) is int and ref["version"] == 1
+            and isinstance(source, str) and hashlib.sha256(source.encode()).hexdigest() == terms[0]
+            and data.get("uses") == 1, "unreviewed area consumable")
+    channel, count, stat, dc, radius, distance = terms[1]
+    return dict(channel=channel, count=count, stat=stat, dc=dc, radius=radius, distance=distance)
 
 
 # Batch E1 · equipment profiles (master spec VIII). The importer already maps each profile's mechanical fields;
