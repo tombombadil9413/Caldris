@@ -220,10 +220,31 @@ require(all(v["turn_contains_prompt"] and v["cold_look_contains_prompt"] for v i
 results["qa_p2_final"] = {k: ("ok" if not isinstance(v, dict) or v.get("outcome", {}).get("accepted", True) else v)
                           for k, v in again.items()}
 
+# 6e. QA-P2-12 to QA-P2-14: the corrected-4 shared timing probe, unchanged, must show each corrected behavior.
+timing = subprocess.run([sys.executable, "-B", str(RUNTIME / "review/m8/parallel/independent-evidence-corrected-4/shared_timing.py")],
+                        cwd=RUNTIME, env=dict(os.environ, PYTHONPATH=f"{RUNTIME / 'review/m8/parallel'}:{RUNTIME}:{RUNTIME / 'tests'}"),
+                        capture_output=True, text=True)
+require(timing.returncode == 0, "shared timing probe failed: " + (timing.stdout + timing.stderr)[-800:])
+shared = {row["check"]: row["output"] for row in map(json.loads, timing.stdout.splitlines())}
+for name in ("workshop_foreground", "workshop_background", "workshop_permit_expiry"):
+    require(shared[name]["worked"] == 30 and not shared[name]["continued"]["accepted"], "QA-P2-12: " + name)
+for name in ("study_private_boundary", "study_public_boundary", "research_private_boundary", "research_public_boundary"):
+    got = shared[name]
+    require(not got["learned"] and got["transaction"]["draws"] == 0
+            and (got["research"] or {}).get("next", 0) == 0, "QA-P2-13: " + name + " must defer completion")
+for name in ("ritual_private_boundary", "ritual_public_boundary"):
+    require(shared[name]["open_ritual"] and shared[name]["effects"] == [], "QA-P2-13: " + name + " must defer payment")
+rest = shared["rest_at_endurance_expiry"]
+require(rest["reported"] == rest["stored"] and rest["exact_retry"], "QA-P2-14: rest receipt must match the save")
+results["qa_p2_beta"] = {"worked_before_closure": shared["workshop_foreground"]["worked"],
+                         "private_boundary": shared["study_private_boundary"]["boundary"]["required"],
+                         "rest_sp": [rest["reported"], rest["stored"]]}
+
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
 env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
 done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces",
-                       "test_qa_p2_consolidated", "test_qa_p2_final"],
+                       "test_qa_p2_consolidated", "test_qa_p2_final",
+                       "test_qa_p2_beta"],
                       cwd=RUNTIME / "tests", env=env, capture_output=True, text=True)
 tail = (done.stderr or done.stdout).strip().splitlines()
 require(done.returncode == 0, "scripted scenarios failed: " + "\n".join(tail[-15:]))

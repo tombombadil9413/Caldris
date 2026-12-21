@@ -295,3 +295,50 @@ The kit verifier runs the recheck probe unchanged and requires each corrected ou
 **Rules question, not changed.** Timed item application and both reservoir charges are allowed while walking. Rest,
 activity and training are not. The correction makes the allowed ones safe, but whether they *should* be allowed while
 walking is a rules decision for the player. Results: `integration-evidence-5/KIT-DELIVERY.md`.
+
+## 11. Unified stop signal: QA-P2-12 to QA-P2-14 (independent report `e46fbef`)
+
+All three findings were reproduced with Codex's `independent-evidence-corrected-4/shared_timing.py` (copied
+unchanged). The corrections in sections 7–10 are unchanged.
+
+**One approach for scheduling, interruption and completion.** `kernel.advance` now reports *why* it stopped early in
+a single `stop` field:
+
+- `decision`: a player decision is waiting;
+- `pending`: a private consequence must settle;
+- `continuation`: the per-call event budget ran out;
+- `condition`: a caller-supplied `until` predicate, checked after each due event, says the activity can no longer continue.
+
+The clock stops at the second of the event that caused it, and earned time is kept. Every timed consumer that
+completes something gates that completion on `stop`, not on the public-decision flag alone. Completion means a roll,
+a payment, a stage or spell gained, or a harvest. The action then resumes from the boundary after the stop is
+resolved. The field appears only on an early stop, so uninterrupted receipts are byte-identical to earlier builds.
+
+| Finding | Correction |
+| --- | --- |
+| QA-P2-12 (high, pre-existing) | Foreground `work_project` passes an `until` predicate that re-runs the same access check the work started with (`resources_for_work`) after each event. A closure, an inoperable facility or a revoked grant ends earned work at the event's second, with `stop: condition`. This matches queued work and the permit cap. Later work is refused until access returns. Paid inputs are untouched. |
+| QA-P2-13 (medium, pre-existing) | Spell study, research stages, ritual payment and cast, and harvest defer completion and draw no dice on any `stop`. Earned credit is kept, and the next request after settlement completes once. Harvest can now resume with zero seconds left. The private task's payload is not added to the player result. |
+| QA-P2-14 (low, pre-existing) | The rest receipt reports the committed post-clamp resources. |
+
+Two related completion points were deliberately left unchanged and are in the backlog (`review/m8/BETA-BACKLOG.md`):
+
+- a private stop inside a battle round's time transition (BB-03);
+- rest-block recovery dice at an interrupted final second (BB-04).
+
+The first touches the interrupted-round resume contract. The second needs a rules reading. Codex's `hold` cost note
+(BB-06) is partly addressed: an interval with no due event now skips the save and reload. That shortcut exposed a
+latent ordering fault in the section-10 rest correction: when a rest benefit ended, its effect was stopped and the
+sheet reloaded before the in-memory reservation release was saved. The rest loop now saves, stops the effect, and then
+reloads. No rule or number changed.
+
+**Tests.** `tests/test_qa_p2_beta.py` (10 tests) covers:
+
+- workshop closure before, at and after the end of the work interval, with exact retry, a trusted restore and refused resumption;
+- study at a private boundary deferring the roll, refusing the next action until settlement, then learning with one roll;
+- an earlier private stop keeping only earned credit;
+- research deferring and then advancing its stage;
+- a ritual paying and casting exactly once after settlement;
+- the rest receipt, the sheet and the exact retry agreeing at an endurance expiry.
+
+The kit verifier runs the shared timing probe unchanged and requires each corrected outcome. Results:
+`integration-evidence-6/KIT-DELIVERY.md`.
