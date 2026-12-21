@@ -667,13 +667,10 @@ def cast(db,a,rolls):
     require(not plan.get("area"),"declare the area's exposed creatures")
     scope=plan.get("targets","self_or_willing")
     require(scope!="feature","this spell targets a closed container feature")
-    require(target==ident or scope in ("self_or_willing","willing_living","willing_animal"),"this spell targets only its caster at this mastery")
+    require(target==ident or scope in ("self_or_willing","willing_living"),"this spell targets only its caster at this mastery")
     if scope=="willing_living":
         from .creatures import biological
         biological(db,other,"this spell")   # R-M8-08 (c): a living body, before payment or dice
-    if scope=="willing_animal":
-        from .creatures import terms as creature_terms
-        require(target!=ident and "creature" in other and creature_terms(db,other)["living"],"the target must be a living animal")
     e=plan["effect"]
     condition=None
     if e["op"]=="release":

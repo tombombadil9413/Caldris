@@ -247,19 +247,18 @@ class Modifiers(Base):
         self.assertEqual(self.check("pc", "Survival", [fx]) - self.check("pc", "Survival", []), 2)
         self.unchanged(lambda: self.put("fl", WARMTH, "pc", 6), "out of range")
 
-    def test_animal_vigor_needs_a_living_animal(self):
+    def test_animal_vigor_stays_gated_without_source_eligibility(self):
+        """DECISIONS 3cc8751: "one willing animal touched" is not "any living creature"; the row stays staged."""
         VIGOR = sp.ref("verdance.animal_vigor")
+        self.assertNotIn("verdance.animal_vigor", cm.SPELLS)
         self.learn("vd", [VIGOR], **LV2)
         self.make("pc")
         self.spawn("wolf", "creature.wolf", near="pc")
-        self.spawn("golem", "creature.clay_servant", near="pc")
-        self.unchanged(lambda: self.put("vd", VIGOR, "pc"), "living animal")
-        self.unchanged(lambda: self.put("vd", VIGOR, "golem"), "living animal")
-        fx = self.put("vd", VIGOR, "wolf")
-        base = self.check("wolf", "Endurance", [])
-        self.assertEqual(self.check("wolf", "Endurance", [fx]), base + 2)
-        with self.assertRaisesRegex(ValueError, "does not cover this skill"):
-            self.check("wolf", "Athletics", [fx], attribute="STR")
+        mp = c.load(self.db, "vd")["resources"]["mp"]
+        self.unchanged(lambda: self.op(dict(op="cast", actor="vd", target="wolf", spell=VIGOR, distance_m=0,
+                                            requirements=["somatic", "mental"], vitality=False, public=True)),
+                       "awaits executable mapping")
+        self.assertEqual(c.load(self.db, "vd")["resources"]["mp"], mp)
 
     def test_comfort_reduces_pain_on_checks_only(self):
         COMFORT = sp.ref("radiance.comfort")
