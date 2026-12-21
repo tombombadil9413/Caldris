@@ -133,3 +133,31 @@ Each entry gives:
   - Recommend (a), expended on use. For production checks this needs a Codex-owned call site, which is offered in
     CLAUDE-INTERFACES.md.
   - Affects 7 rows. Prerequisite to the linked-craft cohort.
+- **Q-S-07 · Well Read: "not … instruction time".**
+  - Source: `perk.int.well_read` "Multiply spell-learning and deliberate theoretical skill-study progress per hour
+    by 1.25 after ordinary method and INT multipliers; not practical practice, instruction time or original
+    research".
+  - `study_spell` has four methods: independent, qualified, master and incomplete.
+  - Readings:
+    - (a) qualified and master are instruction time, so the multiplier applies only to independent and incomplete
+      study;
+    - (b) "instruction time" means time a teacher spends, so every method's study hours qualify.
+  - Separately, there is no consumer for deliberate theoretical study of nonmagical skills (a `train` action
+    exists, but it does not separate theory from practice). This affects Well Read and `perk.int.polymath`.
+  - Recommend (a). Polymath stays pending until theoretical skill study is authored.
+  - Affects 2 rows. Prerequisite for `perk.int.perfect_understanding`, whose spell facet is implemented (it is
+    locked behind Polymath).
+- **Q-S-08 · Mundane original research.**
+  - Source: `perk.int.experimental_mind` and `perk.int.master_researcher` ("original magical or mundane research").
+  - The magical facets are implemented on the existing `research` action: theory-stage +2, and research time
+    credited at 150%.
+  - No mundane research activity exists, so the mundane facet stays blocked (C-RESEARCH). Both perks are therefore
+    partial, and Spell Architect, Arcane Innovator and Archmage are locked behind Experimental Mind, although each
+    of them is fully executable.
+  - Readings:
+    - (a) keep the chain locked until mundane research is authored;
+    - (b) rule that the magical facet satisfies the prerequisite for acquisition, with the mundane facet still
+      refused.
+  - Recommend (b), which is the player's call. It would make 5 perks purchasable without inventing a mundane
+    research rule.
+  - Affects 5 rows. Prerequisite to the magic-perk chain.

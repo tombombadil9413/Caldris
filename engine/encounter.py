@@ -396,6 +396,10 @@ def spell_plan(db,a,caster,ref,entry):
         kind=change["degree"]
         dc,extra={"cosmetic":(0,0),"minor":(12,1),"moderate":(16,2),"major":(20,4),
                   "fundamental":(change.get("dc"),change.get("surcharge"))}[kind]
+        if kind!="cosmetic":   # Spell Architect / Arcane Innovator: creative modifications only, each extra MP minimum 1
+            fx=c.perk_effects(db,caster)
+            dc-=sum(fx.get("modification_dc_reduction",[]))
+            if extra>0: extra=max(1,extra-sum(fx.get("modification_surcharge_reduction",[])))
         mode.update(effect=change["effect"],control_dc=dc,failure_mp=change.get("failure_mp","quoted"),modified=True)
         cost+=extra
     factor=2
@@ -1366,10 +1370,12 @@ def work(db,a,rolls):
         amount=integer(a["amount"],1)
         require(actor["resources"]["mp"] is not None and amount<=actor["resources"]["mp"] and old+amount<=d["reservoir_mp"],"insufficient mana or capacity")
         seconds=integer(a["seconds"],1)
-        require(seconds==amount*rate and not db.execute("select active from encounter_guard").fetchone()[0],"invalid transfer interval")
+        # Reservoir Keeper: progress per hour at its percentage; MP stays conserved (whole MP, round the time up).
+        pct=max([100]+c.perk_effects(db,actor).get("reservoir_transfer_pct",[]))
+        require(seconds==-(-amount*rate*100//pct) and not db.execute("select active from encounter_guard").fetchone()[0],"invalid transfer interval")
         start=k.state(db)["seconds"]
         out=k.advance(db,seconds)
-        transferred=(out["seconds"]-start)//rate
+        transferred=min(amount,(out["seconds"]-start)*pct//(100*rate))
         actor["resources"]["mp"]-=transferred
         charges[key]=old+transferred
         out["transferred"]=transferred
@@ -1427,7 +1433,9 @@ def work(db,a,rolls):
         progress["credit"]+=elapsed*speed
         if progress["credit"]>=progress["required"] and not out["decision_required"]:
             prof=min(rank(actor,x) for x in entry["currents"])
-            test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"]))+eq.focus_bonus(db,actor,"spell_learning",entry["currents"]),dc)
+            fx=c.perk_effects(db,actor)
+            hybrid=sum(fx.get("hybrid_learning_check",[])) if len(entry["currents"])>1 else 0   # Archmage
+            test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"]))+eq.focus_bonus(db,actor,"spell_learning",entry["currents"])+hybrid,dc)
             degree=test["degree"]
             if degree in ("success","exceptional success","extraordinary success"):
                 actor["spells"].append(ref)
@@ -1435,7 +1443,10 @@ def work(db,a,rolls):
                 del actor["study"][ref["id"]]
             else:
                 percent={"severe failure":50,"failure":25,"near success":10}[degree]
-                progress["required"]+=hours*3600*20*percent//100
+                extra=hours*3600*percent//100   # seconds of authored learning work
+                if degree!="severe failure" and fx.get("learning_failure_work_pct"):   # Perfect Understanding
+                    extra=-(-extra*min(fx["learning_failure_work_pct"])//6000)*60   # this share, rounded up to whole minutes
+                progress["required"]+=extra*20
             out["degree"]=degree
     elif op=="research":
         fields(a,("op","actor","project","stage","seconds","reason","public"),("spell","dc","binary","currents"))
@@ -1453,14 +1464,18 @@ def work(db,a,rolls):
         entry=c.record(db,item["spell"],{"spell"})
         seconds=integer(a["seconds"],0)
         out={"decision_required":False}
+        fx=c.perk_effects(db,actor)
         if seconds:
             out,elapsed=timed_activity(db,ident,actor,seconds,True)
-            item["elapsed"]+=elapsed
+            # Master Researcher: personally conducted original magical research is credited at its percentage.
+            item["elapsed"]+=elapsed*max([100]+fx.get("research_progress_pct",[]))//100
         if not out["decision_required"]:
             passed=True
             if index in (1,2):
                 prof=rank(actor,"Spellcraft") if index==1 else min(rank(actor,x) for x in entry["currents"])
-                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,eq.focus_bonus(db,actor,"spell_research",entry["currents"]),integer(a["dc"],1))
+                perks=sum(fx.get("research_theory_check",[])) if index==1 else \
+                    sum(fx.get("hybrid_learning_check",[])) if len(entry["currents"])>1 else 0   # Experimental Mind / Archmage
+                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,eq.focus_bonus(db,actor,"spell_research",entry["currents"])+perks,integer(a["dc"],1))
                 passed=binary(test,a["binary"])
             if index==4:
                 require(item["elapsed"]>=3*(1,2,6,16,40,100)[entry["tier"]]*3600,"insufficient baseline research time")

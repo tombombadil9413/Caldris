@@ -100,6 +100,17 @@ def perk_bonuses(db, perks):
     return bonus
 
 
+def perk_reachable(db, ref, _seen=()):
+    """Stream A: a catalogue perk can be acquired only if it and, transitively, every prerequisite is complete.
+    Native fixture perks (no catalogue program) are reachable."""
+    from .catalogue_map import perk_program, perk_status
+    data = record(db, ref, {"perk"})
+    prog = perk_program(ref, data)
+    if prog is None: return True
+    require(ref["id"] not in _seen, "perk prerequisite cycle")
+    return perk_status(prog) == "complete" and all(perk_reachable(db, d, _seen + (ref["id"],)) for d in data["prerequisites"])
+
+
 def perk_effects(db, actor):
     """M8.1 perk tranche: the native effect facets of the actor's pinned catalogue perks, {key: [values]}. Fixture
     perks carry none. A changed catalogue row fails closed in perk_program."""
@@ -215,8 +226,7 @@ def perk_tree(db, actor, tree=None):
         if status != "complete": reasons.append("not yet executable")
         if any(actor["stats"][k] < v for k,v in data["natural_minima"].items()): reasons.append("natural attribute below minimum")
         if any(d["id"] not in held for d in data["prerequisites"]): reasons.append("prerequisite not learned")
-        if any(perk_program(d,record(db,d,{"perk"})) and perk_status(perk_program(d,record(db,d,{"perk"})))!="complete"
-               for d in data["prerequisites"]): reasons.append("prerequisite not yet executable")
+        if not all(perk_reachable(db,d) for d in data["prerequisites"]): reasons.append("prerequisite not yet executable")
         if data.get("aptitude", actor["aptitude"]) != actor["aptitude"]: reasons.append("requires " + data["aptitude"] + " aptitude")
         if points < data["point_cost"]: reasons.append("insufficient perk points")
         if key in held: item["state"] = "learned"

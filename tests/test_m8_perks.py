@@ -78,7 +78,7 @@ class Coverage(Perks):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 77, "partial": 11, "pending": 38, "blocked": 24})   # M8.3 Siegebreaker (M8.2: 76/11/38/25)
+        self.assertEqual(counts, {"complete": 81, "partial": 14, "pending": 33, "blocked": 22})   # Stream A magic perks (M8.3: 77/11/38/24)
 
     def test_a_changed_catalogue_row_fails_closed(self):
         data = copy.deepcopy(c.record(self.db, perk("vit.hardy"), {"perk"}))
@@ -369,10 +369,13 @@ class Entries(Perks):
             # M8.2 limited-use lifecycle (tests/test_m82_limited_use.py) and the chain Quick Draw unlocks
             "perk.vit.second_wind", "perk.vit.hold_the_line", "perk.vit.immovable", "perk.vit.refuse_death",
             "perk.vit.indomitable", "perk.vit.unflagging", "perk.str.relentless_assault", "perk.agi.quick_draw",
-            "perk.agi.precision_strike", "perk.agi.dual_weapon_expert", "perk.agi.opportunist", "perk.spi.mana_nexus")
+            "perk.agi.precision_strike", "perk.agi.dual_weapon_expert", "perk.agi.opportunist", "perk.spi.mana_nexus",
+            "perk.spi.reservoir_keeper")   # Stream A
         LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
                                   "perk.agi_vit.trailblazer", "perk.int.master_artisan",
-                                  "perk.str.siegebreaker")   # M8.3: its prerequisite Laborer's Strength is pending
+                                  "perk.str.siegebreaker",   # M8.3: its prerequisite Laborer's Strength is pending
+                                  # Stream A: Experimental Mind keeps a blocked mundane-research facet
+                                  "perk.int.spell_architect", "perk.int.arcane_innovator", "perk.int_spi.archmage")
         self.assertEqual({k for k, p in cm.PERKS.items() if cm.perk_status(p) == "complete"},
                          set(PURCHASABLE) | set(LOCKED_BY_PREREQUISITE))
         for i, key in enumerate(PURCHASABLE):
@@ -409,11 +412,13 @@ class Entries(Perks):
     def test_complete_entries_behind_a_pending_prerequisite_stay_locked(self):
         LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
                                   "perk.agi_vit.trailblazer", "perk.int.master_artisan",
-                                  "perk.str.siegebreaker")   # M8.3: its prerequisite Laborer's Strength is pending
+                                  "perk.str.siegebreaker",   # M8.3: its prerequisite Laborer's Strength is pending
+                                  # Stream A: Experimental Mind keeps a blocked mundane-research facet
+                                  "perk.int.spell_architect", "perk.int.arcane_innovator", "perk.int_spi.archmage")
         for key in LOCKED_BY_PREREQUISITE:
             with self.subTest(key):
                 prereq = c.record(self.db, {"id": key, "version": 1}, {"perk"})["prerequisites"][0]
-                self.assertNotEqual(cm.perk_status(cm.PERKS[prereq["id"]]), "complete")
+                self.assertFalse(c.perk_reachable(self.db, prereq))   # Stream A: transitively (Arcane Innovator)
         self.make("pc", perks=[], stats=dict(ZERO))
         tree = {p["entry"]["id"]: p for p in c.perk_tree(self.db, c.load(self.db, "pc"))["perks"]}
         for key in LOCKED_BY_PREREQUISITE:

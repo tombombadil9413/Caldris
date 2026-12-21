@@ -46,7 +46,7 @@ NEW = {   # exact executable facets added by this tranche
 # M8.2 (tests/test_m82_limited_use.py) completed or reclassified the facets this tranche left pending.
 M82_ADDED = {"perk.vit.immovable": {"hold_the_line_free": 1}}
 STILL_BLOCKED = {"perk.agi.acrobatic_recovery": "C-PRONE"}
-M82_COUNTS = {"complete": 77, "partial": 11, "pending": 38, "blocked": 24}   # M8.3 Siegebreaker; M8.2 76/11/38/25; M8.1 66/13/50/21
+M82_COUNTS = {"complete": 81, "partial": 14, "pending": 33, "blocked": 22}   # Stream A magic perks; M8.3 77/11/38/24; M8.2 76/11/38/25; M8.1 66/13/50/21
 
 
 def perk(key):

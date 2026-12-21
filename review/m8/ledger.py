@@ -167,8 +167,11 @@ def main(out):
             # M8C: credited only as a whole. A perk with any pending or blocked facet is not purchasable.
             prog = catalogue_map.perk_program(dict(id=ident, version=version), doc["data"])
             state = catalogue_map.perk_status(prog)
-            unreachable = [f"{d['id']}@{d['version']}" for d in doc["data"]["prerequisites"]
-                           if catalogue_map.perk_status(catalogue_map.PERKS[d["id"]]) != "complete"]
+            def reachable(key, seen=()):   # Stream A: transitive; a complete perk behind a locked one is locked
+                data = bodies[(key, 1)]["data"]
+                return key not in seen and catalogue_map.perk_status(catalogue_map.PERKS[key]) == "complete" and \
+                    all(reachable(d["id"], seen + (key,)) for d in data["prerequisites"])
+            unreachable = [f"{d['id']}@{d['version']}" for d in doc["data"]["prerequisites"] if not reachable(d["id"])]
             if state == "complete" and unreachable:
                 state = "locked"   # executable, but a prerequisite is not purchasable yet
             entry.update(status=("tested" if tests[ident] else "mapped") if state == "complete" else state,
