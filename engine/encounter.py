@@ -532,9 +532,15 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     return out
 
 
-def reservoir_draws(db,actor,choices,cost):
-    """Integration (B3): quote base and bound compartments together (explicit lot and compartment) before any mutation."""
-    return eq.quote_reservoir_draws(db,actor,choices,cost)
+def reservoir_draws(*args):
+    """Integration (B3): quote base and bound compartments together (explicit lot and compartment) before any mutation.
+    reservoir_draws(db, actor, choices, cost). The original three-argument form (actor, choices, cost) is kept for the
+    base compartment only (a bound compartment needs the database), so existing callers and tests are unchanged."""
+    if len(args)==3:
+        actor,choices,cost=args
+        require(not any(isinstance(x,dict) and x.get("compartment","base")!="base" for x in choices),"bound compartment needs the database")
+        return eq.quote_reservoir_draws(None,actor,choices,cost)
+    return eq.quote_reservoir_draws(*args)
 
 
 def pay(db,ident,actor,cost,allow_vitality,reservoirs):
