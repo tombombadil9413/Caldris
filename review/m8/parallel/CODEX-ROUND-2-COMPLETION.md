@@ -31,3 +31,5 @@ Sixty local samples per operation under Python 3.12.14 and SQLite 3.53.1. Record
 [Shared interface notes and readiness gates](CODEX-INTERFACES.md) · [Decision queue](CODEX-DECISIONS.md) · [Proposed shared migration](ROUND2-FACILITY-SCHEMA.sql)
 
 The combined build must keep the prior portable layouts and migrations #17/#18, rerun authenticated entry points and negative restore controls, and publish its one verification kit after merge review. Production and the campaign remain at their prior authorization state.
+
+The exact prior Round 1 runtime at `7e24772` refused a verified save containing a paid bound reservoir lot with “missing or unexpected fields” and created no destination. The current runtime restored the same verified bytes. [Reader probe](verify_round2_reader_isolation.py) · [Reader result](round-2-evidence/reader-isolation.json)
