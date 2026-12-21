@@ -263,12 +263,17 @@ def opposition(db, actor, claim, skill, attribute, *, cause):
     """Stream B adapter for a trusted pre-roll opposition cause supplied by a shared consumer."""
     from .characters import trait_checks
 
-    fields(claim, ("source", "purpose"))
     allowed = {
-        "forced_displacement_solid_ground": "resist_forced_displacement_on_solid_ground",
-        "ordinary_impact_grip_loss": "resist_grip_loss_from_ordinary_impact",
+        "solid_ground_displacement": ("grounded_stance", "resist_forced_displacement_on_solid_ground"),
+        "ordinary_impact_grip_loss": ("steady_under_strain", "resist_grip_loss_from_ordinary_impact"),
     }
-    require(cause in allowed and claim["purpose"] == allowed[cause],
+    require(cause in allowed, "ancestry scope does not cover this opposition")
+    trait, purpose = allowed[cause]
+    if isinstance(claim, str):
+        require(claim == trait, "ancestry scope does not cover this opposition")
+        claim = {"source": actor.get("ancestry"), "purpose": purpose}
+    fields(claim, ("source", "purpose"))
+    require(claim["purpose"] == purpose,
             "ancestry scope does not cover this opposition")
     require(claim["source"] == actor.get("ancestry") and "ancestry_selection" in actor, "ancestry scope not held")
     return trait_checks(db, actor, [claim], skill, attribute, "resistance")

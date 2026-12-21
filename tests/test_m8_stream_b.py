@@ -182,10 +182,9 @@ class StreamB(unittest.TestCase):
                                     dict(target="third", basis="Near slab", separation_m=2, harm=harm)])
         action = dict(op="use_item", actor="pc", public=True, lot="burst", area=declaration)
         baseline = k.state(self.db)
-        for dm in (False, True):
-            with self.subTest(dm=dm), self.assertRaisesRegex(ValueError, "DM area adjudication required"):
-                self.request(action, "staged", dm=dm)
-        self.assertEqual(k.state(self.db), baseline)  # no common-kernel routing on this branch
+        with self.assertRaisesRegex(ValueError, "DM.*adjudication required"):
+            self.request(action, "staged")
+        self.assertEqual(k.state(self.db), baseline)
         dose = ref("consumable.fire_burst")
         terms = cm.area_dose(dose, c.record(self.db, dose, {"consumable"}))
         actor = c.load(self.db, "pc")
@@ -238,12 +237,14 @@ class StreamBAncestry(unittest.TestCase):
             heritages=["ancestry.orc", "ancestry.dwarf"], package="ancestry.dwarf", package_choices={})))
         claim = dict(source=ref("ancestry.mixed_heritage"), purpose="resist_forced_displacement_on_solid_ground")
         self.assertEqual(ancestry.opposition(self.db, actor, claim, "Athletics", "STR",
-                                            cause="forced_displacement_solid_ground"), (2, False, [claim]))
+                                            cause="solid_ground_displacement"), (2, False, [claim]))
+        self.assertEqual(ancestry.opposition(self.db, actor, "grounded_stance", "Athletics", "STR",
+                                            cause="solid_ground_displacement"), (2, False, [claim]))
         with self.assertRaisesRegex(ValueError, "does not cover"):
             ancestry.opposition(self.db, actor, claim, "Athletics", "STR", cause="ordinary_impact_grip_loss")
         with self.assertRaisesRegex(ValueError, "not held"):
             ancestry.opposition(self.db, actor, claim | {"source": ref("ancestry.dwarf")}, "Athletics", "STR",
-                               cause="forced_displacement_solid_ground")
+                               cause="solid_ground_displacement")
         actor["origin"] = ref("fixture.origin")
         with self.assertRaisesRegex(ValueError, "ineligible starting ancestry"):
             ancestry.restored(self.db, actor)

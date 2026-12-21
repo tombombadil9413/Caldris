@@ -394,6 +394,10 @@ def condition(db,line,a):
         event = a["event"]
         require(isinstance(event, str), "unknown wear event")
         event, cause = INCIDENTAL_WEAR.get(event, (event, None))
+        if "cause" in a:
+            require(cause is None and event in ("ordinary", "exposure")
+                    and a["cause"] in ("ordinary_heat", "ordinary_rain"), "invalid incidental wear cause")
+            cause = a["cause"]
         require(event in bounds,"unknown wear event")
         integer(points,*bounds[event])
         points = mitigated_wear(db, line, cause, points)
