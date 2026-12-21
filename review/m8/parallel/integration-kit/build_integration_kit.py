@@ -73,6 +73,8 @@ def tree(root, dest, zipf, prefix):
     for name in filter(None, names):
         if name.startswith("spec/"):   # planning directives are not runtime and may mention campaign background
             continue
+        if name.startswith("review/m8/parallel/integration-evidence") and name.endswith(".zip"):
+            continue   # published kits are evidence, not runtime; nesting them doubled each kit's size
         zipf.write(Path(root) / name, f"{prefix}/{name}")
 
 

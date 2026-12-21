@@ -6,7 +6,7 @@ is a disposable synthetic save. Nothing here activates production.
 Check the outer ZIP against its separately published SHA-256 first, extract it into a new empty directory, then run
 `python3 verify_kit.py` (Python 3.12 or 3.13). Each native command in that script names its database with `--db`.
 
-Contents: `runtime/` is the exact tracked tree of the integration commit named in `SOURCE.json`; `seeds/` holds four
+Contents: `runtime/` is the exact tracked tree of the integration commit named in `SOURCE.json`, less `spec/` and the earlier published kit archives (each is published beside its own SHA-256); `seeds/` holds four
 synthetic seeds (workshop, dose, caster, reaction) with receipts; `migration-inputs/` holds the frozen M8.2 holds and
 M8.3 ward archives with receipts; `prior-reader-271e3b7/` and `prior-reader-7e24772/` are the exact prior readers
 that must refuse schema 11 archives and create no destination.
