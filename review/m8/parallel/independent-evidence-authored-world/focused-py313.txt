@@ -1,0 +1,30 @@
+test_private_stop_at_the_final_second (test_qa_p2_live.ExactStopHarvest.test_private_stop_at_the_final_second) ... ok
+test_public_decision_at_the_final_second (test_qa_p2_live.ExactStopHarvest.test_public_decision_at_the_final_second) ... ok
+test_work_beyond_its_duration_is_rejected_at_validation (test_qa_p2_live.ExactStopHarvest.test_work_beyond_its_duration_is_rejected_at_validation) ... ok
+test_foreground_portable_work_stops_at_the_closure (test_qa_p2_live.PortableWorkshopClosure.test_foreground_portable_work_stops_at_the_closure) ... ok
+test_queued_portable_work_is_unchanged (test_qa_p2_live.PortableWorkshopClosure.test_queued_portable_work_is_unchanged) ... ok
+test_private_stop_then_public_decision_then_next_round (test_qa_p2_live.PrivateStopInsideRound.test_private_stop_then_public_decision_then_next_round) ... ok
+test_payment_and_cast_wait_for_settlement_then_happen_once (test_qa_p2_beta.DeferredRitual.test_payment_and_cast_wait_for_settlement_then_happen_once) ... ok
+test_an_earlier_private_stop_keeps_only_the_earned_credit (test_qa_p2_beta.DeferredStudyAndResearch.test_an_earlier_private_stop_keeps_only_the_earned_credit) ... ok
+test_research_defers_the_stage_at_the_boundary_and_resumes_after_settlement (test_qa_p2_beta.DeferredStudyAndResearch.test_research_defers_the_stage_at_the_boundary_and_resumes_after_settlement) ... ok
+test_study_defers_the_learning_roll_at_the_boundary_and_resumes_after_settlement (test_qa_p2_beta.DeferredStudyAndResearch.test_study_defers_the_learning_roll_at_the_boundary_and_resumes_after_settlement) ... ok
+test_closure_after_the_interval_does_not_touch_it (test_qa_p2_beta.ForegroundWorkshopClosure.test_closure_after_the_interval_does_not_touch_it) ... ok
+test_closure_at_the_last_second_credits_the_full_interval_once (test_qa_p2_beta.ForegroundWorkshopClosure.test_closure_at_the_last_second_credits_the_full_interval_once) ... ok
+test_closure_inside_the_interval_credits_only_the_earned_seconds (test_qa_p2_beta.ForegroundWorkshopClosure.test_closure_inside_the_interval_credits_only_the_earned_seconds) ... ok
+test_changed_source_row_and_unmapped_recipe_fail_closed (test_m8_production.Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed) ... ok
+test_every_pinned_recipe_produces_its_output (test_m8_production.Manufacturing.test_every_pinned_recipe_produces_its_output) ... ok
+test_receipt_sheet_and_retry_agree_when_a_temporary_maximum_expires (test_qa_p2_beta.RestReceiptAtExpiry.test_receipt_sheet_and_retry_agree_when_a_temporary_maximum_expires) ... ok
+test_ambiguous_or_partial_early_records_fail_closed (test_m8_ancestry_runtime.M80Reader.test_ambiguous_or_partial_early_records_fail_closed) ... ok
+test_current_build_records_are_never_upgraded (test_m8_ancestry_runtime.M80Reader.test_current_build_records_are_never_upgraded) ... ok
+test_frozen_seed_restores_and_plays_after_the_upgrade (test_m8_ancestry_runtime.M80Reader.test_frozen_seed_restores_and_plays_after_the_upgrade) ... ok
+test_inherited_active_guard_closes_neutral_and_continues (test_m82_limited_use.Inherited.test_inherited_active_guard_closes_neutral_and_continues) ... ok
+test_inherited_battle_continued_restarted_then_explicitly_closed (test_m82_limited_use.Inherited.test_inherited_battle_continued_restarted_then_explicitly_closed) ... ok
+test_inherited_managed_battle_closes_neutral_and_continues (test_m82_limited_use.Inherited.test_inherited_managed_battle_closes_neutral_and_continues) ... ok
+test_m82_save_with_live_holds_upgrades_exactly (test_m83_features.Persistence.test_m82_save_with_live_holds_upgrades_exactly)
+The frozen M8.2 (schema 9) save built by review/m8/m83/build_m82_fixture.py at 90a73ec. ... ok
+test_m83_archive_upgrades_and_legacy_magic_fails_closed (test_stream_a_antimagic.Layout.test_m83_archive_upgrades_and_legacy_magic_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 91.055s
+
+OK

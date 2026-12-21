@@ -27,3 +27,13 @@ The delivery carried these items into Beta 0.1 planning. The second table record
 | BB-08 | Verified within the stated coverage | Added native probes for linked Medicine treatment and help after a shove. Both worked in the same travelling party. An actor at the stored origin was refused before dice in both cases. |
 
 [Independent gate and evidence](parallel/INTEGRATION-INDEPENDENT-QA-PERSONAL-BETA.md)
+
+## Independent disposition for `5316d0f`
+
+| ID | Disposition | Verified result |
+| --- | --- | --- |
+| BB-03 | Closed | Both public and private combat stops preserve the remaining round duration through trusted restore. A private stop at second 2 defers the next turn, the public event at second 4 fires, and round 2 opens at second 6. |
+| BB-05 | Carry forward | Catalogue import summaries count the source programs present at ingestion. Current runtime mappings and acquisition are tracked in the readiness ledger. Use the latter for beta opening-path planning. |
+| BB-09 | Noncritical · Harvest with an event already due | With a player decision due at the current second, starting fresh harvest work rolls back before any dice with an integer-range error. The action has earned zero seconds and should leave no work row while returning the scheduler stop. In the reproduced case, a zero-second advance exposes the decision. Answering and retrying completes in exactly 1,800 seconds with one roll. There is no extra time, consumed material or invalid save. |
+
+BB-01, BB-02, BB-04, BB-06 and BB-07 remain carried. BB-08 retains its native travel coverage. AW-01 is a separate authored-world handoff blocker. [Gate report](parallel/INTEGRATION-INDEPENDENT-QA-AUTHORED-WORLD.md) · [BB-09 evidence](parallel/independent-evidence-authored-world/harvest-zero-py312.json)
