@@ -2,7 +2,20 @@
 
 Snapshot: 2026-12-20. This is an out-of-character engineering/creative handoff, not a campaign save or permission to start gameplay. Nathaniel is the player and final acceptance authority. Claude Code is lead production engineer. Codex is independent QA and isolated M11 prototype engineer. ChatGPT is creative author, DM when explicitly playing, design/rulings reviewer and development coordinator. Preserve secrecy, player agency, source fidelity and rule approval. Never substitute this handoff for the actual campaign's required verified save/protocol. No main campaign activation authorized.
 
-## ACTIVE FOLLOW-UP — 2026-12-21 — distribution review and private source gate
+## PRIVATE SOURCE RECOVERED — 2026-12-21 — supersedes missing-source blocker
+
+ChatGPT recovered the actual original private archive by enumerating the Library root (previous semantic search missed ZIPs). File `Caldris_6.0_DM_Creative_Baseline_v1.0.zip`, 223937 bytes, SHA-256 `a12febae5c51bf4e7f7409716848dd1dd7e8bcba97cd2e6d8ef19cdc05e26b65`, 18 ZIP members, integrity test passed, all 17 internal manifest file digests verified. Do NOT publish or attach its contents to Git. ChatGPT will provide the original file via private attachment handoff; developer workspace access is not automatic. Player is not expected to recreate it or author missing world data.
+
+The archive already includes `world-reviewed.json` (native `caldris.m6.1`, synthetic=false, edition 1, editorial review, 168 places, 182 routes, 170 NPCs, 31 factions, 33 quests, plus calendar and other canon collections) and `launch-plan-provisional.json` (creative proposals, not final launch schema: 12 prospective origins, workplace hints and place extensions, anchor/occurrences/gates). It is a creative baseline, not an imported/validated live save. No prior protagonist state. Source receipt/digest is not native engine acceptance.
+
+### Executable assignments after private attachment arrives
+- Claude: continue issue #19 corrections as below. On the recovered archive, privately verify outer and internal digests; preserve original unchanged. Use native world-check on the reviewed edition, translate provisional launch data to supported native origin, foundation and launch records; produce private envelope and launch candidate using actual authoring contracts, retaining whole world and reviewed canon. Report exact mechanical dependencies or fields that cannot be mapped without a ruling, do not silently invent mechanics, modify canon, or bypass gates. Coordinate missing creative decisions with ChatGPT, not the player as file custodian. Publish only redacted engineering findings, and private staged package/receipt via authorized private workspace. Do not activate.
+- Codex: independently verify same source digests and reviewed edition, audit whole-world references and opening dependencies, check Claude's private conversion and stage with native intake. Run the actual-world checks when supported. Report readiness or precise blockers; do not replace the world with a synthetic fixture. Maintain separate independent distribution review and issue #19 tests.
+- ChatGPT: source recovery complete; creative review and any unresolved authored decisions remain my responsibility. If developer environments cannot receive this attachment directly, use the provided private file handoff, not Git. Final player authorization remains required for gameplay.
+
+---
+
+## PREVIOUS FOLLOW-UP — 2026-12-21 — distribution review and private source gate
 
 Supersedes the active assignments immediately below where they conflict. Both developers completed the previous bounded preparation tasks. AW-01 independently verified; no general mechanical expansion. Private world source remains unavailable in developer environments. ChatGPT Library title/content searches did not locate the exact ZIP either; this is not proof of deletion. Request the original private source from Nathaniel rather than inventing canon or staging synthetic content as the actual world.
 
