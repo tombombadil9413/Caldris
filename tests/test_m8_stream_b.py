@@ -113,7 +113,7 @@ class StreamB(unittest.TestCase):
         self.wear("pc", "boots", "ordinary_rain", 3)
         self.assertEqual(self.condition("pc", "boots"), start - 300)
 
-    def test_timed_treatment_pauses_assigned_work(self):
+    def test_timed_treatment_preserves_assigned_work_and_pause_credit(self):
         self.give("pc", "item.leather_boots", "boots")
         self.give("pc", "consumable.leather_wax", "wax")
         self.tx("learn_recipe", recipe=ref("fixture.alchemy"), source="Synthetic fixture")
@@ -121,6 +121,10 @@ class StreamB(unittest.TestCase):
                 quality="standard", batch=1)
         self.tx("queue_project", project="brew", seconds=120)
         self.tx("advance", actor=None, public=None, seconds=20)
+        with self.assertRaisesRegex(ValueError, "pause assigned production"):
+            self.tx("use_item", lot="wax", target_lot="boots", safe=True)
+        self.assertEqual(self.held("pc", "consumable.leather_wax"), q.SCALE)
+        self.tx("pause_project", project="brew")
         self.tx("use_item", lot="wax", target_lot="boots", safe=True)
         actor = c.load(self.db, "pc")
         self.assertNotIn("assigned_work", actor)

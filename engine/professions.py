@@ -555,7 +555,6 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 require("target_lot" not in a, "unexpected treatment target")
             if prog.get("application"):
                 # A decision can stop world advancement before the required application time.
-                combat.interrupt_work(db, ident, actor)
                 _, elapsed = combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
                 require(elapsed == prog["application"], "application interrupted before completion")
             else:
