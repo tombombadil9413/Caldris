@@ -198,6 +198,64 @@ class WardsAndBurdens(ts.M3):
         self.assertEqual(due - k.state(self.db)["seconds"], 1800)
         self.assertEqual(self.power("pyro", "ward:fire"), 3)       # strongest identical ward, not a sum
 
+    def retaliation_round(self):
+        shield = ref("flame.fire_shield")
+        self.adept("pyro", shield)
+        self.make("foe")
+        self.put("pyro", shield)
+        self.op(dict(op="start_battle", actors=["foe", "pyro"], tie_order=["foe", "pyro"], public=True), [20, 1])
+        return shield
+
+    def hp(self, who):
+        return c.load(self.db, who)["resources"]["hp"]
+
+    def test_fire_shield_retaliates_once_per_round_against_an_adjacent_melee_hit(self):
+        """Ruling A5: the first qualifying adjacent melee hit each round takes 1d4 fire automatically, no roll."""
+        self.retaliation_round()
+        before = self.hp("foe")
+        out = self.swing("foe", "pyro", [19, 3, 4], retaliation_harm=ts.HARM)
+        self.assertTrue(out["hit"])
+        self.assertEqual(out["retaliation"]["spell"], "flame.fire_shield")
+        self.assertEqual(before - self.hp("foe"), 4)
+        self.assertIn("Retaliation: fire", self.db.execute("SELECT result FROM dice ORDER BY rowid DESC LIMIT 1").fetchone()[0])
+        # the same round: no second retaliation; the next round renews it
+        from engine.encounter import retaliation_due
+        self.assertIsNone(retaliation_due(self.db, "pyro", True))
+        self.db.execute("UPDATE battle SET round=round+1")
+        self.assertIsNotNone(retaliation_due(self.db, "pyro", True))
+        self.assertIsNone(retaliation_due(self.db, "pyro", False))   # never against a noncontact attack
+
+    def test_fire_shield_retaliation_terms_are_validated_before_the_attack_rng(self):
+        self.retaliation_round()
+        dice = self.db.execute("SELECT count(*) FROM dice").fetchone()[0]
+        with self.assertRaisesRegex(ValueError, "declare the attacker's harm terms"):
+            self.swing("foe", "pyro", [19, 3, 4])
+        with self.assertRaises(ValueError):
+            self.swing("foe", "pyro", [19, 3, 4], retaliation_harm=dict(ts.HARM, susceptibility="maybe"))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM dice").fetchone()[0], dice)
+        miss = self.swing("foe", "pyro", [1], retaliation_harm=ts.HARM)
+        self.assertNotIn("retaliation", miss)       # a miss does not use the round's retaliation
+
+    def test_fire_shield_retaliation_is_gated_outside_battle_rounds(self):
+        shield = ref("flame.fire_shield")
+        self.adept("pyro", shield)
+        self.make("foe")
+        self.put("pyro", shield)
+        with self.assertRaisesRegex(ValueError, "no retaliation applies"):
+            self.swing("foe", "pyro", [19, 3, 4], retaliation_harm=ts.HARM)
+        self.assertNotIn("retaliation", self.swing("foe", "pyro", [19, 3]))
+
+    def test_refined_fire_shield_retaliates_with_a_d6_and_ends_with_the_ward(self):
+        shield = ref("flame.fire_shield")
+        self.adept("pyro", shield)
+        self.master("pyro", shield, 2)
+        out = self.put("pyro", shield)
+        self.assertEqual(self.db.execute("SELECT channel FROM effect WHERE id=?", (out["effect_id"] + ":retaliation",)).fetchone()[0],
+                         "retaliation:fire:1d6")
+        from engine.encounter import stop_effect
+        stop_effect(self.db, out["effect_id"])
+        self.assertIsNone(self.db.execute("SELECT 1 FROM effect WHERE id=?", (out["effect_id"] + ":retaliation",)).fetchone())
+
     def test_natural_adaptation_scoped_bonus(self):
         adapt = ref("verdance.natural_adaptation")
         self.adept("dru", adapt)

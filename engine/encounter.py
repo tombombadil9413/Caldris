@@ -60,8 +60,9 @@ def stop_effect(db,ident):
     if row[0]: db.execute("update scheduled set resolved=1 where id=?",(row[0],))
     held=[r[0] for r in db.execute("select target from condition_instance where id=? and cause='spell'",(ident,))]
     db.execute("delete from effect where id=?",(ident,))
-    if db.execute("select 1 from effect where id=?",(ident+":burden",)).fetchone():   # a burden ends with its benefit
-        stop_effect(db,ident+":burden")
+    for companion in (":burden",":retaliation"):   # a burden or retaliation ends with its benefit
+        if db.execute("select 1 from effect where id=?",(ident+companion,)).fetchone():
+            stop_effect(db,ident+companion)
     db.execute("delete from condition_instance where id=? and cause='spell'",(ident,))
     released(db,held)
 
@@ -866,6 +867,10 @@ def cast(db,a,rolls,ritual=False):
             from .antimagic import pin_basis
             pin_basis(db,key,entry,plan)   # A3: the originating magic's opposition terms
             result["effect_id"]=key
+            if plan.get("retaliation"):   # A5: the authored contact retaliation of the same effect, the same expiry
+                r=plan["retaliation"]
+                db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key+":retaliation",due,"Private effect expires"))
+                db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key+":retaliation",ident,target,ref["id"],ref["version"],f"retaliation:{r['channel']}:{r['count']}d{r['sides']}",0,0,key+":retaliation"))
             if plan.get("burden"):   # the authored movement cost of the same effect: one row, the same expiry
                 db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key+":burden",due,"Private effect expires"))
                 db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key+":burden",ident,target,ref["id"],ref["version"],"burden",plan["burden"]["meters"],0,key+":burden"))
@@ -1205,7 +1210,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless","retaliation_harm"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -1299,6 +1304,14 @@ def physical(db,a,rolls,consume=True):
             effects=c.perk_effects(db,actor)
             perk=lambda key:sum(effects.get(key,[]))
             melee_weapon=a["weapon"] is not None and not ranged
+            # A5 Fire Shield: the attacker's own harm terms for a contact retaliation are validated before any RNG.
+            retaliation=retaliation_due(db,target,not ranged and a.get("profile")!="volley" and
+                                        not ({"reach","extended-reach"}&set(weapon.get("properties",()))) and weapon.get("reach_m",1)<=2)
+            if retaliation:
+                require("retaliation_harm" in a,"declare the attacker's harm terms for the defender's retaliation")
+                harm_for(db,actor,a["retaliation_harm"])
+            else:
+                require("retaliation_harm" not in a,"no retaliation applies to this attack")
             heavy_melee=melee_weapon and "heavy" in weapon["properties"]
             # QA-006 (master VI): bows and crossbows use AGI with no attribute damage; a thrown melee weapon keeps
             # its melee attribute choice (STR, or AGI with finesse) and its applicable melee damage.
@@ -1461,8 +1474,41 @@ def physical(db,a,rolls,consume=True):
         if guard:
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)
             out["reaction"]=guard
+        if op=="attack" and retaliation:
+            save(db,target,other)
+            out["retaliation"]=retaliate(db,ident,retaliation,a["retaliation_harm"],rolls)
+            return out
     save(db,target,other)
     return out
+
+
+def round_key(db):
+    """A native, monotonic identity for the managed battle's round (0 outside battle)."""
+    battle=db.execute("select round from battle").fetchone()
+    if not battle: return 0
+    from .limited import serial
+    return serial(db)["battle"]*100000+battle[0]
+
+
+def retaliation_due(db,defender,contact):
+    """The defender's active contact retaliation not yet used this round, for a contact (adjacent melee) attack in
+    battle. Round-limited timing outside a battle stays gated (A5)."""
+    if not contact or not round_key(db): return None
+    row=db.execute("select * from effect where target=? and substr(channel,1,12)='retaliation:' order by id limit 1",(defender,)).fetchone()
+    return row if row and row["power"]!=round_key(db) else None
+
+
+def retaliate(db,ident,row,terms,rolls):
+    """A5: the first qualifying adjacent melee hit each round takes the authored dice automatically: no attack roll."""
+    _,channel,size=row["channel"].split(":")
+    count,sides=map(int,size.split("d"))
+    attacker=c.load(db,ident)
+    if attacker.get("life","alive")=="dead": return None
+    raw=rolls.dice("Retaliation: "+channel,count,sides,0)
+    harm=damage(db,ident,attacker,raw,channel,terms,rolls,supernatural=True)
+    db.execute("update effect set power=? where id=?",(round_key(db),row["id"]))
+    save(db,ident,attacker)
+    return {"spell":row["spell"],"damage":harm}
 
 
 def work(db,a,rolls):

@@ -1013,11 +1013,13 @@ SPELLS.update({
                              "mastered": {"burden": {"meters": 1}}})),
     "flame.fire_shield": dict(
         digest="1c990068d009ffe1babf5cb71fe0cabce68e0bc6eef674eddfeb6f1610ad109a", family="W1.ward", rules=W1,
-        covers="self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking",
-        blocked={"retaliation on the first adjacent melee hit each round (1d4 fire; refined 1d6)": "no retaliation consumer (Q-S-02)"},
+        covers="self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking; round two A5: the first adjacent melee hit each battle round takes 1d4 fire automatically (refined 1d6), the attacker's harm terms declared before the attack's RNG",
+        blocked={"reach-weapon contact (adjacency needs DM geometry) and retaliation outside battle rounds": "A5"},
         program=dict(resolve="automatic", range_m=0, requirements=BASE, targets="self",
                      effect=_eff("ward", flat=3, seconds=600, channel="fire"),
-                     stages={"mastered": {"effect": _eff("ward", flat=3, seconds=1800, channel="fire")}})),
+                     retaliation={"count": 1, "sides": 4, "channel": "fire"},
+                     stages={"refined": {"retaliation": {"count": 1, "sides": 6, "channel": "fire"}},
+                             "mastered": {"effect": _eff("ward", flat=3, seconds=1800, channel="fire")}})),
     "verdance.natural_adaptation": _buff(
         "67ebf904aa2e12bd01864610d7b5288d477dd2c13ff7ecee23b6c184d062e9e3",
         "willing touched creature: +3 to checks relying on one chosen existing sense or ordinary environmental tolerance, 1 h; refined 5 m; mastered 8 h; no new organ, magical sense or immunity",

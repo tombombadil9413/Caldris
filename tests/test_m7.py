@@ -51,7 +51,7 @@ class MigrationBase(Fixture):
         subprocess.run([sys.executable, "-B", "-c", LEGACY], input=json.dumps(x), cwd=old, text=True, check=True)
         return old/"fixture.sqlite"
 
-    def open(self, path, version=10):
+    def open(self, path, version=11):
         db = kernel.connect(path, version)
         self.addCleanup(db.close)
         return db
@@ -114,7 +114,8 @@ class Migration(MigrationBase):
         characters.migrate(self.legacy(), self.root/"up.sqlite", 7)
         plain = sqlite3.connect(self.root/"up.sqlite")
         plain.execute("DELETE FROM pending")  # The 643a632 migration result
-        for table in ("feature", "perk_use", "defeat", "rest_cycle", "scope_serial"):   # which predates M8.2/M8.3
+        for table in ("facility_claim", "facility_grant", "fixed_facility", "dispel_attempt", "effect_basis",
+                      "feature", "perk_use", "defeat", "rest_cycle", "scope_serial"):   # which predates M8.2/M8.3/M8.4
             plain.execute(f"DROP TABLE {table}")
         plain.execute("PRAGMA user_version=8")
         plain.commit()
