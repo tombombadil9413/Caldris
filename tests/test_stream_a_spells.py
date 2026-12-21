@@ -288,6 +288,44 @@ class WardsAndBurdens(ts.M3):
         self.assertEqual(out["targets"]["b"]["damage"], 3)
 
 
+    def test_thunderclap_hearing_penalty_for_one_battle_round(self):
+        """Ruling A5: each hit target takes -2 on checks relying on hearing until the caster's next turn; the
+        sense reliance is declared, only the adjudicator may declare none; outside a battle the round is gated."""
+        clap = ref("storm.thunderclap")
+        self.adept("ev", clap)
+        self.make("a")
+        self.make("b")
+        req = cm.SPELLS["storm.thunderclap"]["program"]["requirements"]
+        at = lambda who: dict(target=who, basis="Declared inside the radius", harm=ts.HARM, cover="none")
+        cast = lambda exposed, faces: self.op(dict(
+            op="cast", actor="ev", spell=clap, distance_m=10, requirements=req, vitality=False, public=True,
+            shape="radius", exposed=exposed), faces)
+        self.assertIn("gated", cast([at("a")], [19, 1, 1] + ts.TRAIL)["targets"]["a"]["penalty"])
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE channel LIKE 'penalty:%'").fetchone())
+        self.op(dict(op="rest", actor="ev", seconds=28800, safe=True))
+        self.op(dict(op="start_battle", actors=["ev", "a", "b"], tie_order=["ev", "a", "b"], public=True), [20, 10, 1])
+        out = cast([at("a"), at("b")], [19, 1, 1, 1] + ts.TRAIL)
+        self.assertEqual(out["targets"]["a"]["penalty"]["power"], 2)
+        self.assertNotIn("penalty", out["targets"]["b"])   # a miss: no penalty
+        listen = lambda who, dm=True, **kw: self.checked(who, dm, dict(dict(op="character_check", actor=who, attribute="INT",
+                                                                        skill="Investigation", modifier=0, dc=10, stakes="Listen", public=True), **kw))
+        base = listen("b")["total"]
+        self.assertEqual(listen("a", senses=["hearing"])["total"], base - 2)
+        self.assertEqual(listen("a", senses=["sight"])["total"], base)          # the adjudicator: no hearing reliance
+        with self.assertRaisesRegex(ValueError, "declare the check's sense reliance"):
+            listen("a")
+        with self.assertRaisesRegex(ValueError, "DM adjudication required"):
+            listen("a", dm=False, senses=["sight"])
+        for _ in range(3):   # a's and b's turns, then the caster's next turn clears the penalty
+            self.op(dict(op="end_turn", actor=self.db.execute("SELECT actor FROM combatant c JOIN battle b ON c.position=b.turn").fetchone()[0], public=True))
+        self.assertEqual(listen("a")["total"], base)
+
+    def checked(self, who, dm, action):
+        rev = k.state(self.db)["revision"]
+        from test_m3 import Faces
+        return k.transact(self.db, dict(id=f"check-{rev}", expected_revision=rev, actions=[action]), Faces([10]), dm=dm)["outcomes"][0]
+
+
 if __name__ == "__main__":
     unittest.main()
 

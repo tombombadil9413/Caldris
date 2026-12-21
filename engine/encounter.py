@@ -647,6 +647,8 @@ def cast_area(db,a,rolls):
         raw=max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi))
         terms=dict(t["harm"],penetration=t["harm"]["penetration"]+plan["penetration"])
         outcome[who]={"hit":True,"damage":damage(db,who,other,raw,e["channel"],terms,rolls,supernatural=True)}
+        if plan.get("penalty") and other.get("life","alive")=="alive":
+            outcome[who]["penalty"]=sense_penalty(db,ident,who,ref,plan["penalty"])
     caster["rest_until"]=None
     for who,other in people.items():
         if who!=ident: save(db,who,other)
@@ -1485,6 +1487,24 @@ def physical(db,a,rolls,consume=True):
             out["retaliation"]=retaliate(db,ident,retaliation,a["retaliation_harm"],rolls)
             return out
     save(db,target,other)
+    return out
+
+
+def sense_penalty(db,caster,target,ref,p):
+    """A5 Thunderclap: the hit target's checks relying on the sense take the penalty for one round, until the caster's
+    next turn (with a two-round backstop). Outside a battle there is no round identity: recorded as gated."""
+    if not round_key(db): return {"sense":p["sense"],"gated":"no battle round outside a managed battle"}
+    key=uuid.uuid4().hex
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,k.state(db)["seconds"]+12,"Private effect expires"))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,caster,target,ref["id"],ref["version"],f"penalty:{p['sense']}:round",p["power"],0,key))
+    return {"sense":p["sense"],"power":p["power"],"effect_id":key}
+
+
+def sense_penalties(db,ident):
+    """The strongest active hostile penalty per sense on this actor (identical penalties never stack)."""
+    out={}
+    for channel,power in db.execute("select channel,power from effect where target=? and channel like 'penalty:%'",(ident,)):
+        sense=channel.split(":")[1]; out[sense]=max(out.get(sense,0),power)
     return out
 
 

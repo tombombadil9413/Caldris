@@ -427,7 +427,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False, *, cause=None):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -469,6 +469,17 @@ def check_terms(db, action, dm=False, *, cause=None):
         # M8.3 Comfort: the strongest active relief reduces the pain-condition check penalty, never below 0.
         pain = protection(db, action["actor"], "condition:pain")
         spell_bonus -= max(0, pain - protection(db, action["actor"], "relief:pain")) if pain else 0
+    from .encounter import sense_penalties
+    penalties = sense_penalties(db, action["actor"])
+    if "senses" in action or penalties:
+        # Round two A5: under an active hostile sense penalty the check's sense reliance is declared; only the
+        # adjudicator may declare that a check relies on none of the penalized senses.
+        require("senses" in action, "declare the check's sense reliance")
+        senses = action["senses"]
+        from .spells import SENSES
+        require(isinstance(senses, list) and len(set(senses)) == len(senses) and set(senses) <= set(SENSES), "unknown sense reliance")
+        require(dm or set(penalties) <= set(senses), "DM adjudication required")
+        spell_bonus -= sum(power for sense, power in penalties.items() if sense in senses)
     dreaded = False
     if "sight" in action:
         # O1 holds: unable to see makes a sight-reliant check impossible (the DM calls a nonvisual one instead);
@@ -498,7 +509,7 @@ def check_terms(db, action, dm=False, *, cause=None):
         require(dm, "DM adjudication required")
         from .features import opening_dc
         dc = opening_dc(db, action["actor"], action["opening"], integer(dc, 1))
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 

@@ -100,6 +100,16 @@ def validate_antimagic(m):
     if "max_tier" in m: integer(m["max_tier"],0,5)
 
 
+SENSES=("hearing","sight")
+
+
+def validate_penalty(r):
+    """Round two A5: a typed hostile check penalty on each hit target, for one battle round (until the caster's next
+    turn); outside a battle the round duration stays gated."""
+    fields(r,("sense","power","duration"))
+    require(r["sense"] in SENSES and r["duration"]=="round","unknown sense penalty");integer(r["power"],1,5)
+
+
 def validate_retaliation(r):
     """Round two A5: automatic contact damage to the first qualifying adjacent melee attacker each battle round."""
     fields(r,("count","sides","channel"))
@@ -163,12 +173,14 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty"))
     require(("sense" in p)==(p["effect"]["op"]=="sense"),"a sense effect needs its authored sense")
     if "sense" in p: validate_sense(p["sense"],p["effect"])
     if "ritual" in p:
         validate_ritual(p["ritual"])
         require(not any(k in p for k in ("reaction","group","area","overcast","modifications")),"ritual scaling needs authored review")
+    if "penalty" in p:
+        validate_penalty(p["penalty"]);require("area" in p and p["effect"]["op"]=="damage","a sense penalty rides an area damage spell's hits")
     if "retaliation" in p:
         validate_retaliation(p["retaliation"])
         require(p["effect"]["op"]=="ward" and p["effect"]["seconds"]>0 and p.get("targets")=="self","a retaliation accompanies a persistent self ward")
@@ -215,7 +227,7 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty"))
         if "sense" in delta:
             require("sense" in p,"a stage adjusts only an authored sense");validate_sense(delta["sense"],delta.get("effect",p["effect"]))
         if "burden" in delta:
@@ -223,6 +235,8 @@ def validate_program(p,tier,concentration=False):
         if "restraint" in delta: validate_restraint(delta["restraint"],True)
         if "ritual" in delta:
             require("ritual" in p,"a stage adjusts only an authored ritual");validate_ritual(delta["ritual"])
+        if "penalty" in delta:
+            require("penalty" in p,"a stage adjusts only an authored penalty");validate_penalty(delta["penalty"])
         if "retaliation" in delta:
             require("retaliation" in p,"a stage adjusts only an authored retaliation");validate_retaliation(delta["retaliation"])
         if "antimagic" in delta:

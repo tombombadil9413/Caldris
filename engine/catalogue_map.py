@@ -334,11 +334,12 @@ SPELLS.update({
 A1 = ("VII.3", "VII.5", "D01", "D08", "R-M8-01")
 
 
-def _area(digest, covers, rng, dice, channel, shapes, size, stages, req=(), blocked=None, area_extra=None):
+def _area(digest, covers, rng, dice, channel, shapes, size, stages, req=(), blocked=None, area_extra=None, penalty=None):
     area = dict(shapes=list(shapes), size_m=size, **(area_extra or {}))
-    return dict(digest=digest, family="A1.area-damage", rules=A1, covers=covers, blocked=blocked or {},
-                program=dict(resolve="physical", range_m=rng, requirements=BASE + list(req), effect=_dmg(dice[0], dice[1], channel),
-                             area=area, stages=stages))
+    program = dict(resolve="physical", range_m=rng, requirements=BASE + list(req), effect=_dmg(dice[0], dice[1], channel),
+                   area=area, stages=stages)
+    if penalty: program["penalty"] = penalty
+    return dict(digest=digest, family="A1.area-damage", rules=A1, covers=covers, blocked=blocked or {}, program=program)
 
 
 def _radius(n):
@@ -1035,9 +1036,10 @@ SPELLS.update({
                               contexts=("active", "resistance"))},
         {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=3, seconds=28800, channel="adaptation")}}),
     "storm.thunderclap": _area("fe15e3dce3b65994d92c73bc18bb46749fc9c01a080432922f06c0ca85c7ec89",
-        "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI",
+        "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI; round two A5: each hit target takes -2 on checks relying on hearing for one battle round (until the caster's next turn)",
         15, (2, 6), "thunder", ["radius"], 3, {"refined": _radius(4), "mastered": {"effect": _dmg(3, 6, "thunder")}},
-        blocked={"-2 hearing checks for one round on hit targets": "no scoped hostile check penalty (Q-S-02)"}),
+        blocked={"the hearing penalty outside a managed battle (no round identity)": "A5"},
+        area_extra=None, penalty={"sense": "hearing", "power": 2, "duration": "round"}),
 })
 
 
