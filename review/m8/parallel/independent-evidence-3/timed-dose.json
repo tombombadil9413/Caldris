@@ -1,0 +1,13 @@
+{
+  "batch_refused": false,
+  "waiting": "choice",
+  "transfer_committed": true,
+  "wax_applied": true,
+  "outcomes": [
+    {
+      "treated": "boots",
+      "expires": 87000
+    },
+    {}
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "case": "same_place_control",
+    "container_place": "fixture.place",
+    "dispeller_presence": {
+      "kind": "place",
+      "place": "fixture.place",
+      "version": 1
+    },
+    "effect_target": "sealer",
+    "effect_target_presence": {
+      "kind": "place",
+      "place": "fixture.place",
+      "version": 1
+    },
+    "mp_spent": 3,
+    "seal_bonus_after": 0,
+    "accepted": true,
+    "draws": 2,
+    "revision_change": 1,
+    "outcome": {
+      "applied": true,
+      "payment": {
+        "mp": 3,
+        "hp": 0
+      },
+      "opposition": {
+        "challenger": 25,
+        "opposing": 6,
+        "succeeded": true
+      },
+      "effect_id": "c8e0a93bb3954007a889e678322ecb0d",
+      "rolls": [
+        {
+          "faces": [
+            20
+          ],
+          "total": 25,
+          "modifier": 5,
+          "reason": "Dispel (challenger)"
+        },
+        {
+          "faces": [
+            1
+          ],
+          "total": 6,
+          "modifier": 5,
+          "reason": "Dispel (opposing magic)"
+        }
+      ]
+    }
+  },
+  {
+    "case": "remote_container",
+    "container_place": "fixture.place",
+    "dispeller_presence": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "effect_target": "sealer",
+    "effect_target_presence": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "mp_spent": 0,
+    "seal_bonus_after": 3,
+    "accepted": false,
+    "error": "the effect is not where the dispeller is",
+    "draws": 0,
+    "revision_change": 0
+  }
+]

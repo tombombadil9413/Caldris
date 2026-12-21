@@ -1,0 +1,14 @@
+{
+  "corrected_kit_sha256": "3ac7c08dc73c876e9b6b7b41fa1947d5c7b65d8e153e49032f013aecb259ad7d",
+  "previous": {
+    "Caldris-M8-Integration-Phase1-Kit.zip": "c59018a6bba5229beff25d8dc00bac7bfd8a56d1a66b5e979cbb2f297ec4e5c4",
+    "Caldris-M8-Integration-Phase1-Kit-Corrected.zip": "1af01c76bfee59b3c3a548509e3fae42062b0335275ac38dde8bc2c641c3d8f8"
+  },
+  "packaged_files_verified": {
+    "runtime/": 524,
+    "prior-reader-271e3b7/": 45,
+    "prior-reader-7e24772/": 45
+  },
+  "original_catalogues_unchanged": true,
+  "historical_kit_inputs_match_repository": true
+}
