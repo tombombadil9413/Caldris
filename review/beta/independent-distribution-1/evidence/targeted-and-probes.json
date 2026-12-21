@@ -1,0 +1,80 @@
+{
+  "3.12.14": {
+    "host": {
+      "download_only_files": 2,
+      "local_folder_only": true,
+      "report_replayed": true,
+      "restored_replay": true,
+      "save_unchanged": true,
+      "write_verified": true
+    },
+    "native_cli": {
+      "case_insensitive": true,
+      "description_trailing_spaces_preserved": false,
+      "fallback_filed": true,
+      "incomplete_report_markdown_missing": true,
+      "incomplete_report_retry_claimed_saved": true,
+      "native_bare": true,
+      "pending_decision_retained": true,
+      "replay_after_trusted_restore": true,
+      "save_unchanged": true,
+      "storage": "local persistent folder"
+    },
+    "payloads_verified": 579,
+    "runtime_fingerprint": "20311f187be77bd82c7f8b28eafb138d9b165f8bddd9b94a8da4a7766a585585",
+    "staging_restore": {
+      "actors": 0,
+      "armed_timers": 0,
+      "mode": "staging",
+      "python": "3.12.14",
+      "restored_logical_database_identical_except_epoch": true,
+      "session_epoch_rotated": true,
+      "sqlite_integrity": "ok",
+      "synthetic_only": true,
+      "trusted_restore_verified": true
+    },
+    "targeted_suite": [
+      "Ran 43 tests in 48.010s",
+      "OK"
+    ]
+  },
+  "3.13.5": {
+    "host": {
+      "download_only_files": 2,
+      "local_folder_only": true,
+      "report_replayed": true,
+      "restored_replay": true,
+      "save_unchanged": true,
+      "write_verified": true
+    },
+    "native_cli": {
+      "case_insensitive": true,
+      "description_trailing_spaces_preserved": false,
+      "fallback_filed": true,
+      "incomplete_report_markdown_missing": true,
+      "incomplete_report_retry_claimed_saved": true,
+      "native_bare": true,
+      "pending_decision_retained": true,
+      "replay_after_trusted_restore": true,
+      "save_unchanged": true,
+      "storage": "local persistent folder"
+    },
+    "payloads_verified": 579,
+    "runtime_fingerprint": "20311f187be77bd82c7f8b28eafb138d9b165f8bddd9b94a8da4a7766a585585",
+    "staging_restore": {
+      "actors": 0,
+      "armed_timers": 0,
+      "mode": "staging",
+      "python": "3.13.5",
+      "restored_logical_database_identical_except_epoch": true,
+      "session_epoch_rotated": true,
+      "sqlite_integrity": "ok",
+      "synthetic_only": true,
+      "trusted_restore_verified": true
+    },
+    "targeted_suite": [
+      "Ran 43 tests in 48.773s",
+      "OK"
+    ]
+  }
+}
