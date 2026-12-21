@@ -1,0 +1,49 @@
+{
+  "remote_counterspell": {
+    "accepted": false,
+    "error": "different locations",
+    "draws": 0,
+    "revision_change": 0,
+    "places": [
+      {
+        "kind": "place",
+        "place": "fixture.place",
+        "version": 1
+      },
+      {
+        "kind": "place",
+        "place": "fixture.place-b",
+        "version": 1
+      }
+    ],
+    "mp_spent": [
+      0,
+      0
+    ]
+  },
+  "remote_dispel": {
+    "accepted": false,
+    "error": "different locations",
+    "draws": 0,
+    "revision_change": 0,
+    "places": [
+      {
+        "kind": "place",
+        "place": "fixture.place",
+        "version": 1
+      },
+      {
+        "kind": "place",
+        "place": "fixture.place-b",
+        "version": 1
+      }
+    ],
+    "mp_spent": 0,
+    "effect_removed": false
+  },
+  "unpaid_capture": {
+    "checkpoint_rejected": true,
+    "error": "capture has no paid manufacturing receipt",
+    "standalone_audit": "capture has no paid manufacturing receipt"
+  }
+}
