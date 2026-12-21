@@ -342,3 +342,26 @@ reloads. No rule or number changed.
 
 The kit verifier runs the shared timing probe unchanged and requires each corrected outcome. Results:
 `integration-evidence-6/KIT-DELIVERY.md`.
+
+## 12. Personal-beta live-play blockers (independent gate `fc3aa00`)
+
+All three blockers were reproduced with Codex's `independent-evidence-personal-beta/beta_boundaries.py` (copied
+unchanged, with the gate report and its evidence). Scope is limited to these three defects. Sections 7–11 are
+unchanged, and so are the other backlog items.
+
+| Finding | Cause | Correction |
+| --- | --- | --- |
+| QA-P2-12, portable workshop | The foreground stop check from section 11 re-ran only the station check. For a portable station, that checks the gear lot, not the place's local access. | The check now also applies the common local-access gate, used when the action starts, while the worker is at a place. Portable foreground work stops at the closure second with `stop: condition`. Queued work is unchanged. |
+| QA-P2-15, exact-stop harvest | The section-11 deferral stored `done == seconds` at a stop on the final second. The remains validator required `done < seconds`, so the whole action rolled back. Introduced in section 11. | `done == seconds` is now a valid stored state: completed, awaiting settlement. Native writes and portable validation accept it, and `done > seconds` is still rejected. After settlement, the next request rolls once, adds no time, and records one attempt. |
+| BB-03, interrupted combat round | The round transition branched on the public-decision flag. A private stop or an event-budget continuation fell through and opened round 2 early. | Any `stop` from the transition now uses the existing unfinished-round path. The round keeps its exact remaining seconds, and the next round opens only after every due event, public or private, has been processed. |
+
+**Tests.** `tests/test_qa_p2_live.py` adds 6 tests. All six fail on the previous engine and pass now. They cover:
+
+- portable foreground closure, with restore, exact retry and refused resumption;
+- queued portable work as a control;
+- harvest at a private stop and at a public decision on the final second: committed with zero draws, restore and exact retry, refused before settlement, one roll after, no further time, and no second harvest;
+- validation rejecting work beyond the harvest's duration;
+- a private stop at second 2 of a battle round: held with 4 s remaining through restore and exact retry, movement refused, then the decision at second 4 holds 2 s, then round 2 opens at second 6.
+
+The kit verifier runs Codex's personal-beta probe unchanged and requires each corrected outcome. Results:
+`integration-evidence-7/KIT-DELIVERY.md`.

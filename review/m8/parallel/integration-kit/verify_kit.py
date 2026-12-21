@@ -240,11 +240,36 @@ results["qa_p2_beta"] = {"worked_before_closure": shared["workshop_foreground"][
                          "private_boundary": shared["study_private_boundary"]["boundary"]["required"],
                          "rest_sp": [rest["reported"], rest["stored"]]}
 
+# 6f. Personal-beta live-play blockers: Codex's personal-beta boundary probe, unchanged, must show each correction.
+beta = subprocess.run([sys.executable, "-B", str(RUNTIME / "review/m8/parallel/independent-evidence-personal-beta/beta_boundaries.py")],
+                      cwd=RUNTIME, env=dict(os.environ, PYTHONPATH=f"{RUNTIME / 'review/m8/parallel'}:{RUNTIME}:{RUNTIME / 'tests'}"),
+                      capture_output=True, text=True)
+require(beta.returncode == 0, "personal-beta boundary probe failed: " + (beta.stdout + beta.stderr)[-800:])
+gate = {row["check"]: row["output"] for row in map(json.loads, beta.stdout.splitlines())}
+fore = gate["portable_foreground_close"]
+require(fore["worked"] == 30 and fore["receipt"].get("stop") == "condition" and not fore["next_work"]["accepted"],
+        "QA-P2-12: portable foreground work must stop at the closure")
+require(gate["portable_background_close"]["worked"] == 30, "QA-P2-12: portable queued work")
+for name in ("harvest_private_exact", "harvest_public_exact", "harvest_private_before"):
+    got = gate[name]
+    require(got["first"]["accepted"] and got["first"]["draws"] == 0 and got["exact_retry"]
+            and got["resumed"]["accepted"] and got["resumed"]["draws"] == 1 and got["final_attempts"] == 1
+            and got["final_clock"] == 1800, "QA-P2-15: " + name + " must commit, settle and roll once")
+require(gate["harvest_private_after"]["first"]["draws"] == 1, "QA-P2-15: uninterrupted harvest")
+for name in ("battle_private", "battle_public"):
+    got = gate[name]
+    require(got["restored_battle"] == {"boundary_pending": 1, "remaining": 4, "round": 1, "turn": 1}
+            and got["next"]["required"] == "finish_round" and not got["pc_move"]["accepted"],
+            "BB-03: " + name + " must hold the interrupted round")
+results["qa_p2_live"] = {"portable_worked": fore["worked"],
+                         "harvest_exact_clock": gate["harvest_private_exact"]["clock"],
+                         "battle_private_round": gate["battle_private"]["restored_battle"]}
+
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
 env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
 done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces",
                        "test_qa_p2_consolidated", "test_qa_p2_final",
-                       "test_qa_p2_beta"],
+                       "test_qa_p2_beta", "test_qa_p2_live"],
                       cwd=RUNTIME / "tests", env=env, capture_output=True, text=True)
 tail = (done.stderr or done.stdout).strip().splitlines()
 require(done.returncode == 0, "scripted scenarios failed: " + "\n".join(tail[-15:]))
