@@ -1415,6 +1415,7 @@ def physical(db,a,rolls,consume=True):
             if item_reaction:
                 guard = spend_item_reaction(db, target, other, item_reaction)
                 dc += guard["defense"]
+                dis = dis or bool(guard.get("disadvantage"))   # Mirror Guard: disadvantage on the weapon path too
             elif defense=="spell":
                 require(category!="unaware","an unaware defender cannot react")
                 triggers={"physical_attack","damage"}|({"material_projectile"} if ranged else set())\
