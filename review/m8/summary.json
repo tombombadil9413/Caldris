@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "ed5c622e2639b7d1bd0204af5292845bc7116d24",
+ "parent_commit": "7f263631cd8b36532138958151e58006dd9639e7",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -81,7 +81,7 @@
   "tests/test_m8d_candidates.py": "9634aaf7d72aa9a49ed3bdd65646c546ff70b21c1c000f3ddf8fe0f7df6872c3",
   "tests/test_m8d_replay.py": "0b0f537fe851e2652e952cdb7914788b17771556e1048e2a07df0333beb8b366",
   "tests/test_pg_review.py": "db1798b3d2ff8332f70f034d2441cf5355e9a646cb9fb0bd71382b870f14757c",
-  "tests/test_qa_p2_consolidated.py": "343a41fd274dcf8596563ce4e265a6e5987bfd42e52998afd34ba289c97f0a52",
+  "tests/test_qa_p2_consolidated.py": "db64325751c627087fc171edc6f49edee920cdb903f69c44807cd9b7bd11d40e",
   "tests/test_stream_a_antimagic.py": "dfeb84c782d0e2e7674c47256371cae41f07fc905bf1790ebd87c682f4f010e6",
   "tests/test_stream_a_interfaces.py": "c903fbaea5672aa72274d4803b43c906627e4ed8d03cb4d06d0124568696d832",
   "tests/test_stream_a_perks.py": "fcb62bffae60bff8abb4f5a3b18d4c1d03e0836418c3b26d024d6d65fd69c529",
