@@ -71,6 +71,8 @@ print(json.dumps(receipts))
 def tree(root, dest, zipf, prefix):
     names = subprocess.check_output(["git", "-C", root, "ls-files", "-z"]).decode().split("\0")
     for name in filter(None, names):
+        if name.startswith("spec/"):   # planning directives are not runtime and may mention campaign background
+            continue
         zipf.write(Path(root) / name, f"{prefix}/{name}")
 
 
