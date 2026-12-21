@@ -133,6 +133,27 @@ def source(db, reference):
     return row
 
 
+def executable(db, reference):
+    """AW-01: launch readiness for an authored starting ancestry. The pinned source must be the reviewed one (key,
+    version, digest and identity, as at creation) and at least one complete selection must be executable: the
+    package itself has no unresolved trait, or, for mixed heritage, two or more reviewed heritages are present of
+    which one can supply the mechanical package. Nothing is selected or written."""
+    source(db, reference)
+    if reference["id"] != MIXED:
+        blocked = blockers(reference["id"])
+        require(not blocked, "starting ancestry not yet executable: " + ", ".join(sorted(blocked)))
+        return
+    present = []
+    for key in HERITAGES:
+        try:
+            source(db, ref(key))
+        except ValueError:
+            continue
+        present.append(key)
+    require(len(present) >= 2 and any(not blockers(key) for key in present),
+            "starting ancestry not yet executable: no complete mixed-heritage selection")
+
+
 def select(db, reference, choices, *, origin_ancestries):
     """Validate a complete selection without spending or writing. Refuses ineligible, incomplete, duplicate,
     unselected or invalid packages and lineage choices (R-M8-11 for mixed heritage)."""

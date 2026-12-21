@@ -1,0 +1,1 @@
+{"failed": {"accepted": false, "draws": 0, "error": "integer outside allowed range", "state_unchanged": true}, "start": 0, "rollback_clock": 0, "recovery_elapsed": 0, "harvest_elapsed": 1800, "draws": 1, "valid_save": true}

@@ -80,6 +80,12 @@ def readiness(db,launch):
                 require((r["id"],r["version"]) in catalogue,"unpinned starting choice")
                 content=kernel.lookup(db,r["id"],r["version"])["data"]
                 from .catalogue_map import spell_program
+                from . import ancestry
+                if key=="ancestries" and ("m6_source" in content or r["id"] in ancestry.PINS):
+                    # AW-01: an authored ancestry (or any record using a reviewed ancestry key) is a starting choice
+                    # only when the M8 ancestry runtime accepts its pinned source and an executable selection.
+                    ancestry.executable(db,r)
+                    continue
                 require("m6_source" not in content and (key!="spells" or spell_program(r,content)),"unmapped starting choice")
     world.reviewed(launch,"launch")
     return dict(ready=True,campaign_active=False,edition=revision)

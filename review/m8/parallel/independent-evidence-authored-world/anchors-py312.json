@@ -1,0 +1,90 @@
+[
+  {
+    "kind": "seal",
+    "initial_negative_place": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "refused": {
+      "accepted": false,
+      "error": "the effect is not where the dispeller is",
+      "draws": 0,
+      "revision_change": 0
+    },
+    "accepted_place": {
+      "kind": "place",
+      "place": "fixture.place",
+      "version": 1
+    },
+    "paid_mp": 3,
+    "exact_retry": true,
+    "no_unauthorized_replay": true
+  },
+  {
+    "kind": "creature",
+    "initial_negative_place": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "refused": {
+      "accepted": false,
+      "error": "different locations",
+      "draws": 0,
+      "revision_change": 0
+    },
+    "accepted_place": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "paid_mp": 3,
+    "exact_retry": true,
+    "no_unauthorized_replay": true
+  },
+  {
+    "kind": "recovery",
+    "initial_negative_place": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "refused": {
+      "accepted": false,
+      "error": "different locations",
+      "draws": 0,
+      "revision_change": 0
+    },
+    "accepted_place": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "paid_mp": 3,
+    "exact_retry": true,
+    "no_unauthorized_replay": true
+  },
+  {
+    "kind": "zone",
+    "initial_negative_place": {
+      "kind": "place",
+      "place": "fixture.place-b",
+      "version": 1
+    },
+    "refused": {
+      "accepted": false,
+      "error": "the effect is not where the dispeller is",
+      "draws": 0,
+      "revision_change": 0
+    },
+    "accepted_place": {
+      "kind": "place",
+      "place": "fixture.place",
+      "version": 1
+    },
+    "paid_mp": 3,
+    "exact_retry": true,
+    "no_unauthorized_replay": true
+  }
+]
