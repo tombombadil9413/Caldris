@@ -39,4 +39,4 @@ Run the reproduction from the QA worktree:
 
 ## Outstanding gate work
 
-I stopped the independent full Python 3.12 and 3.13 suites and any unfinished corrected kit scenario runs for the new high finding. Full suite results, scale work and broader unfinished seam verification still need a new corrected pin. The candidate, previous artifacts and production remain untouched.
+Both independent kit verifiers completed successfully before shutdown on Python 3.12.14 and 3.13.5, each passing 103 bundled scripted tests and the native kit checks. I stopped the independent full suites for the new high finding, which the kit does not exercise. [Python 3.12 receipt](independent-evidence-3/kit-py312.json) · [Python 3.13 receipt](independent-evidence-3/kit-py313.json) Full suite results, scale work and broader unfinished seam verification still need a new corrected pin. The candidate, previous artifacts and production remain untouched.
