@@ -202,3 +202,33 @@ replay gets no receipt; a disagreeing and a missing seal anchor fail closed. Cre
 controls from section 7 are retained. The kit verifier also runs the seal probe.
 
 Results: see `review/m8/parallel/integration-evidence-3/KIT-DELIVERY.md`. The section 7 kit and the original kit are preserved.
+
+## 9. Consolidated corrective pass: QA-P2-03 to QA-P2-08 (independent report `5335086`)
+
+All six findings were reproduced with Codex's probe (`review/m8/parallel/independent_phase2_completion.py`, copied
+unchanged) and are accepted. The sections 7 and 8 corrections (QA-P2-01 anchors, QA-P2-02 capture audit) are unchanged.
+
+| ID | Cause | Correction | Related consumers audited |
+| --- | --- | --- | --- |
+| 03 | The kernel checked a waiting decision only before the batch, and the terminal-action list was a static set of ops that missed timed `use_item`. | Between actions, a waiting decision or any change of the world clock refuses the whole batch, which rolls back. The check is on elapsed time, not op names, so timed item use and any future timed op are terminal. | Every caller of `kernel.advance` and `timed_activity`: all are now covered by the clock check. A single timed use still stops at the decision, keeps it visible, and retries exactly. Instantaneous and ordinary batches are unchanged. |
+| 04 | `zone_exposure` compared the stored document `place`, which stays at a traveler's origin. | Zone exposure uses `atlas.fixed_place` (effective presence). A traveler is never at a zone, and the refusal comes before any draw. A zone cast also needs the caster at a fixed place. | All raw `place` comparisons: area cast, thrown area dose, item transfer, condition assistance, linked benefits. The area cast and item transfer were already refused upstream by the kernel's actor-presence check (`different locations` / `no shared travel encounter`), as the new tests show. Zone exposure has no acting creature, so it was open. All five now use `atlas.colocated` as well, as defence in depth. Condition assistance and linked benefits were not separately exercised with a traveler. Shared-travel encounters keep their meaning through `together`. Commerce already excluded travelers. |
+| 05 | `spend_resource` bounded MP by current MP only. | Voluntary MP spend ≤ spendable MP (current less the ritual reservation). | Every voluntary MP debit (binding activation, Mana Transfer, production bills, capture escrow, spell payment) already used spendable MP. Involuntary loss is still the separately ruled interruption path. Two ritual tests used `spend_resource` to simulate that loss. They now assert the refusal and then simulate the loss on the document. |
+| 06 | The bound path read a key no perk authors (`reservoir_transfer_speed`). | It reads `reservoir_transfer_pct`, like the ordinary path: whole MP only, time rounded up, transfer conserved. | Every perk-effect key the engine reads was checked against the authored mapped perks. No other key is unauthored. |
+| 07 | The inventory view returned the raw lot, including `capture.maker` and `capture.project`. | The player projection of a captured dose is `{"mp": n}`. The save keeps the full record, and the checkpoint audit still reconciles it. | Other lot fields (`experiment`, `energy`, `bound_mp`, `enchants`) carry no actor or project identities. |
+| 08 | The generator credited only `CONSUMABLE_PROGRAMS` and `ALCHEMY`. | Capture formulas count when `CAPTURE_ESCROW_V1` is set. Area, captured, endurance and repair-catalyst consumables are read from the engine's own dispatch tables. Each row records `executable`, `acquisition` (the mapped formulas that make it) and `restrictions` (DM area authority, self-use, paid capture, repair-only) separately. | All nine rows left `staged`: six are `tested`, and three (`freeze_burst`, `starfire_ampoule`, `alchemy.mana_elixir`) are `mapped` because no entry-specific test names them. 28 already-mapped consumables gained only the `executable` and `acquisition` fields. No other row changed status. |
+
+**Tests.** `tests/test_qa_p2_consolidated.py` (14 tests, one with three subtests) covers:
+
+- the decision at 599, 600 and 601 s;
+- a single timed use and its exact retry, with the follow-up held;
+- an ordinary batch control;
+- a traveler kept out of a zone, including a mixed declaration (0 draws, no hit row), an area cast refused before payment, and the same-place once-per-round control;
+- a hand transfer to a traveler;
+- reserved and free spends, with the ritual still completing;
+- Keeper at 40 s against a 60 s control, and an interrupted Keeper charge earning one whole MP;
+- the dose projection and save record, with the checkpoint still validating;
+- the ledger rows and their dispatch classification.
+
+The kit verifier runs the Codex probe unchanged and requires every corrected outcome.
+
+**Not done.** The three `mapped` rows need entry-specific tests before they can be credited as `tested`. Involuntary MP loss during a ritual still needs its own ruling. Results: `integration-evidence-4/KIT-DELIVERY.md`.

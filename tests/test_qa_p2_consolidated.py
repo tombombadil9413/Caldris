@@ -8,7 +8,7 @@ from pathlib import Path
 import test_m8_round2_b as r2
 import test_stream_a_rituals as ritual_tests
 import test_stream_a_zones as zt
-from test_integration import CapturedDoseCheckpoint
+import test_integration as ti
 from test_m61 import ready
 from engine import atlas, catalogue_map as cm, characters as c, equipment as eq, kernel as k, professions, views, world
 
@@ -134,7 +134,7 @@ class ZoneTransit(zt.Zones):
         self.assertEqual((mixed["accepted"], mixed["draws"]), (False, 0))
         self.assertIsNone(self.db.execute("SELECT 1 FROM zone_hit WHERE target='b'").fetchone())
 
-    def test_a_traveler_is_not_present_for_an_area_cast_or_a_hand_transfer(self):
+    def test_a_traveler_is_not_present_for_an_area_cast(self):
         self.depart()
         self.op(dict(op="start_battle", actors=["ev", "a"], public=True), [20, 5])
         mp = c.load(self.db, "ev")["resources"]["mp"]
@@ -228,7 +228,7 @@ class KeeperBoundCharge(r2.Round2):
 
 
 @only_new
-class CaptureDisclosure(CapturedDoseCheckpoint):
+class CaptureDisclosure(ti.CapturedDoseCheckpoint):
     """QA-P2-07: inventory projects the dose's mana; maker and project stay in the save for reconciliation."""
 
     def test_a_received_dose_shows_its_mana_but_not_its_maker_or_project(self):
