@@ -58,7 +58,8 @@
   },
   "tests": [
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
-   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
+   "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
  {
@@ -86,12 +87,15 @@
   },
   "blocked": {},
   "tests": [
+   "test_integration.py::Dwarf.test_a_dwarf_and_a_chosen_mixed_dwarf_get_the_exact_opposition_bonus",
    "test_m8_ancestry_runtime.py::Runtime.test_native_creation_persists_an_executable_package_and_projects_it",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
    "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
-   "test_m8_ancestry_runtime.py::Runtime.test_m81_layout_exports_ancestry_and_restores_with_retry"
+   "test_m8_ancestry_runtime.py::Runtime.test_m81_layout_exports_ancestry_and_restores_with_retry",
+   "test_m8_stream_b.py::StreamBAncestry.test_restore_uses_original_allowlist_and_opposition_requires_selected_scope",
+   "test_m8_stream_b.py::StreamBAncestry.test_selectable_ancestries_keep_exact_native_check_scopes"
   ]
  },
  {
@@ -126,7 +130,8 @@
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
-   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation"
+   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
+   "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
  {
@@ -244,7 +249,8 @@
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
-   "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope"
+   "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
+   "test_m8_stream_b.py::StreamBAncestry.test_restore_uses_original_allowlist_and_opposition_requires_selected_scope"
   ]
  },
  {
@@ -271,11 +277,14 @@
   },
   "blocked": {},
   "tests": [
+   "test_integration.py::Dwarf.test_a_dwarf_and_a_chosen_mixed_dwarf_get_the_exact_opposition_bonus",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
-   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation"
+   "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
+   "test_m8_stream_b.py::StreamBAncestry.test_restore_uses_original_allowlist_and_opposition_requires_selected_scope",
+   "test_m8_stream_b.py::StreamBAncestry.test_selectable_ancestries_keep_exact_native_check_scopes"
   ]
  },
  {
@@ -304,7 +313,8 @@
   },
   "tests": [
    "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
-   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator"
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
  {
@@ -644,7 +654,8 @@
   "blocked": {},
   "tests": [
    "test_m4.py::M4.test_authored_range_ammunition_and_armor_on_normal_attack",
-   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule"
+   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule",
+   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
  },
  {
@@ -1418,9 +1429,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "35e715388b4ddebf997f92b1d31e13361b33c8c9c1fe6f70d6b6e1fff6a21444",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_stream_b.py::StreamB.test_wax_follows_lot_across_restore_replay_and_transfer",
+   "test_m8_stream_b.py::StreamB.test_wax_refuses_invalid_target_interruption_and_expired_cover",
+   "test_m8_stream_b.py::StreamB.test_timed_treatment_preserves_assigned_work_and_pause_credit"
+  ],
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2952,7 +2972,6 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m83_features.py::Modifiers.test_animal_vigor_needs_a_living_animal",
    "test_m83_features.py::Modifiers.test_comfort_reduces_pain_on_checks_only",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
@@ -3216,6 +3235,7 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Holds.test_glare_expires_with_the_targets_turn_and_roots_take_three"
   ]
@@ -3291,6 +3311,7 @@
    "natural attack: Bite": "AUTH-CONFLICT"
   },
   "tests": [
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
    "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
@@ -3787,6 +3808,7 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
   ]
@@ -5901,6 +5923,8 @@
   ],
   "blocked": {},
   "tests": [
+   "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
+   "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_resistance_checks_pair_each_attribute_with_its_approved_skill",
    "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
@@ -5945,7 +5969,7 @@
    "When ally is adjacent to target, +1 attack (one bonus only).": "C-PACK"
   },
   "tests": [
-   "test_m83_features.py::Modifiers.test_animal_vigor_needs_a_living_animal",
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_a_changed_or_unmapped_row_fails_closed",
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
@@ -6231,11 +6255,20 @@
   "dependencies": [
    "radiance.clear_mind@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py REACTION_CANDIDATES (ITEM_REACTION_V2)",
+  "family_handler": "M8D.binding.clear-thought",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
+   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
+   "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
+  ]
  },
  {
   "family": "enchantment",
@@ -6361,6 +6394,7 @@
    "acquisition (binding technique)": "B-ACQUIRE"
   },
   "tests": [
+   "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
    "test_m81_item_consumers.py::Consumers.test_deflection_recharges_spends_on_miss_and_replays_exactly"
   ]
  },
@@ -6653,11 +6687,18 @@
   "dependencies": [
    "flame.tempered_steel@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.tool-heat-wear",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_stream_b.py::StreamB.test_forged_memory_exact_vessel_wear_capacity_and_source"
+  ]
  },
  {
   "family": "enchantment",
@@ -6918,14 +6959,18 @@
   "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
   "family_handler": "M8D.binding.edged-weapon-damage",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
+  "acquisition": "synthetic fixed facility",
+  "evidence": "synthetic facility",
+  "blocked": {},
+  "pending": {
+   "production pairing (only the synthetic bench and dagger are reviewed)": "B-ACQUIRE"
   },
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_vessel_review_exempts_only_matching_form_and_keeps_drafts_gated",
-   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill"
+   "test_integration.py::Facilities.test_native_keen_edge_acquisition_needs_the_authorized_fixed_facility_and_nothing_else",
+   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
+   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
+   "test_m8_round2_b.py::Round2.test_binding_acquisition_fixed_capacity_and_expired_grant"
   ]
  },
  {
@@ -7055,11 +7100,21 @@
   "dependencies": [
    "umbra.afterimage@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py REACTION_CANDIDATES (ITEM_REACTION_V2)",
+  "family_handler": "M8D.binding.mirror-sight",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
+   "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
+   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
+   "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
+  ]
  },
  {
   "family": "enchantment",
@@ -7334,11 +7389,16 @@
   "dependencies": [
    "arcane.mana_transfer@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "mapped",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.bound-storage-i",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": []
  },
  {
   "family": "enchantment",
@@ -7353,11 +7413,18 @@
   "dependencies": [
    "arcane.mana_transfer@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "family_handler": "M8D.binding.bound-storage-ii",
+  "executable": true,
+  "acquisition": "none",
+  "evidence": "synthetic prebound",
+  "blocked": {
+   "acquisition (binding technique)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_round2_b.py::Round2.test_quarantine_does_not_refill_on_repeated_draws"
+  ]
  },
  {
   "family": "enchantment",
@@ -10115,7 +10182,12 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
+   "test_m8_stream_b.py::StreamB.test_wax_follows_lot_across_restore_replay_and_transfer",
+   "test_m8_stream_b.py::StreamB.test_wax_refuses_invalid_target_interruption_and_expired_cover",
+   "test_m8_stream_b.py::StreamB.test_timed_treatment_preserves_assigned_work_and_pause_credit",
+   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
  },
  {
@@ -11317,7 +11389,9 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_stream_b.py::StreamB.test_forged_memory_exact_vessel_wear_capacity_and_source",
+   "test_m8_stream_b.py::StreamB.test_repair_resin_atomic_and_single_check"
   ]
  },
  {
@@ -12292,8 +12366,11 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
+   "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
    "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs",
+   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
  },
  {
@@ -12374,7 +12451,8 @@
    "focus:magical_detection": "B-DETECT"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
+   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
  },
  {
@@ -12401,7 +12479,8 @@
    "focus:magical_detection": "B-DETECT"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
+   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
  },
  {
@@ -14594,8 +14673,12 @@
    "material vessel and durability adjustments (draft)": "B-COMPOSITE"
   },
   "tests": [
+   "test_integration.py::Facilities.test_place_closure_departure_and_revocation_settle_earned_work_without_rent",
+   "test_integration.py::Facilities.test_native_keen_edge_acquisition_needs_the_authorized_fixed_facility_and_nothing_else",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_round2_b.py::Round2.test_binding_acquisition_fixed_capacity_and_expired_grant",
+   "test_m8_round2_b.py::Round2.test_revocation_settles_and_releases_without_new_debits"
   ]
  },
  {
@@ -16153,7 +16236,10 @@
   "blocked": {
    "after 1 hour preparing a cover identity": "C-STATE"
   },
-  "tests": []
+  "tests": [],
+  "locked_by": [
+   "perk.cha.master_manipulator@1"
+  ]
  },
  {
   "family": "perk",
@@ -16435,17 +16521,16 @@
   "dependencies": [
    "perk.int.spell_architect@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "modification surcharge 1 less": "P-MAGIC"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.spell_architect@1"
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+   "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
   ]
  },
  {
@@ -16557,15 +16642,19 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ab74bb63c35f0a250dd98e34532a2200fe42fe3b3149e2e986f5dafbb5655980",
   "dependencies": [],
-  "status": "blocked",
+  "status": "partial",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {},
   "blocked": {
-   "+2 theory-stage research checks": "C-RESEARCH"
+   "+2 theory-stage checks of original mundane research": "C-RESEARCH"
   },
-  "tests": []
+  "tests": [
+   "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+   "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment",
+   "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable"
+  ]
  },
  {
   "family": "perk",
@@ -16691,7 +16780,10 @@
    "+3 or 25% less work once per project": "P-CRAFT"
   },
   "blocked": {},
-  "tests": []
+  "tests": [],
+  "locked_by": [
+   "perk.int.master_artisan@1"
+  ]
  },
  {
   "family": "perk",
@@ -16706,17 +16798,18 @@
   "dependencies": [
    "perk.int.experimental_mind@1"
   ],
-  "status": "blocked",
+  "status": "partial",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {},
   "blocked": {
-   "x1.5 original research": "C-RESEARCH"
+   "x1.5 original mundane research": "C-RESEARCH"
   },
-  "tests": [],
-  "locked_by": [
-   "perk.int.experimental_mind@1"
+  "tests": [
+   "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+   "test_stream_a_perks.py::MagicPerks.test_master_researcher_credits_research_time",
+   "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable"
   ]
  },
  {
@@ -16754,15 +16847,18 @@
   "dependencies": [
    "perk.int.polymath@1"
   ],
-  "status": "pending",
+  "status": "partial",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {
-   "halve extra work after failed learning": "P-MAGIC"
+   "halve extra work after a failed known-recipe learning check": "P-CRAFT"
   },
   "blocked": {},
-  "tests": [],
+  "tests": [
+   "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+   "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
+  ],
   "locked_by": [
    "perk.int.polymath@1"
   ]
@@ -16814,10 +16910,7 @@
   "blocked": {
    "research stage retry at 10% work": "C-RESEARCH"
   },
-  "tests": [],
-  "locked_by": [
-   "perk.int.master_researcher@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -16832,17 +16925,16 @@
   "dependencies": [
    "perk.int.experimental_mind@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "creative modification DC 2 less": "P-MAGIC"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.experimental_mind@1"
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+   "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
   ]
  },
  {
@@ -16882,17 +16974,19 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "f8f11cb77e30efadaea4576465fe7a32194d1a2600a2e4f79ded78ad2f329640",
   "dependencies": [],
-  "status": "pending",
+  "status": "partial",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {
-   "x1.25 spell learning and theoretical skill study": "P-PROGRESS"
+   "x1.25 independent or incomplete theoretical skill study": "P-PROGRESS"
   },
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
-   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
+   "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable",
+   "test_stream_a_perks.py::MagicPerks.test_a10_well_read_speeds_independent_and_incomplete_spell_study_only"
   ]
  },
  {
@@ -16961,19 +17055,17 @@
    "perk.int.experimental_mind@1",
    "perk.spi.mana_well@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "+2 learning checks for hybrid spells": "P-MAGIC"
-  },
-  "blocked": {
-   "+2 hybrid research experimentation": "C-RESEARCH"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.int.experimental_mind@1"
+  "pending": {},
+  "blocked": {},
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+   "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment",
+   "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
   ]
  },
  {
@@ -16997,10 +17089,7 @@
   "blocked": {
    "x1.25 known ritual work": "C-RITUAL"
   },
-  "tests": [],
-  "locked_by": [
-   "perk.int_spi.archmage@1"
-  ]
+  "tests": []
  },
  {
   "family": "perk",
@@ -17387,15 +17476,16 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "54cd2e41fef9ae3c82800f7b82ac4f9c373170c0b3f348d9afa927f815e5d75b",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
-  "pending": {
-   "x1.5 personal mana transfer into a reservoir": "P-PROGRESS"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_stream_a_perks.py::MagicPerks.test_reservoir_keeper_transfer_rate_conserves_mana"
+  ]
  },
  {
   "family": "perk",
@@ -22203,11 +22293,18 @@
   "dependencies": [
    "enchant.keen_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "partial",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "B12.facility",
+  "executable": true,
+  "acquisition": "synthetic fixed facility",
+  "evidence": "synthetic facility",
+  "pending": {
+   "production pairing (only the synthetic bench and dagger are reviewed)": "B-ACQUIRE"
+  },
+  "tests": [
+   "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill"
+  ]
  },
  {
   "family": "binding-technique",
@@ -27102,7 +27199,8 @@
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
-   "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed"
+   "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
+   "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use"
   ],
   "blocked": {
    "facility record": "AUTH-FACILITY"
@@ -28316,7 +28414,10 @@
    "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
+   "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
+   "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
+   "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
+   "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
   ]
  },
  {
@@ -28563,9 +28664,23 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "X1.counterspell",
+  "rules": [
+   "VII.3",
+   "D01",
+   "D05",
+   "R-M8-05",
+   "R-M8-06"
+  ],
+  "covers": "reaction to one observed live cast within 20 m (refined 30 m): both sides spend; INT+Arcane+affinity against the caster's live terms; success leaves the cast without effect or rolls; mastered +1",
+  "blocked": {
+   "group and area casts": "single-target cast path only (A3)"
+  },
+  "tests": [
+   "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
+  ]
  },
  {
   "family": "spell",
@@ -28583,9 +28698,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active active magic sense (fixed, base 10 m), 10m, concentration; refined: Range 20 m; mastered: Distinguish broad current where signature accessible; limits: No automatic identification, hidden lore or sight through substantial barriers",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -28603,9 +28728,23 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "X1.dispel",
+  "rules": [
+   "VII.3",
+   "D01",
+   "D05",
+   "R-M8-05",
+   "R-M8-06"
+  ],
+  "covers": "action against one observed ongoing spell effect of tier 0-III within 15 m (refined 25 m) with a pinned basis: ends it on a won contest; mastered +1; one attempt per effect until circumstances change",
+  "blocked": {
+   "permanent physical consequences and unpinned magic": "R-M8-06 (b)-(c)"
+  },
+  "tests": [
+   "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
+  ]
  },
  {
   "family": "spell",
@@ -28857,9 +28996,23 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "X1.dispel",
+  "rules": [
+   "VII.3",
+   "D01",
+   "D05",
+   "R-M8-05",
+   "R-M8-06"
+  ],
+  "covers": "action against one observed ongoing spell effect through tier V within 25 m (refined 40 m) with a pinned basis; mastered +2; one attempt per effect until circumstances change",
+  "blocked": {
+   "artifacts, permanent matter change and unpinned magic": "R-M8-06 (b)-(c)"
+  },
+  "tests": [
+   "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
+  ]
  },
  {
   "family": "spell",
@@ -29024,9 +29177,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active spatial distortion sense (fixed, base 20 m), 10m, concentration; refined: Range 40 m; mastered: Distinguish stable anchor from transient distortion; limits: No mapping concealed mundane spaces or reading future destinations",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -29210,6 +29373,7 @@
   "covers": "2d6+SPI fire; line of effect required; refined range 15 m; mastered may bend around one partial cover obstacle",
   "blocked": {},
   "tests": [
+   "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
    "test_m81_item_consumers.py::Consumers.test_deflection_physical_spell_and_nonphysical_refusal",
    "test_m8_spells.py::Registry.test_revised_source_row_stops_executing",
    "test_m8_spells.py::SingleTargetDamage.test_fire_lash_requirements_change_at_mastery"
@@ -29231,9 +29395,24 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "W1.ward",
+  "rules": [
+   "VII.3",
+   "D07",
+   "D08"
+  ],
+  "covers": "self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking; round two A5: the first adjacent melee hit each battle round takes 1d4 fire automatically (refined 1d6), the attacker's harm terms declared before the attack's RNG",
+  "blocked": {
+   "reach-weapon contact (adjacency needs DM geometry) and retaliation outside battle rounds": "A5"
+  },
+  "tests": [
+   "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_fire_ward_self_only",
+   "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_retaliates_once_per_round_against_an_adjacent_melee_hit",
+   "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_retaliation_is_gated_outside_battle_rounds",
+   "test_stream_a_spells.py::WardsAndBurdens.test_refined_fire_shield_retaliates_with_a_d6_and_ends_with_the_ward"
+  ]
  },
  {
   "family": "spell",
@@ -29375,9 +29554,23 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A2.persistent-zone",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "40 m, 10 m radius zone, 1 min (concentration): 3d6 fire per round exposure, SPI only on each target's first hit; once per round per target; refined 12 m",
+  "blocked": {
+   "mastered exclusion of two stationary 2 m zones": "A2 geometry"
+  },
+  "tests": [
+   "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ]
  },
  {
   "family": "spell",
@@ -29495,9 +29688,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active thermal sense (range max(3,10+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Distinguish stationary from moving heat sources; limits: Solid barriers block sensing; no identity or exact diagnosis",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -29649,9 +29852,25 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A2.persistent-zone",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "60 m, 4 m radius zone, 1 min (concentration): 5d6+SPI fire on a target's first hit, 3d6 on its later round exposures; refined range 90 m",
+  "blocked": {
+   "mastered moving the point 5 m per action": "A2 geometry",
+   "collateral ignition": "R-M8-03"
+  },
+  "tests": [
+   "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms",
+   "test_stream_a_zones.py::Zones.test_solar_furnace_pins_first_and_later_dice"
+  ]
  },
  {
   "family": "spell",
@@ -29873,9 +30092,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active ice and standing water sense (range max(3,10+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Distinguish flowing from standing water; limits: No sensing blood or water inside creatures; solid barriers block",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -30518,9 +30747,22 @@
    "Radiance",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.heal-and-recovery",
+  "rules": [
+   "VII.3",
+   "D02",
+   "A1",
+   "A8",
+   "A9"
+  ],
+  "covers": "1 h ritual (refined 30 min), willing living creature touched: heal max(0,2d6+SPI) within the recoverable ceiling (mastered 3d6+SPI) and +1d6 HP (no SPI) at the next qualifying rest block within 8 h",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations",
+   "test_stream_a_rituals.py::Rituals.test_accelerated_regeneration_heals_now_and_at_the_next_rest"
+  ]
  },
  {
   "family": "spell",
@@ -30666,9 +30908,24 @@
    "Flame",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A2.persistent-zone",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "25 m, 4 m radius zone, 1 min (concentration): first hit per target per round 2d6 fire, SPI once on the cast's first hit; allies affected; refined 6 m",
+  "blocked": {
+   "mastered shifting the centre 3 m per action": "A2 geometry",
+   "displacing weak loose debris": "R-M8-03"
+  },
+  "tests": [
+   "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ]
  },
  {
   "family": "spell",
@@ -30931,9 +31188,24 @@
    "Frost",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A2.persistent-zone",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "40 m, 8 m radius zone with moisture, 1 min (concentration): 3d6 cold per hit per round, SPI once on the cast's first hit; allies affected; refined 10 m",
+  "blocked": {
+   "difficult movement": "no zone movement consumer",
+   "mastered shifting the centre 5 m per action": "A2 geometry"
+  },
+  "tests": [
+   "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ]
  },
  {
   "family": "spell",
@@ -31058,9 +31330,24 @@
    "Stone",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A2.persistent-zone",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "25 m, 5 m radius zone with loose grit, 1 min (concentration): first hit per target per round 2d6 bludgeoning, SPI once on the cast's first hit; allies affected; refined 7 m",
+  "blocked": {
+   "obscured sight": "no zone sight consumer",
+   "mastered fixed 2 m clear zone": "A2 geometry"
+  },
+  "tests": [
+   "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ]
  },
  {
   "family": "spell",
@@ -31394,9 +31681,18 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: produce a harmless visible shimmer around fingertips; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31414,9 +31710,18 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: suspend a feather or similarly negligible object; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31434,9 +31739,18 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: create a barely perceptible tap on an unattended decorative surface; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31454,9 +31768,18 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: align a few loose lightweight decorative pieces on a flat surface; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31474,9 +31797,18 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: move a grain-sized harmless object in a small decorative circle; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31494,9 +31826,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: ignite a prepared candle wick or tiny tinder fragment; refined range 1 m; mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+   "test_stream_a_spells.py::MinorTechniques.test_range_and_target_follow_the_row"
+  ]
  },
  {
   "family": "spell",
@@ -31514,9 +31856,18 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: reduce a small inanimate object's uncomfortable surface heat; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31534,9 +31885,18 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: adjust hue of a tiny existing flame; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31554,9 +31914,18 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: warm a cup of drink to comfortable temperature; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31574,9 +31943,18 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: soften a small quantity of wax for decorative use; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31594,9 +31972,18 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: chill a cup of beverage; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31614,9 +32001,18 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: gather a few drops of existing moisture onto a fingertip; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31634,9 +32030,18 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: make a thin decorative frost pattern on suitable glass; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31654,9 +32059,18 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: freeze a teaspoon of available water into a decorative bead; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31674,9 +32088,18 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: create a tiny harmless puff of condensed moisture; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31694,9 +32117,18 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: remove a trivial amount of ordinary grime from a small inanimate surface; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31714,9 +32146,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: emit a soft thumb-sized visible glow; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+   "test_stream_a_spells.py::MinorTechniques.test_range_and_target_follow_the_row"
+  ]
  },
  {
   "family": "spell",
@@ -31734,9 +32176,18 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: produce a momentary harmless luminous greeting; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31754,9 +32205,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: relieve minor ordinary discomfort for 1 minute; refined/mastered descriptive; willing touched target",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+   "test_stream_a_spells.py::MinorTechniques.test_range_and_target_follow_the_row"
+  ]
  },
  {
   "family": "spell",
@@ -31774,9 +32235,18 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: place a tiny decorative luminous point on an object; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31794,9 +32264,18 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: shape thumb-sized moist clay into a simple decorative form; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31814,9 +32293,18 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: gather a pinch of loose mineral dust into a small pile; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31834,9 +32322,18 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: orient a tiny reflective mineral surface to catch existing light; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31854,9 +32351,18 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: smooth a tiny ordinary pebble's exterior; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31874,9 +32380,18 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: trace decorative lines in loose sand; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31894,9 +32409,18 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: make a tiny visible existing ribbon flutter decoratively; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31914,9 +32438,18 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: remove ordinary surface moisture from fingertips; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31934,9 +32467,18 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: create a small comfortable breeze for a minute; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31954,9 +32496,18 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: move a loose scrap of paper through nearby air; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -31974,9 +32525,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: produce a faint musical tone; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless",
+   "test_stream_a_spells.py::MinorTechniques.test_in_battle_uses_no_action_and_creates_no_state"
+  ]
  },
  {
   "family": "spell",
@@ -31994,9 +32555,18 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: dim a candle's apparent glow for 1 minute without altering actual heat; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32014,9 +32584,18 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: alter the apparent shade of a small nonliving surface; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32034,9 +32613,18 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: project a palm-sized stationary silhouette on a nearby surface; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32054,9 +32642,18 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: draw a tiny temporary image in existing shadow; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32074,9 +32671,18 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: soften the apparent edge of an unattended small decorative object; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32094,9 +32700,18 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: encourage a nearly ready flower bud to open naturally; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32114,9 +32729,18 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: revive the appearance of a slightly wilted viable leaf with available water; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32134,9 +32758,18 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: encourage a natural scent from a suitable existing flower; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32154,9 +32787,18 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: gently curl a small living leaf without injury; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32174,9 +32816,18 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-MINOR",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "M0.minor-technique",
+  "rules": [
+   "VII.3-4",
+   "VII.8"
+  ],
+  "covers": "cosmetic, free, no roll: orient one loose viable seed for ordinary planting; refined/mastered descriptive",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::MinorTechniques.test_all_forty_minor_techniques_are_free_cosmetic_and_stateless"
+  ]
  },
  {
   "family": "spell",
@@ -32771,9 +33422,23 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.reconstruction",
+  "rules": [
+   "VII.3",
+   "D02",
+   "A1",
+   "A8",
+   "A9"
+  ],
+  "covers": "1 h ritual (refined 30 min), willing living creature touched: heal max(0,5d6+SPI) within the recoverable ceiling and repair one identified structural or catastrophic injury the DM attests reconstructible; never regrows absent anatomy",
+  "blocked": {
+   "mastered: a second related functional impairment of the same injury": "no functional-impairment record (A9)"
+  },
+  "tests": [
+   "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations"
+  ]
  },
  {
   "family": "spell",
@@ -32932,9 +33597,23 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "W1.ward-burden",
+  "rules": [
+   "VII.3",
+   "D07",
+   "D08"
+  ],
+  "covers": "willing creature within 15 m: 3 DR against physical damage for 10 min with -2 m movement while it lasts; refined 1 h; mastered movement penalty 1 m; the same shell does not stack",
+  "blocked": {
+   "objects as targets": "R-M8-03"
+  },
+  "tests": [
+   "test_stream_a_spells.py::WardsAndBurdens.test_bulwark_ward_burden_lifecycle",
+   "test_stream_a_spells.py::WardsAndBurdens.test_burden_validation_and_restore",
+   "test_stream_a_spells.py::WardsAndBurdens.test_burden_reduces_battle_movement"
+  ]
  },
  {
   "family": "spell",
@@ -33300,9 +33979,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self touching solid ground: active ground vibration sense (range max(5,15+2*SPI) m), 10m, concentration; refined: Range +10 m; mastered: Distinguish approximate direction and number of large sources; limits: No visual image or identification; airborne targets invisible",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry",
+   "test_stream_a_spells.py::Senses.test_sense_is_self_only_needs_its_requirements_and_shows_in_spellbook"
+  ]
  },
  {
   "family": "spell",
@@ -33444,9 +34134,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self touching ground: active mineral change and void sense (range max(2,5+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Distinguish broad material classes; limits: No creature tracking or exact composition without examination",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -33698,9 +34398,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active solid boundaries sense (range max(3,10+SPI) m), 1m, concentration; refined: Range +5 m; mastered: Distinguish moving solid objects; limits: No visual detail; sound may be noticed; noise interferes",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -34120,9 +34830,24 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "A1.area-damage",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01",
+   "D08",
+   "R-M8-01"
+  ],
+  "covers": "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI; round two A5: each hit target takes -2 on checks relying on hearing for one battle round (until the caster's next turn)",
+  "blocked": {
+   "the hearing penalty outside a managed battle (no round identity)": "A5"
+  },
+  "tests": [
+   "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_area_damage",
+   "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_hearing_penalty_for_one_battle_round"
+  ]
  },
  {
   "family": "spell",
@@ -34972,9 +35697,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active darkness vision sense (range + 2\u00d7max(0,SPI) m), 1 hour; refined: Perception in darkness retains ordinary visual detail; mastered: Duration 8 hours; limits: Does not penetrate solid barriers, fog, magical concealment or invisibility",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -35062,9 +35797,23 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.rest-recovery",
+  "rules": [
+   "VII.3",
+   "D02",
+   "A1",
+   "A8",
+   "A9"
+  ],
+  "covers": "30 min ritual (refined 15 min), willing living creature touched: +1d6+SPI HP at the next qualifying rest block within 8 h (mastered 1d8); recast replaces",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations",
+   "test_stream_a_rituals.py::Rituals.test_reserves_at_commencement_spends_once_at_completion_after_the_exact_duration",
+   "test_stream_a_rituals.py::Rituals.test_mastery_shortens_the_ritual_and_raises_the_die"
+  ]
  },
  {
   "family": "spell",
@@ -35130,10 +35879,12 @@
    "D01",
    "D07"
   ],
-  "covers": "willing touched animal (a living creature sheet, never a character): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
-  "blocked": {},
+  "covers": "one willing touched animal (a reviewed animal creature sheet, its willingness declared): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
+  "blocked": {
+   "magical beasts and monstrosities": "A6 per-row review (refused as ambiguous)"
+  },
   "tests": [
-   "test_m83_features.py::Modifiers.test_animal_vigor_needs_a_living_animal"
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility"
   ]
  },
  {
@@ -35195,7 +35946,8 @@
   "covers": "touch: 2 DR against physical damage for 10 min; refined 1 h; mastered DR 3; identical sheaths do not stack",
   "blocked": {},
   "tests": [
-   "test_m8_spells.py::Protection.test_barkskin_physical_dr_does_not_stack"
+   "test_m8_spells.py::Protection.test_barkskin_physical_dr_does_not_stack",
+   "test_stream_a_antimagic.py::Layout.test_m83_archive_upgrades_and_legacy_magic_fails_closed"
   ]
  },
  {
@@ -35454,9 +36206,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing touched creature: +3 to checks relying on one chosen existing sense or ordinary environmental tolerance, 1 h; refined 5 m; mastered 8 h; no new organ, magical sense or immunity",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::WardsAndBurdens.test_natural_adaptation_scoped_bonus"
+  ]
  },
  {
   "family": "spell",
@@ -35474,9 +36236,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.linked-check",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "one willing touched living creature with available plant material: +2 to linked Medicine immobilization or first aid checks made on that patient by any present practitioner, 10 min; refined 1 h; mastered +3; no healing or automatic stabilization",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::WardsAndBurdens.test_natural_splint_linked_check_on_the_named_patient"
+  ]
  },
  {
   "family": "spell",
@@ -35514,9 +36286,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active vegetation sense (range max(3,10+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Recognize recently disturbed plants; limits: No creature thoughts or exact disease diagnosis",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -35607,9 +36389,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.sense",
+  "rules": [
+   "VII.3-4",
+   "VII.8",
+   "D05"
+  ],
+  "covers": "self: active biological scent sense (range max(3,10+SPI) m), 10m, concentration; refined: Duration 30m; mastered: Range +10 m; limits: No automatic identification, wind or contamination may hinder",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_spells.py::Senses.test_every_sense_range_stage_and_expiry"
+  ]
  },
  {
   "family": "spell",
@@ -35677,9 +36469,21 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "R1.rest-recovery",
+  "rules": [
+   "VII.3",
+   "D02",
+   "A1",
+   "A8",
+   "A9"
+  ],
+  "covers": "1 h ritual (refined 30 min), willing living creature touched: +2d6+SPI HP at the next qualifying rest block within 24 h (mastered 2d8); recast replaces",
+  "blocked": {},
+  "tests": [
+   "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations"
+  ]
  },
  {
   "family": "spell",
@@ -35948,6 +36752,7 @@
   "tests": [
    "test_m4.py::M4.test_review_catalogue_and_import_atomicity",
    "test_m82_limited_use.py::Lifecycle.test_turn_and_round_scopes_reset_only_at_their_native_boundary",
+   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
