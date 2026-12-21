@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "013e2e7cbb3efa0b7761042e0696c2f163d7c832",
+ "parent_commit": "046545d6291b8479b8c40e7b291c3070a364870b",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -48,6 +48,7 @@
   "engine/world.py": "de9e17e1b47a376049f7be1f99832d88534b0d12a9b0641f7ca55fd91979279f",
   "engine/zones.py": "224db109343a4a4904fea8cd9e7bd3e5b10c24857f395824997f31c8291af54b",
   "tests/test_aw01_readiness.py": "874b4814225e37888e2a082bcdc2ce9a3d01a63b216b06af7a4bb4bdb221a111",
+  "tests/test_bug_reports.py": "1d908b9c37cf3137dd3f876f2c73d0edbd5d8eede2260c3cee60c5f356451412",
   "tests/test_catalogue_integration.py": "a35e17fb8419e1e3ca1fdf1bfa9f3b252f65941eac45c65e087fde589b903b83",
   "tests/test_characters.py": "93f79b581325584ac754541116a64e694578e6a0f010822b7985f014c12ea0ea",
   "tests/test_directive.py": "6e0961085baa410ef8c98b01c1bf57a8f7854d9c5369d5c8df64746f35c99545",
