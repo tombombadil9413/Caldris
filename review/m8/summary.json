@@ -8,14 +8,14 @@
    "version": 1
   }
  },
- "parent_commit": "3fced6a73f36dfd1c55727aefd409dbcec3d9d55",
+ "parent_commit": "7c31d0d61e7b1fa8d652844d0cec43585bb0ef03",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "engine/accounts.py": "017c17d3183e919b8476a54517da5b7e5aafe6d0a5cbc83e25d3a438041b78c9",
   "engine/adjudication.py": "d47acb1eb84411ba30d9005bda0ce4e4ef09d246841f531274cef2846693ab73",
   "engine/ancestry.py": "9647a387d115bfddd05e277507ddd9c42c490d9edb9e1422c7eecf0c06b721a0",
-  "engine/antimagic.py": "6dd90123d83733e3c5a1d84683dae8b120856881957306b31df61bf9a892a200",
+  "engine/antimagic.py": "5c4df65e3f702ce2a896ce0995bbe346f13c38754e2b61566dbcd1a31f194e5e",
   "engine/atlas.py": "51cd6ab50a206bc7c27da3a7dad5df930c54f273bbd28faf4f70150c31998fd2",
   "engine/author.py": "5a3f8e80a635182567e25c92aad92d4d96b16c63fe8ebd0ae3721dcdbd089bcb",
   "engine/bindings.py": "2a098fd37352d6b5233b492f62445cb03ca508da9edefca2f4e8c5c03ee18d6d",
@@ -35,8 +35,8 @@
   "engine/limited.py": "a3c35f9dfe9f7050c0b60905704a00e5c315bb180332b1134982770da06fb985",
   "engine/overload.py": "3f750c9c3afd419d18c7555abf9b1c18f7979142a80329a86ae8906fe338b3f2",
   "engine/perk_review.py": "da6091fd3cc31f4be5bb94ecad64b1f5cbc2159622f198e1e767865b15706051",
-  "engine/portable.py": "beb6e212587c475bdc14421b4bd5bf86a452cd34525b10f61f1108f110169c4a",
-  "engine/professions.py": "0952ab5f17f87f003f4abafd97e685c3c271430f1292427f3b9995cc10a518f0",
+  "engine/portable.py": "1e7a8cfd80ac1770a17e58d093e41c86f3ef14b3dbcf76d0ddb909469b51f488",
+  "engine/professions.py": "eda26ecbb3a2a936c5571f77b624372bf846c0f67e38d40f5d5547fd6d2b8a47",
   "engine/quantities.py": "e6929f40117b8c0fa56037c9b6e2f6f9d41caeb7dc1879ca5223eb5713b565d4",
   "engine/resolution.py": "8763fe74a73d1c7be88ab8e4f1b188f8f00501fc52c5baf4194cd569844782c7",
   "engine/scope.py": "4eaa5607978d62e795f549f923e6996861e0da3d77dae1658382234aa8ef6375",
@@ -51,7 +51,7 @@
   "tests/test_characters.py": "93f79b581325584ac754541116a64e694578e6a0f010822b7985f014c12ea0ea",
   "tests/test_directive.py": "6e0961085baa410ef8c98b01c1bf57a8f7854d9c5369d5c8df64746f35c99545",
   "tests/test_foundation.py": "0d302a9efd6fe0d601c755bb87ab3982f30c15b2a1d7059da01fcee02d9d6882",
-  "tests/test_integration.py": "476b66896841530d9f1bcfc583834f5a82255240d638975c8cb41f21d1c66f7d",
+  "tests/test_integration.py": "a09a2e02e97c2e7c3bbf6b18bb32e4a52d3b438e7696d580ff2354182e22b47c",
   "tests/test_m3.py": "a41bf0768bf27f09e79731b9ef91c6c7b2f6eb966529d241750080c2136c256b",
   "tests/test_m4.py": "73fd20cea061cb625df3abf471928da9f690210c774d133bfde8b4544037834e",
   "tests/test_m41_directive.py": "b5eecbda18625dd1dc08ad2b186d2bd7534eaed47c0d566c5433d57043493f75",
@@ -144,8 +144,8 @@
   },
   "enchantment": {
    "staged": 82,
-   "tested": 11,
-   "mapped": 7
+   "tested": 12,
+   "mapped": 6
   },
   "equipment-materials": {
    "tested": 336

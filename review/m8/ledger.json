@@ -7389,7 +7389,7 @@
   "dependencies": [
    "arcane.mana_transfer@1"
   ],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
   "family_handler": "M8D.binding.bound-storage-i",
   "executable": true,
@@ -7398,7 +7398,9 @@
   "blocked": {
    "acquisition (binding technique)": "B-ACQUIRE"
   },
-  "tests": []
+  "tests": [
+   "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment"
+  ]
  },
  {
   "family": "enchantment",
@@ -12451,6 +12453,7 @@
    "focus:magical_detection": "B-DETECT"
   },
   "tests": [
+   "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment",
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
    "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
@@ -12479,6 +12482,7 @@
    "focus:magical_detection": "B-DETECT"
   },
   "tests": [
+   "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment",
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
    "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
   ]
