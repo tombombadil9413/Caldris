@@ -232,3 +232,66 @@ unchanged) and are accepted. The sections 7 and 8 corrections (QA-P2-01 anchors,
 The kit verifier runs the Codex probe unchanged and requires every corrected outcome.
 
 **Not done.** The three `mapped` rows need entry-specific tests before they can be credited as `tested`. Involuntary MP loss during a ritual still needs its own ruling. Results: `integration-evidence-4/KIT-DELIVERY.md`.
+
+## 10. Final acceptance corrections: QA-P2-09 to QA-P2-11 (independent report `e190efc`)
+
+All three findings were reproduced with Codex's `independent-evidence-final/recheck.py` (copied unchanged) and are
+accepted. The corrections in sections 7–9 are unchanged.
+
+**QA-P2-09 (pre-existing): stale actor writes after scheduled events.** Every time-advancing action loaded its actor
+document, advanced the clock (running scheduled callbacks), then saved its own copy. A callback that wrote the same
+document in between was overwritten: an arrival, and in principle any expiry or settlement. Several actions also kept
+a reference to a sub-object (a lot, the ritual, a study or research record, a project, the harvested remains) across
+the advance.
+
+The correction is one shared mechanism, `encounter.hold`. It saves each held document before advancing and refreshes
+it in place afterwards, so the action's remaining deltas apply to the post-advance document. Each caller re-fetches
+the sub-objects it took before the advance. Rules, costs and interruption semantics are unchanged.
+
+Audit of every caller of `kernel.advance`:
+
+| Time-advancing action | Held document before | Now | Can it span an arrival? |
+| --- | --- | --- | --- |
+| Timed item use (Leather Wax) | actor, consumable lot, treated lot | `hold` via `timed_activity`; both lots re-fetched | yes (reported) |
+| Bound reservoir charge | actor, reservoir lot and balance | `hold`; lot and balance re-fetched | yes (reported) |
+| Ordinary reservoir charge | actor, charge map | `hold`; charge map re-fetched | yes (same class, not reported) |
+| Ritual continue | actor, ritual record | `hold`; ritual re-fetched | no: `ritual` requires stationary access |
+| Activity, study, research, study training | actor; study and research records | `hold`; records re-fetched | no: stationary, or onboard strictly before arrival |
+| Training, practice | actor | `hold` | no: stationary or onboard |
+| Rest (per eight-hour block) | actor | `hold` each block, then a reload after a recovery effect ends | no: stationary or onboard |
+| Project work | actor, project | `hold`; project re-fetched | no: stationary or onboard |
+| Harvest | harvester and the remains | `hold` on both; remains re-fetched | no: both must be together at a place |
+| Foreground travel | saved before advancing, nothing written after | unchanged | — |
+| Meditation | reloads after advancing | unchanged | not a travel-restricted op |
+| Round transition, kernel `advance`, delivery | no held document | unchanged | — |
+
+The stationary-access rule already kept most actions off a moving journey. The correction makes the remaining ones
+safe without changing which actions are allowed while walking.
+
+**QA-P2-10 (regression from my QA-P2-04 patch).** `atlas.colocated` sent a single creature through the shared-travel
+check, which requires a party. A creature is now always co-located with itself. This fixes solo self-escape and the
+self-targeted thrown-dose check, which had the same flaw. Assistance between distinct creatures still requires
+co-location.
+
+**QA-P2-11 (pre-existing).** `host.next_step` now reads the waiting decision's prompt from its scheduled row when the
+decision is player-visible. The turn result, an exact retry and a cold `look` all carry it. Other notices are not
+projected. One M7 test that compared the boundary dict exactly now expects the added `prompt` field. The host contract
+number is unchanged because the field is additive.
+
+**Batch performance (Codex note).** The batch loop now uses one state read per action for both boundary checks. This
+was not re-measured.
+
+**Tests.** `tests/test_qa_p2_final.py` (9 tests) covers:
+
+- wax and bound charging completing at the arrival second, with arrival kept, the lot consumed once, 1 MP conserved, exact retry and a trusted export and restore;
+- the existing stationary refusals while walking;
+- an interruption before arrival still rolling back;
+- the shared `hold` keeping both pre- and post-advance deltas;
+- solo self-escape (two draws, full pace, distance kept), with remote assistance refused before dice;
+- the prompt through timed completion and ordinary advance, exact retry and cold look, with an unrelated notice kept private.
+
+The kit verifier runs the recheck probe unchanged and requires each corrected outcome.
+
+**Rules question, not changed.** Timed item application and both reservoir charges are allowed while walking. Rest,
+activity and training are not. The correction makes the allowed ones safe, but whether they *should* be allowed while
+walking is a rules decision for the player. Results: `integration-evidence-5/KIT-DELIVERY.md`.
