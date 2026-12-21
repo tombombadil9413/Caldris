@@ -12,7 +12,7 @@ Use candidate 1 for isolated setup and workflow testing. Hold final acceptance o
 - Local host self-tests verified report creation, exact replay, replay after trusted restore, an unchanged gameplay database, and download-only packaging explicitly marked as transient. A local writable folder and a restarted process establish local storage behavior. Cross-chat readback and interaction latency on the actual ChatGPT host remain unmeasured.
 - The public staging fixtures exercised a ready origin, an unexecutable ancestry, a changed catalogue pin, and a mismatched launch manifest. The independent restore probe checks SQLite integrity and compares the logical database after trusted restore, accounting for the required session epoch rotation. It uses fixtures throughout.
 
-The targeted suite passed 43 tests each on Python 3.12.14 and 3.13.5. The independent full-suite reruns are in progress. [Targeted and native probe evidence](evidence/targeted-and-probes.json)
+The targeted suite passed 43 tests each on Python 3.12.14 and 3.13.5. The independently extracted distribution passed the full suite on Python 3.12.14 (731 tests in 556.274 s) and Python 3.13.5 (731 tests in 590.395 s). [Full-suite evidence](evidence/full-suites.json). [Targeted and native probe evidence](evidence/targeted-and-probes.json)
 
 ## Issue #19
 
