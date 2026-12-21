@@ -193,7 +193,7 @@ def dispatch(db, a):
             and not e.maintained(db, ident))
     result = {**out, "meditated_seconds": elapsed, "completed": done}
     if done:
-        cap = c.derived(db, actor)["maxima"]["mp"]
+        cap = c.mana_ceiling(db, actor)
         gain = max(0, min(use[1], cap - actor["resources"]["mp"]))
         actor["resources"]["mp"] += gain
         result.update(spend(db, ident, use), restored_mp=gain)

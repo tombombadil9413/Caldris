@@ -252,7 +252,8 @@ class Alchemy(Manufacturing):
 
     def test_unpinned_and_changed_formulas_fail_closed(self):
         self.make("s")
-        for key in ("alchemy.scroll_light", "alchemy.mana_crystal"):
+        # Integration: Mana Crystal's reviewed capture terms are executable (B4); the scroll stays gated (B5).
+        for key in ("alchemy.scroll_light",):
             with self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
                 self.tx("learn_recipe", actor="s", source="Synthetic instruction", recipe={"id": key, "version": 1})
         data = k.lookup(self.db, "alchemy.field_clot")["data"]

@@ -34,7 +34,9 @@ class Interfaces(t81.Tranche):
             self.shove([12, 11], dm=True, outcome="prone")
         with self.assertRaisesRegex(ValueError, "unknown typed footing"):
             self.shove([12, 11], dm=True, footing="ice")
-        with self.assertRaisesRegex(ValueError, "awaits integration"):   # Stream B's adapter is not on this branch
+        # Integration: the isolated guard ("awaits integration") is gone because Stream B's adapter is native here.
+        # The real adapter refuses an actor holding no Dwarf (or chosen Mixed Heritage Dwarf) package, before any roll.
+        with self.assertRaisesRegex(ValueError, "ancestry scope not held"):
             self.shove([12, 11], dm=True)
         self.assertEqual(k.state(self.db)["revision"], rev)
 
@@ -81,13 +83,16 @@ class Interfaces(t81.Tranche):
                 encounter.prepare_physical_item(self.db, attack, {})
         self.assertEqual(seen, [{"physical_attack", "sight_attack"}, {"physical_attack"}, {"physical_attack"}])
 
-    def test_area_item_use_is_dm_only_and_gated_until_integration(self):
+    def test_area_item_use_is_dm_only_and_reaches_the_native_dispatcher(self):
         self.battle()
         rev = k.state(self.db)["revision"]
         action = dict(op="use_item", actor="pc", public=True, area={"point": "p", "distance_m": 3, "exposed": []})
         with self.assertRaisesRegex(ValueError, "DM adjudication required"):
             k.transact(self.db, dict(id="throw", expected_revision=rev, actions=[action]), Faces([]))
-        with self.assertRaisesRegex(ValueError, "awaits integration"):
+        # Integration: the DM path now reaches Stream B's dispatcher (the isolated "awaits integration" guard is
+        # gone); this deliberately incomplete action is refused there on its fields. Full native dose routing,
+        # DM-only replay and zero-draw refusals are covered in test_integration.py.
+        with self.assertRaisesRegex(ValueError, "missing or unexpected fields"):
             k.transact(self.db, dict(id="throw", expected_revision=rev, actions=[action]), Faces([]), dm=True)
         self.assertEqual(k.state(self.db)["revision"], rev)
 

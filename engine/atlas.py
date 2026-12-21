@@ -168,6 +168,9 @@ def audit(db):
 
 
 def interrupt_site(db,key):
+    from . import professions
+    if db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='fixed_facility'").fetchone():
+        professions.interrupt_facilities_at(db,key)   # integration B12: an entire place closing settles its fixed claims
     for actor, in db.execute("SELECT actor FROM work_site WHERE place=?",(key,)).fetchall():
         sheet=characters.load(db,actor)
         encounter.interrupt_work(db,actor,sheet)

@@ -387,7 +387,7 @@ def activate(db, actor, item, ref, rolls):
         state["charges"] -= energy["cost_per_activation"]
     if energy["type"] == "personal_mana":
         cost = energy["activation_mp"]
-        require(actor["aptitude"] == "Kindled" and actor["resources"]["mp"] >= cost, "insufficient personal mana")
+        require(actor["aptitude"] == "Kindled" and (c.spendable_mp(actor) or 0) >= cost, "insufficient personal mana")
         actor["resources"]["mp"] -= cost
     success = True
     if "control_dc" in binding:

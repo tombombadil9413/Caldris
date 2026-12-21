@@ -22,20 +22,16 @@ class Round2(unittest.TestCase):
     request = helpers.StreamB.request
 
     def workshop(self):
-        self.db.executescript((helpers.prod_tests.ROOT / "review/m8/parallel/ROUND2-FACILITY-SCHEMA.sql").read_text())
+        # Integrated layout: the workshop relations are part of schema 11 (no isolated schema install).
         self.admin(op="introduce_facility", id="demonstration", type=ref("bench"), place=ref("fixture.place"),
                    operator="pc", grade="basic", batch_limit=4, slots=1, operational=True)
 
     def admin(self, **terms):
-        # Production routing for administrative operations belongs to the shared kernel.
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            result = professions.facility_admin(self.db, terms)
-        except BaseException:
-            self.db.rollback()
-            raise
-        self.db.commit()
-        return result
+        # Integrated routing: the authenticated kernel DM path, before receipt replay.
+        rev = k.state(self.db)["revision"]
+        key = f"facility-admin-{rev}"
+        out = k.transact(self.db, dict(id=key, expected_revision=rev, actions=[dict(terms)]), Faces([]), dm=True)
+        return out["outcomes"][0]
 
     def grant(self, who, name, ends=None):
         window = {} if ends is None else {"ends": ends}
@@ -113,8 +109,7 @@ class Round2(unittest.TestCase):
         self.tx("schedule", actor=None, id="interruption", due=179, notice="Stop here", decision=True)
         before = c.load(self.db, "pc")["resources"]["mp"]
         from unittest.mock import patch
-        with self.assertRaisesRegex(ValueError, "shared time dispatch"):
-            self.tx("charge_bound_reservoir", lot="store", amount=3)
+        self.assertIs(k.BOUND_CHARGE_V1, True)   # integrated: terminal in batches, partial receipt below
         with patch.object(k, "BOUND_CHARGE_V1", True, create=True):
             req, out = self.request(dict(op="charge_bound_reservoir", actor="pc", lot="store", amount=3, public=True), "charge")
         self.assertEqual(out["outcomes"][0]["transferred"], 2)
@@ -156,8 +151,7 @@ class Round2(unittest.TestCase):
     def test_capture_reserves_personal_mana_and_conserves_exact_final_output(self):
         from unittest.mock import patch
         potion = ref("alchemy.mana_crystal")
-        with self.assertRaisesRegex(ValueError, "executable terms"):
-            self.tx("learn_recipe", recipe=potion, source="Synthetic")
+        self.assertIs(c.CAPTURE_ESCROW_V1, True)   # integrated: shared ceiling, regeneration and payment account for escrow
         with patch.object(c, "CAPTURE_ESCROW_V1", True, create=True):
             self.document("pc", lambda sheet: sheet["modifiers"].update({"fixture": {"INT": 1, "SPI": 4}}))
             self.document("pc", lambda sheet: sheet["resources"].update(mp=c.derived(self.db, sheet)["maxima"]["mp"]))
@@ -193,8 +187,7 @@ class Round2(unittest.TestCase):
         self.give("pc", "consumable.endurance_elixir", "first", quality="standard")
         self.give("pc", "consumable.endurance_elixir", "second", quality="masterwork")
         before = c.load(self.db, "pc")
-        with self.assertRaisesRegex(ValueError, "shared expiry support"):
-            self.tx("use_item", lot="first")
+        self.assertIs(encounter.ENDURANCE_EXPIRY_V1, True)   # integrated: expiry and removal reconcile the stored actor
         with patch.object(encounter, "ENDURANCE_EXPIRY_V1", True, create=True):
             first = self.tx("use_item", lot="first")
             second = self.tx("use_item", lot="second")

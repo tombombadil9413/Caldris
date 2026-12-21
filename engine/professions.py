@@ -246,8 +246,8 @@ def endurance_terms(ref, data, factor):
     return 2, 3600 * factor // 100
 
 
-def reconcile_endurance(db, ident, actor):
-    """Reproject the strongest dose into effective modifiers without touching natural VIT."""
+def sync_endurance(db, ident, actor):
+    """Reproject the strongest dose into the actor's effective modifiers without touching natural VIT."""
     value = db.execute("SELECT coalesce(max(power),0) FROM effect WHERE target=? AND channel=? AND spell=?",
                        (ident, ENDURANCE_CHANNEL, ENDURANCE_KEY)).fetchone()[0]
     require(value in (0, 2), "invalid endurance power")
@@ -255,7 +255,20 @@ def reconcile_endurance(db, ident, actor):
         actor["modifiers"][ENDURANCE_KEY] = {"VIT": value}
     else:
         actor["modifiers"].pop(ENDURANCE_KEY, None)
+
+
+def reconcile_endurance(db, ident, actor):
+    """sync_endurance, then clamp HP/SP to the current ceilings (no harm event, no vitality-debt change)."""
+    sync_endurance(db, ident, actor)
     c.clamp(db, actor, ident)
+
+
+def reconcile_stored(db, ident):
+    """Expiry or removal: reconcile the stored actor now (an in-flight copy is reconciled again when it is saved)."""
+    actor = c.load(db, ident)
+    if ENDURANCE_KEY in actor["modifiers"]:
+        reconcile_endurance(db, ident, actor)
+        combat.save(db, ident, actor)
 
 
 def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
@@ -279,7 +292,7 @@ def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
         # explicit limit), then personal MP. Never vitality; no ambient or remote mana.
         require(plan["type"] == "alchemy" and mp, "reservoirs fund only a magical alchemy bill")
         draws, mp = eq.quote_reservoir_draws(db, actor, reservoirs, mp)
-    require(not mp or mp<=(actor["resources"]["mp"] or 0),"insufficient personal mana")
+    require(not mp or mp<=(c.spendable_mp(actor) or 0),"insufficient personal mana")
     eq.spend_reservoir_draws(db, actor, draws)
     if mp: actor["resources"]["mp"]-=mp
     return mp + sum(draws.values())
@@ -341,7 +354,7 @@ def start(db,actor,a):
     if "capture" in p:
         highest = eq.QUALITIES[min(eq.QUALITIES.index(quality) + 1, eq.QUALITIES.index(p["quality_limit"]))]
         reserved = capture_amount(p["capture"], highest) * batch
-        require(actor["aptitude"] == "Kindled" and (actor["resources"]["mp"] or 0) >= reserved,
+        require(actor["aptitude"] == "Kindled" and (c.spendable_mp(actor) or 0) >= reserved,
                 "insufficient personal mana for captured-energy reservation")
         actor["resources"]["mp"] -= reserved
     spent = debit(db,actor,data,batch,a["station"],vessel,a.get("reservoirs",()))
@@ -597,7 +610,7 @@ def charge_bound_reservoir(db, actor, action):
     balance = eq.reservoir_balance(db, line)
     amount = integer(action["amount"], 1)
     require(not balance["stranded"] and amount <= balance["capacity"] - balance["stored"]
-            and amount <= actor["resources"]["mp"], "insufficient mana or bound storage")
+            and amount <= c.spendable_mp(actor), "insufficient mana or bound storage")
     speed = 40 if c.perk_effect(db, actor, "reservoir_transfer_speed") else 60
     start = kernel.state(db)["seconds"]
     result = kernel.advance(db, amount * speed)

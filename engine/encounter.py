@@ -20,6 +20,9 @@ def living(actor,able=False):
 
 
 def save(db,ident,actor):
+    if "consumable.endurance_elixir" in actor["modifiers"]:   # integration B6: a stale in-flight copy cannot outlive the dose
+        from .professions import reconcile_endurance
+        reconcile_endurance(db,ident,actor)
     c.validate_actor(db,ident,actor)
     from .overload import sync
     sync(db, ident, actor)
@@ -54,12 +57,25 @@ def maintained(db,caster):
     return [r[0] for r in db.execute("select id from effect where concentration=1 and caster=? order by id",(caster,))]
 
 
+# Integration (B6): expiry and explicit removal reconcile the stored actor, and any in-flight copy on save.
+ENDURANCE_EXPIRY_V1=True
+ITEM_REACTION_V2=True
+
+
+def endurance_targets(db,where,args):
+    return [r[0] for r in db.execute("select target from effect where spell='consumable.endurance_elixir' and channel='attribute:VIT' and "+where,args)]
+
+
 def stop_effect(db,ident):
     row=db.execute("select expiry from effect where id=?",(ident,)).fetchone()
     require(row,"unknown active effect")
+    vit=endurance_targets(db,"id=?",(ident,))
     if row[0]: db.execute("update scheduled set resolved=1 where id=?",(row[0],))
     held=[r[0] for r in db.execute("select target from condition_instance where id=? and cause='spell'",(ident,))]
     db.execute("delete from effect where id=?",(ident,))
+    if vit:
+        from .professions import reconcile_stored
+        for who in vit: reconcile_stored(db,who)
     for companion in (":burden",":retaliation"):   # a burden or retaliation ends with its benefit
         if db.execute("select 1 from effect where id=?",(ident+companion,)).fetchone():
             stop_effect(db,ident+companion)
@@ -80,7 +96,11 @@ def on_due(db,event):
                                     "(select id from effect where expiry=?)",(event,event))]
     db.execute("delete from condition_instance where expiry=?",(event,))
     db.execute("delete from condition_instance where cause='spell' and id in (select id from effect where expiry=?)",(event,))
+    vit=endurance_targets(db,"expiry=?",(event,))
     db.execute("delete from effect where expiry=?",(event,))
+    if vit:
+        from .professions import reconcile_stored
+        for who in vit: reconcile_stored(db,who)
     released(db,held)
 
 
@@ -330,7 +350,7 @@ def recover_mana(db,actor,seconds,view):
     hours,remainder=divmod(actor.get("mana_seconds",0)+seconds,3600)
     actor["mana_seconds"]=remainder
     regen=2+2*(max(0,view["effective"]["SPI"])//2)+c.perk_bonuses(db,actor["perks"]).get("mp_regen",0)
-    actor["resources"]["mp"]=min(view["maxima"]["mp"],actor["resources"]["mp"]+hours*regen)
+    actor["resources"]["mp"]=min(c.mana_ceiling(db,actor),actor["resources"]["mp"]+hours*regen)
 
 
 def timed_activity(db,ident,actor,seconds,safe):
@@ -512,34 +532,30 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     return out
 
 
-def reservoir_draws(actor,choices,cost):
-    draws={}
-    for line in choices:
-        fields(line,("focus","limit"))
-        ident=label(line["focus"])
-        require(ident not in draws and ident in actor.get("charges",{}),"unavailable or duplicate reservoir")
-        require(any(eq.identity(g)==ident and eq.where(g) in eq.HAND|{"carried","pouch","neck"} and g.get("condition",1)>0 for g in actor["gear"]),"reservoir not accessible")
-        draws[ident]=min(integer(line["limit"],1),actor["charges"][ident],cost)
-        cost-=draws[ident]
-    return draws,cost
+def reservoir_draws(db,actor,choices,cost):
+    """Integration (B3): quote base and bound compartments together (explicit lot and compartment) before any mutation."""
+    return eq.quote_reservoir_draws(db,actor,choices,cost)
 
 
 def pay(db,ident,actor,cost,allow_vitality,reservoirs):
-    draws,cost=reservoir_draws(actor,reservoirs,cost)
-    for focus,charge in draws.items(): actor["charges"][focus]-=charge
+    draws,cost=reservoir_draws(db,actor,reservoirs,cost)
+    eq.spend_reservoir_draws(db,actor,draws)
     current=actor["resources"]["mp"]
-    missing=max(0,cost-current)
+    free=c.spendable_mp(actor) or 0   # a ritual's reserved MP cannot fund any other payment
+    missing=max(0,cost-free)
     rule=set(c.perk_effects(db,actor).get("vitality_rule",[]))
     # Blood Mastery replaces Blood Channel's rule: 1 HP per missing MP; Blood Channel: 1 for the first, then 2.
     hp=missing if "mastery" in rule else 2*missing-1 if "channel" in rule and missing else 2*missing
     require(not hp or boolean(allow_vitality),"vitality payment requires consent")
     require(actor["resources"]["hp"]>=hp,"insufficient combined resources")
-    actor["resources"]["mp"]=max(0,current-cost)
+    actor["resources"]["mp"]=current-min(free,cost)
     if hp:
         actor["resources"]["hp"]-=hp
         actor["vitality"]=actor.get("vitality",0)+hp
         if not actor["resources"]["hp"]: set_life(db,ident,actor,"stable")
-    return {"mp":min(current,cost),"hp":hp,**({"reservoirs":draws} if draws else {})}
+    legacy={name:mp for (name,kind),mp in draws.items() if kind=="base"}
+    return {"mp":min(free,cost),"hp":hp,**({"reservoirs":legacy} if legacy else {}),
+            **({"compartments":[{"lot":name,"compartment":kind,"mp":mp} for (name,kind),mp in draws.items()]} if draws else {})}
 
 
 def restore(db,target,other,e,raw,self_sacrifice):
@@ -722,7 +738,7 @@ def cast(db,a,rolls,ritual=False):
     boolean(a["vitality"])
     price=plan["cost"]
     reservoirs=a.get("reservoirs",[])
-    _,remainder=reservoir_draws(caster,reservoirs,price)
+    _,remainder=reservoir_draws(db,caster,reservoirs,price)
     life_cost=2*max(0,remainder-caster["resources"]["mp"])
     require(life_cost<=caster["resources"]["hp"] and (not life_cost or a["vitality"]),"insufficient authorized payment")
     if life_cost==caster["resources"]["hp"]:
@@ -759,7 +775,7 @@ def cast(db,a,rolls,ritual=False):
         limit=max(1,e["flat"]+spi_term(e,plan["stat"]["SPI"]))
         amount=integer(a.get("amount"),1,limit)
         require(target!=ident and other["resources"]["mp"] is not None,"recipient must be another compatible mage")
-        require(other["resources"]["mp"]+amount<=c.derived(db,other)["maxima"]["mp"],"transfer exceeds the recipient's capacity")
+        require(other["resources"]["mp"]+amount<=c.mana_ceiling(db,other),"transfer exceeds the recipient's capacity")
     rider=plan.get("rider")
     if (rider and rider["kind"]!="slow") or e["op"]=="displace":
         require(isinstance(a.get("displacement_feasible"),bool),"declare displacement feasibility before rolling")
@@ -845,7 +861,7 @@ def cast(db,a,rolls,ritual=False):
             result["displacement"]="push"
         elif e["op"]=="transfer":
             # Personal MP only, beyond the casting cost: never vitality, never reservoir charge.
-            require(caster["resources"]["mp"]>=amount,"insufficient personal mana to transfer")
+            require(c.spendable_mp(caster)>=amount,"insufficient personal mana to transfer")
             caster["resources"]["mp"]-=amount;other["resources"]["mp"]+=amount
             result["transferred_mp"]=amount
         elif e["op"] in ("heal","mend"):
@@ -1596,7 +1612,7 @@ def work(db,a,rolls):
         charges=actor.setdefault("charges",{})
         old=charges.get(key,0)
         amount=integer(a["amount"],1)
-        require(actor["resources"]["mp"] is not None and amount<=actor["resources"]["mp"] and old+amount<=d["reservoir_mp"],"insufficient mana or capacity")
+        require(actor["resources"]["mp"] is not None and amount<=c.spendable_mp(actor) and old+amount<=d["reservoir_mp"],"insufficient mana or capacity")
         seconds=integer(a["seconds"],1)
         # Reservoir Keeper: progress per hour at its percentage; MP stays conserved (whole MP, round the time up).
         pct=max([100]+c.perk_effects(db,actor).get("reservoir_transfer_pct",[]))
@@ -1879,7 +1895,8 @@ def cast_quote(db,q):
     fields(q,("actor","spell","requirements","distance_m"),("reservoirs","overcast","proposal","modification"))
     actor=c.load(db,q["actor"]);living(actor,True)
     plan=spell_plan(db,q,actor,q["spell"],c.record(db,q["spell"],{"spell"}))
-    draws,remainder=reservoir_draws(actor,q.get("reservoirs",[]),plan["cost"])
+    draws,remainder=reservoir_draws(db,actor,q.get("reservoirs",[]),plan["cost"])
+    draws={f"{name}:{kind}":mp for (name,kind),mp in draws.items()}
     personal=min(actor["resources"]["mp"],remainder)
     sacrifice=2*(remainder-personal)
     cap=c.derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)-sacrifice

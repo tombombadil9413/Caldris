@@ -65,7 +65,7 @@ def dispel(db, a, rolls):
     require(n == tried, "already attempted: a new attempt needs a DM-recorded change of circumstances")
     price = plan["cost"]
     reservoirs = a.get("reservoirs", [])
-    _, remainder = e.reservoir_draws(caster, reservoirs, price)
+    _, remainder = e.reservoir_draws(db, caster, reservoirs, price)
     life = 2 * max(0, remainder - caster["resources"]["mp"])
     require(life < caster["resources"]["hp"] and (not life or a["vitality"] is True), "insufficient authorized payment")
     e.consume_turn(db, ident)
@@ -99,7 +99,7 @@ def prepare_counter(db, spec, source, entry, plan):
     observed(db, who, spec["observed"], integer(spec["distance_m"]), True)
     e.turn_available(db, who, True)   # in battle the counterspeller's reaction must be available
     reservoirs = spec.get("reservoirs", [])
-    _, remainder = e.reservoir_draws(counter, reservoirs, cplan["cost"])
+    _, remainder = e.reservoir_draws(db, counter, reservoirs, cplan["cost"])
     life = 2 * max(0, remainder - counter["resources"]["mp"])
     require(life < counter["resources"]["hp"] and (not life or spec["vitality"] is True), "insufficient authorized payment")
     return dict(who=who, actor=counter, plan=cplan, reservoirs=reservoirs, vitality=spec["vitality"], spell=ref)
@@ -133,5 +133,5 @@ def audit(db):
         require(r["tier"] == entry["tier"] and r["currents"] == k.encode(sorted(entry["currents"])), "effect basis mismatch")
     require(db.execute("SELECT count(*) FROM effect_basis").fetchone()[0] ==
             db.execute("SELECT count(*) FROM effect_basis b JOIN effect e ON e.id=b.effect").fetchone()[0], "orphan effect basis")
-    for table in ("fixed_facility", "facility_grant", "facility_claim"):
-        require(not db.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone(), "facility relations await their handler")
+    from . import professions
+    professions.audit_facilities(db)   # integration: the installed handler audits claims, grants, projects and capacity

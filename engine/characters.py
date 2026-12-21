@@ -403,9 +403,31 @@ def mastery_stage(actor,ref):
     return "Mastered" if units>=60*3600 else "Refined" if units>=20*3600 else "Learned"
 
 
+# Integration (B4/B11): free-MP ceiling, regeneration, clamp, payment, transfer, ritual reservation and capture use
+# mana_ceiling/spendable_mp. Advertised after the native combined tests (test_integration).
+CAPTURE_ESCROW_V1=True
+
+
+def mana_ceiling(db,actor):
+    """Integration (A-I6 + B11): the recoverable upper bound of free current MP: the actual maximum less open
+    production capture escrow (already withheld). A ritual reservation is not debited and so never lowers it."""
+    from .professions import free_mana_ceiling
+    return free_mana_ceiling(db,actor)
+
+
+def spendable_mp(actor):
+    """Free current MP: current MP less a ritual's reservation (reserved, not yet debited). None without mana."""
+    mp=actor["resources"]["mp"]
+    return None if mp is None else max(0,mp-actor.get("ritual",{}).get("cost",0))
+
+
 def clamp(db,actor,ident):
     previous_hp=actor["resources"]["hp"]
+    if "consumable.endurance_elixir" in actor["modifiers"]:   # an in-flight copy may predate an expiry (B6)
+        from .professions import sync_endurance
+        sync_endurance(db,ident,actor)
     maxima=derived(db,actor)["maxima"]
+    maxima["mp"]=mana_ceiling(db,actor)   # the actual maximum less any withheld capture escrow, counted once
     maxima["hp"]=max(0,maxima["hp"]-actor.get("vitality",0))
     for pool,cap in maxima.items():
         actor["resources"][pool]=None if cap is None else min(actor["resources"][pool],cap)
@@ -829,7 +851,7 @@ def dispatch(db,a,rev,rng,aid,slot):
         if pools["mp"] is not None:
             from .encounter import recover_mana
             recover_mana(db,actor,result["seconds"]-start,before)
-            if blocks: pools["mp"]=maxima["mp"]
+            if blocks: pools["mp"]=mana_ceiling(db,actor)
         if pools["hp"]>0: actor["life"]="alive"
         actor.update(rest_seconds=duration,rest_until=result["seconds"])
         result["resources"]=dict(pools)

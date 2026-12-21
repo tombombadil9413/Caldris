@@ -14,6 +14,10 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
+# Integration (B12): charge_bound_reservoir is terminal in action batches and a mid-charge decision issues a stable
+# partial receipt (professions.charge_bound_reservoir). Advertised only after the native tests in test_integration.
+BOUND_CHARGE_V1=True
+
 def connect(path,version_required=11):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
@@ -149,7 +153,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
-    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op=="use_item"):
+    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op=="use_item"):
         # Round two A1: no overlapping activity while a ritual is in progress (a battle start interrupts it).
         row=db.execute("select json_type(document,'$.ritual') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"continue or cancel the ritual in progress first")
@@ -178,6 +182,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in features.DM_ACTIONS:
         require(dm,"DM adjudication required")
         return features.dispatch(db,a,encounter.Rolls(rng))
+    if op in professions.FACILITY_DM_ACTIONS:   # integration B1/B10: authenticated DM only, before receipt replay
+        require(dm,"DM adjudication required")
+        return professions.facility_admin(db,a)
     from . import zones
     if op in zones.DM_ACTIONS:
         require(dm,"DM adjudication required")
@@ -255,8 +262,8 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, creatures, features, social, stories, timeline, zones
-    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS
+    from . import accounts, creatures, features, professions, social, stories, timeline, zones
+    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS | professions.FACILITY_DM_ACTIONS
             | {"open_offer", "close_offer", "dm_condition", "damage_item"})
 
 
@@ -312,7 +319,7 @@ def transact(db,q,rng=None,*,dm=False):
                 # M7: a migration review precedes any legacy player decision that may depend on it.
                 review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
             require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
-            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","work_project","harvest","meditate") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

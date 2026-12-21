@@ -1001,7 +1001,7 @@ def ability(db, a, rolls):
     if form in FORMS:
         return FORMS[form](db, a, rolls)
     fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"),
-           ("harm", "target_reaction", "reaction_item", "sight_dependent", "visible", "resistance"))
+           ("harm", "target_reaction", "reaction_item", "sight_dependent", "visible", "resistance", "resistance_reaction"))
     label(a["reason"], 2000)
     ident, target = a["actor"], a["target"]
     require(ident != target, "an innate attack targets another creature")
@@ -1022,11 +1022,19 @@ def ability(db, a, rolls):
     require("reaction_item" not in a, "creature magical resistance resolution is not a physical attack")
     rider_scene(db, "condition:" + str(spec["rider"]) in ENCOUNTER_BOUND)
     require(beast["resources"]["mp"] is not None and beast["resources"]["mp"] >= spec["mp"], "insufficient creature mana")
+    prepared = None
+    if "resistance_reaction" in a:
+        # Clear Thought: a charged reaction, prepared and validated before any payment or RNG, spent exactly once.
+        require(spec["form"] == "resisted" and spec.get("against") == "fear", "no magical fear to resist")
+        from . import bindings
+        prepared = bindings.resistance_reaction(db, target, other, a["resistance_reaction"], cause="magical_fear")
     resistance = None
     if spec["form"] == "resisted":
         cause = "supernatural_fear" if spec.get("against") == "fear" and spec.get("current") else None
         resistance = resistance_terms(db, target, spec["attribute"], spec["dc"], a.get("resistance"),
                                       "Resist " + a["ability"], spec.get("against"), cause)
+        if prepared:
+            resistance = dict(resistance, modifier=resistance["modifier"] + prepared[0]["modifier"])
     e.consume_turn(db, ident)
     payment = e.pay(db, ident, beast, spec["mp"], False, ())
     beast["rest_until"] = None
@@ -1051,6 +1059,9 @@ def ability(db, a, rolls):
         landed, crit = not test["met_dc"], False
     e.save(db, ident, beast)
     result["applied"] = landed
+    if prepared:
+        result["resistance_reaction"] = e.spend_item_reaction(db, target, other, prepared)
+        e.save(db, target, other)
     if landed and other.get("life", "alive") != "dead":
         other = c.load(db, target)
         if damaging:
