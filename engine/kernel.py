@@ -327,6 +327,13 @@ def transact(db,q,rng=None,*,dm=False):
             for i,a in enumerate(actions):
                 if i:
                     require(not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(),"pending private settlement")
+                    # QA-P2-03: a scheduled player decision is a barrier between actions, and any action that let
+                    # world time pass is terminal (timed item application included), whatever its op. Both refuse
+                    # the whole batch, which rolls back.
+                    now=state(db)
+                    require(now["waiting"] is None,"answer the pending decision first")
+                    require(now["seconds"]==clock,"advance is terminal; resume after any interruption")
+                clock=state(db)["seconds"]
                 result["outcomes"].append(overload.run(db,a,aid,i,rev,rng,dm))
             scope.rotate(db)
             db.execute("insert into transaction_log values(?,?,?,?)",(aid,rev,payload,encode(result)))

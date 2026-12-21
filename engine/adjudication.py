@@ -48,7 +48,8 @@ def release(db,a,rolls):
     else:
         require((ident==target and route in ("escape","recover")) or
                 (ident not in (source,target) and route=="assist" and a.get("adjacent") is True),"invalid condition assistance or escape")
-        require(actor["place"]==c.load(db,target)["place"],"target out of reach")
+        from .atlas import colocated
+        require(colocated(db,[ident,target]),"target out of reach")
         e.consume_turn(db,ident)
         if row["cause"]=="creature":
             from .creatures import escape

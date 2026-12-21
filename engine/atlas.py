@@ -282,6 +282,21 @@ def presence(db,actor):
                 generation=r["generation"],terms=json.loads(r["terms"]),reason=r["reason"])
 
 
+def colocated(db,people):
+    """Whether these creatures share an effective presence (one place, or one shared travel encounter)."""
+    try:
+        together(db,people)
+    except ValueError:
+        return False
+    return True
+
+
+def fixed_place(db,actor):
+    """The authored place an actor effectively occupies; None while it is in transit."""
+    p=presence(db,actor)
+    return dict(id=p["place"],version=p["version"]) if p["kind"]=="place" else None
+
+
 def together(db,people):
     places=[presence(db,p) for p in set(people)]
     if not places:

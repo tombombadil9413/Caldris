@@ -238,6 +238,10 @@ def mass(db,actor):
 def visible_lot(db, line):
     from .bindings import energy_at
     result = {**line, "lot":identity(line), "location":where(line), **item_info(db, line)}
+    if "capture" in line:
+        # QA-P2-07: the player sees the dose's stored mana only. The maker and project stay in the save record,
+        # where the checkpoint reconciles them; they are not disclosed through a lot's description.
+        result["capture"] = {"mp": line["capture"]["mp"]}
     if line.get("energy"):
         result["energy"] = {r["id"]:energy_at(db, line, r) for r in line["enchants"] if r["id"] in line["energy"]}
     return result

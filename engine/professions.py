@@ -569,7 +569,8 @@ def area_dose(db, actor, ident, declaration, terms, factor, rolls):
         integer(target["separation_m"], 0, terms["radius"])
         other = actor if who == ident else c.load(db, who)
         combat.living(other)
-        require(other["place"] == actor["place"], "exposed creature is not present")
+        from .atlas import colocated
+        require(colocated(db, [ident, who]), "exposed creature is not present")
         combat.harm_for(db, other, target["harm"])
         require(target["harm"]["penetration"] == 0, "dose does not penetrate armor")
         people[who] = other
@@ -615,10 +616,11 @@ def charge_bound_reservoir(db, actor, action):
     amount = integer(action["amount"], 1)
     require(not balance["stranded"] and amount <= balance["capacity"] - balance["stored"]
             and amount <= c.spendable_mp(actor), "insufficient mana or bound storage")
-    speed = 40 if c.perk_effect(db, actor, "reservoir_transfer_speed") else 60
+    # QA-P2-06: the authored Reservoir Keeper percentage, as on the ordinary reservoir path (60 s per MP at 100%).
+    pct = max([100] + c.perk_effects(db, actor).get("reservoir_transfer_pct", []))
     start = kernel.state(db)["seconds"]
-    result = kernel.advance(db, amount * speed)
-    transferred = (result["seconds"] - start) // speed
+    result = kernel.advance(db, -(-amount * 60 * 100 // pct))
+    transferred = min(amount, (result["seconds"] - start) * pct // 6000)
     balance["stored"] += transferred
     line["bound_mp"] = balance
     actor["resources"]["mp"] -= transferred
@@ -680,7 +682,8 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
     elif op=="transfer_item":
         require(a["target"]!=ident,"use move_item for owned inventory")
         target=c.load(db,a["target"])
-        require(target["place"]==actor["place"],"recipient not at same place")
+        from .atlas import colocated
+        require(colocated(db,[ident,a["target"]]),"recipient not at same place")
         line=eq.lot(actor,a["lot"]);n=qty.validate(a,kernel.lookup(db,line["entry"]["id"],line["entry"]["version"]))
         require(eq.where(line) in eq.ON_BODY,"item not present")
         eq.transfer_tree(db, actor, target, line, identifier(a["new_lot"]), n)

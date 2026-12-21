@@ -644,9 +644,13 @@ def cast_area(db,a,rolls):
         fields(x,("target","reason"));label(x["reason"])
         require(x["target"] not in ids,"a creature cannot be both exposed and excluded")
     people={t:(caster if t==ident else c.load(db,t)) for t in ids}
+    from .atlas import colocated, fixed_place
     for t,other in people.items():
         living(other)
-        require(other.get("place")==caster.get("place"),"exposed creature is not present")
+    # QA-P2-04 audit: effective presence (a journey is not its stored origin), before payment or dice.
+    require(colocated(db,[ident]+ids),"exposed creature is not present")
+    if plan.get("zone"):
+        require(fixed_place(db,ident)==caster.get("place"),"a persistent zone needs a fixed place")
     for t in exposed: harm_for(db,people[t["target"]],t["harm"])   # R-M8-08 (c), before payment or dice
     zone=plan.get("zone")
     if zone:   # A2: a persistent zone is maintained by concentration, within the caster's capacity

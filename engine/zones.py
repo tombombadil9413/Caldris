@@ -60,7 +60,9 @@ def exposure(db, a, rolls):
         label(t["basis"]); harm_terms(t["harm"])
         require(t.get("cover", "none") in COVER, "a totally covered creature cannot be exposed")
         other = c.load(db, t["target"]); living(other)
-        require(k.encode(other.get("place")) == row["place"], "the creature is not at the zone's place")
+        # QA-P2-04: the creature's effective presence, not its stored place, against the zone's fixed place.
+        from .atlas import fixed_place
+        require(k.encode(fixed_place(db, t["target"])) == row["place"], "the creature is not at the zone's place")
         harm_for(db, other, t["harm"])
         require(not db.execute("select 1 from zone_hit where zone=? and target=? and round=?", (row["effect"], t["target"], now)).fetchone(),
                 "this creature was already exposed to the zone this round")

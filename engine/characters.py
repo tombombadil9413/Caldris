@@ -581,7 +581,8 @@ def linked_modifiers(db, action, actor, context):
     ids, subject = action.get("linked"), action.get("subject")
     require(isinstance(ids, list) and 0 < len(ids) <= 8 and len(set(ids)) == len(ids) and subject is not None, "declare the linked benefits and their subject")
     other = load(db, label(subject))
-    require(subject == action["actor"] or other.get("place") == actor.get("place"), "the subject is not present")
+    from .atlas import colocated
+    require(subject == action["actor"] or colocated(db, [action["actor"], subject]), "the subject is not present")
     from .catalogue_map import spell_program
     from .encounter import stop_effect
     best = {}
@@ -784,6 +785,8 @@ def dispatch(db,a,rev,rng,aid,slot):
         require(current is not None,"pool unavailable")
         amount=integer(a["amount"],1,current)
         require(pool!="hp" or current>amount,"zero HP requires injury handler M3")
+        # QA-P2-05: a voluntary spend cannot draw on MP an open ritual has reserved.
+        require(pool!="mp" or amount<=spendable_mp(actor),"insufficient unreserved mana")
         actor["resources"][pool]-=amount
         actor["rest_until"]=None
         result={"pool":pool,"remaining":current-amount}
