@@ -166,6 +166,15 @@ for key in ("remote_counterspell", "remote_dispel"):
     require(found[key]["accepted"] is False and found[key]["draws"] == 0 and found[key]["revision_change"] == 0, key + " must refuse")
 require(found["remote_dispel"]["effect_removed"] is False, "remote dispel must not remove the effect")
 require(found["unpaid_capture"]["checkpoint_rejected"] is True, "unpaid capture must be rejected at the checkpoint")
+seal = subprocess.run([sys.executable, "-B", str(RUNTIME / "review/m8/parallel/independent_seal_probe.py")], cwd=RUNTIME / "tests",
+                      env=dict(os.environ, PYTHONPATH=f"{RUNTIME / 'review/m8/parallel'}:{RUNTIME}:{RUNTIME / 'tests'}"),
+                      capture_output=True, text=True)
+require(seal.returncode == 0, "seal probe failed: " + seal.stderr[-500:])
+control, remote = json.loads(seal.stdout)
+require(control["accepted"] and control["seal_bonus_after"] == 0, "same-place seal dispel must succeed")
+require(not remote["accepted"] and remote["draws"] == 0 and remote["mp_spent"] == 0 and remote["revision_change"] == 0
+        and remote["seal_bonus_after"] > 0, "remote seal dispel must refuse with nothing spent")
+results["qa_p2_seal_probe"] = remote["error"]
 results["qa_p2_probe"] = {k: found[k].get("error") or found[k].get("checkpoint_rejected") for k in found}
 
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.

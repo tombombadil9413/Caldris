@@ -621,3 +621,73 @@ class CapturedDoseCheckpoint(r2.Round2):
             self.assertEqual((sheet["resources"]["mp"], professions.reserved_capture(sheet)), before)
             self.assertEqual(c.spendable_mp(sheet), sheet["resources"]["mp"])
             self.assertEqual(c.mana_ceiling(again, sheet), c.derived(again, sheet)["maxima"]["mp"])
+
+
+import test_m83_features as m83
+from engine import features as feat
+
+
+class SealAnchor(m83.Objects):
+    """QA-P2-01 residual: Arcane Seal is anchored to its sealed container, never to the sealer."""
+
+    def sealed(self):
+        self.make("pc")
+        self.learn("sealer", [m83.SEAL], **m83.LV2)
+        self.learn("dispeller", [am.DISPEL], **m83.LV2)
+        box = self.box(hp=10)
+        effect = self.op(dict(op="cast", actor="sealer", spell=m83.SEAL, feature=box, distance_m=0,
+                              requirements=m83.req(m83.SEAL), vitality=False, public=True))["effect_id"]
+        return box, effect
+
+    def attempt(self, effect, faces, key="seal-dispel", dm=True):
+        rev = k.state(self.db)["revision"]
+        request = dict(id=key, expected_revision=rev, actions=[dict(
+            op="cast", actor="dispeller", effect_id=effect, spell=am.DISPEL, distance_m=1,
+            requirements=am.req(am.DISPEL), vitality=False, observed="attested", public=True)])
+        return request, k.transact(self.db, request, Faces(faces), dm=dm)
+
+    def frozen(self, box):
+        return (k.state(self.db)["revision"], self.db.execute("SELECT count(*) FROM dice").fetchone()[0],
+                c.load(self.db, "dispeller"), feat.seal_bonus(self.db, box))
+
+    def test_the_effect_anchor_resolves_every_dispellable_kind(self):
+        box, effect = self.sealed()
+        row = self.db.execute("SELECT * FROM effect WHERE id=?", (effect,)).fetchone()
+        self.assertEqual(row["target"], "sealer")                              # the row names the caster ...
+        self.assertEqual(antimagic.anchor(self.db, row), ("feature", feat.row(self.db, box)["place"]))   # ... the anchor is the box
+
+    def test_a_dispeller_with_the_departed_sealer_is_refused_with_nothing_spent(self):
+        box, effect = self.sealed()
+        relocate(self, "sealer")
+        relocate(self, "dispeller")
+        before = self.frozen(box)
+        with self.assertRaisesRegex(ValueError, "not where the dispeller is"):
+            self.attempt(effect, [20, 1])
+        self.assertEqual(self.frozen(box), before)
+        self.assertFalse(self.db.execute("SELECT 1 FROM dispel_attempt").fetchone())
+
+    def test_a_dispeller_at_the_container_succeeds_while_the_sealer_is_elsewhere_and_retries_exactly(self):
+        box, effect = self.sealed()
+        relocate(self, "sealer")
+        rev = k.state(self.db)["revision"]
+        with self.assertRaisesRegex(ValueError, "DM adjudication required"):    # attestation is DM-only, before replay
+            self.attempt(effect, [20, 1], dm=False)
+        self.assertEqual(k.state(self.db)["revision"], rev)
+        request, out = self.attempt(effect, [20, 1])
+        self.assertTrue(out["outcomes"][0]["applied"])
+        self.assertEqual(feat.seal_bonus(self.db, box), 0)
+        self.assertEqual(k.transact(self.db, request, Faces([]), dm=True), out)  # exact retry, no new roll
+        with self.assertRaisesRegex(ValueError, "DM adjudication required"):    # unauthorized replay: no receipt
+            k.transact(self.db, request, Faces([]))
+
+    def test_a_missing_or_inconsistent_seal_anchor_fails_closed(self):
+        box, effect = self.sealed()
+        self.db.execute("UPDATE feature SET place='fixture.place-b' WHERE effect=?", (effect,))
+        before = self.frozen(box)
+        with self.assertRaisesRegex(ValueError, "inconsistent effect anchor"):
+            self.attempt(effect, [20, 1])
+        self.assertEqual(self.frozen(box), before)
+        self.db.execute("PRAGMA foreign_keys=OFF")
+        self.db.execute("DELETE FROM feature WHERE effect=?", (effect,))
+        with self.assertRaisesRegex(ValueError, "missing effect anchor"):
+            self.attempt(effect, [20, 1], key="seal-dispel-2")

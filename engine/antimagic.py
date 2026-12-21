@@ -41,19 +41,46 @@ def observed(db, who, how, distance, live_cast):
                            (who, distance)).fetchone(), "no native sensory result reaches this magic")
 
 
-def anchored(db, ident, effect):
-    """The dispeller must actually be where the effect is: a zone's fixed place, else the affected creature's
-    effective presence (place or shared travel encounter). Sensory reach and attestation never create presence."""
-    from .atlas import presence, together
+def anchor(db, effect):
+    """The authoritative location of a dispellable effect (QA-P2-01 audit). Every basis-pinned effect is one of:
+    a zone (fixed at the zone's place; its effect row names the caster), a seal or other feature-bound effect (the
+    feature and, for a seal, its subject container; its effect row also names the caster), or an effect on a creature
+    (its target). A zone or seal channel without its anchor row, or a seal whose container disagrees, fails closed.
+    Returns ("place", place key) or ("actor", id)."""
+    import json
     zone = db.execute("SELECT place FROM zone WHERE effect=?", (effect["id"],)).fetchone()
+    feature = db.execute("SELECT * FROM feature WHERE effect=?", (effect["id"],)).fetchone()
+    require(not (zone and feature), "inconsistent effect anchor")
     if zone:
-        here = presence(db, ident)
-        import json
         place = json.loads(zone["place"])
-        require(here["kind"] == "place" and (here["place"], here["version"]) == (place["id"], place["version"]),
+        return "zone", (place["id"], place["version"])
+    if feature:
+        spot = feature["place"]
+        if feature["subject_feature"] is not None:
+            container = db.execute("SELECT place FROM feature WHERE id=?", (feature["subject_feature"],)).fetchone()
+            require(container and container["place"] == spot, "inconsistent effect anchor")
+        if feature["subject_actor"] is not None:
+            return "actor", feature["subject_actor"]
+        return "feature", spot
+    require(not effect["channel"].startswith(("zone:", "seal:")), "missing effect anchor")
+    return "actor", effect["target"]
+
+
+def anchored(db, ident, effect):
+    """The dispeller must actually be where the effect is anchored: same place (or shared travel encounter) as an
+    affected creature, at a zone's fixed place, or where a sealed container or other feature is. Sensory reach and
+    DM attestation never create presence."""
+    from .atlas import presence, together
+    from .features import where
+    kind, spot = anchor(db, effect)
+    if kind == "actor":
+        together(db, [ident, spot])
+    elif kind == "zone":
+        here = presence(db, ident)
+        require(here["kind"] == "place" and (here["place"], here["version"]) == spot,
                 "the effect is not where the dispeller is")
     else:
-        together(db, [ident, effect["target"]])
+        require(where(db, ident) == spot, "the effect is not where the dispeller is")
 
 
 def dispel(db, a, rolls):
