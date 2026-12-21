@@ -28,11 +28,13 @@ STAMP = (1980, 1, 1, 0, 0, 0)
 
 
 def included(name):
-    """Everything tracked except spec/ (creative-process specifications) and the published QA kit folders, whose
+    """Everything tracked except spec/ (creative-process specifications), earlier host candidates and the published QA kit folders, whose
     archives are verified separately. Historical checkpoints and evidence stay: the regression suite reads them."""
     path = PurePosixPath(name)
     if path.parts[0] == "spec" or name.endswith(".pyc") or "__pycache__" in path.parts:
         return False
+    if path.parts[:2] == ("review", "beta") and len(path.parts) > 2 and path.parts[2].startswith("distribution-"):
+        return False   # earlier published host candidates are delivered separately, never nested in a later one
     return not any(part.startswith("integration-evidence") for part in path.parts)
 
 
