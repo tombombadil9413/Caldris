@@ -17,7 +17,7 @@ are in the delivery note that accompanies the archive.
   - the distribution verifier;
 - **the five pinned catalogue source archives**, which the staging workflow imports;
 - **the docs:** `BETA-QUICKSTART.md` (the player and host commands), this file, `BETA-WORLD-STAGING.md` and the beta backlog;
-- **`tests/`**, used by the verifier;
+- **`tests/`**, with the historical checkpoints and evidence the regression suite reads;
 - **`DISTRIBUTION.json`**: the commit, tree, build, runtime fingerprint and the SHA-256 of every member.
 
 The bug-report tool is a host tool. It is not bundled in save archives. Run every command from the installed

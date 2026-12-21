@@ -6,9 +6,9 @@ The archive holds the installed host, not only the portable save runtime:
   * engine/, caldris.py, catalogues/, authoring/ and dm/ (the native runtime and authoring contracts);
   * beta/ (Report Bug inbox, host check, staging workflow, this builder and the distribution verifier);
   * the five pinned catalogue source archives the staging workflow imports;
-  * tests/ (for verify_distribution.py), BETA-QUICKSTART.md, BETA-HOST-SETUP.md, BETA-WORLD-STAGING.md and the docs;
+  * tests/ with the historical checkpoints and evidence they read, BETA-QUICKSTART.md, BETA-HOST-SETUP.md, BETA-WORLD-STAGING.md and the docs;
   * DISTRIBUTION.json: commit, tree, build, runtime fingerprint and the SHA-256 of every member.
-It leaves out spec/, old staging checkpoints, published QA kits and every other archive. No private material is
+It leaves out spec/ and the published QA kit folders. No private material is
 in the repository, so none can be packaged; a private world is staged separately with BETA-WORLD-STAGING.md.
 """
 import hashlib
@@ -28,16 +28,12 @@ STAMP = (1980, 1, 1, 0, 0, 0)
 
 
 def included(name):
+    """Everything tracked except spec/ (creative-process specifications) and the published QA kit folders, whose
+    archives are verified separately. Historical checkpoints and evidence stay: the regression suite reads them."""
     path = PurePosixPath(name)
-    top = path.parts[0]
-    if top in ("spec", "checkpoint", "evidence") or name.endswith(".pyc") or "__pycache__" in path.parts:
+    if path.parts[0] == "spec" or name.endswith(".pyc") or "__pycache__" in path.parts:
         return False
-    if name.endswith(".zip"):
-        return name in KEEP_ARCHIVES or name.startswith("tests/fixtures/")
-    if top == "review":
-        return name in KEEP_ARCHIVES or name.startswith("review/m8/AUTHORED-WORLD") or name in (
-            "review/m8/BETA-BACKLOG.md", "review/m8/ledger.json", "review/m8/summary.json")
-    return True
+    return not any(part.startswith("integration-evidence") for part in path.parts)
 
 
 def members(commit):

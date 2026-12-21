@@ -115,7 +115,8 @@ def regression(full):
                           capture_output=True, text=True)
     tail = (proc.stderr or proc.stdout).strip().splitlines()
     if proc.returncode != 0:
-        fail("regression: " + "\n".join(tail[-20:]))
+        failed = [line for line in tail if line.startswith(("FAIL:", "ERROR:"))]
+        fail("regression:\n" + "\n".join(failed[:60] + tail[-3:]))
     return [line for line in tail if line.startswith(("Ran ", "OK"))]
 
 

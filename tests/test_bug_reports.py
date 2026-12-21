@@ -252,7 +252,7 @@ class BugReports(unittest.TestCase):
         other = self.root.parent / "declared-scratch-root"
         with mock.patch.dict(os.environ, {"CALDRIS_EPHEMERAL_ROOTS": str(other)}):
             self.assertTrue(bugreport.ephemeral(other / "inbox"))
-        self.assertFalse(bugreport.ephemeral(ROOT.parent / "elsewhere"))
+        self.assertFalse(bugreport.ephemeral("/srv/caldris-persistent/bug-reports"))   # not under a temporary root
 
     def test_host_check_demonstrates_a_write_without_claiming_persistence(self):
         check = bugreport.host_check(dict(inbox=str(self.inbox), allow_ephemeral=True))
