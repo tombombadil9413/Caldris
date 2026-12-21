@@ -586,6 +586,7 @@ def area_dose(db, actor, ident, declaration, terms, factor, rolls):
 
 
 def charge_bound_reservoir(db, actor, action):
+    require(getattr(kernel, "BOUND_CHARGE_V1", False), "bound charging awaits shared time dispatch")
     line = eq.lot(actor, identifier(action["lot"]))
     require(eq.where(line) in eq.RESERVOIR_LOCATIONS and qty.amount(line) == qty.SCALE,
             "own accessible reservoir required")
@@ -981,12 +982,24 @@ def facility_admin(db, action):
         cursor = db.execute("UPDATE fixed_facility SET operational=? WHERE id=?", (operational, ident))
         require(cursor.rowcount == 1, "unknown fixed workshop")
         claims = [] if operational else db.execute("SELECT actor FROM facility_claim WHERE facility=?", (ident,)).fetchall()
+    interrupt_facility_claims(db, claims)
+    return {"concealed": True}
+
+
+def interrupt_facility_claims(db, claims):
     for entry in claims:
         who = entry["actor"]
         actor = c.load(db, who)
         combat.interrupt_work(db, who, actor)
         combat.save(db, who, actor)
-    return {"concealed": True}
+
+
+def interrupt_facilities_at(db, place):
+    """Call at the actual authored place closure before any further time advances."""
+    claims = db.execute("SELECT facility_claim.actor FROM fixed_facility "
+                        "JOIN facility_claim ON facility_claim.facility=fixed_facility.id WHERE place=?",
+                        (identifier(place),)).fetchall()
+    interrupt_facility_claims(db, claims)
 
 
 def audit_facilities(db):

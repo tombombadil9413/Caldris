@@ -112,7 +112,11 @@ class Round2(unittest.TestCase):
         self.make("npc")
         self.tx("schedule", actor=None, id="interruption", due=179, notice="Stop here", decision=True)
         before = c.load(self.db, "pc")["resources"]["mp"]
-        req, out = self.request(dict(op="charge_bound_reservoir", actor="pc", lot="store", amount=3, public=True), "charge")
+        from unittest.mock import patch
+        with self.assertRaisesRegex(ValueError, "shared time dispatch"):
+            self.tx("charge_bound_reservoir", lot="store", amount=3)
+        with patch.object(k, "BOUND_CHARGE_V1", True, create=True):
+            req, out = self.request(dict(op="charge_bound_reservoir", actor="pc", lot="store", amount=3, public=True), "charge")
         self.assertEqual(out["outcomes"][0]["transferred"], 2)
         self.assertEqual(c.load(self.db, "pc")["resources"]["mp"], before - 2)
         saved = self.root / "bound.zip"
@@ -129,7 +133,9 @@ class Round2(unittest.TestCase):
 
     def test_quarantine_does_not_refill_on_repeated_draws(self):
         self.reservoir()
-        self.tx("charge_bound_reservoir", lot="store", amount=8)
+        from unittest.mock import patch
+        with patch.object(k, "BOUND_CHARGE_V1", True, create=True):
+            self.tx("charge_bound_reservoir", lot="store", amount=8)
         with self.assertRaisesRegex(ValueError, "cannot fit"):
             self.tx("unbind_item", lot="store", binding=ref("enchant.reservoir_ii"))
         actor = c.load(self.db, "pc")

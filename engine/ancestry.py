@@ -295,7 +295,8 @@ def native_trait_owner(db, actor, package):
 def incidental_abrasion(db, actor, loss, *, cause):
     """Adapter for a native incidental, noncombat wound. Never use on a combat component."""
     loss = integer(loss)
-    if cause in ("incidental_noncombat_abrasion", "noncombat_rough_surface"):
+    if (cause in ("incidental_noncombat_abrasion", "noncombat_rough_surface")
+            and not db.execute("SELECT active FROM encounter_guard").fetchone()[0]):
         if native_trait_owner(db, actor, "ancestry.draconic"):
             return max(0, loss - 1)
     return loss

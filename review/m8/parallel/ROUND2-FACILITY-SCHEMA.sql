@@ -11,6 +11,7 @@ CREATE TABLE fixed_facility (
     slots INTEGER NOT NULL CHECK (slots BETWEEN 1 AND 10000),
     operational INTEGER NOT NULL CHECK (operational IN (0,1))
 );
+CREATE INDEX fixed_facility_by_place ON fixed_facility(place);
 CREATE TABLE facility_grant (
     id TEXT PRIMARY KEY,
     facility TEXT NOT NULL REFERENCES fixed_facility(id),
