@@ -193,13 +193,27 @@ def main(out):
                          covers=(["R-M8-11 selection"] if ident == ancestry.MIXED else [])
                          + [f"check:{c.purpose}" for c in checks if c.context == "active"],
                          pending=pending, blocked=blocked, tests=tests[ident])
-        elif kind == "enchantment" and ident in bindings.CATALOGUE_BINDINGS \
+        elif kind == "enchantment" and (ident in bindings.CATALOGUE_BINDINGS or ident in bindings.REACTION_CANDIDATES) \
                 and bindings.catalogue_effect(dict(id=ident, version=version), doc["data"]) is not None:
-            # M8D: the pinned effect executes on a bound item; no catalogue binding technique is enabled yet.
-            entry.update(status="tested" if tests[ident] else "mapped", mapping="engine/bindings.py CATALOGUE_BINDINGS",
-                         family_handler="M8D.binding." + bindings.CATALOGUE_BINDINGS[ident][1]["group"],
-                         executable=True, acquisition="none", evidence="synthetic prebound",
-                         blocked={"acquisition (binding technique)": "B-ACQUIRE"}, tests=tests[ident])
+            # M8D: the pinned effect executes on a bound item. Integration: only Keen Edge has a technique, and only at
+            # the approved synthetic bench on a dagger; every other binding stays prebound fixture gear.
+            mapped = bindings.CATALOGUE_BINDINGS.get(ident) or bindings.REACTION_CANDIDATES[ident]
+            keen = ident == "enchant.keen_edge"
+            entry.update(status="tested" if tests[ident] else "mapped",
+                         mapping="engine/bindings.py " + ("CATALOGUE_BINDINGS" if ident in bindings.CATALOGUE_BINDINGS
+                                                          else "REACTION_CANDIDATES (ITEM_REACTION_V2)"),
+                         family_handler="M8D.binding." + mapped[1]["group"],
+                         executable=True, acquisition="synthetic fixed facility" if keen else "none",
+                         evidence="synthetic facility" if keen else "synthetic prebound",
+                         blocked={} if keen else {"acquisition (binding technique)": "B-ACQUIRE"},
+                         **({"pending": {"production pairing (only the synthetic bench and dagger are reviewed)": "B-ACQUIRE"}}
+                            if keen else {}), tests=tests[ident])
+        elif kind == "recipe" and ident == "binding.keen_edge":
+            # Integration: the one approved pairing (learned technique, exact bill, authorized synthetic bench, dagger).
+            entry.update(status="partial", mapping="engine/bindings.py technique_plan", family_handler="B12.facility",
+                         executable=True, acquisition="synthetic fixed facility", evidence="synthetic facility",
+                         pending={"production pairing (only the synthetic bench and dagger are reviewed)": "B-ACQUIRE"},
+                         tests=tests[ident])
         else:
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
             if kind == "enchantment" and ident == "enchant.thermal_shunt":
