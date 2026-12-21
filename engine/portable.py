@@ -96,6 +96,8 @@ def validate(db,migrating=False):
         from . import antimagic, zones
         antimagic.audit(db)
         zones.audit(db)
+        from . import professions
+        professions.audit_captured_doses(db)   # QA-P2-02: paid provenance of every captured dose, across owners
     return s
 
 

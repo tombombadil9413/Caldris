@@ -216,6 +216,10 @@ def audit_captured_doses(db):
             if "capture" not in line:
                 continue
             captured = line["capture"]
+            require(isinstance(captured, dict) and set(captured) == {"mp", "maker", "project"}
+                    and type(captured["mp"]) is int and captured["mp"] >= 0
+                    and isinstance(captured["maker"], str) and isinstance(captured["project"], str),
+                    "invalid capture record")
             key = (captured["maker"], captured["project"])
             if key not in totals:
                 maker = c.load(db, key[0])

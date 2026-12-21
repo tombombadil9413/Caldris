@@ -157,6 +157,17 @@ dup, _ = turn(db, "fear-2", [dict(fear, actor="wt2", resistance_reaction=clear)]
 require("reaction spent" in dup["error"], "no duplicate reaction")
 results["clear_thought"] = "one charge, one reaction, refused duplicate"
 
+# 6b. QA-P2-01 and QA-P2-02: the independent Phase 2 probe must now show refusals with zero draws and a rejected checkpoint.
+probe = subprocess.run([sys.executable, "-B", str(RUNTIME / "review/m8/parallel/independent_probe.py")], cwd=RUNTIME / "tests",
+                       env=dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}"), capture_output=True, text=True)
+require(probe.returncode == 0, "probe failed: " + probe.stderr[-500:])
+found = json.loads(probe.stdout)
+for key in ("remote_counterspell", "remote_dispel"):
+    require(found[key]["accepted"] is False and found[key]["draws"] == 0 and found[key]["revision_change"] == 0, key + " must refuse")
+require(found["remote_dispel"]["effect_removed"] is False, "remote dispel must not remove the effect")
+require(found["unpaid_capture"]["checkpoint_rejected"] is True, "unpaid capture must be rejected at the checkpoint")
+results["qa_p2_probe"] = {k: found[k].get("error") or found[k].get("checkpoint_rejected") for k in found}
+
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
 env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
 done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces"],

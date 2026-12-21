@@ -406,3 +406,218 @@ class Layout(unittest.TestCase):
         self.addCleanup(__import__("shutil").rmtree, folder, True)
         k.init(Path(folder) / "s.sqlite", synthetic=True)
         return Path(folder) / "s.sqlite"
+
+
+# ---- Phase 2 corrections: QA-P2-01 (effective presence of anti-magic) and QA-P2-02 (captured-dose provenance) ----
+from copy import deepcopy
+
+import test_stream_a_antimagic as am
+import test_stream_a_zones as zt
+from engine import antimagic, author
+from test_m3 import DART, fixture_records
+
+
+def relocate(case, who):
+    """Fixture setup only: move one actor to the second pinned place. Every action under test is public transact."""
+    origin = deepcopy(next(row for row in fixture_records() if row["kind"] == "origin"))
+    origin["version"] = case.db.execute("SELECT max(version)+1 FROM content WHERE id=?", (origin["id"],)).fetchone()[0]
+    origin["data"]["places"] = [ref("fixture.place-b")]
+    author.author_import(case.db, [origin])
+    actor = c.load(case.db, who)
+    actor.update(place=ref("fixture.place-b"), origin={"id": origin["id"], "version": origin["version"]})
+    encounter.save(case.db, who, actor)
+
+
+class AntiMagicPresence(am.AntiMagic):
+    """QA-P2-01. A claimed distance or a sense is never presence; refusals change nothing and draw nothing."""
+
+    def setUp(self):
+        super().setUp()
+        from engine import catalogue_integration as ci
+        eq.import_equipment(self.db, creature_tests.ROOT / "review/Caldris-Equipment-Materials-v0.1.zip")
+        ci.import_enchantments(self.db, creature_tests.ROOT / "review/Caldris-Enchantments-v0.1.zip")
+
+    def snapshot(self, *who):
+        return (k.state(self.db)["revision"], self.dice(), [c.load(self.db, w) for w in who])
+
+    def test_a_remote_counterspell_is_refused_before_payment_or_dice(self):
+        self.setup_counter()
+        relocate(self, "arc")
+        before = self.snapshot("caster", "arc", "foe")
+        with self.assertRaisesRegex(ValueError, "different locations"):
+            self.bolt([20, 1], counter=self.counter(distance_m=1))
+        self.assertEqual(self.snapshot("caster", "arc", "foe"), before)
+
+    def test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment(self):
+        self.setup_counter()
+        actor = c.load(self.db, "arc")
+        actor["gear"].append(q.put(dict(entry=ref("focus.arcane_lens_sphere"), lot="store", quality="fine",
+                                        enchants=[ref("enchant.reservoir_i")]), q.SCALE))
+        actor["carried_g"] = eq.mass(self.db, actor)
+        encounter.save(self.db, "arc", actor)
+        actor = c.load(self.db, "arc")
+        line = eq.lot(actor, "store")
+        line["bound_mp"] = dict(capacity=eq.reservoir_balance(self.db, line)["capacity"], stored=1, stranded=0)
+        encounter.save(self.db, "arc", actor)
+        mp = self.mp("arc")
+        out = self.bolt([20, 1], counter=self.counter(distance_m=1, reservoirs=[dict(focus="store", compartment="bound", limit=1)]))
+        self.assertTrue(out["countered"]["succeeded"])
+        self.assertEqual(eq.lot(c.load(self.db, "arc"), "store")["bound_mp"]["stored"], 0)
+        self.assertEqual(mp - self.mp("arc"), out["countered"]["payment"]["mp"])
+
+    def remote_dispeller(self, observed):
+        self.mage("druid", [am.BARKSKIN], ("Verdance",))
+        self.mage("arc", [am.DETECT, am.DISPEL])
+        relocate(self, "arc")
+        effect = self.bark("druid")
+        self.op(dict(op="cast", actor="arc", target="arc", spell=am.DETECT, distance_m=0, vitality=False,
+                     requirements=am.req(am.DETECT), public=True))
+        return effect
+
+    def test_a_remote_dispel_by_sense_or_attestation_is_refused_before_payment_or_dice(self):
+        effect = self.remote_dispeller("sense")
+        for how in ("sense", "attested"):
+            before = self.snapshot("arc", "druid")
+            with self.assertRaisesRegex(ValueError, "different locations"):
+                action = dict(op="cast", actor="arc", effect_id=effect, spell=am.DISPEL, distance_m=1,
+                              requirements=am.req(am.DISPEL), vitality=False, observed=how, public=True)
+                rev = k.state(self.db)["revision"]
+                k.transact(self.db, dict(id=f"rd-{how}", expected_revision=rev, actions=[action]), Faces([20, 1]), dm=how == "attested")
+            self.assertEqual(self.snapshot("arc", "druid"), before)
+        self.assertTrue(self.db.execute("SELECT 1 FROM effect WHERE id=?", (effect,)).fetchone())
+        self.assertFalse(self.db.execute("SELECT 1 FROM dispel_attempt").fetchone())
+
+    def test_a_colocated_dispel_still_works_and_a_departed_target_is_refused(self):
+        effect = self.setup_dispel()
+        relocate(self, "ally")                              # the affected creature has left: effective presence differs
+        before = self.snapshot("arc", "ally")
+        with self.assertRaisesRegex(ValueError, "different locations"):
+            self.dispel("arc", effect, [20, 1])
+        self.assertEqual(self.snapshot("arc", "ally"), before)
+
+    def test_a_zone_effect_is_anchored_to_its_place(self):
+        z = zt.Zones("test_vortex_spi_once_per_cast_and_one_exposure_per_target_per_round")
+        z.setUp()
+        self.addCleanup(z.doCleanups)
+        z.caster(zt.VORTEX)
+        out = z.cast(zt.VORTEX, [z.at("a")], [19, 1, 1])
+        row = z.db.execute("SELECT * FROM effect WHERE id=?", (out["zone"],)).fetchone()
+        antimagic.anchored(z.db, "a", row)                  # same place: accepted
+        relocate(z, "a")
+        with self.assertRaisesRegex(ValueError, "not where the dispeller is"):
+            antimagic.anchored(z.db, "a", row)
+
+
+class CapturedDoseCheckpoint(r2.Round2):
+    """QA-P2-02. The shared checkpoint reconciles every captured dose with its paid manufacturing receipt."""
+
+    def crystal(self):
+        self.document("pc", lambda sheet: sheet["modifiers"].update({"fixture": {"INT": 1, "SPI": 4}}))
+        self.document("pc", lambda sheet: sheet["resources"].update(mp=c.derived(self.db, sheet)["maxima"]["mp"]))
+        potion = ref("alchemy.mana_crystal")
+        station = sb.helpers.prod_tests.Manufacturing.stock(self, "pc", potion) if hasattr(sb, "helpers") else \
+            r2.helpers.prod_tests.Manufacturing.stock(self, "pc", potion)
+        self.tx("learn_recipe", recipe=potion, source="Synthetic")
+        return potion, station
+
+    def make_dose(self, count=1):
+        potion, station = self.crystal()
+        start = self.tx("start_project", recipe=potion, project="capture", quality="standard", batch=count, station=station)
+        return start, potion
+
+    def finished(self):
+        start, _ = self.make_dose()
+        self.tx("work_project", project="capture", seconds=start["required_seconds"])
+        self.tx("finish_project", project="capture", faces=[9])
+        return "output/capture/0"
+
+    def corrupt(self, who, lot, **change):
+        actor = c.load(self.db, who)
+        line = eq.lot(actor, lot)
+        for key, value in change.items():
+            if key == "capture":
+                line["capture"] = dict(line["capture"], **value)
+            else:
+                line[key] = value
+        self.db.execute("UPDATE actor SET document=? WHERE id=?", (k.encode(actor), who))
+
+    def refused(self, pattern):
+        rev = k.state(self.db)["revision"]
+        with self.assertRaisesRegex(ValueError, pattern):
+            portable.validate(self.db)
+        archive = self.root / f"bad-{rev}-{pattern[:6]}.zip"
+        try:
+            receipt = portable.export(self.db, archive)
+        except ValueError:
+            return                       # export itself refuses: no archive exists
+        destination = self.root / f"dest-{archive.stem}"
+        with self.assertRaises(ValueError):
+            portable.verified_restore(archive, destination, receipt)
+        self.assertFalse(destination.exists())
+
+    def test_a_valid_capture_validates_splits_transfers_and_replays_exactly(self):
+        lot = self.finished()
+        portable.validate(self.db)
+        self.make("npc")
+        self.tx("transfer_item", lot=lot, count=1, new_lot="gift", target="npc")
+        portable.validate(self.db)
+        saved = self.root / "ok.zip"
+        receipt = portable.export(self.db, saved)
+        portable.verified_restore(saved, self.root / "ok-restored", receipt)
+        with closing(k.connect(self.root / "ok-restored/state.sqlite")) as again:
+            portable.validate(again)
+
+    def test_an_absent_maker_or_project_and_an_incomplete_project_are_refused(self):
+        lot = self.finished()
+        self.corrupt("pc", lot, capture=dict(project="missing"))
+        self.refused("no paid manufacturing receipt")
+        self.corrupt("pc", lot, capture=dict(project="capture", maker="ghost"))
+        with self.assertRaises(ValueError):
+            portable.validate(self.db)
+
+    def test_an_incomplete_project_cannot_back_a_dose(self):
+        start, _ = self.make_dose()
+        actor = c.load(self.db, "pc")
+        actor["gear"].append(q.put(dict(entry=ref("consumable.mana_crystal"), lot="early", quality="standard",
+                                        capture=dict(mp=12, maker="pc", project="capture")), q.SCALE))
+        actor["carried_g"] = eq.mass(self.db, actor)
+        self.db.execute("UPDATE actor SET document=? WHERE id='pc'", (k.encode(actor),))
+        self.refused("no paid manufacturing receipt")
+
+    def test_over_supply_spread_across_owners_and_mislabelled_doses_are_refused(self):
+        lot = self.finished()
+        self.make("npc")
+        actor = c.load(self.db, "npc")
+        extra = q.put(dict(entry=ref("consumable.mana_crystal"), lot="forged", quality="standard",
+                           capture=dict(mp=12, maker="pc", project="capture")), q.SCALE)
+        actor["gear"].append(extra)
+        actor["carried_g"] = eq.mass(self.db, actor)
+        self.db.execute("UPDATE actor SET document=? WHERE id='npc'", (k.encode(actor),))
+        self.refused("exceeds manufactured supply")                 # one paid dose, now two across two owners
+        actor["gear"].remove(extra)
+        actor["carried_g"] = eq.mass(self.db, actor)
+        self.db.execute("UPDATE actor SET document=? WHERE id='npc'", (k.encode(actor),))
+        portable.validate(self.db)
+        self.corrupt("pc", lot, quality="masterwork")
+        self.refused("mana dose|does not match paid")
+        self.corrupt("pc", lot, quality="standard", entry=ref("consumable.mana_elixir"))
+        self.refused("mana dose|does not match paid")
+
+    def test_a_malformed_capture_record_is_a_refusal_not_a_crash(self):
+        lot = self.finished()
+        self.corrupt("pc", lot, capture=dict(mp="12"))
+        with self.assertRaises(ValueError):                   # already refused by inventory validation or the audit
+            portable.validate(self.db)
+
+    def test_capture_ritual_and_bound_accounting_survive_a_trusted_restoration(self):
+        lot = self.finished()
+        actor = c.load(self.db, "pc")
+        before = (actor["resources"]["mp"], professions.reserved_capture(actor))
+        saved = self.root / "trusted.zip"
+        receipt = portable.export(self.db, saved)
+        portable.verified_restore(saved, self.root / "trusted", receipt)
+        with closing(k.connect(self.root / "trusted/state.sqlite")) as again:
+            sheet = c.load(again, "pc")
+            self.assertEqual((sheet["resources"]["mp"], professions.reserved_capture(sheet)), before)
+            self.assertEqual(c.spendable_mp(sheet), sheet["resources"]["mp"])
+            self.assertEqual(c.mana_ceiling(again, sheet), c.derived(again, sheet)["maxima"]["mp"])

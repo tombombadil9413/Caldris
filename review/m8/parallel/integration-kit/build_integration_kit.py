@@ -17,7 +17,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
-ARTIFACT = "Caldris-M8-Integration-Phase1-Kit.zip"
+ARTIFACT = "Caldris-M8-Integration-Phase1-Kit-Corrected.zip"
 HERE = Path(__file__).resolve().parent
 
 

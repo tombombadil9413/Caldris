@@ -41,6 +41,21 @@ def observed(db, who, how, distance, live_cast):
                            (who, distance)).fetchone(), "no native sensory result reaches this magic")
 
 
+def anchored(db, ident, effect):
+    """The dispeller must actually be where the effect is: a zone's fixed place, else the affected creature's
+    effective presence (place or shared travel encounter). Sensory reach and attestation never create presence."""
+    from .atlas import presence, together
+    zone = db.execute("SELECT place FROM zone WHERE effect=?", (effect["id"],)).fetchone()
+    if zone:
+        here = presence(db, ident)
+        import json
+        place = json.loads(zone["place"])
+        require(here["kind"] == "place" and (here["place"], here["version"]) == (place["id"], place["version"]),
+                "the effect is not where the dispeller is")
+    else:
+        together(db, [ident, effect["target"]])
+
+
 def dispel(db, a, rolls):
     """Dispel or Greater Dispel against one observed effect instance with a pinned basis (R-M8-06 (b)-(d))."""
     from . import encounter as e
@@ -59,6 +74,7 @@ def dispel(db, a, rolls):
     basis = db.execute("SELECT * FROM effect_basis WHERE effect=?", (effect["id"],)).fetchone()
     require(basis, "this magic has no pinned opposition basis")   # legacy, creature, item or dose effects
     require(basis["tier"] <= mode["max_tier"], "beyond this dispel's reach")
+    anchored(db, ident, effect)   # QA-P2-01: effective presence with the effect's anchor, before sense, payment or RNG
     observed(db, ident, a["observed"], integer(a["distance_m"]), False)
     n = integer(a.get("circumstance", 0), 0, 1000)
     tried = db.execute("SELECT count(*) FROM dispel_attempt WHERE dispeller=? AND effect=?", (ident, effect["id"])).fetchone()[0]
@@ -86,6 +102,8 @@ def prepare_counter(db, spec, source, entry, plan):
     fields(spec, ("caster", "spell", "distance_m", "requirements", "vitality", "observed"), ("reservoirs",))
     who = spec["caster"]
     require(who != source, "a caster cannot counter their own spell")
+    from .atlas import together
+    together(db, [who, source])   # QA-P2-01: a claimed distance is not presence; same place or shared travel encounter
     counter = c.load(db, who)
     e.living(counter, True)
     ref = spec["spell"]
