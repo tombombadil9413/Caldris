@@ -417,7 +417,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False, *, cause=None):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -456,7 +456,9 @@ def check_terms(db, action, dm=False, *, cause=None):
     from .equipment import physically_demanding
     from .encounter import protection
     if physically_demanding(action):
-        spell_bonus -= protection(db, action["actor"], "condition:pain")
+        # M8.3 Comfort: the strongest active relief reduces the pain-condition check penalty, never below 0.
+        pain = protection(db, action["actor"], "condition:pain")
+        spell_bonus -= max(0, pain - protection(db, action["actor"], "relief:pain")) if pain else 0
     dreaded = False
     if "sight" in action:
         # O1 holds: unable to see makes a sight-reliant check impossible (the DM calls a nonvisual one instead);
@@ -479,7 +481,14 @@ def check_terms(db, action, dm=False, *, cause=None):
         from .creatures import scoped
         floor, extra = scoped(db, actor, action["creature_scope"], action["skill"], context, action.get("against"))
         spell_bonus += extra
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes")},"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    dc = action["dc"]
+    if "opening" in action:
+        # M8.3 Arcane Seal: the DM declares that this check opens a present closed container feature by force or
+        # lockpicking; the strongest active seal on it raises the DC.
+        require(dm, "DM adjudication required")
+        from .features import opening_dc
+        dc = opening_dc(db, action["actor"], action["opening"], integer(dc, 1))
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
@@ -803,6 +812,8 @@ def migrate(source, destination, expected=1):
                     atlas.upgrade(new)
                 from . import limited
                 limited.upgrade(new)   # M8.2 schema 9: no limited-use history exists in a legacy save
+                from . import features
+                features.upgrade(new)   # M8.3 schema 10: a legacy save holds no destructible restraint
                 from . import timeline
                 reviews=timeline.queue_legacy_review(new)
                 new.commit()
@@ -810,7 +821,7 @@ def migrate(source, destination, expected=1):
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":9,"resume":original,"migration_review":reviews}
+    return {"schema":10,"resume":original,"migration_review":reviews}
 
 
 def validate_saved_characters(db):

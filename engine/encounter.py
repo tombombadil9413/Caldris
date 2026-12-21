@@ -81,7 +81,7 @@ def on_due(db,event):
     released(db,held)
 
 
-ENHANCEMENTS=("defense","resistance","ward:","stride:","resist:")
+ENHANCEMENTS=("defense","resistance","ward:","stride:","resist:","relief:")
 
 
 def protection(db,target,channel):
@@ -648,6 +648,9 @@ def cast_area(db,a,rolls):
 
 
 def cast(db,a,rolls):
+    if "feature" in a:
+        from .features import cast_on
+        return cast_on(db,a,rolls)
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
@@ -662,7 +665,15 @@ def cast(db,a,rolls):
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
     require(not plan.get("area"),"declare the area's exposed creatures")
-    require(target==ident or plan.get("targets","self_or_willing")=="self_or_willing","this spell targets only its caster at this mastery")
+    scope=plan.get("targets","self_or_willing")
+    require(scope!="feature","this spell targets a closed container feature")
+    require(target==ident or scope in ("self_or_willing","willing_living","willing_animal"),"this spell targets only its caster at this mastery")
+    if scope=="willing_living":
+        from .creatures import biological
+        biological(db,other,"this spell")   # R-M8-08 (c): a living body, before payment or dice
+    if scope=="willing_animal":
+        from .creatures import terms as creature_terms
+        require(target!=ident and "creature" in other and creature_terms(db,other)["living"],"the target must be a living animal")
     e=plan["effect"]
     condition=None
     if e["op"]=="release":
@@ -801,7 +812,7 @@ def cast(db,a,rolls):
                 require(not db.execute("select 1 from condition_instance where target=? and source=? and kind=?",(target,ident,restraint["condition"])).fetchone(),"condition already applied by source")
                 hp=restraint.get("hp")
                 raw=max(hp["min"],hp["base"]+(plan["stat"]["SPI"] if hp["spi"] else 0)) if hp else 0
-            if e["op"] in ("absorb","check"):  # identical pools and blessings never stack: a recast replaces
+            if e["op"] in ("absorb","check","relief"):  # identical pools, blessings and relief never stack: a recast replaces
                 for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
             key=uuid.uuid4().hex
@@ -815,6 +826,9 @@ def cast(db,a,rolls):
             result["effect_id"]=key
             if restraint:
                 db.execute("insert into condition_instance values(?,?,?,?,?,null)",(key,target,ident,restraint["condition"],"spell"))
+                if hp:   # M8.3: the restraint's authored HP is a persistent feature (R-M8-03/05); unauthored DR is 0
+                    from .features import create_hold
+                    create_hold(db,key,"spell",ref,ident,target,raw,0,restraint["condition"])
                 if restraint["condition"] in ("restrained","hampered"): hold_journey(db,target)
                 result["restraint"]={"condition":restraint["condition"],**({"hp":raw} if hp else {})}
     caster["rest_until"]=None

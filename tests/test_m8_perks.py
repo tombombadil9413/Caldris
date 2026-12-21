@@ -78,7 +78,7 @@ class Coverage(Perks):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 76, "partial": 11, "pending": 38, "blocked": 25})   # M8.2
+        self.assertEqual(counts, {"complete": 77, "partial": 11, "pending": 38, "blocked": 24})   # M8.3 Siegebreaker (M8.2: 76/11/38/25)
 
     def test_a_changed_catalogue_row_fails_closed(self):
         data = copy.deepcopy(c.record(self.db, perk("vit.hardy"), {"perk"}))
@@ -371,7 +371,8 @@ class Entries(Perks):
             "perk.vit.indomitable", "perk.vit.unflagging", "perk.str.relentless_assault", "perk.agi.quick_draw",
             "perk.agi.precision_strike", "perk.agi.dual_weapon_expert", "perk.agi.opportunist", "perk.spi.mana_nexus")
         LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
-                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan")
+                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan",
+                                  "perk.str.siegebreaker")   # M8.3: its prerequisite Laborer's Strength is pending
         self.assertEqual({k for k, p in cm.PERKS.items() if cm.perk_status(p) == "complete"},
                          set(PURCHASABLE) | set(LOCKED_BY_PREREQUISITE))
         for i, key in enumerate(PURCHASABLE):
@@ -407,7 +408,8 @@ class Entries(Perks):
 
     def test_complete_entries_behind_a_pending_prerequisite_stay_locked(self):
         LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
-                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan")
+                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan",
+                                  "perk.str.siegebreaker")   # M8.3: its prerequisite Laborer's Strength is pending
         for key in LOCKED_BY_PREREQUISITE:
             with self.subTest(key):
                 prereq = c.record(self.db, {"id": key, "version": 1}, {"perk"})["prerequisites"][0]

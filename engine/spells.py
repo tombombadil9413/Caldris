@@ -7,7 +7,7 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
@@ -36,7 +36,9 @@ def validate_restraint(r,staged=False):
         fields(r["hp"],("base","min","spi"));integer(r["hp"]["base"],1,500);integer(r["hp"]["min"],1,500);boolean(r["hp"]["spi"])
 # R-M8-04: triggers follow the incoming attack's actual nature, not whether a spell or a weapon produced it.
 TRIGGERS=("physical_attack","material_projectile","supernatural_damage","damage","sight_attack","fall")
-TARGETS=("self","self_or_willing")
+# M8.3: willing_living (a living body, R-M8-08(c)); willing_animal (another willing living creature sheet, never a
+# character); feature (a closed container feature, never a creature).
+TARGETS=("self","self_or_willing","willing_living","willing_animal","feature")
 RIDERS=("slow","push","pull")
 SHAPES=("radius","line","cone","chain")
 
@@ -91,6 +93,10 @@ def validate_effect(e,reaction=False):
     if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
     if e["op"]=="displace":
         require(e["channel"] in DISPLACEMENTS and not e["count"] and e["spi"] in (True,False) and e["flat"]>0,"invalid displacement")
+    if e["op"]=="relief":   # M8.3: reduces the bearer's pain-condition check penalty by a fixed amount (never below 0)
+        require(e["channel"]=="pain" and not e["count"] and e["spi"] is False and 1<=e["flat"]<=5,"invalid relief")
+    if e["op"]=="seal":   # M8.3: an Arcane Seal's fixed DC increase on one closed container feature (R-M8-03)
+        require(e["channel"]=="container" and not e["count"] and e["spi"] is False and 1<=e["flat"]<=10,"invalid seal")
     if e["op"] in ("damage","heal","mend","cosmetic","release","transfer","displace"):
         require(e["seconds"]==0,"instantaneous operation has duration")
     elif reaction:

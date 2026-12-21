@@ -101,7 +101,7 @@ class Mapping(Base):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 76, "partial": 11, "pending": 38, "blocked": 25})
+        self.assertEqual(counts, {"complete": 77, "partial": 11, "pending": 38, "blocked": 24})   # M8.3 adds Siegebreaker (locked)
         with self.assertRaises(AssertionError):
             cm._p(effects={"second_wind_sp": 4, "quick_draw": 1})                # one authored scope per perk
 
@@ -183,7 +183,7 @@ class Scopes(Base):
         self.spend_sp("pc", 6)
         self.second_wind()
         receipt = portable.export(self.db, self.root / "mid.zip")
-        self.assertEqual(receipt["build"], "6.0-master-M8.2")
+        self.assertEqual(receipt["build"], "6.0-master-M8.3")   # the current runtime; schema 9 use rows carried forward
         portable.verified_restore(self.root / "mid.zip", self.root / "slot", receipt["sha256"])
         db = k.connect(self.root / "slot/state.sqlite")
         self.addCleanup(db.close)

@@ -82,7 +82,7 @@ PROGRAMS = {
     "mule": ("C-CARRY CHECK", {}),
     "bison": ("C-CHARGE", {}),
     "giant_rat": ("RANK MODE", dict(ranks={"Stealth": 2})),
-    "giant_spider": ("RESTRAIN*3 C-OBJECT", {}),
+    "giant_spider": ("RESTRAIN*4", {}),   # M8.3: "web HP4 DR0" is the hold's persistent feature
     "giant_boar": ("C-CHARGE", {}),
     "giant_eagle": ("MODE*2 GRAPPLE", T(partial={"movement while carrying a grappled subject": "C-CARRY"})),
     "giant_crab": ("MODE GRAPPLE", {}),
@@ -285,7 +285,7 @@ ABILITIES = {
 # C3 · restraining abilities: a resisted action that leaves each failing target restrained. escape: the authored
 # (attribute, skill, DC) of an escape action, or None (the glare states none: it only expires). Concentration holds
 # last up to the authored seconds and end with the creature's concentration; the web has no stated duration and
-# lasts until escaped (destroying it, HP 4 DR 0, needs object state: blocked). scene: the existing feature the
+# lasts until escaped or destroyed (M8.3: HP 4 DR 0 as a persistent feature, strike_feature). scene: the existing feature the
 # DM must declare present. The glare ends at the end of its target's next turn.
 def _hold(current, range_m, attribute, dc, mp, escape, seconds=None, targets=1, scene=None, visible=False, until=None, hp=None):
     return dict(form="restrain", current=current, range_m=range_m, attribute=attribute, dc=dc, mp=mp, escape=escape,
@@ -1264,7 +1264,11 @@ def restrain(db, a, rolls):
                 expiry = turn_mark(db, "condition/" + key, target, "Condition expires")
             db.execute("insert into condition_instance values(?,?,?,?,?,?)", (key, target, ident, "restrained", "creature", expiry))
         e.hold_journey(db, target)
-        if spec["hp"]: results[target]["hold_hp"] = spec["hp"]
+        if spec["hp"]:   # M8.3: the web's authored HP 4 DR 0 is a persistent feature (R-M8-03)
+            require(not spec["seconds"], "a destructible hold is a creature hold")
+            from .features import create_hold
+            create_hold(db, key, "creature", entry, ident, target, spec["hp"], 0, "restrained")
+            results[target]["hold_hp"] = spec["hp"]
     return {"ability": a["ability"], "payment": payment, "targets": results}
 
 

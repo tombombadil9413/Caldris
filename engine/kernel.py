@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=9):
+def connect(path,version_required=10):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -38,6 +38,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/m6-schema.sql").read_text())
         db.executescript((ROOT/"engine/m61-schema.sql").read_text())
         db.executescript((ROOT/"engine/m82-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m83-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -168,6 +169,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in creatures.DM_ACTIONS:
         require(dm,"DM adjudication required")
         return creatures.dispatch(db,a,encounter.Rolls(rng))
+    from . import features
+    if op in features.DM_ACTIONS:
+        require(dm,"DM adjudication required")
+        return features.dispatch(db,a,encounter.Rolls(rng))
     if op in professions.ACTIONS:
         return professions.dispatch(db,a,aid,slot,rng)
     from . import limited
@@ -237,8 +242,8 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, creatures, social, stories, timeline
-    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS
+    from . import accounts, creatures, features, social, stories, timeline
+    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS
             | {"open_offer", "close_offer", "dm_condition", "damage_item"})
 
 
@@ -266,7 +271,7 @@ def transact(db,q,rng=None,*,dm=False):
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
     require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
-                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a))
+                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a))
                       and not relentless_claim(a)
                       for a in actions),"DM adjudication required")
     payload=encode(q)
@@ -330,6 +335,10 @@ def context(db,q):
     clause=" and visible=1" if audience=="player" else ""
     data=[dict(r) for r in db.execute("select id,body,source,certainty from observation where scope=?"+clause+" order by rev desc,id limit 5 offset ?",(scope,page))]
     result={"location":location,"observations":data[:4],"next":page+4 if len(data)>4 else None}
+    if focused:
+        from .features import player_view
+        present=player_view(db,scope)   # M8.3: labels and kinds only; durability, protection and seals are DM state
+        if present: result["features"]=present
     stamp=projection.token(db,audience,q.get("viewer"),[scope,page,version],result)
     return dict(cache=stamp,**({"unchanged":True} if q.get("cached")==stamp else result))
 

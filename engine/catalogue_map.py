@@ -25,8 +25,8 @@ SPELLS = {
     "arcane.force_lance": dict(
         digest="4b26e6c491bef55763d3442bccd7ec1a1c762e5fba7951fbbb6516293c71c1ca",
         family="S1.single-target-damage", rules=("VII.3", "VII.5", "D01", "D08"),
-        covers="creature targets: 2d6+SPI force; refined range 50 m; mastered 3d6+SPI",
-        blocked={"object targets": "B-NONLIVING"},
+        covers="creature targets: 2d6+SPI force; refined range 50 m; mastered 3d6+SPI; M8.3: strikes on a feature with authored HP (strike_feature)",
+        blocked={"objects without authored durability, and material consequences": "R-M8-03"},
         program=dict(resolve="physical", range_m=35, requirements=BASE, effect=_dmg(2, 6, "force"),
                      stages={"refined": {"range_m": 50}, "mastered": {"effect": _dmg(3, 6, "force")}})),
     "flame.fire_lash": dict(
@@ -152,8 +152,8 @@ SPELLS.update({
                                                                     "rider": {"kind": "pull", "meters": 2}}}}})),
     "frost.glacial_spear": dict(
         digest="ccd1ff8daf4e3933c436e41411d8efe911e86474293bb7467daaefd325cb8724", family="S1.single-target-damage", rules=S1G,
-        covers="creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m",
-        blocked={"object targets": "B-NONLIVING"},
+        covers="creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m; M8.3: strikes on a feature with authored HP (strike_feature), still without the conditional penetration",
+        blocked={"objects without authored durability, and material consequences": "R-M8-03"},
         program=dict(resolve="physical", range_m=40, requirements=BASE, effect=_dmg(3, 6, "cold"),
                      stages={"refined": {"accuracy": 1}, "mastered": {"range_m": 60}})),
 })
@@ -400,6 +400,50 @@ SPELLS.update({
         blocked={"ignition of unattended material": "R-M8-03"}),
 })
 
+# M8.3 shared primitives · S3 check modifiers on new consumers and the R-M8-03 container seal.
+SPELLS.update({
+    "flame.warmth": _buff(
+        "649f0878d998e615211c35d8ed50db2f1b8dfcbb0b71390e2b286e16ffe2d804",
+        "willing creature within 5 m: +2 to checks against ordinary cold exposure, 1 h; refined 10 m; mastered 8 h",
+        SM, 5, _eff("check", flat=2, seconds=3600, channel="cold"),
+        {"cold": _scope(["any"], "a check against ordinary cold exposure (never frost damage or extreme environments)",
+                        contexts=("active", "resistance"))},
+        {"refined": {"range_m": 10}, "mastered": {"effect": _eff("check", flat=2, seconds=28800, channel="cold")}},
+        blocked={"objects as targets": "R-M8-03"}),
+    "verdance.animal_vigor": _buff(
+        "91eaf0143af74b7989b6f72829aefd3bb944bc593178ec8aff86b91e920c19fa",
+        "willing touched animal (a living creature sheet, never a character): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
+        SM, 0, _eff("check", flat=2, seconds=3600, channel="endurance"),
+        {"endurance": _scope(["Endurance"], "an ordinary endurance check (never removing exhaustion or guarding against forced travel injury)",
+                             contexts=("active", "resistance"))},
+        {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=2, seconds=28800, channel="endurance")}},
+        targets="willing_animal"),
+    "radiance.comfort": dict(
+        digest="dd5018160d63e9897162dd012f3c61e368dceb41d224fb1d60f8d73f03c57643", family="S3.relief", rules=S3,
+        covers="willing touched living creature: the pain-condition penalty on its checks is reduced by 1 (never below 0), 1 h; refined by 2; mastered 8 h; strongest relief only",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=MENTAL, targets="willing_living",
+                     effect=_eff("relief", flat=1, seconds=3600, channel="pain"),
+                     stages={"refined": {"effect": _eff("relief", flat=2, seconds=3600, channel="pain")},
+                             "mastered": {"effect": _eff("relief", flat=2, seconds=28800, channel="pain")}})),
+    "radiance.shared_mend": dict(
+        digest="fcede5fa36f1917c6a54e4daec4491bb33a2933d935004a6cf6032b51ac98654", family="S5.group-restoration", rules=S5,
+        covers="up to 2 distinct declared willing living creatures within 5 m: each Mend-stabilised and restored max(0,1d6+SPI), rolled and SPI-scaled per creature, within the recoverable ceiling; refined 10 m; mastered 1d8",
+        blocked={},
+        program=dict(resolve="automatic", range_m=5, requirements=BASE,
+                     effect=_eff("mend", 1, 6, spi=True, channel="acute"), group={"max": 2},
+                     stages={"refined": {"range_m": 10}, "mastered": {"effect": _eff("mend", 1, 8, spi=True, channel="acute")}})),
+    "arcane.arcane_seal": dict(
+        digest="657b7534e1a2d912dc56d7206d4ad22b0547ce903e1fc8c634f6551efaf853c1", family="F1.container-seal",
+        rules=("D01", "R-M8-03", "R-M8-07"),
+        covers="one closed container feature touched (R-M8-03 DM object): +3 DC to open it by force or lockpicking, 8 h; refined 24 h; mastered +5; ends with expiry, dispelling or the container; strongest seal only; never makes it indestructible",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=BASE, targets="feature",
+                     effect=_eff("seal", flat=3, seconds=28800, channel="container"),
+                     stages={"refined": {"effect": _eff("seal", flat=3, seconds=86400, channel="container")},
+                             "mastered": {"effect": _eff("seal", flat=5, seconds=86400, channel="container")}})),
+})
+
 # Batch R1 · spell restraints under ruling R-M8-05: hostile attack against magical resistance, a linked
 # restraint condition ended by concentration, expiry or an opposed escape. Destroying a restraint by damage
 # needs the R-M8-03 object adapter and stays blocked until it exists.
@@ -420,16 +464,17 @@ def _more_hp(n):
     return lambda r: {"restraint": dict(r, hp=dict(r["hp"], base=r["hp"]["base"] + n))}
 
 
-DESTROY = {"destroying the restraint by damage": "R-M8-03"}
+# M8.3: destroying the restraint by damage is the hold feature's strike_feature (authored HP, unauthored DR 0).
+DESTROY = {}
 SPELLS.update({
     "arcane.arcane_snare": _restraint("4b3ca6b770adabe262a56364dc28c1052ba5c891ac477b39c8399e12f9b76b8f",
-        "concentration, 20 m, against magical resistance: force restraint, the target is restrained for 1 min; escape STR+Athletics or a feasible AGI+Acrobatics against the caster's INT+current+affinity; restraint HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
+        "concentration, 20 m, against magical resistance: force restraint, the target is restrained for 1 min; escape STR+Athletics or a feasible AGI+Acrobatics against the caster's INT+current+affinity; restraint HP max(4,12+SPI) as a persistent feature destroyed at 0 HP (M8.3); refined 30 m; mastered HP +5",
         20, 30, "restrained", {"base": 12, "min": 4, "spi": True}, _more_hp(5), ["target is not an enormous being"], DESTROY),
     "frost.ice_prison": _restraint("dd67add6205b1e78993487fe42b1ada632e74077a92d8fe7281e628f3ae7e010",
-        "concentration, 20 m on a suitable surface, against magical resistance: encasing ice restrains for 1 min; escape as ruled; ice HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
+        "concentration, 20 m on a suitable surface, against magical resistance: encasing ice restrains for 1 min; escape as ruled; ice HP max(4,12+SPI) as a persistent feature destroyed at 0 HP (M8.3); refined 30 m; mastered HP +5",
         20, 30, "restrained", {"base": 12, "min": 4, "spi": True}, _more_hp(5), ["target on a suitable surface"], DESTROY),
     "stone.stone_snare": _restraint("737aa5d09ecbc8d69a22056cbac5ef9583a88159cdcce1a5f897457211f06755",
-        "concentration, 15 m on mineral ground, against magical resistance: mineral restraints restrain for 1 min; escape as ruled; barrier HP max(3,8+SPI) recorded; refined 25 m; mastered HP +4",
+        "concentration, 15 m on mineral ground, against magical resistance: mineral restraints restrain for 1 min; escape as ruled; barrier HP max(3,8+SPI) as a persistent feature destroyed at 0 HP (M8.3); refined 25 m; mastered HP +4",
         15, 25, "restrained", {"base": 8, "min": 3, "spi": True}, _more_hp(4), ["target on mineral ground"], DESTROY),
     "verdance.root_grip": _restraint("b214bbb2ecc3214159521bc326ead1c5fe8604f19411bd6731387c25b194a38d",
         "concentration, 10 m near living roots, against magical resistance: movement halved until escape, 1 min; refined 20 m; mastered restrained instead where the DM declares roots sufficient to restrain, otherwise halved",
@@ -993,6 +1038,7 @@ PERK_EFFECTS = {
     "heavy_melee_damage": "flat damage on a hit with a heavy melee weapon (encounter.physical)",
     "heavy_melee_armor_penetration": "penetration against worn physical armor, heavy melee weapon hit",
     "brutal_critical_dice": "extra base die after natural-20 doubling, STR melee weapon hit",
+    "structure_damage_multiplier": "M8.3: final damage after DR of a melee weapon strike on a DM door or surface feature (strike_feature)",
     "called_strike_dc_reduction": "Called Strike DC reduction with a finesse melee or ranged weapon",
     "ranged_cover_reduction": "partial/substantial cover bonus reduction on ranged weapon attacks",
     "stationary_ranged_accuracy": "ranged weapon attack beyond engaged range (2 m) without having moved this turn",
@@ -1098,7 +1144,7 @@ PERKS = {
     "perk.str.wrestling_expert": _p(effects={"grapple_initiate": 2, "grapple_sp_reduction": 1}),
     "perk.str.driving_charge": _p(blocked={"charge attack after 5 m straight movement": "C-MANEUVER"}),
     "perk.str.shield_ram": _p(blocked={"shield bash with a free shove": "C-MANEUVER"}),
-    "perk.str.siegebreaker": _p(blocked={"double damage against structures": "C-OBJECT"}),
+    "perk.str.siegebreaker": _p(effects={"structure_damage_multiplier": 2}),   # M8.3: doors and surfaces only
     "perk.str.brutal_critical": _p(effects={"brutal_critical_dice": 1}),
     "perk.str.relentless_assault": _p(effects={"relentless_sp": 3}),
     "perk.str.crushing_hold": _p(pending={"1d6+STR while maintaining a grapple": "P-COMBAT"}),

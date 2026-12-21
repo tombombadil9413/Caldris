@@ -95,7 +95,7 @@ def main():
             from engine.spells import import_dm
             return import_dm(db,args.args[0])
         if cmd=="adjudicate":
-            resolution.require(all((a.get("op") in kernel.dm_actions() or a.get("op")=="character_check" and "context" in a) for a in q["actions"]),"expected scoped DM adjudication")
+            resolution.require(all((a.get("op") in kernel.dm_actions() or a.get("op")=="character_check" and ("context" in a or "opening" in a)) for a in q["actions"]),"expected scoped DM adjudication")
             return kernel.transact(db,q,dm=True)
         if cmd=="transact": return kernel.transact(db,q)
         if cmd=="turn":

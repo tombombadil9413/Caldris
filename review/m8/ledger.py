@@ -126,7 +126,10 @@ def main(out):
             if ident in REVIEWED:
                 entry.update(status="ready", mapping="content program (M3 review)", family_handler="M3.living-target",
                              rules=["VII.3", "VII.5", "D01", "D08"], tests=tests[ident] or ["test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"],
-                             blocked={"object targets": "B-NONLIVING"} if "object" in a["target"] else {})
+                             # M8.3: a strike on a feature with authored HP is executable (strike_feature); ordinary
+                             # objects without authored durability and material consequences stay on R-M8-03.
+                             **({"covers": "M8.3: strikes on a feature with authored HP (strike_feature)"} if "object" in a["target"] else {}),
+                             blocked={"objects without authored durability, and material consequences": "R-M8-03"} if "object" in a["target"] else {})
             elif m:
                 entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                              family_handler=m["family"], rules=list(m["rules"]), covers=m["covers"],
