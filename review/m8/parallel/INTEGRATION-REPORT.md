@@ -1,0 +1,137 @@
+# M8 parallel integration gate, Phase 1 report
+
+Status: integrated and verified on synthetic saves. **M8 is not complete.** Nothing here is promoted to production, no
+alpha is started, and the real campaign is not authorised. Phase 2 (Codex QA) and Phase 3 (ChatGPT and player gate) follow.
+
+## 1. Pins and histories
+
+| Item | Value |
+| --- | --- |
+| Gate spec | `spec/M8_PARALLEL_INTEGRATION_GATE.md` at `652c020` |
+| Branch | `m8-parallel-integrated` |
+| Claude delivery (first parent) | `86bf124d58dd0bc4edf94737e265ee8401f8d86f`, runtime `d9c49a9` |
+| Codex delivery (second parent) | `c482aa37bb76512f95a04f86cb7679161e369a0f`, runtime `5a182bc942532a2b1552b94d586c5011876d041c` |
+| Common ancestor | `8d5e4b90328de7d43299d6b83750a85ab3ad021b` |
+| Merge commit | `2b67c215a1217ca7e7b5cf12f5224967d013772c` (both histories retained; textually clean, `catalogue_map.py` auto-merged) |
+| Integrated runtime (last commit touching `engine/`) | `bba82fa47ffbdea0b19f589e3544b6e352d56dd8` |
+| Build / schema | `6.0-master-M8.4` / schema 11 |
+| Runtime fingerprint | version 1, 50 members, sha256 `0ba0a9b5ecd1f47bd09b2b83c55cb5dfbdbbc900a6650f5632bc4fe920f83b18` |
+| M8.4 member set | `engine/antimagic.py`, `engine/m84-schema.sql`, `engine/zones.py` (added to the 47 prior members; `engine/professions.py`, `bindings.py` and the other Codex modules were already members) |
+
+No force-push, production merge, source-branch rewrite, private activation or superseded-branch merge occurred. Production
+docs head `6f6bd7c`, accepted runtime M8.2 `e7ab3f8` at `90a73ec`, are untouched.
+
+Accepted `(build, schema)` tuples for restore, exactly: `(M8.4, 11)` read as is; `(M8.3, 10)` upgraded through
+`antimagic.upgrade` (no basis row is invented for pre-existing effects, so they cannot be dispelled: fail closed); every
+earlier verified chain M8.0 to M8.2 and issues #17/#18 unchanged. **Explicitly refused:** a schema 10 archive that already
+holds any of `fixed_facility`, `facility_grant`, `facility_claim`, `zone`, `zone_hit`, `effect_basis`, `dispel_attempt` (the
+Stream B branch installed its workshop relations on top of schema 10; never an approved format). Before this gate that
+case failed with a raw `table fixed_facility already exists`; it now raises `unapproved intermediate layout` and creates no
+destination (verified against a real `c482aa3` export). Saves from the Claude round-two runtime `d9c49a9` (schema 11) are
+accepted (verified). The prior readers `271e3b7` and `7e24772` (build M8.3) refuse a schema 11 archive with
+`incompatible version` and create no destination (in the kit).
+
+## 2. Seams, what was done and how it was proved
+
+Native integration, not mocks. Every capability flag below is `True` in shipped code and the Codex and Stream A tests that
+patched flags or mocked adapters now assert the shipped values.
+
+**Facilities (B12).** `kernel.transact` routes `FACILITY_DM_ACTIONS` to `professions.facility_admin` and `dm_actions()` includes
+them, so the pre-replay predicate refuses a player before any receipt lookup. `atlas.interrupt_site` settles fixed claims
+when a place closes (reached from both `stories` and `timeline.apply_feature`). `antimagic.audit` calls
+`professions.audit_facilities` in place of requiring empty tables. The Keen Edge proof runs through a granted synthetic bench
+(`learn_recipe`, exact quartz/MP/work/DC, `start_project` with `station=fixed`, `queue_project`, `finish_project`); a portable
+station and a missing grant are refused before any payment. Only `binding.keen_edge` on `weapon.dagger` at `bench` is
+executable; the other 99 techniques still refuse (`recipe needs executable terms`).
+Tests: `test_integration.Facilities`, `test_m8_round2_b` (expiry, revocation, capacity, settlement, no implicit rent),
+audit tamper (altered claim; deleted claim).
+
+**Unified mana (B4/B6/B11 with A-I6).** One account: `mana_ceiling = actual maximum − open capture escrow (already
+withheld)`; `spendable_mp = current − ritual reservation (reserved, not debited)`. Regeneration, meditation and transfer
+capacity stop at the ceiling; payment, transfer, bound charging, project start and personal-mana activation spend only
+spendable MP; a ritual quote is paid once at completion. All spell, alchemy, anti-magic, feature and ritual payers use
+`equipment.quote_reservoir_draws`/`spend_reservoir_draws` with an explicit `base` or `bound` compartment; the receipt keeps
+the legacy `reservoirs` map and adds `compartments`. `charge_bound_reservoir` is a terminal action (partial receipt, Keeper
+speed, own-lot access, quarantine, transfer, unbind via the Codex suite). `CAPTURE_ESCROW_V1` and `BOUND_CHARGE_V1` are now advertised.
+**Design decision, reasoned, revising A-I6:** A-I6 suggested subtracting the ritual reservation from the ceiling. That
+would double-count against a reservation that is not debited and would shrink the maximum a regenerating caster may reach.
+The reservation lowers only what can be spent; the kernel lock stops other production during a ritual. Tests:
+`RitualMana` (reservation unchanged MP, completion paid once across personal and bound compartments, ceiling clamp, refund
+clipped to the ceiling), the capture and bound-charge Codex tests. **Not covered natively:** a capture project running
+*while* a ritual is open (the kernel lock makes the two mutually exclusive in play; the arithmetic is covered in memory).
+
+**Temporary VIT (B7).** `reconcile_endurance`/`reconcile_stored` run on `clamp`, on `save` and on effect stop/expiry, so a stale
+in-flight copy is corrected; strongest only, HP/SP clamped, no refill, vitality debt untouched. `ENDURANCE_EXPIRY_V1`
+advertised. Test: native `advance` past expiry with no helper call.
+
+**Items and opposition.** Area doses are DM-only before replay and prevalidate every exposed target before the first draw
+(`AreaDoses`: player refused, malformed second target refused with the elixir untouched, exact DM retry, unauthorised replay
+refused). Dwarf grounded stance reaches `ancestry.opposition` for a Dwarf and a Mixed Heritage that chose Dwarf; an Orc is
+refused with zero draws and unchanged revision; Orc is not added to Disarm. Clear Thought is wired into the creature fear
+resistance (`creature_ability` takes an optional `resistance_reaction`): validated before payment and RNG, +3, one charge,
+one reaction, a duplicate is refused. Mirror Guard works on the rolled spell path and now on the weapon path.
+**Defect found and fixed here:** the weapon path applied the item reaction's defence but not its disadvantage (only
+a reaction *spell*'s). `ITEM_REACTION_V2` is advertised.
+**Not advertised (no proven native consumer):** `ITEM_SCOPE_CAUSES_V2` (the seven scoped causes: dim-light stealth,
+footsteps, ice, loose earth, environmental cold, plant abrasion, appraisal) and `ANCESTRY_NATIVE_TRAITS`
+(`incidental_abrasion`, `twilight_illumination`, `voluntary_breath_seconds` exist as adapters but no engine path calls them).
+These candidates and the Draconic, Elf and Riverborn packages stay gated. Clear Thought against *magical confusion* has no
+creature consumer either (only the fear ability exists); the adapter accepts the cause, nothing calls it.
+
+**Shared lifecycle retests** (M8.3 destruction and seal, Animal Vigor wolf/Treant/ambiguous markers, 40 minors, ten sensory
+spells, rituals, anti-magic, Fire Shield, Thunderclap, five zone rows, Q-R2-01 to 11, perk graph and partial acquisition)
+are the original suites, unchanged, passing on the merged runtime.
+
+## 3. Original tests changed, with rationale
+
+| Test | Change | Why / equivalent coverage |
+| --- | --- | --- |
+| `test_m8_round2_b.workshop`, `.admin` | no longer executes the facility SQL; admin goes through `kernel.transact(dm=True)` | schema 11 already contains the tables; the real DM path is stronger than a direct call |
+| `test_m8_round2_b` bound/capture/endurance | `patch.object(flag, True, create=True)` kept but preceded by `assertIs(flag, True)` | the shipped flag is now the subject |
+| `test_m8_production` unpinned formula | loop reduced to `alchemy.scroll_light` | Mana Crystal is executable under B4; its gate is covered by `capture` tests |
+| `test_m8_enchantments` | Keen Edge technique now expected executable; Mirror Guard and Clear Thought now map | the approved pairing and `ITEM_REACTION_V2`; asserts exactly one executable technique |
+| `test_stream_a_interfaces` (×2) | "awaits integration" guards replaced by the real adapter refusals (`ancestry scope not held`, dispatcher field check) | the guards guarded absent code; full native area and dwarf coverage is in `test_integration` |
+
+`test_m4` (original `encounter.reservoir_draws(actor, choices, cost)` call) is **unchanged**: the three-argument form is kept for
+the base compartment; the four-argument form takes the database for bound compartments.
+
+## 4. Coverage (shared ledger regenerated once, parent `3fced6a`; reproducible, `gen_production.py --check` exits 0)
+
+1426 records, 1420 identities. "Tested" means a native program consumes the pinned row and an entry-specific test names it;
+it does not mean the whole family is playable.
+
+| Family | Records | Executable and tested/ready | Mapped | Partial | Locked | Pending | Blocked | Staged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Spells | 320 | 139 (131 tested, 8 ready) | | | | | | 181 |
+| Perks | 150 | 76 | | 15 | 5 | 32 | 22 | |
+| Enchantments | 100 | 11 | 7 | | | | | 82 |
+| Binding techniques | 100 | | | 1 (Keen Edge, synthetic bench and dagger) | | | | 99 |
+| Ancestries | 10 | 1 | | 4 (resistance scopes await opposition consumers) | | | 5 (Draconic, Elf, Halfling, Human, Riverborn) | |
+| Creatures | 100 | 100 | | | | | | |
+| Recipes / equipment / formulas / consumables | 150 / 336 / 80 / 80 | 150 / 336 / 75 / 27 | | | | | | 0 / 0 / 5 / 53 |
+
+Acquisition: enchantment bindings are `synthetic prebound` (17) except Keen Edge, which is acquired at a synthetic
+fixed facility (1); 82 have no executable program. Ancestries: 5 selectable (`creator`), 5 not.
+Only one perk-family acquisition path (limited partial perks as approved) and the transitive prerequisite graph are changed
+by nothing here.
+
+## 5. Blockers, queues and warnings
+
+- Queues retained verbatim: Claude Q-R2-01 to 11 (`CLAUDE-DECISIONS.md`); Codex queue (`CODEX-DECISIONS.md`: Q-M8D-01 to 03,
+  Q-M8-12, the 99 technique/facility pairings, Scroll creation cost, Field Clot/Renewal/Regrowth diagnosis, Halfling passage,
+  Human acclimation, Thermal Shunt, Windlift/Fallcatch).
+- New queue items from this gate: **Q-INT-01** a native consumer or typed DM cause is needed for each of the seven scoped item
+  causes before `ITEM_SCOPE_CAUSES_V2` can be advertised; **Q-INT-02** the Elf, Draconic and Riverborn adapters need engine
+  callers (light, abrasion, breath); **Q-INT-03** a magical-confusion resistance consumer for Clear Thought.
+- Warnings: the suite emits `ResourceWarning: unclosed database` from existing test helpers (present before this gate; no
+  new category). No migration expansion was made beyond the intermediate-layout refusal.
+- Not verified: anti-magic payment from a bound compartment (the shared payer is exercised with base compartments in
+  Stream A tests and with bound compartments in the ritual and spell tests); a capture project concurrent with a ritual.
+
+## 6. Tests run
+
+Clean worktree at the ledger commit `7e6d460` (engine and tests identical to this report's commit): `python -W default -m
+unittest discover -s tests -p 'test_*.py'`: **631 tests OK on Python 3.12 and 3.13** (before integration: 557 Claude, 575 on the
+bare merge with 4 failures and 2 errors, all resolved above). Focused: `test_integration` 56 tests. Kit self-verification passes
+on 3.13 (see the delivery note for the published kit and its SHA-256). Original zero-draw, exact retry, unauthorised replay,
+export/verify/restore and audit tamper controls are in `test_integration`, `test_m8_round2_b` and the kit.
