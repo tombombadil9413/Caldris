@@ -79,6 +79,16 @@ python caldris.py report-bug-mark '{"report":"BR-…","status":"triaged","note":
 
 Statuses are `unreviewed`, `triaged`, `duplicate`, `resolved` and `wontfix`. Reporting never triages or fixes anything.
 
+### Host check and download fallback
+
+```sh
+python caldris.py beta-host-check '{}'                                       # which folder, temporary or not, one write verified
+python caldris.py report-bug-export '{"portable":{...},"folder":"/mnt/data/outbox"}'   # files for download, NOT persisted
+```
+
+On a ChatGPT host, `/mnt/data` is treated as temporary, so reports there come back as portable reports to export
+and download. Installation, setup and restore for each host are in [BETA-HOST-SETUP.md](BETA-HOST-SETUP.md).
+
 ### Limitations
 
 - The tool lives in `beta/` and is not bundled in save archives. Run it from the installed Caldris host, not from a

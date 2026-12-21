@@ -135,10 +135,22 @@ def inbox_for(q, db_path):
         return None, "the bug-report folder must be outside the Caldris source tree"
     if db_path is not None and folder == Path(db_path).resolve().parent:
         return None, "the bug-report folder must be separate from the save's folder"
-    temporary = Path(tempfile.gettempdir()).resolve()
-    if (folder == temporary or temporary in folder.parents) and q.get("allow_ephemeral") is not True:
+    if ephemeral(folder) and q.get("allow_ephemeral") is not True:
         return None, "the configured folder is temporary storage, which does not persist"
     return folder, None
+
+
+def ephemeral_roots():
+    """Folders known not to persist: the system temporary folder and, on a ChatGPT host, the per-chat sandbox folder
+    /mnt/data (cleared when the chat's sandbox expires). CALDRIS_EPHEMERAL_ROOTS adds more (os.pathsep-separated)."""
+    roots = [Path(tempfile.gettempdir()), Path("/mnt/data")]
+    roots += [Path(p) for p in os.environ.get("CALDRIS_EPHEMERAL_ROOTS", "").split(os.pathsep) if p]
+    return [r.resolve() for r in roots]
+
+
+def ephemeral(folder):
+    folder = Path(folder).resolve()
+    return any(folder == r or r in folder.parents for r in ephemeral_roots())
 
 
 def _markdown(meta):
@@ -221,8 +233,7 @@ def report(db_path, q):
                 description_inferred=parsed["description"] is None, host_supplied=host_supplied,
                 runtime=runtime(), context=context, clarifications=[], triage=[])
     if folder is not None and q.get("allow_ephemeral") is True:
-        temporary = Path(tempfile.gettempdir()).resolve()
-        if folder == temporary or temporary in folder.parents:
+        if ephemeral(folder):
             meta["storage"] = "temporary folder, explicitly allowed (not persistent)"
     if folder is None:
         return _unsaved(meta, refusal)
@@ -299,3 +310,48 @@ def mark(q):
     meta["status"] = q["status"]
     meta["triage"].append(dict(at=_now(), status=q["status"], note=str(q["note"])))
     return dict(report_id=meta["report_id"], status=meta["status"], destination=_write(folder, meta))
+
+
+def export_portable(q):
+    """Write a portable report to a folder for the player to download (the fallback where no persistent folder is
+    writable, e.g. a ChatGPT chat). This is an export, not persistence, and says so."""
+    require(isinstance(q, dict) and {"portable", "folder"} <= set(q), "portable report and folder required")
+    meta = q["portable"]["metadata"] if isinstance(q["portable"], dict) and "metadata" in q["portable"] else q["portable"]
+    require(isinstance(meta, dict) and meta.get("format") == FORMAT, "not a Caldris bug report")
+    folder = Path(q["folder"]).expanduser().resolve()
+    require(folder.is_dir(), "export folder does not exist")
+    require(not (folder == ROOT or ROOT in folder.parents), "the export folder must be outside the Caldris source tree")
+    paths = _write(folder, meta)
+    return dict(exported=True, persisted=False, report_id=meta["report_id"], files=paths,
+                message=f"Bug report {meta['report_id']} was exported for download. It is NOT stored persistently: "
+                        "download both files and keep them in your own persistent storage.")
+
+
+def host_check(q):
+    """Show the inbox this host would use and demonstrate one write and read-back there. A local write proves only that
+    this folder is writable now; persistence across chats or sessions depends on the host and is not claimed."""
+    q = q or {}
+    chosen = q.get("inbox") or os.environ.get("CALDRIS_BUG_INBOX") or (
+        str(Path(os.environ["CALDRIS_BETA_WORKSPACE"]) / "bug-reports") if os.environ.get("CALDRIS_BETA_WORKSPACE") else None)
+    folder, refusal = inbox_for(q, q.get("db"))
+    out = dict(configured=chosen, usable=folder is not None, reason=refusal,
+               ephemeral=bool(chosen) and ephemeral(chosen), runtime=runtime(),
+               note="A local write proves only that this folder is writable now. Persistence across chats, sessions "
+                    "or restores depends on the host and must be shown by reading a report back in a new session.")
+    if folder is None:
+        out["fallback"] = "report-bug returns a portable report; use report-bug-export to give the player the files"
+        return out
+    probe = folder / f".caldris-host-check-{os.getpid()}"
+    text = "caldris host check " + _now()
+    try:
+        probe.write_text(text, encoding="utf-8")
+        out["write_verified"] = probe.read_text(encoding="utf-8") == text
+    except OSError as exc:
+        out.update(usable=False, write_verified=False, reason=f"write failed: {exc}")
+    finally:
+        try:
+            probe.unlink()
+        except OSError:
+            pass
+    out["existing_reports"] = len(list(folder.glob("BR-*.json"))) if out["usable"] else 0
+    return out

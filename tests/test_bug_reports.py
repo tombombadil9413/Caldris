@@ -246,5 +246,37 @@ class BugReports(unittest.TestCase):
             bugreport.clarify(dict(base, report="../state", id="c2", text="x"))
 
 
+    # Host support (beta distribution) --------------------------------------------------------------------------
+    def test_chatgpt_sandbox_and_declared_roots_are_not_persistent(self):
+        self.assertTrue(bugreport.ephemeral("/mnt/data/bug-reports"))
+        other = self.root.parent / "declared-scratch-root"
+        with mock.patch.dict(os.environ, {"CALDRIS_EPHEMERAL_ROOTS": str(other)}):
+            self.assertTrue(bugreport.ephemeral(other / "inbox"))
+        self.assertFalse(bugreport.ephemeral(ROOT.parent / "elsewhere"))
+
+    def test_host_check_demonstrates_a_write_without_claiming_persistence(self):
+        check = bugreport.host_check(dict(inbox=str(self.inbox), allow_ephemeral=True))
+        self.assertEqual((check["usable"], check["write_verified"], check["ephemeral"], check["existing_reports"]),
+                         (True, True, True, 0))
+        self.assertIn("depends on the host", check["note"])
+        self.assertEqual(self.files(), [])                                    # the probe file is removed
+        bare = bugreport.host_check({})
+        self.assertEqual((bare["usable"], bare["configured"]), (False, None))
+        self.assertIn("report-bug-export", bare["fallback"])
+
+    def test_portable_export_is_labelled_as_not_persisted(self):
+        self.roll()
+        out = bugreport.report(self.path, dict(id="r1", message="Report Bug: no folder"))
+        self.assertFalse(out["saved"])
+        outbox = self.root / "outbox"
+        outbox.mkdir()
+        exported = bugreport.export_portable(dict(portable=out["portable"], folder=str(outbox)))
+        self.assertEqual((exported["exported"], exported["persisted"]), (True, False))
+        self.assertIn("NOT stored persistently", exported["message"])
+        self.assertEqual(sorted(p.name for p in outbox.iterdir()), [out["report_id"] + ".json", out["report_id"] + ".md"])
+        with self.assertRaisesRegex(ValueError, "outside the Caldris source tree"):
+            bugreport.export_portable(dict(portable=out["portable"], folder=str(ROOT / "review")))
+
+
 if __name__ == "__main__":
     unittest.main()

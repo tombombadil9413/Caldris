@@ -9,7 +9,7 @@ from engine import author,kernel,portable,resolution,geography,characters,encoun
 
 
 HOST = ("look","turn","view","views")
-BUG_REPORTS = ("report-bug","report-bug-file","report-bug-clarify","report-bug-index","report-bug-mark")
+BUG_REPORTS = ("report-bug","report-bug-file","report-bug-clarify","report-bug-index","report-bug-mark","report-bug-export","beta-host-check")
 WORLD_QUERIES = ("dm-pending","dm-manifest","dm-scope","dm-guard","world-ready","world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
                  "journal","books","dm-settlement","dm-world","calendar")
 
@@ -42,7 +42,8 @@ def main():
                 print(kernel.encode(result));sys.exit(1)
             return result
         return {"report-bug-file":bugreport.file_portable,"report-bug-clarify":bugreport.clarify,
-                "report-bug-index":bugreport.index,"report-bug-mark":bugreport.mark}[cmd](q)
+                "report-bug-index":bugreport.index,"report-bug-mark":bugreport.mark,
+                "report-bug-export":bugreport.export_portable,"beta-host-check":bugreport.host_check}[cmd](q)
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}
