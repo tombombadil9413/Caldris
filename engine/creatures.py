@@ -589,7 +589,9 @@ def validate(db, ident, actor):
         require(material in candidates and bases[0] == "" and len(set(bases)) == len(bases), "invalid harvest attempts")
     for material, w in pin["work"].items():
         fields(w, ("harvester", "done", "seconds", "terms"))
-        require(material in candidates and 0 < integer(w["done"], 1) < integer(w["seconds"], 2), "invalid harvest work")
+        # QA-P2-15: done == seconds is completed work awaiting settlement of a stop at its final second; the roll
+        # follows on the next request with no further time.
+        require(material in candidates and 0 < integer(w["done"], 1) <= integer(w["seconds"], 1), "invalid harvest work")
     require(actor["xp"] == 0 and actor["bonus_points"] == 0 and actor["copper"] >= 0, "creatures do not progress")
 
 

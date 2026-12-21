@@ -1160,7 +1160,9 @@ def dispatch(db,a,aid,slot,rng):
                 start=k.state(db)["seconds"]
                 result=k.advance(db,b["remaining"],round_transition=True)
                 remaining=b["remaining"]-(result["seconds"]-start)
-                if result["decision_required"]:
+                # BB-03: any early stop (public decision, private settlement or event-budget continuation) holds
+                # the round at its exact remaining seconds; the next round opens only after every due event.
+                if result.get("stop"):
                     db.execute("update battle set boundary_pending=1,remaining=?",(remaining,))
                     return result if public else {"concealed":True}
                 db.execute("update battle set remaining=6,boundary_pending=0")

@@ -420,6 +420,11 @@ def project_action(db,actor,a,rolls):
         def lost():
             # QA-P2-12: the same access check the work started with, against the post-event state. A closure, an
             # inoperable facility or a revoked grant ends earned work at the event's second, as for queued work.
+            # The common local-access gate (atlas) applies to portable and fixed stations alike.
+            from . import atlas
+            where = atlas.presence(db, a["actor"])
+            if where["kind"] == "place" and not atlas.accessible(db, where["place"]):
+                return True
             try:
                 resources_for_work(db, c.load(db, a["actor"]), project, data, ident=a["actor"])
             except ValueError:
