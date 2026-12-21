@@ -117,3 +117,71 @@ class Conversion(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrivatePackage(unittest.TestCase):
+    """The private package builder takes a reviewed launch request and the DM rulings only as checked inputs."""
+
+    def setUp(self):
+        from beta import build_private_package as bp
+        self.bp = bp
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        stage = root / "stage"
+        stage.mkdir()
+        archive = b"synthetic staged archive"
+        (stage / "staging-edition-1.zip").write_bytes(archive)
+        (stage / "staging-edition-1.receipt.json").write_text(json.dumps({"sha256": hashlib.sha256(archive).hexdigest()}))
+        self.launch = {"edition": "e1", "manifest": "0" * 64, "origins": [{"id": "o.a", "version": 1}, {"id": "o.b", "version": 1}],
+                       "review": {"authorship": {"by": "author", "notes": "authored"}}}
+        (stage / "launch-edition-1.json").write_text(json.dumps(self.launch))
+        for name, body in (("conversion.json", b"{}"), ("source.zip", b"source"), ("rulings.json", b'{"ruling": "synthetic"}'),
+                           ("dist.zip", b"distribution")):
+            (root / name).write_bytes(body)
+        self.root = root
+        self.base = dict(distribution=str(root / "dist.zip"), staging=str(stage), conversion=str(root / "conversion.json"),
+                         source=str(root / "source.zip"))
+
+    def run_plan(self, name, **extra):
+        plan = self.root / f"{name}.plan.json"
+        plan.write_text(json.dumps(dict(self.base, out=str(self.root / name), **extra)))
+        return self.bp.build(plan)
+
+    def reviewed(self, name, **change):
+        doc = dict(deepcopy(self.launch), **change)
+        doc["review"]["critical"] = {"by": "independent reviewer", "notes": "independent critical pass"}
+        path = self.root / f"{name}.json"
+        path.write_text(json.dumps(doc))
+        return str(path)
+
+    def test_reviewed_launch_and_rulings_are_packaged_byte_identically(self):
+        rulings = (self.root / "rulings.json").read_bytes()
+        result = self.run_plan("good", launch=self.reviewed("ok"), rulings=str(self.root / "rulings.json"),
+                               rulings_sha256=hashlib.sha256(rulings).hexdigest())
+        with zipfile.ZipFile(result["package"]) as z:
+            prefix = self.bp.NAME + "/"
+            self.assertEqual(z.read(prefix + "dm-rulings/rulings.json"), rulings)
+            self.assertEqual(z.read(prefix + "world/launch-edition-1.json"), Path(self.root / "ok.json").read_bytes())
+            manifest = json.loads(z.read(prefix + "PACKAGE.json"))
+        self.assertFalse(manifest["active"])
+        self.assertIn("dm-rulings/rulings.json", manifest["files"])
+
+    def test_launch_changes_and_bad_rulings_are_refused(self):
+        refusals = (
+            ("subset", dict(launch=self.reviewed("subset", origins=self.launch["origins"][:1])), "beyond its review"),
+            ("manifest", dict(launch=self.reviewed("manifest", manifest="1" * 64)), "beyond its review"),
+            ("digest", dict(rulings=str(self.root / "rulings.json"), rulings_sha256="0" * 64), "digest mismatch"),
+        )
+        for name, extra, message in refusals:
+            with self.subTest(name), self.assertRaises(SystemExit) as caught:
+                self.run_plan(name, **extra)
+            self.assertIn(message, str(caught.exception))
+            self.assertFalse((self.root / name / (self.bp.NAME + ".zip")).exists())
+        single = self.root / "single.json"
+        single.write_text(json.dumps(self.launch))
+        with self.assertRaises(SystemExit) as caught:
+            self.run_plan("single", launch=str(single))
+        self.assertIn("two distinct review passes", str(caught.exception))
+        with self.assertRaises(SystemExit):
+            self.run_plan("inside", rulings=str(Path(self.bp.ROOT) / "README.md"))

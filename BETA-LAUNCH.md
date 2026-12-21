@@ -23,7 +23,10 @@ A reviewed real world (`"synthetic": false`) is installed in **staging** mode, w
     - the calendar anchor in 412 AS;
     - a trigger on every milestone and deadline.
   - `authorization` is `{"by": "player", "statement": <exact text>}`. The text comes from
-    `activation-statement` and binds the world, edition, manifest and save.
+    `activation-statement` and binds the world, edition, save, baseline manifest, the SHA-256 of the exact
+    canonical launch request (`launch_sha256`, which covers its origins and review passes) and the offered origins
+    by name. Any change to the launch request, such as an origin subset or a different review, changes the
+    statement, so an earlier confirmation no longer authorizes it. The receipt records the same `launch_sha256`.
 
   The engine checks that binding. It cannot check who typed it, so the host must relay only the player's own,
   explicit consent.
@@ -62,7 +65,8 @@ anywhere else. It contains:
 |---|---|
 | `Caldris-Beta-0.1-Host-Candidate-N.zip` | The native runtime and tools (the public distribution) |
 | `world/staging-edition-1.zip` and `.receipt.json` | The inactive staged world, as a trusted save export |
-| `world/launch-edition-1.json` | The bound launch request (manifest from the staged baseline) |
+| `world/launch-edition-1.json` | The bound launch request (manifest from the staged baseline). With the plan's `launch` input, the reviewed request, which must equal the staged one except for its two distinct review passes |
+| `dm-rulings/<rulings>.json` | Optional, from the plan's `rulings` input: the private DM rulings, byte-identical, checked against `rulings_sha256`. A DM reference only, not an edition amendment or native import |
 | `world/conversion-report.json` | What the conversion supplied from the launch plan, and what it left unmapped |
 | `source/<creative baseline>.zip` | The original private creative baseline, byte-identical, as DM reference |
 | `PACKAGE.json` | SHA-256 of every member |
@@ -91,12 +95,17 @@ player downloads and keeps, for example in the ChatGPT Library.
 9. For bug reports, use `Report Bug` with the portable fallback and `report-bug-export` (`BETA-QUICKSTART.md`). Say
    plainly that a report is not stored until the player keeps the files.
 
-## 4. Known gameplay dependencies (from the actual-world conversion)
+## 4. Resolved rulings and known gameplay dependencies (from the actual-world conversion)
+
+Player rulings recorded for Beta 0.1: scheduled milestones are settled by the creative author's private DM rulings;
+fixed deadlines expire automatically, subject to the established narrative outcomes; characters start with the
+creation coin only, and equipment comes through play; the calendar is the existing continuous six-day week, and lunar
+observances stay narrative. Place extensions, workplace hints and the character and adaptive tranches are deferred.
+
 
 - **Private milestones.** Every authored milestone is a private, scoped adjudication. When one is due, play stops
-  until the DM settles it with a concrete local effect, a `feature` and `value` for its scope. The world gives the
-  development and consequences in prose only. The DM chooses the effect at the table, unless the creative author
-  supplies effects in advance. Doing so is recommended for consistency.
+  until the DM settles it with a concrete local effect, a `feature` and `value` for its scope, following the private
+  DM rulings for that milestone.
 - **Deadlines.** Absolute fixed deadlines resolve automatically at the authored second. The launch plan's "DM verify
   prerequisites" step has no native counterpart.
 - **Starting kit.** Origins grant a place and the executable ancestries only: no starting gear, spells or innate
@@ -104,6 +113,7 @@ player downloads and keeps, for example in the ChatGPT Library.
   rules' coin.
 - **Unmapped prose.** Origin context and limitations, workplace hints and place extensions have no native fields, or
   are unconfirmed proposals. They stay with the DM in the private source.
-- **Launch review.** The candidate launch carries a conversion self-check as its critical pass. Codex's independent
-  critical review should replace it before the real activation. The launch file is input-only, so no re-staging is
-  needed.
+- **Launch review.** The staged launch carries a conversion self-check as its critical pass. The final package
+  replaces it with Codex's independent critical review (plan input `launch`). The launch file is input-only, so no
+  re-staging is needed, but the activation statement changes with it: present the statement produced from the final
+  package's launch file, never an earlier one.
