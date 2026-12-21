@@ -59,13 +59,20 @@ def touch(db,scope,rev):
     db.execute("insert into scope_version values(?,?) on conflict(scope) do update set rev=excluded.rev",(scope,rev))
 
 
-def advance(db,duration,*,round_transition=False):
+def advance(db,duration,*,round_transition=False,until=None):
+    """Advance world time, running due events in order, and report why it stopped early, if it did.
+
+    QA-P2-12/13: `stop` is the single interruption signal every timed consumer gates completion on: "decision" (a
+    player decision is waiting), "pending" (a private consequence must settle first), "continuation" (the per-call
+    event budget), or "condition" (the caller's `until` predicate reported that its activity can no longer continue,
+    e.g. a workshop closed). The clock stops at the due second of the event that caused it; earned time is kept."""
     require(round_transition or not db.execute("select active from encounter_guard").fetchone()[0],"encounter controls time")
     s=state(db)
     require(s["waiting"] is None,"resolve pending decision first")
     end=integer(s["seconds"]+integer(duration))
     fired=[]
     waiting=None
+    stop=None
     remaining=256
     while waiting is None:
         # Re-read the head after every callback. A payment can schedule an earlier default.
@@ -77,6 +84,7 @@ def advance(db,duration,*,round_transition=False):
             from . import timeline
             end=state(db)["seconds"]
             timeline.barrier(db,"continue/"+secrets.token_hex(16),"continuation",None,dict(at=end))
+            stop="continuation"
             break
         remaining-=1
         db.execute("UPDATE state SET seconds=?", (event["due"],))
@@ -85,6 +93,7 @@ def advance(db,duration,*,round_transition=False):
         if event["decision"]:
             waiting = event["id"]
             end = event["due"]
+            stop = "decision"
             break
         from . import accounts, encounter, professions, overload
         from . import timeline
@@ -105,9 +114,15 @@ def advance(db,duration,*,round_transition=False):
             db.execute("UPDATE scheduled SET resolved=1 WHERE id=?", (key,))
         if db.execute("SELECT 1 FROM pending LIMIT 1").fetchone():
             end=event["due"]
+            stop="pending"
+            break
+        if until is not None and until():
+            end=event["due"]
+            stop="condition"
             break
     db.execute("update state set seconds=?,waiting=?",(end,waiting))
-    return {"seconds":end,"notices":fired,"decision_required":waiting is not None}
+    # The key is present only on an early stop, so an uninterrupted receipt is unchanged from earlier builds.
+    return {"seconds":end,"notices":fired,"decision_required":waiting is not None,**({"stop":stop} if stop else {})}
 
 
 def act(db,a,aid,slot,rev,rng,dm=False):

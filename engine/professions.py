@@ -417,7 +417,15 @@ def project_action(db,actor,a,rolls):
         limit = min(requested, project["required"] - project["worked"])
         if w.get("ends") is not None:
             limit = min(limit, w["ends"] - start)
-        result=combat.hold(db,[(a["actor"],actor)],limit)
+        def lost():
+            # QA-P2-12: the same access check the work started with, against the post-event state. A closure, an
+            # inoperable facility or a revoked grant ends earned work at the event's second, as for queued work.
+            try:
+                resources_for_work(db, c.load(db, a["actor"]), project, data, ident=a["actor"])
+            except ValueError:
+                return True
+            return False
+        result=combat.hold(db,[(a["actor"],actor)],limit,until=lost)
         elapsed=result["seconds"]-start
         project=actor["projects"][key]
         project["worked"]+=elapsed

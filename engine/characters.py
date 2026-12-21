@@ -827,9 +827,11 @@ def dispatch(db,a,rev,rng,aid,slot):
                 for b in reserved["benefits"]:
                     count,sides=map(int,b["channel"][9:].split("d"))
                     bonus+=max(0,rolls.dice("Rest recovery: "+b["spell"],count,sides,b["power"]))
-                    if db.execute("select 1 from effect where id=?",(b["id"],)).fetchone(): stop_effect(db,b["id"])
+                    if db.execute("select 1 from effect where id=?",(b["id"],)).fetchone():
+                        # stop_effect writes the stored document: compose it with this rest's in-flight state
+                        from .encounter import save
+                        save(db,ident,actor); stop_effect(db,b["id"]); actor.clear(); actor.update(load(db,ident))
                 reserved=None
-                actor.clear(); actor.update(load(db,ident))   # stop_effect writes the stored document
             if t<stop or result["decision_required"] or t>=end or db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(): break
         result["notices"]=notices
         if reserved and reserved["benefits"]: actor["rest_reserved"]=reserved
@@ -863,6 +865,8 @@ def dispatch(db,a,rev,rng,aid,slot):
         actor.update(rest_seconds=duration,rest_until=result["seconds"])
         result["resources"]=dict(pools)
     clamp(db,actor,ident)
+    if op=="rest" and "resources" in result:
+        result["resources"]=dict(actor["resources"])   # QA-P2-14: the committed, post-clamp values
     validate_actor(db,ident,actor)
     from .overload import sync
     sync(db, ident, actor)

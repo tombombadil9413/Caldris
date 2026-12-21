@@ -1192,12 +1192,15 @@ def harvest(db, a, rolls):
     if work:
         require(work["harvester"] == a["actor"] and work["terms"] == declared, "harvest of this material is in progress")
     done = work["done"] if work else 0
-    out, elapsed = timed_activity(db, a["actor"], hero, seconds - done, a["safe"], also=[(a["creature"], beast)])
+    if seconds > done:
+        out, elapsed = timed_activity(db, a["actor"], hero, seconds - done, a["safe"], also=[(a["creature"], beast)])
+    else:   # resuming after a settlement at the exact completion second: the work is already done
+        out, elapsed = {"decision_required": False}, 0
     pin = beast["creature"]   # QA-P2-09: the refreshed remains
     taken = pin["harvested"].get(material, 0)
     done += elapsed
     result = {"elapsed_seconds": elapsed, "tools": a["tools"]}
-    if done < seconds:
+    if done < seconds or out.get("stop"):   # QA-P2-13: settle any interruption before the harvest roll
         pin["work"][material] = dict(harvester=a["actor"], done=done, seconds=seconds, terms=declared)
         save(db, a["actor"], hero); save(db, a["creature"], beast)
         return {**result, "harvested": None, "remaining_seconds": seconds - done, **out}
