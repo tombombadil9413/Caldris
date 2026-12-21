@@ -16,7 +16,7 @@ alpha is started, and the real campaign is not authorised. Phase 2 (Codex QA) an
 | Integrated runtime (last commit touching `engine/`) | `bba82fa47ffbdea0b19f589e3544b6e352d56dd8` |
 | Build / schema | `6.0-master-M8.4` / schema 11 |
 | Runtime fingerprint | version 1, 50 members, sha256 `0ba0a9b5ecd1f47bd09b2b83c55cb5dfbdbbc900a6650f5632bc4fe920f83b18` |
-| M8.4 member set | `engine/antimagic.py`, `engine/m84-schema.sql`, `engine/zones.py` (added to the 47 prior members; `engine/professions.py`, `bindings.py` and the other Codex modules were already members) |
+| M8.4 member set | `engine/antimagic.py`, `engine/m84-schema.sql`, `engine/zones.py` (`portable.M84_FILES`, unchanged by this gate; the integrated fingerprint covers 50 members) |
 
 No force-push, production merge, source-branch rewrite, private activation or superseded-branch merge occurred. Production
 docs head `6f6bd7c`, accepted runtime M8.2 `e7ab3f8` at `90a73ec`, are untouched.
@@ -28,7 +28,7 @@ holds any of `fixed_facility`, `facility_grant`, `facility_claim`, `zone`, `zone
 Stream B branch installed its workshop relations on top of schema 10; never an approved format). Before this gate that
 case failed with a raw `table fixed_facility already exists`; it now raises `unapproved intermediate layout` and creates no
 destination (verified against a real `c482aa3` export). Saves from the Claude round-two runtime `d9c49a9` (schema 11) are
-accepted (verified). The prior readers `271e3b7` and `7e24772` (build M8.3) refuse a schema 11 archive with
+accepted (verified by hand in this phase, not in the kit). The prior readers `271e3b7` and `7e24772` (build M8.3) refuse a schema 11 archive with
 `incompatible version` and create no destination (in the kit).
 
 ## 2. Seams, what was done and how it was proved
@@ -112,8 +112,7 @@ it does not mean the whole family is playable.
 
 Acquisition: enchantment bindings are `synthetic prebound` (17) except Keen Edge, which is acquired at a synthetic
 fixed facility (1); 82 have no executable program. Ancestries: 5 selectable (`creator`), 5 not.
-Only one perk-family acquisition path (limited partial perks as approved) and the transitive prerequisite graph are changed
-by nothing here.
+The transitive perk prerequisite graph and approved limited partial-perk acquisition are unchanged.
 
 ## 5. Blockers, queues and warnings
 
@@ -126,7 +125,7 @@ by nothing here.
 - Warnings: the suite emits `ResourceWarning: unclosed database` from existing test helpers (present before this gate; no
   new category). No migration expansion was made beyond the intermediate-layout refusal.
 - Not verified: anti-magic payment from a bound compartment (the shared payer is exercised with base compartments in
-  Stream A tests and with bound compartments in the ritual and spell tests); a capture project concurrent with a ritual.
+  the Stream A anti-magic tests and with a bound compartment only in the ritual test); a capture project concurrent with a ritual.
 
 ## 6. Tests run
 
