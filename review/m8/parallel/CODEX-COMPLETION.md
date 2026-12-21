@@ -46,3 +46,15 @@ The branch runtime fingerprint is `84e60362180764a3f3ed811794b8426e11aa11dcf6668
 | Forged Memory wear | 10.43 / 19.95 ms | 8.94 / 15.48 ms |
 
 Measured during regression activity on the same host, so the difference between fixture sizes should not be read as a speedup. Neither run measured ChatGPT host, device, or cross-conversation performance. [Benchmark data](evidence/local-benchmark.json)
+
+## Regression results
+
+Both full runs used `python -B -m unittest discover -s tests` against runtime and test revision `2812fa87ff6555358884396f1f41cb1ccf06ee20`. The focused run used `PYTHONPATH=.:tests python3.12 -B -m unittest test_m8_stream_b`.
+
+| Run | Results | Warning output |
+|---|---|---|
+| Python 3.12.14 full | 508 passed in 697.004 s | 0 unclosed-connection warnings. [Log](evidence/full-py312.txt) |
+| Python 3.13.5 full | 508 passed in 727.018 s | 24 unclosed SQLite connection warnings. The existing suite's Python 3.13 evidence also reports this class of warning. [Log](evidence/full-py313.txt) |
+| Python 3.12.14 focused | 10 passed in 15.726 s | 0 warnings. [Log](evidence/focused-py312.txt) |
+
+Source and mapping audits passed with `python -B review/m8/gen_production.py --check` and `PYTHONPATH=. python -B review/m8/parallel/codex_ledger_delta.py | cmp - review/m8/parallel/codex-ledger-delta.json`. Worktree diff is confined to the assigned runtime, item/production/ancestry tests, and Stream B evidence. Stream B has no production promotion or combined-gate result. The final integrated gate remains a separate deliverable after both streams are ready.
