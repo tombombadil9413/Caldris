@@ -1486,7 +1486,9 @@
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
    "test_m8_stream_b.py::StreamB.test_wax_follows_lot_across_restore_replay_and_transfer",
    "test_m8_stream_b.py::StreamB.test_wax_refuses_invalid_target_interruption_and_expired_cover",
-   "test_m8_stream_b.py::StreamB.test_timed_treatment_preserves_assigned_work_and_pause_credit"
+   "test_m8_stream_b.py::StreamB.test_timed_treatment_preserves_assigned_work_and_pause_credit",
+   "test_qa_p2_final.py::ArrivalDuringTimedActions.test_wax_completing_at_the_arrival_second",
+   "test_qa_p2_final.py::ArrivalDuringTimedActions.test_an_interruption_before_arrival_still_rolls_the_application_back"
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.leather_wax)",
@@ -10317,7 +10319,9 @@
    "test_m8_stream_b.py::StreamB.test_timed_treatment_preserves_assigned_work_and_pause_credit",
    "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel",
    "test_qa_p2_consolidated.py::TimedDecisionBarrier.test_instantaneous_use_and_ordinary_elapsed_time_are_unchanged",
-   "test_qa_p2_consolidated.py::TransitTransfer.test_items_are_handed_only_to_a_creature_sharing_effective_presence"
+   "test_qa_p2_consolidated.py::TransitTransfer.test_items_are_handed_only_to_a_creature_sharing_effective_presence",
+   "test_qa_p2_final.py::ArrivalDuringTimedActions.test_wax_completing_at_the_arrival_second",
+   "test_qa_p2_final.py::ArrivalDuringTimedActions.test_an_interruption_before_arrival_still_rolls_the_application_back"
   ]
  },
  {
