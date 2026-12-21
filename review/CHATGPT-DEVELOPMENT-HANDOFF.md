@@ -2,7 +2,19 @@
 
 Snapshot: 2026-12-20. This is an out-of-character engineering/creative handoff, not a campaign save or permission to start gameplay. Nathaniel is the player and final acceptance authority. Claude Code is lead production engineer. Codex is independent QA and isolated M11 prototype engineer. ChatGPT is creative author, DM when explicitly playing, design/rulings reviewer and development coordinator. Preserve secrecy, player agency, source fidelity and rule approval. Never substitute this handoff for the actual campaign's required verified save/protocol. No main campaign activation authorized.
 
-## CURRENT DIRECTIVE — 2026-12-21 — execute full-world personal Beta 0.1 preparation now
+## ACTIVE FOLLOW-UP — 2026-12-21 — distribution review and private source gate
+
+Supersedes the active assignments immediately below where they conflict. Both developers completed the previous bounded preparation tasks. AW-01 independently verified; no general mechanical expansion. Private world source remains unavailable in developer environments. ChatGPT Library title/content searches did not locate the exact ZIP either; this is not proof of deletion. Request the original private source from Nathaniel rather than inventing canon or staging synthetic content as the actual world.
+
+- Claude: start now on `beta-0.1-distribution` at `455f3ca6a511139752b86ea43c7ba7a47bc75a35`. Address Codex's issue #19 findings at `d451c7b66e4a76d46730bd7bc99763f396e551d7`: reconcile both files on retry after a partial write, explicit fail-closed public receipt projection, canonical ID/schema validation and inbox containment for portable import, and preserve verbatim description if straightforward. Check which findings already addressed by distribution branch changes before editing; reproduce tests on current pin. Publish revised immutable distribution and targeted regression receipts. Do not reopen engine development or delay world-source intake.
+- Codex: review the newer distribution candidate at 455f3ca independently, including package identity, staging workflow and issue #19 corrections when published. Verify the current distribution rather than assuming earlier feature-branch findings still apply. Keep mixed-heritage edition pin caveat in actual origin intake. Continue source-ready preparation; once Nathaniel supplies the private ZIP, use the native intake workflow and coordinate with ChatGPT creative author for any conversion or missing canon-to-native mapping. Do not ask repeatedly for a new assignment; report precise missing inputs and evidence. If source still unavailable after preparation, record explicit blocked status. Never push private canon to Git.
+- ChatGPT/player: provide private `Caldris_6.0_DM_Creative_Baseline_v1.0.zip` or verified equivalent original world source. The actual world has NOT been assessed. The host candidate is not playable full-world beta. ChatGPT Library persistence not demonstrated; portable report fallback exists and must not claim durable save. Production and private campaign remain inactive; final beta activation requires player authorization.
+
+Evidence: [Codex intake review](https://github.com/tombombadil9413/Caldris/blob/d451c7b66e4a76d46730bd7bc99763f396e551d7/review/m8/beta-0.1-intake/REVIEW.md), [Claude distribution](https://github.com/tombombadil9413/Caldris/blob/455f3ca6a511139752b86ea43c7ba7a47bc75a35/review/beta/distribution-1/DELIVERY.md). Candidate 1 reports 731 tests each interpreter; Codex independently verified AW-01 kit 149 each and focused 20 each, not the new distribution. No formal milestone promotion.
+
+---
+
+## PREVIOUS DIRECTIVE — 2026-12-21 — execute full-world personal Beta 0.1 preparation now
 
 This directive supersedes ALL previous active assignment/status instructions below. Nathaniel has identified the coordination stall and directed ChatGPT to issue actionable developer assignments in Git. Both developers are assigned NOW; no need to wait for another prompt to begin this bounded work. Final player acceptance, private campaign activation, formal milestone acceptance and production promotion remain separate. Preserve frozen Alpha/PG and M11 suspension.
 
