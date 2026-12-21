@@ -105,6 +105,8 @@ def cast_on(db, a, rolls):
     db.execute("INSERT INTO scheduled(id,due,prompt,decision,visible) VALUES(?,?,?,0,0)",
                (key, k.state(db)["seconds"] + fx["seconds"], "Private effect expires"))
     db.execute("INSERT INTO effect VALUES(?,?,?,?,?,?,?,?,?)", (key, ident, ident, ref["id"], ref["version"], "seal:container", fx["flat"], 0, key))
+    from .antimagic import pin_basis
+    pin_basis(db, key, entry, plan)   # round two A3
     create_seal(db, key, ref, ident, f["id"], fx["flat"])
     caster["rest_until"] = None
     e.save(db, ident, caster)

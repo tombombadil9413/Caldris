@@ -855,6 +855,8 @@ def migrate(source, destination, expected=1):
                 limited.upgrade(new)   # M8.2 schema 9: no limited-use history exists in a legacy save
                 from . import features
                 features.upgrade(new)   # M8.3 schema 10: a legacy save holds no destructible restraint
+                from . import antimagic
+                antimagic.upgrade(new)   # round two schema 11: a legacy save holds no pinned opposition basis
                 from . import timeline
                 reviews=timeline.queue_legacy_review(new)
                 new.commit()
@@ -862,7 +864,7 @@ def migrate(source, destination, expected=1):
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":10,"resume":original,"migration_review":reviews}
+    return {"schema":11,"resume":original,"migration_review":reviews}
 
 
 def validate_saved_characters(db):

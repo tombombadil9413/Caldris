@@ -14,7 +14,7 @@ def encode(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
 
-def connect(path,version_required=10):
+def connect(path,version_required=11):
     db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=rw",uri=True,timeout=8,isolation_level=None)
     db.row_factory=sqlite3.Row
     db.execute("pragma foreign_keys=on")
@@ -39,6 +39,7 @@ def init(path, synthetic=False):
         db.executescript((ROOT/"engine/m61-schema.sql").read_text())
         db.executescript((ROOT/"engine/m82-schema.sql").read_text())
         db.executescript((ROOT/"engine/m83-schema.sql").read_text())
+        db.executescript((ROOT/"engine/m84-schema.sql").read_text())
         db.execute("pragma application_id=1129072177")
         db.execute("insert into state values(1,?,0,0,null,null,?)",("synthetic" if synthetic else "staging",uuid.uuid4().hex))
         db.commit()
@@ -284,6 +285,8 @@ def transact(db,q,rng=None,*,dm=False):
                       and not (a.get("op")=="use_item" and "area" in a)          # B1: thrown area exposure
                       and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
                       and not (a.get("op")=="ritual" and a.get("attested"))      # A1: site and material prerequisites
+                      and not (a.get("op")=="cast" and (a.get("observed")=="attested" or "circumstance" in a
+                               or (isinstance(a.get("counter"),dict) and a["counter"].get("observed")=="attested")))   # A3: observation, changed circumstances
                       and not (a.get("op") in ("cast","ritual") and "reconstructible" in (a.get("cast") if isinstance(a.get("cast"),dict) else a))   # A9: typed feasibility
                       for a in actions),"DM adjudication required")
     payload=encode(q)

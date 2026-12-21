@@ -344,7 +344,7 @@ class Transfer(Fixture):
         destination = self.root/"upgraded"
         step = subprocess.check_output([sys.executable, str(ROOT/"caldris.py"), "--db", str(source),
                                         "migrate-m41", str(destination)], text=True)
-        self.assertEqual(json.loads(step)["schema"], 10)   # M8.3: the migration ends at the current schema
+        self.assertEqual(json.loads(step)["schema"], 11)   # round two: the migration ends at the current schema
         self.assertEqual(source.read_bytes(), original)
         self.db = kernel.connect(destination)
         self.addCleanup(self.db.close)

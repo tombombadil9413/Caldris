@@ -381,7 +381,7 @@ class Persistence(Base):
         out = self.root / "save.zip"
         receipt = portable.export(self.db, out)
         restored = portable.verified_restore(out, self.root / "r", receipt)
-        self.assertEqual((restored["build"], restored["schema"]), ("6.0-master-M8.3", 10))
+        self.assertEqual((restored["build"], restored["schema"]), ("6.0-master-M8.4", 11))   # round two layout
         db = k.connect(self.root / "r/state.sqlite")
         self.addCleanup(db.close)
         self.assertEqual([dict(r) for r in db.execute("SELECT * FROM feature ORDER BY id")], before)
@@ -422,7 +422,7 @@ class Persistence(Base):
         self.assertEqual((out["build"], out["schema"]), ("6.0-master-M8.2", 9))     # the archive as authored
         db = k.connect(self.root / "up/state.sqlite")
         self.addCleanup(db.close)
-        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 10)
+        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 11)   # upgraded through schema 10 to 11
         rows = {r["origin"]: dict(r) for r in db.execute("SELECT * FROM feature")}
         snare = db.execute("SELECT * FROM effect WHERE spell='arcane.arcane_snare'").fetchone()
         self.assertEqual((rows["spell"]["id"], rows["spell"]["hp"], rows["spell"]["hp_max"], rows["spell"]["owner"]),
@@ -435,7 +435,7 @@ class Persistence(Base):
             reason="x", public=True, spell=DART, distance_m=0, requirements=req(DART), vitality=False)]), Faces([8]), dm=True)
         self.assertTrue(hit["outcomes"][0]["destroyed"])
         receipt2 = portable.export(db, self.root / "next.zip")
-        self.assertEqual(receipt2["build"], "6.0-master-M8.3")
+        self.assertEqual(receipt2["build"], "6.0-master-M8.4")
 
     def test_schema_9_reader_refuses_and_constraints_bound_durability(self):
         self.live()

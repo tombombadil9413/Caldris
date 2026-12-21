@@ -1269,6 +1269,38 @@ SPELLS.update({
 })
 
 
+# Batch X1 · anti-magic (round two A3, R-M8-05/06). A genuine opposed contest: challenger d20 + INT + current
+# proficiency + affinity + the authored mastery modifier against the originating magic's pinned terms (dispel) or its
+# caster's live terms (counterspell); ties favor the existing magic. Dispel reaches tier 0-III, Greater Dispel
+# through V; effects without a pinned basis (legacy, creature, item, dose) are refused. Observation is an active
+# magical sense in range, a manifest cast, or DM attestation. One dispel attempt per dispeller and effect until the
+# DM records changed circumstances.
+X1 = ("VII.3", "D01", "D05", "R-M8-05", "R-M8-06")
+SPELLS.update({
+    "arcane.counterspell": dict(
+        digest="0c458074b5254765399c3980268058c5fb8434b46c46b7350536cd08ae7bd030", family="X1.counterspell", rules=X1,
+        covers="reaction to one observed live cast within 20 m (refined 30 m): both sides spend; INT+Arcane+affinity against the caster's live terms; success leaves the cast without effect or rolls; mastered +1",
+        blocked={"group and area casts": "single-target cast path only (A3)"},
+        program=dict(resolve="automatic", range_m=20, requirements=MENTAL, effect=_eff("counter", channel="antimagic"),
+                     antimagic={"mode": "counter", "modifier": 0},
+                     stages={"refined": {"range_m": 30}, "mastered": {"antimagic": {"mode": "counter", "modifier": 1}}})),
+    "arcane.dispel": dict(
+        digest="0690d1d7e224616908ec89e12cd8b248d78c3d3db9d93a54ddd907c075cf89ec", family="X1.dispel", rules=X1,
+        covers="action against one observed ongoing spell effect of tier 0-III within 15 m (refined 25 m) with a pinned basis: ends it on a won contest; mastered +1; one attempt per effect until circumstances change",
+        blocked={"permanent physical consequences and unpinned magic": "R-M8-06 (b)-(c)"},
+        program=dict(resolve="automatic", range_m=15, requirements=BASE, effect=_eff("dispel", channel="antimagic"),
+                     antimagic={"mode": "dispel", "modifier": 0, "max_tier": 3},
+                     stages={"refined": {"range_m": 25}, "mastered": {"antimagic": {"mode": "dispel", "modifier": 1, "max_tier": 3}}})),
+    "arcane.greater_dispel": dict(
+        digest="82dce15776a49942a5e511bd100ddc751cc5677a5b81d0cdefc9a6f5afd1e5d6", family="X1.dispel", rules=X1,
+        covers="action against one observed ongoing spell effect through tier V within 25 m (refined 40 m) with a pinned basis; mastered +2; one attempt per effect until circumstances change",
+        blocked={"artifacts, permanent matter change and unpinned magic": "R-M8-06 (b)-(c)"},
+        program=dict(resolve="automatic", range_m=25, requirements=BASE, effect=_eff("dispel", channel="antimagic"),
+                     antimagic={"mode": "dispel", "modifier": 0, "max_tier": 5},
+                     stages={"refined": {"range_m": 40}, "mastered": {"antimagic": {"mode": "dispel", "modifier": 2, "max_tier": 5}}})),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()

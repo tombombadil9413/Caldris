@@ -660,8 +660,11 @@ def cast(db,a,rolls,ritual=False):
         return cast_on(db,a,rolls)
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
+    if "effect_id" in a:   # A3: Dispel / Greater Dispel against one observed ongoing effect
+        from .antimagic import dispel
+        return dispel(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible","counter"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -672,6 +675,7 @@ def cast(db,a,rolls,ritual=False):
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
     require(not plan.get("area"),"declare the area's exposed creatures")
+    require(not plan.get("antimagic"),"anti-magic targets an observed effect or a live cast")
     scope=plan.get("targets","self_or_willing")
     require(scope!="feature","this spell targets a closed container feature")
     require(target==ident or scope in ("self_or_willing","willing_living"),"this spell targets only its caster at this mastery")
@@ -713,6 +717,10 @@ def cast(db,a,rolls,ritual=False):
         triggers = ({"physical_attack"} if e["op"] == "damage" and plan["resolve"] == "physical" else set()) \
             | ({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"] != "automatic" else set())   # A-I4
         item_reaction = prepare_item_reaction(db, target, other, a["reaction_item"], triggers)
+    countering=None
+    if "counter" in a:   # A3 / R-M8-06 (a): a declared counterspell, both sides validated before any RNG
+        from .antimagic import prepare_counter
+        countering=prepare_counter(db,a["counter"],ident,entry,plan)
     if entry["tier"]>0: consume_turn(db,ident)   # A4: an immediate cosmetic minor technique uses no action
     if e["op"]=="transfer":
         from .spells import spi_term
@@ -743,6 +751,13 @@ def cast(db,a,rolls,ritual=False):
         require(a["dismiss"] in maintained(db,ident),"cannot dismiss another caster's effect")
         stop_effect(db,a["dismiss"])
     payment=pay(db,ident,caster,price if succeeds or plan.get("failure_mp")=="quoted" else 0,a["vitality"],reservoirs)
+    if countering:
+        from .antimagic import resolve_counter
+        countered=resolve_counter(db,countering,plan,rolls)
+        if countered["succeeded"]:   # the interrupted spell has no effect and no hit or target rolls
+            caster["rest_until"]=None
+            save(db,ident,caster)
+            return {"applied":False,"payment":payment,"countered":countered}
 
 
     guard=None
@@ -823,6 +838,8 @@ def cast(db,a,rolls,ritual=False):
             result["healed"]=other["resources"]["hp"]-old
             if plan.get("recovery"):   # A8: the authored rest benefit that accompanies this heal
                 result["recovery_effect"]=recovery_effect(db,ident,target,ref,plan["recovery"],spi_term(plan["recovery"],plan["stat"]["SPI"]))
+                from .antimagic import pin_basis
+                pin_basis(db,result["recovery_effect"],entry,plan)
         elif e["seconds"] and (not entry["concentration"] or caster["resources"]["hp"]>0):
             restraint=plan.get("restraint")
             if restraint:
@@ -846,6 +863,8 @@ def cast(db,a,rolls,ritual=False):
             if e["op"]=="recovery": channel=f"recovery:{e['count']}d{e['sides']}"
             db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,due,"Private effect expires"))
             db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target,ref["id"],ref["version"],channel,raw,int(entry["concentration"]),key))
+            from .antimagic import pin_basis
+            pin_basis(db,key,entry,plan)   # A3: the originating magic's opposition terms
             result["effect_id"]=key
             if plan.get("burden"):   # the authored movement cost of the same effect: one row, the same expiry
                 db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key+":burden",due,"Private effect expires"))
