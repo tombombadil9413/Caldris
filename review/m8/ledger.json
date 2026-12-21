@@ -224,6 +224,7 @@
   },
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
+   "test_beta_staging.py::StagingWorkflow.test_an_unexecutable_starting_ancestry_stops_at_readiness",
    "test_m6.py::Contracts.test_original_catalogue_population",
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
