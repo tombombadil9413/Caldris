@@ -1,0 +1,52 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "configurations": [
+    {
+      "unrelated_actors": 20,
+      "future_events": 20,
+      "runtime": {
+        "version": 1,
+        "sha256": "957e1900c829030c3b45aaaedf3d1d404deda48fc6e07e5c0d0c4295abf7a9e5",
+        "members": 47
+      },
+      "fixed_binding_start": {
+        "n": 60,
+        "median_ms": 10.899,
+        "p95_ms": 17.36,
+        "max_ms": 23.971,
+        "max_result_bytes": 55
+      },
+      "stored_mana_quote": {
+        "n": 60,
+        "median_ms": 0.172,
+        "p95_ms": 2.416,
+        "max_ms": 3.655,
+        "max_result_bytes": 1
+      }
+    },
+    {
+      "unrelated_actors": 10000,
+      "future_events": 10000,
+      "runtime": {
+        "version": 1,
+        "sha256": "957e1900c829030c3b45aaaedf3d1d404deda48fc6e07e5c0d0c4295abf7a9e5",
+        "members": 47
+      },
+      "fixed_binding_start": {
+        "n": 60,
+        "median_ms": 10.359,
+        "p95_ms": 16.725,
+        "max_ms": 20.56,
+        "max_result_bytes": 55
+      },
+      "stored_mana_quote": {
+        "n": 60,
+        "median_ms": 0.155,
+        "p95_ms": 1.592,
+        "max_ms": 3.098,
+        "max_result_bytes": 1
+      }
+    }
+  ]
+}
