@@ -25,7 +25,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("test_bug_reports", "test_beta_staging", "test_aw01_readiness", "test_qa_p2_live", "test_qa_p2_beta")
+MODULES = ("test_bug_reports", "test_beta_staging", "test_beta_activation", "test_beta_conversion", "test_aw01_readiness", "test_qa_p2_live", "test_qa_p2_beta")
 
 
 def fail(message):
