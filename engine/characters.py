@@ -427,7 +427,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False, *, cause=None):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -462,6 +462,8 @@ def check_terms(db, action, dm=False, *, cause=None):
             action.get("against"), cause, enhancements=enhancements)
     spell_bonus, advantage = spell_modifiers(db, action, context, cause=cause, enhancements=enhancements)
     spell_bonus += trait_bonus + sum(enhancements.values())
+    if "linked" in action or "subject" in action:
+        spell_bonus += linked_modifiers(db, action, actor, context)
     advantage = advantage or trait_advantage
     from .equipment import physically_demanding
     from .encounter import protection
@@ -509,7 +511,7 @@ def check_terms(db, action, dm=False, *, cause=None):
         require(dm, "DM adjudication required")
         from .features import opening_dc
         dc = opening_dc(db, action["actor"], action["opening"], integer(dc, 1))
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
@@ -547,6 +549,33 @@ def spell_modifiers(db, action, context, *, cause=None, enhancements=None):
         else: bonus += row["power"]
         if scope["use"] == "once": stop_effect(db, ident)
     return bonus, advantage
+
+
+def linked_modifiers(db, action, actor, context):
+    """Round two A7: a linked-check benefit attaches to its named subject (a patient here; a workpiece through the
+    production call site) and to the native qualifying check; any actor present working on that subject may claim
+    it. The engine verifies the subject, skill and context; the qualifying purpose is the adjudicator's. Identical
+    benefits never stack (the strongest applies); a one-use benefit is consumed by this legal roll."""
+    ids, subject = action.get("linked"), action.get("subject")
+    require(isinstance(ids, list) and 0 < len(ids) <= 8 and len(set(ids)) == len(ids) and subject is not None, "declare the linked benefits and their subject")
+    other = load(db, label(subject))
+    require(subject == action["actor"] or other.get("place") == actor.get("place"), "the subject is not present")
+    from .catalogue_map import spell_program
+    from .encounter import stop_effect
+    best = {}
+    for ident in ids:
+        row = db.execute("select * from effect where id=? and channel like 'linked:%'", (label(ident),)).fetchone()
+        require(row and row["target"] == subject, "the linked benefit is not on this subject")
+        ref = {"id": row["spell"], "version": row["version"]}
+        scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][7:]]
+        require(scope["skills"] == ["any"] or action["skill"] in scope["skills"], "effect does not cover this skill")
+        require(context in scope["contexts"], "effect does not cover this kind of check")
+        group = scope.get("exclusive", row["spell"])
+        if group in best: require(False, "these effects do not stack")
+        best[group] = (row["power"], ident, scope["use"])
+    for _, ident, use in best.values():
+        if use == "once": stop_effect(db, ident)
+    return sum(power for power, _, _ in best.values())
 
 
 def unique_award(db, ident, source, track):

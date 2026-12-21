@@ -320,6 +320,35 @@ class WardsAndBurdens(ts.M3):
             self.op(dict(op="end_turn", actor=self.db.execute("SELECT actor FROM combatant c JOIN battle b ON c.position=b.turn").fetchone()[0], public=True))
         self.assertEqual(listen("a")["total"], base)
 
+    def test_natural_splint_linked_check_on_the_named_patient(self):
+        """Ruling A7: the benefit attaches to the named patient and its native Medicine check; any present
+        practitioner may claim it; never for another subject; identical benefits do not stack."""
+        splint = ref("verdance.natural_splint")
+        self.adept("dru", splint)
+        self.make("pc")
+        self.make("doc")
+        self.make("other")
+        fx = self.put("dru", splint, "pc")["effect_id"]
+        treat = lambda subject, linked, skill="Medicine": self.checked("doc", True, dict(
+            op="character_check", actor="doc", attribute="INT", skill=skill, modifier=0, dc=10, stakes="Splint",
+            public=True, **({"linked": linked, "subject": subject} if linked is not None else {})))
+        base = treat(None, None)["total"]
+        self.assertEqual(treat("pc", [fx])["total"], base + 2)
+        self.assertEqual(treat("pc", [fx])["total"], base + 2)       # an authored ongoing benefit, not one use
+        with self.assertRaisesRegex(ValueError, "not on this subject"):
+            treat("other", [fx])
+        with self.assertRaisesRegex(ValueError, "does not cover this skill"):
+            treat("pc", [fx], "Survival")
+        with self.assertRaisesRegex(ValueError, "declare the linked benefits"):
+            treat("pc", [])
+        again = self.put("dru", splint, "pc")["effect_id"]   # a recast replaces: one benefit per patient
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE id=?", (fx,)).fetchone())
+        self.master("dru", splint, 6)
+        self.op(dict(op="rest", actor="dru", seconds=28800, safe=True))
+        best = self.put("dru", splint, "pc")["effect_id"]
+        self.assertFalse(self.db.execute("SELECT 1 FROM effect WHERE id=?", (again,)).fetchone())
+        self.assertEqual(treat("pc", [best])["total"], base + 3)
+
     def checked(self, who, dm, action):
         rev = k.state(self.db)["revision"]
         from test_m3 import Faces

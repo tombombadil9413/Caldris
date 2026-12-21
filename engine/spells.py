@@ -7,7 +7,7 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief","sense","recovery","dispel","counter"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief","sense","recovery","dispel","counter","linked"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
@@ -281,7 +281,7 @@ def validate_program(p,tier,concentration=False):
         effects.append(entry["effect"])
     for e in effects:
         validate_effect(e,reaction is not None)
-        if e["op"]=="check":
+        if e["op"] in ("check","linked"):   # linked (round two A7): a bonus to checks made on the named subject
             scope=p.get("scopes",{}).get(e["channel"])
             require(scope and not e["count"] and not e["spi"],"check modifier needs a typed scope and fixed value")
             require((e["flat"]>0)==(scope["grant"]=="bonus"),"bonus value and grant disagree")

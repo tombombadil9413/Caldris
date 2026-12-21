@@ -420,6 +420,15 @@ SPELLS.update({
         {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=2, seconds=28800, channel="endurance")}},
         targets="willing_animal",
         blocked={"magical beasts and monstrosities": "A6 per-row review (refused as ambiguous)"}),
+    "verdance.natural_splint": dict(   # round two A7: a linked-check benefit on the named patient
+        digest="bb7ce2b70c59590cacaf62e0636a4f4c0fc98918b15b120d8d01238faabf18bc", family="S3.linked-check", rules=S3,
+        covers="one willing touched living creature with available plant material: +2 to linked Medicine immobilization or first aid checks made on that patient by any present practitioner, 10 min; refined 1 h; mastered +3; no healing or automatic stabilization",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=SM + ["available plant material", "authored target and limitations satisfied"],
+                     targets="willing_living", effect=_eff("linked", flat=2, seconds=600, channel="splint"),
+                     scopes={"splint": _scope(["Medicine"], "an immobilization or first aid check on the splinted patient (never healing HP or stabilizing by itself)")},
+                     stages={"refined": {"effect": _eff("linked", flat=2, seconds=3600, channel="splint")},
+                             "mastered": {"effect": _eff("linked", flat=3, seconds=3600, channel="splint")}})),
     "radiance.comfort": dict(
         digest="dd5018160d63e9897162dd012f3c61e368dceb41d224fb1d60f8d73f03c57643", family="S3.relief", rules=S3,
         covers="willing touched living creature: the pain-condition penalty on its checks is reduced by 1 (never below 0), 1 h; refined by 2; mastered 8 h; strongest relief only",

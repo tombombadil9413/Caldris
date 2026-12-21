@@ -860,7 +860,7 @@ def cast(db,a,rolls,ritual=False):
                 from .spells import sense_range
                 raw=sense_range(plan["sense"],plan["stat"]["SPI"])
                 result["sense"]={"kind":plan["sense"]["kind"],"range_m":raw,**({"detail":plan["sense"]["detail"]} if "detail" in plan["sense"] else {})}
-            if e["op"] in ("absorb","check","relief","sense","recovery"):  # identical pools, blessings, relief, senses and rest benefits never stack: a recast replaces
+            if e["op"] in ("absorb","check","relief","sense","recovery","linked"):  # identical pools, blessings, relief, senses and rest benefits never stack: a recast replaces
                 for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
             key=uuid.uuid4().hex
