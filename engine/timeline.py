@@ -284,7 +284,9 @@ def audit(db,migrating=False):
             integer(r["settled"],r["at"],now)
     require(not db.execute("""SELECT 1 FROM milestone m LEFT JOIN occurrence o ON o.event=m.event
                            WHERE o.event IS NULL LIMIT 1""").fetchone(),"missing occurrence")
-    if kernel.state(db)["mode"]=="synthetic":
+    from . import scope
+    scope.audit_activation(db)
+    if kernel.state(db)["mode"]=="synthetic" or kernel.active(db):   # a live campaign arms what synthetic play arms
         for key,body in db.execute("SELECT id,body FROM canon WHERE kind='quest'"):
             d=json.loads(body)["deadline"]
             if d.get("trigger")=="absolute":

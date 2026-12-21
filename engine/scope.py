@@ -88,7 +88,68 @@ def readiness(db,launch):
                     continue
                 require("m6_source" not in content and (key!="spells" or spell_program(r,content)),"unmapped starting choice")
     world.reviewed(launch,"launch")
-    return dict(ready=True,campaign_active=False,edition=revision)
+    return dict(ready=True,campaign_active=kernel.active(db),edition=revision)
+
+
+def statement(db,launch):
+    """The exact confirmation the host shows the player before activation. It binds the world, edition, launch manifest
+    and save; the engine verifies the binding, not who typed it, so the host must relay only the player's own consent."""
+    world.check(world.LAUNCH,launch,"launch",[])
+    row=db.execute("SELECT world FROM edition WHERE revision=?",(launch["edition"],)).fetchone()
+    require(row and "manifest" in launch,"unknown edition or unbound launch manifest")
+    return (f"I authorize activation of {row[0]} edition {launch['edition']} with launch manifest {launch['manifest']} "
+            f"on save {kernel.state(db)['save_uid']}. This starts live play; it cannot be undone in this save.")
+
+
+def activation_statement(db,launch):
+    require(kernel.state(db)["mode"]=="staging" and kernel.activation(db) is None,"no inactive staging save to activate")
+    readiness(db,launch)
+    return dict(statement=statement(db,launch),save=kernel.state(db)["save_uid"],edition=launch["edition"],
+                manifest=launch["manifest"])
+
+
+def activate(db,a):
+    """Beta 0.1: the one authorized staging-to-live transition, inside the kernel's activation transaction (atomic with
+    its receipt). Readiness is re-run in the transaction; the clock stays at the reviewed anchor (second zero); the
+    installed editions' absolute milestones and deadlines are armed exactly as a synthetic installation arms them.
+    No actor, sheet, relationship or event is created here."""
+    from .resolution import fields
+    from . import timeline
+    fields(a,("op","edition","launch","save_uid","authorization"))
+    s=kernel.state(db)
+    require(a["save_uid"]==s["save_uid"],"activation names another save")
+    latest=db.execute("SELECT max(revision) FROM edition").fetchone()[0]
+    require(latest is not None and integer(a["edition"],1)==latest and isinstance(a["launch"],dict)
+            and a["launch"].get("edition")==latest,"activation must name the latest installed edition")
+    require(s["seconds"]==0 and not s["waiting"] and not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone()
+            and not db.execute("SELECT 1 FROM actor LIMIT 1").fetchone()
+            and not db.execute("SELECT 1 FROM scheduled LIMIT 1").fetchone(),"activation needs an untouched staging save")
+    readiness(db,a["launch"])
+    auth=a["authorization"]
+    require(isinstance(auth,dict),"player authorization required")
+    fields(auth,("by","statement"))
+    require(auth["by"]=="player","activation must be authorized by the player")
+    require(auth["statement"]==statement(db,a["launch"]),"player confirmation does not match this world, edition, manifest and save")
+    for row in db.execute("SELECT revision,body FROM edition ORDER BY revision").fetchall():
+        pack=json.loads(row["body"])
+        introduced={r[0] for r in db.execute("SELECT id FROM canon WHERE edition=? AND kind IN ('milestone','quest')",(row["revision"],))}
+        additions={k:[x for x in pack[k] if x["id"] in introduced] for k in ("milestone","quest")}
+        timeline.initialize(db,additions)
+    armed=db.execute("SELECT count(*) FROM scheduled WHERE resolved=0").fetchone()[0]
+    world_row=db.execute("SELECT world FROM edition WHERE revision=?",(latest,)).fetchone()
+    return dict(activated=True,world=world_row[0],edition=latest,manifest=a["launch"]["manifest"],
+                origins=a["launch"]["origins"],seconds=s["seconds"],armed_events=armed)
+
+
+def audit_activation(db):
+    """An activation receipt is legal only as the first transaction of a staging save, naming an installed edition
+    whose baseline digest is the launch manifest it was authorized against."""
+    act=kernel.activation(db)
+    if act is None:
+        return
+    require(kernel.state(db)["mode"]=="staging" and act["revision"]==1,"invalid activation receipt")
+    row=db.execute("SELECT checksum FROM baseline WHERE revision=?",(act["edition"],)).fetchone()
+    require(row and row[0]==act["launch"]["manifest"] and act["result"].get("activated") is True,"activation does not match its baseline")
 
 
 def audit(db):

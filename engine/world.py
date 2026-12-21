@@ -323,7 +323,7 @@ def install(db, pack, *, catalogue=(), expected=None, reconstruct=False):
         if catalogue:
             author.author_import(db,catalogue,nested=True)
         scope.pin(db,pack)
-        if pack["synthetic"]:
+        if pack["synthetic"] or kernel.active(db):   # an edition appended to a live campaign arms like synthetic play
             timeline.initialize(db,additions)
         scope.rotate(db)
         db.commit()

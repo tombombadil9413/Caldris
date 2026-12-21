@@ -55,6 +55,26 @@ def state(db):
     return dict(db.execute("select mode,revision,seconds,scene,waiting,save_uid from state where singleton=1").fetchone())
 
 
+# Beta 0.1 launch: a reviewed real world is installed in staging mode, which refuses play. The one authorized
+# transition is a single immutable transaction under this reserved receipt ID (scope.activate). Staging mode is kept;
+# play is legal in staging only while that receipt is present. Nothing is relabelled synthetic.
+ACTIVATION="campaign-activation"
+
+
+def activation(db):
+    """The activation receipt of a staging save, or None while it is inactive."""
+    row=db.execute("select revision,request,result from transaction_log where id=?",(ACTIVATION,)).fetchone()
+    if not row:
+        return None
+    action=json.loads(row["request"])["actions"][0]
+    return dict(revision=row["revision"],edition=action["edition"],launch=action["launch"],save_uid=action["save_uid"],
+                result=json.loads(row["result"])["outcomes"][0])
+
+
+def active(db):
+    return state(db)["mode"]=="staging" and activation(db) is not None
+
+
 def touch(db,scope,rev):
     db.execute("insert into scope_version values(?,?) on conflict(scope) do update set rev=excluded.rev",(scope,rev))
 
@@ -128,6 +148,10 @@ def advance(db,duration,*,round_transition=False,until=None):
 def act(db,a,aid,slot,rev,rng,dm=False):
     op=a["op"]
     from . import characters, encounter, timeline, atlas
+    if op=="activate_campaign":
+        require(dm,"DM adjudication required")
+        from . import scope
+        return scope.activate(db,a)
     if op in timeline.ACTIONS:
         require(dm,"private adjudication required")
         outcome=timeline.dispatch(db,a)
@@ -279,7 +303,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 def dm_actions():
     from . import accounts, creatures, features, professions, social, stories, timeline, zones
     return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS | professions.FACILITY_DM_ACTIONS
-            | {"open_offer", "close_offer", "dm_condition", "damage_item"})
+            | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
 
 
 def item_scope_adjudication(action):
@@ -324,7 +348,13 @@ def transact(db,q,rng=None,*,dm=False):
             result=json.loads(old["result"])
         else:
             s=state(db)
-            require(s["mode"]=="synthetic","staging is paused; foundation has no campaign activation")
+            activating=len(actions)==1 and isinstance(actions[0],dict) and actions[0].get("op")=="activate_campaign"
+            require(activating==(aid==ACTIVATION),"the activation receipt is reserved for one activate_campaign action")
+            if activating:
+                require(dm and s["mode"]=="staging" and s["revision"]==0 and "guard" in q,
+                        "activation needs a guarded DM request on a fresh inactive staging save")
+            else:
+                require(s["mode"]=="synthetic" or active(db),"staging is paused; the campaign is not activated")
             require(expected==s["revision"],"stale revision")
             if "guard" in q:
                 require(q["guard"]==scope.guard(db),"stale context")

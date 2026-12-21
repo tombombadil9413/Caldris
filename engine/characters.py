@@ -274,6 +274,8 @@ def starting_actor(db, doc):
         if field=="age": integer(value)
         else: label(value,4000)
     origin = record(db,doc["origin"],{"origin"})
+    launched = kernel.activation(db)
+    require(launched is None or doc["origin"] in launched["launch"]["origins"],"origin not offered at this launch")
     from . import ancestry as heritage
     for key,kind,allowed in (("place","place","places"),("ancestry","ancestry","ancestries")):
         record(db,doc[key],{kind})
