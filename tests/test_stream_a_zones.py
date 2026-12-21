@@ -17,7 +17,7 @@ class Zones(ts.M3):
     def caster(self, spell, raise_int=0):
         self.learn("ev", [], level=4, stats=dict(STATS), affinities=["Flame", "Storm"])
         if raise_int:
-            self.op(dict(op="award_xp", actor="ev", amount=6000, source="ev-xp", reason="Synthetic advancement"))
+            self.op(dict(op="award_xp", actor="ev", amount=6000 if raise_int <= 2 else 60000, source="ev-xp", reason="Synthetic advancement"))
             for _ in range(raise_int):
                 self.op(dict(op="raise_attribute", actor="ev", attribute="INT", points=1))
         self.op(dict(op="study_spell", actor="ev", spell=spell, method="master", source="Synthetic", seconds=10 ** 7, public=True), [20])
@@ -90,6 +90,24 @@ class Zones(ts.M3):
         self.assertFalse(self.db.execute("SELECT 1 FROM zone WHERE effect=?", (zone,)).fetchone())
         with self.assertRaisesRegex(ValueError, "no such active zone"):
             self.expose(zone, [self.at("a")], [19, 1, 1])
+
+    def test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms(self):
+        expect = {"hybrid.fire_vortex": (4, "fire", "cast"), "hybrid.sandstorm": (5, "bludgeoning", "cast"),
+                  "hybrid.northern_gale": (8, "cold", "cast"), "flame.firestorm": (10, "fire", "target"),
+                  "flame.solar_furnace": (4, "fire", "target")}
+        self.caster(VORTEX, raise_int=4)
+        for ident, (size, channel, rule) in expect.items():
+            with self.subTest(spell=ident):
+                spell = {"id": ident, "version": 1}
+                if spell not in c.load(self.db, "ev")["spells"]:
+                    self.op(dict(op="study_spell", actor="ev", spell=spell, method="master", source="Synthetic", seconds=10 ** 7, public=True), [20])
+                self.op(dict(op="rest", actor="ev", seconds=28800, safe=True))
+                out = self.cast(spell, [], [])
+                row = self.db.execute("SELECT size_m, terms FROM zone WHERE effect=?", (out["zone"],)).fetchone()
+                terms = __import__("json").loads(row["terms"])
+                self.assertEqual((row["size_m"], terms["channel"], terms["spi_rule"], out["zone_seconds"]), (size, channel, rule, 60))
+                from engine.encounter import stop_effect
+                stop_effect(self.db, out["zone"])
 
     def test_solar_furnace_pins_first_and_later_dice(self):
         p = cm.SPELLS["flame.solar_furnace"]["program"]
