@@ -148,7 +148,7 @@ def load_band(load,capacity,thresholds,names):
 
 
 def energized(db, actor, include_suppressed_load=False):
-    from .bindings import definition
+    from .bindings import definition, scope_compatible
     for line in actor["gear"]:
         if not active(line):
             continue
@@ -164,6 +164,12 @@ def energized(db, actor, include_suppressed_load=False):
             if binding.get("vessel") == "armor" and where(line) != "torso":
                 continue
             if "tool_wear" in binding and where(line) not in HAND:
+                continue
+            if "scope_form" in binding and not scope_compatible(db, line, binding["scope_form"], active=True):
+                continue
+            location = binding.get("reaction_location")
+            if (location == "held" and where(line) not in HAND
+                    or location == "worn" and where(line) not in WORN):
                 continue
             if binding.get("kindled_only") and actor["aptitude"] != "Kindled":
                 continue
@@ -248,7 +254,7 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -259,6 +265,17 @@ def validate(db,actor):
         data=c.record(db,g["entry"],c.GEAR)
         if loc in WORN | HAND or "condition" in g or g.get("enchants"):
             require(total==qty.SCALE,"individual item required")
+        if "capture" in g:
+            from .catalogue_map import capture_terms
+            from .professions import capture_amount
+            captured = g["capture"]
+            fields(captured, ("mp", "maker", "project"))
+            identifier(captured["maker"])
+            identifier(captured["project"])
+            dice = capture_terms(g["entry"], data)
+            require(dice and total % qty.SCALE == 0
+                    and integer(captured["mp"]) == capture_amount(dice, info["quality"]),
+                    "invalid captured mana dose")
         if "leather_wax_until" in g:
             require(total == qty.SCALE and info["maximum"] is not None and leather_vessel(data),
                     "wax requires an individual leather item")

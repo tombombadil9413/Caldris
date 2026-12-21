@@ -8,6 +8,7 @@ ACTIONS={"move_item","transfer_item","wear_item","learn_recipe","start_project",
          "finish_project","resolve_project","renew_project_grant","charge_bound_reservoir","use_item","unbind_item","set_binding","activate_binding"}
 BINDING_MP = (1, 2, 4, 7, 11, 16)
 QUALITY_DC=(-4,-2,0,3,6,9)
+POTENCY_PERCENT = (50, 75, 100, 115, 130, 150)
 ALCHEMY_SECONDS=(900,1800,7200,21600,57600,144000)
 ENCHANT_SECONDS=(1800,7200,21600,57600,144000,360000)
 TIER_DC=(5,10,14,18,22,26)
@@ -15,7 +16,7 @@ ITEM_COST=(1,2,4,6,9,12)
 WORKSHOP={"improvised":-2,"basic":0,"established":1,"advanced":2,"master":3}
 
 
-def validate_contract(kind,data,refs):
+def validate_contract(kind,data,refs,*,derived=False):
     if "workshop" in data:
         w=data["workshop"]
         fields(w,("facility","grade","batch_limit"))
@@ -50,7 +51,7 @@ def validate_contract(kind,data,refs):
             integer(b["damage_flat"],1,1000)
     if "production" not in data: return
     p=data["production"]
-    fields(p,("type","attribute","base_dc","quality_limit","mp","tier","severe","exceptional","extraordinary"),("binding","repair_points","vessel_entry","risk","salvage","composite"))
+    fields(p,("type","attribute","base_dc","quality_limit","mp","tier","severe","exceptional","extraordinary"),("binding","repair_points","vessel_entry","risk","salvage","composite","capture"))
     typ=p["type"];tier=integer(p["tier"],0,5)
     require(typ in ("craft","alchemy","enchant","repair") and p["attribute"] in ATTRIBUTES and p["quality_limit"] in eq.QUALITIES,"invalid production terms")
     integer(p["mp"]);integer(p["base_dc"],1,100)
@@ -97,6 +98,8 @@ def validate_contract(kind,data,refs):
         expected=(ALCHEMY_SECONDS if typ=="alchemy" else ENCHANT_SECONDS)[tier]
         require(data["work_seconds"]==expected or tier==5 and data["work_seconds"]>=expected,"incorrect tier work time")
         require(p["base_dc"]==TIER_DC[tier] or tier==5 and p["base_dc"]>=26,"incorrect tier DC")
+    if "capture" in p:
+        require(derived and typ == "alchemy" and p["capture"] in (2, 4), "invalid production capture terms")
     if typ=="enchant":
         ref=p["binding"];fields(ref,("id","version"))
         refs.append((identifier(ref["id"]),integer(ref["version"],1),"enchantment"))
@@ -114,9 +117,9 @@ def recipe(db,ref):
         from .catalogue_map import production_plan
         formula=c.record(db,data["formula_source"],{"consumable"}) if "formula_source" in data else None
         plan=production_plan(ref,data,formula)
-        if plan:  # a reviewed catalogue mapping supplies the plan; the authored row stays the source
+        if plan and ("capture" not in plan or getattr(c, "CAPTURE_ESCROW_V1", False)):
             data=dict(data,production=plan,requirements=[])
-            validate_contract("recipe",data,[])
+            validate_contract("recipe",data,[],derived=True)
     require("production" in data and not data["requirements"],"recipe needs executable terms")
     return data
 
@@ -180,6 +183,79 @@ def repair_duration(db, data, treatment):
     seconds = duration(data, 1)
     require(seconds % 4 == 0, "resin work interval is not a whole number of seconds")
     return seconds * 3 // 4
+
+
+def capture_amount(dice, quality):
+    return (6 * dice * POTENCY_PERCENT[eq.QUALITIES.index(quality)] + 99) // 100
+
+
+def reserved_capture(actor):
+    """Total personal MP in open production escrows, excluded from the free-mana ceiling."""
+    return sum(project.get("capture_reserved", 0) for project in actor.get("projects", {}).values())
+
+
+def free_mana_ceiling(db, actor):
+    maximum = c.derived(db, actor)["maxima"]["mp"]
+    return None if maximum is None else max(0, maximum - reserved_capture(actor))
+
+
+def release_capture(db, actor, project, retained):
+    escrow = project.pop("capture_reserved")
+    require(0 <= retained <= escrow, "captured energy exceeds its paid reservation")
+    ceiling = free_mana_ceiling(db, actor)
+    require(ceiling is not None, "capture requires personal mana")
+    actor["resources"]["mp"] = min(ceiling, actor["resources"]["mp"] + escrow - retained)
+
+
+def audit_captured_doses(db):
+    """At a full checkpoint, reconcile conserved output counts with completed paid projects."""
+    import json
+    totals = {}
+    for (doc,) in db.execute("SELECT document FROM actor"):
+        for line in json.loads(doc).get("gear", []):
+            if "capture" not in line:
+                continue
+            captured = line["capture"]
+            key = (captured["maker"], captured["project"])
+            if key not in totals:
+                maker = c.load(db, key[0])
+                project = maker.get("projects", {}).get(key[1])
+                require(project and project["status"] == "complete" and "capture_paid" in project,
+                        "capture has no paid manufacturing receipt")
+                formula = recipe(db, project["recipe"])
+                totals[key] = (formula["outputs"][0]["entry"], project["quality"], project["capture_paid"], 0)
+            entry, quality, paid, counted = totals[key]
+            require(line["entry"] == entry and line.get("quality", "standard") == quality,
+                    "captured dose does not match paid manufacturing")
+            counted += captured["mp"] * (qty.amount(line) // qty.SCALE)
+            require(counted <= paid, "captured mana exceeds manufactured supply")
+            totals[key] = (entry, quality, paid, counted)
+
+
+ENDURANCE_PIN = "720bb5f108be1660bba87f38a4350b202fafcb260ee8eadb4396540ba35b25a6"
+ENDURANCE_CHANNEL = "attribute:VIT"
+ENDURANCE_KEY = "consumable.endurance_elixir"
+
+
+def endurance_terms(ref, data, factor):
+    import hashlib
+    source = data.get("catalogue_source")
+    require(ref == {"id": ENDURANCE_KEY, "version": 1} and type(ref["version"]) is int and data["uses"] == 1
+            and isinstance(source, str) and hashlib.sha256(source.encode()).hexdigest() == ENDURANCE_PIN,
+            "unreviewed endurance elixir")
+    return 2, 3600 * factor // 100
+
+
+def reconcile_endurance(db, ident, actor):
+    """Reproject the strongest dose into effective modifiers without touching natural VIT."""
+    value = db.execute("SELECT coalesce(max(power),0) FROM effect WHERE target=? AND channel=? AND spell=?",
+                       (ident, ENDURANCE_CHANNEL, ENDURANCE_KEY)).fetchone()[0]
+    require(value in (0, 2), "invalid endurance power")
+    if value:
+        actor["modifiers"][ENDURANCE_KEY] = {"VIT": value}
+    else:
+        actor["modifiers"].pop(ENDURANCE_KEY, None)
+    c.clamp(db, actor, ident)
 
 
 def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
@@ -261,9 +337,18 @@ def start(db,actor,a):
                 "resin lot is not accessible")
         required = repair_duration(db, data, resin["entry"])
         eq.take(actor, resin, 1)
+    reserved = 0
+    if "capture" in p:
+        highest = eq.QUALITIES[min(eq.QUALITIES.index(quality) + 1, eq.QUALITIES.index(p["quality_limit"]))]
+        reserved = capture_amount(p["capture"], highest) * batch
+        require(actor["aptitude"] == "Kindled" and (actor["resources"]["mp"] or 0) >= reserved,
+                "insufficient personal mana for captured-energy reservation")
+        actor["resources"]["mp"] -= reserved
     spent = debit(db,actor,data,batch,a["station"],vessel,a.get("reservoirs",()))
     project=dict(recipe=a["recipe"],station=a["station"],batch=batch,quality=quality,vessel=vessel,
                  required=required,worked=0,status="working")
+    if reserved:
+        project["capture_reserved"] = reserved
     if resin is not None:
         project["resin"] = resin["entry"]
     if composite:
@@ -271,10 +356,11 @@ def start(db,actor,a):
     if "risk" in p:
         project["risk_consent"] = True
     projects[key]=project
-    return dict(project=key,required_seconds=project["required"],spent_mp=spent)
+    return dict(project=key,required_seconds=project["required"],spent_mp=spent,
+                **({"capture_reserved": reserved} if reserved else {}))
 
 
-def complete(db,actor,key,project,data,quality):
+def complete(db,actor,key,project,data,quality,*,ident=None):
     if project["vessel"] is not None:
         g=eq.lot(actor,project["vessel"])
         require(eq.where(g) in eq.ON_BODY and g.get("condition",1)>0,"vessel unavailable")
@@ -292,7 +378,13 @@ def complete(db,actor,key,project,data,quality):
                 project["risk_result"] = "bound"
     else:
         for i,output in enumerate(data["outputs"]):
-            actor["gear"].append(qty.put(dict(lot="output/"+key+"/"+str(i),entry=output["entry"],quality=quality),qty.amount(output)*project["batch"]))
+            line = dict(lot="output/"+key+"/"+str(i), entry=output["entry"], quality=quality)
+            if "capture" in data["production"]:
+                per_unit = capture_amount(data["production"]["capture"], quality)
+                release_capture(db, actor, project, per_unit * project["batch"])
+                project["capture_paid"] = per_unit * project["batch"]
+                line["capture"] = dict(mp=per_unit, maker=ident, project=key)
+            actor["gear"].append(qty.put(line, qty.amount(output)*project["batch"]))
     project.update(status="complete",quality=quality)
 
 
@@ -320,7 +412,7 @@ def project_action(db,actor,a,rolls):
             project.update(required=project["required"]+extension,status="working")
         else:
             require(a["choice"]=="lower" and p["type"]=="craft" and a.get("quality") in eq.QUALITIES and eq.QUALITIES.index(a["quality"])<eq.QUALITIES.index(project["quality"]),"choose a lower feasible quality")
-            complete(db,actor,key,project,data,a["quality"])
+            complete(db,actor,key,project,data,a["quality"],ident=a["actor"])
         del project["extension_percent"]
     else:
         require(project["status"]=="working" and project["worked"]==project["required"],"work incomplete")
@@ -346,6 +438,8 @@ def project_action(db,actor,a,rolls):
         degree=check["degree"]
         if degree=="severe failure":
             project["status"] = "failed"
+            if "capture_reserved" in project:
+                release_capture(db, actor, project, 0)
             for i, line in enumerate(p.get("salvage", [])):
                 recovered = dict(lot=f"salvage/{key}/{i}", entry=line["entry"])
                 actor["gear"].append(qty.put(recovered, qty.amount(line) * project["batch"]))
@@ -360,7 +454,7 @@ def project_action(db,actor,a,rolls):
             improve=degree in ("extraordinary success","exceptional success") and p[degree.split()[0]]=="improve"
             ceiling = p["composite"]["quality_limit"] if project.get("composite") else p["quality_limit"]
             target=min(q+int(improve),eq.QUALITIES.index(ceiling))
-            complete(db,actor,key,project,data,eq.QUALITIES[target])
+            complete(db,actor,key,project,data,eq.QUALITIES[target],ident=a["actor"])
         project["last_degree"]=degree
     result = dict(project)
     if fixed_station(project["station"]):
@@ -394,7 +488,7 @@ def validate_projects(db,actor,ident=None):
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin"))
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid"))
         require(proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
         if boolean(proj.get("composite", False)):
@@ -422,6 +516,19 @@ def validate_projects(db,actor,ident=None):
             if "last_degree" not in proj:
                 require(proj["required"] == base_required, "unsettled resin work interval mismatch")
         integer(proj["worked"],0,integer(proj["required"],base_required))
+        capture = data["production"].get("capture")
+        open_capture = capture is not None and proj["status"] in ("working", "choice")
+        paid_capture = capture is not None and proj["status"] == "complete"
+        require(("capture_reserved" in proj) == open_capture and ("capture_paid" in proj) == paid_capture,
+                "captured-energy project state mismatch")
+        if open_capture:
+            highest = eq.QUALITIES[min(eq.QUALITIES.index(proj["quality"]) + 1,
+                                        eq.QUALITIES.index(data["production"]["quality_limit"]))]
+            require(integer(proj["capture_reserved"]) == capture_amount(capture, highest) * batch,
+                    "incorrect personal-MP reservation")
+        if paid_capture:
+            require(integer(proj["capture_paid"]) == capture_amount(capture, proj["quality"]) * batch,
+                    "incorrect final captured mana")
         require(proj["status"] in ("working","complete","failed","choice"),"invalid project state")
         require(proj["status"]=="working" or proj["worked"]==proj["required"],"incomplete settled project")
         require(("extension_percent" in proj)==(proj["status"]=="choice"),"invalid rework state")
@@ -609,8 +716,28 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
         g=eq.lot(actor,a["lot"])
         require(eq.where(g) in {"carried","pouch"}|eq.HAND,"consumable not accessible")
         data=c.record(db,g["entry"],{"consumable"})
-        factor=(50,75,100,115,130,150)[eq.QUALITIES.index(g.get("quality","standard"))]
-        if "area" in a:
+        factor=POTENCY_PERCENT[eq.QUALITIES.index(g.get("quality","standard"))]
+        if g["entry"]["id"] == ENDURANCE_KEY:
+            require(getattr(combat, "ENDURANCE_EXPIRY_V1", False) and "area" not in a and "target_lot" not in a,
+                    "endurance elixir awaits shared expiry support")
+            power, seconds = endurance_terms(g["entry"], data, factor)
+            combat.consume_turn(db, ident)
+            effect = consumable_effect(db, ident, g["entry"], ENDURANCE_CHANNEL, power, seconds)
+            reconcile_endurance(db, ident, actor)
+            result = {"duration_seconds": seconds, "effect": effect}
+        elif "capture" in g:
+            from .catalogue_map import capture_terms
+            require(getattr(c, "CAPTURE_ESCROW_V1", False) and "area" not in a and "target_lot" not in a,
+                    "captured-energy use awaits shared escrow support")
+            dice = capture_terms(g["entry"], data)
+            require(dice and actor["resources"]["mp"] is not None, "Kindled recipient required")
+            ceiling = free_mana_ceiling(db, actor)
+            combat.consume_turn(db, ident)
+            raw = rolls.dice("Stored personal mana", dice, 6) * factor // 100
+            gain = min(max(0, ceiling - actor["resources"]["mp"]), g["capture"]["mp"], raw)
+            actor["resources"]["mp"] += gain
+            result = {"pool": "mp", "restored": gain}
+        elif "area" in a:
             from .catalogue_map import area_dose as dose_terms
             result = area_dose(db, actor, ident, a["area"], dose_terms(g["entry"], data), factor, rolls)
         else:
@@ -762,6 +889,7 @@ def facility_permit(db, facility, grant, principal):
 
 
 def facility_principal(db, reference):
+    facility_row(db, reference)
     grant = db.execute("SELECT principal FROM facility_grant WHERE id=?",
                        (identifier(reference["grant"]),)).fetchone()
     require(grant, "named workshop grant required")
@@ -867,10 +995,18 @@ def audit_facilities(db):
         "SELECT 1 FROM facility_claim JOIN fixed_facility ON fixed_facility.id=facility_claim.facility "
         "GROUP BY facility_claim.facility HAVING COUNT(*) > slots LIMIT 1").fetchone()
     require(not oversubscribed, "capacity exceeded in saved workshop")
-    for claim_row in db.execute("SELECT * FROM facility_claim"):
-        actor = c.load(db, claim_row["actor"])
+    import json
+    for who, doc in db.execute("SELECT id,document FROM actor"):
+        actor = json.loads(doc)
+        for project in actor.get("projects", {}).values():
+            station = project["station"]
+            if fixed_station(station):
+                require(facility_principal(db, station) == who, "workshop project principal mismatch")
         assignment = actor.get("assigned_work")
-        require(assignment and assignment["project"] == claim_row["project"], "orphan workshop claim")
-        station = actor["projects"][assignment["project"]]["station"]
-        require(fixed_station(station), "portable project has a workshop claim")
-        validate_facility_claim(db, claim_row["actor"], assignment, station)
+        claim_row = db.execute("SELECT project FROM facility_claim WHERE actor=?", (who,)).fetchone()
+        if assignment:
+            station = actor["projects"][assignment["project"]]["station"]
+            if fixed_station(station):
+                validate_facility_claim(db, who, assignment, station)
+                continue
+        require(claim_row is None, "orphan workshop claim")

@@ -1,6 +1,5 @@
 """Round 2 production and bound-storage contracts on synthetic fixtures."""
 from contextlib import closing
-import json
 import unittest
 
 from engine import bindings, characters as c, encounter, equipment as eq, kernel as k
@@ -147,3 +146,122 @@ class Round2(unittest.TestCase):
         item["condition"] = 0
         with self.assertRaisesRegex(ValueError, "not accessible"):
             eq.quote_reservoir_draws(self.db, actor, opts, 1)
+
+    def test_capture_reserves_personal_mana_and_conserves_exact_final_output(self):
+        from unittest.mock import patch
+        potion = ref("alchemy.mana_crystal")
+        with self.assertRaisesRegex(ValueError, "executable terms"):
+            self.tx("learn_recipe", recipe=potion, source="Synthetic")
+        with patch.object(c, "CAPTURE_ESCROW_V1", True, create=True):
+            self.document("pc", lambda sheet: sheet["modifiers"].update({"fixture": {"INT": 1, "SPI": 4}}))
+            self.document("pc", lambda sheet: sheet["resources"].update(mp=c.derived(self.db, sheet)["maxima"]["mp"]))
+            station = helpers.prod_tests.Manufacturing.stock(self, "pc", potion)
+            self.tx("learn_recipe", recipe=potion, source="Synthetic")
+            amount = c.load(self.db, "pc")["resources"]["mp"]
+            start = self.tx("start_project", recipe=potion, project="capture", quality="standard",
+                            batch=1, station=station)
+            self.assertEqual((start["spent_mp"], start["capture_reserved"]), (4, 14))
+            actor = c.load(self.db, "pc")
+            self.assertEqual(actor["resources"]["mp"], amount - 18)
+            self.assertEqual(professions.reserved_capture(actor), 14)
+            self.tx("work_project", project="capture", seconds=start["required_seconds"])
+            done = self.tx("finish_project", project="capture", faces=[9])
+            self.assertEqual((done["quality"], done["capture_paid"]), ("standard", 12))
+            actor = c.load(self.db, "pc")
+            self.assertEqual(actor["resources"]["mp"], amount - 16)
+            self.assertEqual(professions.reserved_capture(actor), 0)
+            self.assertEqual(eq.lot(actor, "output/capture/0")["capture"], dict(mp=12, maker="pc", project="capture"))
+            professions.audit_captured_doses(self.db)
+            self.make("npc")
+            self.document("npc", lambda a: a["resources"].update(mp=0))
+            self.tx("transfer_item", lot="output/capture/0", count=1, new_lot="gift", target="npc")
+            professions.audit_captured_doses(self.db)
+            out = self.tx("use_item", actor="npc", lot="gift", faces=[6, 6])
+            self.assertEqual(out["restored"], 12)
+            self.assertEqual(self.held("npc", "consumable.mana_crystal"), 0)
+            with self.assertRaisesRegex(ValueError, "unknown inventory lot"):
+                self.tx("use_item", actor="npc", lot="gift")
+
+    def test_endurance_candidate_changes_effective_vit_and_clamps_at_expiry(self):
+        from unittest.mock import patch
+        self.give("pc", "consumable.endurance_elixir", "first", quality="standard")
+        self.give("pc", "consumable.endurance_elixir", "second", quality="masterwork")
+        before = c.load(self.db, "pc")
+        with self.assertRaisesRegex(ValueError, "shared expiry support"):
+            self.tx("use_item", lot="first")
+        with patch.object(encounter, "ENDURANCE_EXPIRY_V1", True, create=True):
+            first = self.tx("use_item", lot="first")
+            second = self.tx("use_item", lot="second")
+            self.assertEqual((first["duration_seconds"], second["duration_seconds"]), (3600, 5400))
+            active = c.load(self.db, "pc")
+            self.assertEqual(active["stats"]["VIT"], before["stats"]["VIT"])
+            self.assertEqual(c.derived(self.db, active)["effective"]["VIT"], before["stats"]["VIT"] + 2)
+            self.assertEqual(active["resources"], before["resources"])
+            self.document("pc", lambda actor: actor["resources"].update(hp=c.derived(self.db, actor)["maxima"]["hp"]))
+            encounter.stop_effect(self.db, first["effect"])
+            self.document("pc", lambda actor: professions.reconcile_endurance(self.db, "pc", actor))
+            self.assertEqual(c.derived(self.db, c.load(self.db, "pc"))["effective"]["VIT"], before["stats"]["VIT"] + 2)
+            encounter.stop_effect(self.db, second["effect"])
+            self.document("pc", lambda actor: professions.reconcile_endurance(self.db, "pc", actor))
+        expired = c.load(self.db, "pc")
+        self.assertEqual(expired["resources"]["hp"], c.derived(self.db, expired)["maxima"]["hp"])
+        self.assertNotIn(professions.ENDURANCE_KEY, expired["modifiers"])
+
+    def test_charged_reaction_candidates_have_exact_conditions_and_lot_costs(self):
+        from unittest.mock import patch
+        self.give("pc", "shield.round", "shield", quality="fine")
+        self.give("pc", "item.work_tunic", "tunic", quality="fine")
+        actor = c.load(self.db, "pc")
+        for enchant, slot, lot in (("enchant.mirror_guard", "right", "shield"),
+                                   ("enchant.clear_thought", "torso", "tunic")):
+            item = eq.lot(actor, lot)
+            item.update(location=slot, enchants=[ref(enchant)], energy={enchant: bindings.new_state(self.db)})
+        mirror = dict(lot="shield", binding=ref("enchant.mirror_guard"))
+        clear = dict(lot="tunic", binding=ref("enchant.clear_thought"))
+        with patch.object(encounter, "ITEM_REACTION_V2", True, create=True):
+            with self.assertRaisesRegex(ValueError, "insufficient charges"):
+                bindings.item_reaction(self.db, "pc", actor, mirror, {"physical_attack", "sight_attack"})
+            self.tx("advance", actor=None, public=None, seconds=28800)
+            with self.assertRaisesRegex(ValueError, "ineligible"):
+                bindings.item_reaction(self.db, "pc", actor, mirror, {"physical_attack"})
+            guard, energy = bindings.item_reaction(self.db, "pc", actor, mirror, {"sight_attack"})
+            self.assertEqual((guard["disadvantage"], guard["defense"], energy["charges"]), (True, 0, 1))
+            bindings.spend_event_charge(actor, guard, energy)
+            with self.assertRaisesRegex(ValueError, "insufficient charges"):
+                bindings.item_reaction(self.db, "pc", actor, mirror, {"sight_attack"})
+            with self.assertRaisesRegex(ValueError, "ineligible"):
+                bindings.resistance_reaction(self.db, "pc", actor, clear, cause="ordinary_fear")
+            guard, energy = bindings.resistance_reaction(self.db, "pc", actor, clear, cause="magical_confusion")
+            self.assertEqual((guard["modifier"], guard["charge"], energy["charges"]), (3, 1, 1))
+
+
+class Round2Ancestry(unittest.TestCase):
+    setUp = helpers.ancestry_tests.Runtime.setUp
+    tx = helpers.ancestry_tests.Runtime.tx
+    doc = helpers.ancestry_tests.Runtime.doc
+    create = helpers.ancestry_tests.Runtime.create
+
+    def test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers(self):
+        from unittest.mock import patch
+        from engine import ancestry
+        traits = {("ancestry.draconic", "scaled-extremities"),
+                  ("ancestry.elf", "twilight-sight"),
+                  ("ancestry.riverborn", "breath-control")}
+        blocked = self.create("blocked", self.doc("elf", {}))
+        self.assertIn("not yet executable", blocked["invalid"])
+        with patch.object(c, "ANCESTRY_NATIVE_TRAITS", traits, create=True):
+            elf = self.create("elf", self.doc("elf", {}))
+            draconic = self.create("draconic", self.doc("draconic", {"thermal": "warm"}))
+            self.assertEqual(ancestry.twilight_illumination(self.db, elf, "ordinary_dim", 30), "ordinary_daylight")
+            self.assertEqual(ancestry.twilight_illumination(self.db, elf, "ordinary_dim", 31), "ordinary_dim")
+            self.assertEqual(ancestry.twilight_illumination(self.db, elf, "magical_darkness", 1), "magical_darkness")
+            self.assertEqual(ancestry.incidental_abrasion(self.db, draconic, 1,
+                                                         cause="noncombat_rough_surface"), 0)
+            self.assertEqual(ancestry.incidental_abrasion(self.db, draconic, 1, cause="weapon_attack"), 1)
+            actor = self.create("mixed", self.doc("mixed_heritage", dict(
+                heritages=["ancestry.riverborn", "ancestry.elf"],
+                package="ancestry.riverborn", package_choices={})))
+            self.assertEqual(ancestry.voluntary_breath_seconds(self.db, actor, 45,
+                                                              cause="ordinary_voluntary_breath_holding"), 90)
+            self.assertEqual(ancestry.voluntary_breath_seconds(self.db, actor, 45, cause="choking"), 45)
+            self.assertEqual(ancestry.twilight_illumination(self.db, actor, "ordinary_dim", 10), "ordinary_dim")

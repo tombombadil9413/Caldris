@@ -790,13 +790,37 @@ ALCHEMY.update({
 # END GENERATED ALCHEMY PINS
 
 
+# Bound-energy formulas have a separate gate until the shared MP ceiling accounts for escrow.
+CAPTURE_FORMULAS = {
+    "alchemy.mana_crystal": ("d2ac9fb35a10ca89198681d8871e7cf8ae0ab62befdcef790006eb7b3107aec2", 2),
+    "alchemy.mana_elixir": ("333d5c62201136ac07cb6af93a3f731b8307029b052a3d4b35024cfb5501fa52", 4),
+}
+
+
+def capture_terms(ref, data):
+    """Return authored d6 count for a stored MP dose whose exact source is pinned."""
+    identity = ref.get("id", "")
+    if not isinstance(identity, str) or not identity.startswith("consumable."):
+        return None
+    spec = CAPTURE_FORMULAS.get(identity.replace("consumable.", "alchemy.", 1))
+    if spec is None:
+        return None
+    from .resolution import require
+    source = data.get("catalogue_source")
+    require(type(ref["version"]) is int and ref["version"] == 1 and isinstance(source, str)
+            and data["uses"] == 1 and hashlib.sha256(source.encode()).hexdigest() == spec[0],
+            "unreviewed captured-energy source")
+    return spec[1]
+
+
 def alchemy_plan(ref, data, formula):
     """The reviewed plan for a pinned alchemical formula, given the consumable it produces."""
     import json as _json
     from decimal import Decimal
     from .catalogue_integration import material_lines, ref as cref
     from .resolution import require
-    pin = ALCHEMY.get(ref["id"])
+    capture = CAPTURE_FORMULAS.get(ref["id"])
+    pin = ALCHEMY.get(ref["id"]) or (capture[0] if capture else None)
     text = formula.get("catalogue_source") if formula else None
     if not pin or not isinstance(text, str) or type(ref["version"]) is not int or ref["version"] != 1:
         return None
@@ -806,14 +830,19 @@ def alchemy_plan(ref, data, formula):
     inputs = material_lines(p["ingredients"]) + ([dict(entry=cref(p["packaging_item_id"]), count=1)] if p["package_consumed"] else [])
     mp = p["production_mana_cost_draft"]
     require(p["recipe_id"] == ref["id"] and p["skill"] == "Alchemy" and p["attribute"] == "INT"
-            and p["batch_additional_work_fraction"] == Decimal("0.6") and p["energy_reservation"] is None
+            and p["batch_additional_work_fraction"] == Decimal("0.6")
+            and (p["energy_reservation"] is None if capture is None
+                 else p["energy_reservation"] == f"ceil({capture[1] * 6} * quality multiplier) actual MP")
             and isinstance(mp, int) and p["requires_qualified_magical_source"] == (mp > 0)
             and src["quality"] == "standard" and src["quantity_per_batch_unit"] == 1 and src["scroll_spell_id"] is None
             and data["inputs"] == inputs and data["outputs"] == [dict(entry=cref(src["id"]), count=1)]
             and data["work_seconds"] == p["work_minutes"] * 60 and data["facility"] == p["facility"]
             and data["skill"] == p["skill"], "unreviewed production terms")
-    return dict(type="alchemy", attribute="INT", base_dc=p["base_dc"], quality_limit="masterwork", mp=mp, tier=src["tier"],
-                severe="lose_inputs", exceptional="improve", extraordinary="improve")
+    result = dict(type="alchemy", attribute="INT", base_dc=p["base_dc"], quality_limit="masterwork", mp=mp, tier=src["tier"],
+                  severe="lose_inputs", exceptional="improve", extraordinary="improve")
+    if capture:
+        result["capture"] = capture[1]
+    return result
 
 
 def production_plan(ref, data, formula=None):
@@ -824,7 +853,7 @@ def production_plan(ref, data, formula=None):
     from decimal import Decimal
     from .characters import SKILLS
     from .resolution import ATTRIBUTES, require
-    if ref["id"] in ALCHEMY:
+    if ref["id"] in ALCHEMY or ref["id"] in CAPTURE_FORMULAS:
         return alchemy_plan(ref, data, formula)
     pin = CRAFT.get(ref["id"])
     text = data.get("catalogue_source")

@@ -49,9 +49,25 @@ CATALOGUE_BINDINGS = {
 }
 
 
+REACTION_CANDIDATES = {
+    "enchant.mirror_guard": ("f55a6c84264050322769273a6def47e95f3f5ed44f20cd29b7745eb5b7eb172f",
+                              dict(scope="wearer", vessel="shield", group="mirror-sight",
+                                   event="sight_attack", reaction_location="held")),
+    "enchant.clear_thought": ("c49fe9c1adbc16002006e0d261baaa7c1d096ce46e8f49d7d1c063f5ca5f3471",
+                               dict(scope="wearer", group="clear-thought", event="magical_resistance",
+                                    reaction_location="worn")),
+}
+
+
 def catalogue_effect(ref, data):
     """Resolve only the published revision of an immutable source row."""
-    mapped = CATALOGUE_BINDINGS.get(ref["id"])
+    key = ref["id"]
+    mapped = CATALOGUE_BINDINGS.get(key)
+    if mapped is None and getattr(encounter, "ITEM_REACTION_V2", False):
+        mapped = REACTION_CANDIDATES.get(key)
+    if mapped is None and getattr(c, "ITEM_SCOPE_CAUSES_V2", False) and key in SCOPED_CANDIDATES:
+        pin, form, _, _, _ = SCOPED_CANDIDATES[key]
+        mapped = pin, dict(scope="wearer", group=key, scope_form=form)
     if mapped is None or type(ref["version"]) is not int or ref["version"] != 1:
         return None
     pin, effect = mapped
@@ -89,6 +105,10 @@ def require_vessel(db, item, binding):
         require(item["entry"] == {"id": vessel, "version": 1}
                 and data.get("profile", {}).get("category") == "clothing"
                 and (eq.where(item) not in eq.WORN or eq.where(item) == slot), "incompatible worn vessel")
+    if "scope_form" in effect:
+        require(scope_compatible(db, item, effect["scope_form"], active=False), "incompatible scope vessel")
+    if effect.get("reaction_location") == "worn":
+        require(scope_compatible(db, item, "clothing", active=False), "incompatible worn vessel")
     if "tool_wear" in effect:
         data = c.record(db, item["entry"], {"equipment"})
         require(data.get("profile", {}).get("category") == "craft_tools", "binding requires a craft tool")
@@ -108,6 +128,8 @@ FEAR_CAPABILITY = ("bonus", "resist_supernatural_fear", ("resistance",), "fear",
 def item_scope(db, actor, lot_id, ref, purpose):
     """Return one vetted item scope for the shared check resolver."""
     fields(ref, ("id", "version"))
+    if getattr(c, "ITEM_SCOPE_CAUSES_V2", False) and ref["id"] in SCOPED_CANDIDATES:
+        return scoped_candidate(db, actor, lot_id, ref, purpose, cause=SCOPED_CANDIDATES[ref["id"]][2])
     line = eq.lot(actor, identifier(lot_id))
     require(ref in line.get("enchants", ()), "binding not on the claimed lot")
     vessel = c.record(db, line["entry"], {"equipment"})
@@ -168,22 +190,24 @@ def scoped_candidate(db, actor, lot_id, ref, purpose, *, cause):
             and data["item_capacity"] == source["item_capacity_cost"]
             and data["wearer_load"] == source["personal_arcane_load"]["load"], "scope energy or capacity mismatch")
     require(source["unkindled_use"] == "yes" or actor["aptitude"] == "Kindled", "Kindled scope")
-    entry = kernel.lookup(db, **line["entry"])
-    location = eq.where(line)
-    if vessel == "armor":
-        compatible = entry["kind"] == "armor" and location == "torso"
-    elif vessel == "focus":
-        compatible = entry["kind"] == "focus" and location in eq.HAND
-    else:
-        compatible = entry["kind"] == "equipment" and entry["data"].get("profile", {}).get("category") == "clothing"
-        if vessel == "footwear":
-            compatible = compatible and location == "feet" and entry["id"] in ("item.leather_boots", "item.soft_shoes")
-        else:
-            compatible = compatible and location in eq.WORN
-    require(compatible, "incompatible scope vessel")
+    require(scope_compatible(db, line, vessel, active=True), "incompatible scope vessel")
     return dict(purpose=purpose, skills=skills, contexts=(context,), attributes=None,
                 grant="bonus", amount=2, against=None, excludes=(), group=None, cause=cause,
                 capability=("bonus", purpose, (context,), None, cause))
+
+
+def scope_compatible(db, line, vessel, *, active):
+    entry = kernel.lookup(db, **line["entry"])
+    location = eq.where(line)
+    if vessel == "armor":
+        return entry["kind"] == "armor" and (not active or location == "torso")
+    if vessel == "focus":
+        return entry["kind"] == "focus" and (not active or location in eq.HAND)
+    if entry["kind"] != "equipment" or entry["data"].get("profile", {}).get("category") != "clothing":
+        return False
+    if vessel == "footwear":
+        return entry["id"] in ("item.leather_boots", "item.soft_shoes") and (not active or location == "feet")
+    return not active or location in eq.WORN
 
 
 def mitigated_wear(db, item, event, points):
@@ -207,7 +231,12 @@ def event_charge(db, actor, item, ref, event):
     effect = data["binding"]
     require(effect.get("event") == event, "ineligible item event")
     require_vessel(db, item, data)
-    require(eq.where(item) == effect["worn_effect"][1] and eq.active(item) and item["count"] == 1
+    location = eq.where(item)
+    if "worn_effect" in effect:
+        suitable = location == effect["worn_effect"][1]
+    else:
+        suitable = location in (eq.HAND if effect.get("reaction_location") == "held" else eq.WORN)
+    require(suitable and eq.active(item) and item["count"] == 1
             and ref["id"] not in item.get("disabled", {}), "binding inactive or suppressed")
     require(not effect.get("kindled_only") or actor["aptitude"] == "Kindled", "Kindled effect")
     state = energy_at(db, item, ref)
@@ -220,12 +249,33 @@ def item_reaction(db, defender, actor, spec, triggers):
     fields(spec, ("lot", "binding"))
     ref = spec["binding"]
     fields(ref, ("id", "version"))
-    require("physical_attack" in triggers and ref["id"] == "enchant.deflection_band", "ineligible item reaction")
+    if ref["id"] == "enchant.mirror_guard":
+        trigger = "sight_attack"
+        guard = dict(defense=0, disadvantage=True)
+    else:
+        require(ref["id"] == "enchant.deflection_band", "ineligible item reaction")
+        trigger = "physical_attack"
+        guard = dict(defense=2)
+    require(trigger in triggers, "ineligible item reaction")
     encounter.living(actor, True)
     encounter.turn_available(db, defender, reaction=True)
     item = eq.lot(actor, identifier(spec["lot"]))
-    state = event_charge(db, actor, item, ref, "physical_attack")
-    return {"lot": spec["lot"], "binding": ref, "defense": 2, "charge": 1}, state
+    state = event_charge(db, actor, item, ref, trigger)
+    return dict(lot=spec["lot"], binding=ref, charge=1, **guard), state
+
+
+def resistance_reaction(db, ident, actor, spec, *, cause):
+    """Prepare Clear Thought for a shared authenticated resistance roll; caller commits exactly once."""
+    fields(spec, ("lot", "binding"))
+    ref = spec["binding"]
+    fields(ref, ("id", "version"))
+    require(ref["id"] == "enchant.clear_thought" and cause in ("magical_fear", "magical_confusion"),
+            "ineligible resistance reaction")
+    encounter.living(actor, True)
+    encounter.turn_available(db, ident, reaction=True)
+    item = eq.lot(actor, identifier(spec["lot"]))
+    state = event_charge(db, actor, item, ref, "magical_resistance")
+    return dict(lot=spec["lot"], binding=ref, charge=1, modifier=3), state
 
 
 def spend_event_charge(actor, guard, state):
