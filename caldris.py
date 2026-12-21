@@ -9,6 +9,7 @@ from engine import author,kernel,portable,resolution,geography,characters,encoun
 
 
 HOST = ("look","turn","view","views")
+BUG_REPORTS = ("report-bug","report-bug-file","report-bug-clarify","report-bug-index","report-bug-mark")
 WORLD_QUERIES = ("dm-pending","dm-manifest","dm-scope","dm-guard","world-ready","world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
                  "journal","books","dm-settlement","dm-world","calendar")
 
@@ -23,10 +24,25 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","verify-migrate","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST)
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","verify-migrate","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST+BUG_REPORTS)
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
+    if cmd in BUG_REPORTS:
+        # Issue #19: host-level bug reporting. Never opens the save for writing, draws no dice, advances nothing.
+        try:
+            from beta import bugreport
+        except ImportError:
+            resolution.require(False,"bug reporting is a host tool and is not bundled in save archives; run it from the installed Caldris host")
+        source=args.args[0] if args.args else "{}"
+        q=json.loads(sys.stdin.read() if source=="-" else Path(source[1:]).read_text() if source.startswith("@") else source,object_pairs_hook=unique_keys)
+        if cmd=="report-bug":
+            result=bugreport.report(args.db,q)
+            if not result["saved"]:
+                print(kernel.encode(result));sys.exit(1)
+            return result
+        return {"report-bug-file":bugreport.file_portable,"report-bug-clarify":bugreport.clarify,
+                "report-bug-index":bugreport.index,"report-bug-mark":bugreport.mark}[cmd](q)
     if cmd in ("init","init-fixture"):
         kernel.init(args.db,cmd=="init-fixture")
         return {"mode":"synthetic" if cmd=="init-fixture" else "staging"}

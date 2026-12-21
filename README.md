@@ -2,6 +2,8 @@
 
 Build **6.0-master-M7.2**, schema 8, Python standard library and SQLite. See [the M7 review](M7-REVIEW.md), [M7.1](M7.1-REVIEW.md) and [M7.2](M7.2-REVIEW.md) for this build, [the DM protocol](dm/PROTOCOL.md) for operation, [M6.1-REVIEW.md](M6.1-REVIEW.md) for the accepted corrective baseline and DECISIONS.md for binding rulings. No campaign is active.
 
+Beta 0.1 players and hosts: see [BETA-QUICKSTART.md](BETA-QUICKSTART.md) for the `Report Bug` command.
+
 ## M7 quick start
 
 ```sh
