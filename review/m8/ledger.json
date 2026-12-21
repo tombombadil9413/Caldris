@@ -2952,6 +2952,8 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_a_living_animal",
+   "test_m83_features.py::Modifiers.test_comfort_reduces_pain_on_checks_only",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3896,11 +3898,10 @@
    "ability:web",
    "mode:ground"
   ],
-  "blocked": {
-   "web HP4 DR0.": "C-OBJECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
+   "test_m83_features.py::Restraints.test_web_is_a_creature_hold_feature",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Holds.test_web_and_vines_restrain_with_their_authored_escape"
   ]
@@ -5944,6 +5945,7 @@
    "When ally is adjacent to target, +1 attack (one bonus only).": "C-PACK"
   },
   "tests": [
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_a_living_animal",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_a_changed_or_unmapped_row_fails_closed",
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
@@ -17690,6 +17692,7 @@
    "test_m81_perk_tranche.py::Persistence.test_export_restore_and_exact_retry_of_a_perk_driven_attack",
    "test_m82_limited_use.py::Consumers.test_relentless_assault_genuine_defeat_once_per_round_never_repeated",
    "test_m82_limited_use.py::Persistence.test_schema_8_upgrade_establishes_identities_and_refuses_unknown_defeat_history",
+   "test_m83_features.py::WeaponStrikes.test_melee_strike_terms_and_refusals",
    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
@@ -17736,7 +17739,9 @@
   "blocked": {
    "x1.25 manual digging, hauling, demolition": "C-ACTIVITY"
   },
-  "tests": []
+  "tests": [
+   "test_m83_features.py::WeaponStrikes.test_siegebreaker_doubles_after_dr_on_doors_and_surfaces_only"
+  ]
  },
  {
   "family": "perk",
@@ -17928,15 +17933,17 @@
   "dependencies": [
    "perk.str.laborers_strength@1"
   ],
-  "status": "blocked",
+  "status": "locked",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [],
   "pending": {},
-  "blocked": {
-   "double damage against structures": "C-OBJECT"
-  },
-  "tests": [],
+  "blocked": {},
+  "tests": [
+   "test_m83_features.py::WeaponStrikes.test_siegebreaker_doubles_after_dr_on_doors_and_surfaces_only",
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
+  ],
   "locked_by": [
    "perk.str.laborers_strength@1"
   ]
@@ -28451,9 +28458,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "F1.container-seal",
+  "rules": [
+   "D01",
+   "R-M8-03",
+   "R-M8-07"
+  ],
+  "covers": "one closed container feature touched (R-M8-03 DM object): +3 DC to open it by force or lockpicking, 8 h; refined 24 h; mastered +5; ends with expiry, dispelling or the container; strongest seal only; never makes it indestructible",
+  "blocked": {},
+  "tests": [
+   "test_m83_features.py::Objects.test_arcane_seal_raises_opening_dc_and_ends_with_its_lifetime"
+  ]
  },
  {
   "family": "spell",
@@ -28480,11 +28497,11 @@
    "D07",
    "R-M8-05"
   ],
-  "covers": "concentration, 20 m, against magical resistance: force restraint, the target is restrained for 1 min; escape STR+Athletics or a feasible AGI+Acrobatics against the caster's INT+current+affinity; restraint HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
-  "blocked": {
-   "destroying the restraint by damage": "R-M8-03"
-  },
+  "covers": "concentration, 20 m, against magical resistance: force restraint, the target is restrained for 1 min; escape STR+Athletics or a feasible AGI+Acrobatics against the caster's INT+current+affinity; restraint HP max(4,12+SPI) as a persistent feature destroyed at 0 HP (M8.3); refined 30 m; mastered HP +5",
+  "blocked": {},
   "tests": [
+   "test_m83_features.py::Restraints.test_spell_restraint_is_a_feature_destroyed_at_zero",
+   "test_m83_features.py::Persistence.test_m82_save_with_live_holds_upgrades_exactly",
    "test_m8_qa.py::QA.test_qa005_a_restrained_creature_cannot_walk_away",
    "test_m8_qa.py::QA.test_qa005_walking_resumes_after_expiry_and_a_hold_pauses_a_journey",
    "test_m8_spells.py::Restraints.test_arcane_snare_hold_escape_and_end"
@@ -28710,10 +28727,11 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m83_features.py::Restraints.test_spell_restraint_is_a_feature_destroyed_at_zero"
   ],
+  "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   }
  },
  {
@@ -28761,11 +28779,12 @@
    "D01",
    "D08"
   ],
-  "covers": "creature targets: 2d6+SPI force; refined range 50 m; mastered 3d6+SPI",
+  "covers": "creature targets: 2d6+SPI force; refined range 50 m; mastered 3d6+SPI; M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   },
   "tests": [
+   "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
    "test_m8_spells.py::SingleTargetDamage.test_force_lance"
   ]
  },
@@ -29315,8 +29334,9 @@
   "tests": [
    "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
   ],
+  "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   }
  },
  {
@@ -29749,9 +29769,21 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing creature within 5 m: +2 to checks against ordinary cold exposure, 1 h; refined 10 m; mastered 8 h",
+  "blocked": {
+   "objects as targets": "R-M8-03"
+  },
+  "tests": [
+   "test_m83_features.py::Modifiers.test_warmth_scopes_cold_exposure"
+  ]
  },
  {
   "family": "spell",
@@ -30057,11 +30089,12 @@
    "D08",
    "R-M8-02"
   ],
-  "covers": "creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m",
+  "covers": "creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m; M8.3: strikes on a feature with authored HP (strike_feature), still without the conditional penetration",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   },
   "tests": [
+   "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
    "test_m8_spells.py::Riders.test_glacial_spear"
   ]
  },
@@ -30182,10 +30215,8 @@
    "D07",
    "R-M8-05"
   ],
-  "covers": "concentration, 20 m on a suitable surface, against magical resistance: encasing ice restrains for 1 min; escape as ruled; ice HP max(4,12+SPI) recorded; refined 30 m; mastered HP +5",
-  "blocked": {
-   "destroying the restraint by damage": "R-M8-03"
-  },
+  "covers": "concentration, 20 m on a suitable surface, against magical resistance: encasing ice restrains for 1 min; escape as ruled; ice HP max(4,12+SPI) as a persistent feature destroyed at 0 HP (M8.3); refined 30 m; mastered HP +5",
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::Restraints.test_ice_prison_persists_through_restore_and_retry",
    "test_m8_spells.py::Restraints.test_restraint_expires_with_its_effect"
@@ -30219,8 +30250,9 @@
   "tests": [
    "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
   ],
+  "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   }
  },
  {
@@ -30405,6 +30437,7 @@
    "object targets": "B-NONLIVING"
   },
   "tests": [
+   "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
    "test_m8_spells.py::Riders.test_water_jet_declared_push"
   ]
  },
@@ -32283,9 +32316,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.relief",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing touched living creature: the pain-condition penalty on its checks is reduced by 1 (never below 0), 1 h; refined by 2; mastered 8 h; strongest relief only",
+  "blocked": {},
+  "tests": [
+   "test_m83_features.py::Modifiers.test_comfort_reduces_pain_on_checks_only"
+  ]
  },
  {
   "family": "spell",
@@ -32788,9 +32831,20 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S5.group-restoration",
+  "rules": [
+   "D02",
+   "D03",
+   "D07",
+   "D08"
+  ],
+  "covers": "up to 2 distinct declared willing living creatures within 5 m: each Mend-stabilised and restored max(0,1d6+SPI), rolled and SPI-scaled per creature, within the recoverable ceiling; refined 10 m; mastered 1d8",
+  "blocked": {},
+  "tests": [
+   "test_m83_features.py::Grouped.test_shared_mend_two_named_recipients_one_payment"
+  ]
  },
  {
   "family": "spell",
@@ -33338,8 +33392,9 @@
   "tests": [
    "test_m8_spells.py::Rulings.test_wind_ward_follows_material_delivery_not_origin"
   ],
+  "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   }
  },
  {
@@ -33438,10 +33493,8 @@
    "D07",
    "R-M8-05"
   ],
-  "covers": "concentration, 15 m on mineral ground, against magical resistance: mineral restraints restrain for 1 min; escape as ruled; barrier HP max(3,8+SPI) recorded; refined 25 m; mastered HP +4",
-  "blocked": {
-   "destroying the restraint by damage": "R-M8-03"
-  },
+  "covers": "concentration, 15 m on mineral ground, against magical resistance: mineral restraints restrain for 1 min; escape as ruled; barrier HP max(3,8+SPI) as a persistent feature destroyed at 0 HP (M8.3); refined 25 m; mastered HP +4",
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::Restraints.test_stone_snare_escape_costs_the_action_in_battle",
    "test_m8_spells.py::Restraints.test_stone_snare_hp"
@@ -33972,8 +34025,9 @@
   "tests": [
    "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
   ],
+  "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
-   "object targets": "B-NONLIVING"
+   "objects without authored durability, and material consequences": "R-M8-03"
   }
  },
  {
@@ -35068,9 +35122,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S3.check-modifier",
+  "rules": [
+   "VII.2",
+   "D01",
+   "D07"
+  ],
+  "covers": "willing touched animal (a living creature sheet, never a character): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
+  "blocked": {},
+  "tests": [
+   "test_m83_features.py::Modifiers.test_animal_vigor_needs_a_living_animal"
+  ]
  },
  {
   "family": "spell",

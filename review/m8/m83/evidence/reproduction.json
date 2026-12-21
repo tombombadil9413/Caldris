@@ -1,0 +1,222 @@
+{
+ "build": "6.0-master-M8.3",
+ "dice": "fixed faces (synthetic)",
+ "export": {
+  "build": "6.0-master-M8.3",
+  "file": "m83.zip",
+  "resume": {
+   "mode": "synthetic",
+   "revision": 11,
+   "save_uid": "5ce1fe1b50ef4081995b394c8ee0b5b8",
+   "scene": null,
+   "seconds": 0,
+   "waiting": null
+  },
+  "runtime": {
+   "members": 47,
+   "sha256": "8511df49c886db06fe3124480e128664d1c7477d18b731b592886a78a2fb9332",
+   "version": 1
+  },
+  "sha256": "32c3cb6f59d06a42b77d31d6759a40c52b3f7e2914765b7681b3cb05d6a872bc"
+ },
+ "fixture": {
+  "build": "6.0-master-M8.2",
+  "file": "m82-holds.zip",
+  "sha256": "3663777f449b9058805b394778f91b6037e1e6a402dcaa2c82becc675efad373"
+ },
+ "m82_reader": {
+  "commit": "90a73ec1efbaa1390193c844d90a234aab52f66e",
+  "exit": 1,
+  "slot_created": false,
+  "stderr": "{\"error\":\"incompatible version\"}",
+  "stdout": ""
+ },
+ "python": "3.13.18",
+ "re_restore": {
+  "build": "6.0-master-M8.3",
+  "features": [
+   {
+    "dr": 0,
+    "hp": 8,
+    "hp_max": 12,
+    "id": "f970575cd31e4c9c8da6f27f2b012ae2",
+    "kind": "hold",
+    "origin": "spell",
+    "owner": "sn",
+    "source": "arcane.arcane_snare",
+    "subject_actor": "foe"
+   }
+  ],
+  "schema": 10
+ },
+ "refusal": {
+  "error": "integer outside allowed range",
+  "features_unchanged": true,
+  "revision_unchanged": true
+ },
+ "runtime": "0370e6545f52905b1488512938794abdc2e96f3b",
+ "snare_strike": {
+  "exact_retry_identical": true,
+  "features": [
+   {
+    "dr": 0,
+    "hp": 4,
+    "hp_max": 4,
+    "id": "6ac0020e82ee42c0900c4af56a430c0b",
+    "kind": "hold",
+    "origin": "creature",
+    "owner": "sp",
+    "source": "creature.giant_spider",
+    "subject_actor": "pc"
+   },
+   {
+    "dr": 0,
+    "hp": 8,
+    "hp_max": 12,
+    "id": "f970575cd31e4c9c8da6f27f2b012ae2",
+    "kind": "hold",
+    "origin": "spell",
+    "owner": "sn",
+    "source": "arcane.arcane_snare",
+    "subject_actor": "foe"
+   }
+  ],
+  "request": {
+   "actions": [
+    {
+     "actor": "sn",
+     "distance_m": 5,
+     "feature": "f970575cd31e4c9c8da6f27f2b012ae2",
+     "hit": {
+      "automatic": "An unresisting restraint"
+     },
+     "op": "strike_feature",
+     "public": true,
+     "reason": "Synthetic strike",
+     "requirements": [
+      "somatic",
+      "mental",
+      "authored target and limitations satisfied"
+     ],
+     "spell": {
+      "id": "arcane.force_dart",
+      "version": 1
+     },
+     "vitality": false
+    }
+   ],
+   "expected_revision": 9,
+   "id": "snare-1"
+  },
+  "result": {
+   "outcomes": [
+    {
+     "damage": 4,
+     "destroyed": false,
+     "feature": "f970575cd31e4c9c8da6f27f2b012ae2",
+     "hit": true,
+     "payment": {
+      "hp": 0,
+      "mp": 1
+     }
+    }
+   ],
+   "revision": 10
+  }
+ },
+ "upgrade": {
+  "archive": [
+   "6.0-master-M8.2",
+   9
+  ],
+  "features": [
+   {
+    "dr": 0,
+    "hp": 4,
+    "hp_max": 4,
+    "id": "6ac0020e82ee42c0900c4af56a430c0b",
+    "kind": "hold",
+    "origin": "creature",
+    "owner": "sp",
+    "source": "creature.giant_spider",
+    "subject_actor": "pc"
+   },
+   {
+    "dr": 0,
+    "hp": 12,
+    "hp_max": 12,
+    "id": "f970575cd31e4c9c8da6f27f2b012ae2",
+    "kind": "hold",
+    "origin": "spell",
+    "owner": "sn",
+    "source": "arcane.arcane_snare",
+    "subject_actor": "foe"
+   }
+  ],
+  "slot_user_version": 10
+ },
+ "web_strike": {
+  "features": [
+   {
+    "dr": 0,
+    "hp": 8,
+    "hp_max": 12,
+    "id": "f970575cd31e4c9c8da6f27f2b012ae2",
+    "kind": "hold",
+    "origin": "spell",
+    "owner": "sn",
+    "source": "arcane.arcane_snare",
+    "subject_actor": "foe"
+   }
+  ],
+  "request": {
+   "actions": [
+    {
+     "actor": "pc",
+     "distance_m": 5,
+     "feature": "6ac0020e82ee42c0900c4af56a430c0b",
+     "hit": {
+      "automatic": "An unresisting restraint"
+     },
+     "op": "strike_feature",
+     "public": true,
+     "reason": "Synthetic strike",
+     "requirements": [
+      "somatic",
+      "mental",
+      "authored target and limitations satisfied"
+     ],
+     "spell": {
+      "id": "arcane.force_dart",
+      "version": 1
+     },
+     "vitality": false
+    }
+   ],
+   "expected_revision": 10,
+   "id": "web-1"
+  },
+  "restraints_left": [
+   [
+    "foe",
+    "sn",
+    "spell"
+   ]
+  ],
+  "result": {
+   "outcomes": [
+    {
+     "damage": 8,
+     "destroyed": true,
+     "feature": "6ac0020e82ee42c0900c4af56a430c0b",
+     "hit": true,
+     "payment": {
+      "hp": 0,
+      "mp": 1
+     }
+    }
+   ],
+   "revision": 11
+  }
+ }
+}
