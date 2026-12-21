@@ -12,6 +12,12 @@ QUALITIES = ("crude", "poor", "standard", "fine", "superior", "masterwork")
 CAPACITY = (1, 3, 6, 10, 16, 24)
 DURABILITY_PERCENT = (50, 75, 100, 125, 150, 200)
 LEATHER_WAX_SECONDS = 86400
+INCIDENTAL_WEAR = {
+    "ordinary_heat": ("ordinary", "ordinary_heat"),
+    "ordinary_rain": ("ordinary", "ordinary_rain"),
+    "exposure_heat": ("exposure", "ordinary_heat"),
+    "exposure_rain": ("exposure", "ordinary_rain"),
+}
 WORN = {"head","neck","shoulders","back","torso","wrists","gloves","fingers","waist","legs","feet"}
 HAND = {"left","right","both"}
 ON_BODY = HAND | WORN | {"carried","pouch","backpack"}
@@ -150,11 +156,14 @@ def energized(db, actor, include_suppressed_load=False):
             data = definition(db, ref)
             binding = data["binding"]
             worn_effect = binding.get("worn_effect")
-            if ref["id"] in line.get("disabled", {}) and not (include_suppressed_load and worn_effect):
+            suppressed = line.get("disabled", {}).get(ref["id"])
+            if suppressed and not (include_suppressed_load and suppressed == "overload" and "catalogue_source" in data):
                 continue
             if worn_effect and where(line) != worn_effect[1]:
                 continue
             if binding.get("vessel") == "armor" and where(line) != "torso":
+                continue
+            if "tool_wear" in binding and where(line) not in HAND:
                 continue
             if binding.get("kindled_only") and actor["aptitude"] != "Kindled":
                 continue
@@ -171,7 +180,7 @@ def effects(db, actor):
         if effect["scope"] != "wearer":
             continue
         load += data["wearer_load"]
-        if "attribute" not in effect:
+        if "attribute" not in effect or ref["id"] in line.get("disabled", {}):
             continue
         family = (effect["attribute"], effect["group"])
         strongest[family] = max(strongest.get(family, 0), effect["bonus"])
@@ -382,12 +391,11 @@ def condition(db,line,a):
     if a["op"]=="wear_item":
         from .bindings import mitigated_wear
         bounds={"ordinary":(1,3),"demanding":(3,6),"impact":(5,15),"exposure":(5,20),"deliberate":(1,10**10)}
-        require(a["event"] in bounds,"unknown wear event")
-        integer(points,*bounds[a["event"]])
-        cause = a.get("cause")
-        if "cause" in a:
-            require(cause in ("ordinary_heat", "ordinary_rain") and a["event"] in ("ordinary", "exposure"),
-                    "incidental wear cause required")
+        event = a["event"]
+        require(isinstance(event, str), "unknown wear event")
+        event, cause = INCIDENTAL_WEAR.get(event, (event, None))
+        require(event in bounds,"unknown wear event")
+        integer(points,*bounds[event])
         points = mitigated_wear(db, line, cause, points)
         if cause == "ordinary_rain" and "leather_wax_until" in line:
             if line.pop("leather_wax_until") > c.kernel.state(db)["seconds"]:

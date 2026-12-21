@@ -458,7 +458,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             "learn_recipe":("recipe","source"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area"),"wear_item":("cause",)}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area")}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     if "area" in a:
         require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")
@@ -500,7 +500,9 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
         require(eq.where(line) in eq.ON_BODY,"item not present")
         eq.transfer_tree(db, actor, target, line, identifier(a["new_lot"]), n)
         target["carried_g"]=eq.mass(db,target);c.clamp(db,target,a["target"]);combat.save(db,a["target"],target)
-    elif op=="wear_item": result=eq.condition(db,eq.lot(actor,a["lot"]),a)
+    elif op=="wear_item":
+        require(isinstance(a["event"], str) and a["event"] not in eq.INCIDENTAL_WEAR, "DM incidental wear required")
+        result=eq.condition(db,eq.lot(actor,a["lot"]),a)
     elif op=="start_project": result=start(db,actor,a)
     elif op in ("work_project","finish_project","resolve_project"): result=project_action(db,actor,a,rolls)
     elif op=="activate_binding":
@@ -553,6 +555,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 require("target_lot" not in a, "unexpected treatment target")
             if prog.get("application"):
                 # A decision can stop world advancement before the required application time.
+                combat.interrupt_work(db, ident, actor)
                 _, elapsed = combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
                 require(elapsed == prog["application"], "application interrupted before completion")
             else:
