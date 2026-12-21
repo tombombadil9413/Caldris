@@ -127,7 +127,11 @@ class Rituals(ts.M3):
         self.druid(RENEWAL)
         self.make("ally")
         cost = self.begin("druid", RENEWAL, "ally")["reserved_mp"]
-        self.op(dict(op="spend_resource", actor="druid", pool="mp", amount=self.mp("druid"), reason="fixture"))
+        # QA-P2-05: a voluntary spend cannot draw on the reservation; genuine loss is simulated on the document.
+        with self.assertRaisesRegex(ValueError, "insufficient unreserved mana"):
+            self.op(dict(op="spend_resource", actor="druid", pool="mp", amount=self.mp("druid"), reason="fixture"))
+        from engine import encounter
+        sheet = c.load(self.db, "druid"); sheet["resources"]["mp"] = 0; encounter.save(self.db, "druid", sheet)
         out = self.go("druid", 3600)
         regained = self.mp("druid")
         self.assertLess(regained, cost)                                       # one hour's regeneration cannot cover it

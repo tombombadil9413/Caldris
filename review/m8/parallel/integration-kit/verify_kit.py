@@ -177,9 +177,34 @@ require(not remote["accepted"] and remote["draws"] == 0 and remote["mp_spent"] =
 results["qa_p2_seal_probe"] = remote["error"]
 results["qa_p2_probe"] = {k: found[k].get("error") or found[k].get("checkpoint_rejected") for k in found}
 
+# 6c. QA-P2-03 to QA-P2-08: the consolidated independent probe, unchanged, must now show each corrected behavior.
+phase2 = subprocess.run([sys.executable, "-B", str(RUNTIME / "review/m8/parallel/independent_phase2_completion.py")], cwd=RUNTIME,
+                        env=dict(os.environ, PYTHONPATH=f"{RUNTIME / 'review/m8/parallel'}:{RUNTIME}:{RUNTIME / 'tests'}"),
+                        capture_output=True, text=True)
+require(phase2.returncode == 0, "phase 2 probe failed: " + (phase2.stdout + phase2.stderr)[-800:])
+checks = {row["check"]: row["output"] for row in map(json.loads, phase2.stdout.splitlines())}
+boundary = checks["timed_boundaries"]
+require(all(not b["accepted"] and b["revision_change"] == 0 and not b["transfer_committed"] for b in boundary),
+        "QA-P2-03: no batch may commit an action across the decision")
+zone = checks["traveling_zone"]
+require(not zone["accepted"] and zone["draws"] == 0 and zone["hp_lost"] == 0 and zone["revision_change"] == 0,
+        "QA-P2-04: a traveler must not be exposed")
+spend = checks["reserved_spend"]
+require(not spend["accepted"] and spend["current_personal_mp"] == spend["prior_personal_mp"] and spend["reservation_remains"],
+        "QA-P2-05: a voluntary spend must not consume reserved MP")
+keeper = checks["keeper"]
+require((keeper["base_seconds"], keeper["perk_seconds"], keeper["donor_debit"]) == (60, 40, 1), "QA-P2-06: Keeper rate")
+require(checks["projected_capture"]["projected_production_provenance"] == {"mp": 12}, "QA-P2-07: projected dose only")
+staged = [k for family in checks["ledger_coverage"].values() for k, v in family.items() if v == "staged"]
+require(not staged, "QA-P2-08: installed paths still staged: " + ", ".join(staged))
+require(checks["bound_terminal"]["accepted"] is False and checks["cross_mana"]["trusted_restore"], "controls")
+results["qa_p2_consolidated"] = {k: (checks[k].get("error") if isinstance(checks[k], dict) else
+                                     [b["error"] for b in checks[k]]) for k in ("timed_boundaries", "traveling_zone", "reserved_spend")}
+
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
 env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
-done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces"],
+done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces",
+                       "test_qa_p2_consolidated"],
                       cwd=RUNTIME / "tests", env=env, capture_output=True, text=True)
 tail = (done.stderr or done.stdout).strip().splitlines()
 require(done.returncode == 0, "scripted scenarios failed: " + "\n".join(tail[-15:]))

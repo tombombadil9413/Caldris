@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from engine import ancestry, bindings, catalogue_map, creatures, kernel, portable  # noqa: E402
+from engine import ancestry, bindings, catalogue_map, characters, creatures, kernel, portable, professions  # noqa: E402
 from decimal import Decimal  # noqa: E402
 from engine.catalogue_pins import REVIEWED  # noqa: E402
 
@@ -80,6 +80,20 @@ def spell_group(a):
     return "S-PERSIST" if a["duration"] not in ("instantaneous", "instant") else "S-UTILITY"
 
 
+def dispatch_consumable(ident):
+    """QA-P2-08: consumables a native path executes without a CONSUMABLE_PROGRAMS entry, with that path's
+    restrictions. The tables are the engine's own dispatch tables, so the ledger cannot drift from them."""
+    if ident in catalogue_map.AREA_DOSES:
+        return "B1.area-dose", {"use": "thrown area exposure; DM adjudication required (use_item area)"}
+    if catalogue_map.CAPTURE_FORMULAS.get(ident.replace("consumable.", "alchemy.", 1)) and characters.CAPTURE_ESCROW_V1:
+        return "P2.captured-dose", {"use": "self only; the lot must carry a paid capture record (checkpoint audit)"}
+    if ident == professions.ENDURANCE_KEY:
+        return "B5.endurance", {"use": "self only; temporary VIT with expiry and clamp (ENDURANCE_EXPIRY_V1)"}
+    if ident == "consumable.repair_resin":
+        return "P1.repair-catalyst", {"use": "consumed by a repair project (start_project resin), not by use_item"}
+    return None
+
+
 EQUIPMENT_PREFIXES = {"weapon", "armor", "shield", "focus", "item", "material"}
 
 
@@ -112,6 +126,12 @@ def main(out):
     bodies = {(r[0], r[1]): json.loads(r[3]) for r in rows}
     tests = tests_naming(set(spell_ids) | {r[0] for r in rows if r[2] in ("recipe", "consumable") or r[0].split(".")[0] in EQUIPMENT_PREFIXES or r[2] in ("creature", "perk", "ancestry", "enchantment")})
     ledger = []
+    def made_by(ident):
+        """Acquisition, kept apart from implementation: the executable formulas that produce this consumable."""
+        makers = sorted(r[0] for r in rows if r[2] == "recipe" and (r[0] in catalogue_map.ALCHEMY or (
+            r[0] in catalogue_map.CAPTURE_FORMULAS and characters.CAPTURE_ESCROW_V1))
+            and bodies[(r[0], r[1])]["data"].get("formula_source", {}).get("id") == ident)
+        return "manufacture (" + ", ".join(makers) + ")" if makers else "none"
     for ident, version, kind, body in rows:
         doc = json.loads(body)
         fam, origin, src = family(kind, ident)
@@ -136,7 +156,8 @@ def main(out):
                              blocked=m["blocked"], tests=tests[ident])
             else:
                 entry.update(status="staged", work_group=spell_group(a), tests=[])
-        elif kind == "recipe" and (ident in catalogue_map.CRAFT or ident in catalogue_map.ALCHEMY):
+        elif kind == "recipe" and (ident in catalogue_map.CRAFT or ident in catalogue_map.ALCHEMY
+                                   or (ident in catalogue_map.CAPTURE_FORMULAS and characters.CAPTURE_ESCROW_V1)):
             # Credited only if the pin matches this exact catalogue row: production_plan refuses any other revision.
             source = doc["data"].get("formula_source")
             formula = bodies[(source["id"], source["version"])]["data"] if source else None
@@ -152,7 +173,14 @@ def main(out):
             prog = catalogue_map.consumable_program(dict(id=ident, version=version), doc["data"])
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
+                         executable=True, acquisition=made_by(ident),
                          blocked={**prog["blocked"], "administer to another creature": "P3-OTHER"})
+        elif kind == "consumable" and dispatch_consumable(ident):
+            handler, restrictions = dispatch_consumable(ident)
+            entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
+                         family_handler=handler, executable=True, acquisition=made_by(ident), restrictions=restrictions,
+                         tests=tests[ident], blocked={} if handler in ("B1.area-dose", "P1.repair-catalyst")
+                         else {"administer to another creature": "P3-OTHER"})
         elif kind == "creature" and ident.removeprefix("creature.") in creatures.PROGRAMS:
             # C1: the pinned row's numbers and natural attack execute; every unmapped prose ability stays blocked.
             prog = creatures.program(dict(id=ident, version=version), json.loads(doc["data"]["m6_source"], parse_float=Decimal))
