@@ -814,7 +814,11 @@ def cast(db,a,rolls):
                 require(not db.execute("select 1 from condition_instance where target=? and source=? and kind=?",(target,ident,restraint["condition"])).fetchone(),"condition already applied by source")
                 hp=restraint.get("hp")
                 raw=max(hp["min"],hp["base"]+(plan["stat"]["SPI"] if hp["spi"] else 0)) if hp else 0
-            if e["op"] in ("absorb","check","relief"):  # identical pools, blessings and relief never stack: a recast replaces
+            if e["op"]=="sense":   # Stream A S7: the authored range; perception itself stays adjudicated
+                from .spells import sense_range
+                raw=sense_range(plan["sense"],plan["stat"]["SPI"])
+                result["sense"]={"kind":plan["sense"]["kind"],"range_m":raw,**({"detail":plan["sense"]["detail"]} if "detail" in plan["sense"] else {})}
+            if e["op"] in ("absorb","check","relief","sense"):  # identical pools, blessings, relief and senses never stack: a recast replaces
                 for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
             key=uuid.uuid4().hex
@@ -1639,6 +1643,12 @@ def cast_quote(db,q):
     return {"available_reservoirs":available,"available_mp":actor["resources"]["mp"],"effect":plan["effect"],"control_dc":plan.get("control_dc"),"failure_payment":plan.get("failure_mp","quoted"),"price_mp":plan["cost"],"reservoirs":draws,"personal_mp":personal,"vitality_hp":sacrifice,
             "recoverable_hp_after":max(0,cap),"affordable":actor["resources"]["hp"]>=sacrifice,
             "incapacitating_payment":bool(sacrifice and sacrifice==actor["resources"]["hp"])}
+
+
+def senses_view(db,ident):
+    """Stream A S7: the viewer's own active senses (kind, range, expiry); nothing perceived is implied."""
+    return [dict(id=r["id"],spell=r["spell"],kind=r["channel"][6:],range_m=r["power"],due=r["due"]) for r in db.execute(
+        "select e.id,e.spell,e.channel,e.power,s.due from effect e join scheduled s on s.id=e.expiry where e.target=? and e.channel like 'sense:%' order by e.channel,e.id",(ident,))]
 
 
 def concentration_view(db,ident):

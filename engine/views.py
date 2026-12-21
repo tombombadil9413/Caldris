@@ -34,7 +34,12 @@ def _sheet(db, viewer, q):
 def _spellbook(db, viewer, q):
     fields(q, ())
     from .encounter import concentration_view
-    return dict(spells=characters.sheet(db, viewer)["spellbook"], maintained=concentration_view(db, viewer))
+    from .encounter import senses_view
+    out = dict(spells=characters.sheet(db, viewer)["spellbook"], maintained=concentration_view(db, viewer))
+    senses = senses_view(db, viewer)
+    if senses:   # Stream A: only while a sense is active, so existing spellbook views are unchanged
+        out["senses"] = senses
+    return out
 
 
 def _inventory(db, viewer, q):

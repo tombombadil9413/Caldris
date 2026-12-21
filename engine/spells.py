@@ -7,7 +7,7 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief","sense"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
@@ -50,6 +50,22 @@ def validate_area(area):
     integer(area["size_m"],1,100)
     if "max" in area: integer(area["max"],1,64)
     if "separation_m" in area: integer(area["separation_m"],1,100)
+
+
+def validate_sense(sense,effect):
+    """A typed active sense: authored kind, range max(min_m, base_m + spi_mult*SPI) + plus_m (SPI counted only when
+    positive if positive_only) and the authored detail the adjudicator may report. What is perceived stays the
+    adjudicator's; the engine records that the sense is active, its range and its expiry."""
+    fields(sense,("kind","base_m","min_m","spi_mult","positive_only","plus_m"),("detail",))
+    label(sense["kind"]);require(effect["op"]=="sense" and effect["channel"]==sense["kind"],"sense kind mismatch")
+    integer(sense["base_m"],1,1000);integer(sense["min_m"],0,1000);integer(sense["spi_mult"],0,2);integer(sense["plus_m"],0,1000)
+    boolean(sense["positive_only"])
+    if "detail" in sense: label(sense["detail"])
+
+
+def sense_range(sense,spi):
+    spi=max(0,spi) if sense["positive_only"] else spi
+    return max(sense["min_m"],sense["base_m"]+sense["spi_mult"]*spi)+sense["plus_m"]
 
 
 def validate_burden(b):
@@ -98,6 +114,7 @@ def validate_effect(e,reaction=False):
     if e["op"]=="release": require(e["channel"] in ("restrained","disarmed","prone","displaced") and not e["count"] and not e["flat"] and not e["spi"],"invalid termination definition")
     if e["op"]=="displace":
         require(e["channel"] in DISPLACEMENTS and not e["count"] and e["spi"] in (True,False) and e["flat"]>0,"invalid displacement")
+    if e["op"]=="sense": require(not e["count"] and not e["flat"] and e["spi"] is False,"a sense's range is its authored sense")
     if e["op"]=="relief":   # M8.3: reduces the bearer's pain-condition check penalty by a fixed amount (never below 0)
         require(e["channel"]=="pain" and not e["count"] and e["spi"] is False and 1<=e["flat"]<=5,"invalid relief")
     if e["op"]=="seal":   # M8.3: an Arcane Seal's fixed DC increase on one closed container feature (R-M8-03)
@@ -111,7 +128,9 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense"))
+    require(("sense" in p)==(p["effect"]["op"]=="sense"),"a sense effect needs its authored sense")
+    if "sense" in p: validate_sense(p["sense"],p["effect"])
     if "burden" in p:   # Stream A: an authored movement penalty borne with a persistent benefit, sharing its expiry
         validate_burden(p["burden"])
         require(p["effect"]["seconds"]>0 and p["effect"]["op"] in ("ward","resist","check") and p["resolve"]=="automatic","a burden accompanies a persistent benefit")
@@ -148,7 +167,9 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense"))
+        if "sense" in delta:
+            require("sense" in p,"a stage adjusts only an authored sense");validate_sense(delta["sense"],delta.get("effect",p["effect"]))
         if "burden" in delta:
             require("burden" in p,"a stage adjusts only an authored burden");validate_burden(delta["burden"])
         if "restraint" in delta: validate_restraint(delta["restraint"],True)

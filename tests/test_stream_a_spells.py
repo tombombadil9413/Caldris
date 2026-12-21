@@ -232,3 +232,84 @@ class WardsAndBurdens(ts.M3):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+SENSES = ("arcane.detect_magic", "arcane.spatial_sense", "flame.heat_sense", "frost.cold_trace", "stone.seismic_listen",
+          "stone.stone_sense", "storm.echo_locate", "verdance.plant_sense", "verdance.scent_trail", "umbra.shadow_sight")
+
+
+class Senses(ts.M3):
+    """S7: an active sense records its authored kind, range, concentration and expiry; perception stays adjudicated."""
+    learn = ts.Protection.learn
+    master = ts.Protection.master
+
+    def sensor(self, who, spell, spi):
+        data = c.record(self.db, spell, {"spell"})
+        self.make(who, level=4, stats=dict.fromkeys(("STR", "AGI", "VIT", "CHA"), 0) | {"INT": 3, "SPI": spi},
+                  affinities=sorted(set(data["currents"]))[:2], spells=[])
+        if data["int_gate"] > 3:
+            self.op(dict(op="award_xp", actor=who, amount=250 * 6 * 5, source=f"{who}-xp", reason="Synthetic advancement"))
+            self.op(dict(op="raise_attribute", actor=who, attribute="INT", points=data["int_gate"] - 3))
+        self.op(dict(op="study_spell", actor=who, spell=spell, method="master", source="Synthetic teacher",
+                     seconds=10 ** 7, public=True), [20])
+
+    def sense(self, who, spell):
+        if c.load(self.db, who)["resources"]["mp"] < c.record(self.db, spell, {"spell"})["mp"]:
+            self.op(dict(op="rest", actor=who, seconds=28800, safe=True, release_concentration=True))
+        from engine.encounter import maintained
+        held = maintained(self.db, who)
+        return self.op(dict(op="cast", actor=who, target=who, spell=spell, distance_m=0, vitality=False, public=True,
+                            requirements=cm.SPELLS[spell["id"]]["program"]["requirements"], **({"dismiss": held[0]} if held else {})))
+
+    def test_every_sense_range_stage_and_expiry(self):
+        from engine import spells
+        expected = {   # SPI 2: learned, refined, mastered range in metres
+            "arcane.detect_magic": (10, 20, 20), "arcane.spatial_sense": (20, 40, 40), "flame.heat_sense": (12, 17, 17),
+            "frost.cold_trace": (12, 17, 17), "stone.seismic_listen": (19, 29, 29), "stone.stone_sense": (7, 12, 12),
+            "storm.echo_locate": (12, 17, 17), "verdance.plant_sense": (12, 17, 17), "verdance.scent_trail": (12, 12, 22),
+            "umbra.shadow_sight": (19, 19, 19)}
+        self.assertEqual(set(expected), set(SENSES))
+        for n, ident in enumerate(SENSES):
+            spell, who = ref(ident), f"s{n}"
+            self.sensor(who, spell, 2)
+            data = c.record(self.db, spell, {"spell"})
+            seen = []
+            for stage, awards in (("Learned", 0), ("Refined", 2), ("Mastered", 4)):
+                self.master(who, spell, awards)
+                self.assertEqual(c.mastery_stage(c.load(self.db, who), spell), stage, ident)
+                out = self.sense(who, spell)
+                seen.append(out["sense"]["range_m"])
+                rows = self.db.execute("SELECT id, concentration FROM effect WHERE target=? AND spell=?", (who, ident)).fetchall()
+                self.assertEqual(len(rows), 1, ident)                       # a recast replaces, never stacks
+                self.assertEqual(rows[0][1], int(data["concentration"]), ident)
+            self.assertEqual(tuple(seen), expected[ident], ident)
+            detail = cm.SPELLS[ident]["program"]["stages"]["mastered"].get("sense", {}).get("detail") or \
+                cm.SPELLS[ident]["program"]["stages"]["refined"].get("sense", {}).get("detail")
+            self.assertEqual(out["sense"].get("detail"), detail, ident)
+            seconds = cm.SPELLS[ident]["program"]["stages"]["mastered"].get("effect", cm.SPELLS[ident]["program"]["stages"]["refined"].get(
+                "effect", cm.SPELLS[ident]["program"]["effect"]))["seconds"]
+            self.op(dict(op="rest", actor=who, seconds=seconds + 1, safe=True, release_concentration=True))
+            self.assertEqual(self.db.execute("SELECT count(*) FROM effect WHERE target=?", (who,)).fetchone()[0], 0, ident)
+        floor = cm.SPELLS["flame.heat_sense"]["program"]["sense"]
+        self.assertEqual((spells.sense_range(floor, -9), spells.sense_range(floor, -3)), (3, 7))   # authored floor
+        dark = cm.SPELLS["umbra.shadow_sight"]["program"]["sense"]
+        self.assertEqual(spells.sense_range(dark, -3), 15)                  # 2*max(0,SPI): no negative SPI
+
+    def test_sense_is_self_only_needs_its_requirements_and_shows_in_spellbook(self):
+        from engine import views
+        spell = ref("stone.seismic_listen")
+        self.sensor("geo", spell, 0)
+        self.make("other")
+        req = cm.SPELLS["stone.seismic_listen"]["program"]["requirements"]
+        self.assertIn("caster touching solid ground", req)
+        with self.assertRaisesRegex(ValueError, "unconfirmed casting conditions"):
+            self.op(dict(op="cast", actor="geo", target="geo", spell=spell, distance_m=0, vitality=False, public=True,
+                         requirements=[r for r in req if r != "caster touching solid ground"]))
+        with self.assertRaisesRegex(ValueError, "only its caster"):
+            self.op(dict(op="cast", actor="geo", target="other", spell=spell, distance_m=0, vitality=False, public=True,
+                         requirements=req))
+        self.assertNotIn("senses", views.view(self.db, dict(view="spellbook", viewer="geo"))["data"])
+        self.sense("geo", spell)
+        shown = views.view(self.db, dict(view="spellbook", viewer="geo"))
+        self.assertEqual([(x["kind"], x["range_m"]) for x in shown["data"]["senses"]], [("ground_vibration", 15)])
+        self.assertNotIn("senses", views.view(self.db, dict(view="spellbook", viewer="other"))["data"])

@@ -1032,6 +1032,94 @@ SPELLS.update({
 })
 
 
+# Batch S7 · active senses (Stream A). The engine records that a sense is active: its authored kind, range,
+# concentration and expiry, and the detail a mastery stage lets the adjudicator report. What is perceived,
+# identification and barriers stay the adjudicator's (each row: "no automatic identification"). Ranges follow the
+# authored spi_scaling exactly: max(min, base + k*SPI) + stage additions.
+S7 = ("VII.3-4", "VII.8", "D05")
+
+
+def _sense(kind, base_m, min_m, spi_mult=0, positive_only=False, plus_m=0, detail=None):
+    out = dict(kind=kind, base_m=base_m, min_m=min_m, spi_mult=spi_mult, positive_only=positive_only, plus_m=plus_m)
+    if detail:
+        out["detail"] = detail
+    return out
+
+
+SPELLS.update({
+    "arcane.detect_magic": dict(
+        digest="7e5908d53142342afcd18ae6fe81b8e934d414c6eec1ebb68962b4b2a73a2e4a", family="S7.sense", rules=S7,
+        covers="self: active active magic sense (fixed, base 10 m), 10m, concentration; refined: Range 20 m; mastered: Distinguish broad current where signature accessible; limits: No automatic identification, hidden lore or sight through substantial barriers",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="active_magic"), sense=_sense("active_magic", 10, 10),
+                     stages={"refined": {"sense": _sense("active_magic", 20, 20)}, "mastered": {"sense": _sense("active_magic", 20, 20, detail="broad current where the signature is accessible")}})),
+    "arcane.spatial_sense": dict(
+        digest="61f9bd17325e077da4d2f4f66e098dab432a1fe3d70e390cd911121ce9f3c150", family="S7.sense", rules=S7,
+        covers="self: active spatial distortion sense (fixed, base 20 m), 10m, concentration; refined: Range 40 m; mastered: Distinguish stable anchor from transient distortion; limits: No mapping concealed mundane spaces or reading future destinations",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="spatial_distortion"), sense=_sense("spatial_distortion", 20, 20),
+                     stages={"refined": {"sense": _sense("spatial_distortion", 40, 40)}, "mastered": {"sense": _sense("spatial_distortion", 40, 40, detail="stable anchor or transient distortion")}})),
+    "flame.heat_sense": dict(
+        digest="170b91ce34304bc37e209c5ef4980d1c9a2b251318749a5df7ee243044018f79", family="S7.sense", rules=S7,
+        covers="self: active thermal sense (range max(3,10+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Distinguish stationary from moving heat sources; limits: Solid barriers block sensing; no identity or exact diagnosis",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="thermal"), sense=_sense("thermal", 10, 3, spi_mult=1),
+                     stages={"refined": {"sense": _sense("thermal", 10, 3, spi_mult=1, plus_m=5)}, "mastered": {"sense": _sense("thermal", 10, 3, spi_mult=1, plus_m=5, detail="stationary or moving heat source")}})),
+    "frost.cold_trace": dict(
+        digest="ed63770957dc8be24016b8f8d1f4f7f36cf1f0fc4c9a50bbee13979daced3d08", family="S7.sense", rules=S7,
+        covers="self: active ice and standing water sense (range max(3,10+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Distinguish flowing from standing water; limits: No sensing blood or water inside creatures; solid barriers block",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="ice_and_standing_water"), sense=_sense("ice_and_standing_water", 10, 3, spi_mult=1),
+                     stages={"refined": {"sense": _sense("ice_and_standing_water", 10, 3, spi_mult=1, plus_m=5)}, "mastered": {"sense": _sense("ice_and_standing_water", 10, 3, spi_mult=1, plus_m=5, detail="flowing or standing water")}})),
+    "stone.seismic_listen": dict(
+        digest="4bb7af877c4a2b9223f6158c2b2772f68047ed7e39afd9bf2c66878b178ce02a", family="S7.sense", rules=S7,
+        covers="self touching solid ground: active ground vibration sense (range max(5,15+2*SPI) m), 10m, concentration; refined: Range +10 m; mastered: Distinguish approximate direction and number of large sources; limits: No visual image or identification; airborne targets invisible",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "caster touching solid ground", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="ground_vibration"), sense=_sense("ground_vibration", 15, 5, spi_mult=2),
+                     stages={"refined": {"sense": _sense("ground_vibration", 15, 5, spi_mult=2, plus_m=10)}, "mastered": {"sense": _sense("ground_vibration", 15, 5, spi_mult=2, plus_m=10, detail="approximate direction and number of large sources")}})),
+    "stone.stone_sense": dict(
+        digest="d3b4da2cc71abf2d0e1191dae9f8a1a54fa4261a6819c6daaf3bb8debecc9257", family="S7.sense", rules=S7,
+        covers="self touching ground: active mineral change and void sense (range max(2,5+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Distinguish broad material classes; limits: No creature tracking or exact composition without examination",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "caster touching ground", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="mineral_change_and_void"), sense=_sense("mineral_change_and_void", 5, 2, spi_mult=1),
+                     stages={"refined": {"sense": _sense("mineral_change_and_void", 5, 2, spi_mult=1, plus_m=5)}, "mastered": {"sense": _sense("mineral_change_and_void", 5, 2, spi_mult=1, plus_m=5, detail="broad material class")}})),
+    "storm.echo_locate": dict(
+        digest="66030679ee54fe56401952c4da71aea0b68fc842467d0a02510f81491bf2067d", family="S7.sense", rules=S7,
+        covers="self: active solid boundaries sense (range max(3,10+SPI) m), 1m, concentration; refined: Range +5 m; mastered: Distinguish moving solid objects; limits: No visual detail; sound may be noticed; noise interferes",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=60, channel="solid_boundaries"), sense=_sense("solid_boundaries", 10, 3, spi_mult=1),
+                     stages={"refined": {"sense": _sense("solid_boundaries", 10, 3, spi_mult=1, plus_m=5)}, "mastered": {"sense": _sense("solid_boundaries", 10, 3, spi_mult=1, plus_m=5, detail="moving solid object")}})),
+    "verdance.plant_sense": dict(
+        digest="b421b5678b5ae364fd8bfdd8b9a1c39b4a162e3aa4b5a2ebbc21c29fa8e5a6f1", family="S7.sense", rules=S7,
+        covers="self: active vegetation sense (range max(3,10+SPI) m), 10m, concentration; refined: Range +5 m; mastered: Recognize recently disturbed plants; limits: No creature thoughts or exact disease diagnosis",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="vegetation"), sense=_sense("vegetation", 10, 3, spi_mult=1),
+                     stages={"refined": {"sense": _sense("vegetation", 10, 3, spi_mult=1, plus_m=5)}, "mastered": {"sense": _sense("vegetation", 10, 3, spi_mult=1, plus_m=5, detail="recently disturbed plants")}})),
+    "verdance.scent_trail": dict(
+        digest="d7af3a2bc668ec666e73146a1e5ba19892f73223e345899f703d56c646073cf0", family="S7.sense", rules=S7,
+        covers="self: active biological scent sense (range max(3,10+SPI) m), 10m, concentration; refined: Duration 30m; mastered: Range +10 m; limits: No automatic identification, wind or contamination may hinder",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["somatic", "mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=600, channel="biological_scent"), sense=_sense("biological_scent", 10, 3, spi_mult=1),
+                     stages={"refined": {"effect": _eff("sense", seconds=1800, channel="biological_scent")}, "mastered": {"sense": _sense("biological_scent", 10, 3, spi_mult=1, plus_m=10)}})),
+    "umbra.shadow_sight": dict(
+        digest="68072ebfccdbb20d9d0bfa5df07bf623b00abe961e56411a4c642ff231a91cb2", family="S7.sense", rules=S7,
+        covers="self: active darkness vision sense (range + 2\u00d7max(0,SPI) m), 1 hour; refined: Perception in darkness retains ordinary visual detail; mastered: Duration 8 hours; limits: Does not penetrate solid barriers, fog, magical concealment or invisibility",
+        blocked={},
+        program=dict(resolve="automatic", range_m=0, requirements=["mental", "authored target and limitations satisfied"], targets="self",
+                     effect=_eff("sense", seconds=3600, channel="darkness_vision"), sense=_sense("darkness_vision", 15, 15, spi_mult=2, positive_only=True),
+                     stages={"refined": {"sense": _sense("darkness_vision", 15, 15, spi_mult=2, positive_only=True, detail="ordinary visual detail retained in darkness")}, "mastered": {"effect": _eff("sense", seconds=28800, channel="darkness_vision")}})),
+})
+
+
 # Batch M0 · minor techniques (VII.3-4 "Minor magic is free, harmless, generally no roll, not a workaround for paid
 # spell capabilities"; VII.8 minor casting is immediate; DECISIONS: base minor techniques remain free). Each is a
 # cosmetic program: no roll, no MP, no state, no mechanical stage. The authored subject and limitations stay the
