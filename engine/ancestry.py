@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 
-from .resolution import CURRENTS, fields, label, require
+from .resolution import CURRENTS, fields, integer, label, require
 
 PINS = {
     "ancestry.beastkin": "de4949b2ff7724c6d76c7ff922a49a1a8253a96b7982661fbd9ef0877195e1e8",
@@ -43,6 +43,13 @@ BLOCKED = {
     "ancestry.human": {"acclimation": "environment-residency interval and one-use acclimation record"},
     "ancestry.riverborn": {"breath-control": "native voluntary breath baseline and duration consumer"},
 }
+
+
+def blockers(package):
+    from . import characters
+    live = getattr(characters, "ANCESTRY_NATIVE_TRAITS", frozenset())
+    unavailable = BLOCKED.get(package, {})
+    return {trait: reason for trait, reason in unavailable.items() if (package, trait) not in live}
 
 
 @dataclass(frozen=True)
@@ -163,12 +170,15 @@ def select(db, reference, choices, *, origin_ancestries):
 
 def confirm(db, reference, choices, *, origin_ancestries):
     """A selection the creator may confirm: valid and executable as a whole. Returns the persisted form."""
-    source(db, reference)
+    fields(reference, ("id", "version"))
+    require(isinstance(reference["id"], str), "unmapped ancestry revision")
     require(reference in origin_ancestries, "ineligible starting ancestry")
     def refuse(package):
-        blocked = BLOCKED.get(package)
+        blocked = blockers(package)
         require(not blocked, "ancestry trait not yet executable: " + ", ".join(sorted(blocked or ())))
-    refuse(reference["id"])   # named before any choice is asked for
+    if blockers(reference["id"]):
+        source(db, reference)
+        refuse(reference["id"])  # named before any choice is asked for
     selection = select(db, reference, choices, origin_ancestries=origin_ancestries)
     refuse(selection.package)
     return saved(selection)
@@ -187,7 +197,9 @@ def restored(db, actor):
         choices = dict(heritages=stored["heritages"], package=stored["package"], package_choices=stored["choices"])
     else:
         choices = stored["choices"]
-    out = confirm(db, reference, choices, origin_ancestries=[reference])
+    from .characters import record
+    origin = record(db, actor["origin"], {"origin"})
+    out = confirm(db, reference, choices, origin_ancestries=origin["ancestries"])
     require(out == stored, "ancestry selection mismatch")
     return Selection(reference["id"], tuple(out["heritages"]), out["package"], tuple(sorted(out["choices"].items())))
 
@@ -206,13 +218,13 @@ def options(db, origin_ancestries):
         if key == MIXED:
             row.update(choices=dict(heritages="two or more distinct of " + ", ".join(HERITAGES),
                                     package="one of the chosen heritages", package_choices="that package's choices"),
-                       selectable_packages=sorted(k for k in HERITAGES if k not in BLOCKED), selectable=True)
+                       selectable_packages=sorted(k for k in HERITAGES if not blockers(k)), selectable=True)
         else:
             row.update(choices={k: list(v) for k, v in OPTIONS.get(key, {}).items()}
                        if key != "ancestry.human" else dict(skill="one ordinary non-current skill"),
-                       selectable=key not in BLOCKED)
-            if key in BLOCKED:
-                row["not_executable"] = dict(BLOCKED[key])
+                       selectable=not blockers(key))
+            if pending := blockers(key):
+                row["not_executable"] = pending
         out.append(row)
     return out
 
@@ -253,3 +265,54 @@ def scopes(selection):
             against=None, excludes=(), group=None,
         )
     return result
+
+def opposition(db, actor, claim, skill, attribute, *, cause):
+    """Stream B adapter for a trusted pre-roll opposition cause supplied by a shared consumer."""
+    from .characters import trait_checks
+
+    allowed = {
+        "solid_ground_displacement": ("grounded_stance", "resist_forced_displacement_on_solid_ground"),
+        "ordinary_impact_grip_loss": ("steady_under_strain", "resist_grip_loss_from_ordinary_impact"),
+    }
+    require(cause in allowed, "ancestry scope does not cover this opposition")
+    trait, purpose = allowed[cause]
+    if isinstance(claim, str):
+        require(claim == trait, "ancestry scope does not cover this opposition")
+        claim = {"source": actor.get("ancestry"), "purpose": purpose}
+    fields(claim, ("source", "purpose"))
+    require(claim["purpose"] == purpose,
+            "ancestry scope does not cover this opposition")
+    require(claim["source"] == actor.get("ancestry") and "ancestry_selection" in actor, "ancestry scope not held")
+    return trait_checks(db, actor, [claim], skill, attribute, "resistance")
+
+def native_trait_owner(db, actor, package):
+    """Resolve one confirmed package and its source, with no benefit for unchosen mixed heritage."""
+    if "ancestry_selection" not in actor:
+        return False
+    return restored(db, actor).package == package
+
+
+def incidental_abrasion(db, actor, loss, *, cause):
+    """Adapter for a native incidental, noncombat wound. Never use on a combat component."""
+    loss = integer(loss)
+    if (cause in ("incidental_noncombat_abrasion", "noncombat_rough_surface")
+            and not db.execute("SELECT active FROM encounter_guard").fetchone()[0]):
+        if native_trait_owner(db, actor, "ancestry.draconic"):
+            return max(0, loss - 1)
+    return loss
+
+
+def twilight_illumination(db, actor, lighting, distance_m):
+    """The caller establishes effective light and actual sight distance before asking for adaptation."""
+    integer(distance_m)
+    if lighting == "ordinary_dim" and distance_m <= 30 and native_trait_owner(db, actor, "ancestry.elf"):
+        return "ordinary_daylight"
+    return lighting
+
+
+def voluntary_breath_seconds(db, actor, seconds, *, cause):
+    """The caller owns the physiological baseline and the timer; this trait doubles that baseline only."""
+    seconds = integer(seconds)
+    if cause == "ordinary_voluntary_breath_holding" and native_trait_owner(db, actor, "ancestry.riverborn"):
+        return integer(seconds * 2)
+    return seconds

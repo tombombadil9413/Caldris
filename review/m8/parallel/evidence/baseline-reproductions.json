@@ -1,0 +1,14 @@
+{
+  "animal_vigor_nonanimal": {
+    "accepted": true,
+    "effect_exists": true,
+    "spent_mp": 4
+  },
+  "malformed_opposition": {
+    "error": "missing or unexpected fields",
+    "draws": 1,
+    "state_unchanged": true,
+    "resources_unchanged": true,
+    "dice_row_exists": false
+  }
+}

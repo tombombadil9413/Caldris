@@ -1,0 +1,77 @@
+............................../usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62518dd990>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............../usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f625281ed40>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62519864d0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251986110>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62519867a0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251986980>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62518de5c0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................./usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251986890>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62518de6b0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62518df880>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62518dcc70>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f62518dd4e0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................................................................................../workspace/work/m8-completion-codex/engine/features.py:381: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251f1c8b0>
+  for r in db.execute("SELECT ci.id,ci.cause,ci.source,ci.kind,e.spell,e.version,e.channel FROM condition_instance ci "
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/work/m8-completion-codex/engine/features.py:381: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251f1db70>
+  for r in db.execute("SELECT ci.id,ci.cause,ci.source,ci.kind,e.spell,e.version,e.channel FROM condition_instance ci "
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/work/m8-completion-codex/engine/features.py:381: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251f1ca90>
+  for r in db.execute("SELECT ci.id,ci.cause,ci.source,ci.kind,e.spell,e.version,e.channel FROM condition_instance ci "
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................................................../workspace/work/m8-completion-codex/engine/resolution.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251f1d030>
+  require(isinstance(obj,dict) and set(required) <= obj.keys() <= set(required)|set(optional), "missing or unexpected fields")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................/workspace/work/m8-completion-codex/engine/equipment.py:44: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251f1fc40>
+  data = {k:([] if t=="texts" else "See authored equipment profile") for k,t in MECH.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................/usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251986890>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................/usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f625281f5b0>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f625281f970>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............../usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f625281f970>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........./workspace/work/m8-completion-codex/engine/spells.py:239: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251984a90>
+  require(isinstance(currents,list) and currents and all(c in CURRENTS for c in currents) and len(currents)==len(set(currents)),"unknown or repeated current")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251984a90>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................................................................../usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6251f1c7c0>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................................................................................
+----------------------------------------------------------------------
+Ran 516 tests in 733.033s
+
+OK

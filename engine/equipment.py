@@ -11,6 +11,13 @@ from .resolution import ATTRIBUTES, fields, identifier, integer, require
 QUALITIES = ("crude", "poor", "standard", "fine", "superior", "masterwork")
 CAPACITY = (1, 3, 6, 10, 16, 24)
 DURABILITY_PERCENT = (50, 75, 100, 125, 150, 200)
+LEATHER_WAX_SECONDS = 86400
+INCIDENTAL_WEAR = {
+    "ordinary_heat": ("ordinary", "ordinary_heat"),
+    "ordinary_rain": ("ordinary", "ordinary_rain"),
+    "exposure_heat": ("exposure", "ordinary_heat"),
+    "exposure_rain": ("exposure", "ordinary_rain"),
+}
 WORN = {"head","neck","shoulders","back","torso","wrists","gloves","fingers","waist","legs","feet"}
 HAND = {"left","right","both"}
 ON_BODY = HAND | WORN | {"carried","pouch","backpack"}
@@ -141,7 +148,7 @@ def load_band(load,capacity,thresholds,names):
 
 
 def energized(db, actor, include_suppressed_load=False):
-    from .bindings import definition
+    from .bindings import definition, scope_compatible
     for line in actor["gear"]:
         if not active(line):
             continue
@@ -149,11 +156,20 @@ def energized(db, actor, include_suppressed_load=False):
             data = definition(db, ref)
             binding = data["binding"]
             worn_effect = binding.get("worn_effect")
-            if ref["id"] in line.get("disabled", {}) and not (include_suppressed_load and worn_effect):
+            suppressed = line.get("disabled", {}).get(ref["id"])
+            if suppressed and not (include_suppressed_load and suppressed == "overload" and "catalogue_source" in data):
                 continue
             if worn_effect and where(line) != worn_effect[1]:
                 continue
             if binding.get("vessel") == "armor" and where(line) != "torso":
+                continue
+            if "tool_wear" in binding and where(line) not in HAND:
+                continue
+            if "scope_form" in binding and not scope_compatible(db, line, binding["scope_form"], active=True):
+                continue
+            location = binding.get("reaction_location")
+            if (location == "held" and where(line) not in HAND
+                    or location == "worn" and where(line) not in WORN):
                 continue
             if binding.get("kindled_only") and actor["aptitude"] != "Kindled":
                 continue
@@ -170,7 +186,7 @@ def effects(db, actor):
         if effect["scope"] != "wearer":
             continue
         load += data["wearer_load"]
-        if "attribute" not in effect:
+        if "attribute" not in effect or ref["id"] in line.get("disabled", {}):
             continue
         family = (effect["attribute"], effect["group"])
         strongest[family] = max(strongest.get(family, 0), effect["bonus"])
@@ -238,7 +254,7 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -249,6 +265,22 @@ def validate(db,actor):
         data=c.record(db,g["entry"],c.GEAR)
         if loc in WORN | HAND or "condition" in g or g.get("enchants"):
             require(total==qty.SCALE,"individual item required")
+        if "capture" in g:
+            from .catalogue_map import capture_terms
+            from .professions import capture_amount
+            captured = g["capture"]
+            fields(captured, ("mp", "maker", "project"))
+            identifier(captured["maker"])
+            identifier(captured["project"])
+            dice = capture_terms(g["entry"], data)
+            require(dice and total % qty.SCALE == 0
+                    and integer(captured["mp"]) == capture_amount(dice, info["quality"]),
+                    "invalid captured mana dose")
+        if "leather_wax_until" in g:
+            require(total == qty.SCALE and info["maximum"] is not None and leather_vessel(data),
+                    "wax requires an individual leather item")
+            integer(g["leather_wax_until"], LEATHER_WAX_SECONDS,
+                    c.kernel.state(db)["seconds"] + LEATHER_WAX_SECONDS)
         if "unloaded" in g:
             require(g["unloaded"] is True and "reload" in data.get("properties",[]) and total==qty.SCALE,"only a reload weapon is unloaded")
         if loc in HAND:
@@ -279,6 +311,10 @@ def validate(db,actor):
             bindings.require_vessel(db, g, spell)
             used+=spell["item_capacity"]
         bindings.validate_experiment(db, g, used - info["capacity"])
+        if "bound_mp" in g:
+            require(total == qty.SCALE, "individual reservoir required")
+            c.record(db, g["entry"], {"focus"})
+            reservoir_balance(db, g)
         bindings.validate_state(db, g)
     require(sum(where(g)=="torso" and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="armor" for g in actor["gear"])<=1,"only one primary armor")
     require(mass(db,actor)==actor["carried_g"],"saved inventory mass mismatch")
@@ -353,23 +389,46 @@ def transfer_tree(db, source, target, root, name, units):
         take_subunits(source, line, amount)
 
 
+def leather_vessel(data):
+    return data.get("profile", {}).get("default_material_id") == "material.leather"
+
+
+def require_leather_vessel(db, line):
+    data = c.record(db, line["entry"], c.GEAR - {"material", "consumable"})
+    info = item_info(db, line)
+    require(qty.amount(line) == qty.SCALE and leather_vessel(data)
+            and info["condition"], "wax requires an intact individual leather item")
+
+
 def condition(db,line,a):
     info=item_info(db,line)
     require(info["maximum"] is not None and qty.amount(line)==qty.SCALE,"individual item with tracked durability required")
-    amount=integer(a["points"],1)*100
+    points=integer(a["points"],1)
     if line.get("energy"):
         from .bindings import energy_at
         for ref in line["enchants"]:
             if ref["id"] in line["energy"]:
                 line["energy"][ref["id"]] = energy_at(db, line, ref)
     if a["op"]=="wear_item":
+        from .bindings import mitigated_wear
         bounds={"ordinary":(1,3),"demanding":(3,6),"impact":(5,15),"exposure":(5,20),"deliberate":(1,10**10)}
-        require(a["event"] in bounds,"unknown wear event")
-        integer(a["points"],*bounds[a["event"]])
-        line["condition"]=max(0,info["condition"]-amount)
+        event = a["event"]
+        require(isinstance(event, str), "unknown wear event")
+        event, cause = INCIDENTAL_WEAR.get(event, (event, None))
+        if "cause" in a:
+            require(cause is None and event in ("ordinary", "exposure")
+                    and a["cause"] in ("ordinary_heat", "ordinary_rain"), "invalid incidental wear cause")
+            cause = a["cause"]
+        require(event in bounds,"unknown wear event")
+        integer(points,*bounds[event])
+        points = mitigated_wear(db, line, cause, points)
+        if cause == "ordinary_rain" and "leather_wax_until" in line:
+            if line.pop("leather_wax_until") > c.kernel.state(db)["seconds"]:
+                points = max(0, points - 2)
+        line["condition"]=max(0,info["condition"]-points*100)
     else:
         require(info["condition"]>0,"broken item requires reconstruction")
-        line["condition"]=min(info["maximum"],info["condition"]+amount)
+        line["condition"]=min(info["maximum"],info["condition"]+points*100)
     if line.get("energy") and not line["condition"]:
         from .bindings import stop
         for key in line["energy"]:
@@ -545,3 +604,75 @@ def strenuous_cost(db,actor):
     if surcharge and (armor.get("min_str") is None or view["effective"]["STR"]>=armor["min_str"]):
         surcharge=max(0,surcharge-c.perk_effect(db,actor,"heavy_armor_surcharge_reduction"))
     return surcharge+int(view["encumbrance"]=="burdened")
+
+RESERVOIR_LOCATIONS = HAND | {"carried", "pouch", "neck"}
+
+
+def reservoir_capacity(db, line):
+    """The best unsuppressed bound compartment on an intact focus."""
+    from .bindings import definition
+    if line.get("condition", 1) == 0:
+        return 0
+    return max((definition(db, ref)["binding"].get("reservoir_cap", 0)
+                for ref in line.get("enchants", []) if ref["id"].startswith("enchant.reservoir_")
+                and ref["id"] not in line.get("disabled", {})), default=0)
+
+
+def reservoir_balance(db, line):
+    """Project stored/stranded MP without refilling current capacity from quarantine on each draw."""
+    cap = reservoir_capacity(db, line)
+    previous = line.get("bound_mp", {"capacity": cap, "stored": 0, "stranded": 0})
+    fields(previous, ("capacity", "stored", "stranded"))
+    old_cap = integer(previous["capacity"], 0, 10)
+    require(old_cap in (0, 4, 10), "invalid bound reservoir capacity")
+    stored = integer(previous["stored"], 0, old_cap)
+    stranded = integer(previous["stranded"], 0, 10 - stored)
+    if stored or stranded:
+        from .bindings import definition
+        installed = max((definition(db, ref)["binding"].get("reservoir_cap", 0)
+                         for ref in line.get("enchants", ()) if ref["id"].startswith("enchant.reservoir_")), default=0)
+        require(stored + stranded <= installed, "stored mana has no installed capacity provenance")
+    if cap < old_cap:
+        moved = max(0, stored - cap)
+        stored -= moved
+        stranded += moved
+    elif cap > old_cap:
+        released = min(stranded, cap - stored)
+        stored += released
+        stranded -= released
+    return dict(capacity=cap, stored=stored, stranded=stranded)
+
+
+def quote_reservoir_draws(db, actor, choices, cost):
+    """Quote both compartment kinds before mutating either balance."""
+    require(isinstance(choices, (list, tuple)) and len(choices) <= 64, "invalid reservoir draws")
+    draws = {}
+    for spec in choices:
+        fields(spec, ("focus", "limit"), ("compartment",))
+        name = identifier(spec["focus"])
+        kind = spec.get("compartment", "base")
+        require(kind in ("base", "bound") and (name, kind) not in draws, "duplicate or unknown compartment")
+        line = lot(actor, name)
+        require(where(line) in RESERVOIR_LOCATIONS and line.get("condition", 1) > 0
+                and qty.amount(line) == qty.SCALE, "reservoir not accessible")
+        if kind == "bound":
+            balance = reservoir_balance(db, line)
+            require(balance["capacity"], "bound compartment unavailable")
+            available = balance["stored"]
+        else:
+            require(name in actor.get("charges", {}), "base compartment unavailable")
+            available = actor["charges"][name]
+        draws[(name, kind)] = min(integer(spec["limit"], 1), available, cost)
+        cost -= draws[(name, kind)]
+    return draws, cost
+
+
+def spend_reservoir_draws(db, actor, draws):
+    for (name, kind), spent in draws.items():
+        if kind == "base":
+            actor["charges"][name] -= spent
+        else:
+            line = lot(actor, name)
+            balance = reservoir_balance(db, line)
+            balance["stored"] -= spent
+            line["bound_mp"] = balance

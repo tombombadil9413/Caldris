@@ -296,7 +296,7 @@ class Consumables(Manufacturing):
         MAPPED = (
             "consumable.arcane_lens", "consumable.cold_resist", "consumable.cooling_salve", "consumable.fire_ward",
             "consumable.frost_ward", "consumable.healing_elixir", "consumable.healing_major", "consumable.heat_resist",
-            "consumable.herbal_poultice", "consumable.lock_trace", "consumable.quiet_mind", "consumable.restoration_elixir",
+            "consumable.herbal_poultice", "consumable.leather_wax", "consumable.lock_trace", "consumable.quiet_mind", "consumable.restoration_elixir",
             "consumable.restorative", "consumable.settling_tea", "consumable.soft_step", "consumable.stamina_tonic",
             "consumable.steadfast", "consumable.steady_hand", "consumable.stone_grip", "consumable.stone_guard",
             "consumable.stone_skin", "consumable.storm_dash", "consumable.trail_eyes", "consumable.warming_balm",
@@ -309,7 +309,15 @@ class Consumables(Manufacturing):
                 self.make(who)
                 self.give(who, key)
                 prog = cm.CONSUMABLE_PROGRAMS[key]
-                if "use" in prog:
+                if "wear_treatment" in prog:
+                    self.give(who, "item.leather_boots", "boots", count=1)
+                    before = k.state(self.db)["seconds"]
+                    out = self.use(who, key, target_lot="boots")
+                    now = k.state(self.db)["seconds"]
+                    self.assertEqual(now - before, 600)
+                    self.assertEqual(out, {"treated": "boots", "expires": now + 86400})
+                    self.assertEqual(eq.lot(c.load(self.db, who), "boots")["leather_wax_until"], out["expires"])
+                elif "use" in prog:
                     pool = prog["use"]["pool"]
                     faces, rolled = self.RESTORE[key]
                     self.set_pool(who, pool, 2)
