@@ -1,0 +1,95 @@
+............................../usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abc7c0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............../usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa036d234c0>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf2e0>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abc7c0>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf1f0>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf970>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:221: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abcb80>
+  for key, value in x.items():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................................................................................................./usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa0363a4f40>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa0363a5d50>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abee30>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf1f0>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abff10>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abef20>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf010>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf790>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................................................................../workspace/work/m8-parallel-independent-qa-anchors/engine/social.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035f79210>
+  require(db.execute("SELECT (SELECT count(*) FROM influence_order)=(SELECT count(*) FROM influence)").fetchone()[0],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/work/m8-parallel-independent-qa-anchors/engine/social.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035f787c0>
+  require(db.execute("SELECT (SELECT count(*) FROM influence_order)=(SELECT count(*) FROM influence)").fetchone()[0],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/work/m8-parallel-independent-qa-anchors/engine/social.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035f78a90>
+  require(db.execute("SELECT (SELECT count(*) FROM influence_order)=(SELECT count(*) FROM influence)").fetchone()[0],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................................../usr/lib/python3.13/copy.py:194: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035f78400>
+  memo[id(x)] = y
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................................................./usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abed40>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................./usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf790>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf1f0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf790>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......./usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa0363a4f40>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../workspace/work/m8-parallel-independent-qa-anchors/engine/spells.py:354: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf1f0>
+  require(isinstance(currents,list) and currents and all(c in CURRENTS for c in currents) and len(currents)==len(set(currents)),"unknown or repeated current")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../workspace/work/m8-parallel-independent-qa-anchors/engine/spells.py:354: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa0363a5d50>
+  require(isinstance(currents,list) and currents and all(c in CURRENTS for c in currents) and len(currents)==len(set(currents)),"unknown or repeated current")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........./usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf1f0>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../usr/lib/python3.13/copy.py:246: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abf790>
+  memo[id(memo)]=[x]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................../usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa03603fd30>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../usr/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa035abef20>
+  def deepcopy(x, memo=None, _nil=[]):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................................................................................................................................
+----------------------------------------------------------------------
+Ran 665 tests in 544.376s
+
+OK

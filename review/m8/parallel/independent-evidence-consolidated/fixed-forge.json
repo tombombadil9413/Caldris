@@ -1,0 +1,17 @@
+{
+  "recipe": {
+    "id": "recipe.weapon.dagger",
+    "version": 1
+  },
+  "batch": 2,
+  "work_seconds": 21600,
+  "materials_in_sale_subunits": {
+    "material.steel": 800000,
+    "material.oak": 200000,
+    "material.leather": 100000,
+    "material.charcoal": 400000
+  },
+  "foreign_grant_refused": true,
+  "products": 2,
+  "private_grant_excluded": true
+}
