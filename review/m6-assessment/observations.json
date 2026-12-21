@@ -1,0 +1,228 @@
+{
+  "build": "6.0-master-M6.0",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "M6-01": {
+    "canonical_lookup": {
+      "id": "a",
+      "version": 1
+    },
+    "legacy_offer_and_property": true,
+    "failures": {
+      "property": "IntegrityError: FOREIGN KEY constraint failed",
+      "offer": "IntegrityError: FOREIGN KEY constraint failed",
+      "origin": "ValueError: unknown entry",
+      "enter": "ValueError: missing authored place",
+      "canonical_npc_at_creation": "ValueError: unknown entry"
+    },
+    "rejected_invalid_place_refs": [
+      "ValueError: unknown entry",
+      "ValueError: unknown entry",
+      "ValueError: unknown entry"
+    ],
+    "failed_operations_rolled_back": true,
+    "journal_success": true,
+    "restored_actor_at": "b",
+    "restored_scene": "fixture.place",
+    "dm_location_at_a": null
+  },
+  "M6-02": {
+    "automatic_registrations": 0,
+    "untouched_at_86400": "dormant",
+    "late_milestone": "ValueError: past milestone",
+    "manually_armed_after_due": {
+      "due": 60,
+      "logged_at": 86400,
+      "ending": "late"
+    },
+    "appended_edition_scheduled": 0,
+    "edition_changed_gameplay_revision": false,
+    "accepted_deadline": 60,
+    "identical_retry_safe": true,
+    "new_action_duplicate": "IntegrityError: UNIQUE constraint failed: index 'one_milestone'",
+    "explicit_auto_before_decision_at": 60,
+    "milestone_log_entries": 1,
+    "scheduled_parent_resolved": true,
+    "feature_changes_after_answer_and_restore": 0
+  },
+  "M6-03": {
+    "mid_leg_columns": [
+      "actor",
+      "destination",
+      "due",
+      "event",
+      "mode",
+      "route"
+    ],
+    "direct_work": "ValueError: travelling actor",
+    "transfers_both_directions": true,
+    "origin_storage_retrieved": true,
+    "queued_seconds_credited": 60,
+    "in_transit_combat": [
+      "pc",
+      "npc"
+    ],
+    "different_settlements_combat": [
+      "pc",
+      "npc"
+    ],
+    "interrupted_at": 60,
+    "after_free_text_stop_and_advance": "b",
+    "after_due_and_restore": {
+      "stable": {
+        "sheet": "a",
+        "journeys": 0,
+        "arrival_logs": 0
+      },
+      "dead": {
+        "sheet": "a",
+        "journeys": 0,
+        "arrival_logs": 0
+      }
+    }
+  },
+  "M6-04": {
+    "agenda_work": [
+      {
+        "resolved": 10,
+        "pending": 10,
+        "sqlite_vm_steps": 430
+      },
+      {
+        "resolved": 1000,
+        "pending": 10,
+        "sqlite_vm_steps": 8350
+      }
+    ],
+    "missing_from_profile": [
+      "factions",
+      "home",
+      "knowledge",
+      "relationships"
+    ],
+    "memory_excerpts": 0,
+    "directed_score": null,
+    "faction_lookup": "ValueError: unknown faction",
+    "repeated_introduction": "ValueError: already introduced",
+    "preserved_in_canon": true,
+    "extra_actors_at_introduction": 0,
+    "observer_disclosures": 0,
+    "agenda_visible_to_world_query": true,
+    "social_cache_unchanged": true,
+    "agenda_query_plan": [
+      "SEARCH m USING INDEX agenda (item=?)",
+      "SEARCH s USING INDEX sqlite_autoindex_scheduled_1 (id=?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "present_during_transit_unlinked": {
+      "accepted": true
+    },
+    "linked": "ValueError: communication during transit requires a documented channel",
+    "promoted_sheet_and_change_restored": true,
+    "preexisting_persona_collision": "ValueError: already introduced"
+  },
+  "M6-05": {
+    "unknown_endpoint_suppressed": true,
+    "stages": {
+      "rumored": {
+        "distance_m": 30000,
+        "svg_sha256": "d482cb73048b8beef3624f0738c7d8731f5cfb3eb875ddfd5031f4a9c693f382"
+      },
+      "documented": {
+        "distance_m": 30000,
+        "svg_sha256": "d482cb73048b8beef3624f0738c7d8731f5cfb3eb875ddfd5031f4a9c693f382"
+      },
+      "discovered": {
+        "distance_m": 30000,
+        "svg_sha256": "d482cb73048b8beef3624f0738c7d8731f5cfb3eb875ddfd5031f4a9c693f382"
+      },
+      "explored": {
+        "distance_m": 30000,
+        "svg_sha256": "d482cb73048b8beef3624f0738c7d8731f5cfb3eb875ddfd5031f4a9c693f382"
+      },
+      "surveyed": {
+        "distance_m": 30000,
+        "svg_sha256": "d482cb73048b8beef3624f0738c7d8731f5cfb3eb875ddfd5031f4a9c693f382"
+      }
+    },
+    "distinct_layer_errors": {
+      "unseen": "ValueError: no visible geometry",
+      "missing": "ValueError: unknown or incorrect world reference"
+    },
+    "dm_first_page": 100,
+    "hidden_prefix": {
+      "rows": 0,
+      "sql_statements": 102,
+      "cursor": null
+    },
+    "after_private_key": [
+      {
+        "id": "r100",
+        "name": "Test ab",
+        "modes": [
+          "walk",
+          "forced",
+          "horse",
+          "remount",
+          "wagon"
+        ],
+        "distance_m": 30000,
+        "terrain": "road",
+        "destination": "b"
+      }
+    ],
+    "visible_prefix": {
+      "rows": 100,
+      "sql_statements": 302
+    }
+  },
+  "M6-06": {
+    "rejected_fields": {
+      "start_month": "ValueError: $.calendar[0] unexpected ['start_month']",
+      "start_day": "ValueError: $.calendar[0] unexpected ['start_day']",
+      "start_second": "ValueError: $.calendar[0] unexpected ['start_second']",
+      "weekdays": "ValueError: $.calendar[0] unexpected ['weekdays']",
+      "category": "ValueError: $.place[0] unexpected ['category']",
+      "parent": "ValueError: $.place[0] unexpected ['parent']",
+      "trigger": "ValueError: $.milestone[0] unexpected ['trigger']",
+      "clock_basis": "ValueError: $.quest[0] unexpected ['clock_basis']",
+      "origin": "ValueError: $ unexpected ['origin']"
+    },
+    "reviewed_edition_without_origin_passed": true,
+    "primary_start": {
+      "year": 412,
+      "month": "M1",
+      "day": 1,
+      "season": "S1",
+      "seconds": 0,
+      "festivals": []
+    },
+    "second_calendar_view": {
+      "year": 42,
+      "month": "M1",
+      "day": 1,
+      "season": "S1",
+      "seconds": 0,
+      "festivals": []
+    },
+    "next_day": {
+      "year": 412,
+      "month": "M1",
+      "day": 2,
+      "season": "S1",
+      "seconds": 0,
+      "festivals": [
+        "F1"
+      ]
+    },
+    "rollover": {
+      "year": 413,
+      "month": "M1",
+      "day": 1,
+      "season": "S1",
+      "seconds": 0,
+      "festivals": []
+    },
+    "clean_baseline_copied_post_edition_item": true
+  }
+}

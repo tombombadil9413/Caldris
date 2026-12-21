@@ -1,4 +1,4 @@
-# Caldris 6.0 decision register · M5 engineering review
+# Caldris 6.0 decision register · M6 engineering review
 
 The player approved section 3 of the M3 corrective directive during M4. Its D01, D02 and D04–D08 rulings are binding. The full wording and eligibility exceptions are in `spec/M3-CORRECTIVE-DIRECTIVE.md`. D03, D13 and D14 retain the earlier binding M2 rulings. Catalogue drafts and synthetic acceptance fixtures carry no independent design authority.
 
@@ -62,13 +62,13 @@ Compute prerequisite closure until no invalid perk remains. Quote the complete r
 
 Allocated ranks start at cumulative SXP 0, 25, 75, 175, 375, 775 and 1,575. Creation caps allocated ranks at Journeyman. Total SXP is the threshold for the stored starting rank plus subsequent earnings. The existing 3,600-unit-per-SXP representation keeps partial hours exact. M2 migration preserves earned progress and does not need a guessed opening balance. Ancestry traits, exceptional starting assets and accessible starting spell offers still come from authored content.
 
-### D15 · World and cosmology
+### D15 · World and cosmology · binding M5 ruling
 
-The eight currents are fixed; ancestry roster, calendar names and other cosmology belong to the world/catalogue author. Recommend pinned IDs for calendars, places and routes, coordinates with stated units, authored distances, and a separate field for one-way travel when needed. The prototype assumes two-way edges. World selection should explicitly distinguish a new baseline from a branch of a saved timeline, each with its own save identity. Confirm the roster and defaults with the author ahead of world creation.
+ChatGPT authors each setting. Keep the eight currents fixed. Pin each record by stable ID and version inside its immutable edition. Explicit layer units, authored distance, direction and allowed modes govern travel. New editions extend the established canon. A clean baseline, a fork of an existing timeline and an ordinary restore are distinct operations. Baselines and forks create new save identities. The ten ancestry definitions and 100 creature archetypes are staged with their original metadata. Playable mappings remain subject to M8 review.
 
-### D16 · Narrative, spoilers and review
+### D16 · Narrative, spoilers and review · binding M5 ruling
 
-Keep the 33/16/17 narrative tranches, a fixed underlying truth, two editorial passes, and observed-only player journals. Recommend interpreting approval before activation per tranche. Save authorship stage, pinned dependencies, review notes and unresolved contradictions before pausing. Let a major change of occupation, allegiance or commitment prompt a new authoring checkpoint. Confirm who accepts each tranche. A successful structural import verifies references; ChatGPT must still judge whether clues, agency, voices and consequences work together.
+Use 33/16/17 as planning targets at initialization, after creation and at deliberate adaptive checkpoints. Neither a quota nor a mandatory quest controls play. ChatGPT performs authorship and critical revision, judging literary quality. Codex validates the data and references. The player can review spoiler-free tranche readiness and alone authorizes campaign activation. Preserve pinned truth and earlier consequences. Keep participation voluntary, schedule independent developments explicitly and show only observed facts in the journal.
 
 ### D17 · Catalogue integration — partial
 
@@ -76,7 +76,7 @@ All 320 DM-authored v0.2 entries have been imported with original metadata, stab
 
 ### D18 · Persistence and performance
 
-The M5 engineering convention uses schema 6, canonical JSON, per-member SHA-256, a whole-archive receipt, stable save identity/revision and explicit restore into a fresh directory. Local snapshot round trips and host timings are in evidence/. The player can provide a downloaded bundle when a later session lacks the original storage. Re-run fresh transfer and UI checks in the intended ChatGPT session before release, and test migrations when a successor schema exists. Engine timings exclude the assistant's reasoning, narration and transport latency.
+The M6 engineering convention uses schema 7, canonical JSON, per-member SHA-256, a whole-archive receipt, stable save identity/revision and explicit restore into a fresh directory. Local snapshot round trips and host timings are in evidence/. The player can provide a downloaded bundle when a later session lacks the original storage. Re-run fresh transfer and UI checks in the intended ChatGPT session before release, and test migrations when a successor schema exists. Engine timings exclude the assistant's reasoning, narration and transport latency.
 
 ## M5 review disposition
 
@@ -85,3 +85,16 @@ The player approved the complete M4.1 corrective directive including all six ret
 M4.1-01 requires interruption on every transition to incapacity, including decisive wounds and zero recoverable maximum HP. M4.1-02 counts primary Armor Handling proficiency once and keeps separate rank benefits. M4.1-03 applies D12 across all counterparties. D08 fixes equal DR remainders by predeclared component order.
 
 Keep all three original scrolls, their revision-pinned spells and distinct creator and activation terms staged for reviewed mappings. Preserve all original creative sources including 100 creature and 10 ancestry drafts in the intake archive. Spell geometry, reactions, anti-magic, rituals, nonliving targets, recurring effects and remaining perk and equipment mappings carry forward. Regional sources must specify workshop access, credit contracts, legal consequences and market conditions. No campaign activation is authorized.
+
+## M6 review disposition
+
+M5 was conditionally accepted. The player approved [the M5 corrective directive](spec/Caldris_6.0_M5_Critique_and_Fix_Directive.md) in full. Campaign activation remains unauthorized.
+
+| Ruling | Implementation convention |
+|---|---|
+| M5-01 | Calculate the exact uncovered payable after credit for every affected purse and account. Preserve solvency. A deficient seller can pay fees from gross proceeds only while net cash increases, no additional payable arises and the gap shrinks. Receivables never fund spending. Bilateral terminal payments can release the same reserved debt without increasing the shortfall. |
+| M5-02 | Voluntary checks require ability. Passive defense, resistance and limited awareness require DM context and circumstances. A dead linked recipient cannot concede. A stable conscious recipient needs a documented exception. Remote communication needs a channel and opportunity. |
+| M5-03 | Validate intended magnitude before clamping each independent dimension. Retain event, prior value, intended and applied changes, result and stimulus, including at saturation. Transmission identifies an existing source, opportunity, certainty and fidelity or distortion. |
+| M5-04 | Posting legs remain authoritative. Maintain exact derived category totals per account and direction, reconcile at checkpoints and use cursor pages. Books show cashflow. Business stock remains in the owner's single physical inventory. A manager operates under delegated account authority. |
+| M5-05 | Preview signed residuals from the customer perspective. In nearest mode a half tie goes away from zero. Parties can explicitly agree to forgive the residual. Require the current quote, both consents and a documented agreement. Record an exact signed adjustment and any coin leg. No silent write-off or automatic closure. |
+| M5-06 | Record payment by overdue period, creditor forgiveness, replacement contract or authorized enforced discharge. Preserve unpaid counts. A generic answer has no financial effect. Membership distinguishes voluntary entry, change and departure from justified faction demotion, dismissal or expulsion. |

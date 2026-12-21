@@ -1,0 +1,320 @@
+{
+  "hubs": [
+    {
+      "exits": 25,
+      "visible_at_end": 1,
+      "returned": 1,
+      "current": {
+        "n": 30,
+        "p50_ms": 0.116,
+        "p95_ms": 1.334,
+        "max_ms": 1.449,
+        "approx_vm_steps": 540,
+        "result_bytes": 140
+      },
+      "known_first_sparse": {
+        "n": 30,
+        "p50_ms": 0.019,
+        "p95_ms": 0.081,
+        "max_ms": 0.095,
+        "approx_vm_steps": 50,
+        "result_bytes": 140
+      },
+      "known_first_count": 1
+    },
+    {
+      "exits": 10000,
+      "visible_at_end": 1,
+      "returned": 0,
+      "current": {
+        "n": 30,
+        "p50_ms": 0.054,
+        "p95_ms": 0.613,
+        "max_ms": 1.097,
+        "approx_vm_steps": 510,
+        "result_bytes": 2
+      },
+      "known_first_sparse": {
+        "n": 30,
+        "p50_ms": 0.013,
+        "p95_ms": 0.018,
+        "max_ms": 0.019,
+        "approx_vm_steps": 50,
+        "result_bytes": 140
+      },
+      "known_first_count": 1
+    }
+  ],
+  "context": [
+    {
+      "resolved": 0,
+      "pending": 10,
+      "unrelated_people": 0,
+      "history_each": 0,
+      "dm_world": {
+        "n": 30,
+        "p50_ms": 0.065,
+        "p95_ms": 1.23,
+        "max_ms": 3.148,
+        "approx_vm_steps": 250,
+        "result_bytes": 1396
+      },
+      "dm_social": {
+        "n": 30,
+        "p50_ms": 0.027,
+        "p95_ms": 0.054,
+        "max_ms": 0.086,
+        "approx_vm_steps": 60,
+        "result_bytes": 119
+      },
+      "agenda_only": {
+        "n": 30,
+        "p50_ms": 0.02,
+        "p95_ms": 0.375,
+        "max_ms": 0.476,
+        "approx_vm_steps": 190,
+        "result_bytes": 891
+      },
+      "projected_agenda_only": {
+        "n": 30,
+        "p50_ms": 0.017,
+        "p95_ms": 0.018,
+        "max_ms": 0.213,
+        "approx_vm_steps": 100,
+        "result_bytes": 891
+      }
+    },
+    {
+      "resolved": 0,
+      "pending": 10,
+      "unrelated_people": 10000,
+      "history_each": 0,
+      "dm_world": {
+        "n": 30,
+        "p50_ms": 0.036,
+        "p95_ms": 0.061,
+        "max_ms": 0.124,
+        "approx_vm_steps": 250,
+        "result_bytes": 1396
+      },
+      "dm_social": {
+        "n": 30,
+        "p50_ms": 0.016,
+        "p95_ms": 0.1,
+        "max_ms": 0.115,
+        "approx_vm_steps": 60,
+        "result_bytes": 119
+      },
+      "agenda_only": {
+        "n": 30,
+        "p50_ms": 0.012,
+        "p95_ms": 0.014,
+        "max_ms": 0.033,
+        "approx_vm_steps": 190,
+        "result_bytes": 891
+      },
+      "projected_agenda_only": {
+        "n": 30,
+        "p50_ms": 0.01,
+        "p95_ms": 0.011,
+        "max_ms": 0.014,
+        "approx_vm_steps": 100,
+        "result_bytes": 891
+      }
+    },
+    {
+      "resolved": 0,
+      "pending": 10,
+      "unrelated_people": 0,
+      "history_each": 100000,
+      "dm_world": {
+        "n": 30,
+        "p50_ms": 0.045,
+        "p95_ms": 0.07,
+        "max_ms": 0.081,
+        "approx_vm_steps": 330,
+        "result_bytes": 1785
+      },
+      "dm_social": {
+        "n": 30,
+        "p50_ms": 0.023,
+        "p95_ms": 0.066,
+        "max_ms": 0.068,
+        "approx_vm_steps": 110,
+        "result_bytes": 1243
+      },
+      "agenda_only": {
+        "n": 30,
+        "p50_ms": 0.012,
+        "p95_ms": 0.013,
+        "max_ms": 0.013,
+        "approx_vm_steps": 190,
+        "result_bytes": 891
+      },
+      "projected_agenda_only": {
+        "n": 30,
+        "p50_ms": 0.01,
+        "p95_ms": 0.011,
+        "max_ms": 0.044,
+        "approx_vm_steps": 100,
+        "result_bytes": 891
+      }
+    },
+    {
+      "resolved": 0,
+      "pending": 10000,
+      "unrelated_people": 0,
+      "history_each": 0,
+      "dm_world": {
+        "n": 30,
+        "p50_ms": 4.584,
+        "p95_ms": 8.41,
+        "max_ms": 10.12,
+        "approx_vm_steps": 170080,
+        "result_bytes": 1396
+      },
+      "dm_social": {
+        "n": 30,
+        "p50_ms": 0.016,
+        "p95_ms": 0.022,
+        "max_ms": 0.037,
+        "approx_vm_steps": 60,
+        "result_bytes": 119
+      },
+      "agenda_only": {
+        "n": 30,
+        "p50_ms": 3.789,
+        "p95_ms": 6.071,
+        "max_ms": 6.152,
+        "approx_vm_steps": 170020,
+        "result_bytes": 891
+      },
+      "projected_agenda_only": {
+        "n": 30,
+        "p50_ms": 0.011,
+        "p95_ms": 0.017,
+        "max_ms": 0.124,
+        "approx_vm_steps": 100,
+        "result_bytes": 891
+      }
+    },
+    {
+      "resolved": 1000,
+      "pending": 10,
+      "unrelated_people": 0,
+      "history_each": 0,
+      "dm_world": {
+        "n": 30,
+        "p50_ms": 0.229,
+        "p95_ms": 0.485,
+        "max_ms": 3.131,
+        "approx_vm_steps": 8250,
+        "result_bytes": 1396
+      },
+      "dm_social": {
+        "n": 30,
+        "p50_ms": 0.016,
+        "p95_ms": 0.022,
+        "max_ms": 0.14,
+        "approx_vm_steps": 60,
+        "result_bytes": 119
+      },
+      "agenda_only": {
+        "n": 30,
+        "p50_ms": 0.209,
+        "p95_ms": 0.35,
+        "max_ms": 0.429,
+        "approx_vm_steps": 8190,
+        "result_bytes": 891
+      },
+      "projected_agenda_only": {
+        "n": 30,
+        "p50_ms": 0.011,
+        "p95_ms": 0.012,
+        "max_ms": 0.012,
+        "approx_vm_steps": 100,
+        "result_bytes": 891
+      }
+    },
+    {
+      "resolved": 100000,
+      "pending": 10,
+      "unrelated_people": 0,
+      "history_each": 0,
+      "dm_world": {
+        "n": 30,
+        "p50_ms": 50.637,
+        "p95_ms": 89.699,
+        "max_ms": 93.198,
+        "approx_vm_steps": 800250,
+        "result_bytes": 1396
+      },
+      "dm_social": {
+        "n": 30,
+        "p50_ms": 0.016,
+        "p95_ms": 0.031,
+        "max_ms": 0.033,
+        "approx_vm_steps": 60,
+        "result_bytes": 119
+      },
+      "agenda_only": {
+        "n": 30,
+        "p50_ms": 49.585,
+        "p95_ms": 83.188,
+        "max_ms": 83.356,
+        "approx_vm_steps": 800190,
+        "result_bytes": 891
+      },
+      "projected_agenda_only": {
+        "n": 30,
+        "p50_ms": 0.012,
+        "p95_ms": 0.017,
+        "max_ms": 0.629,
+        "approx_vm_steps": 100,
+        "result_bytes": 891
+      }
+    }
+  ],
+  "week": [
+    {
+      "due": 0,
+      "future": 0,
+      "advance": {
+        "n": 20,
+        "p50_ms": 0.463,
+        "p95_ms": 0.781,
+        "max_ms": 1.285
+      }
+    },
+    {
+      "due": 0,
+      "future": 100000,
+      "advance": {
+        "n": 20,
+        "p50_ms": 0.517,
+        "p95_ms": 0.625,
+        "max_ms": 0.689
+      }
+    },
+    {
+      "due": 10,
+      "future": 0,
+      "advance": {
+        "n": 20,
+        "p50_ms": 0.6,
+        "p95_ms": 0.923,
+        "max_ms": 1.066
+      }
+    },
+    {
+      "due": 1000,
+      "future": 0,
+      "advance": {
+        "n": 20,
+        "p50_ms": 9.476,
+        "p95_ms": 10.14,
+        "max_ms": 10.228
+      }
+    }
+  ]
+}

@@ -57,9 +57,9 @@ def profile(db, a, rev):
                (key, sheet, kernel.encode(document), rev))
 
 
-def validate_memory(db, observer, data):
+def validate_memory(db, observer, data, *, legacy=False):
     fields(data, ("participants", "fact", "certainty", "source", "significance", "consequences", "confidential"),
-           ("from_observer", "from_event"))
+           ("from_observer", "from_event", "transmission"))
     people = data["participants"]
     require(isinstance(people, list) and 0 < len(people) <= 64 and len(people) == len(set(people)), "invalid participants")
     for key in people:
@@ -70,11 +70,36 @@ def validate_memory(db, observer, data):
     require(data["certainty"] in ("firsthand", "reported", "rumored", "inferred", "unknown"), "invalid certainty")
     if data["certainty"] == "firsthand":
         require(observer in people, "firsthand memory requires presence")
-    if "from_observer" in data or "from_event" in data:
+    if not legacy and data["certainty"] in ("reported","rumored"):
+        require("transmission" in data, "record source and transmission")
+    if {"from_observer", "from_event", "transmission"} & data.keys():
+        require({"from_observer", "from_event"} <= data.keys(), "missing transmission source")
         require(data["certainty"] in ("reported", "rumored") and data["from_observer"] != observer, "invalid transmission")
-        origin = db.execute("SELECT body FROM memory WHERE observer=? AND event=?",
+        origin = db.execute("SELECT body,rowid FROM memory WHERE observer=? AND event=?",
                             (data["from_observer"], data["from_event"])).fetchone()
         require(origin and json.loads(origin[0])["certainty"] != "unknown", "missing source knowledge")
+
+        if legacy and "transmission" not in data:
+            return
+        info = data.get("transmission")
+        fields(info, ("mode","opportunity","source_fact"), ("distortion",))
+        label(info["opportunity"], 1000)
+        require(info["source_fact"] == json.loads(origin[0])["fact"], "unrelated source fact")
+        if info["mode"] == "distorted":
+            require(data["certainty"] == "rumored", "distortion must be declared rumor")
+            label(info.get("distortion"))
+        else:
+            require(info["mode"] in ("quotation", "faithful_paraphrase") and "distortion" not in info,
+                    "declare faithful paraphrase or distortion")
+            if info["mode"] == "quotation":
+                require(info["source_fact"] == data["fact"], "quotation differs from source")
+
+
+def applied(data, prior):
+    result = dict(prior)
+    for key, intended in data["delta"].items():
+        result[key] = max(0 if key == "fear" else -100, min(100, prior[key] + intended))
+    return dict(data, prior=prior, result=result, applied={k:result[k]-prior[k] for k in data["delta"]})
 
 
 def validate_change(data):
@@ -102,19 +127,34 @@ def apply_change(db, a):
     data = a["change"]
     validate_change(data)
     row = db.execute("SELECT * FROM relationship WHERE observer=? AND subject=?", pair).fetchone()
-    values = [(row[k] if row else 0) + data["delta"].get(k, 0) for k in DIMENSIONS]
-    for key, value in zip(DIMENSIONS, values):
-        integer(value, 0 if key == "fear" else -100, 100)
+    data = applied(data, {k: row[k] if row else 0 for k in DIMENSIONS})
+    values = [data["result"][k] for k in DIMENSIONS]
     db.execute("INSERT INTO relationship VALUES(?,?,?,?,?,?) ON CONFLICT(observer,subject) DO UPDATE SET "
                "affection=excluded.affection,trust=excluded.trust,respect=excluded.respect,fear=excluded.fear", (*pair, *values))
     db.execute("INSERT INTO influence VALUES(?,?,?,?,?)", (*pair, a["event"], data.get("stimulus"), kernel.encode(data)))
+    db.execute("INSERT INTO influence_order VALUES(NULL,?,?,?)", (*pair, a["event"]))
 
 
 def request(db, a, aid, slot, rev, rng):
-    fields(a, ("op", "actor", "target", "feasibility", "reason", "public"), ("check",))
+    fields(a, ("op", "actor", "target", "feasibility", "reason", "public"), ("check", "channel", "opportunity", "conscious_exception"))
     target = person(db, a["target"])
     require(target["sheet"] != a["actor"], "distinct participants required")
-    encounter.living(characters.load(db, a["actor"]), True)
+    actor = characters.load(db, a["actor"])
+    encounter.living(actor, True)
+    channel = a.get("channel", "present")
+    require(channel in ("present","messenger","correspondence","magic","other"), "impossible channel")
+    if channel != "present":
+        label(a.get("opportunity"))
+    if target["sheet"]:
+        if channel=="present":
+            require(not db.execute("SELECT 1 FROM journey WHERE actor IN (?,?)", (a["actor"],target["sheet"])).fetchone(),
+                    "communication during transit requires a documented channel")
+        recipient = characters.load(db, target["sheet"])
+        encounter.living(recipient)
+        require(channel != "present" or actor["place"] == recipient["place"], "remote channel required")
+        if recipient["resources"]["hp"] == 0:
+            label(a.get("conscious_exception"))
+            require(recipient["life"] == "stable", "communication impossible")
     label(a["reason"])
     public = boolean(a["public"])
     feasibility = a["feasibility"]
@@ -188,11 +228,26 @@ def dispatch(db, a, aid, slot, rev, rng):
         db.execute("INSERT INTO faction_state VALUES(?,?) ON CONFLICT(id) DO UPDATE SET profile=excluded.profile",
                    (identifier(a["id"]), kernel.encode(a["profile"])))
     elif op == "membership":
-        fields(a, ("op", "faction", "member", "rank", "title", "basis", "voluntary"))
-        require(a["rank"] in RANKS and boolean(a["voluntary"]), "voluntary membership required")
+        fields(a, ("op", "faction", "member", "rank", "title", "basis", "voluntary"), ("transition", "authority"))
+        faction, member = identifier(a["faction"]), identifier(a["member"])
+        rank = a["rank"]
+        old = db.execute("SELECT rank FROM membership WHERE faction=? AND member=?", (faction, member)).fetchone()
+        current = old and old[0] not in ("outsider", "former")
+        action = a.get("transition", "join")
+        voluntary = boolean(a["voluntary"])
+        require(rank in RANKS and rank != "outsider" and ((action == "join") == (not current)), "invalid membership transition")
+        require((action in ("leave","expel","dismiss")) == (rank == "former"), "invalid departure rank")
+        require(action in ("join","leave","change") if voluntary else action in ("expel","dismiss","demote"),
+                "invalid consent")
+        authority = identifier(a.get("authority", member if voluntary else None))
+        require(authority == (member if voluntary else faction), "unauthorized membership change")
+        if action == "demote":
+            require(RANKS.index(rank) < RANKS.index(old[0]), "invalid demotion")
+        values = (rank, label(a["title"]), label(a["basis"]))
         db.execute("INSERT INTO membership VALUES(?,?,?,?,?) ON CONFLICT(member,faction) DO UPDATE SET "
-                   "rank=excluded.rank,title=excluded.title,basis=excluded.basis",
-                   (identifier(a["faction"]), identifier(a["member"]), a["rank"], label(a["title"]), label(a["basis"])))
+                   "rank=excluded.rank,title=excluded.title,basis=excluded.basis", (faction, member, *values))
+        db.execute("INSERT INTO membership_log VALUES(NULL,?,?,?,?,?,?,?,?)",
+                   (faction, member, kernel.state(db)["seconds"], action, *values, authority))
     elif op == "reputation":
         fields(a, ("op", "subject", "kind", "scope", "standing", "fame", "basis"))
         validate_reputation(db, a["kind"], a["scope"], a["standing"], a["fame"], a["basis"])
@@ -267,24 +322,41 @@ def dm_context(db, q):
         memory = db.execute("SELECT body FROM memory WHERE observer=? AND event=?", (observer, identifier(q["event"]))).fetchone()
         result["memory"] = json.loads(memory[0]) if memory else None
     else:
-        result["recent"] = [r[0] for r in db.execute("SELECT event FROM memory WHERE observer=? ORDER BY at DESC,event LIMIT 5",
-                                                     (observer,))]
+        result["recent"] = [dict(event=r[0], at=r[1], fact=r[2], certainty=r[3]) for r in db.execute(
+            "SELECT event,at,substr(json_extract(body,'$.fact'),1,160),json_extract(body,'$.certainty') "
+            "FROM memory WHERE observer=? ORDER BY rowid DESC LIMIT 5", (observer,))]
     return result
 
 
-def audit(db):
+def audit(db, migrate=False):
+    modern = db.execute("PRAGMA user_version").fetchone()[0] >= 7
     state = kernel.state(db)
     for row in db.execute("SELECT * FROM persona"):
         identifier(row["id"])
         integer(row["rev"], 1, state["revision"])
         validate_profile(json.loads(row["profile"]))
-    for row in db.execute("SELECT * FROM memory"):
+    for row in db.execute("SELECT rowid,* FROM memory"):
         integer(row["at"], 0, state["seconds"])
         identifier(row["event"])
-        validate_memory(db, row["observer"], json.loads(row["body"]))
+        data = json.loads(row["body"])
+        if "from_observer" in data:
+            require(db.execute("SELECT 1 FROM memory WHERE observer=? AND event=? AND rowid<? AND at<=?",
+                               (data["from_observer"],data["from_event"],row["rowid"],row["at"])).fetchone(),
+                    "memory predates source")
+        validate_memory(db, row["observer"], json.loads(row["body"]), legacy=not modern or migrate or
+                        db.execute("SELECT 1 FROM legacy_memory WHERE observer=? AND event=? AND body=?",
+                                   (row["observer"], row["event"], row["body"])).fetchone())
     totals = {}
-    for row in db.execute("SELECT * FROM influence"):
+    query = "SELECT * FROM influence ORDER BY rowid"
+    if modern and not migrate:
+        query = "SELECT * FROM influence_order JOIN influence USING(observer,subject,event) ORDER BY seq"
+        require(db.execute("SELECT (SELECT count(*) FROM influence_order)=(SELECT count(*) FROM influence)").fetchone()[0],
+                "missing influence order")
+    for row in db.execute(query):
         data = json.loads(row["change"])
+        original = data
+        if modern and not migrate:
+            data = {k:v for k,v in data.items() if k not in ("applied","prior","result")}
         validate_change(data)
         require(data.get("stimulus") == row["stimulus"], "inconsistent stimulus")
         memory = json.loads(db.execute("SELECT body FROM memory WHERE observer=? AND event=?",
@@ -292,8 +364,16 @@ def audit(db):
         require(row["subject"] in memory["participants"] and memory["certainty"] != "unknown", "invalid influence source")
         pair = (row["observer"], row["subject"])
         values = totals.setdefault(pair, dict.fromkeys(DIMENSIONS, 0))
-        for key, delta in data["delta"].items():
-            values[key] += delta
+        change = applied(data, values)
+        if migrate:
+            args = (*pair, row["event"])
+            db.execute("UPDATE influence SET change=? WHERE observer=? AND subject=? AND event=?", (kernel.encode(change), *args))
+            db.execute("INSERT INTO influence_order VALUES(NULL,?,?,?)", args)
+        elif modern:
+            require(kernel.encode(original) == kernel.encode(change), "relationship ledger mismatch")
+        else:
+            require(change["applied"] == data["delta"], "invalid legacy relationship")
+        totals[pair] = change["result"]
     for row in db.execute("SELECT * FROM relationship"):
         values = totals.pop((row["observer"], row["subject"]), None)
         require(values and all(row[k] == values[k] for k in DIMENSIONS), "unexplained relationship")
@@ -301,10 +381,18 @@ def audit(db):
             integer(row[key], 0 if key == "fear" else -100, 100)
     for row in db.execute("SELECT * FROM faction_state"):
         validate_faction(json.loads(row["profile"]))
+    histories = {}
+    if modern:
+        for entry in db.execute("SELECT * FROM membership_log ORDER BY seq"):
+            identifier(entry["authority"])
+            histories[entry["member"], entry["faction"]] = tuple(entry[k] for k in ("rank","title","basis"))
     for row in db.execute("SELECT * FROM membership"):
+        if modern:
+            require(histories.pop((row["member"], row["faction"]), None) == tuple(row[2:]), "membership history mismatch")
         require(row["rank"] in RANKS, "invalid membership")
         label(row["basis"])
         label(row["title"])
+    require(not histories, "missing membership")
     for row in db.execute("SELECT * FROM reputation"):
         validate_reputation(db, row["kind"], row["scope"], json.loads(row["standing"]), row["fame"], row["basis"])
     for row in db.execute("SELECT * FROM local_case"):

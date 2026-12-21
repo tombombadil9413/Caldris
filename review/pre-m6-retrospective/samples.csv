@@ -1,0 +1,1 @@
+pair,scenario,path,host,model,tools,connection,session,seed,revision,submission_utc,first_substantive_ms,complete_ms,engine_calls,model_tool_roundtrips,read_calls,commit_calls,retries,bytes_in,bytes_out,failures,interruptions,correctness,continuity,voice_and_knowledge,mechanics,agency,prose,consequences,economy_of_presentation,reviewer,notes

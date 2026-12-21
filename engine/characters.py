@@ -31,6 +31,11 @@ BONUSES = {"insight":1,"instructor":1,"breakthrough":1,"professional":1,"milesto
 
 def record(db, ref, kinds):
     fields(ref, ("id","version"))
+    if kinds == {"place"} and db.execute("PRAGMA user_version").fetchone()[0] >= 7:
+        row = db.execute("SELECT body FROM canon WHERE kind='place' AND id=? AND version=?",
+                         (label(ref["id"]),integer(ref["version"],1))).fetchone()
+        if row:
+            return json.loads(row[0])
     entry = kernel.lookup(db, label(ref["id"]), integer(ref["version"],1))
     require(entry["kind"] in kinds, "wrong authored record type")
     return entry["data"]
@@ -108,7 +113,8 @@ def starting_actor(db, doc):
         else: label(value,4000)
     origin = record(db,doc["origin"],{"origin"})
     for key,kind,allowed in (("place","place","places"),("ancestry","ancestry","ancestries")):
-        record(db,doc[key],{kind})
+        source = record(db,doc[key],{kind})
+        require("m6_source" not in source,"ancestry traits await mapping")
         require(doc[key] in origin[allowed], f"ineligible starting {key}")
     require(isinstance(doc["relationships"],list), "relationships list required")
     for rel in doc["relationships"]:
@@ -239,19 +245,24 @@ def spellbook(db,actor):
     return result
 
 
-def check_terms(db, action):
+def check_terms(db, action, dm=False):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
-    require(actor.get("life","alive")!="dead","true death is irreversible")
+    from .encounter import living
+    context = action.get("context", "active")
+    if context != "active":
+        require(dm and context in ("passive_defense","resistance","limited_awareness"), "adjudication required")
+        label(action.get("circumstances"))
+    living(actor, context == "active")
     known_skill(db,action["skill"],actor["aptitude"])
     progress=actor["skills"].get(action["skill"],{"allocated":0,"earned_units":0})
     from .equipment import impaired_check
     armor_bonus,dis=impaired_check(db,actor,action)
     if action["skill"] == "Concentration" and derived(db, actor)["arcane_status"] != "stable":
         armor_bonus -= 2
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous")},"modifier":action["modifier"]+armor_bonus,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances")},"modifier":action["modifier"]+armor_bonus,"disadvantage":action.get("disadvantage",False) or dis,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":skill_rank(progress)}
 
 
@@ -489,21 +500,30 @@ def migrate(source, destination, expected=1):
                 if expected<4: upgrade(new)
                 if expected < 5:
                     new.executescript((kernel.ROOT/"engine/settlement-schema.sql").read_text())
-                new.executescript((kernel.ROOT/"engine/m5-schema.sql").read_text())
-                liabilities.migrate(new)
-                from .overload import sync
-                for who, document in new.execute("SELECT id,document FROM actor"):
-                    sync(new, who, json.loads(document))
+                if expected < 6:
+                    new.executescript((kernel.ROOT/"engine/m5-schema.sql").read_text())
+                    liabilities.migrate(new)
+                    from .overload import sync
+                    for who, document in new.execute("SELECT id,document FROM actor"):
+                        sync(new, who, json.loads(document))
+                    new.commit()
+                    from .equipment import apply_prices
+                    apply_prices(new)
+                from . import accounts, social
+                new.executescript((kernel.ROOT/"engine/m6-schema.sql").read_text())
+                for row in new.execute("SELECT * FROM posting"):
+                    for side in ("debit", "credit"):
+                        if row[side] is not None:
+                            accounts.accumulate(new, row[side], side, row["category"], int(row["amount"]))
+                social.audit(new, migrate=True)
                 new.commit()
-                from .equipment import apply_prices
-                apply_prices(new)
                 if original["waiting"] and kernel.state(new)["waiting"] is None:
                     original={**original,"waiting":None}
                 require(original==validate(new),"migration altered resume state")
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":6,"resume":original}
+    return {"schema":7,"resume":original}
 
 
 def validate_saved_characters(db):

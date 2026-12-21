@@ -76,6 +76,12 @@ def validate_record(r,refs):
     from .characters import GEAR
     from .professions import validate_contract
     data=r["data"]
+    if kind in ("creature","ancestry") and "m6_source" in data:
+        from .catalogue_integration import population_record
+        import json
+        from decimal import Decimal
+        require(population_record(json.loads(data["m6_source"],parse_float=Decimal)) == r, "staged source mismatch")
+        options+=("m6_source",)
     if kind in GEAR: options+=("profile","base_durability","volume_ml")
     if kind in ("enchantment","recipe","consumable"): options+=("catalogue_source",)
     if kind=="recipe": options+=("binding_source","formula_source")
@@ -153,6 +159,8 @@ def author_import(db,records):
         for r in records:
             ident,ver,kind=validate_record(r,refs)
             if kind=="origin": origins.append(r["data"])
+            if db.execute("PRAGMA user_version").fetchone()[0] >= 7:
+                require(not db.execute("SELECT 1 FROM canon WHERE id=?", (ident,)).fetchone(), "ID shadows world record")
             body=encode(r)
             old=db.execute("select body from content where id=? and version=?",(ident,ver)).fetchone()
             if old:
@@ -224,6 +232,9 @@ def validate_production_refs(db,entry):
     if entry["kind"]=="recipe":
         for line in data["inputs"]+data["outputs"]:
             quantities.validate(line,lookup(db,line["entry"]["id"],line["entry"]["version"]))
+    if "m6_source" in data and entry["kind"]=="creature":
+        from .catalogue_integration import validate_units, Decimal, json
+        validate_units(db,json.loads(data["m6_source"],parse_float=Decimal)["harvest_candidates"])
     if "production" not in data: return
     plan=data["production"]
     if "composite" in plan:

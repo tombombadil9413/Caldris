@@ -1,0 +1,53 @@
+{
+  "m5_sha256": "94b2100c664db4e0f195bfce4a332fb16be43e2caac5bcfd92990f9561b092f6",
+  "migration": {
+    "schema": 7,
+    "resume": {
+      "mode": "staging",
+      "revision": 0,
+      "seconds": 0,
+      "scene": null,
+      "waiting": null,
+      "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0"
+    }
+  },
+  "source_unchanged": true,
+  "unchanged_rows": 1316,
+  "staged": {
+    "accepted": 110
+  },
+  "counts": {
+    "actor": 0,
+    "creator_draft": 0,
+    "scheduled": 0,
+    "edition": 0,
+    "canon": 0,
+    "arc": 0,
+    "journal": 0,
+    "transaction_log": 0,
+    "head": 1420,
+    "content": 1426
+  },
+  "bundled_verify": {
+    "mode": "staging",
+    "revision": 0,
+    "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0",
+    "scene": null,
+    "seconds": 0,
+    "waiting": null
+  },
+  "gameplay_refused": true,
+  "receipt": {
+    "build": "6.0-master-M6.0",
+    "file": "Caldris-6.0-master-M6-staging.zip",
+    "sha256": "79f4e5621ad6c9a392535cf635c31786c07da981cc88a0a16ca8411ec5cf2bb0",
+    "resume": {
+      "mode": "staging",
+      "revision": 0,
+      "seconds": 0,
+      "scene": null,
+      "waiting": null,
+      "save_uid": "5a1fef7a9fda4aa5a6d9274fc5e698c0"
+    }
+  }
+}

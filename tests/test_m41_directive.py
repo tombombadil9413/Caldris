@@ -594,7 +594,7 @@ class BindingWork(Fixture):
         self.tx("advance",actor=None,public=None,seconds=10)
         self.assertEqual(accounts.finances(self.db,"npc","bank")["obligations"][0]["status"],"default")
         self.tx("answer",actor=None,public=None,id=k.state(self.db)["waiting"],choice="adjudicate")
-        self.dm("resolve_default",id="secret-rent",resolution="Payment suspended")
+        self.dm("resolve_default",id="secret-rent",disposition="forgive",authority="pc",resolution="Payment suspended")
         with self.assertRaises(ValueError):
             self.tx("withdraw", actor="npc",account="bank",amount=1,public=None)
         self.dm("authorize_credit",kind="account",party="bank",limit_copper=1,authority="credit for fractional debt")

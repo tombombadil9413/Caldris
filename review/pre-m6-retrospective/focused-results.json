@@ -1,0 +1,554 @@
+{
+  "hubs": {
+    "sparse": {
+      "discoveries": 3,
+      "returned": 0,
+      "expected": 1,
+      "correct": false,
+      "known_first": {
+        "n": 30,
+        "p50_ms": 0.005,
+        "p95_ms": 0.006,
+        "max_ms": 0.006,
+        "approx_vm_steps": 40,
+        "result_bytes": 10
+      },
+      "per_origin": {
+        "n": 30,
+        "p50_ms": 0.001,
+        "p95_ms": 0.001,
+        "max_ms": 0.002,
+        "approx_vm_steps": 20,
+        "result_bytes": 10
+      }
+    },
+    "traveled": {
+      "discoveries": 10001,
+      "returned": 0,
+      "expected": 1,
+      "correct": false,
+      "known_first": {
+        "n": 30,
+        "p50_ms": 1.773,
+        "p95_ms": 2.4,
+        "max_ms": 4.176,
+        "approx_vm_steps": 50020,
+        "result_bytes": 10
+      },
+      "per_origin": {
+        "n": 30,
+        "p50_ms": 0.001,
+        "p95_ms": 0.002,
+        "max_ms": 0.003,
+        "approx_vm_steps": 10,
+        "result_bytes": 10
+      },
+      "stale_until_maintained_and_rollback_verified": true
+    },
+    "dense": {
+      "discoveries": 20000,
+      "returned": 25,
+      "expected": 25,
+      "correct": true,
+      "known_first": {
+        "n": 30,
+        "p50_ms": 1.853,
+        "p95_ms": 2.388,
+        "max_ms": 2.484,
+        "approx_vm_steps": 50450,
+        "result_bytes": 226
+      },
+      "per_origin": {
+        "n": 30,
+        "p50_ms": 0.008,
+        "p95_ms": 0.008,
+        "max_ms": 0.009,
+        "approx_vm_steps": 140,
+        "result_bytes": 226
+      }
+    }
+  },
+  "payments": {
+    "original": {
+      "employee": 100,
+      "outgoing_status": "paid",
+      "stopped": false,
+      "at": 61,
+      "bank": 0
+    },
+    "registration_reversed": {
+      "employee": 100,
+      "outgoing_status": "paid",
+      "stopped": false,
+      "at": 61,
+      "bank": 0
+    },
+    "renamed": {
+      "employee": 0,
+      "outgoing_status": "default",
+      "stopped": true,
+      "at": 60,
+      "bank": 100
+    },
+    "earlier_income": {
+      "employee": 100,
+      "outgoing_status": "paid",
+      "stopped": false,
+      "at": 61,
+      "bank": 0
+    }
+  },
+  "cancellation": {
+    "early_close": {
+      "ending": "end",
+      "resolutions": 1,
+      "second_close": "closed story"
+    },
+    "due": {
+      "ending": "late",
+      "resolutions": 1,
+      "second_close": "closed story"
+    }
+  },
+  "jobs": {
+    "station": {
+      "posted_work_at_600": 120,
+      "posted_work_at_720": 120,
+      "active_at_600": false,
+      "unconditional_wage": 80
+    },
+    "vessel": {
+      "posted_work_at_600": 120,
+      "posted_work_at_720": 120,
+      "active_at_600": false,
+      "unconditional_wage": 80
+    },
+    "partial": {
+      "posted_work_at_600": 600,
+      "posted_work_at_720": 600,
+      "active_at_600": false,
+      "unconditional_wage": 80
+    },
+    "pause": {
+      "posted_work_at_600": 120,
+      "posted_work_at_720": 720,
+      "active_at_600": true,
+      "unconditional_wage": 80
+    }
+  },
+  "mixed_credit": {
+    "mixed": {
+      "payable_copper": "0.24",
+      "receivable_copper": "0.26",
+      "reserved_copper": 1,
+      "balance": 1
+    },
+    "aggregate_refusals": [
+      "bilateral agreement required",
+      "bilateral agreement required"
+    ],
+    "authorized": {
+      "payable_copper": "0.24",
+      "receivable_copper": "0.26",
+      "reserved_copper": 0,
+      "balance": 0
+    },
+    "unsupported_revocation": "outstanding liabilities",
+    "stale_second_leg": "stale settlement terms",
+    "after_new_sale": {
+      "payable_copper": "0.48",
+      "receivable_copper": "0.26",
+      "reserved_copper": 1,
+      "balance": 3
+    },
+    "final": {
+      "payable_copper": "0",
+      "receivable_copper": "0",
+      "reserved_copper": 0,
+      "balance": 3
+    }
+  },
+  "critical_control": {
+    "unassisted": "dead",
+    "stabilized": "stable"
+  },
+  "builds": [
+    {
+      "level": 1,
+      "spi": 0,
+      "vit": 0,
+      "intelligence": 2,
+      "affinity": true,
+      "attunement": 0,
+      "concentration": 0,
+      "arcane": 0,
+      "hp": 24,
+      "mp": 12,
+      "modification_cost": 2,
+      "success": 65.0,
+      "unstable_success": 42.25,
+      "stable_retained_after_three": 16.6375,
+      "strained_retained_after_three": 9.1125,
+      "overload": [
+        {
+          "dc": 16,
+          "hp": 24,
+          "entry_failure": 75.0,
+          "failure_by_60_min": 99.993896,
+          "entry_injury": 1.458333,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 16,
+          "hp": 8,
+          "entry_failure": 75.0,
+          "failure_by_60_min": 99.993896,
+          "entry_injury": 21.875,
+          "entry_dying": 31.25
+        },
+        {
+          "dc": 20,
+          "hp": 24,
+          "entry_failure": 95.0,
+          "failure_by_60_min": 100.0,
+          "entry_injury": 50.593364,
+          "entry_dying": 0.073302
+        },
+        {
+          "dc": 20,
+          "hp": 8,
+          "entry_failure": 95.0,
+          "failure_by_60_min": 100.0,
+          "entry_injury": 64.70409,
+          "entry_dying": 92.434414
+        }
+      ],
+      "respec": [
+        {
+          "purse": 4370,
+          "partial": 5000,
+          "full": 25,
+          "partial_affordable": false,
+          "full_affordable": true
+        },
+        {
+          "purse": 5000,
+          "partial": 5000,
+          "full": 25,
+          "partial_affordable": true,
+          "full_affordable": true
+        },
+        {
+          "purse": 25000,
+          "partial": 5000,
+          "full": 25,
+          "partial_affordable": true,
+          "full_affordable": true
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "spi": 2,
+      "vit": 2,
+      "intelligence": 1,
+      "affinity": false,
+      "attunement": 1,
+      "concentration": 2,
+      "arcane": 1,
+      "hp": 32,
+      "mp": 20,
+      "modification_cost": 3,
+      "success": 55.0,
+      "unstable_success": 30.25,
+      "stable_retained_after_three": 42.1875,
+      "strained_retained_after_three": 27.4625,
+      "overload": [
+        {
+          "dc": 16,
+          "hp": 32,
+          "entry_failure": 60.0,
+          "failure_by_60_min": 99.83616,
+          "entry_injury": 0.0,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 16,
+          "hp": 8,
+          "entry_failure": 60.0,
+          "failure_by_60_min": 99.83616,
+          "entry_injury": 15.0,
+          "entry_dying": 25.0
+        },
+        {
+          "dc": 20,
+          "hp": 32,
+          "entry_failure": 80.0,
+          "failure_by_60_min": 99.99872,
+          "entry_injury": 16.111111,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 20,
+          "hp": 8,
+          "entry_failure": 80.0,
+          "failure_by_60_min": 99.99872,
+          "entry_injury": 46.703704,
+          "entry_dying": 77.839506
+        }
+      ],
+      "respec": [
+        {
+          "purse": 4370,
+          "partial": 5000,
+          "full": 400,
+          "partial_affordable": false,
+          "full_affordable": true
+        },
+        {
+          "purse": 5000,
+          "partial": 5000,
+          "full": 400,
+          "partial_affordable": true,
+          "full_affordable": true
+        },
+        {
+          "purse": 25000,
+          "partial": 5000,
+          "full": 400,
+          "partial_affordable": true,
+          "full_affordable": true
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "spi": 4,
+      "vit": -1,
+      "intelligence": 5,
+      "affinity": true,
+      "attunement": 3,
+      "concentration": 3,
+      "arcane": 4,
+      "hp": 20,
+      "mp": 28,
+      "modification_cost": 2,
+      "success": 100.0,
+      "unstable_success": 100.0,
+      "stable_retained_after_three": 72.9,
+      "strained_retained_after_three": 51.2,
+      "overload": [
+        {
+          "dc": 16,
+          "hp": 20,
+          "entry_failure": 40.0,
+          "failure_by_60_min": 97.20064,
+          "entry_injury": 5.0,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 16,
+          "hp": 8,
+          "entry_failure": 40.0,
+          "failure_by_60_min": 97.20064,
+          "entry_injury": 12.5,
+          "entry_dying": 16.666667
+        },
+        {
+          "dc": 20,
+          "hp": 20,
+          "entry_failure": 60.0,
+          "failure_by_60_min": 99.83616,
+          "entry_injury": 40.625,
+          "entry_dying": 3.240741
+        },
+        {
+          "dc": 20,
+          "hp": 8,
+          "entry_failure": 60.0,
+          "failure_by_60_min": 99.83616,
+          "entry_injury": 43.784722,
+          "entry_dying": 58.37963
+        }
+      ],
+      "respec": [
+        {
+          "purse": 4370,
+          "partial": 5000,
+          "full": 2500,
+          "partial_affordable": false,
+          "full_affordable": true
+        },
+        {
+          "purse": 5000,
+          "partial": 5000,
+          "full": 2500,
+          "partial_affordable": true,
+          "full_affordable": true
+        },
+        {
+          "purse": 25000,
+          "partial": 5000,
+          "full": 2500,
+          "partial_affordable": true,
+          "full_affordable": true
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "spi": 5,
+      "vit": 4,
+      "intelligence": 5,
+      "affinity": false,
+      "attunement": 4,
+      "concentration": 5,
+      "arcane": 4,
+      "hp": 40,
+      "mp": 32,
+      "modification_cost": 3,
+      "success": 90.0,
+      "unstable_success": 81.0,
+      "stable_retained_after_three": 100.0,
+      "strained_retained_after_three": 85.7375,
+      "overload": [
+        {
+          "dc": 16,
+          "hp": 40,
+          "entry_failure": 30.0,
+          "failure_by_60_min": 91.76457,
+          "entry_injury": 0.0,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 16,
+          "hp": 8,
+          "entry_failure": 30.0,
+          "failure_by_60_min": 91.76457,
+          "entry_injury": 6.25,
+          "entry_dying": 12.5
+        },
+        {
+          "dc": 20,
+          "hp": 40,
+          "entry_failure": 50.0,
+          "failure_by_60_min": 99.21875,
+          "entry_injury": 1.350309,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 20,
+          "hp": 8,
+          "entry_failure": 50.0,
+          "failure_by_60_min": 99.21875,
+          "entry_injury": 24.324846,
+          "entry_dying": 48.649691
+        }
+      ],
+      "respec": [
+        {
+          "purse": 4370,
+          "partial": 5000,
+          "full": 10000,
+          "partial_affordable": false,
+          "full_affordable": false
+        },
+        {
+          "purse": 5000,
+          "partial": 5000,
+          "full": 10000,
+          "partial_affordable": true,
+          "full_affordable": false
+        },
+        {
+          "purse": 25000,
+          "partial": 5000,
+          "full": 10000,
+          "partial_affordable": true,
+          "full_affordable": true
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "spi": 7,
+      "vit": 3,
+      "intelligence": 7,
+      "affinity": true,
+      "attunement": 6,
+      "concentration": 6,
+      "arcane": 6,
+      "hp": 36,
+      "mp": 40,
+      "modification_cost": 2,
+      "success": 100.0,
+      "unstable_success": 100.0,
+      "stable_retained_after_three": 100.0,
+      "strained_retained_after_three": 100.0,
+      "overload": [
+        {
+          "dc": 16,
+          "hp": 36,
+          "entry_failure": 10.0,
+          "failure_by_60_min": 52.17031,
+          "entry_injury": 0.0,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 16,
+          "hp": 8,
+          "entry_failure": 10.0,
+          "failure_by_60_min": 52.17031,
+          "entry_injury": 2.291667,
+          "entry_dying": 4.166667
+        },
+        {
+          "dc": 20,
+          "hp": 36,
+          "entry_failure": 30.0,
+          "failure_by_60_min": 91.76457,
+          "entry_injury": 2.622685,
+          "entry_dying": 0.0
+        },
+        {
+          "dc": 20,
+          "hp": 8,
+          "entry_failure": 30.0,
+          "failure_by_60_min": 91.76457,
+          "entry_injury": 16.054398,
+          "entry_dying": 29.189815
+        }
+      ],
+      "respec": [
+        {
+          "purse": 4370,
+          "partial": 5000,
+          "full": 22500,
+          "partial_affordable": false,
+          "full_affordable": false
+        },
+        {
+          "purse": 5000,
+          "partial": 5000,
+          "full": 22500,
+          "partial_affordable": true,
+          "full_affordable": false
+        },
+        {
+          "purse": 25000,
+          "partial": 5000,
+          "full": 22500,
+          "partial_affordable": true,
+          "full_affordable": true
+        }
+      ]
+    }
+  ],
+  "candidate": {
+    "cases_per_policy": 36000,
+    "immune_policy_changes": 1900,
+    "violations": 0,
+    "simultaneous": 1,
+    "separate": 0
+  }
+}

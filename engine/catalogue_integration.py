@@ -215,3 +215,33 @@ def binding_review(db,actor_id,lot_id,binding_ref):
                 potential_personal_load=src["personal_arcane_load"]["load"],activation_mode=src["mode"],
                 energy_type=src["energy"]["type"],unkindled_use=src["unkindled_use"],known_technique=technique in actor.get("recipes",[]),
                 meets_natural_int=actor["stats"]["INT"]>=src["min_natural_int"],gameplay_enabled=False)
+
+def population_record(src):
+    from .kernel import ROOT
+    raw = source_text(src)
+    pins = json.loads((ROOT/"catalogues/m6-pins.json").read_text())
+    require(pins.get(src["id"]) == hashlib.sha256(raw.encode()).hexdigest(), "unreviewed population source")
+    require(src["revision"] == 1 and src["implementation_status"] == "authored_requires_mapping", "invalid staging")
+    if src["id"].startswith("ancestry."):
+        require(not any(src[k] for k in ("affinity_grants","natural_attribute_adjustments","starting_budget_adjustments")),
+                "unsupported ancestry grant")
+        row = staged("ancestry",src["id"],src["name"],dict(traits=src["traits"], limits=src["limitations"]))
+        row["tags"][0] = "player"
+    else:
+        require(src["scaling"] == "none" and src["visibility"] == "dm_only", "invalid creature policy")
+        row = staged("creature",src["id"],src["name"],dict(attributes=src["attributes"],
+                     attacks=[src["attack"]["name"]], resistances=[], habitat=", ".join(src["habitat"]),
+                     conduct=src["behavior"]), [ref(x["material_id"]) for x in src["harvest_candidates"]])
+    row["data"]["m6_source"] = raw
+    return row
+
+
+def import_population(db, path):
+    files = archive_files(path,"MANIFEST.json","files")
+    records = []
+    for name, count in (("ancestries",10),("creatures",100)):
+        entries = json.loads(files[name+".json"],parse_float=Decimal)
+        require(len(entries) == count, "incomplete source")
+        records.extend(map(population_record, entries))
+    require(len({x["id"] for x in records}) == 110, "duplicate population ID")
+    return author.author_import(db,records)

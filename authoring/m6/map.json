@@ -1,0 +1,9 @@
+{
+  "layer": "grid",
+  "items": [
+    "area",
+    "a",
+    "b",
+    "ab"
+  ]
+}
