@@ -25,6 +25,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
@@ -57,6 +58,7 @@
    "scaled-extremities": "A-TRAIT"
   },
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
    "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
@@ -87,6 +89,10 @@
   },
   "blocked": {},
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_a_package_tampered_before_install_is_refused",
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_a_reviewed_key_without_its_source_is_refused",
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_a_package_altered_after_install_is_refused_by_the_baseline",
    "test_integration.py::Dwarf.test_a_dwarf_and_a_chosen_mixed_dwarf_get_the_exact_opposition_bonus",
    "test_m8_ancestry_runtime.py::Runtime.test_native_creation_persists_an_executable_package_and_projects_it",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
@@ -123,6 +129,7 @@
    "twilight-sight": "A-TRAIT"
   },
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry.py::Ancestry.test_validation_fails_closed_and_preserves_legacy_creator",
    "test_m8_ancestry.py::Ancestry.test_existing_staged_gate_and_portable_reader_remain_in_effect",
@@ -187,6 +194,7 @@
    "small-passage": "A-TRAIT"
   },
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
    "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
   ]
  },
@@ -215,6 +223,7 @@
    "acclimation": "A-TRAIT"
   },
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
    "test_m6.py::Contracts.test_original_catalogue_population",
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
@@ -246,6 +255,8 @@
   },
   "blocked": {},
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_mixed_heritage_needs_a_complete_reviewed_selection",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
@@ -277,6 +288,7 @@
   },
   "blocked": {},
   "tests": [
+   "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
    "test_integration.py::Dwarf.test_a_dwarf_and_a_chosen_mixed_dwarf_get_the_exact_opposition_bonus",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",

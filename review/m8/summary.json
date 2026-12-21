@@ -8,13 +8,13 @@
    "version": 1
   }
  },
- "parent_commit": "c02a59775607f98f5aec4d02a6e4f66cf7085ca7",
+ "parent_commit": "013e2e7cbb3efa0b7761042e0696c2f163d7c832",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "engine/accounts.py": "017c17d3183e919b8476a54517da5b7e5aafe6d0a5cbc83e25d3a438041b78c9",
   "engine/adjudication.py": "d536104eebb489d291dae8b9f4f6f150142ca3dce436f25fe4144dd52c235551",
-  "engine/ancestry.py": "9647a387d115bfddd05e277507ddd9c42c490d9edb9e1422c7eecf0c06b721a0",
+  "engine/ancestry.py": "07e190333365fceb6dff2c62e17ccef2d337af8850e7dabe92fe9aa27936f5d1",
   "engine/antimagic.py": "12fa5073905a90d40f696b6b196a6024e438d225e6a22e3e18dc5dd0e81eb7d4",
   "engine/atlas.py": "3206ca3c9e4afc303d571f3237e215c39aa812d3c20d5e1197de276cf4816f58",
   "engine/author.py": "5a3f8e80a635182567e25c92aad92d4d96b16c63fe8ebd0ae3721dcdbd089bcb",
@@ -39,7 +39,7 @@
   "engine/professions.py": "4931b826d9497271dc9fb8a69b84438113c936cbdbecaf170b50a0cdeeb24990",
   "engine/quantities.py": "e6929f40117b8c0fa56037c9b6e2f6f9d41caeb7dc1879ca5223eb5713b565d4",
   "engine/resolution.py": "8763fe74a73d1c7be88ab8e4f1b188f8f00501fc52c5baf4194cd569844782c7",
-  "engine/scope.py": "4eaa5607978d62e795f549f923e6996861e0da3d77dae1658382234aa8ef6375",
+  "engine/scope.py": "c2d56e1cacf7acab39bf6493861fe6e4619ed02df26c884d06cdbba7cc8716f9",
   "engine/social.py": "bb505aba725971e7c6a7568b82c57587c00df233210d1c3c95c3f3e05f0ae5e6",
   "engine/spells.py": "61db7a90d349eef7b4859c12fb2743c2e0f71b17a12407182ffccc4257ea2fb1",
   "engine/stories.py": "a5db47f176a724068f95912e45c04830cd5baa0444bf3cb27023746dbe895a03",
@@ -47,6 +47,7 @@
   "engine/views.py": "fbb9082d89f46ae5cf6e76ff8b2461110def411a2f73d4d2fefe583445f9775d",
   "engine/world.py": "de9e17e1b47a376049f7be1f99832d88534b0d12a9b0641f7ca55fd91979279f",
   "engine/zones.py": "224db109343a4a4904fea8cd9e7bd3e5b10c24857f395824997f31c8291af54b",
+  "tests/test_aw01_readiness.py": "874b4814225e37888e2a082bcdc2ce9a3d01a63b216b06af7a4bb4bdb221a111",
   "tests/test_catalogue_integration.py": "a35e17fb8419e1e3ca1fdf1bfa9f3b252f65941eac45c65e087fde589b903b83",
   "tests/test_characters.py": "93f79b581325584ac754541116a64e694578e6a0f010822b7985f014c12ea0ea",
   "tests/test_directive.py": "6e0961085baa410ef8c98b01c1bf57a8f7854d9c5369d5c8df64746f35c99545",
