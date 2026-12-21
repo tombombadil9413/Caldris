@@ -1192,7 +1192,9 @@ def harvest(db, a, rolls):
     if work:
         require(work["harvester"] == a["actor"] and work["terms"] == declared, "harvest of this material is in progress")
     done = work["done"] if work else 0
-    out, elapsed = timed_activity(db, a["actor"], hero, seconds - done, a["safe"])
+    out, elapsed = timed_activity(db, a["actor"], hero, seconds - done, a["safe"], also=[(a["creature"], beast)])
+    pin = beast["creature"]   # QA-P2-09: the refreshed remains
+    taken = pin["harvested"].get(material, 0)
     done += elapsed
     result = {"elapsed_seconds": elapsed, "tools": a["tools"]}
     if done < seconds:

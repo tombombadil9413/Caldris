@@ -283,7 +283,10 @@ def presence(db,actor):
 
 
 def colocated(db,people):
-    """Whether these creatures share an effective presence (one place, or one shared travel encounter)."""
+    """Whether these creatures share an effective presence (one place, or one shared travel encounter).
+    QA-P2-10: a single creature is always co-located with itself, travelling solo or not."""
+    if len(set(people))<=1:
+        return True
     try:
         together(db,people)
     except ValueError:

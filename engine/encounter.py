@@ -353,13 +353,27 @@ def recover_mana(db,actor,seconds,view):
     actor["resources"]["mp"]=min(c.mana_ceiling(db,actor),actor["resources"]["mp"]+hours*regen)
 
 
-def timed_activity(db,ident,actor,seconds,safe):
+def hold(db,held,seconds,**kw):
+    """QA-P2-09: advance world time while an action holds actor documents in memory.
+
+    Each held document is saved first, so a scheduled callback (an arrival, an expiry, a settlement) reads and writes
+    the authoritative copy, then refreshed in place from what the callbacks left. The action's later deltas apply to
+    the post-advance actor instead of overwriting it with a stale copy. Callers re-fetch any sub-object (a lot, a
+    ritual, a project) they took before the advance: the refreshed document holds new objects."""
+    for who,doc in held: save(db,who,doc)
+    out=k.advance(db,seconds,**kw)
+    for who,doc in held:
+        fresh=c.load(db,who); doc.clear(); doc.update(fresh)
+    return out
+
+
+def timed_activity(db,ident,actor,seconds,safe,also=()):
     require(boolean(safe),"safe nonstrenuous activity required")
     require(not db.execute("select active from encounter_guard").fetchone()[0],"activity unavailable in combat")
     start=k.state(db)["seconds"]
     # A single concentration effect can expire inside a long quiet activity.
     focus=db.execute("select max(s.due) from effect e join scheduled s on s.id=e.expiry where e.caster=? and e.concentration=1",(ident,)).fetchone()[0]
-    out=k.advance(db,integer(seconds,1))
+    out=hold(db,[(ident,actor),*also],integer(seconds,1))
     elapsed=out["seconds"]-start
     recover_mana(db,actor,max(0,out["seconds"]-max(start,focus or start)),c.derived(db,actor))
     actor["rest_until"]=None
@@ -1021,6 +1035,7 @@ def ritual(db,a,rolls):
     step_s=min(integer(seconds),r["due"]-r["at"])
     if step_s>0:
         out,elapsed=timed_activity(db,ident,actor,step_s,True)
+        r=actor["ritual"]   # the refreshed document's ritual
         r["at"]+=elapsed
     result.update(remaining=r["due"]-r["at"])
     if r["at"]<r["due"] or out["decision_required"]:
@@ -1629,10 +1644,11 @@ def work(db,a,rolls):
         pct=max([100]+c.perk_effects(db,actor).get("reservoir_transfer_pct",[]))
         require(seconds==-(-amount*rate*100//pct) and not db.execute("select active from encounter_guard").fetchone()[0],"invalid transfer interval")
         start=k.state(db)["seconds"]
-        out=k.advance(db,seconds)
+        out=hold(db,[(ident,actor)],seconds)
         transferred=min(amount,(out["seconds"]-start)*pct//(100*rate))
         actor["resources"]["mp"]-=transferred
-        charges[key]=old+transferred
+        charges=actor.setdefault("charges",{})
+        charges[key]=charges.get(key,0)+transferred
         out["transferred"]=transferred
         actor["rest_until"]=None
     elif op=="activity":
@@ -1656,7 +1672,7 @@ def work(db,a,rolls):
         out={}
         if timed:
             start=k.state(db)["seconds"]
-            out=k.advance(db,integer(a["seconds"],1))
+            out=hold(db,[(ident,actor)],integer(a["seconds"],1))
             units=2*(out["seconds"]-start)
             actor["rest_until"]=None
         else: units=c.AWARDS[a["difficulty"]]*3600
@@ -1686,6 +1702,7 @@ def work(db,a,rolls):
         needed=-(-(progress["required"]-progress["credit"])*100//(speed*pct))
         if needed>0:
             out,elapsed=timed_activity(db,ident,actor,min(integer(a["seconds"],1),needed),True)
+            progress=actor["study"][ref["id"]]
         else:
             integer(a["seconds"]);out,elapsed={"decision_required":False},0
         progress["credit"]+=elapsed*speed*pct//100
@@ -1724,6 +1741,7 @@ def work(db,a,rolls):
         fx=c.perk_effects(db,actor)
         if seconds:
             out,elapsed=timed_activity(db,ident,actor,seconds,True)
+            projects=actor["research"];item=projects[a["project"]]
             # Master Researcher: personally conducted original magical research is credited at its percentage.
             item["elapsed"]+=elapsed*max([100]+fx.get("research_progress_pct",[]))//100
         if not out["decision_required"]:

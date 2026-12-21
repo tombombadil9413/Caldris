@@ -17,13 +17,17 @@ def next_step(db):
     """The single legally actionable boundary before ordinary play can continue, if any."""
     s = kernel.state(db)
     if s["waiting"]:
+        # QA-P2-11: the waiting decision's own player-visible prompt, read from its scheduled row, so a timed completion,
+        # an exact retry and a cold look all carry it. A decision without a visible prompt projects only its ID.
+        row = db.execute("SELECT prompt FROM scheduled WHERE id=? AND decision=1 AND visible=1", (s["waiting"],)).fetchone()
+        prompt = {"prompt": row[0]} if row else {}
         # Only a migration review may precede a waiting legacy decision (M7 ordering exception).
         rows = [dict(id=r[0], kind=r[1]) for r in db.execute(
             "SELECT id,kind FROM pending WHERE kind='migration' ORDER BY at,id LIMIT 9")]
         if rows:
             return dict(required="settle_pending", pending=rows[:8], more=len(rows) > 8, then="answer",
-                        decision=s["waiting"], note=MIGRATION_NOTE)
-        return dict(required="answer", decision=s["waiting"])
+                        decision=s["waiting"], **prompt, note=MIGRATION_NOTE)
+        return dict(required="answer", decision=s["waiting"], **prompt)
     rows = [dict(id=r[0], kind=r[1]) for r in db.execute("SELECT id,kind FROM pending ORDER BY at,id LIMIT 9")]
     if rows:
         out = dict(required="settle_pending", pending=rows[:8], more=len(rows) > 8)

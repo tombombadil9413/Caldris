@@ -417,8 +417,9 @@ def project_action(db,actor,a,rolls):
         limit = min(requested, project["required"] - project["worked"])
         if w.get("ends") is not None:
             limit = min(limit, w["ends"] - start)
-        result=kernel.advance(db,limit)
+        result=combat.hold(db,[(a["actor"],actor)],limit)
         elapsed=result["seconds"]-start
+        project=actor["projects"][key]
         project["worked"]+=elapsed
         actor["rest_until"]=None
         return {**result,"worked":project["worked"],"required":project["required"]}
@@ -619,8 +620,10 @@ def charge_bound_reservoir(db, actor, action):
     # QA-P2-06: the authored Reservoir Keeper percentage, as on the ordinary reservoir path (60 s per MP at 100%).
     pct = max([100] + c.perk_effects(db, actor).get("reservoir_transfer_pct", []))
     start = kernel.state(db)["seconds"]
-    result = kernel.advance(db, -(-amount * 60 * 100 // pct))
+    result = combat.hold(db, [(action["actor"], actor)], -(-amount * 60 * 100 // pct))
     transferred = min(amount, (result["seconds"] - start) * pct // 6000)
+    line = eq.lot(actor, identifier(action["lot"]))
+    balance = eq.reservoir_balance(db, line)
     balance["stored"] += transferred
     line["bound_mp"] = balance
     actor["resources"]["mp"] -= transferred
@@ -775,6 +778,9 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 # A decision can stop world advancement before the required application time.
                 _, elapsed = combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
                 require(elapsed == prog["application"], "application interrupted before completion")
+                g = eq.lot(actor, a["lot"])   # QA-P2-09: the refreshed document's lots
+                if treated is not None:
+                    treated = eq.lot(actor, identifier(a.get("target_lot")))
             else:
                 combat.consume_turn(db,ident)
             if treated is not None:

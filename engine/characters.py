@@ -737,7 +737,9 @@ def dispatch(db,a,rev,rng,aid,slot):
             if a["method"]=="study" and not db.execute("select active from encounter_guard").fetchone()[0]:
                 from .encounter import timed_activity
                 result,_=timed_activity(db,ident,actor,seconds,True)
-            else: result=kernel.advance(db,seconds)
+            else:
+                from .encounter import hold
+                result=hold(db,[(ident,actor)],seconds)
             units=(result["seconds"]-start)*TRAINING[a["method"]]
             actor["rest_until"]=None
         else: units=3600*AWARDS[a["difficulty"]]
@@ -818,7 +820,8 @@ def dispatch(db,a,rev,rng,aid,slot):
                     "select id,spell,channel,power from effect where target=? and substr(channel,1,9)='recovery:' order by id",(ident,))]}
             if reserved is not None and reserved["block"]!=block: reserved=None
             stop=min(end,block+28800)
-            result=kernel.advance(db,stop-t)
+            from .encounter import hold
+            result=hold(db,[(ident,actor)],stop-t)
             notices+=result["notices"];t=result["seconds"]
             if t==block+28800 and reserved is not None:
                 for b in reserved["benefits"]:
@@ -826,6 +829,7 @@ def dispatch(db,a,rev,rng,aid,slot):
                     bonus+=max(0,rolls.dice("Rest recovery: "+b["spell"],count,sides,b["power"]))
                     if db.execute("select 1 from effect where id=?",(b["id"],)).fetchone(): stop_effect(db,b["id"])
                 reserved=None
+                actor.clear(); actor.update(load(db,ident))   # stop_effect writes the stored document
             if t<stop or result["decision_required"] or t>=end or db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(): break
         result["notices"]=notices
         if reserved and reserved["benefits"]: actor["rest_reserved"]=reserved
