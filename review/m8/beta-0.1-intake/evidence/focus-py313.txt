@@ -1,0 +1,25 @@
+test_a_write_failure_is_reported_not_claimed (test_bug_reports.BugReports.test_a_write_failure_is_reported_not_claimed) ... ok
+test_bare_command_captures_the_last_action_without_a_question (test_bug_reports.BugReports.test_bare_command_captures_the_last_action_without_a_question) ... ok
+test_clarification_index_and_separate_triage (test_bug_reports.BugReports.test_clarification_index_and_separate_triage) ... ok
+test_command_routing_is_standalone_and_case_insensitive (test_bug_reports.BugReports.test_command_routing_is_standalone_and_case_insensitive) ... ok
+test_exact_replay_does_not_duplicate_and_a_changed_retry_is_refused (test_bug_reports.BugReports.test_exact_replay_does_not_duplicate_and_a_changed_retry_is_refused) ... ok
+test_player_description_is_kept_verbatim_with_host_context_labelled (test_bug_reports.BugReports.test_player_description_is_kept_verbatim_with_host_context_labelled) ... ok
+test_private_state_is_not_reported (test_bug_reports.BugReports.test_private_state_is_not_reported) ... ok
+test_refused_destinations (test_bug_reports.BugReports.test_refused_destinations) ... ok
+test_reporting_during_a_pending_decision_leaves_it_pending (test_bug_reports.BugReports.test_reporting_during_a_pending_decision_leaves_it_pending) ... ok
+test_reporting_never_writes_the_save_or_draws_dice (test_bug_reports.BugReports.test_reporting_never_writes_the_save_or_draws_dice) ... ok
+test_reports_survive_save_restore_and_a_new_session (test_bug_reports.BugReports.test_reports_survive_save_restore_and_a_new_session) ... ok
+test_runtime_fingerprint_matches_a_save_export (test_bug_reports.BugReports.test_runtime_fingerprint_matches_a_save_export) ... ok
+test_without_a_persistent_folder_nothing_is_claimed_and_a_portable_report_is_returned (test_bug_reports.BugReports.test_without_a_persistent_folder_nothing_is_claimed_and_a_portable_report_is_returned) ... ok
+test_a_package_altered_after_install_is_refused_by_the_baseline (test_aw01_readiness.AuthoredAncestryReadiness.test_a_package_altered_after_install_is_refused_by_the_baseline) ... ok
+test_a_package_tampered_before_install_is_refused (test_aw01_readiness.AuthoredAncestryReadiness.test_a_package_tampered_before_install_is_refused) ... ok
+test_a_reviewed_key_without_its_source_is_refused (test_aw01_readiness.AuthoredAncestryReadiness.test_a_reviewed_key_without_its_source_is_refused) ... ok
+test_mixed_heritage_needs_a_complete_reviewed_selection (test_aw01_readiness.AuthoredAncestryReadiness.test_mixed_heritage_needs_a_complete_reviewed_selection) ... ok
+test_packages_with_unexecutable_traits_are_refused (test_aw01_readiness.AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused) ... ok
+test_supported_authored_packages_are_ready (test_aw01_readiness.AuthoredAncestryReadiness.test_supported_authored_packages_are_ready) ... ok
+test_the_legacy_fixture_ancestry_still_passes (test_aw01_readiness.AuthoredAncestryReadiness.test_the_legacy_fixture_ancestry_still_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 21.213s
+
+OK

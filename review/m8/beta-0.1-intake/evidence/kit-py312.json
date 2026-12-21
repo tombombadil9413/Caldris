@@ -1,0 +1,86 @@
+{
+ "area_dose": "DM-only, prevalidated, exact retry",
+ "aw_01": {
+  "opening_path": {
+   "played_ancestry": "ancestry.dwarf",
+   "production": "one portable output",
+   "quest": "resolved"
+  },
+  "readiness": {
+   "test.control-origin": {
+    "campaign_active": false,
+    "edition": 1,
+    "ready": true
+   },
+   "test.dwarf-origin": {
+    "campaign_active": false,
+    "edition": 1,
+    "ready": true
+   },
+   "test.human-origin": {
+    "error": "starting ancestry not yet executable: acclimation"
+   }
+  }
+ },
+ "clear_thought": "one charge, one reaction, refused duplicate",
+ "migrated_m82-holds": "304b1fb658d9ec2f419bba9d4e623d6830fcb2bf8a8ae5deef8d6f3db6d681b8",
+ "migrated_m83-ward": "9147da46f183b3cc6979f94e61853aca75da0d41ce9d1d4d6f623b2041d429a6",
+ "python": "3.12.14",
+ "qa_p2_beta": {
+  "private_boundary": "settle_pending",
+  "rest_sp": [
+   12,
+   12
+  ],
+  "worked_before_closure": 30
+ },
+ "qa_p2_consolidated": {
+  "reserved_spend": "insufficient unreserved mana",
+  "timed_boundaries": [
+   "application interrupted before completion",
+   "answer the pending decision first",
+   "advance is terminal; resume after any interruption"
+  ],
+  "traveling_zone": "the creature is not at the zone's place"
+ },
+ "qa_p2_final": {
+  "area_doses": "ok",
+  "bound_charge_at_arrival": "ok",
+  "decision_prompt": "ok",
+  "instantaneous_dose": "ok",
+  "mana_elixir": "ok",
+  "ordinary_advance_at_arrival": "ok",
+  "solo_escape": "ok",
+  "time_boundary": "ok",
+  "wax_at_arrival": "ok"
+ },
+ "qa_p2_live": {
+  "battle_private_round": {
+   "boundary_pending": 1,
+   "remaining": 4,
+   "round": 1,
+   "turn": 1
+  },
+  "harvest_exact_clock": 1800,
+  "portable_worked": 30
+ },
+ "qa_p2_probe": {
+  "remote_counterspell": "different locations",
+  "remote_dispel": "different locations",
+  "unpaid_capture": "capture has no paid manufacturing receipt"
+ },
+ "qa_p2_seal_probe": "the effect is not where the dispeller is",
+ "refused_prior-reader-271e3b7": "{\"error\":\"incompatible version\"}",
+ "refused_prior-reader-7e24772": "{\"error\":\"incompatible version\"}",
+ "ritual_reservoir": {
+  "paid": 3,
+  "reserved": 3
+ },
+ "runtime_commit": "c9a546da06591d09b2b168a21c7577ee045d520a",
+ "scripted_scenarios": [
+  "Ran 149 tests in 138.669s",
+  "",
+  "OK"
+ ],
+ "workshop": "DM-only administration, exact retry, refused replay, native Keen Edge start"
+}

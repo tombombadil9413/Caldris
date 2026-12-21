@@ -39,3 +39,7 @@ The delivery carried these items into Beta 0.1 planning. The second table record
 BB-01, BB-02, BB-04, BB-06 and BB-07 remain carried. BB-08 retains its native travel coverage. AW-01 is a separate authored-world handoff blocker. [Gate report](parallel/INTEGRATION-INDEPENDENT-QA-AUTHORED-WORLD.md) · [BB-09 evidence](parallel/independent-evidence-authored-world/harvest-zero-py312.json)
 
 AW-01 (launch readiness rejected a playable authored ancestry) is corrected on `m8-parallel-integrated`, pending independent retest: [INTEGRATION-REPORT section 13](parallel/INTEGRATION-REPORT.md). BB-09 is unchanged.
+
+## Issue #19 · Beta reporting follow-up
+
+The native command currently normalizes leading and trailing spaces in a supplied description. Track the verbatim-text discrepancy as noncritical. The separate filing and defensive review findings for the feature candidate are in the independent intake review. [Issue #19 review](beta-0.1-intake/REVIEW.md)
