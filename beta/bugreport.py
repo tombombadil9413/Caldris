@@ -15,6 +15,14 @@ Inbox resolution, first match wins (the folder must already exist; nothing is cr
 Refused destinations: none configured, the source tree, the save's own folder, or temporary storage unless the request
 explicitly sets `allow_ephemeral` (for tests; the report then says so). On any refusal or write failure the response
 says the report was NOT saved and returns a portable report that `report-bug-file` can persist later.
+
+Player-facing projection (fail closed): the save does not record what the player was shown for a transaction (the
+host may have adjudicated it, and the log does not bind the route to the output), so a report never copies transaction
+bodies or results. It identifies the last transaction exactly (revision, receipt digest, dice slots) for a developer
+holding the save, and carries what the player saw only as the host-supplied `shown` text, labelled as such.
+
+Storage is two files: the Markdown is written first and the JSON sidecar last, as the commit record. A replay verifies
+both and rebuilds a missing or altered Markdown from the sidecar; it never acknowledges a report it cannot read back.
 """
 from datetime import datetime, timezone
 import hashlib
@@ -29,13 +37,14 @@ import tempfile
 from engine.resolution import require
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMAT = 1
+FORMAT = 2
 COMMAND = re.compile(r"\A\s*report\s+bug\s*(?::(.*))?\Z", re.IGNORECASE | re.DOTALL)
 STATUSES = ("unreviewed", "triaged", "duplicate", "resolved", "wontfix")
 FIELDS = ("id", "message")
-OPTIONAL = ("viewer", "inbox", "expected", "observed", "last_error", "host", "allow_ephemeral")
+OPTIONAL = ("viewer", "inbox", "expected", "observed", "shown", "last_error", "host", "allow_ephemeral")
+HOST_FIELDS = ("expected", "observed", "shown", "last_error", "host")
 RUNTIME_FILES = ("caldris.py", "catalogues/reference-prices-v2.json", "catalogues/m6-pins.json")
-SCAN = 50   # transactions searched back for the latest fully public player action
+REPORT_ID = re.compile(r"BR-[0-9a-f]{16}")
 
 
 def route(message):
@@ -45,8 +54,10 @@ def route(message):
     match = COMMAND.match(message)
     if not match:
         return None
-    text = (match.group(1) or "").strip()
-    return {"description": text or None}
+    verbatim = match.group(1)
+    text = (verbatim or "").strip()
+    # The description is normalized only for routing and indexing; the player's exact words are kept separately.
+    return {"description": text or None, "verbatim": verbatim if text else None}
 
 
 def _encode(value):
@@ -69,24 +80,14 @@ def _readonly(path):
     return db
 
 
-def _public(request):
-    """A transaction whose every action is a player action marked public: what the player was shown."""
-    from engine.kernel import dm_actions
-    dm = dm_actions()
-    actions = request.get("actions") or []
-    return bool(actions) and all(isinstance(a, dict) and a.get("public") is True and a.get("op") not in dm
-                                 for a in actions)
-
-
 def _transaction(db, row):
+    """Exact identifiers of a transaction without its content. The body and result are never copied: the save does
+    not record which of them the player was shown."""
     request = json.loads(row["request"])
-    dice = [f"{row['id']}#{slot}" for (slot,) in db.execute("SELECT slot FROM dice WHERE action=? ORDER BY slot", (row["id"],))]
-    out = dict(receipt=row["id"], revision=row["revision"], dice=dice)
-    if _public(request):
-        out.update(visibility="public", actions=request["actions"], result=json.loads(row["result"]))
-    else:
-        out.update(visibility="withheld (DM adjudication or a non-public action)")
-    return out
+    slots = [slot for (slot,) in db.execute("SELECT slot FROM dice WHERE action=? ORDER BY slot", (row["id"],))]
+    return dict(revision=row["revision"], receipt_sha256=hashlib.sha256(row["id"].encode()).hexdigest(),
+                actions=len(request.get("actions") or []), dice=[f"r{row['revision']}#{slot}" for slot in slots],
+                content="withheld: the save does not record what the player was shown (see host-supplied `shown`)")
 
 
 def capture(db_path, viewer=None):
@@ -97,11 +98,8 @@ def capture(db_path, viewer=None):
         db.execute("BEGIN")
         s = kernel.state(db)
         context = dict(save_uid=s["save_uid"], revision=s["revision"], mode=s["mode"], seconds=s["seconds"])
-        rows = db.execute("SELECT id,revision,request,result FROM transaction_log ORDER BY revision DESC LIMIT ?",
-                          (SCAN,)).fetchall()
-        context["last_transaction"] = _transaction(db, rows[0]) if rows else None
-        public = next((r for r in rows if _public(json.loads(r["request"]))), None)
-        context["last_public_action"] = _transaction(db, public) if public else None
+        row = db.execute("SELECT id,revision,request FROM transaction_log ORDER BY revision DESC LIMIT 1").fetchone()
+        context["last_transaction"] = _transaction(db, row) if row else None
         step = host.next_step(db)
         boundary = {"required": step.get("required")}
         if step.get("required") == "answer":
@@ -114,7 +112,8 @@ def capture(db_path, viewer=None):
         if viewer is not None:
             from engine import characters
             sheet = characters.load(db, viewer)
-            context["viewer"] = dict(id=viewer, place=sheet.get("place"))
+            place = sheet.get("place")
+            context["viewer"] = dict(id=viewer, place=dict(id=place["id"]) if isinstance(place, dict) and "id" in place else None)
         db.execute("ROLLBACK")
     finally:
         db.close()
@@ -163,11 +162,13 @@ def _markdown(meta):
     if meta.get("storage"):
         lines.append(f"- Storage: {meta['storage']}")
     lines += ["", "## Description", ""]
-    if meta["description"] is not None:
-        lines += ["Player's words (verbatim):", "", "> " + meta["description"].replace("\n", "\n> ")]
+    if meta["description_verbatim"] is not None:
+        lines += ["Player's words (verbatim; the sidecar holds the exact text):", "",
+                  "> " + meta["description_verbatim"].replace("\n", "\n> ")]
     else:
         lines.append("_None supplied. The issue is inferred from the last action and is unconfirmed._")
-    for key, title in (("expected", "Expected (host-supplied)"), ("observed", "Observed (host-supplied)"),
+    for key, title in (("shown", "Shown to the player for the last action (host-supplied)"),
+                       ("expected", "Expected (host-supplied)"), ("observed", "Observed (host-supplied)"),
                        ("last_error", "Last rejected request error (host-supplied)")):
         if key in meta["host_supplied"]:
             lines += ["", f"## {title}", "", str(meta["host_supplied"][key])]
@@ -181,28 +182,100 @@ def _markdown(meta):
     return "\n".join(lines)
 
 
+def _paths(folder, report_id):
+    """The two files of a report, contained in the inbox folder. The canonical ID is the only file-name input."""
+    require(isinstance(report_id, str) and REPORT_ID.fullmatch(report_id), "invalid report id")
+    pair = dict(markdown=folder / (report_id + ".md"), metadata=folder / (report_id + ".json"))
+    for path in pair.values():
+        require(path.parent == folder and not path.is_symlink(), "bug report path escapes the inbox")
+    return pair
+
+
+def _atomic(path, text):
+    temp = path.with_name("." + path.name + ".partial")
+    with open(temp, "w", encoding="utf-8") as handle:
+        handle.write(text)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temp, path)
+
+
+def _sidecar(meta):
+    return json.dumps(meta, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
 def _write(folder, meta):
-    """Atomic write of the sidecar and Markdown, then read back and compare. Returns the verified paths."""
-    base = folder / meta["report_id"]
-    pairs = ((base.with_suffix(".json"), json.dumps(meta, indent=1, sort_keys=True, ensure_ascii=False) + "\n"),
-             (base.with_suffix(".md"), _markdown(meta)))
-    for path, text in pairs:
-        temp = path.with_name("." + path.name + ".partial")
-        with open(temp, "w", encoding="utf-8") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(temp, path)
-    for path, text in pairs:
-        require(path.read_text(encoding="utf-8") == text, "bug report read-back mismatch")
-    return dict(markdown=str(pairs[1][0]), metadata=str(pairs[0][0]))
+    """Markdown first, sidecar last (the sidecar commits the report), then read both back. Returns verified paths."""
+    paths = _paths(folder, meta["report_id"])
+    texts = dict(markdown=_markdown(meta), metadata=_sidecar(meta))
+    for key in ("markdown", "metadata"):
+        _atomic(paths[key], texts[key])
+    for key in ("markdown", "metadata"):
+        require(paths[key].read_text(encoding="utf-8") == texts[key], "bug report read-back mismatch")
+    return {k: str(v) for k, v in paths.items()}
+
+
+def _reconcile(folder, meta):
+    """Verify a stored report's two files; rebuild the Markdown from the sidecar when it is missing or differs.
+    Returns (verified paths, whether a repair was made). Raises when the report cannot be verified."""
+    paths = _paths(folder, meta["report_id"])
+    require(paths["metadata"].read_text(encoding="utf-8") == _sidecar(meta), "bug report sidecar is not canonical")
+    expected = _markdown(meta)
+    present = paths["markdown"].read_text(encoding="utf-8") if paths["markdown"].is_file() else None
+    if present == expected:
+        return {k: str(v) for k, v in paths.items()}, False
+    _atomic(paths["markdown"], expected)
+    require(paths["markdown"].read_text(encoding="utf-8") == expected, "bug report read-back mismatch")
+    return {k: str(v) for k, v in paths.items()}, True
+
+
+def _text(value, limit=None):
+    return isinstance(value, str) and (limit is None or len(value) <= limit)
+
+
+def validate(meta):
+    """Schema and canonical identity of a report, checked before any file is opened for it."""
+    require(isinstance(meta, dict) and meta.get("format") == FORMAT, "not a Caldris bug report (format %d)" % FORMAT)
+    keys = {"format", "report_id", "request_id", "request_digest", "status", "reported_at", "description",
+            "description_verbatim", "description_inferred", "host_supplied", "runtime", "context", "clarifications",
+            "triage"}
+    require(keys <= set(meta) <= keys | {"storage"}, "bug report fields do not match the schema")
+    require(_text(meta["request_id"], 200) and meta["request_id"], "invalid report request id")
+    ctx = meta["context"]
+    require(isinstance(ctx, dict) and _text(ctx.get("save_uid")) and isinstance(ctx.get("revision"), int),
+            "invalid report context")
+    require(meta["report_id"] == canonical_id(ctx["save_uid"], meta["request_id"]), "report id is not canonical")
+    require(_text(meta["request_digest"]) and re.fullmatch(r"[0-9a-f]{64}", meta["request_digest"]), "invalid digest")
+    require(meta["status"] in STATUSES and _text(meta["reported_at"]), "invalid report status")
+    require(meta["description"] is None or _text(meta["description"]), "invalid description")
+    require(meta["description_verbatim"] is None or _text(meta["description_verbatim"]), "invalid description")
+    require(meta["description_inferred"] is (meta["description"] is None)
+            and (meta["description"] is None) == (meta["description_verbatim"] is None), "inconsistent description")
+    hs = meta["host_supplied"]
+    require(isinstance(hs, dict) and set(hs) <= set(HOST_FIELDS) and all(_text(v) for v in hs.values()),
+            "invalid host-supplied fields")
+    rt = meta["runtime"]
+    require(isinstance(rt, dict) and set(rt) == {"build", "schema", "fingerprint", "python"}, "invalid runtime")
+    require(isinstance(meta["clarifications"], list) and all(
+        isinstance(c, dict) and set(c) == {"id", "at", "text"} and all(_text(v) for v in c.values())
+        for c in meta["clarifications"]), "invalid clarifications")
+    require(isinstance(meta["triage"], list) and all(
+        isinstance(t, dict) and set(t) == {"at", "status", "note"} and t["status"] in STATUSES
+        and all(_text(v) for v in t.values()) for t in meta["triage"]), "invalid triage")
+    require("storage" not in meta or _text(meta["storage"]), "invalid storage note")
+    return meta
+
+
+def canonical_id(save_uid, request_id):
+    return "BR-" + hashlib.sha256(f"{save_uid}\0{request_id}".encode()).hexdigest()[:16]
 
 
 def _load(folder, report_id):
-    require(isinstance(report_id, str) and re.fullmatch(r"BR-[0-9a-f]{16}", report_id), "invalid report id")
-    path = folder / (report_id + ".json")
-    require(path.is_file(), "unknown bug report")
-    return json.loads(path.read_text(encoding="utf-8"))
+    paths = _paths(folder, report_id)
+    require(paths["metadata"].is_file(), "unknown bug report")
+    meta = validate(json.loads(paths["metadata"].read_text(encoding="utf-8")))
+    require(meta["report_id"] == report_id, "bug report sidecar names another report")
+    return meta
 
 
 def _now():
@@ -216,21 +289,26 @@ def report(db_path, q):
     require(isinstance(q["id"], str) and 0 < len(q["id"]) <= 200, "report request id required")
     parsed = route(q["message"])
     require(parsed is not None, "not a Report Bug command")
-    host_supplied = {k: q[k] for k in ("expected", "observed", "last_error", "host") if k in q}
+    host_supplied = {k: q[k] for k in HOST_FIELDS if k in q}
     require(all(isinstance(v, str) for v in host_supplied.values()), "host-supplied fields must be text")
     context = capture(db_path, q.get("viewer"))
-    report_id = "BR-" + hashlib.sha256(f"{context['save_uid']}\0{q['id']}".encode()).hexdigest()[:16]
+    report_id = canonical_id(context["save_uid"], q["id"])
     request_digest = hashlib.sha256(_encode({k: v for k, v in q.items() if k != "inbox"}).encode()).hexdigest()
     folder, refusal = inbox_for(q, db_path)
-    if folder is not None and (folder / (report_id + ".json")).exists():
+    if folder is not None and _paths(folder, report_id)["metadata"].exists():
         meta = _load(folder, report_id)
         require(meta["request_digest"] == request_digest, "conflicting bug report retry")
-        return dict(saved=True, replay=True, report_id=report_id, status=meta["status"],
-                    destination=dict(markdown=str(folder / (report_id + ".md")), metadata=str(folder / (report_id + ".json"))),
-                    message=f"Bug report {report_id} was already saved; no duplicate was created.")
+        try:
+            destination, repaired = _reconcile(folder, meta)
+        except (OSError, ValueError) as exc:
+            return _unsaved(meta, f"the stored report could not be verified: {exc}")
+        return dict(saved=True, replay=True, repaired=repaired, report_id=report_id, status=meta["status"],
+                    destination=destination,
+                    message=f"Bug report {report_id} was already saved" + (" (its Markdown file was restored)" if repaired
+                            else "") + "; no duplicate was created.")
     meta = dict(format=FORMAT, report_id=report_id, request_id=q["id"], request_digest=request_digest,
                 status="unreviewed", reported_at=_now(), description=parsed["description"],
-                description_inferred=parsed["description"] is None, host_supplied=host_supplied,
+                description_verbatim=parsed["verbatim"], description_inferred=parsed["description"] is None, host_supplied=host_supplied,
                 runtime=runtime(), context=context, clarifications=[], triage=[])
     if folder is not None and q.get("allow_ephemeral") is True:
         if ephemeral(folder):
@@ -255,15 +333,21 @@ def _unsaved(meta, reason):
 def file_portable(q):
     """Persist a portable report returned by a failed report-bug. Idempotent; refuses a changed report."""
     require(isinstance(q, dict) and "portable" in q, "portable report required")
-    meta = q["portable"]["metadata"] if isinstance(q["portable"], dict) and "metadata" in q["portable"] else q["portable"]
-    require(isinstance(meta, dict) and meta.get("format") == FORMAT, "not a Caldris bug report")
+    meta = validate(_portable_meta(q))
     folder, refusal = inbox_for(q, None)
     require(folder is not None, refusal or "no folder")
-    existing = folder / (meta["report_id"] + ".json")
-    if existing.exists():
-        require(_load(folder, meta["report_id"])["request_digest"] == meta["request_digest"], "conflicting bug report")
-        return dict(saved=True, replay=True, report_id=meta["report_id"])
+    if _paths(folder, meta["report_id"])["metadata"].exists():
+        stored = _load(folder, meta["report_id"])
+        require(stored["request_digest"] == meta["request_digest"], "conflicting bug report")
+        destination, repaired = _reconcile(folder, stored)
+        return dict(saved=True, replay=True, repaired=repaired, report_id=meta["report_id"], destination=destination)
     return dict(saved=True, replay=False, report_id=meta["report_id"], destination=_write(folder, meta))
+
+
+def _portable_meta(q):
+    """The metadata of a portable report; its Markdown is never trusted, only regenerated from validated metadata."""
+    portable = q["portable"]
+    return portable["metadata"] if isinstance(portable, dict) and "metadata" in portable else portable
 
 
 def clarify(q):
@@ -288,16 +372,20 @@ def index(q):
     require(folder is not None, refusal or "no folder")
     status = q.get("status", "unreviewed")
     require(status == "all" or status in STATUSES, "unknown status")
-    rows = []
+    rows, invalid = [], []
     for path in sorted(folder.glob("BR-*.json")):
-        meta = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            meta = _load(folder, path.stem)
+        except (OSError, ValueError, KeyError, TypeError) as exc:   # listed, never silently skipped or trusted
+            invalid.append(dict(file=path.name, reason=str(exc)))
+            continue
         if status in ("all", meta["status"]):
             rows.append(dict(report_id=meta["report_id"], status=meta["status"], reported_at=meta["reported_at"],
                              description=meta["description"], inferred=meta["description_inferred"],
                              save_uid=meta["context"]["save_uid"], revision=meta["context"]["revision"],
                              build=meta["runtime"]["build"], markdown=str(path.with_suffix(".md"))))
     rows.sort(key=lambda r: (r["reported_at"], r["report_id"]))
-    return dict(folder=str(folder), status=status, count=len(rows), reports=rows)
+    return dict(folder=str(folder), status=status, count=len(rows), reports=rows, invalid=invalid)
 
 
 def mark(q):
@@ -316,8 +404,7 @@ def export_portable(q):
     """Write a portable report to a folder for the player to download (the fallback where no persistent folder is
     writable, e.g. a ChatGPT chat). This is an export, not persistence, and says so."""
     require(isinstance(q, dict) and {"portable", "folder"} <= set(q), "portable report and folder required")
-    meta = q["portable"]["metadata"] if isinstance(q["portable"], dict) and "metadata" in q["portable"] else q["portable"]
-    require(isinstance(meta, dict) and meta.get("format") == FORMAT, "not a Caldris bug report")
+    meta = validate(_portable_meta(q))
     folder = Path(q["folder"]).expanduser().resolve()
     require(folder.is_dir(), "export folder does not exist")
     require(not (folder == ROOT or ROOT in folder.parents), "the export folder must be outside the Caldris source tree")

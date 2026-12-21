@@ -52,12 +52,20 @@ The report captures only what the save already shows the player, read without an
 - the time, report ID and build;
 - the runtime fingerprint, which matches a save export's;
 - the save ID and revision, and the in-world second;
-- the viewer's place;
-- the last public player action, with its receipt, its dice identifiers and its result;
+- the viewer's place, by ID only;
+- the last transaction's identifiers (revision, receipt digest, dice slots), never its content;
 - whether a decision or a private settlement is waiting, with the decision's visible prompt only.
 
-DM adjudication and non-public actions are marked as withheld. A missing description is marked as inferred and
-unconfirmed. The status is `unreviewed`.
+The save does not record what the player was shown for a transaction, so the report never copies transaction content
+or results: they could hold DM adjudication. The host passes what it actually showed the player as `shown`, which the
+report labels as host-supplied, like `expected`, `observed` and `last_error`. The player's words are kept verbatim
+(`description_verbatim`, trailing spaces included); `description` is a trimmed copy for indexing. A missing
+description is marked as inferred and unconfirmed. The status is `unreviewed`.
+
+The Markdown file is written first and the JSON sidecar last. A retry checks both files and rebuilds a missing or
+altered Markdown from the sidecar. A report that cannot be read back is never acknowledged. A portable report is
+validated before filing: its schema, its canonical ID (derived from the save ID and request ID), and that it stays
+inside the inbox. The index lists invalid files separately instead of trusting them.
 
 Reports live outside the save, so they survive export, restore and a new chat, provided the host keeps the same
 persistent folder. An exact retry of the same request returns the same report and never creates a second one.

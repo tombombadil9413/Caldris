@@ -56,16 +56,18 @@ class BugReports(unittest.TestCase):
     # Routing ---------------------------------------------------------------------------------------------------
     def test_command_routing_is_standalone_and_case_insensitive(self):
         for text in ("Report Bug", "report bug", "  REPORT   BUG  ", "rEpOrT bUg:", "Report Bug:   "):
-            self.assertEqual(bugreport.route(text), {"description": None}, text)
-        self.assertEqual(bugreport.route("Report Bug: the door  opened twice\nthen closed"),
-                         {"description": "the door  opened twice\nthen closed"})
-        self.assertEqual(bugreport.route("report bug:Shop charged me 3 copper"), {"description": "Shop charged me 3 copper"})
+            self.assertEqual(bugreport.route(text), {"description": None, "verbatim": None}, text)
+        self.assertEqual(bugreport.route("Report Bug: the door  opened twice\nthen closed  "),
+                         {"description": "the door  opened twice\nthen closed",
+                          "verbatim": " the door  opened twice\nthen closed  "})
+        self.assertEqual(bugreport.route("report bug:Shop charged me 3 copper")["description"], "Shop charged me 3 copper")
         for text in ("I want to report bug", "Report Bugs", "Report Bug now", "report", None, 7):
             self.assertIsNone(bugreport.route(text), text)
 
     # Bare command and description ------------------------------------------------------------------------------
     def test_bare_command_captures_the_last_action_without_a_question(self):
         self.roll()
+        rev = k.state(self.db)["revision"]
         before = self.fingerprint_save()
         out = self.report()
         self.assertTrue(out["saved"], out)
@@ -77,22 +79,28 @@ class BugReports(unittest.TestCase):
         self.assertEqual(Path(out["destination"]["markdown"]).resolve(), (self.inbox / (rid + ".md")).resolve())
         meta = json.loads((self.inbox / (rid + ".json")).read_text())
         self.assertEqual((meta["status"], meta["description"], meta["description_inferred"]), ("unreviewed", None, True))
-        last = meta["context"]["last_public_action"]
-        self.assertEqual((last["receipt"], last["dice"], last["result"]["outcomes"][0]["faces"]), ("roll", ["roll#0"], [7]))
+        last = meta["context"]["last_transaction"]
+        self.assertEqual((last["revision"], last["receipt_sha256"], last["actions"], last["dice"]),
+                         (rev, hashlib.sha256(b"roll").hexdigest(), 1, [f"r{rev}#0"]))
+        self.assertNotIn("result", last)                                       # QA: content is never copied
         self.assertEqual(meta["context"]["save_uid"], k.state(self.db)["save_uid"])
         self.assertEqual(meta["context"]["revision"], k.state(self.db)["revision"])
         self.assertIn("inferred from the last action and is unconfirmed", (self.inbox / (rid + ".md")).read_text())
 
     def test_player_description_is_kept_verbatim_with_host_context_labelled(self):
         self.roll()
-        words = "The bandit's dagger  hit twice — once \"for free\".\nSecond line"
-        out = self.report(message="Report Bug: " + words, expected="one hit", observed="two hits")
+        words = "The bandit's dagger  hit twice — once \"for free\".\nSecond line  "
+        out = self.report(message="Report Bug: " + words, expected="one hit", observed="two hits",
+                          shown="You roll 7. The dagger hits twice.")
         meta = json.loads(Path(out["destination"]["metadata"]).read_text())
-        self.assertEqual((meta["description"], meta["description_inferred"]), (words, False))
-        self.assertEqual(meta["host_supplied"], {"expected": "one hit", "observed": "two hits"})
+        self.assertEqual((meta["description"], meta["description_verbatim"], meta["description_inferred"]),
+                         (words.strip(), " " + words, False))                 # trailing spaces kept verbatim
+        self.assertEqual(meta["host_supplied"], {"expected": "one hit", "observed": "two hits",
+                                                 "shown": "You roll 7. The dagger hits twice."})
         text = Path(out["destination"]["markdown"]).read_text()
         self.assertIn("Expected (host-supplied)", text)
-        self.assertIn("> " + words.replace("\n", "\n> "), text)
+        self.assertIn("Shown to the player for the last action (host-supplied)", text)
+        self.assertIn("> " + (" " + words).replace("\n", "\n> "), text)
 
     def test_runtime_fingerprint_matches_a_save_export(self):
         receipt = portable.export(self.db, self.root / "save.zip")
@@ -134,8 +142,8 @@ class BugReports(unittest.TestCase):
         out = self.report(viewer="pc")
         self.assertTrue(out["saved"])
         meta = json.loads(Path(out["destination"]["metadata"]).read_text())
-        self.assertEqual(meta["context"]["last_transaction"]["visibility"], "withheld (DM adjudication or a non-public action)")
-        self.assertNotIn("actions", meta["context"]["last_transaction"])
+        self.assertIn("withheld", meta["context"]["last_transaction"]["content"])
+        self.assertNotIn("result", meta["context"]["last_transaction"])
         self.assertEqual(meta["context"]["pending_boundary"]["note"], "a private settlement is pending (details withheld)")
         pending = [r[0] for r in self.db.execute("SELECT id FROM pending")]
         for path in self.inbox.iterdir():
@@ -143,6 +151,20 @@ class BugReports(unittest.TestCase):
             self.assertNotIn(SECRET, body)
             for ident in pending:
                 self.assertNotIn(ident, body)
+
+    def test_a_flagged_public_action_on_the_dm_route_is_not_copied(self):
+        # QA (Codex d451c7b): flags and op names do not bind the route to what the player saw. A DM-route roll marked
+        # public, with a sealed fact in its reason and an identifying receipt id, must not reach the report.
+        self.commit("ambush-" + SECRET, [dict(op="dice", count=1, sides=20, flat=0, reason=SECRET, public=True)],
+                    (13,), dm=True)
+        out = self.report(viewer="pc")
+        self.assertTrue(out["saved"])
+        for path in self.inbox.iterdir():
+            body = path.read_text()
+            self.assertNotIn(SECRET, body)
+            self.assertNotIn('"faces"', body)
+        last = json.loads(Path(out["destination"]["metadata"]).read_text())["context"]["last_transaction"]
+        self.assertEqual(last["receipt_sha256"], hashlib.sha256(("ambush-" + SECRET).encode()).hexdigest())
 
     # Replay and failure -----------------------------------------------------------------------------------------
     def test_exact_replay_does_not_duplicate_and_a_changed_retry_is_refused(self):
@@ -191,6 +213,82 @@ class BugReports(unittest.TestCase):
         self.assertFalse(out["saved"])
         self.assertIn("disk full", out["reason"])
         self.assertFalse(any(p.suffix in (".json", ".md") for p in self.inbox.iterdir()))
+
+    def test_a_failed_markdown_write_leaves_no_sidecar_and_a_retry_saves_both(self):
+        # QA (Codex d451c7b): the sidecar is the commit record and is written last.
+        self.roll()
+        real = bugreport.os.replace
+        def fail_markdown(src, dst):
+            if str(dst).endswith(".md"):
+                raise OSError("markdown destination failed")
+            return real(src, dst)
+        with mock.patch("beta.bugreport.os.replace", side_effect=fail_markdown):
+            first = self.report(message="Report Bug: partial")
+        self.assertFalse(first["saved"])
+        self.assertFalse(any(p.suffix == ".json" for p in self.inbox.iterdir()))
+        again = self.report(message="Report Bug: partial")
+        self.assertEqual((again["saved"], again["replay"]), (True, False))
+        self.assertEqual(self.files(), [again["report_id"] + ".json", again["report_id"] + ".md"])
+
+    def test_a_replay_verifies_both_files_and_restores_a_missing_markdown(self):
+        self.roll()
+        first = self.report(message="Report Bug: x")
+        md = Path(first["destination"]["markdown"])
+        original = md.read_text()
+        md.unlink()                                                            # sidecar without its Markdown
+        again = self.report(message="Report Bug: x")
+        self.assertEqual((again["saved"], again["replay"], again["repaired"]), (True, True, True))
+        self.assertEqual(md.read_text(), original)
+        self.assertIn("restored", again["message"])
+        md.write_text("tampered")
+        self.assertTrue(self.report(message="Report Bug: x")["repaired"])
+        self.assertEqual(md.read_text(), original)
+        self.assertFalse(self.report(message="Report Bug: x")["repaired"])
+        md.unlink()
+        with mock.patch("beta.bugreport.os.replace", side_effect=OSError("still failing")):
+            refused = self.report(message="Report Bug: x")                    # never acknowledged when unverifiable
+        self.assertFalse(refused["saved"])
+        self.assertIn("still failing", refused["reason"])
+        self.assertEqual(refused["portable"]["metadata"]["report_id"], first["report_id"])
+        filed = bugreport.file_portable(dict(portable=refused["portable"], inbox=str(self.inbox), allow_ephemeral=True))
+        self.assertEqual((filed["replay"], filed["repaired"]), (True, True))   # recovered without duplication
+        self.assertEqual((md.read_text(), len(self.files())), (original, 2))
+
+    def test_portable_import_validates_identity_schema_and_containment(self):
+        self.roll()
+        out = bugreport.report(self.path, dict(id="r1", message="Report Bug: portable"))
+        base = dict(inbox=str(self.inbox), allow_ephemeral=True)
+        good = out["portable"]["metadata"]
+        outside = self.root / "outside"
+        outside.mkdir()
+        def bad(change, reason):
+            meta = json.loads(json.dumps(good))
+            change(meta)
+            with self.assertRaisesRegex(ValueError, reason):
+                bugreport.file_portable(dict(base, portable=dict(metadata=meta, markdown="ignored")))
+        bad(lambda m: m.update(report_id="../outside/BR-0000000000000000"), "not canonical")
+        bad(lambda m: m.update(report_id="BR-0000000000000000"), "not canonical")
+        bad(lambda m: m.update(request_id="other"), "not canonical")
+        bad(lambda m: m.update(format=1), "not a Caldris bug report")
+        bad(lambda m: m.update(extra="x"), "schema")
+        bad(lambda m: m.pop("triage"), "schema")
+        bad(lambda m: m.update(status="fixed"), "status")
+        bad(lambda m: m["host_supplied"].update(secret={"x": 1}), "host-supplied")
+        bad(lambda m: m.update(description=None), "inconsistent description")
+        self.assertEqual((self.files(), list(outside.iterdir())), ([], []))
+        (self.inbox / (good["report_id"] + ".json")).symlink_to(outside / "elsewhere.json")
+        with self.assertRaisesRegex(ValueError, "escapes the inbox"):
+            bugreport.file_portable(dict(base, portable=out["portable"]))
+        self.assertEqual(list(outside.iterdir()), [])
+        (self.inbox / (good["report_id"] + ".json")).unlink()
+        forged = dict(json.loads(json.dumps(good)), status="resolved")         # a forged file in the inbox is listed
+        (self.inbox / "BR-ffffffffffffffff.json").write_text(json.dumps(forged))
+        listed = bugreport.index(dict(base, status="all"))
+        self.assertEqual((listed["count"], [i["file"] for i in listed["invalid"]]), (0, ["BR-ffffffffffffffff.json"]))
+        with self.assertRaisesRegex(ValueError, "not canonical"):
+            bugreport.export_portable(dict(portable=dict(metadata=dict(good, report_id="BR-ffffffffffffffff")),
+                                           folder=str(outside)))
+        self.assertTrue(bugreport.file_portable(dict(base, portable=out["portable"]))["saved"])
 
     def test_reporting_never_writes_the_save_or_draws_dice(self):
         self.roll()
