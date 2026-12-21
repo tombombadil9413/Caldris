@@ -1137,6 +1137,7 @@
   "tests": [
    "test_integration.py::Facilities.test_endurance_expiry_clamps_the_current_actor_through_native_time_without_manual_reconciliation",
    "test_m8_round2_b.py::Round2.test_endurance_candidate_changes_effective_vit_and_clamps_at_expiry",
+   "test_qa_p2_beta.py::RestReceiptAtExpiry.test_receipt_sheet_and_retry_agree_when_a_temporary_maximum_expires",
    "test_qa_p2_consolidated.py::LedgerDispatch.test_installed_paths_are_not_listed_as_staged"
   ],
   "blocked": {
