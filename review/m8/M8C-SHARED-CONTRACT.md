@@ -178,3 +178,38 @@ Records the approved promotion of the original perk tranche (DECISIONS.md, "M8.1
 - **Journey `perk_pace`.** A solo traveller's perk pace is pinned in the journey's `terms` at departure and validated by `atlas.pinned_pace` against reviewed values. Absent on older journeys. A declared party keeps group pace.
 - **Accepted interpretations, scoped to these perks only:** stationary marksman bonus only in battle; routine native stabilization as qualified treatment; effective STR for armor requirements; Armor Breaker reduces worn armor DR only; extra shove displacement is DM-resolved if space permits; solo travel pace pins with party pace unchanged.
 - **Readers.** Prior readers fail closed on saves holding newly executable perks. Reverse compatibility is not promised.
+
+## v3 · state amendment at the M8.2 limited-use baseline (2026-12-21)
+
+Records the approved promotion of the corrected M8.2 limited-use lifecycle (DECISIONS.md, "M8.2 — corrected limited-use lifecycle acceptance", e41bc8b). The runtime is `e7ab3f8`, with fingerprint `304b1fb6…`, 45 members, build `6.0-master-M8.2` and **schema 9**. The new layout members are `engine/limited.py` and `engine/m82-schema.sql`. Details are in [M82-LIMITED-USE.md](M82-LIMITED-USE.md) and [M82-MIGRATION-FIX.md](M82-MIGRATION-FIX.md).
+
+**Limited-use lifecycle (`engine/limited.py`):**
+- One `perk_use` row per spent use. Its key is actor, pinned perk id and version, authored scope and native scope identity, with foreign keys to the actor and to a perk content row.
+- The scope comes from the mapped effect key (`catalogue_map.USE_SCOPES`, one per perk), never from the caller.
+- Identities:
+  - turn `B<b>:R<r>:T<pos>`;
+  - round `B<b>:R<r>`;
+  - encounter `E<n>`, which advances only when the guard rises;
+  - rest `C<n>`, the actor's completed safe 8-hour blocks.
+- Turn and round rows end with the battle. Encounter rows and defeat history end only at the genuine close: `encounter` false, or `end_battle` without `encounter_continues`.
+- No reset by battle restart, re-declaration, respec or rebuy, equipment swap, export/restore, retry, rejected batch or pause.
+- One kernel transaction covers the whole use.
+
+**Defeat history.** A `defeat` row records each creature taken from alive to 0 HP inside the current encounter. It is native event history, read by Relentless Assault.
+
+**Audit.** `limited.audit` refuses uses or defeats outside their current scope identity, future revisions or identities, wrong authored scopes, unknown actors or perks, and incomplete defeat history outside an encounter. It runs through `portable.validate`.
+
+**Accepted interpretations, scoped to this cohort only and not blanket rules:**
+- pre-declared reactives (Indomitable, Hold the Line);
+- conditional perks apply automatically;
+- the Relentless threat ruling is DM-adjudicated, with every checkable condition native;
+- battle-only scopes fail closed outside a managed battle;
+- Second Wind at full SP recovers 0.
+
+**Migration.** Schema 8 to 9 at verified restore and `migrate-m4…m61`, for every fingerprinted schema-8 build. The M8.0 path runs `upgrade_m80` (#17) first.
+- The use history starts empty.
+- An inherited active encounter gets identity 1 and `defeats=0`. Relentless is refused for the rest of that encounter, including through continuation and restart. It normalises only at the genuine close (#18). No historical defeat is invented.
+- A battle outside an encounter is refused.
+- Prior readers refuse schema 9 explicitly.
+
+**Still blocked:** C-NEGOTIATION, C-FEAR, C-ONGOING and C-PRONE (not ruled). Perks: 76 complete (72 purchasable, 4 prerequisite-locked), 11 partial, 38 pending, 25 blocked.

@@ -270,3 +270,10 @@ Records the approved promotion of Codex's item consumers (DECISIONS.md, "M8.1 �
 | Thermal Shunt | **Staged.** The call site exposes damage kinds, not a stable per-event component key (`E-COMPONENT-KEY`). The recommendation, not a ruling, is a key fixed before RNG. |
 
 Shared-engine ownership reverts to Claude after this delegated tranche. Developer assignments stay sequential.
+
+## v4 · state amendment at the M8.2 limited-use baseline (2026-12-21)
+
+Records the M8.2 promotion (DECISIONS.md e41bc8b): runtime `e7ab3f8`, fingerprint `304b1fb6…`, 45 members, build `6.0-master-M8.2`, **schema 9**. No item interface in §§1–5 or v3 changes.
+- Item charges and energy keep their own lot records. The M8.2 `perk_use` table holds only perk rows; a non-perk row is refused by foreign key. Item uses are not migrated onto it.
+- Item-bearing saves upgrade to schema 9 through the same verified restore. The #17 and M8.1 item restrictions are unchanged.
+- Thermal Shunt (`E-COMPONENT-KEY`), Q-M8D-01–03, reservoirs and catalogue binding acquisition stay unapproved.

@@ -1,0 +1,27 @@
+{
+ "production_merge": "35fa83ce1d2ce0d4bc3f7546c7183337c81490ae",
+ "parents": "929ef845699f74bc4822c3089d1e5a4dfc9ec45c b3978874b8839d14a2631ce963de782badec6600",
+ "approved_runtime": "e7ab3f82e5d49104328da0649364ab31d29b3328",
+ "reviewed_delivery": "b3978874b8839d14a2631ce963de782badec6600",
+ "prior_production": "786b15d1f3ca74e0f6c4f4afc5818d321af5309e",
+ "build": "6.0-master-M8.2",
+ "schema": 9,
+ "runtime": {
+  "version": 1,
+  "sha256": "304b1fb658d9ec2f419bba9d4e623d6830fcb2bf8a8ae5deef8d6f3db6d681b8",
+  "members": 45
+ },
+ "runtime_match": true,
+ "files_differing_from_delivery": [
+  "DECISIONS.md",
+  "spec/NEXT_CLAUDE_M82_SHARED_PRIMITIVES.md"
+ ],
+ "post_merge": {
+  "issue_18_reproduction": "active, battle, continued: validate/export/re-restore/exact retry/next encounter OK at 35fa83c (reproduction-production.json)",
+  "focused": {
+   "3.12.3": "156 tests OK, 0 warnings",
+   "3.13.18": "156 tests OK, 18 ResourceWarning lines (test-harness connections)"
+  },
+  "fingerprint_export": "inherited battle save restored and re-exported at 35fa83c: 304b1fb6, 45 members"
+ }
+}
