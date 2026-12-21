@@ -8,14 +8,14 @@
    "version": 1
   }
  },
- "parent_commit": "7c31d0d61e7b1fa8d652844d0cec43585bb0ef03",
+ "parent_commit": "24fca2ac7d395f87d46bbabc5b1686a1ccfdbda0",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "engine/accounts.py": "017c17d3183e919b8476a54517da5b7e5aafe6d0a5cbc83e25d3a438041b78c9",
   "engine/adjudication.py": "d47acb1eb84411ba30d9005bda0ce4e4ef09d246841f531274cef2846693ab73",
   "engine/ancestry.py": "9647a387d115bfddd05e277507ddd9c42c490d9edb9e1422c7eecf0c06b721a0",
-  "engine/antimagic.py": "5c4df65e3f702ce2a896ce0995bbe346f13c38754e2b61566dbcd1a31f194e5e",
+  "engine/antimagic.py": "12fa5073905a90d40f696b6b196a6024e438d225e6a22e3e18dc5dd0e81eb7d4",
   "engine/atlas.py": "51cd6ab50a206bc7c27da3a7dad5df930c54f273bbd28faf4f70150c31998fd2",
   "engine/author.py": "5a3f8e80a635182567e25c92aad92d4d96b16c63fe8ebd0ae3721dcdbd089bcb",
   "engine/bindings.py": "2a098fd37352d6b5233b492f62445cb03ca508da9edefca2f4e8c5c03ee18d6d",
@@ -51,7 +51,7 @@
   "tests/test_characters.py": "93f79b581325584ac754541116a64e694578e6a0f010822b7985f014c12ea0ea",
   "tests/test_directive.py": "6e0961085baa410ef8c98b01c1bf57a8f7854d9c5369d5c8df64746f35c99545",
   "tests/test_foundation.py": "0d302a9efd6fe0d601c755bb87ab3982f30c15b2a1d7059da01fcee02d9d6882",
-  "tests/test_integration.py": "a09a2e02e97c2e7c3bbf6b18bb32e4a52d3b438e7696d580ff2354182e22b47c",
+  "tests/test_integration.py": "028ecc8380781fcca67f7f1d41693b89d665b60d4742e53bc934bfb149f801ab",
   "tests/test_m3.py": "a41bf0768bf27f09e79731b9ef91c6c7b2f6eb966529d241750080c2136c256b",
   "tests/test_m4.py": "73fd20cea061cb625df3abf471928da9f690210c774d133bfde8b4544037834e",
   "tests/test_m41_directive.py": "b5eecbda18625dd1dc08ad2b186d2bd7534eaed47c0d566c5433d57043493f75",
