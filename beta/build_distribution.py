@@ -33,7 +33,7 @@ def included(name):
     path = PurePosixPath(name)
     if path.parts[0] == "spec" or name.endswith(".pyc") or "__pycache__" in path.parts:
         return False
-    if path.parts[:2] == ("review", "beta") and len(path.parts) > 2 and path.parts[2].startswith("distribution-"):
+    if path.parts[:2] == ("review", "beta") and len(path.parts) > 2 and path.parts[2].startswith(("distribution-", "launch-")):
         return False   # earlier published host candidates are delivered separately, never nested in a later one
     return not any(part.startswith("integration-evidence") for part in path.parts)
 
