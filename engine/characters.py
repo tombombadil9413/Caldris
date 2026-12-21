@@ -613,9 +613,13 @@ def dispatch(db,a,rev,rng,aid,slot):
         require(not db.execute("select 1 from battle").fetchone(),"managed battle in progress")
         actor["rest_until"]=None
         db.execute("update actor set document=? where id=?",(kernel.encode(actor),ident))
+        from . import limited
+        was=limited.guard_active(db)
         if not boolean(a["active"]):
             from .creatures import end_encounter
             end_encounter(db)   # R-M8-09(b): the scene's end ends its unspent riders
+            if was: limited.end_encounter(db)   # M8.2: its limited uses and defeat history end with it
+        elif not was: limited.begin_encounter(db)   # a new encounter identity only when the guard rises
         db.execute("update encounter_guard set active=?",(boolean(a["active"]),))
         return {"encounter_active":a["active"]}
     actor=load(db,ident)
@@ -720,6 +724,8 @@ def dispatch(db,a,rev,rng,aid,slot):
         if duration>=min([600]+perk_effects(db,actor).get("sp_rest_seconds",[])): pools["sp"]=maxima["sp"]
         blocks=duration//28800-previous//28800
         if blocks: actor["vitality"]=0
+        from .limited import complete_rest
+        complete_rest(db,ident,blocks)   # M8.2: a completed safe eight-hour rest block starts a new rest cycle
         # Rapid Recovery / Seasoned Body: each perk's share of normal maximum HP is rounded down on its own.
         extra=sum(maxima["hp"]*pct//100 for pct in perk_values(db,actor["perks"],"rest_hp_pct"))
         recovery=blocks*((maxima["hp"]+1)//2+extra)
@@ -795,6 +801,8 @@ def migrate(source, destination, expected=1):
                     new.executescript((kernel.ROOT/"engine/m61-schema.sql").read_text())
                     from . import atlas
                     atlas.upgrade(new)
+                from . import limited
+                limited.upgrade(new)   # M8.2 schema 9: no limited-use history exists in a legacy save
                 from . import timeline
                 reviews=timeline.queue_legacy_review(new)
                 new.commit()
@@ -802,7 +810,7 @@ def migrate(source, destination, expected=1):
             finally: new.close()
             os.link(copy,dst)
     finally: old.close()
-    return {"schema":8,"resume":original,"migration_review":reviews}
+    return {"schema":9,"resume":original,"migration_review":reviews}
 
 
 def validate_saved_characters(db):

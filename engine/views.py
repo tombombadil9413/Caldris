@@ -21,6 +21,10 @@ def _sheet(db, viewer, q):
     data["skills"] = {k: dict(rank_range=v["rank_range"]) for k, v in s["skills"].items()}
     data["perks"] = s.get("perks", [])
     actor = characters.load(db, viewer)
+    from . import limited
+    uses = limited.player_view(db, viewer, actor)
+    if uses:   # M8.2: only when the viewer holds a limited-use perk, so existing sheets are unchanged
+        data["limited_uses"] = uses
     if "ancestry_selection" in actor:   # M8C: the authored public ancestry text and the confirmed choices only
         from . import ancestry
         data["ancestry"] = ancestry.player_view(db, ancestry.restored(db, actor))
@@ -142,6 +146,7 @@ def text(name, data):
         lines += [f"{k} · rank {v['rank_range'][0]}" + ("" if v["rank_range"][0] == v["rank_range"][1] else f"–{v['rank_range'][1]}")
                   for k, v in data["skills"].items()]
         lines += [f"Condition · {c['kind']}" for c in data["conditions"]]
+        lines += [f"Perk use · {u['perk']['id']} · once per {u['scope']} · {u['state']}" for u in data.get("limited_uses", [])]
         if "ancestry" in data:
             from .ancestry import player_text
             lines += ["Ancestry", player_text(data["ancestry"])]

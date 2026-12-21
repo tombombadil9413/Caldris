@@ -2,6 +2,8 @@
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
+**Unapproved candidate (2026-12-20): M8.2 limited-use lifecycle** on `m82-limited-use`, build `6.0-master-M8.2`, schema 9, runtime `61786cf`, fingerprint `26a3cca4…` with 45 members ([M82-LIMITED-USE.md](M82-LIMITED-USE.md)). It is corrected for issue #18 at runtime `e7ab3f8`, fingerprint `304b1fb6…` ([M82-MIGRATION-FIX.md](M82-MIGRATION-FIX.md)): 480 tests OK on 3.12.3 and 3.13.18, kit `50ccc7b1…`. #18 stays open pending independent confirmation. It awaits review, and the baseline below remains the approved production head.
+
 **Current baseline (2026-12-20): M8.1 with the original perk tranche.** Production runtime `994719b`, fingerprint `8c492e2c…` with 43 members ([M81-PERK-CONSOLIDATION.md](M81-PERK-CONSOLIDATION.md)). Perks: 66 complete (60 purchasable, 6 prerequisite-locked), 13 partial, 50 pending, 21 blocked. Enchantments: 13 prebound executable, 87 staged; all 100 binding techniques staged.
 
 **Earlier M8.1 item-consumer baseline.** Runtime `1a50129`, fingerprint `5088dbd7…` with 43 members ([M81-ITEM-CONSOLIDATION.md](M81-ITEM-CONSOLIDATION.md)).

@@ -1,0 +1,390 @@
+{
+  "paths": {
+    "active": {
+      "closed_serial": [
+        1,
+        1,
+        1
+      ],
+      "exact_retry": true,
+      "export_after_close": "ok",
+      "input": {
+        "build": "6.0-master-M8.1",
+        "revision": 20,
+        "schema": 8
+      },
+      "next_encounter": {
+        "defeat": [
+          2,
+          "courier"
+        ],
+        "relentless_recovered_sp": 3,
+        "serial": [
+          2,
+          2,
+          1
+        ]
+      },
+      "next_steps": [
+        {
+          "op": "encounter",
+          "revision": 25,
+          "serial": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "start_battle",
+          "revision": 26,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "spend_resource",
+          "revision": 27,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "attack",
+          "revision": 28,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        }
+      ],
+      "re_restore_serial": [
+        1,
+        1,
+        1
+      ],
+      "restored_schema": 9,
+      "restored_serial": [
+        1,
+        0,
+        0
+      ],
+      "steps": [
+        {
+          "op": "encounter",
+          "revision": 21,
+          "serial": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "start_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "attack+relentless",
+          "refused": "this encounter's defeat history predates M8.2",
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "end_battle",
+          "revision": 23,
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "encounter",
+          "revision": 24,
+          "serial": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verify_after_close": "ok"
+    },
+    "battle": {
+      "closed_serial": [
+        1,
+        1,
+        1
+      ],
+      "exact_retry": true,
+      "export_after_close": "ok",
+      "input": {
+        "build": "6.0-master-M8.1",
+        "revision": 21,
+        "schema": 8
+      },
+      "next_encounter": {
+        "defeat": [
+          2,
+          "courier"
+        ],
+        "relentless_recovered_sp": 3,
+        "serial": [
+          2,
+          2,
+          1
+        ]
+      },
+      "next_steps": [
+        {
+          "op": "encounter",
+          "revision": 23,
+          "serial": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "start_battle",
+          "revision": 24,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "spend_resource",
+          "revision": 25,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "attack",
+          "revision": 26,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        }
+      ],
+      "re_restore_serial": [
+        1,
+        1,
+        1
+      ],
+      "restored_schema": 9,
+      "restored_serial": [
+        1,
+        1,
+        0
+      ],
+      "steps": [
+        {
+          "op": "attack+relentless",
+          "refused": "this encounter's defeat history predates M8.2",
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "end_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verify_after_close": "ok"
+    },
+    "continued": {
+      "closed_serial": [
+        1,
+        2,
+        1
+      ],
+      "exact_retry": true,
+      "export_after_close": "ok",
+      "input": {
+        "build": "6.0-master-M8.1",
+        "revision": 21,
+        "schema": 8
+      },
+      "next_encounter": {
+        "defeat": [
+          2,
+          "courier"
+        ],
+        "relentless_recovered_sp": 3,
+        "serial": [
+          2,
+          3,
+          1
+        ]
+      },
+      "next_steps": [
+        {
+          "op": "encounter",
+          "revision": 26,
+          "serial": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "start_battle",
+          "revision": 27,
+          "serial": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "op": "spend_resource",
+          "revision": 28,
+          "serial": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "op": "attack",
+          "revision": 29,
+          "serial": [
+            2,
+            3,
+            1
+          ]
+        }
+      ],
+      "re_restore_serial": [
+        1,
+        2,
+        1
+      ],
+      "restored_schema": 9,
+      "restored_serial": [
+        1,
+        1,
+        0
+      ],
+      "steps": [
+        {
+          "op": "end_battle",
+          "revision": 22,
+          "serial": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "start_battle",
+          "revision": 23,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "op": "attack+relentless",
+          "refused": "this encounter's defeat history predates M8.2",
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "op": "export+verified restore",
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "op": "attack+relentless",
+          "refused": "this encounter's defeat history predates M8.2",
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "op": "end_battle",
+          "revision": 24,
+          "serial": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "op": "encounter",
+          "revision": 25,
+          "serial": [
+            1,
+            2,
+            1
+          ]
+        }
+      ],
+      "verify_after_close": "ok"
+    }
+  },
+  "python": "3.13.18",
+  "rebuilt": {
+    "active": {
+      "build": "6.0-master-M8.1",
+      "revision": 20,
+      "serial": [
+        1,
+        0,
+        0
+      ]
+    },
+    "battle": {
+      "build": "6.0-master-M8.1",
+      "revision": 21,
+      "serial": [
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "runtime": {
+    "members": 45,
+    "sha256": "304b1fb658d9ec2f419bba9d4e623d6830fcb2bf8a8ae5deef8d6f3db6d681b8",
+    "version": 1
+  },
+  "sha256": "50ccc7b15b9af937c21ad9abf34cd2dd32d0e2bd9e645f0f754a6faa7e4699d9"
+}

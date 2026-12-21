@@ -51,8 +51,8 @@ class MigrationBase(Fixture):
         subprocess.run([sys.executable, "-B", "-c", LEGACY], input=json.dumps(x), cwd=old, text=True, check=True)
         return old/"fixture.sqlite"
 
-    def open(self, path):
-        db = kernel.connect(path)
+    def open(self, path, version=9):
+        db = kernel.connect(path, version)
         self.addCleanup(db.close)
         return db
 
@@ -114,9 +114,12 @@ class Migration(MigrationBase):
         characters.migrate(self.legacy(), self.root/"up.sqlite", 7)
         plain = sqlite3.connect(self.root/"up.sqlite")
         plain.execute("DELETE FROM pending")  # The 643a632 migration result
+        for table in ("perk_use", "defeat", "rest_cycle", "scope_serial"):   # which predates the M8.2 schema 9
+            plain.execute(f"DROP TABLE {table}")
+        plain.execute("PRAGMA user_version=8")
         plain.commit()
         plain.close()
-        db = self.open(self.root/"up.sqlite")
+        db = self.open(self.root/"up.sqlite", 8)
         with self.assertRaisesRegex(ValueError, "migrate-m61"):
             portable.validate(db)
         before = (self.root/"up.sqlite").read_bytes()
@@ -233,7 +236,9 @@ class Transfer(Fixture):
                               "@"+str(CHECKPOINT.with_suffix(".receipt.json"))], capture_output=True, text=True, check=True)
         result = json.loads(out.stdout)
         self.assertEqual((result["legacy"], result["runtime"], result["build"]), (True, None, portable.M61_BUILD))
-        db = kernel.connect(self.root/"c/state.sqlite")
+        with self.assertRaisesRegex(ValueError, "incompatible foundation database"):
+            kernel.connect(self.root/"c/state.sqlite")            # M8.2: a legacy schema 8 file needs migrate-m61
+        db = kernel.connect(self.root/"c/state.sqlite", 8)
         self.addCleanup(db.close)
         with self.assertRaisesRegex(ValueError, "staging is paused"):
             kernel.transact(db, dict(id="go", expected_revision=0, actions=[dict(op="advance", seconds=1)]))

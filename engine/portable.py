@@ -8,16 +8,19 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M8.1"
+BUILD="6.0-master-M8.2"
+M81_BUILD="6.0-master-M8.1"
 M80_BUILD="6.0-master-M8.0"
 M72_BUILD="6.0-master-M7.2"
 M71_BUILD="6.0-master-M7.1"
 M70_BUILD="6.0-master-M7.0"
-FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,M80_BUILD,BUILD)
-M8_BUILDS=(M80_BUILD,BUILD)
+FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,M80_BUILD,M81_BUILD,BUILD)
+M8_BUILDS=(M80_BUILD,M81_BUILD,BUILD)
 M8_FILES={"engine/catalogue_map.py","engine/creatures.py"}
 # M8.1 layout revision: the ancestry runtime. M8.0 archives keep their exact M8.0 layout.
 M81_FILES={"engine/ancestry.py"}
+# M8.2 schema 9: the limited-use lifecycle. M8.0/M8.1 (schema 8) archives keep their exact layouts and are upgraded.
+M82_FILES={"engine/limited.py","engine/m82-schema.sql"}
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.
@@ -76,6 +79,9 @@ def validate(db,migrating=False):
             accounts.audit_projections(db)
             from . import world
             world.audit(db,migrating)
+    if db.execute("pragma user_version").fetchone()[0] >= 9:
+        from . import limited
+        limited.audit(db)
     return s
 
 
@@ -90,7 +96,7 @@ def restore(src,destination,migrating=False):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(M72_BUILD,8),(M80_BUILD,8),(BUILD,8)),"incompatible version")
+            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(M72_BUILD,8),(M80_BUILD,8),(M81_BUILD,8),(BUILD,9)),"incompatible version")
             require(all(not n.startswith(("/","\\")) and ".." not in n.split("/") and "\\" not in n for n in names),"invalid member path")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
             required={"DECISIONS.md","M3-REVIEW.md","state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/encounter.py","engine/spells.py","engine/catalogue_pins.py","engine/perk_review.py","engine/combat-schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
@@ -100,8 +106,10 @@ def restore(src,destination,migrating=False):
                 required.update(M7_FILES)
                 if manifest["build"] in M8_BUILDS:
                     required.update(M8_FILES)
-                if manifest["build"]==BUILD:
+                if manifest["build"] in (M81_BUILD,BUILD):
                     required.update(M81_FILES)
+                if manifest["build"]==BUILD:
+                    required.update(M82_FILES)
                 require(manifest.get("runtime")==fingerprint(manifest["digests"]),"runtime fingerprint mismatch")
             else:
                 require("runtime" not in manifest,"unexpected runtime field in legacy manifest")
@@ -123,6 +131,10 @@ def restore(src,destination,migrating=False):
             if manifest["build"]==M80_BUILD:
                 from .creatures import upgrade_m80
                 upgrade_m80(db)   # issue #17: early M8.0 creature records, fail closed where ambiguous
+            if manifest["schema"]==8 and manifest["build"] in FINGERPRINTED:
+                validate(db,migrating)   # the exact older state first, then the schema 9 upgrade (M8.2)
+                from .limited import upgrade
+                upgrade(db)
             s=validate(db,migrating)
             require(s==json.loads((stage/"resume.json").read_text()),"resume mismatch")
             require(manifest["save_uid"]==s["save_uid"] and manifest["revision"]==s["revision"],"save identity mismatch")
@@ -143,10 +155,10 @@ def export(db,path):
         try: db.backup(snap);snap.row_factory=sqlite3.Row;s=validate(snap)
         finally: snap.close()
         files={p.relative_to(ROOT).as_posix():p.read_bytes() for p in (ROOT/"engine").glob("*.py")}
-        for name in ("dm/PROTOCOL.md","README.md","DECISIONS.md","M2-REVIEW.md","caldris.py","engine/schema.sql","engine/character-schema.sql","engine/combat-schema.sql","engine/m4-schema.sql","M3-REVIEW.md","M4-REVIEW.md","engine/settlement-schema.sql","CATALOGUE-INTEGRATION.md","engine/m5-schema.sql","catalogues/reference-prices-v2.json","M5-REVIEW.md","catalogues/m6-pins.json","engine/m6-schema.sql","engine/m61-schema.sql"): files[name]=(ROOT/name).read_bytes()
+        for name in ("dm/PROTOCOL.md","README.md","DECISIONS.md","M2-REVIEW.md","caldris.py","engine/schema.sql","engine/character-schema.sql","engine/combat-schema.sql","engine/m4-schema.sql","M3-REVIEW.md","M4-REVIEW.md","engine/settlement-schema.sql","CATALOGUE-INTEGRATION.md","engine/m5-schema.sql","catalogues/reference-prices-v2.json","M5-REVIEW.md","catalogues/m6-pins.json","engine/m6-schema.sql","engine/m61-schema.sql","engine/m82-schema.sql"): files[name]=(ROOT/name).read_bytes()
         files.update({"state.sqlite":(temp/"state.sqlite").read_bytes(),"resume.json":encode(s).encode()})
         digests={k:sha(v) for k,v in files.items()}
-        manifest={"build":BUILD,"schema":8,"save_uid":s["save_uid"],"revision":s["revision"],"digests":digests,"runtime":fingerprint(digests)}
+        manifest={"build":BUILD,"schema":9,"save_uid":s["save_uid"],"revision":s["revision"],"digests":digests,"runtime":fingerprint(digests)}
         with ZipFile(temp/"save.zip","x",ZIP_DEFLATED) as z:
             for k,v in files.items(): z.writestr(k,v)
             z.writestr("manifest.json",encode(manifest))

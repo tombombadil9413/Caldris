@@ -1,0 +1,57 @@
+{
+  "archive": "Caldris-M82-Migration-Fix.zip",
+  "build": "6.0-master-M8.2",
+  "engine": "e7ab3f82e5d49104328da0649364ab31d29b3328",
+  "inputs": {
+    "active": {
+      "build": "6.0-master-M8.1",
+      "revision": 20,
+      "runtime": {
+        "members": 43,
+        "sha256": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62",
+        "version": 1
+      },
+      "sha256": "be3c52fcbac94d75131f4436966c49ca4385009bac60c15ade3f6e26c6fb88cf",
+      "steps": [
+        {
+          "active": true,
+          "actor": "hero",
+          "op": "encounter"
+        }
+      ]
+    },
+    "battle": {
+      "build": "6.0-master-M8.1",
+      "revision": 21,
+      "runtime": {
+        "members": 43,
+        "sha256": "8c492e2c574e6f36ff8291fde8d8f5d37a0e3799adbbb0eb93ad8b9034c47b62",
+        "version": 1
+      },
+      "sha256": "1d058e6f0d3407e6aeb3c955d57f68598b6dbe8da2bfde326159ed9b6ab1cb7a",
+      "steps": [
+        {
+          "active": true,
+          "actor": "hero",
+          "op": "encounter"
+        },
+        {
+          "actors": [
+            "hero",
+            "courier"
+          ],
+          "op": "start_battle",
+          "public": true
+        }
+      ]
+    }
+  },
+  "m81_kit_sha256": "28d1ae7a5ede69326b7244f858b1d5236457f3b72471c037ca53addf0457e9db",
+  "m81_seed_sha256": "057a7600574e3eb72029e47f126c33708080db9d4d64c4f2d955fe64ab4851e8",
+  "runtime": {
+    "members": 45,
+    "sha256": "304b1fb658d9ec2f419bba9d4e623d6830fcb2bf8a8ae5deef8d6f3db6d681b8",
+    "version": 1
+  },
+  "sha256": "50ccc7b15b9af937c21ad9abf34cd2dd32d0e2bd9e645f0f754a6faa7e4699d9"
+}

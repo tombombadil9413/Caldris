@@ -195,7 +195,7 @@ class Runtime(unittest.TestCase):
         receipt = portable.export(self.db, self.dir / "save.zip")
         with ZipFile(self.dir / "save.zip") as z:
             manifest = json.loads(z.read("manifest.json"))
-        self.assertEqual(manifest["build"], "6.0-master-M8.1")
+        self.assertEqual(manifest["build"], portable.BUILD)
         self.assertIn("engine/ancestry.py", manifest["digests"])
         portable.verified_restore(self.dir / "save.zip", self.dir / "slot", receipt["sha256"])
         with closing(kernel.connect(self.dir / "slot/state.sqlite")) as again:
@@ -261,7 +261,7 @@ class M80Reader(unittest.TestCase):
             kernel.transact(db, dict(id="after-upgrade", expected_revision=rev, actions=[dict(op="advance", seconds=60)]))
             portable.validate(db)
             receipt2 = portable.export(db, self.dir / "next.zip")
-        self.assertEqual(receipt2["build"], "6.0-master-M8.1")   # it continues under the new build
+        self.assertEqual(receipt2["build"], portable.BUILD)   # it continues under the current build
         self.assertEqual(FROZEN.read_bytes()[:4], b"PK\x03\x04")  # the frozen archive itself is unchanged
 
     def test_ambiguous_or_partial_early_records_fail_closed(self):

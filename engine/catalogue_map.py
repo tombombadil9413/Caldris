@@ -1018,7 +1018,22 @@ PERK_EFFECTS = {
     "mundane_craft_check": "completion check bonus: craft recipe, no mana, every output a non-consumable object",
     "mundane_craft_quality_dc_reduction": "superior and masterwork quality DC reduction on that same check",
     "foot_terrain_bonus": "solo on-foot terrain multiplier bonus in forest, hills or swamp (cap 100)",
+    # M8.2 limited-use lifecycle (engine/limited.py): a key listed in USE_SCOPES spends one perk_use per scope.
+    "second_wind_sp": "use_perk action in an encounter: recover SP up to maximum",
+    "relentless_sp": "SP recovered when a DM-claimed melee attack reduces a hostile threat to 0 HP",
+    "opportunist_d6": "d6 precision damage on a finesse or ranged weapon hit with net advantage",
+    "refuse_death_seconds": "seconds added to the initial dying window from lethal damage",
+    "indomitable": "declared reroll of a failed injury resistance check",
+    "quick_draw": "free hand/carried weapon or focus move once the round's native free draw is spent",
+    "unflagging_sp": "SP off one paid physical maneuver of at least 2 SP",
+    "mana_nexus_mp": "MP restored by ten uninterrupted minutes of meditation",
+    "hold_the_line_sp": "reaction SP for advantage against a shove or a pulling grapple",
+    "hold_the_line_free": "Hold the Line costs 0 SP",
 }
+# The authored scope of each limited-use key (one per perk).
+USE_SCOPES = {"second_wind_sp": "encounter", "relentless_sp": "round", "opportunist_d6": "round",
+              "refuse_death_seconds": "encounter", "indomitable": "encounter", "quick_draw": "turn",
+              "unflagging_sp": "turn", "mana_nexus_mp": "rest"}
 # Bows and crossbows by pinned catalogue id (a sling is an Archery weapon but neither).
 BOWS = frozenset({"weapon.shortbow", "weapon.longbow", "weapon.composite_bow", "weapon.light_crossbow",
                   "weapon.heavy_crossbow", "weapon.hand_crossbow"})
@@ -1042,6 +1057,10 @@ PERK_BLOCKED = {
     "C-STEALTH": "no native stealth pace penalty to remove",
     "C-GRIP": "no native weapon-grip state (one/two hands) beyond the held profile",
     "C-LOAD": "no per-item wearer-load selection",
+    "C-NEGOTIATION": "no native negotiation or social-encounter identity to scope a use (M8.2 source question)",
+    "C-FEAR": "no native ongoing fear effect that permits a new resistance check (M8.2 source question)",
+    "C-ONGOING": "the trigger 'resistance check to an ongoing supernatural effect' is not established natively (M8.2 source question)",
+    "C-PRONE": "native standing from prone costs the action (release route recover), not movement (M8.2 source question)",
 }
 
 
@@ -1058,8 +1077,11 @@ PERK_GROUP_CAPS = {"vit_ambient": 3}   # Weathered: "compatible with Resilient b
 
 def _p(maxima=None, checks=(), pending=None, blocked=None, effects=None):
     assert set(effects or {}) <= set(PERK_EFFECTS)
+    scopes = {USE_SCOPES[key] for key in effects or {} if key in USE_SCOPES}
+    assert len([key for key in effects or {} if key in USE_SCOPES]) <= 1
     return dict(maxima=dict(maxima or {}), checks={c["purpose"]: c for c in checks},
-                pending=dict(pending or {}), blocked=dict(blocked or {}), effects=dict(effects or {}))
+                pending=dict(pending or {}), blocked=dict(blocked or {}), effects=dict(effects or {}),
+                uses=scopes.pop() if scopes else None)
 
 
 PERKS = {
@@ -1078,7 +1100,7 @@ PERKS = {
     "perk.str.shield_ram": _p(blocked={"shield bash with a free shove": "C-MANEUVER"}),
     "perk.str.siegebreaker": _p(blocked={"double damage against structures": "C-OBJECT"}),
     "perk.str.brutal_critical": _p(effects={"brutal_critical_dice": 1}),
-    "perk.str.relentless_assault": _p(pending={"recover 3 SP on a genuine defeat, once per round": "P-ONCE"}),
+    "perk.str.relentless_assault": _p(effects={"relentless_sp": 3}),
     "perk.str.crushing_hold": _p(pending={"1d6+STR while maintaining a grapple": "P-COMBAT"}),
     "perk.str.linebreaker": _p(blocked={"follow a Driving Charge target": "C-MANEUVER"}),
     "perk.str.shield_fortress": _p(pending={"Block reduces the attack's physical damage by 2": "P-COMBAT"}),
@@ -1088,7 +1110,7 @@ PERKS = {
     # AGI
     "perk.agi.fleetfoot": _p({"movement_m": 3}),
     "perk.agi.light_fingers": _p(checks=[_sc("discreet manipulation or theft", ("Sleight of Hand",))]),
-    "perk.agi.quick_draw": _p(pending={"free weapon or focus switch once per turn": "P-COMBAT"}),
+    "perk.agi.quick_draw": _p(effects={"quick_draw": 1}),
     "perk.agi.surefooted": _p(checks=[_sc("balance, land safely or traverse unstable footing", ("Acrobatics",),
                                           ("active", "resistance"))]),
     "perk.agi.marksmans_eye": _p(effects={"stationary_ranged_accuracy": 1}),
@@ -1101,9 +1123,9 @@ PERKS = {
     "perk.agi.precision_strike": _p(effects={"called_strike_dc_reduction": 2}),
     "perk.agi.riposte": _p(pending={"counterattack after a Parry-caused miss": "P-COMBAT"}),
     "perk.agi.longshot": _p(effects={"bow_effective_range_pct": 150}),
-    "perk.agi.opportunist": _p(pending={"1d6 precision damage with advantage, once per round": "P-ONCE"}),
+    "perk.agi.opportunist": _p(effects={"opportunist_d6": 1}),
     "perk.agi.vanishing_act": _p(blocked={"Stealth as part of movement to genuine concealment": "C-STEALTH"}),
-    "perk.agi.acrobatic_recovery": _p(effects={"resist_prone": 2}, pending={"stand from prone without movement once per turn": "P-ONCE"}),
+    "perk.agi.acrobatic_recovery": _p(effects={"resist_prone": 2}, blocked={"stand from prone without movement once per turn": "C-PRONE"}),
     "perk.agi.perfect_evasion": _p(pending={"+4 defense after a Dodge is beaten": "P-COMBAT"}),
     "perk.agi.phantom_step": _p(blocked={"5 m after Vanishing Act": "C-STEALTH"}),
     "perk.agi.peerless_precision": _p(pending={"Called Strike ignores 3 DR and gains +2": "P-COMBAT"}),
@@ -1113,7 +1135,7 @@ PERKS = {
     "perk.vit.resilient": _p({"injury": 2}, [_sc("environmental hazard", contexts=RES, attributes=("VIT",),
                                                  group="vit_ambient")]),
     "perk.vit.long_haul": _p(effects={"walk_speed_pct": 120}),
-    "perk.vit.second_wind": _p(pending={"recover 4 SP once per encounter": "P-ONCE"}),
+    "perk.vit.second_wind": _p(effects={"second_wind_sp": 4}),
     "perk.vit.weathered": _p(checks=[_sc("harmful ambient heat or cold", contexts=RES, attributes=("VIT",),
                                          group="vit_ambient")]),
     "perk.vit.rapid_recovery": _p({"rest_hp_pct": 15}),
@@ -1123,14 +1145,14 @@ PERKS = {
                                                  amount=3, excludes=("perk.vit.resilient",))]),
     "perk.vit.steady_march": _p(checks=[_sc("extended travel", ("Endurance",), ("active", "resistance"))],
                                 pending={"ignore the 75-100% load walking penalty": "P-TRAVEL"}),
-    "perk.vit.hold_the_line": _p(pending={"reaction for advantage against displacement or prone": "P-COMBAT"}),
-    "perk.vit.refuse_death": _p(pending={"+2 rounds of dying window once per encounter": "P-ONCE"}),
-    "perk.vit.immovable": _p(effects={"resist_grapple_shove": 2}, pending={"Hold the Line costs 0 SP": "P-COMBAT"}),
+    "perk.vit.hold_the_line": _p(effects={"hold_the_line_sp": 1}),
+    "perk.vit.refuse_death": _p(effects={"refuse_death_seconds": 12}),
+    "perk.vit.immovable": _p(effects={"resist_grapple_shove": 2, "hold_the_line_free": 1}),
     "perk.vit.seasoned_body": _p({"rest_hp_pct": 10}),
-    "perk.vit.unflagging": _p(pending={"one physical maneuver 1 SP less per turn": "P-COMBAT"}),
+    "perk.vit.unflagging": _p(effects={"unflagging_sp": 1}),
     "perk.vit.survivors_instinct": _p(checks=[_sc("noncombat hazard with severe injury or death at stake",
                                                   contexts=RES, attributes=("VIT",), grant="advantage")]),
-    "perk.vit.indomitable": _p(pending={"reroll a failed injury resistance once per encounter": "P-ONCE"}),
+    "perk.vit.indomitable": _p(effects={"indomitable": 1}),
     "perk.vit.marathoner": _p(pending={"first Sprint each turn free; full SP after 1 minute": "P-REST"}),
     "perk.vit.living_fortress": _p(pending={"incoming physical damage reduced by 3 after armor DR": "P-COMBAT"}),
     # INT
@@ -1182,7 +1204,7 @@ PERKS = {
                                                 contexts=RES, attributes=("SPI",), grant="advantage")],
                                     pending={"Spiritual Ward costs 1 SP": "P-COMBAT"}),
     "perk.spi.extreme_overcast": _p(pending={"Extreme Overcast": "P-MAGIC"}),
-    "perk.spi.mana_nexus": _p({"mp": 12}, pending={"meditation restores 8 MP once per rest cycle": "P-ONCE"}),
+    "perk.spi.mana_nexus": _p({"mp": 12}, effects={"mana_nexus_mp": 8}),
     "perk.spi.living_relic": _p({"capacity": 10}, blocked={"one wearable contributes 2 less load": "C-LOAD"}),
     # CHA
     "perk.cha.silver_tongue": _p(checks=[_sc("genuine conversation", ("Persuasion",))]),
@@ -1206,13 +1228,13 @@ PERKS = {
     "perk.cha.master_manipulator": _p(checks=[_sc("detect inconsistencies in stated motives"),
                                               _sc("deception exploiting a genuinely established motive",
                                                   ("Deception",), grant="advantage")]),
-    "perk.cha.second_offer": _p(pending={"one new check with a new concession per negotiation": "P-ONCE"}),
+    "perk.cha.second_offer": _p(blocked={"one new check with a new concession per negotiation": "C-NEGOTIATION"}),
     "perk.cha.trade_strategist": _p(checks=[_sc("plan procurement, distribution or inventory", ("Commerce",))],
                                     blocked={"x1.25 personal planning": "C-ACTIVITY"}),
-    "perk.cha.rally": _p(pending={"three allies retry fear once per combat": "P-ONCE"}),
+    "perk.cha.rally": _p(blocked={"three allies retry fear once per combat": "C-FEAR"}),
     "perk.cha.renowned_performer": _p(blocked={"+2 with a witness of a recent performance": "C-STATE"}),
     "perk.cha.born_leader": _p(pending={"Commanding Voice to three allies at 20 m": "P-COMBAT"}),
-    "perk.cha.legendary_presence": _p(pending={"+4 once per consequential social encounter": "P-ONCE"}),
+    "perk.cha.legendary_presence": _p(blocked={"+4 once per consequential social encounter": "C-NEGOTIATION"}),
     "perk.cha.master_of_masks": _p(blocked={"after 1 hour preparing a cover identity": "C-STATE"}),
     # Hybrids
     "perk.str_agi.weaponmaster": _p(pending={"versatile weapon +1 attack two-handed or +1 Parry one-handed": "P-COMBAT"}),
@@ -1249,7 +1271,7 @@ PERKS = {
     "perk.vit_spi.templar": _p(checks=[_sc("ongoing supernatural effect threatening bodily or spiritual integrity",
                                            contexts=RES, attributes=("VIT", "SPI"),
                                            excludes=("perk.vit.resilient", "perk.spi.inner_resolve"))]),
-    "perk.vit_spi.sanctified_endurance": _p(pending={"reroll a failed resistance once per encounter": "P-ONCE"}),
+    "perk.vit_spi.sanctified_endurance": _p(blocked={"reroll a failed resistance once per encounter": "C-ONGOING"}),
     "perk.vit_cha.guardian": _p(pending={"reaction for an adjacent ally's +2 defense": "P-COMBAT"}),
     "perk.vit_cha.last_bastion": _p(pending={"become the target instead": "P-COMBAT"}),
     "perk.int_spi.archmage": _p(pending={"+2 learning checks for hybrid spells": "P-MAGIC"},

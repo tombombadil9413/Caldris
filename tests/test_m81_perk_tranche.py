@@ -43,7 +43,10 @@ NEW = {   # exact executable facets added by this tranche
     "perk.str_vit.juggernaut": {"heavy_armor_surcharge_reduction": 1},
     "perk.agi_vit.trailblazer": {"foot_terrain_bonus": 10},
 }
-STILL_PARTIAL = {"perk.agi.acrobatic_recovery": "P-ONCE", "perk.vit.immovable": "P-COMBAT"}
+# M8.2 (tests/test_m82_limited_use.py) completed or reclassified the facets this tranche left pending.
+M82_ADDED = {"perk.vit.immovable": {"hold_the_line_free": 1}}
+STILL_BLOCKED = {"perk.agi.acrobatic_recovery": "C-PRONE"}
+M82_COUNTS = {"complete": 76, "partial": 11, "pending": 38, "blocked": 25}   # M8.1 was 66/13/50/21
 
 
 def perk(key):
@@ -102,15 +105,15 @@ class Coverage(Tranche):
     def test_exact_row_mapping_and_status_counts(self):
         for key, effects in NEW.items():
             prog = cm.perk_program(perk(key), c.record(self.db, perk(key), {"perk"}))
-            self.assertEqual(prog["effects"], effects, key)
-            self.assertEqual(set(prog["pending"].values()), {STILL_PARTIAL[key]} if key in STILL_PARTIAL else set(), key)
-            self.assertEqual(prog["blocked"], {}, key)
-        self.assertEqual({key for key, p in cm.PERKS.items() if p["effects"]}, set(NEW))
-        self.assertEqual({x for p in cm.PERKS.values() for x in p["effects"]}, set(cm.PERK_EFFECTS))
+            self.assertEqual(prog["effects"], effects | M82_ADDED.get(key, {}), key)
+            self.assertEqual(prog["pending"], {}, key)
+            self.assertEqual(set(prog["blocked"].values()), {STILL_BLOCKED[key]} if key in STILL_BLOCKED else set(), key)
+        self.assertLessEqual(set(NEW), {key for key, p in cm.PERKS.items() if p["effects"]})
+        self.assertLessEqual({x for p in cm.PERKS.values() for x in p["effects"]}, set(cm.PERK_EFFECTS))
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 66, "partial": 13, "pending": 50, "blocked": 21})
+        self.assertEqual(counts, M82_COUNTS)
 
     def test_an_unknown_effect_key_cannot_be_mapped(self):
         with self.assertRaises(AssertionError):
@@ -139,11 +142,11 @@ class Purchase(Tranche):
         with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
             self.buy("un", "perk.spi.blood_channel")                                     # its chain starts Kindled-only
         # A complete perk whose prerequisite is not yet executable stays unpurchasable (locked).
-        actor = self.person("lk", stats={"AGI": 3})
+        actor = self.person("lk", stats=dict.fromkeys(c.ATTRIBUTES, 5))
         with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
-            self.buy("lk", "perk.agi.dual_weapon_expert")
+            self.buy("lk", "perk.agi_vit.trailblazer")
         with self.assertRaisesRegex(ValueError, "not yet executable"):
-            self.buy("lk", "perk.agi.quick_draw")
+            self.buy("lk", "perk.int.well_read")
         # Individual respec refunds the perk's one point and removes its live effect.
         plan = dict(mode="individual", remove=[perk("perk.str.heavy_hitter")])
         quote = c.respec_plan(self.db, self.worker(), plan)
@@ -243,8 +246,7 @@ class Locked(Tranche):
         return mock.patch.object(c, "perk_effects", lambda db, actor: effects if actor.get("id", "pc") == "pc" else {})
 
     def test_the_locked_perks_cannot_be_held(self):
-        for prerequisite, key in (("perk.agi.quick_draw", "perk.agi.precision_strike"), ("perk.agi.quick_draw", "perk.agi.dual_weapon_expert"),
-                                  ("perk.agi_vit.survivalist", "perk.agi_vit.trailblazer"), ("perk.int.efficient_craftsman", "perk.int.master_artisan")):
+        for prerequisite, key in (("perk.agi_vit.survivalist", "perk.agi_vit.trailblazer"), ("perk.int.efficient_craftsman", "perk.int.master_artisan")):
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError, "perk not yet executable|missing or circular perk prerequisite"):
                     self.person("pc", stats=dict.fromkeys(c.ATTRIBUTES, 5), perks=[prerequisite, key])
