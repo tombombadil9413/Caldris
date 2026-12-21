@@ -1,7 +1,7 @@
 """Stream A perk cohort on the existing magic study, research and modification consumers.
 
-Every perk here is locked or partial (Experimental Mind keeps a blocked mundane-research facet), so none is
-purchasable yet. The pinned program's own effect values are injected exactly as for Siegebreaker in M8.3.
+Round two A10: Experimental Mind and Master Researcher are acquirable through their tested magical facet (their
+mundane facet stays blocked), which unlocks Spell Architect, Arcane Innovator and Archmage. The pinned program's own effect values are injected exactly as for Siegebreaker in M8.3.
 """
 import json
 import unittest
@@ -116,6 +116,28 @@ class MagicPerks(ts.M3):
         half = c.load(self.db, "pm")["study"][DART["id"]]["required"] - base
         self.assertEqual(half, -(-(full // 20) * 50 // 6000) * 60 * 20)        # half the work, rounded up to whole minutes
         self.assertLess(half, full)
+    def test_a10_only_the_two_named_partial_perks_are_acquirable(self):
+        acquirable = {key for key, prog in cm.PERKS.items() if cm.perk_status(prog) == "partial" and cm.perk_acquirable(key, prog)}
+        self.assertEqual(acquirable, {"perk.int.experimental_mind", "perk.int.master_researcher"})
+        self.assertFalse(cm.perk_acquirable("perk.int.well_read", cm.PERKS["perk.int.well_read"]))
+        self.assertEqual(cm.PERKS["perk.int.well_read"]["effects"], {"spell_study_pct": 125})
+        self.assertIn("C-RESEARCH", cm.PERKS["perk.int.experimental_mind"]["blocked"].values())   # mundane facet stays out
+
+    def test_a10_well_read_speeds_independent_and_incomplete_spell_study_only(self):
+        study = dict(op="study_spell", source="Synthetic document", seconds=101, public=True, spell=DART)
+        credit = {}
+        for who, method, perks in (("a", "independent", ()), ("b", "independent", ("perk.int.well_read",)),
+                                   ("c", "incomplete", ()), ("d", "incomplete", ("perk.int.well_read",)),
+                                   ("e", "qualified", ()), ("f", "qualified", ("perk.int.well_read",))):
+            self.make(who, spells=[])
+            with self.holding(*perks):
+                self.op(dict(study, actor=who, method=method))
+            credit[who] = c.load(self.db, who)["study"][DART["id"]]["credit"]
+        self.assertGreater(credit["a"], 0)
+        self.assertEqual(credit["b"], credit["a"] * 125 // 100)            # after the method and INT multipliers
+        self.assertEqual(credit["d"], credit["c"] * 125 // 100)
+        self.assertEqual(credit["f"], credit["e"])                         # qualified instruction is not independent study
+
     def test_reservoir_keeper_transfer_rate_conserves_mana(self):
         import copy
         from test_m3 import content, fixture_records

@@ -169,7 +169,7 @@ def main(out):
             state = catalogue_map.perk_status(prog)
             def reachable(key, seen=()):   # Stream A: transitive; a complete perk behind a locked one is locked
                 data = bodies[(key, 1)]["data"]
-                return key not in seen and catalogue_map.perk_status(catalogue_map.PERKS[key]) == "complete" and \
+                return key not in seen and catalogue_map.perk_acquirable(key, catalogue_map.PERKS[key]) and \
                     all(reachable(d["id"], seen + (key,)) for d in data["prerequisites"])
             unreachable = [f"{d['id']}@{d['version']}" for d in doc["data"]["prerequisites"] if not reachable(d["id"])]
             if state == "complete" and unreachable:

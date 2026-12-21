@@ -667,8 +667,6 @@ def cast(db,a,rolls):
     living(caster,True);living(other)
     ref=a["spell"]
     entry=c.record(db,ref,{"spell"})
-    # VII.8 minor casting is "immediate"; its place in the battle turn is unruled (Q-S-01), so refuse it there.
-    require(entry["tier"]>0 or not db.execute("select 1 from battle").fetchone(),"minor technique timing in battle awaits a ruling")
     plan=spell_plan(db,a,caster,ref,entry)
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
@@ -708,7 +706,7 @@ def cast(db,a,rolls):
         triggers = ({"physical_attack"} if e["op"] == "damage" and plan["resolve"] == "physical" else set()) \
             | ({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"] != "automatic" else set())   # A-I4
         item_reaction = prepare_item_reaction(db, target, other, a["reaction_item"], triggers)
-    consume_turn(db,ident)
+    if entry["tier"]>0: consume_turn(db,ident)   # A4: an immediate cosmetic minor technique uses no action
     if e["op"]=="transfer":
         from .spells import spi_term
         limit=max(1,e["flat"]+spi_term(e,plan["stat"]["SPI"]))
@@ -1423,17 +1421,19 @@ def work(db,a,rolls):
         progress=actor.setdefault("study",{}).setdefault(ref["id"],{"version":ref["version"],"credit":0,"required":hours*3600*20})
         require(progress["version"]==ref["version"],"study revision changed")
         eff=c.derived(db,actor)["effective"]["INT"]
+        fx=c.perk_effects(db,actor)
+        # Well Read (A10): x1.25 after method and INT multipliers, independent or incomplete study only.
+        pct=max([100]+fx.get("spell_study_pct",[])) if a["method"] in ("independent","incomplete") else 100
         speed=rate*(10+eff)
         require(speed>0,"learning speed must be positive")
-        needed=(progress["required"]-progress["credit"]+speed-1)//speed
+        needed=-(-(progress["required"]-progress["credit"])*100//(speed*pct))
         if needed>0:
             out,elapsed=timed_activity(db,ident,actor,min(integer(a["seconds"],1),needed),True)
         else:
             integer(a["seconds"]);out,elapsed={"decision_required":False},0
-        progress["credit"]+=elapsed*speed
+        progress["credit"]+=elapsed*speed*pct//100
         if progress["credit"]>=progress["required"] and not out["decision_required"]:
             prof=min(rank(actor,x) for x in entry["currents"])
-            fx=c.perk_effects(db,actor)
             hybrid=sum(fx.get("hybrid_learning_check",[])) if len(entry["currents"])>1 else 0   # Archmage
             test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"]))+eq.focus_bonus(db,actor,"spell_learning",entry["currents"])+hybrid,dc)
             degree=test["degree"]

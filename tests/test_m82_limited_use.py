@@ -101,7 +101,7 @@ class Mapping(Base):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 81, "partial": 14, "pending": 33, "blocked": 22})   # Stream A magic perks (M8.3: 77/11/38/24)
+        self.assertEqual(counts, {"complete": 81, "partial": 15, "pending": 32, "blocked": 22})   # A10 Well Read; Stream A 81/14/33/22 (M8.3: 77/11/38/24)
         with self.assertRaises(AssertionError):
             cm._p(effects={"second_wind_sp": 4, "quick_draw": 1})                # one authored scope per perk
 

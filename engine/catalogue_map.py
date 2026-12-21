@@ -1124,7 +1124,7 @@ SPELLS.update({
 # spell capabilities"; VII.8 minor casting is immediate; DECISIONS: base minor techniques remain free). Each is a
 # cosmetic program: no roll, no MP, no state, no mechanical stage. The authored subject and limitations stay the
 # adjudicator's declaration; refined and mastered changes are descriptive only, except Candlelight's 1 m range.
-# Battle timing of "immediate" is unresolved (Q-S-01): a minor technique is refused while a battle is active.
+# Round-two ruling A4: in battle an immediate minor technique uses no action; it stays cosmetic and stateless.
 M0 = ("VII.3-4", "VII.8")
 
 
@@ -1286,6 +1286,7 @@ PERK_EFFECTS = {
     "modification_surcharge_reduction": "minor/moderate/major extra MP and a positive fundamental surcharge, each minimum 1",
     "hybrid_learning_check": "bonus on hybrid-spell learning checks and on hybrid research experiment-stage checks",
     "reservoir_transfer_pct": "personal mana transfer into a compatible reservoir: progress per hour at this percentage, MP conserved",
+    "spell_study_pct": "independent or incomplete spell study speed, at this percentage, after method and INT multipliers (ruling A10)",
     "learning_failure_work_pct": "additional study work after a failed or near-success spell learning check, at this percentage, rounded up to whole minutes",
     # M8.2 limited-use lifecycle (engine/limited.py): a key listed in USE_SCOPES spends one perk_use per scope.
     "second_wind_sp": "use_perk action in an encounter: recover SP up to maximum",
@@ -1425,7 +1426,8 @@ PERKS = {
     "perk.vit.marathoner": _p(pending={"first Sprint each turn free; full SP after 1 minute": "P-REST"}),
     "perk.vit.living_fortress": _p(pending={"incoming physical damage reduced by 3 after armor DR": "P-COMBAT"}),
     # INT
-    "perk.int.well_read": _p(pending={"x1.25 spell learning and theoretical skill study": "P-PROGRESS"}),
+    "perk.int.well_read": _p(effects={"spell_study_pct": 125},   # A10: spell facet; skill study awaits a typed method
+                             pending={"x1.25 independent or incomplete theoretical skill study": "P-PROGRESS"}),
     "perk.int.analyze": _p(checks=[_sc("reconstruct physical evidence or find document inconsistencies",
                                        ("Investigation",))]),
     "perk.int.clinical_eye": _p(checks=[_sc("diagnosis and course of treatment", ("Medicine",))]),
@@ -1569,6 +1571,17 @@ def perk_status(prog):
     if not prog["pending"] and not prog["blocked"]:
         return "complete"
     return "partial" if live else ("blocked" if prog["blocked"] and not prog["pending"] else "pending")
+
+
+# Ruling A10: only these two partial perks may be acquired, and satisfy prerequisites, through their tested magical
+# facet; their mundane facet stays unavailable. No general purchase of partial perks.
+ACQUIRABLE_PARTIAL = frozenset({"perk.int.experimental_mind", "perk.int.master_researcher"})
+
+
+def perk_acquirable(key, prog):
+    """Whether a catalogue perk program may be bought or count as an acquirable prerequisite."""
+    state = perk_status(prog)
+    return state == "complete" or (state == "partial" and key in ACQUIRABLE_PARTIAL)
 
 
 def perk_program(ref, data):

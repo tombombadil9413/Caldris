@@ -93,16 +93,16 @@ class MinorTechniques(ts.M3):
         self.assertEqual(c.mastery_stage(c.load(self.db, "mage"), ref("minor.flame.candlelight")), "Refined")
         self.assertTrue(self.minor("mage", ref("minor.flame.candlelight"), distance=1)["applied"])
 
-    def test_refused_in_battle_before_any_change(self):
+    def test_in_battle_uses_no_action_and_creates_no_state(self):
+        """Ruling A4: an immediate cosmetic minor technique in battle does not consume the ordinary action."""
         self.make("other")
         self.learn("mage", [ref("minor.storm.soft_chime")])
         self.op(dict(op="start_battle", actors=["mage", "other"], tie_order=["mage", "other"], public=True), [20, 1])
-        rev = self.db.execute("SELECT revision FROM world").fetchone()[0] if self.has_world() else None
-        with self.assertRaisesRegex(ValueError, "minor technique timing in battle"):
-            self.minor("mage", ref("minor.storm.soft_chime"))
+        for _ in range(2):
+            out = self.minor("mage", ref("minor.storm.soft_chime"))
+            self.assertEqual((out["applied"], out["payment"]["mp"]), (True, 0))
         self.assertEqual(self.db.execute("SELECT acted FROM combatant WHERE actor='mage'").fetchone()[0], 0)
-        if rev is not None:
-            self.assertEqual(self.db.execute("SELECT revision FROM world").fetchone()[0], rev)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM effect").fetchone()[0], 0)
 
     def has_world(self):
         return bool(self.db.execute("SELECT 1 FROM sqlite_master WHERE name='world'").fetchone())
