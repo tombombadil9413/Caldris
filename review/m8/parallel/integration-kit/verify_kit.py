@@ -201,10 +201,29 @@ require(checks["bound_terminal"]["accepted"] is False and checks["cross_mana"]["
 results["qa_p2_consolidated"] = {k: (checks[k].get("error") if isinstance(checks[k], dict) else
                                      [b["error"] for b in checks[k]]) for k in ("timed_boundaries", "traveling_zone", "reserved_spend")}
 
+# 6d. QA-P2-09 to QA-P2-11: the final acceptance recheck probe, unchanged, must show each corrected behavior.
+final = subprocess.run([sys.executable, "-B", str(RUNTIME / "review/m8/parallel/independent-evidence-final/recheck.py")], cwd=RUNTIME,
+                       env=dict(os.environ, PYTHONPATH=f"{RUNTIME / 'review/m8/parallel'}:{RUNTIME}:{RUNTIME / 'tests'}"),
+                       capture_output=True, text=True)
+require(final.returncode == 0, "final recheck failed: " + (final.stdout + final.stderr)[-800:])
+again = {row["check"]: row["output"] for row in map(json.loads, final.stdout.splitlines())}
+for name in ("wax_at_arrival", "bound_charge_at_arrival", "ordinary_advance_at_arrival"):
+    got = again[name]
+    require(got["outcome"]["accepted"] and got["after"].get("place") == "b" and got["restored_presence"].get("place") == "b"
+            and not got["active_journey"], "QA-P2-09: " + name + " must keep the arrival through restore")
+require(again["bound_charge_at_arrival"]["donor_mp_delta"] == -1, "QA-P2-09: one MP moved")
+escape = again["solo_escape"]
+require(escape["outcome"]["accepted"] and "pace_divisor" not in escape["after"]["terms"]
+        and escape["after"]["elapsed"] == escape["before"]["elapsed"], "QA-P2-10: solo self-escape")
+require(all(v["turn_contains_prompt"] and v["cold_look_contains_prompt"] for v in again["decision_prompt"].values()),
+        "QA-P2-11: the prompt must reach the turn and a cold look")
+results["qa_p2_final"] = {k: ("ok" if not isinstance(v, dict) or v.get("outcome", {}).get("accepted", True) else v)
+                          for k, v in again.items()}
+
 # 7. Scripted-face combined scenarios (exact dice) from the bundled test modules, on the bundled runtime.
 env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:{RUNTIME / 'tests'}")
 done = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_integration", "test_m8_round2_b", "test_stream_a_interfaces",
-                       "test_qa_p2_consolidated"],
+                       "test_qa_p2_consolidated", "test_qa_p2_final"],
                       cwd=RUNTIME / "tests", env=env, capture_output=True, text=True)
 tail = (done.stderr or done.stdout).strip().splitlines()
 require(done.returncode == 0, "scripted scenarios failed: " + "\n".join(tail[-15:]))

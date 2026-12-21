@@ -520,7 +520,7 @@ class LegacyOrdering(MigrationBase):
         portable.restore(self.root/"mid.zip", self.root/"mid")
         db = self.open(self.root/"mid/state.sqlite")
         kernel.transact(db, Corrective.review(self, db, "r2", "migration/second"), dm=True)
-        self.assertEqual(host.next_step(db), dict(required="answer", decision=waiting))
+        self.assertEqual(host.next_step(db), dict(required="answer", decision=waiting, prompt="Decide"))   # QA-P2-11
         self.assertEqual(kernel.state(db)["seconds"], seconds)
         kernel.transact(db, dict(id="ans", expected_revision=kernel.state(db)["revision"],
                                  actions=[dict(op="answer", id=waiting, choice="x")]), dm=True)
