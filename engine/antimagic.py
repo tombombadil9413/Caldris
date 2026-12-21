@@ -121,6 +121,12 @@ def resolve_counter(db, prepared, plan, rolls):
 def upgrade(db):
     """Schema 10 to 11 for a verified M8.3 save. No basis is reconstructed for existing effects (R-M8-06 (c))."""
     require(db.execute("PRAGMA user_version").fetchone()[0] == 10, "schema 11 upgrade needs a schema 10 save")
+    # The Stream B branch installed its workshop relations on top of schema 10. That intermediate layout was never an
+    # approved format, and no schema 10 save of the accepted M8.3 chain has these relations: refuse it explicitly.
+    present = [r[0] for r in db.execute("SELECT name FROM sqlite_schema WHERE type='table' AND name IN "
+                                        "('fixed_facility','facility_grant','facility_claim','zone','zone_hit',"
+                                        "'effect_basis','dispel_attempt')")]
+    require(not present, "unapproved intermediate layout: a schema 10 save already holds " + ", ".join(sorted(present)))
     db.executescript(SCHEMA.read_text())
     db.commit()
 

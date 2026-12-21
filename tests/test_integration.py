@@ -374,3 +374,35 @@ class RitualMana(ritual_tests.Rituals):
         professions.release_capture(self.db, actor, project, 1)         # only 1 of 4 retained; refund 3, clipped
         self.assertEqual(actor["resources"]["mp"], maximum - 1)         # 16 + 4 escrow - 1 retained in the item
         self.assertLessEqual(actor["resources"]["mp"], c.mana_ceiling(self.db, actor))
+
+
+class Layout(unittest.TestCase):
+    """The accepted layout tuples, the explicit refusal of the intermediate Stream B layout, and the prior readers."""
+
+    def test_an_intermediate_schema_10_layout_with_workshop_relations_is_explicitly_refused(self):
+        import tempfile
+        from pathlib import Path
+        from engine import antimagic
+        with tempfile.TemporaryDirectory() as tmp:
+            k.init(Path(tmp) / "s.sqlite", synthetic=True)
+            with closing(k.connect(Path(tmp) / "s.sqlite")) as db:
+                db.execute("PRAGMA user_version=10")                # a schema 10 identity that holds schema 11 relations
+                with self.assertRaisesRegex(ValueError, "unapproved intermediate layout"):
+                    antimagic.upgrade(db)
+
+    def test_accepted_tuples_and_member_sets_are_exactly_the_documented_ones(self):
+        self.assertEqual(portable.BUILD, "6.0-master-M8.4")
+        self.assertEqual(portable.M84_FILES, {"engine/antimagic.py", "engine/m84-schema.sql", "engine/zones.py"})
+        with closing(k.connect(self._fresh())) as db:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 11)
+            tables = {r[0] for r in db.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
+            self.assertLessEqual({"fixed_facility", "facility_grant", "facility_claim", "zone", "zone_hit",
+                                  "effect_basis", "dispel_attempt"}, tables)
+
+    def _fresh(self):
+        import tempfile
+        from pathlib import Path
+        folder = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, folder, True)
+        k.init(Path(folder) / "s.sqlite", synthetic=True)
+        return Path(folder) / "s.sqlite"
