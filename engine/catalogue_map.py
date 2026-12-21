@@ -1219,6 +1219,56 @@ SPELLS.update({
 })
 
 
+# Batch R1 · rituals of restoration and rest recovery (round two A1, A8, A9). A ritual is one timed interruptible
+# activity (encounter.ritual) of the exact authored duration; the unquantified site, material and focus
+# requirements are DM-attested at commencement. Rest benefits resolve once at the completion of the next
+# uninterrupted eight-hour block that starts while they last, inside injury-limited recovery and the D02 ceiling.
+R1 = ("VII.3", "D02", "A1", "A8", "A9")
+SITE = ["prepared site", "appropriate materials"]
+RITE_TARGET = dict(targets="willing_living", range_m=0, resolve="automatic")
+
+
+def _ritual(seconds, attested=SITE):
+    return {"seconds": seconds, "attested": list(attested)}
+
+
+SPELLS.update({
+    "verdance.accelerate_recovery": dict(
+        digest="f802d230bfe5d3380f398db5d3d2fac9f7a84bd6c59aae4d12d31b729c41af9f", family="R1.rest-recovery", rules=R1,
+        covers="30 min ritual (refined 15 min), willing living creature touched: +1d6+SPI HP at the next qualifying rest block within 8 h (mastered 1d8); recast replaces",
+        blocked={},
+        program=dict(RITE_TARGET, requirements=BASE, ritual=_ritual(1800),
+                     effect=_eff("recovery", 1, 6, spi=True, seconds=28800, channel="rest"),
+                     stages={"refined": {"ritual": _ritual(900)},
+                             "mastered": {"effect": _eff("recovery", 1, 8, spi=True, seconds=28800, channel="rest")}})),
+    "verdance.tissue_renewal": dict(
+        digest="071a0acbb98a8bda9edacfea9a50c056fdf43063906a0fae70a0beaae0b610cb", family="R1.rest-recovery", rules=R1,
+        covers="1 h ritual (refined 30 min), willing living creature touched: +2d6+SPI HP at the next qualifying rest block within 24 h (mastered 2d8); recast replaces",
+        blocked={},
+        program=dict(RITE_TARGET, requirements=BASE, ritual=_ritual(3600),
+                     effect=_eff("recovery", 2, 6, spi=True, seconds=86400, channel="rest"),
+                     stages={"refined": {"ritual": _ritual(1800)},
+                             "mastered": {"effect": _eff("recovery", 2, 8, spi=True, seconds=86400, channel="rest")}})),
+    "hybrid.accelerated_regeneration": dict(
+        digest="5719ab06f63aff95993f69fa449f2e95300da2becf0fb2e4d7489e2c40698875", family="R1.heal-and-recovery", rules=R1,
+        covers="1 h ritual (refined 30 min), willing living creature touched: heal max(0,2d6+SPI) within the recoverable ceiling (mastered 3d6+SPI) and +1d6 HP (no SPI) at the next qualifying rest block within 8 h",
+        blocked={},
+        program=dict(RITE_TARGET, requirements=BASE, ritual=_ritual(3600),
+                     effect=_eff("heal", 2, 6, spi=True, channel="acute"),
+                     recovery={"count": 1, "sides": 6, "spi": False, "seconds": 28800},
+                     stages={"refined": {"ritual": _ritual(1800)},
+                             "mastered": {"effect": _eff("heal", 3, 6, spi=True, channel="acute")}})),
+    "radiance.restoration": dict(
+        digest="5bf2d3879274b13d52cbabc44668d2338a6da0c653270e238feafb3708f956cd", family="R1.reconstruction", rules=R1,
+        covers="1 h ritual (refined 30 min), willing living creature touched: heal max(0,5d6+SPI) within the recoverable ceiling and repair one identified structural or catastrophic injury the DM attests reconstructible; never regrows absent anatomy",
+        blocked={"mastered: a second related functional impairment of the same injury": "no functional-impairment record (A9)"},
+        program=dict(RITE_TARGET, requirements=["verbal", "somatic", "authored target and limitations satisfied"],
+                     ritual=_ritual(3600, ["appropriate restorative focus"]),
+                     effect=_eff("heal", 5, 6, spi=True, channel="reconstruct"),
+                     stages={"refined": {"ritual": _ritual(1800, ["appropriate restorative focus"])}})),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()

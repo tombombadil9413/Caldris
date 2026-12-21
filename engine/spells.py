@@ -7,7 +7,7 @@ from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 
-KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief","sense"}
+KINDS={"damage","heal","mend","defense","resistance","ward","condition","cosmetic","release","absorb","check","stride","transfer","displace","resist","seal","relief","sense","recovery"}
 CONTEXTS=("active","resistance","passive_defense","limited_awareness")
 # Closed condition channels: dread/pain act on the affected creature's own attacks and checks; blur/double make
 # declared sight-dependent attacks against it suffer disadvantage; afterimage is the one-attack reaction form.
@@ -74,6 +74,22 @@ def validate_burden(b):
     integer(b["meters"],1,10)
 
 
+def validate_ritual(r):
+    """Round two A1: the exact authored ritual duration and the unquantified site/material prerequisites the DM
+    attests at commencement (DM-attested, never inferred)."""
+    fields(r,("seconds","attested"))
+    integer(r["seconds"],60,7*86400)
+    require(isinstance(r["attested"],list) and len(set(r["attested"]))==len(r["attested"]),"invalid ritual attestation")
+    for name in r["attested"]: label(name)
+
+
+def validate_recovery(r):
+    """Round two A8: extra HP recovery resolved once at the completion of the next qualifying rest block."""
+    fields(r,("count","sides","spi","seconds"))
+    integer(r["count"],1,20);integer(r["sides"],2,20);integer(r["seconds"],1)
+    require(r["spi"] in (True,False),"invalid SPI scaling")
+
+
 def validate_rider(r):
     """A typed on-hit rider. slow lowers movement until the caster's next turn; push/pull report a DM-feasible
     displacement (there is no scene geometry, so the distance is recorded, never inferred)."""
@@ -117,6 +133,8 @@ def validate_effect(e,reaction=False):
     if e["op"]=="sense": require(not e["count"] and not e["flat"] and e["spi"] is False,"a sense's range is its authored sense")
     if e["op"]=="relief":   # M8.3: reduces the bearer's pain-condition check penalty by a fixed amount (never below 0)
         require(e["channel"]=="pain" and not e["count"] and e["spi"] is False and 1<=e["flat"]<=5,"invalid relief")
+    if e["op"]=="recovery":   # round two A8: dice resolve at the rest block's completion, never at casting
+        require(e["channel"]=="rest" and e["count"]>=1 and not e["flat"] and e["seconds"]>0,"invalid rest recovery")
     if e["op"]=="seal":   # M8.3: an Arcane Seal's fixed DC increase on one closed container feature (R-M8-03)
         require(e["channel"]=="container" and not e["count"] and e["spi"] is False and 1<=e["flat"]<=10,"invalid seal")
     if e["op"] in ("damage","heal","mend","cosmetic","release","transfer","displace"):
@@ -128,9 +146,15 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery"))
     require(("sense" in p)==(p["effect"]["op"]=="sense"),"a sense effect needs its authored sense")
     if "sense" in p: validate_sense(p["sense"],p["effect"])
+    if "ritual" in p:
+        validate_ritual(p["ritual"])
+        require(not any(k in p for k in ("reaction","group","area","overcast","modifications")),"ritual scaling needs authored review")
+    if "recovery" in p:   # a deferred rest benefit borne beside an immediate heal (Accelerated Regeneration)
+        validate_recovery(p["recovery"])
+        require(p["effect"]["op"]=="heal" and p["resolve"]=="automatic","a recovery companion accompanies an immediate heal")
     if "burden" in p:   # Stream A: an authored movement penalty borne with a persistent benefit, sharing its expiry
         validate_burden(p["burden"])
         require(p["effect"]["seconds"]>0 and p["effect"]["op"] in ("ward","resist","check") and p["resolve"]=="automatic","a burden accompanies a persistent benefit")
@@ -167,12 +191,16 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery"))
         if "sense" in delta:
             require("sense" in p,"a stage adjusts only an authored sense");validate_sense(delta["sense"],delta.get("effect",p["effect"]))
         if "burden" in delta:
             require("burden" in p,"a stage adjusts only an authored burden");validate_burden(delta["burden"])
         if "restraint" in delta: validate_restraint(delta["restraint"],True)
+        if "ritual" in delta:
+            require("ritual" in p,"a stage adjusts only an authored ritual");validate_ritual(delta["ritual"])
+        if "recovery" in delta:
+            require("recovery" in p,"a stage adjusts only an authored recovery");validate_recovery(delta["recovery"])
         if "area" in delta: validate_area(delta["area"])
         if "group" in delta: fields(delta["group"],("max",));integer(delta["group"]["max"],2,12)
         if "rider" in delta: validate_rider(delta["rider"])

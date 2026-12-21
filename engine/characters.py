@@ -735,7 +735,38 @@ def dispatch(db,a,rev,rng,aid,slot):
             stop_concentration(db,ident)
         start=kernel.state(db)["seconds"]
         previous=actor["rest_seconds"] if start==actor["rest_until"] else 0
-        result=kernel.advance(db,integer(a["seconds"],1))
+        # Round two A8: the rest advances block by block. A pending rest benefit (recovery effect) present when an
+        # uninterrupted eight-hour block starts is reserved for that block, so it cannot expire mid-block; its dice
+        # resolve once when the block completes. An interrupted rest drops the reservation (the effect itself is
+        # not extended).
+        from .encounter import Rolls, stop_effect
+        rolls=Rolls(rng)
+        origin=start-previous
+        reserved=actor.pop("rest_reserved",None)
+        if not previous: reserved=None   # an interrupted rest cancels the reservation
+        end=start+integer(a["seconds"],1)
+        t=start;notices=[];bonus=0
+        while True:
+            block=origin+(t-origin)//28800*28800
+            if t==block and (reserved is None or reserved["block"]!=block):
+                reserved={"block":block,"benefits":[dict(id=r[0],spell=r[1],channel=r[2],power=r[3]) for r in db.execute(
+                    "select id,spell,channel,power from effect where target=? and substr(channel,1,9)='recovery:' order by id",(ident,))]}
+            if reserved is not None and reserved["block"]!=block: reserved=None
+            stop=min(end,block+28800)
+            result=kernel.advance(db,stop-t)
+            notices+=result["notices"];t=result["seconds"]
+            if t==block+28800 and reserved is not None:
+                for b in reserved["benefits"]:
+                    count,sides=map(int,b["channel"][9:].split("d"))
+                    bonus+=max(0,rolls.dice("Rest recovery: "+b["spell"],count,sides,b["power"]))
+                    if db.execute("select 1 from effect where id=?",(b["id"],)).fetchone(): stop_effect(db,b["id"])
+                reserved=None
+            if t<stop or result["decision_required"] or t>=end or db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(): break
+        result["notices"]=notices
+        if reserved and reserved["benefits"]: actor["rest_reserved"]=reserved
+        if rolls.records:
+            db.execute("insert into dice values(?,?,?,?)",(aid,slot,kernel.encode(a),kernel.encode(rolls.records)))
+            result["recovery_rolls"]=[r["total"] for r in rolls.records]
         duration=previous+result["seconds"]-start
         pools=actor["resources"]
         maxima=before["maxima"]
@@ -747,7 +778,7 @@ def dispatch(db,a,rev,rng,aid,slot):
         complete_rest(db,ident,blocks)   # M8.2: a completed safe eight-hour rest block starts a new rest cycle
         # Rapid Recovery / Seasoned Body: each perk's share of normal maximum HP is rounded down on its own.
         extra=sum(maxima["hp"]*pct//100 for pct in perk_values(db,actor["perks"],"rest_hp_pct"))
-        recovery=blocks*((maxima["hp"]+1)//2+extra)
+        recovery=blocks*((maxima["hp"]+1)//2+extra)+bonus   # A8: inside the injury limit and the D02 ceiling below
         if blocks and actor.get("wounds"):
             require("injury_recovery_limit" in a,"D02: declare injury-limited recovery")
             recovery=min(recovery,integer(a["injury_recovery_limit"]))
@@ -907,6 +938,19 @@ def validate_actor(db,ident,actor):
         require(pending["spell"] in actor["spells"] and pending["degree"] in ("exceptional success","extraordinary success"),"invalid learning award")
     for name,item in actor.get("study",{}).items():
         record(db,{"id":name,"version":item["version"]},{"spell"});integer(item["credit"]);integer(item["required"],1)
+    if "ritual" in actor:   # round two A1
+        r=actor["ritual"]
+        fields(r,("spell","cast","attested","cost","started","at","due"))
+        require(isinstance(r["cast"],dict) and r["cast"].get("spell")==r["spell"],"invalid ritual cast")
+        record(db,r["spell"],{"spell"});integer(r["cost"])
+        integer(r["at"],integer(r["started"]),kernel.state(db)["seconds"]);integer(r["due"],r["at"])
+        for name in r["attested"]: label(name)
+    if "rest_reserved" in actor:   # round two A8
+        fields(actor["rest_reserved"],("block","benefits"))
+        integer(actor["rest_reserved"]["block"])
+        for b in actor["rest_reserved"]["benefits"]:
+            fields(b,("id","spell","channel","power"));label(b["id"]);label(b["spell"]);integer(b["power"],-99,99)
+            require(b["channel"].startswith("recovery:"),"invalid reserved rest benefit")
     for project,item in actor.get("research",{}).items():
         identifier(project);integer(item["next"],0,5);integer(item["elapsed"]);record(db,item["spell"],{"spell"})
     if "creature" not in actor:

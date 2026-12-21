@@ -148,6 +148,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
+    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op=="use_item"):
+        # Round two A1: no overlapping activity while a ritual is in progress (a battle start interrupts it).
+        row=db.execute("select json_type(document,'$.ritual') from actor where id=?",(a["actor"],)).fetchone()
+        require(not row or row[0] is None,"continue or cancel the ritual in progress first")
     from . import accounts, commerce, social, overload
     from . import stories
     if op in stories.ACTIONS:
@@ -279,6 +283,8 @@ def transact(db,q,rng=None,*,dm=False):
                       and not relentless_claim(a)
                       and not (a.get("op")=="use_item" and "area" in a)          # B1: thrown area exposure
                       and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
+                      and not (a.get("op")=="ritual" and a.get("attested"))      # A1: site and material prerequisites
+                      and not (a.get("op") in ("cast","ritual") and "reconstructible" in (a.get("cast") if isinstance(a.get("cast"),dict) else a))   # A9: typed feasibility
                       for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")

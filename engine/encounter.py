@@ -6,7 +6,7 @@ from .resolution import boolean, check, fields, integer, label, require
 from .catalogue_map import BOWS
 
 ACTIONS={"cast","attack","trauma","decisive","dismiss","activity","award_mastery","practice_spell",
-         "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload","creature_ability"}
+         "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload","creature_ability","ritual"}
 DEFAULT_PROGRESS={"allocated":0,"earned_units":0}
 
 
@@ -356,11 +356,12 @@ def staged_restraint(delta,declared,conditional):
     return {x:v for x,v in delta.items() if x!="restraint"}
 
 
-def spell_plan(db,a,caster,ref,entry):
+def spell_plan(db,a,caster,ref,entry,ritual=False):
     require(ref in caster["spells"] and caster["aptitude"]=="Kindled","requires known Kindled spell")
     from .catalogue_map import spell_program
     p=spell_program(ref,entry)
     require(p,"authored spell awaits executable mapping")
+    require(bool(p.get("ritual"))==ritual,"a ritual spell is cast only through its ritual activity" if p.get("ritual") else "not a ritual spell")
     stats=c.derived(db,caster)["effective"]
     require(stats["INT"]>=entry["int_gate"],"INT gate unmet")
     stage=c.mastery_stage(caster,ref)
@@ -653,21 +654,21 @@ def cast_area(db,a,rolls):
             **({"excluded":a["excluded"]} if a.get("excluded") else {})}
 
 
-def cast(db,a,rolls):
+def cast(db,a,rolls,ritual=False):
     if "feature" in a:
         from .features import cast_on
         return cast_on(db,a,rolls)
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible"))
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
     living(caster,True);living(other)
     ref=a["spell"]
     entry=c.record(db,ref,{"spell"})
-    plan=spell_plan(db,a,caster,ref,entry)
+    plan=spell_plan(db,a,caster,ref,entry,ritual)
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
     require(not plan.get("area"),"declare the area's exposed creatures")
@@ -698,6 +699,12 @@ def cast(db,a,rolls):
     if e["op"] in ("heal","mend"):
         from .creatures import biological
         biological(db,other,"ordinary healing")   # R-M8-08 (c), before any payment or dice
+    if "reconstructible" in a or (e["op"]=="heal" and "injury_id" in a):
+        # Round two A9: one identified structural or catastrophic injury, only on typed DM feasibility (tissue
+        # reconstructible), before payment or dice. Absent anatomy is never regrown here.
+        require(e["op"]=="heal" and e["channel"]=="reconstruct" and a.get("reconstructible") is True
+                and any(i["id"]==a.get("injury_id") and i["type"] in ("structural","catastrophic") for i in other.get("injuries",[])),
+                "ineligible injury for this restoration")
     if e["op"]=="damage": harm_for(db,other,a["harm"])   # R-M8-08 (c), before payment or dice
     item_reaction = None
     if "reaction_item" in a:
@@ -767,7 +774,8 @@ def cast(db,a,rolls):
     if succeeds and other.get("life")!="dead":
         from .spells import spi_term
         spi=spi_term(e,plan["stat"]["SPI"])
-        raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+spi)) if e["count"] else max(0,e["flat"]+spi)
+        if e["op"]=="recovery": raw=spi   # A8: the dice resolve once, when the next qualifying rest block completes
+        else: raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+spi)) if e["count"] else max(0,e["flat"]+spi)
         if e["op"]=="damage":
             terms=dict(a["harm"],penetration=a["harm"]["penetration"]+plan["penetration"])  # Spell penetration adds once.
             pools=[guard["pool"]] if guard and "pool" in guard else []
@@ -804,11 +812,17 @@ def cast(db,a,rolls):
                 other["injuries"]=[i for i in other.get("injuries",[]) if i["type"] not in ("acute","hemorrhage")]
                 other["wounds"]=[i["type"] for i in other["injuries"]]
                 if other.get("life")=="dying": set_life(db,target,other,"stable")
+            elif "injury_id" in a:   # A9 (validated before payment): the attested reconstructible injury
+                other["injuries"]=[i for i in other["injuries"] if i["id"]!=a["injury_id"]]
+                other["wounds"]=[i["type"] for i in other["injuries"]]
+                result["repaired"]=a["injury_id"]
             cap=max(0,c.derived(db,other)["maxima"]["hp"]-other.get("vitality",0))
             other["resources"]["hp"]=0 if target==ident and payment["hp"] and old==0 else min(cap,old+raw)
             if other["resources"]["hp"]>0:
                 cancel_deadline(db,target);other["life"]="alive"
             result["healed"]=other["resources"]["hp"]-old
+            if plan.get("recovery"):   # A8: the authored rest benefit that accompanies this heal
+                result["recovery_effect"]=recovery_effect(db,ident,target,ref,plan["recovery"],spi_term(plan["recovery"],plan["stat"]["SPI"]))
         elif e["seconds"] and (not entry["concentration"] or caster["resources"]["hp"]>0):
             restraint=plan.get("restraint")
             if restraint:
@@ -820,7 +834,7 @@ def cast(db,a,rolls):
                 from .spells import sense_range
                 raw=sense_range(plan["sense"],plan["stat"]["SPI"])
                 result["sense"]={"kind":plan["sense"]["kind"],"range_m":raw,**({"detail":plan["sense"]["detail"]} if "detail" in plan["sense"] else {})}
-            if e["op"] in ("absorb","check","relief","sense"):  # identical pools, blessings, relief and senses never stack: a recast replaces
+            if e["op"] in ("absorb","check","relief","sense","recovery"):  # identical pools, blessings, relief, senses and rest benefits never stack: a recast replaces
                 for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,?)=?",(target,ref["id"],len(e["op"])+1,e["op"]+":")).fetchall():
                     stop_effect(db,old[0])
             key=uuid.uuid4().hex
@@ -829,6 +843,7 @@ def cast(db,a,rolls):
             # Round-limited: ends at the start of the caster's Nth next turn (end_turn), one round's backstop.
             due=k.state(db)["seconds"]+(6*(rounds+1) if rounds and in_battle else e["seconds"])
             channel=(e["op"] if e["op"] in ("defense","resistance") else e["op"]+":"+e["channel"])+(":round" if rounds else "")
+            if e["op"]=="recovery": channel=f"recovery:{e['count']}d{e['sides']}"
             db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,due,"Private effect expires"))
             db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target,ref["id"],ref["version"],channel,raw,int(entry["concentration"]),key))
             result["effect_id"]=key
@@ -849,12 +864,112 @@ def cast(db,a,rolls):
     return result
 
 
+def recovery_effect(db,caster,target,ref,r,power):
+    """A8: a pending rest benefit (one per spell: a recast replaces), resolved by the rest consumer."""
+    for old in db.execute("select id from effect where target=? and spell=? and substr(channel,1,9)='recovery:'",(target,ref["id"])).fetchall():
+        stop_effect(db,old[0])
+    key=uuid.uuid4().hex
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,k.state(db)["seconds"]+r["seconds"],"Private effect expires"))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,caster,target,ref["id"],ref["version"],f"recovery:{r['count']}d{r['sides']}",power,0,key))
+    return key
+
+
+class _Probe(Exception):
+    """Raised by the commencement probe at the first die: every legality check precedes the RNG."""
+
+
+class _ProbeRolls(Rolls):
+    def dice(self,*a): raise _Probe()
+    def check(self,*a,**k): raise _Probe()
+
+
+def interrupt_ritual(db,ident,actor,why):
+    """A1: an interrupted ritual releases its reservation, produces no spell and refunds no elapsed time."""
+    r=actor.pop("ritual")
+    return {"interrupted":why,"spell":r["spell"],"released_mp":r["cost"],"elapsed":r["at"]-r["started"]}
+
+
+def ritual(db,a,rolls):
+    """Round two A1: one native timed, interruptible ritual per caster. Commencement validates the whole cast
+    (requirements, mastery, range, legal target, payability) exactly as completion will and reserves the quote;
+    the caster's continuous activity then advances to the exact authored due time; completion revalidates and
+    casts once. Time spent otherwise (another activity, battle) interrupts it."""
+    ident=a["actor"];step=a.get("step")
+    actor=c.load(db,ident)
+    now=k.state(db)["seconds"]
+    if step=="begin":
+        fields(a,("op","actor","step","cast","public"),("attested","seconds"))
+        require("ritual" not in actor,"a ritual is already in progress")
+        spec=a["cast"]
+        require(isinstance(spec,dict) and not {"op","actor","public","targets","exposed","feature"}&set(spec),"declare one ritual cast")
+        action=dict(spec,op="cast",actor=ident,public=False)   # the ritual op carries visibility
+        entry=c.record(db,action["spell"],{"spell"})
+        plan=spell_plan(db,action,actor,action["spell"],entry,True)
+        attested=a.get("attested",[])
+        require(isinstance(attested,list) and sorted(attested)==sorted(plan["ritual"]["attested"]),"attest the ritual's site and material prerequisites")
+        require(not db.execute("select active from encounter_guard").fetchone()[0],"activity unavailable in combat")
+        db.execute("savepoint ritual_probe")
+        try:
+            cast(db,action,_ProbeRolls(None),True)
+        except _Probe:
+            pass
+        finally:
+            db.execute("rollback to ritual_probe");db.execute("release ritual_probe")
+        actor["ritual"]=dict(spell=action["spell"],cast=spec,attested=attested,cost=plan["cost"],started=now,at=now,due=now+plan["ritual"]["seconds"])
+        actor["rest_until"]=None
+        result={"ritual":"begun","due_in":plan["ritual"]["seconds"],"reserved_mp":plan["cost"]}
+        seconds=a.get("seconds",0)
+    elif step in ("continue","cancel"):
+        fields(a,("op","actor","step","public"),("seconds",) if step=="continue" else ("reason",))
+        require("ritual" in actor,"no ritual in progress")
+        if step=="cancel":
+            if "reason" in a: label(a["reason"])
+            result=interrupt_ritual(db,ident,actor,"cancelled")
+            save(db,ident,actor)
+            return result
+        if actor["ritual"]["at"]!=now:   # time passed outside this ritual's activity
+            result=interrupt_ritual(db,ident,actor,"activity broken")
+            save(db,ident,actor)
+            return result
+        result={"ritual":"continued"}
+        seconds=integer(a["seconds"],1)
+    else:
+        raise ValueError("unknown ritual step")
+    r=actor["ritual"]
+    out={"decision_required":False}
+    step_s=min(integer(seconds),r["due"]-r["at"])
+    if step_s>0:
+        out,elapsed=timed_activity(db,ident,actor,step_s,True)
+        r["at"]+=elapsed
+    result.update(remaining=r["due"]-r["at"])
+    if r["at"]<r["due"] or out["decision_required"]:
+        save(db,ident,actor)
+        return result
+    # Completion: revalidate and cast once. An invalid completion produces no spell and spends nothing.
+    action=dict(r["cast"],op="cast",actor=ident,public=False)
+    actor.pop("ritual");save(db,ident,actor)
+    mark=len(rolls.records)
+    db.execute("savepoint ritual_completion")
+    try:
+        entry=c.record(db,action["spell"],{"spell"})
+        require(spell_plan(db,action,c.load(db,ident),action["spell"],entry,True)["cost"]==r["cost"],"the ritual's quote changed")
+        result.update(ritual="completed",cast=cast(db,action,rolls,True))
+        db.execute("release ritual_completion")
+    except ValueError as err:
+        db.execute("rollback to ritual_completion");db.execute("release ritual_completion")
+        del rolls.records[mark:]
+        result.update(ritual="failed",reason=str(err),released_mp=r["cost"])
+    return result
+
+
 def dispatch(db,a,aid,slot,rng):
     a=dict(a);visibility=a.pop("roll_visibility",{})
     op=a["op"]; rolls=Rolls(rng)
     public=boolean(a.get("public",False))
     if op=="cast":
         result=cast(db,a,rolls)
+    elif op=="ritual":
+        result=ritual(db,a,rolls)
     elif op=="creature_ability":
         from .creatures import ability
         result=ability(db,a,rolls)
@@ -871,7 +986,7 @@ def dispatch(db,a,aid,slot,rng):
         from . import limited
         if not continuing: limited.begin_encounter(db)   # M8.2: restarting combat in a continuing encounter keeps it
         limited.begin_battle(db)
-        totals={}
+        totals={};interrupted={}
         for ident in ids:
             actor=c.load(db,ident);living(actor,True)
             face=rolls.dice("Initiative",1,20)
@@ -883,6 +998,7 @@ def dispatch(db,a,aid,slot,rng):
             if "creature" in actor and not continuing: actor["creature"]["spent"]=[]
             totals[ident]=face+c.derived(db,actor)["effective"]["AGI"]
             actor["rest_until"]=None
+            if "ritual" in actor: interrupted[ident]=interrupt_ritual(db,ident,actor,"battle")   # A1
             save(db,ident,actor)
         ids=sorted(order,key=lambda ident:-totals[ident])
         from .creatures import movement as base_move
@@ -890,7 +1006,7 @@ def dispatch(db,a,aid,slot,rng):
                        ((p,i,totals[p],base_move(db,c.load(db,p))) for i,p in enumerate(ids)))
         db.execute("insert into battle(singleton,turn,round) values(1,0,1)")
         db.execute("update encounter_guard set active=1")
-        result={"order":ids,"round":1}
+        result={"order":ids,"round":1,**({"interrupted_rituals":interrupted} if interrupted else {})}
     elif op in ("end_turn","end_battle","move"):
         if op=="move": fields(a,("op","actor","public","meters"),("mode","medium"))
         else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"),("encounter_continues",) if op=="end_battle" else ())

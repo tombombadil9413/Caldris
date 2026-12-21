@@ -327,7 +327,7 @@ def check_action(db,a):
             require(j["status"]=="moving" and a.get("seconds",0)<j["remaining"],"outside onboard interval")
             return
     require(op not in ("queue_project","start_project","work_project","finish_project","resolve_project",
-                       "train","study_spell","practice_spell","research","rest","activity","open_offer"),
+                       "train","study_spell","practice_spell","research","rest","activity","open_offer","ritual"),
             "requires stationary access")
     if op=="move_item":
         from . import equipment as eq
