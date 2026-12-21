@@ -60,6 +60,8 @@ def stop_effect(db,ident):
     if row[0]: db.execute("update scheduled set resolved=1 where id=?",(row[0],))
     held=[r[0] for r in db.execute("select target from condition_instance where id=? and cause='spell'",(ident,))]
     db.execute("delete from effect where id=?",(ident,))
+    if db.execute("select 1 from effect where id=?",(ident+":burden",)).fetchone():   # a burden ends with its benefit
+        stop_effect(db,ident+":burden")
     db.execute("delete from condition_instance where id=? and cause='spell'",(ident,))
     released(db,held)
 
@@ -661,6 +663,8 @@ def cast(db,a,rolls):
     living(caster,True);living(other)
     ref=a["spell"]
     entry=c.record(db,ref,{"spell"})
+    # VII.8 minor casting is "immediate"; its place in the battle turn is unruled (Q-S-01), so refuse it there.
+    require(entry["tier"]>0 or not db.execute("select 1 from battle").fetchone(),"minor technique timing in battle awaits a ruling")
     plan=spell_plan(db,a,caster,ref,entry)
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
@@ -697,7 +701,8 @@ def cast(db,a,rolls):
     if "reaction_item" in a:
         from .bindings import item_reaction as prepare_item_reaction
         require("target_reaction" not in a and target != ident, "declare only one target reaction")
-        triggers = {"physical_attack"} if e["op"] == "damage" and plan["resolve"] == "physical" else set()
+        triggers = ({"physical_attack"} if e["op"] == "damage" and plan["resolve"] == "physical" else set()) \
+            | ({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"] != "automatic" else set())   # A-I4
         item_reaction = prepare_item_reaction(db, target, other, a["reaction_item"], triggers)
     consume_turn(db,ident)
     if e["op"]=="transfer":
@@ -821,6 +826,10 @@ def cast(db,a,rolls):
             db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,due,"Private effect expires"))
             db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target,ref["id"],ref["version"],channel,raw,int(entry["concentration"]),key))
             result["effect_id"]=key
+            if plan.get("burden"):   # the authored movement cost of the same effect: one row, the same expiry
+                db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key+":burden",due,"Private effect expires"))
+                db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key+":burden",ident,target,ref["id"],ref["version"],"burden",plan["burden"]["meters"],0,key+":burden"))
+                result["burden_m"]=plan["burden"]["meters"]
             if restraint:
                 db.execute("insert into condition_instance values(?,?,?,?,?,null)",(key,target,ident,restraint["condition"],"spell"))
                 if hp:   # M8.3: the restraint's authored HP is a persistent feature (R-M8-03/05); unauthored DR is 0
@@ -907,7 +916,7 @@ def dispatch(db,a,aid,slot,rng):
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
             from .creatures import declare_mode, round_share
             hampered=db.execute("select 1 from condition_instance where target=? and kind='hampered'",(row[0],)).fetchone()
-            budget=lambda cap:max(0,eq.movement(db,mover,cap)//(2 if hampered else 1)-protection(db,row[0],"slow")-protection(db,row[0],"slow:through")+protection(db,row[0],"stride:ordinary"))
+            budget=lambda cap:max(0,eq.movement(db,mover,cap)//(2 if hampered else 1)-protection(db,row[0],"slow")-protection(db,row[0],"slow:through")-protection(db,row[0],"burden")+protection(db,row[0],"stride:ordinary"))
             before=budget(row[2])
             moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
             used=round_share(mover)
@@ -990,7 +999,9 @@ def prepare_physical_item(db, attack, defender):
     require(attack.get("reaction") in (None, "item") and "reaction_spell" not in attack
             and "defending_item" not in attack, "declare only one target reaction")
     require(attack.get("category") != "unaware", "an unaware defender cannot react")
-    return item_reaction(db, attack["target"], defender, attack["reaction_item"], {"physical_attack"})
+    # A-I4: the attack's declared sight dependence joins the item-reaction trigger set (Mirror Guard, Stream B).
+    return item_reaction(db, attack["target"], defender, attack["reaction_item"],
+                         {"physical_attack"} | ({"sight_attack"} if attack.get("sight_dependent") is True else set()))
 
 
 def relentless_terms(db,a,ident,actor,target,other):
@@ -1542,16 +1553,17 @@ def maneuver(db,a,rolls):
         db.execute("update combatant set movement_limit=? where actor=?",(allowance,ident))
         return {"movement_allowance_m":allowance}
     if name in ("disarm","grapple","shove"):
-        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m") if name=="grapple" else ())+(("hold_the_line",) if name in ("shove","grapple") else ()))
+        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m") if name=="grapple" else ())+(("hold_the_line",) if name in ("shove","grapple") else ())+(("footing",) if name=="shove" else ()))
         target=c.load(db,a["target"]);living(target)
         require(a["target"]!=ident,"invalid opposed target")
         require(a["outcome"] in {"disarm":("disarmed",),"grapple":("restrained",),"shove":("displaced","prone")}[name],"invalid maneuver outcome")
         require(a["opposition"].get("binary")=="threshold","D01: declare raw-total opposed adjudication")
         from .creatures import grapple_terms
         authored=grapple_terms(db,actor,a) if name=="grapple" else None   # C3: the creature's authored grapple
-        scores=[]
+        scores=[];terms=[]
+        if "footing" in a: require(a["footing"]=="solid_ground","unknown typed footing")   # DM-declared (kernel)
         for who,participant in (("attacker",actor),("defender",target)):
-            t=a["opposition"][who];fields(t,("attribute","skill","modifier"),("creature_scope",) if who=="defender" and name=="shove" else ())
+            t=a["opposition"][who];fields(t,("attribute","skill","modifier"),("creature_scope","ancestry_scope") if who=="defender" and name=="shove" else ())
             c.known_skill(db,t["skill"],participant["aptitude"])
             level=authored if who=="attacker" and authored is not None else rank(participant,t["skill"])
             extra=0
@@ -1564,17 +1576,32 @@ def maneuver(db,a,rolls):
                   {"disarm":("resist_disarm",),"grapple":("resist_grapple_shove",),
                    "shove":("resist_grapple_shove",)+(("resist_prone",) if a["outcome"]=="prone" else ())}).get(name,())
             extra+=sum(sum(mine.get(key,[])) for key in keys)
+            lineage=None
+            if "ancestry_scope" in t:   # Stream A/B2: a defender-only ancestry scope with a native typed cause
+                fields(t["ancestry_scope"],("claim",))
+                require(a["outcome"]=="displaced" and a.get("footing")=="solid_ground","no native cause for this ancestry scope")
+                from . import ancestry
+                require(hasattr(ancestry,"opposition"),"ancestry opposition scope awaits integration")
+                gain,favored,lineage=ancestry.opposition(db,participant,label(t["ancestry_scope"]["claim"]),t["skill"],t["attribute"],
+                                                         cause="solid_ground_displacement")
+                extra+=integer(gain,0,10);require(type(favored) is bool,"invalid ancestry scope result")
+                lineage=dict(applied=lineage,advantage=favored)
             bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+integer(t["modifier"],-100,100)
+            terms.append((who,bonus,who=="defender" and (bool(braced) or bool(lineage and lineage["advantage"])),lineage))
+        # Every scope on both sides is validated above, before either opposed roll.
+        lineage=None
+        for who,bonus,advantage,scope in terms:
             score=rolls.dice("Opposed maneuver "+who,1,20,bonus)
-            if who=="defender" and braced:   # Hold the Line: advantage on the defender's resistance roll
-                score=max(score,rolls.dice("Opposed maneuver defender advantage (Hold the Line)",1,20,bonus))
+            if advantage:   # Hold the Line or an ancestry scope: one advantage on the defender's resistance roll
+                score=max(score,rolls.dice("Opposed maneuver defender advantage ("+("Hold the Line" if braced else "ancestry")+")",1,20,bonus))
+            if scope: lineage=scope
             scores.append(score)
         # Opposed ties favor the existing situation. Natural adjustments remain D01.
         won=scores[0]>scores[1]
         if won:
             adj.condition(db,a["target"],ident,a["outcome"],name,a.get("duration_seconds"))
             save(db,a["target"],target)
-        out={"applied":won,**({"hold_the_line":braced} if braced else {})}
+        out={"applied":won,**({"hold_the_line":braced} if braced else {}),**({"ancestry_scope":lineage} if lineage else {})}
         if won and name=="shove" and a["outcome"]=="displaced" and effects.get("shove_extra_displacement_m"):
             out["extra_displacement_m"]=sum(effects["shove_extra_displacement_m"])   # Forceful Blow, if space permits
         if won and "pull_m" in a: out["pulled_m"]=a["pull_m"]   # the frog's tongue: the declared feasible pull

@@ -121,7 +121,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     from . import professions,adjudication
     if op == "damage_item":
         require(dm, "DM adjudication required")
-        fields(a, ("op", "owner", "lot", "points", "event"))
+        fields(a, ("op", "owner", "lot", "points", "event"), ("cause",))   # B4: the item owner validates a typed cause
         from . import equipment
         actor = characters.load(db, a["owner"])
         item = equipment.lot(actor, a["lot"])
@@ -174,6 +174,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         require(dm,"DM adjudication required")
         return features.dispatch(db,a,encounter.Rolls(rng))
     if op in professions.ACTIONS:
+        if "area" in a:   # B1: a thrown area dose; authority checked in transact before replay, forwarded here
+            import inspect
+            require(dm and "dm" in inspect.signature(professions.dispatch).parameters,"area item use awaits integration")
+            return professions.dispatch(db,a,aid,slot,rng,dm=dm)
         return professions.dispatch(db,a,aid,slot,rng)
     from . import limited
     if op in limited.ACTIONS:
@@ -273,6 +277,8 @@ def transact(db,q,rng=None,*,dm=False):
     require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
                       and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a))
                       and not relentless_claim(a)
+                      and not (a.get("op")=="use_item" and "area" in a)          # B1: thrown area exposure
+                      and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
                       for a in actions),"DM adjudication required")
     payload=encode(q)
     db.execute("begin immediate")

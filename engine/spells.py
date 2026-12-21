@@ -52,6 +52,12 @@ def validate_area(area):
     if "separation_m" in area: integer(area["separation_m"],1,100)
 
 
+def validate_burden(b):
+    """The subject's movement is reduced by an exact authored distance while the benefit lasts (never below 0)."""
+    fields(b,("meters",))
+    integer(b["meters"],1,10)
+
+
 def validate_rider(r):
     """A typed on-hit rider. slow lowers movement until the caster's next turn; push/pull report a DM-feasible
     displacement (there is no scene geometry, so the distance is recorded, never inferred)."""
@@ -105,7 +111,10 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden"))
+    if "burden" in p:   # Stream A: an authored movement penalty borne with a persistent benefit, sharing its expiry
+        validate_burden(p["burden"])
+        require(p["effect"]["seconds"]>0 and p["effect"]["op"] in ("ward","resist","check") and p["resolve"]=="automatic","a burden accompanies a persistent benefit")
     if "restraint" in p:
         validate_restraint(p["restraint"])
         require(p["effect"]["op"]=="condition" and p["effect"]["channel"]=="restraint" and (concentration or "rounds" in p["effect"]),
@@ -139,7 +148,9 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden"))
+        if "burden" in delta:
+            require("burden" in p,"a stage adjusts only an authored burden");validate_burden(delta["burden"])
         if "restraint" in delta: validate_restraint(delta["restraint"],True)
         if "area" in delta: validate_area(delta["area"])
         if "group" in delta: fields(delta["group"],("max",));integer(delta["group"]["max"],2,12)

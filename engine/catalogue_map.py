@@ -998,6 +998,139 @@ def equipment_facets(kind, data):
     return covers, blocked
 
 
+# Batch W1 · persistent wards with an authored movement burden, and a scoped check modifier (Stream A). Wards use
+# the S2 ward channel (one identical group, strongest counts); a burden is the authored movement penalty of the same
+# effect, removed with it.
+W1 = ("VII.3", "D07", "D08")
+SPELLS.update({
+    "stone.bulwark": dict(
+        digest="112841f8ad8be75e07ecb55e0c0acd6098bef20a565f7153bf35d9b385f03906", family="W1.ward-burden", rules=W1,
+        covers="willing creature within 15 m: 3 DR against physical damage for 10 min with -2 m movement while it lasts; refined 1 h; mastered movement penalty 1 m; the same shell does not stack",
+        blocked={"objects as targets": "R-M8-03"},
+        program=dict(resolve="automatic", range_m=15, requirements=BASE, effect=_eff("ward", flat=3, seconds=600, channel="physical"),
+                     burden={"meters": 2},
+                     stages={"refined": {"effect": _eff("ward", flat=3, seconds=3600, channel="physical")},
+                             "mastered": {"burden": {"meters": 1}}})),
+    "flame.fire_shield": dict(
+        digest="1c990068d009ffe1babf5cb71fe0cabce68e0bc6eef674eddfeb6f1610ad109a", family="W1.ward", rules=W1,
+        covers="self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking",
+        blocked={"retaliation on the first adjacent melee hit each round (1d4 fire; refined 1d6)": "no retaliation consumer (Q-S-02)"},
+        program=dict(resolve="automatic", range_m=0, requirements=BASE, targets="self",
+                     effect=_eff("ward", flat=3, seconds=600, channel="fire"),
+                     stages={"mastered": {"effect": _eff("ward", flat=3, seconds=1800, channel="fire")}})),
+    "verdance.natural_adaptation": _buff(
+        "67ebf904aa2e12bd01864610d7b5288d477dd2c13ff7ecee23b6c184d062e9e3",
+        "willing touched creature: +3 to checks relying on one chosen existing sense or ordinary environmental tolerance, 1 h; refined 5 m; mastered 8 h; no new organ, magical sense or immunity",
+        SM, 0, _eff("check", flat=3, seconds=3600, channel="adaptation"),
+        {"adaptation": _scope(["any"], "a check relying on the existing sense or ordinary environmental tolerance chosen at casting",
+                              contexts=("active", "resistance"))},
+        {"refined": {"range_m": 5}, "mastered": {"effect": _eff("check", flat=3, seconds=28800, channel="adaptation")}}),
+    "storm.thunderclap": _area("fe15e3dce3b65994d92c73bc18bb46749fc9c01a080432922f06c0ca85c7ec89",
+        "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI",
+        15, (2, 6), "thunder", ["radius"], 3, {"refined": _radius(4), "mastered": {"effect": _dmg(3, 6, "thunder")}},
+        blocked={"-2 hearing checks for one round on hit targets": "no scoped hostile check penalty (Q-S-02)"}),
+})
+
+
+# Batch M0 · minor techniques (VII.3-4 "Minor magic is free, harmless, generally no roll, not a workaround for paid
+# spell capabilities"; VII.8 minor casting is immediate; DECISIONS: base minor techniques remain free). Each is a
+# cosmetic program: no roll, no MP, no state, no mechanical stage. The authored subject and limitations stay the
+# adjudicator's declaration; refined and mastered changes are descriptive only, except Candlelight's 1 m range.
+# Battle timing of "immediate" is unresolved (Q-S-01): a minor technique is refused while a battle is active.
+M0 = ("VII.3-4", "VII.8")
+
+
+def _minor(digest, range_m, covers, targets="self", stages=None):
+    program = dict(resolve="automatic", range_m=range_m, requirements=list(MENTAL), effect=_eff("cosmetic"), targets=targets)
+    if stages:
+        program["stages"] = stages
+    return dict(digest=digest, family="M0.minor-technique", rules=M0, covers=covers, blocked={}, program=program)
+
+
+SPELLS.update({
+    "minor.arcane.arcane_glimmer": _minor("cc9e0ea08caf32a64937baf7bb737d56610d80a77b01ef87c30e2a0b24efbab6", 0,
+        "cosmetic, free, no roll: produce a harmless visible shimmer around fingertips; refined/mastered descriptive"),
+    "minor.arcane.feather_lift": _minor("691a51008869f3ee5714c9451afd78e5b7ecc2fbfddc4d9c9e749213700ac535", 1,
+        "cosmetic, free, no roll: suspend a feather or similarly negligible object; refined/mastered descriptive"),
+    "minor.arcane.force_tap": _minor("89f5719d371abf6ce9269ca0d62edb15bd7f91e0e98bacae596f98705a99a1f8", 0,
+        "cosmetic, free, no roll: create a barely perceptible tap on an unattended decorative surface; refined/mastered descriptive"),
+    "minor.arcane.static_align": _minor("385d9118b4ecb2cccf3032c191b469efe64e3ba1961c34a117aa72b7aa363311", 0,
+        "cosmetic, free, no roll: align a few loose lightweight decorative pieces on a flat surface; refined/mastered descriptive"),
+    "minor.arcane.tiny_orbit": _minor("67cbfd69590b1aa1391771703690046a637848c75d8202b00ce634282ca14185", 1,
+        "cosmetic, free, no roll: move a grain-sized harmless object in a small decorative circle; refined/mastered descriptive"),
+    "minor.flame.candlelight": _minor("36fabd7d1660cabdcb71ede668b36f7e586b8bb8361f5258015f8003028c14a2", 0,
+        "cosmetic, free, no roll: ignite a prepared candle wick or tiny tinder fragment; refined range 1 m; mastered descriptive", stages={"refined": {"range_m": 1}}),
+    "minor.flame.cool_trinket": _minor("451eec0c94b94c4ea06b769798b666da9dfdf53d8e2c4f57f765f31261842e4e", 0,
+        "cosmetic, free, no roll: reduce a small inanimate object's uncomfortable surface heat; refined/mastered descriptive"),
+    "minor.flame.ember_color": _minor("b51fb1ee11e666916c5dd2a7fa2801c804a705cf34d95f016915850373196785", 0,
+        "cosmetic, free, no roll: adjust hue of a tiny existing flame; refined/mastered descriptive"),
+    "minor.flame.warm_sip": _minor("048521d37167d0fff64db60a478f6fd869d25f0adc21d55fe24b2b0e574a9697", 0,
+        "cosmetic, free, no roll: warm a cup of drink to comfortable temperature; refined/mastered descriptive"),
+    "minor.flame.wax_softener": _minor("c78c0b5ca0cd14be24c59d5cab967f63d5a6e2a54a37987bf0ffdb40310431f8", 0,
+        "cosmetic, free, no roll: soften a small quantity of wax for decorative use; refined/mastered descriptive"),
+    "minor.frost.cool_sip": _minor("9d595071c31e20b14127c5ce6f20b4895ad954cae8c2333a607616c46ba91247", 0,
+        "cosmetic, free, no roll: chill a cup of beverage; refined/mastered descriptive"),
+    "minor.frost.dew_drop": _minor("2074de3ac7ddea05e67530d79cc5e5c3dd75e722aed588e26d6c84fcc060f816", 0,
+        "cosmetic, free, no roll: gather a few drops of existing moisture onto a fingertip; refined/mastered descriptive"),
+    "minor.frost.frost_pattern": _minor("35615f0fe81a80487636fd76aa42b23f2772ad680d553e8e42cc895a7ca84b18", 0,
+        "cosmetic, free, no roll: make a thin decorative frost pattern on suitable glass; refined/mastered descriptive"),
+    "minor.frost.ice_bead": _minor("f2097077daddf8e534b4994266df2079c0073f3c4e13dba698db9a0a130c2f09", 0,
+        "cosmetic, free, no roll: freeze a teaspoon of available water into a decorative bead; refined/mastered descriptive"),
+    "minor.frost.mist_puff": _minor("81715c45b27c708cce0c4e34f02d18a717da6ab8a176d0c9f088eb649b8c844e", 1,
+        "cosmetic, free, no roll: create a tiny harmless puff of condensed moisture; refined/mastered descriptive"),
+    "minor.radiance.clear_speck": _minor("edb9b540c5fdbab7f7bb81aec73694913f62e211a8bc6ef00cd15f1cb272953e", 0,
+        "cosmetic, free, no roll: remove a trivial amount of ordinary grime from a small inanimate surface; refined/mastered descriptive"),
+    "minor.radiance.glow": _minor("4d76404d9bee9b5bc735fcfc8deb18152392053ab62dad4356f32ad0d79b2eea", 1,
+        "cosmetic, free, no roll: emit a soft thumb-sized visible glow; refined/mastered descriptive"),
+    "minor.radiance.greeting_spark": _minor("b8fab32bb96d7761377518f83cffc3c7cd73fd01bdf074e403ded8cd6a8208dc", 1,
+        "cosmetic, free, no roll: produce a momentary harmless luminous greeting; refined/mastered descriptive"),
+    "minor.radiance.soothe": _minor("b80722d48c1c68d7635b8f9b9cfb299a7d5d59ae4d4eee46620c7a50de0c4d0a", 0,
+        "cosmetic, free, no roll: relieve minor ordinary discomfort for 1 minute; refined/mastered descriptive; willing touched target", targets="self_or_willing"),
+    "minor.radiance.sun_dot": _minor("4e57bc4d67bf39896e0fec61e63d2169ce6ce529b7c9a719decb84a34b46e5d8", 1,
+        "cosmetic, free, no roll: place a tiny decorative luminous point on an object; refined/mastered descriptive"),
+    "minor.stone.clay_pinch": _minor("afaa222cd1d09f90bf232e345ecc6a6b0117fe444ce4743a13443bc4281ea757", 0,
+        "cosmetic, free, no roll: shape thumb-sized moist clay into a simple decorative form; refined/mastered descriptive"),
+    "minor.stone.dust_sweep": _minor("a4a9a1891114bfdc16b1627268f4009e1a6d196cb5cf84c1f87927cbe109427a", 0,
+        "cosmetic, free, no roll: gather a pinch of loose mineral dust into a small pile; refined/mastered descriptive"),
+    "minor.stone.mineral_glint": _minor("4ac112bfd49e99b4617a2eea47f3a46d204d11123051830249089d96159c4b3a", 0,
+        "cosmetic, free, no roll: orient a tiny reflective mineral surface to catch existing light; refined/mastered descriptive"),
+    "minor.stone.pebble_polish": _minor("211a8c2d434e589da6b28f60e034b83380f74f63aa197371d2a901a0eae8115c", 0,
+        "cosmetic, free, no roll: smooth a tiny ordinary pebble's exterior; refined/mastered descriptive"),
+    "minor.stone.sand_script": _minor("2b4ed176bc76369b6bc8809276a17f4cdd9a50372f4b3c4a9f0ab38e41d6ec62", 0,
+        "cosmetic, free, no roll: trace decorative lines in loose sand; refined/mastered descriptive"),
+    "minor.storm.air_ribbon": _minor("c9840380859a90222b5e5e412e1424b5aee0ce4c6e754b13dafad1bb56149bc2", 0,
+        "cosmetic, free, no roll: make a tiny visible existing ribbon flutter decoratively; refined/mastered descriptive"),
+    "minor.storm.dry_fingertips": _minor("3a03b78b054d32dee0d440a44c0af55d8c6de87e3656edee8e000d526955007f", 0,
+        "cosmetic, free, no roll: remove ordinary surface moisture from fingertips; refined/mastered descriptive"),
+    "minor.storm.gentle_breeze": _minor("531a15e4df528248b0c17447d2cc096224bcd2c2be0c23895fda038d84de0872", 1,
+        "cosmetic, free, no roll: create a small comfortable breeze for a minute; refined/mastered descriptive"),
+    "minor.storm.paper_flutter": _minor("97fc96383e22156ba863f6883aeda915d4c331f149028bb2119b4624d2535696", 1,
+        "cosmetic, free, no roll: move a loose scrap of paper through nearby air; refined/mastered descriptive"),
+    "minor.storm.soft_chime": _minor("48f36257bf0c6950244e3c96aef2cd440280093d7ccd3dd8827aa197820e5b47", 1,
+        "cosmetic, free, no roll: produce a faint musical tone; refined/mastered descriptive"),
+    "minor.umbra.dimwick": _minor("90012b4eee9f57a5dee50f703eaca620e854a93e8cd2ca8ec4a7688bf47420ce", 0,
+        "cosmetic, free, no roll: dim a candle's apparent glow for 1 minute without altering actual heat; refined/mastered descriptive"),
+    "minor.umbra.dusk_tint": _minor("16e18f2d4e9d1165db5015e9deb0f3deecb88b114d5cd70cbc02d76d80d861e4", 1,
+        "cosmetic, free, no roll: alter the apparent shade of a small nonliving surface; refined/mastered descriptive"),
+    "minor.umbra.paper_silhouette": _minor("021fe6c32a459545d35339f1ff8cfda27f8b1337236a8437f3c12b3198217af6", 1,
+        "cosmetic, free, no roll: project a palm-sized stationary silhouette on a nearby surface; refined/mastered descriptive"),
+    "minor.umbra.shadow_doodle": _minor("5b1f2e311142f1c137884d1025419c1a6481d5b232cfacccf2c19f52bfef407d", 1,
+        "cosmetic, free, no roll: draw a tiny temporary image in existing shadow; refined/mastered descriptive"),
+    "minor.umbra.soft_outline": _minor("9150847d70dc2eb4a65e63397131784078dba5db26f64a4fd0a8dab8742bbe65", 0,
+        "cosmetic, free, no roll: soften the apparent edge of an unattended small decorative object; refined/mastered descriptive"),
+    "minor.verdance.bud_opening": _minor("483f852e8eb09c956e3f0f7f582377336174bb870aec70222d39443130954d44", 0,
+        "cosmetic, free, no roll: encourage a nearly ready flower bud to open naturally; refined/mastered descriptive"),
+    "minor.verdance.freshen_leaf": _minor("b509678faf3f01adbd20a43e56698f01329e91961469dffd51e57c2dc92a90d4", 0,
+        "cosmetic, free, no roll: revive the appearance of a slightly wilted viable leaf with available water; refined/mastered descriptive"),
+    "minor.verdance.garden_scent": _minor("ec1797e080e1b3306b8a1823d587e8d89246464cd508b65ff2d1914e5d21e42d", 0,
+        "cosmetic, free, no roll: encourage a natural scent from a suitable existing flower; refined/mastered descriptive"),
+    "minor.verdance.leaf_curl": _minor("89bf9dd34ecddd82f5cd823f1d12104710097f1288d85de2e17047fbcf4a3fbc", 0,
+        "cosmetic, free, no roll: gently curl a small living leaf without injury; refined/mastered descriptive"),
+    "minor.verdance.seed_turn": _minor("279bf61cf6e7991b01186229b0ce181cde8b2e9d29f6eeb4d9c2f1026ad3cc7a", 0,
+        "cosmetic, free, no roll: orient one loose viable seed for ordinary planting; refined/mastered descriptive"),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()
