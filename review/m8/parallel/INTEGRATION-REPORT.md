@@ -134,3 +134,35 @@ unittest discover -s tests -p 'test_*.py'`: **631 tests OK on Python 3.12 and 3.
 bare merge with 4 failures and 2 errors, all resolved above). Focused: `test_integration` 56 tests. Kit self-verification passes
 on 3.13 (see the delivery note for the published kit and its SHA-256). Original zero-draw, exact retry, unauthorised replay,
 export/verify/restore and audit tamper controls are in `test_integration`, `test_m8_round2_b` and the kit.
+
+## 7. Phase 2 corrections (independent QA `fda6cfb`, findings QA-P2-01 and QA-P2-02)
+
+Both findings were reproduced with the independent probe (`review/m8/parallel/independent_probe.py`, copied unchanged from
+`fda6cfb`) and are fixed. The earlier kit `Caldris-M8-Integration-Phase1-Kit.zip` (`c59018a6…`) and its evidence are preserved
+untouched; the corrected kit is a new file.
+
+**QA-P2-01 (Counterspell and Dispel bypassed effective presence).** Accepted. A claimed `distance_m` and a local
+`sense:active_magic` result never established co-presence. `antimagic.prepare_counter` now calls `atlas.together` on the
+counterspeller and the live caster, and `antimagic.dispel` calls the new `anchored()`, before the sensory check, quote, payment
+or any draw. `anchored` requires the dispeller to share presence (same place, or the same travel encounter) with the effect's
+affected creature, or, for a zone, to be at the zone's fixed place. Observed mode (`sense` or DM `attested`) cannot override it.
+Probe result after the fix: both remote actions are refused (`different locations`), zero draws, no revision change, no MP spent,
+Barkskin intact.
+
+**QA-P2-02 (checkpoint omitted captured-dose reconciliation).** Accepted. `portable.validate` (schema 11 path) now calls
+`professions.audit_captured_doses` after actor documents are validated, so `validate`, `export` and `verified_restore` all refuse an
+unpaid, unreceipted, over-supplied (summed across owners), incomplete-project or mislabelled dose; the audit also rejects a malformed
+capture record as a `ValueError`. Probe result: `checkpoint_rejected: true` (`capture has no paid manufacturing receipt`).
+
+**Regression tests** (`tests/test_integration.py`, `AntiMagicPresence`, `CapturedDoseCheckpoint`): remote Counterspell refused with
+unchanged revision, dice, both casters and target; co-located Counterspell still works and pays from a bound compartment; remote Dispel
+by sense and by DM attestation refused with the effect and attempt table untouched; co-located Dispel works and a departed target is
+refused; a zone effect is anchored to its place; valid capture validates, splits, transfers, exports, restores and replays; absent
+maker, absent project, incomplete project, over-supply across two owners, wrong quality and wrong entry are refused at `validate`, with no
+destination from a restore; a trusted restore preserves capture escrow, spendable MP and ceiling. **Not independently exercised:** an
+incompatible *travel* presence (it uses the same `atlas.together` already covered by the travel suites); a counter or dispel from a
+bound compartment is covered only for the counter.
+
+**Tests rerun.** Clean worktree at the corrected pin: both full suites on Python 3.12 and 3.13 (results in the delivery note
+`review/m8/parallel/integration-evidence-2/KIT-DELIVERY.md`), `gen_production.py --check` 0, ledger regenerated (three reservoir rows
+gained entry-specific tests; no status regression). The corrected runtime commit is the last commit touching `engine/` listed there.
