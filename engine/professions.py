@@ -5,7 +5,7 @@ from . import quantities as qty, bindings
 from .resolution import ATTRIBUTES, boolean, fields, identifier, integer, label, require
 
 ACTIONS={"move_item","transfer_item","wear_item","learn_recipe","start_project","work_project",
-         "finish_project","resolve_project","use_item","unbind_item","set_binding","activate_binding"}
+         "finish_project","resolve_project","renew_project_grant","charge_bound_reservoir","use_item","unbind_item","set_binding","activate_binding"}
 BINDING_MP = (1, 2, 4, 7, 11, 16)
 QUALITY_DC=(-4,-2,0,3,6,9)
 ALCHEMY_SECONDS=(900,1800,7200,21600,57600,144000)
@@ -105,6 +105,11 @@ def validate_contract(kind,data,refs):
 
 def recipe(db,ref):
     data=c.record(db,ref,{"recipe"})
+    if "binding_source" in data:
+        reviewed = bindings.technique_plan(db, ref, data)
+        require(reviewed, "recipe needs executable terms")
+        validate_contract("recipe", reviewed, [])
+        return reviewed
     if "production" not in data:
         from .catalogue_map import production_plan
         formula=c.record(db,data["formula_source"],{"consumable"}) if "formula_source" in data else None
@@ -133,7 +138,10 @@ def consumable_effect(db,ident,ref,channel,power,seconds):
     return key
 
 
-def station(db,actor,key,data,batch):
+def station(db,actor,key,data,batch,*,ident=None):
+    require(not data.get("fixed_required") or fixed_station(key), "reviewed fixed workshop required")
+    if fixed_station(key):
+        return resolve_facility(db, ident, key, data, batch)
     line=eq.lot(actor,key)
     require(eq.where(line) in eq.ON_BODY and line.get("condition",1)>0,"workshop unavailable")
     w=c.record(db,line["entry"],{"equipment"}).get("workshop",{})
@@ -141,11 +149,14 @@ def station(db,actor,key,data,batch):
     return w
 
 
-def resources_for_work(db, actor, project, data):
-    workshop = station(db, actor, project["station"], data, project["batch"])
+def resources_for_work(db, actor, project, data, *, ident=None, settling=False):
+    key = project["station"]
+    workshop = (resolve_facility(db, ident, key, data, project["batch"], current=False)
+                if settling and fixed_station(key) else station(db, actor, key, data, project["batch"], ident=ident))
     if project["vessel"] is not None:
         vessel = eq.lot(actor, project["vessel"])
         require(eq.where(vessel) in eq.ON_BODY and vessel.get("condition", 1) > 0, "vessel unavailable")
+        require("reviewed_vessel" not in data or vessel["entry"] == data["reviewed_vessel"], "unreviewed binding vessel")
     return workshop
 
 
@@ -191,9 +202,9 @@ def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
         # R-M8-07(c): an alchemy bill may draw on declared, accessible precharged reservoirs first (each with an
         # explicit limit), then personal MP. Never vitality; no ambient or remote mana.
         require(plan["type"] == "alchemy" and mp, "reservoirs fund only a magical alchemy bill")
-        draws, mp = combat.reservoir_draws(actor, reservoirs, mp)
+        draws, mp = eq.quote_reservoir_draws(db, actor, reservoirs, mp)
     require(not mp or mp<=(actor["resources"]["mp"] or 0),"insufficient personal mana")
-    for focus, charge in draws.items(): actor["charges"][focus] -= charge
+    eq.spend_reservoir_draws(db, actor, draws)
     if mp: actor["resources"]["mp"]-=mp
     return mp + sum(draws.values())
 
@@ -204,7 +215,7 @@ def start(db,actor,a):
     require(key not in projects and a["recipe"] in actor.get("recipes",[]),"unknown recipe or used project id")
     data=recipe(db,a["recipe"]);p=data["production"]
     batch=integer(a["batch"],1,10000)
-    station(db,actor,a["station"],data,batch)
+    station(db,actor,a["station"],data,batch,ident=a["actor"])
     quality=a["quality"]
     require(quality in eq.QUALITIES and eq.QUALITIES.index(quality)<=eq.QUALITIES.index(p["quality_limit"]),"material quality limit")
     vessel=a.get("vessel")
@@ -215,6 +226,7 @@ def start(db,actor,a):
         binding = bindings.definition(db, p["binding"])
         require(binding["tier"] == p["tier"], "binding recipe mismatch")
         bindings.require_vessel(db, item, binding)
+        require("reviewed_vessel" not in data or item["entry"] == data["reviewed_vessel"], "unreviewed binding vessel")
         require(all(ref["id"]!=p["binding"]["id"] for ref in item.get("enchants",[])),"binding already present on vessel")
         used=sum(c.record(db,ref,{"enchantment"})["item_capacity"] for ref in item.get("enchants",[]))
         for ref in item.get("enchants", []):
@@ -288,12 +300,15 @@ def project_action(db,actor,a,rolls):
     key=identifier(a["project"]);project=actor.get("projects",{}).get(key)
     require(project,"unknown project")
     data=recipe(db,project["recipe"]);p=data["production"]
-    w=resources_for_work(db, actor, project, data)
+    w=resources_for_work(db, actor, project, data, ident=a["actor"])
     if a["op"]=="work_project":
         require(project["status"]=="working" and project["worked"]<project["required"],"project has no work due")
         requested=integer(a["seconds"],1)
         start=kernel.state(db)["seconds"]
-        result=kernel.advance(db,min(requested,project["required"]-project["worked"]))
+        limit = min(requested, project["required"] - project["worked"])
+        if w.get("ends") is not None:
+            limit = min(limit, w["ends"] - start)
+        result=kernel.advance(db,limit)
         elapsed=result["seconds"]-start
         project["worked"]+=elapsed
         actor["rest_until"]=None
@@ -347,7 +362,10 @@ def project_action(db,actor,a,rolls):
             target=min(q+int(improve),eq.QUALITIES.index(ceiling))
             complete(db,actor,key,project,data,eq.QUALITIES[target])
         project["last_degree"]=degree
-    return dict(project)
+    result = dict(project)
+    if fixed_station(project["station"]):
+        result["station"] = "fixed workshop"
+    return result
 
 
 def mundane_object(db,data):
@@ -357,7 +375,7 @@ def mundane_object(db,data):
         kernel.lookup(db,o["entry"]["id"],o["entry"]["version"])["kind"]!="consumable" for o in data["outputs"])
 
 
-def validate_projects(db,actor):
+def validate_projects(db,actor,ident=None):
     recipes=actor.get("recipes",[])
     c.distinct(recipes)
     for ref in recipes: recipe(db,ref)
@@ -366,7 +384,12 @@ def validate_projects(db,actor):
         fields(assignment,("project","since","due"))
         proj=actor["projects"].get(assignment["project"])
         require(proj and proj["status"]=="working","missing assigned project")
-        resources_for_work(db, actor, proj, recipe(db, proj["recipe"]))
+        if fixed_station(proj["station"]):
+            principal = facility_principal(db, proj["station"])
+            require(ident is None or ident == principal, "workshop claim principal mismatch")
+            validate_facility_claim(db, principal, assignment, proj["station"])
+        else:
+            resources_for_work(db, actor, proj, recipe(db, proj["recipe"]))
         since=integer(assignment["since"],0,kernel.state(db)["seconds"])
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
@@ -384,7 +407,12 @@ def validate_projects(db,actor):
         else:
             require("risk_result" not in proj, "unexpected experimental result")
         batch=integer(proj["batch"],1,10000)
-        label(proj["station"])
+        if fixed_station(proj["station"]):
+            principal = facility_principal(db, proj["station"])
+            require(ident is None or principal == ident, "workshop project principal mismatch")
+            resolve_facility(db, principal, proj["station"], data, batch, current=False)
+        else:
+            label(proj["station"])
         if proj["vessel"] is not None: identifier(proj["vessel"])
         require((proj["vessel"] is not None)==(data["production"]["type"] in ("repair","enchant")),"vessel mismatch")
         base_required = duration(data, batch)
@@ -450,12 +478,35 @@ def area_dose(db, actor, ident, declaration, terms, factor, rolls):
 
 
 
+def charge_bound_reservoir(db, actor, action):
+    line = eq.lot(actor, identifier(action["lot"]))
+    require(eq.where(line) in eq.RESERVOIR_LOCATIONS and qty.amount(line) == qty.SCALE,
+            "own accessible reservoir required")
+    focus = c.record(db, line["entry"], {"focus"})
+    currents = focus.get("profile", {}).get("compatible_currents", [])
+    require(actor["aptitude"] == "Kindled" and actor["resources"]["mp"] is not None
+            and ("any" in currents or set(currents).intersection(actor["affinities"])), "compatible Kindled donor required")
+    balance = eq.reservoir_balance(db, line)
+    amount = integer(action["amount"], 1)
+    require(not balance["stranded"] and amount <= balance["capacity"] - balance["stored"]
+            and amount <= actor["resources"]["mp"], "insufficient mana or bound storage")
+    speed = 40 if c.perk_effect(db, actor, "reservoir_transfer_speed") else 60
+    start = kernel.state(db)["seconds"]
+    result = kernel.advance(db, amount * speed)
+    transferred = (result["seconds"] - start) // speed
+    balance["stored"] += transferred
+    line["bound_mp"] = balance
+    actor["resources"]["mp"] -= transferred
+    actor["rest_until"] = None
+    return {**result, "transferred": transferred}
+
+
 def dispatch(db,a,aid,slot,rng,*,dm=False):
     from .adjudication import projection
     a=dict(a);visibility=a.pop("roll_visibility",{})
     op=a["op"]
     params={"move_item":("lot","count","location"),"transfer_item":("lot","count","target","new_lot"),"wear_item":("lot","points","event"),
-            "learn_recipe":("recipe","source"),"start_project":("project","recipe","station","quality","batch"),
+            "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
     optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area")}
@@ -468,7 +519,16 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
     rolls=combat.Rolls(rng);result={}
     in_battle=db.execute("select active from encounter_guard").fetchone()[0]
     if op not in ("use_item","move_item"): require(not in_battle,"this operation requires out-of-combat handling")
-    if op=="learn_recipe":
+    if op=="charge_bound_reservoir":
+        result=charge_bound_reservoir(db, actor, a)
+    elif op=="renew_project_grant":
+        project = actor.get("projects", {}).get(identifier(a["project"]))
+        require(project and project["status"] in ("working", "choice") and fixed_station(project["station"])
+                and "assigned_work" not in actor, "pause fixed workshop project before changing its grant")
+        station_ref = dict(project["station"], grant=identifier(a["grant"]))
+        station(db, actor, station_ref, recipe(db, project["recipe"]), project["batch"], ident=ident)
+        project["station"] = station_ref
+    elif op=="learn_recipe":
         recipe(db,a["recipe"]);label(a["source"])
         known=actor.setdefault("recipes",[])
         require(a["recipe"] not in known,"already known")
@@ -532,7 +592,17 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             plan = recipe(db, g["experiment"]["recipe"])["production"]
             require(plan["binding"] == a["binding"], "remove experimental effect first")
             del g["experiment"]
-        g["enchants"].remove(a["binding"])
+        if bindings.definition(db, a["binding"])["binding"].get("reservoir_cap"):
+            balance = eq.reservoir_balance(db, g)
+            g["enchants"].remove(a["binding"])
+            cap = eq.reservoir_capacity(db, g)
+            require(balance["stored"] + balance["stranded"] <= cap, "bound MP cannot fit after removal")
+            if cap:
+                g["bound_mp"] = dict(capacity=cap, stored=balance["stored"] + balance["stranded"], stranded=0)
+            else:
+                g.pop("bound_mp", None)
+        else:
+            g["enchants"].remove(a["binding"])
         g.get("disabled", {}).pop(a["binding"]["id"], None)
         g.get("energy", {}).pop(a["binding"]["id"], None)
     else:
@@ -607,16 +677,24 @@ def queue_work(db,actor,ident,a):
     clock=kernel.state(db)["seconds"]
     if a["op"]=="queue_project":
         require("assigned_work" not in actor and p["status"]=="working","worker or project unavailable")
-        data=recipe(db,p["recipe"]);resources_for_work(db, actor, p, data)
-        seconds=integer(a["seconds"],1,p["required"]-p["worked"])
-        actor["assigned_work"]={"project":key,"since":clock,"due":integer(clock+seconds)}
+        data = recipe(db, p["recipe"])
+        workshop = resources_for_work(db, actor, p, data, ident=ident)
+        seconds = integer(a["seconds"], 1, p["required"] - p["worked"])
+        if workshop.get("ends") is not None:
+            seconds = min(seconds, workshop["ends"] - clock)
+        due = integer(clock + seconds)
+        if fixed_station(p["station"]):
+            claim_facility(db, ident, key, p["station"], due)
+        actor["assigned_work"]={"project":key,"since":clock,"due":due}
         db.execute("insert into scheduled(id,due,prompt,decision,visible,resolved) values(?,?,?,0,0,0) on conflict(id) do update set due=excluded.due,resolved=0",
                    (event,clock+seconds,"Production interval elapsed"))
         actor["rest_until"]=None
     else:
         assignment=actor.get("assigned_work",{})
         require(assignment.get("project")==key,"worker is not assigned to this project")
-        p["worked"]+=clock-assignment["since"]
+        p["worked"]+=min(clock, assignment["due"])-assignment["since"]
+        if fixed_station(p["station"]):
+            release_facility(db, ident, key)
         del actor["assigned_work"]
         db.execute("update scheduled set resolved=1 where id=?",(event,))
     return {"worked":p["worked"],"assignment":actor.get("assigned_work")}
@@ -631,10 +709,13 @@ def settle_due(db,event):
     require(location["kind"]=="place" and atlas.accessible(db,location["place"]),"worksite unavailable")
     combat.living(actor, True)
     project = actor["projects"][key]
-    resources_for_work(db, actor, project, recipe(db, project["recipe"]))
+    resources_for_work(db, actor, project, recipe(db, project["recipe"]), ident=ident, settling=True)
     assignment=actor.pop("assigned_work")
     require(assignment["due"] == kernel.state(db)["seconds"], "production interval mismatch")
     require(assignment["project"]==key,"production assignment mismatch")
+    if fixed_station(project["station"]):
+        validate_facility_claim(db, ident, assignment, project["station"])
+        release_facility(db, ident, key)
     actor["projects"][key]["worked"]+=assignment["due"]-assignment["since"]
     combat.save(db,ident,actor)
 
@@ -650,3 +731,146 @@ def quick_draw(db, ident, actor, line):
     if use:
         limited.spend(db, ident, use)
     return bool(use)
+
+
+FACILITY_TYPES = {
+    "forge", "woodshop", "sewing_bench", "leather_shop", "jewel_bench", "artifice_shop",
+    "bindery", "glassworks", "kiln", "alchemy_bench", "alchemy_lab", "bench",
+}
+FACILITY_DM_ACTIONS = {"introduce_facility", "grant_facility", "revoke_facility", "set_facility_operational"}
+
+
+def fixed_station(reference):
+    return isinstance(reference, dict)
+
+
+def facility_row(db, reference):
+    fields(reference, ("kind", "id", "type", "grant"))
+    fields(reference["type"], ("id", "version"))
+    require(reference["kind"] == "fixed" and integer(reference["type"]["version"], 1, 1) == 1,
+            "invalid fixed station reference")
+    facility = db.execute("SELECT * FROM fixed_facility WHERE id=?", (identifier(reference["id"]),)).fetchone()
+    require(facility and facility["type_id"] == reference["type"]["id"], "unknown pinned fixed workshop")
+    return facility
+
+
+def facility_permit(db, facility, grant, principal):
+    access = db.execute("SELECT * FROM facility_grant WHERE id=?", (identifier(grant),)).fetchone()
+    require(access and access["facility"] == facility["id"] and access["principal"] == principal
+            and access["grantor"] == facility["operator"], "named workshop grant required")
+    return access
+
+
+def facility_principal(db, reference):
+    grant = db.execute("SELECT principal FROM facility_grant WHERE id=?",
+                       (identifier(reference["grant"]),)).fetchone()
+    require(grant, "named workshop grant required")
+    return grant["principal"]
+
+
+def resolve_facility(db, ident, reference, recipe, batch, *, current=True):
+    """Resolve a named permit and exact recipe capability, checking presence and active capacity in play."""
+    from . import atlas
+
+    facility = facility_row(db, reference)
+    access = facility_permit(db, facility, reference["grant"], ident)
+    require(facility["type_id"] == recipe["facility"] and batch <= facility["batch_limit"],
+            "facility or batch capacity mismatch")
+    if current:
+        now = kernel.state(db)["seconds"]
+        require(facility["operational"] and access["revoked"] is None and access["begins"] <= now
+                and (access["ends"] is None or now < access["ends"]), "workshop unavailable or grant expired")
+        presence = atlas.presence(db, ident)
+        require(presence == {"kind": "place", "place": facility["place"], "version": facility["place_version"]}
+                and atlas.accessible(db, facility["place"]), "worker not at open workshop")
+        others = db.execute("SELECT count(*) FROM facility_claim WHERE facility=? AND actor<>?",
+                            (facility["id"], ident)).fetchone()[0]
+        require(others < facility["slots"], "workshop has no free slot")
+    return dict(grade=facility["grade"], ends=access["ends"])
+
+
+def claim_facility(db, ident, project, reference, due):
+    db.execute("INSERT INTO facility_claim(actor,project,facility,permit,due) VALUES(?,?,?,?,?)",
+               (ident, project, reference["id"], reference["grant"], due))
+
+
+def release_facility(db, ident, project):
+    db.execute("DELETE FROM facility_claim WHERE actor=? AND project=?", (ident, project))
+
+
+def validate_facility_claim(db, ident, assignment, station):
+    saved = db.execute("SELECT project,facility,permit,due FROM facility_claim WHERE actor=?", (ident,)).fetchone()
+    require(saved and tuple(saved) == (assignment["project"], station["id"], station["grant"], assignment["due"]),
+            "workshop assignment claim mismatch")
+    access = facility_permit(db, facility_row(db, station), station["grant"], ident)
+    require(access["ends"] is None or assignment["due"] <= access["ends"], "assignment exceeds workshop permit")
+
+
+def facility_admin(db, action):
+    """Call only from authenticated DM dispatch. Never auto-create a paid permit."""
+    op = action["op"]
+    now = kernel.state(db)["seconds"]
+    if op == "introduce_facility":
+        fields(action, ("op", "id", "type", "place", "operator", "grade", "batch_limit", "slots", "operational"))
+        fields(action["type"], ("id", "version"))
+        place = action["place"]
+        fields(place, ("id", "version"))
+        c.record(db, place, {"place"})
+        c.load(db, identifier(action["operator"]))
+        kind = action["type"]["id"]
+        require(isinstance(kind, str) and kind in FACILITY_TYPES and action["grade"] in WORKSHOP
+                and (kind != "bench" or place["id"] == "fixture.place"), "unreviewed workshop type or grade")
+        ident = identifier(action["id"])
+        require(not db.execute("SELECT 1 FROM fixed_facility WHERE id=?", (ident,)).fetchone(), "duplicate workshop")
+        db.execute("INSERT INTO fixed_facility VALUES(?,?,?,?,?,?,?,?,?,?)",
+                   (ident, kind, integer(action["type"]["version"], 1, 1), place["id"], place["version"],
+                    action["operator"], action["grade"], integer(action["batch_limit"], 1, 10000),
+                    integer(action["slots"], 1, 10000), boolean(action["operational"])))
+        return {"concealed": True}
+    if op == "grant_facility":
+        fields(action, ("op", "id", "facility", "principal", "grantor", "begins"), ("ends",))
+        workshop = db.execute("SELECT * FROM fixed_facility WHERE id=?", (identifier(action["facility"]),)).fetchone()
+        require(workshop and workshop["operator"] == identifier(action["grantor"]), "workshop operator required")
+        c.load(db, identifier(action["principal"]))
+        begins = integer(action["begins"], now)
+        ends = integer(action["ends"], begins + 1) if "ends" in action else None
+        ident = identifier(action["id"])
+        require(not db.execute("SELECT 1 FROM facility_grant WHERE id=?", (ident,)).fetchone(), "duplicate workshop grant")
+        db.execute("INSERT INTO facility_grant VALUES(?,?,?,?,?,?,NULL)",
+                   (ident, workshop["id"], action["principal"], action["grantor"], begins, ends))
+        return {"concealed": True}
+    if op == "revoke_facility":
+        fields(action, ("op", "grant"))
+        grant = identifier(action["grant"])
+        cursor = db.execute("UPDATE facility_grant SET revoked=? WHERE id=? AND revoked IS NULL", (now, grant))
+        require(cursor.rowcount == 1, "no current workshop grant")
+        claims = db.execute("SELECT actor FROM facility_claim WHERE permit=?", (grant,)).fetchall()
+    else:
+        require(op == "set_facility_operational", "unknown facility action")
+        fields(action, ("op", "facility", "operational"))
+        ident = identifier(action["facility"])
+        operational = boolean(action["operational"])
+        cursor = db.execute("UPDATE fixed_facility SET operational=? WHERE id=?", (operational, ident))
+        require(cursor.rowcount == 1, "unknown fixed workshop")
+        claims = [] if operational else db.execute("SELECT actor FROM facility_claim WHERE facility=?", (ident,)).fetchall()
+    for entry in claims:
+        who = entry["actor"]
+        actor = c.load(db, who)
+        combat.interrupt_work(db, who, actor)
+        combat.save(db, who, actor)
+    return {"concealed": True}
+
+
+def audit_facilities(db):
+    """Combined-reader checkpoint audit. Play uses single actor/facility indexed reads."""
+    oversubscribed = db.execute(
+        "SELECT 1 FROM facility_claim JOIN fixed_facility ON fixed_facility.id=facility_claim.facility "
+        "GROUP BY facility_claim.facility HAVING COUNT(*) > slots LIMIT 1").fetchone()
+    require(not oversubscribed, "capacity exceeded in saved workshop")
+    for claim_row in db.execute("SELECT * FROM facility_claim"):
+        actor = c.load(db, claim_row["actor"])
+        assignment = actor.get("assigned_work")
+        require(assignment and assignment["project"] == claim_row["project"], "orphan workshop claim")
+        station = actor["projects"][assignment["project"]]["station"]
+        require(fixed_station(station), "portable project has a workshop claim")
+        validate_facility_claim(db, claim_row["actor"], assignment, station)

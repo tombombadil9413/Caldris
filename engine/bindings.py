@@ -29,6 +29,10 @@ CATALOGUE_BINDINGS = {
                            {"group": "weapon-force-damage", "component": "force", "dice": (1, 4)}),
     "enchant.reinforced_harness": ("9c0f03bc8d221aa52d285ab0d7b4c8ff048c4efb276093c0e8323fdeaaa8f172",
                                     {"scope": "wearer", "vessel": "armor", "group": "armor-dr", "armor_dr": 1}),
+    "enchant.reservoir_i": ("361a61a9caf88fb8ca199d73b82efa61993a4f89e72c4680f7f40bb549f7194b",
+                           {"scope": "storage", "vessel": "focus", "group": "bound-storage-i", "reservoir_cap": 4}),
+    "enchant.reservoir_ii": ("6481bbadc39d4e7dadbfa06703941a7f7d39135595eb541d981c9c9f75eddb8e",
+                            {"scope": "storage", "vessel": "focus", "group": "bound-storage-ii", "reservoir_cap": 10}),
     "enchant.forged_memory": ("50606e82b104bfa849c9fd89534b04ef36a53d077b38e569b7511b9fd2034e91",
                              {"scope": "wearer", "group": "tool-heat-wear", "tool_wear": "ordinary_heat"}),
     "enchant.glacial_plate": ("c621e179d716816a8e477d6746c47fd7452bf12d4addb7222eb42807b38bcff9",
@@ -59,6 +63,11 @@ def catalogue_effect(ref, data):
             and data["item_capacity"] == row["item_capacity_cost"]
             and data["power_source"] == row["energy"]["type"]
             and data["tier"] == row["tier"], "binding energy or capacity mismatch")
+    if "reservoir_cap" in effect:
+        energy = row["energy"]
+        require(energy["storage_mp"] == effect["reservoir_cap"] and energy["initial_mp"] == 0
+                and energy["transfer_minutes_per_mp"] == 1 and energy["natural_regeneration"] is False,
+                "unreviewed reservoir terms")
     if "event" in effect:
         effect = dict(effect, energy=row["energy"], kindled_only=row["unkindled_use"] != "yes")
         validate_energy(effect["energy"])
@@ -375,3 +384,30 @@ def validate_experiment(db, item, excess):
     require(risk["vessel"] == item["entry"] and state["instability"] == risk["instability"]
             and state["result"] == "bound" and plan["binding"] in item["enchants"] and 0 < excess == risk["excess"],
             "invalid experimental result")
+
+# The approved fixed-workshop proposal names this exact synthetic demonstration.
+# The production catalogue has no reviewed live technique/station pairing yet.
+KEEN_FIXTURE = {"binding": "enchant.keen_edge", "vessel": {"id": "weapon.dagger", "version": 1},
+                "facility": "bench"}
+
+
+def technique_plan(db, ref, data):
+    """Resolve the approved fixture pairing from the untouched binding row and exact bill."""
+    from decimal import Decimal
+    from .catalogue_integration import material_lines
+    if ref != {"id": "binding.keen_edge", "version": 1} or not db.execute(
+            "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='fixed_facility'").fetchone():
+        return None
+    binding_ref = {"id": KEEN_FIXTURE["binding"], "version": 1}
+    bound = definition(db, binding_ref)
+    source = json.loads(bound["catalogue_source"], parse_float=Decimal)
+    bill = source["binding"]
+    require(data["binding_source"] == binding_ref and source["binding_technique_id"] == ref["id"]
+            and data["inputs"] == material_lines(bill["materials_provisional"])
+            and data["outputs"] == [] and data["work_seconds"] == int(bill["base_work_hours"] * 3600)
+            and data["skill"] == bill["check_skill"], "binding source or bill mismatch")
+    plan = dict(type="enchant", attribute=bill["check_attribute"], base_dc=bill["completion_dc"],
+                quality_limit="masterwork", mp=bill["mana_cost_provisional"], tier=source["tier"],
+                binding=binding_ref, severe="lose_inputs", exceptional="target", extraordinary="target")
+    return dict(data, production=plan, requirements=[], facility=KEEN_FIXTURE["facility"],
+                reviewed_vessel=KEEN_FIXTURE["vessel"], fixed_required=True)

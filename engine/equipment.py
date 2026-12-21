@@ -248,7 +248,7 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -294,6 +294,10 @@ def validate(db,actor):
             bindings.require_vessel(db, g, spell)
             used+=spell["item_capacity"]
         bindings.validate_experiment(db, g, used - info["capacity"])
+        if "bound_mp" in g:
+            require(total == qty.SCALE, "individual reservoir required")
+            c.record(db, g["entry"], {"focus"})
+            reservoir_balance(db, g)
         bindings.validate_state(db, g)
     require(sum(where(g)=="torso" and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="armor" for g in actor["gear"])<=1,"only one primary armor")
     require(mass(db,actor)==actor["carried_g"],"saved inventory mass mismatch")
@@ -583,3 +587,75 @@ def strenuous_cost(db,actor):
     if surcharge and (armor.get("min_str") is None or view["effective"]["STR"]>=armor["min_str"]):
         surcharge=max(0,surcharge-c.perk_effect(db,actor,"heavy_armor_surcharge_reduction"))
     return surcharge+int(view["encumbrance"]=="burdened")
+
+RESERVOIR_LOCATIONS = HAND | {"carried", "pouch", "neck"}
+
+
+def reservoir_capacity(db, line):
+    """The best unsuppressed bound compartment on an intact focus."""
+    from .bindings import definition
+    if line.get("condition", 1) == 0:
+        return 0
+    return max((definition(db, ref)["binding"].get("reservoir_cap", 0)
+                for ref in line.get("enchants", []) if ref["id"].startswith("enchant.reservoir_")
+                and ref["id"] not in line.get("disabled", {})), default=0)
+
+
+def reservoir_balance(db, line):
+    """Project stored/stranded MP without refilling current capacity from quarantine on each draw."""
+    cap = reservoir_capacity(db, line)
+    previous = line.get("bound_mp", {"capacity": cap, "stored": 0, "stranded": 0})
+    fields(previous, ("capacity", "stored", "stranded"))
+    old_cap = integer(previous["capacity"], 0, 10)
+    require(old_cap in (0, 4, 10), "invalid bound reservoir capacity")
+    stored = integer(previous["stored"], 0, old_cap)
+    stranded = integer(previous["stranded"], 0, 10 - stored)
+    if stored or stranded:
+        from .bindings import definition
+        installed = max((definition(db, ref)["binding"].get("reservoir_cap", 0)
+                         for ref in line.get("enchants", ()) if ref["id"].startswith("enchant.reservoir_")), default=0)
+        require(stored + stranded <= installed, "stored mana has no installed capacity provenance")
+    if cap < old_cap:
+        moved = max(0, stored - cap)
+        stored -= moved
+        stranded += moved
+    elif cap > old_cap:
+        released = min(stranded, cap - stored)
+        stored += released
+        stranded -= released
+    return dict(capacity=cap, stored=stored, stranded=stranded)
+
+
+def quote_reservoir_draws(db, actor, choices, cost):
+    """Quote both compartment kinds before mutating either balance."""
+    require(isinstance(choices, (list, tuple)) and len(choices) <= 64, "invalid reservoir draws")
+    draws = {}
+    for spec in choices:
+        fields(spec, ("focus", "limit"), ("compartment",))
+        name = identifier(spec["focus"])
+        kind = spec.get("compartment", "base")
+        require(kind in ("base", "bound") and (name, kind) not in draws, "duplicate or unknown compartment")
+        line = lot(actor, name)
+        require(where(line) in RESERVOIR_LOCATIONS and line.get("condition", 1) > 0
+                and qty.amount(line) == qty.SCALE, "reservoir not accessible")
+        if kind == "bound":
+            balance = reservoir_balance(db, line)
+            require(balance["capacity"], "bound compartment unavailable")
+            available = balance["stored"]
+        else:
+            require(name in actor.get("charges", {}), "base compartment unavailable")
+            available = actor["charges"][name]
+        draws[(name, kind)] = min(integer(spec["limit"], 1), available, cost)
+        cost -= draws[(name, kind)]
+    return draws, cost
+
+
+def spend_reservoir_draws(db, actor, draws):
+    for (name, kind), spent in draws.items():
+        if kind == "base":
+            actor["charges"][name] -= spent
+        else:
+            line = lot(actor, name)
+            balance = reservoir_balance(db, line)
+            balance["stored"] -= spent
+            line["bound_mp"] = balance
