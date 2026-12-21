@@ -97,15 +97,18 @@ def statement(db,launch):
     world.check(world.LAUNCH,launch,"launch",[])
     row=db.execute("SELECT world FROM edition WHERE revision=?",(launch["edition"],)).fetchone()
     require(row and "manifest" in launch,"unknown edition or unbound launch manifest")
-    return (f"I authorize activation of {row[0]} edition {launch['edition']} with launch manifest {launch['manifest']} "
-            f"on save {kernel.state(db)['save_uid']}. This starts live play; it cannot be undone in this save.")
+    # QA (Codex 6a07d9b): bind the exact launch request, not only its baseline, and show the player what it offers.
+    offered="; ".join(f"{kernel.lookup(db,o['id'],o['version'])['name']} ({o['id']} v{o['version']})" for o in launch["origins"])
+    return (f"I authorize activation of {row[0]} edition {launch['edition']} on save {kernel.state(db)['save_uid']}, "
+            f"with launch request {digest(launch)} (baseline manifest {launch['manifest']}), offering exactly these "
+            f"starting origins: {offered}. This starts live play; it cannot be undone in this save.")
 
 
 def activation_statement(db,launch):
     require(kernel.state(db)["mode"]=="staging" and kernel.activation(db) is None,"no inactive staging save to activate")
     readiness(db,launch)
     return dict(statement=statement(db,launch),save=kernel.state(db)["save_uid"],edition=launch["edition"],
-                manifest=launch["manifest"])
+                manifest=launch["manifest"],launch_sha256=digest(launch),origins=launch["origins"])
 
 
 def activate(db,a):
@@ -138,7 +141,7 @@ def activate(db,a):
     armed=db.execute("SELECT count(*) FROM scheduled WHERE resolved=0").fetchone()[0]
     world_row=db.execute("SELECT world FROM edition WHERE revision=?",(latest,)).fetchone()
     return dict(activated=True,world=world_row[0],edition=latest,manifest=a["launch"]["manifest"],
-                origins=a["launch"]["origins"],seconds=s["seconds"],armed_events=armed)
+                launch_sha256=digest(a["launch"]),origins=a["launch"]["origins"],seconds=s["seconds"],armed_events=armed)
 
 
 def audit_activation(db):
@@ -149,7 +152,8 @@ def audit_activation(db):
         return
     require(kernel.state(db)["mode"]=="staging" and act["revision"]==1,"invalid activation receipt")
     row=db.execute("SELECT checksum FROM baseline WHERE revision=?",(act["edition"],)).fetchone()
-    require(row and row[0]==act["launch"]["manifest"] and act["result"].get("activated") is True,"activation does not match its baseline")
+    require(row and row[0]==act["launch"]["manifest"] and act["result"].get("activated") is True
+            and act["result"].get("launch_sha256")==digest(act["launch"]),"activation does not match its baseline")
 
 
 def audit(db):

@@ -18,6 +18,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Activation(test_beta_staging.StagingWorkflow):
+    def plan(self, **kw):
+        # Two staged origins, so that an origin subset is a genuinely different launch selection.
+        path = super().plan(**kw)
+        files = json.loads(path.read_text())
+        envelope = json.loads(Path(files["envelope"]).read_text())
+        envelope["catalogue"].append(test_beta_staging.origin("test.second-origin", dict(id="ancestry.orc", version=1)))
+        Path(files["envelope"]).write_text(json.dumps(envelope))
+        launch = json.loads(Path(files["launch"]).read_text())
+        launch["origins"].append(dict(id="test.second-origin", version=1))
+        Path(files["launch"]).write_text(json.dumps(launch))
+        return path
+
     def setUp(self):
         super().setUp()
         receipt = test_beta_staging.stage_world.stage(self.plan())
@@ -101,6 +113,21 @@ class Activation(test_beta_staging.StagingWorkflow):
         with self.assertRaisesRegex(ValueError, "reserved"):
             kernel.transact(self.db, dict(self.request(), actions=self.request()["actions"] + [dict(op="advance", seconds=1)]), dm=True)
         self.unchanged()
+
+    def test_the_confirmation_binds_the_exact_launch_request(self):
+        # QA (Codex 6a07d9b): approving the full origin list must not authorize a different selection.
+        approved = self.statement()
+        subset = dict(self.launch, origins=self.launch["origins"][:1])
+        reviewed = dict(self.launch, review=dict(self.launch["review"], critical=dict(by="x", notes="another pass")))
+        for changed in (subset, reviewed):
+            self.assertNotEqual(scope.activation_statement(self.db, changed)["statement"], approved)
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                self.activate(launch=changed, authorization=dict(by="player", statement=approved))
+            self.unchanged()
+        self.assertIn("test.second-origin v1", approved)
+        self.assertIn(scope.digest(self.launch), approved)
+        outcome = self.activate()["outcomes"][0]
+        self.assertEqual((outcome["launch_sha256"], len(outcome["origins"])), (scope.digest(self.launch), 2))
 
     def test_authorized_activation_is_one_transition_with_an_exact_replay(self):
         request = self.request()
