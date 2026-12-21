@@ -1052,6 +1052,41 @@ SPELLS.update({
 })
 
 
+
+# Round two A2 · persistent area zones (engine/zones.py): concentration-maintained, fixed at the caster's place;
+# per-target attack and damage on the casting's declared exposures and on each later battle round's DM-declared
+# exposure, once per target per round. Movement of the centre, exclusion zones, obscured sight, movement
+# hindrance and object consequences have no consumer and stay blocked.
+def _zone(digest, covers, rng, dice, channel, size, spi, stages, req=(), later=None, blocked=None):
+    row = _area(digest, covers, rng, dice, channel, ["radius"], size, stages, req=req, blocked=blocked)
+    row["family"] = "A2.persistent-zone"
+    row["program"]["zone"] = dict(spi=spi, seconds=60, **({"later": later} if later else {}))
+    return row
+
+
+SPELLS.update({
+    "flame.firestorm": _zone("249affca21796543ac65ecc7d6c34f8833b1539c7278b25f2fe6eda956cb1bfc",
+        "40 m, 10 m radius zone, 1 min (concentration): 3d6 fire per round exposure, SPI only on each target's first hit; once per round per target; refined 12 m",
+        40, (3, 6), "fire", 10, "target", {"refined": _radius(12)},
+        blocked={"mastered exclusion of two stationary 2 m zones": "A2 geometry"}),
+    "flame.solar_furnace": _zone("76939ec30bf47324a87c4bb4880b890f432898f39dec24dddb46e2e293c94649",
+        "60 m, 4 m radius zone, 1 min (concentration): 5d6+SPI fire on a target's first hit, 3d6 on its later round exposures; refined range 90 m",
+        60, (5, 6), "fire", 4, "target", {"refined": {"range_m": 90}}, later={"count": 3, "sides": 6},
+        blocked={"mastered moving the point 5 m per action": "A2 geometry", "collateral ignition": "R-M8-03"}),
+    "hybrid.fire_vortex": _zone("09c722318f53336f317147917b78286fe6ffeda410bd7fabfb1aa61c7ba1a81e",
+        "25 m, 4 m radius zone, 1 min (concentration): first hit per target per round 2d6 fire, SPI once on the cast's first hit; allies affected; refined 6 m",
+        25, (2, 6), "fire", 4, "cast", {"refined": _radius(6)},
+        blocked={"mastered shifting the centre 3 m per action": "A2 geometry", "displacing weak loose debris": "R-M8-03"}),
+    "hybrid.sandstorm": _zone("a08e62a7b21f06680841124808db9e48ee587fd713eb937dd99d0c10d23c7c1d",
+        "25 m, 5 m radius zone with loose grit, 1 min (concentration): first hit per target per round 2d6 bludgeoning, SPI once on the cast's first hit; allies affected; refined 7 m",
+        25, (2, 6), "bludgeoning", 5, "cast", {"refined": _radius(7)}, req=["loose grit present"],
+        blocked={"obscured sight": "no zone sight consumer", "mastered fixed 2 m clear zone": "A2 geometry"}),
+    "hybrid.northern_gale": _zone("50b485d23a5ca4c0b09817946d81a8a8abe967240eaf3d1f2fc977a7cd605285",
+        "40 m, 8 m radius zone with moisture, 1 min (concentration): 3d6 cold per hit per round, SPI once on the cast's first hit; allies affected; refined 10 m",
+        40, (3, 6), "cold", 8, "cast", {"refined": _radius(10)}, req=["available moisture"],
+        blocked={"difficult movement": "no zone movement consumer", "mastered shifting the centre 5 m per action": "A2 geometry"}),
+})
+
 # Batch S7 · active senses (Stream A). The engine records that a sense is active: its authored kind, range,
 # concentration and expiry, and the detail a mastery stage lets the adjudicator report. What is perceived,
 # identification and barriers stay the adjudicator's (each row: "no automatic identification"). Ranges follow the

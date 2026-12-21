@@ -57,4 +57,21 @@ CREATE TABLE facility_claim (
 );
 CREATE INDEX facility_claim_by_station ON facility_claim(facility);
 CREATE INDEX facility_claim_by_permit ON facility_claim(permit);
+-- Round two A2 persistent area zones: a bounded zone fixed at the caster's place when cast, maintained by the
+-- caster's concentration effect and deleted with it. terms pins the attack and damage terms at casting. zone_hit is
+-- the stable occurrence key: one exposure per target per battle round (round 0: the casting outside a battle).
+CREATE TABLE zone(
+ effect TEXT PRIMARY KEY REFERENCES effect(id) ON DELETE CASCADE,
+ place TEXT NOT NULL,
+ shape TEXT NOT NULL,
+ size_m INTEGER NOT NULL CHECK(size_m BETWEEN 1 AND 100),
+ terms TEXT NOT NULL
+) STRICT;
+CREATE TABLE zone_hit(
+ zone TEXT NOT NULL REFERENCES zone(effect) ON DELETE CASCADE,
+ target TEXT NOT NULL REFERENCES actor(id),
+ round INTEGER NOT NULL CHECK(round >= 0),
+ hit INTEGER NOT NULL CHECK(hit IN (0,1)),
+ PRIMARY KEY(zone,target,round)
+) STRICT;
 PRAGMA user_version=11;

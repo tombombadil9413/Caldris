@@ -610,7 +610,7 @@ def cast_area(db,a,rolls):
     require(area,"spell has no reviewed area")
     require(a["shape"] in area["shapes"],"area shape not available at this mastery")
     exposed=a["exposed"]
-    require(isinstance(exposed,list) and 0<len(exposed)<=area.get("max",64),"exposure exceeds the authored target limit")
+    require(isinstance(exposed,list) and (0 if plan.get("zone") else 1)<=len(exposed)<=area.get("max",64),"exposure exceeds the authored target limit")
     for t in exposed:
         fields(t,("target","basis","harm"),("cover","separation_m"))
         label(t["basis"]);harm_terms(t["harm"])
@@ -626,11 +626,27 @@ def cast_area(db,a,rolls):
         living(other)
         require(other.get("place")==caster.get("place"),"exposed creature is not present")
     for t in exposed: harm_for(db,people[t["target"]],t["harm"])   # R-M8-08 (c), before payment or dice
+    zone=plan.get("zone")
+    if zone:   # A2: a persistent zone is maintained by concentration, within the caster's capacity
+        require(entry["concentration"],"a zone is maintained by concentration")
+        active=maintained(db,ident)
+        capacity=1+c.perk_bonuses(db,caster["perks"]).get("extra_concentration",0)
+        require(len(active)<min(3,capacity),"concentration capacity is full: dismiss an effect first")
     consume_turn(db,ident)
     payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
     e=plan["effect"];spi=spi_term(e,plan["stat"]["SPI"])
     pain,dreaded=afflictions(db,ident) if plan["resolve"]!="automatic" else (0,False)
     outcome={}
+    key=uuid.uuid4().hex if zone else None
+    if zone:
+        from . import zones
+        due=k.state(db)["seconds"]+zone["seconds"]
+        db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,due,"Private effect expires"))
+        db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,ident,ref["id"],ref["version"],"zone:"+e["channel"],0,1,key))
+        from .antimagic import pin_basis
+        pin_basis(db,key,entry,plan)
+        zterms=zones.open_zone(db,ident,ref,entry,plan,caster,a["shape"],key)
+        now=round_key(db)
     for t in exposed:
         who=t["target"];other=people[who]
         if other.get("life")=="dead": outcome[who]={"hit":False,"dead":True};continue
@@ -643,8 +659,14 @@ def cast_area(db,a,rolls):
             if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,who,other)
             roll=rolls.check("Area spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
             hit=roll["hit"];crit=roll["double_base_dice"]
-        if not hit: outcome[who]={"hit":False};continue
-        raw=max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi))
+        if not hit:
+            if zone: zones.record(db,key,who,now,False)
+            outcome[who]={"hit":False};continue
+        if zone:
+            count,sides,extra=zones.dice_for(db,key,who,zterms)
+            raw=max(0,rolls.dice("Area spell damage",count*(1+crit),sides,e["flat"]+extra))
+            zones.record(db,key,who,now,True)
+        else: raw=max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi))
         terms=dict(t["harm"],penetration=t["harm"]["penetration"]+plan["penetration"])
         outcome[who]={"hit":True,"damage":damage(db,who,other,raw,e["channel"],terms,rolls,supernatural=True)}
         if plan.get("penalty") and other.get("life","alive")=="alive":
@@ -654,6 +676,7 @@ def cast_area(db,a,rolls):
         if who!=ident: save(db,who,other)
     save(db,ident,caster)
     return {"applied":True,"payment":payment,"area":{"shape":a["shape"],"size_m":area["size_m"]},"targets":outcome,
+            **({"zone":key,"zone_seconds":zone["seconds"]} if zone else {}),
             **({"excluded":a["excluded"]} if a.get("excluded") else {})}
 
 

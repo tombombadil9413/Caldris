@@ -1,0 +1,93 @@
+"""Round two A2: persistent area zones (Firestorm, Solar Furnace, Fire Vortex, Sandstorm, Northern Gale, Thunder
+Barrier). A zone is bounded and place-local: fixed at the caster's place when cast, its shape and size the reviewed
+area at the caster's mastery, maintained by the caster's concentration effect and ended with it. Exposure is never
+inferred from geometry: the casting declares the exposed creatures (as any R-M8-01 area), and each later round's
+exposure is an authenticated DM declaration (zone_exposure) with a basis per creature. Every exposure resolves per
+target with its own attack and damage. The occurrence key (zone, target, battle round) allows one exposure per
+target per round. Recurrence exists only where the source defines it (per round), and only inside a managed battle:
+outside one there is no round identity and no turn-to-time conversion, so later exposures are refused."""
+import json
+
+from . import characters as c, equipment as eq, kernel as k
+from .resolution import fields, integer, label, require
+
+DM_ACTIONS = {"zone_exposure"}
+
+
+def open_zone(db, ident, ref, entry, plan, caster, shape, key):
+    """Record the zone for the concentration effect `key` with the attack and damage terms pinned at casting."""
+    from .spells import spi_term
+    e, z = plan["effect"], plan["zone"]
+    later = z.get("later", {"count": e["count"], "sides": e["sides"]})
+    terms = dict(INT=plan["stat"]["INT"], prof=plan["prof"],
+                 modifier=plan["accuracy"] + 2 * plan["affinity"] + eq.focus_bonus(db, caster, "spell_attack", entry["currents"]),
+                 first=[e["count"], e["sides"]], later=[later["count"], later["sides"]], flat=e["flat"],
+                 spi=spi_term(e, plan["stat"]["SPI"]), spi_rule=z["spi"], channel=e["channel"], penetration=plan["penetration"])
+    db.execute("insert into zone values(?,?,?,?,?)", (key, k.encode(caster.get("place")), shape, plan["area"]["size_m"], k.encode(terms)))
+    return terms
+
+
+def dice_for(db, zone, target, terms):
+    """(count, sides, SPI) for a hit: a target's first hit takes the first dice; SPI by the authored rule."""
+    hit_before = db.execute("select 1 from zone_hit where zone=? and target=? and hit=1", (zone, target)).fetchone()
+    count, sides = terms["later" if hit_before else "first"]
+    if terms["spi_rule"] == "target": spi = 0 if hit_before else terms["spi"]
+    else: spi = 0 if db.execute("select 1 from zone_hit where zone=? and hit=1", (zone,)).fetchone() else terms["spi"]
+    return count, sides, spi
+
+
+def record(db, zone, target, round_key, hit):
+    require(not db.execute("select 1 from zone_hit where zone=? and target=? and round=?", (zone, target, round_key)).fetchone(),
+            "this creature was already exposed to the zone this round")
+    db.execute("insert into zone_hit values(?,?,?,?)", (zone, target, round_key, int(hit)))
+
+
+def exposure(db, a, rolls):
+    """A later round's exposure, declared by the DM with a basis per creature, inside a managed battle only."""
+    from .encounter import COVER, afflictions, damage, harm_for, harm_terms, impaired, living, protection, round_key, save
+    fields(a, ("op", "zone", "exposed", "public"))
+    row = db.execute("select z.*, e.caster, e.spell from zone z join effect e on e.id=z.effect where z.effect=?", (label(a["zone"]),)).fetchone()
+    require(row, "no such active zone")
+    now = round_key(db)
+    require(now, "a zone's later exposures need a managed battle round")
+    exposed = a["exposed"]
+    require(isinstance(exposed, list) and 0 < len(exposed) <= 64, "declare the exposed creatures")
+    ids = [t.get("target") for t in exposed]
+    require(len(set(ids)) == len(ids), "a creature is exposed only once per declaration")
+    people = {}
+    for t in exposed:
+        fields(t, ("target", "basis", "harm"), ("cover",))
+        label(t["basis"]); harm_terms(t["harm"])
+        require(t.get("cover", "none") in COVER, "a totally covered creature cannot be exposed")
+        other = c.load(db, t["target"]); living(other)
+        require(k.encode(other.get("place")) == row["place"], "the creature is not at the zone's place")
+        harm_for(db, other, t["harm"])
+        require(not db.execute("select 1 from zone_hit where zone=? and target=? and round=?", (row["effect"], t["target"], now)).fetchone(),
+                "this creature was already exposed to the zone this round")
+        people[t["target"]] = other
+    terms = json.loads(row["terms"])
+    caster = row["caster"]
+    pain, dreaded = afflictions(db, caster)
+    outcome = {}
+    for t in exposed:
+        who = t["target"]; other = people[who]
+        if other.get("life") == "dead": outcome[who] = {"hit": False, "dead": True}; continue
+        view = c.derived(db, other)
+        dc = view["physical_defense"] + protection(db, who, "defense") + COVER[t.get("cover", "none")]
+        dis = dreaded or impaired(db, caster, False); dreaded = False
+        roll = rolls.check("Zone exposure attack", "INT", terms["INT"], terms["prof"], terms["modifier"] - pain, dc, "attack", dis=dis)
+        if not roll["hit"]:
+            record(db, row["effect"], who, now, False); outcome[who] = {"hit": False}; continue
+        count, sides, spi = dice_for(db, row["effect"], who, terms)
+        raw = max(0, rolls.dice("Zone damage", count * (1 + roll["double_base_dice"]), sides, terms["flat"] + spi))
+        record(db, row["effect"], who, now, True)
+        harm = dict(t["harm"], penetration=t["harm"]["penetration"] + terms["penetration"])
+        outcome[who] = {"hit": True, "damage": damage(db, who, other, raw, terms["channel"], harm, rolls, supernatural=True)}
+        save(db, who, other)
+    return {"zone": row["effect"], "spell": row["spell"], "round": now, "targets": outcome}
+
+
+def audit(db):
+    """Every zone belongs to a live concentration effect of its caster; every occurrence names its zone."""
+    for r in db.execute("select z.effect, e.concentration from zone z left join effect e on e.id=z.effect"):
+        require(r["concentration"] == 1, "zone without its concentration effect")

@@ -178,6 +178,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in features.DM_ACTIONS:
         require(dm,"DM adjudication required")
         return features.dispatch(db,a,encounter.Rolls(rng))
+    from . import zones
+    if op in zones.DM_ACTIONS:
+        require(dm,"DM adjudication required")
+        return zones.exposure(db,a,encounter.Rolls(rng))
     if op in professions.ACTIONS:
         if "area" in a:   # B1: a thrown area dose; authority checked in transact before replay, forwarded here
             import inspect
@@ -251,8 +255,8 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, creatures, features, social, stories, timeline
-    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS
+    from . import accounts, creatures, features, social, stories, timeline, zones
+    return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS
             | {"open_offer", "close_offer", "dm_condition", "damage_item"})
 
 

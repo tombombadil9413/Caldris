@@ -103,6 +103,16 @@ def validate_antimagic(m):
 SENSES=("hearing","sight")
 
 
+def validate_zone(z):
+    """Round two A2: a persistent area zone. Each target's first hit takes the program's dice, later round hits
+    the authored later dice (default the same); SPI on each target's first hit ("target") or once on the cast's
+    first hit ("cast"). seconds: the authored duration."""
+    fields(z,("spi","seconds"),("later",))
+    require(z["spi"] in ("target","cast"),"unknown zone SPI rule");integer(z["seconds"],6,3600)
+    if "later" in z:
+        fields(z["later"],("count","sides"));integer(z["later"]["count"],1,20);integer(z["later"]["sides"],2,12)
+
+
 def validate_penalty(r):
     """Round two A5: a typed hostile check penalty on each hit target, for one battle round (until the caster's next
     turn); outside a battle the round duration stays gated."""
@@ -173,12 +183,14 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone"))
     require(("sense" in p)==(p["effect"]["op"]=="sense"),"a sense effect needs its authored sense")
     if "sense" in p: validate_sense(p["sense"],p["effect"])
     if "ritual" in p:
         validate_ritual(p["ritual"])
         require(not any(k in p for k in ("reaction","group","area","overcast","modifications")),"ritual scaling needs authored review")
+    if "zone" in p:
+        validate_zone(p["zone"]);require("area" in p and p["effect"]["op"]=="damage" and p["resolve"]=="physical","a zone is a persistent area damage spell")
     if "penalty" in p:
         validate_penalty(p["penalty"]);require("area" in p and p["effect"]["op"]=="damage","a sense penalty rides an area damage spell's hits")
     if "retaliation" in p:
@@ -227,7 +239,7 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone"))
         if "sense" in delta:
             require("sense" in p,"a stage adjusts only an authored sense");validate_sense(delta["sense"],delta.get("effect",p["effect"]))
         if "burden" in delta:
@@ -235,6 +247,8 @@ def validate_program(p,tier,concentration=False):
         if "restraint" in delta: validate_restraint(delta["restraint"],True)
         if "ritual" in delta:
             require("ritual" in p,"a stage adjusts only an authored ritual");validate_ritual(delta["ritual"])
+        if "zone" in delta:
+            require("zone" in p,"a stage adjusts only an authored zone");validate_zone(delta["zone"])
         if "penalty" in delta:
             require("penalty" in p,"a stage adjusts only an authored penalty");validate_penalty(delta["penalty"])
         if "retaliation" in delta:
@@ -288,7 +302,7 @@ def validate_program(p,tier,concentration=False):
         if e["op"]=="stride": require(not e["count"] and not e["spi"] and e["flat"]>0,"movement bonus is a fixed distance")
         if e["op"]=="resist": require(not e["count"] and not e["spi"] and e["flat"]==1,"resistance is a typed trait, not a value")
         if tier==0: require(e["op"]=="cosmetic" and not e["count"] and not e["flat"] and not e["spi"],"minor exceeds scope")
-        if concentration: require(e["seconds"]>0,"concentration requires persistent operation")
+        if concentration: require(e["seconds"]>0 or "zone" in p,"concentration requires persistent operation")
 
 
 def spi_term(e,spi):

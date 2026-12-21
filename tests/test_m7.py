@@ -114,7 +114,7 @@ class Migration(MigrationBase):
         characters.migrate(self.legacy(), self.root/"up.sqlite", 7)
         plain = sqlite3.connect(self.root/"up.sqlite")
         plain.execute("DELETE FROM pending")  # The 643a632 migration result
-        for table in ("facility_claim", "facility_grant", "fixed_facility", "dispel_attempt", "effect_basis",
+        for table in ("zone_hit", "zone", "facility_claim", "facility_grant", "fixed_facility", "dispel_attempt", "effect_basis",
                       "feature", "perk_use", "defeat", "rest_cycle", "scope_serial"):   # which predates M8.2/M8.3/M8.4
             plain.execute(f"DROP TABLE {table}")
         plain.execute("PRAGMA user_version=8")

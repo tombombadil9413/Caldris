@@ -27,7 +27,7 @@ M82_FILES={"engine/limited.py","engine/m82-schema.sql"}
 M83_FILES={"engine/features.py","engine/m83-schema.sql"}
 # Round two schema 11: pinned opposition basis, dispel attempts and the fixed-facility relations (one revision).
 # M8.3 (schema 10) archives keep their exact layout and are upgraded.
-M84_FILES={"engine/antimagic.py","engine/m84-schema.sql"}
+M84_FILES={"engine/antimagic.py","engine/m84-schema.sql","engine/zones.py"}
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.
@@ -93,8 +93,9 @@ def validate(db,migrating=False):
         from . import features
         features.audit(db)
     if db.execute("pragma user_version").fetchone()[0] >= 11:
-        from . import antimagic
+        from . import antimagic, zones
         antimagic.audit(db)
+        zones.audit(db)
     return s
 
 
