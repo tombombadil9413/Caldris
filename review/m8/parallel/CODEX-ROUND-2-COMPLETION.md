@@ -33,3 +33,15 @@ Sixty local samples per operation under Python 3.12.14 and SQLite 3.53.1. Record
 The combined build must keep the prior portable layouts and migrations #17/#18, rerun authenticated entry points and negative restore controls, and publish its one verification kit after merge review. Production and the campaign remain at their prior authorization state.
 
 The exact prior Round 1 runtime at `7e24772` refused a verified save containing a paid bound reservoir lot with “missing or unexpected fields” and created no destination. The current runtime restored the same verified bytes. [Reader probe](verify_round2_reader_isolation.py) · [Reader result](round-2-evidence/reader-isolation.json)
+
+## Regression results
+
+Both full suites ran `python -B -m unittest discover -s tests` at code pin `5a182bc942532a2b1552b94d586c5011876d041c`. The focused run used `PYTHONPATH=.:tests python3.12 -B -m unittest test_m8_round2_b`.
+
+| Suite | Result | SQLite connection warnings |
+|---|---|---|
+| Python 3.12.14 full | 516 passed in 718.633 s | 0. [Log](round-2-evidence/full-py312.txt) |
+| Python 3.13.5 full | 516 passed in 733.033 s | 24. [Log](round-2-evidence/full-py313.txt) |
+| Python 3.12.14 focused | 8 passed in 14.169 s | 0. [Log](round-2-evidence/focused-py312.txt) |
+
+Both generation-pin and whitespace checks passed. The Python 3.13 warning class predates Round 2 and remains visible in the log.
