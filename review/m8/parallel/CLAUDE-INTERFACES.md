@@ -94,3 +94,61 @@ adapter. At integration the guard is removed and the mocked test runs against th
   - Recommend that the item use the same `fall` reaction trigger on that event. A begin/land lifecycle would be a
     new rule surface, and it is listed in CLAUDE-DECISIONS.md if the player wants one.
 - **Thermal Shunt** stays gated.
+
+# Round two (spec `M8_PARALLEL_ROUND_2.md` at `6f6bd7c`, rulings A1–A11 at `9f13ff7`)
+
+Base `271e3b7`. Round two makes the one layout revision this round allows: schema 11, build `6.0-master-M8.4`
+(A-I5). Every other amendment uses existing rows or the tables of that revision.
+
+## A-I5 · v1 · schema 11 layout revision (Claude-owned)
+
+- **Files:** `engine/m84-schema.sql`, `engine/antimagic.py` (upgrade, audit), `engine/zones.py` (audit);
+  `portable.M84_FILES` names all three. `M83_BUILD = "6.0-master-M8.3"` stays the explicit historical reader key.
+- **Tables:**
+  - `effect_basis`, `dispel_attempt` (A3);
+  - `fixed_facility`, `facility_grant`, `facility_claim`: Codex's relations from
+    `ROUND2-FACILITY-SCHEMA.sql` at `0724a2c`, verbatim; the audit requires them empty until the Stream B handler
+    is integrated;
+  - `zone`, `zone_hit` (A2).
+- **Readers:** restore accepts `(M8.3, 10)` and upgrades it through `antimagic.upgrade` (no basis is
+  reconstructed: legacy effects cannot be dispelled), and `(M8.4, 11)`. Export writes 11. The M8.2/M8.3 migration
+  chain ends at 11. Fixture `tests/fixtures/m83-ward.zip` (`04a4e987…`), written by the round-one runtime, is the
+  frozen M8.3 input.
+- **Prior reader:** the exact round-one runtime (`271e3b7`) refuses a schema 11 archive with "incompatible version"
+  and creates no destination ([claude-r2-evidence/prior-reader.json](claude-r2-evidence/prior-reader.json),
+  `verify_r2_prior_reader.py`).
+- **Codex:** the facility handler must keep these column definitions. A change is a new revision, decided by Claude.
+
+## A-I6 · v1 · ritual MP reservation (for B11 `free_mana_ceiling`)
+
+- **State:** `actor["ritual"] = {spell, cast, attested, cost, started, at, due}`. `cost` is the quoted MP reserved
+  at commencement (reported as `reserved_mp`). No MP moves until completion; completion revalidates and pays once.
+  Interruption (battle start, time passing outside the activity, `cancel`, a failed revalidation) deletes the record:
+  the reservation is released, no spell results, no time is refunded.
+- **Enforcement today:** the kernel refuses every `encounter.ACTIONS`, `DOWNTIME` and `use_item` action by an actor
+  with a ritual in progress, so none of the actor's own spending can reach the reserved MP.
+- **Request to Codex:** `professions.free_mana_ceiling(actor)` should subtract `actor.get("ritual", {}).get("cost", 0)`
+  so that any production reservation path that does not pass through that kernel guard sees the same ceiling.
+  Until integration the guard is the only enforcement.
+
+## A-I7 · v1 · linked-check benefits (A7: Claude's check path, Codex's call site)
+
+- **Check path:** `character_check` accepts `linked: [effect ids]` with `subject: <actor id>`. Each effect must be a
+  `linked:<scope>` effect on that subject; the subject must be the checking actor or present at its place; the
+  scope's skills and contexts must cover the check. Identical benefits (same spell or `exclusive` group) never stack.
+  A scope with `use: "once"` is consumed by the legal roll; `use: "duration"` stays for its authored duration.
+- **Mapped:** `verdance.natural_splint` (patient).
+- **Workpieces (Codex call site):** Tempered Steel, Crystal Prism, Sterile Hearth and Graft name a workpiece, which
+  is a production lot or batch, not an actor. `effect.target` references `actor(id)`, so these need a subject
+  identity at the production call site: proposed `subject = {"lot": <lot identity>}` resolved by a Codex adapter to
+  the same scope check. Not built; the four rows stay staged.
+
+## A-I8 · v1 · new optional action fields (Claude-owned modules)
+
+- `attack.retaliation_harm` (A5): the attacker's D08 harm terms for a defender's contact retaliation; required when
+  one applies, refused otherwise, validated before the attack's first roll.
+- `character_check.senses` (A5): `["hearing", "sight"]` subset. Required while the actor has an active sense
+  penalty; a declaration that omits a penalized sense needs the DM path.
+- `cast.willing` (A6): required (and only accepted) for `willing_animal` spells.
+- `zone_exposure` (A2): new DM-only operation `{zone, exposed: [{target, basis, harm, cover?}], public}`.
+- `cast` with `exposed: []` is accepted only for a zone program.

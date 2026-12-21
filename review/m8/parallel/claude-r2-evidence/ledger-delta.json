@@ -1,0 +1,379 @@
+{
+ "base": "271e3b7",
+ "families": {
+  "perk": {
+   "after": {
+    "blocked": 22,
+    "locked": 5,
+    "partial": 15,
+    "pending": 32,
+    "tested": 76
+   },
+   "before": {
+    "blocked": 22,
+    "locked": 8,
+    "partial": 14,
+    "pending": 33,
+    "tested": 73
+   }
+  },
+  "spell": {
+   "after": {
+    "ready": 8,
+    "staged": 181,
+    "tested": 131
+   },
+   "before": {
+    "ready": 8,
+    "staged": 195,
+    "tested": 117
+   }
+  }
+ },
+ "rows": [
+  {
+   "after": "tested",
+   "before": "locked",
+   "blocked": {},
+   "covers": [],
+   "family": "perk",
+   "id": "perk.int.arcane_innovator",
+   "pending": {},
+   "row_sha256": "734d1fe3fc15917ca03b27d8e27e7026c5cfea365372c603c78f7bd9984bdd6a",
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "locked",
+   "blocked": {},
+   "covers": [],
+   "family": "perk",
+   "id": "perk.int.spell_architect",
+   "pending": {},
+   "row_sha256": "981500ad459312805566f70a09332f321569c56bc4aa77291d4b0af059f4d1c7",
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
+   ]
+  },
+  {
+   "after": "partial",
+   "before": "pending",
+   "blocked": {},
+   "covers": [],
+   "family": "perk",
+   "id": "perk.int.well_read",
+   "pending": {
+    "x1.25 independent or incomplete theoretical skill study": "P-PROGRESS"
+   },
+   "row_sha256": "f8f11cb77e30efadaea4576465fe7a32194d1a2600a2e4f79ded78ad2f329640",
+   "tests": [
+    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+    "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
+    "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable",
+    "test_stream_a_perks.py::MagicPerks.test_a10_well_read_speeds_independent_and_incomplete_spell_study_only"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "locked",
+   "blocked": {},
+   "covers": [],
+   "family": "perk",
+   "id": "perk.int_spi.archmage",
+   "pending": {},
+   "row_sha256": "ab31074cc3bc9e7eda2d48f6c0d07610c8510cecf8f56c9d4b1a5a207c7da71b",
+   "tests": [
+    "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
+    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
+    "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment",
+    "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "group and area casts": "single-target cast path only (A3)"
+   },
+   "covers": "reaction to one observed live cast within 20 m (refined 30 m): both sides spend; INT+Arcane+affinity against the caster's live terms; success leaves the cast without effect or rolls; mastered +1",
+   "family": "spell",
+   "id": "arcane.counterspell",
+   "pending": {},
+   "row_sha256": "da1fb63824580c29fd3475f93046808dab79863e4a2821a07540a83ec40493b1",
+   "tests": [
+    "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "permanent physical consequences and unpinned magic": "R-M8-06 (b)-(c)"
+   },
+   "covers": "action against one observed ongoing spell effect of tier 0-III within 15 m (refined 25 m) with a pinned basis: ends it on a won contest; mastered +1; one attempt per effect until circumstances change",
+   "family": "spell",
+   "id": "arcane.dispel",
+   "pending": {},
+   "row_sha256": "9c2ba022227a111fc710265b7c6040ad5a19026ea1a810b6535eeeec05fd6d77",
+   "tests": [
+    "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "artifacts, permanent matter change and unpinned magic": "R-M8-06 (b)-(c)"
+   },
+   "covers": "action against one observed ongoing spell effect through tier V within 25 m (refined 40 m) with a pinned basis; mastered +2; one attempt per effect until circumstances change",
+   "family": "spell",
+   "id": "arcane.greater_dispel",
+   "pending": {},
+   "row_sha256": "2a72021ec942e4f0614e095793515c55a38bdbab0b6489604c42361a696009e3",
+   "tests": [
+    "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "tested",
+   "blocked": {
+    "reach-weapon contact (adjacency needs DM geometry) and retaliation outside battle rounds": "A5"
+   },
+   "covers": "self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking; round two A5: the first adjacent melee hit each battle round takes 1d4 fire automatically (refined 1d6), the attacker's harm terms declared before the attack's RNG",
+   "family": "spell",
+   "id": "flame.fire_shield",
+   "pending": {},
+   "row_sha256": "58a4bb378f4cd8bf20f416785be996839f1865d8560cc4a932ac47dd64d28592",
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_fire_ward_self_only",
+    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_retaliates_once_per_round_against_an_adjacent_melee_hit",
+    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_retaliation_is_gated_outside_battle_rounds",
+    "test_stream_a_spells.py::WardsAndBurdens.test_refined_fire_shield_retaliates_with_a_d6_and_ends_with_the_ward"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "mastered exclusion of two stationary 2 m zones": "A2 geometry"
+   },
+   "covers": "40 m, 10 m radius zone, 1 min (concentration): 3d6 fire per round exposure, SPI only on each target's first hit; once per round per target; refined 12 m",
+   "family": "spell",
+   "id": "flame.firestorm",
+   "pending": {},
+   "row_sha256": "fc58284668106e86445c95f94766f2a0ea691b4535d2bc364239eae78aeb9632",
+   "tests": [
+    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "collateral ignition": "R-M8-03",
+    "mastered moving the point 5 m per action": "A2 geometry"
+   },
+   "covers": "60 m, 4 m radius zone, 1 min (concentration): 5d6+SPI fire on a target's first hit, 3d6 on its later round exposures; refined range 90 m",
+   "family": "spell",
+   "id": "flame.solar_furnace",
+   "pending": {},
+   "row_sha256": "71ff57eb7173147f9fc9a28233627592a8cee8591406b8e90d3626c7de6fe136",
+   "tests": [
+    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms",
+    "test_stream_a_zones.py::Zones.test_solar_furnace_pins_first_and_later_dice"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {},
+   "covers": "1 h ritual (refined 30 min), willing living creature touched: heal max(0,2d6+SPI) within the recoverable ceiling (mastered 3d6+SPI) and +1d6 HP (no SPI) at the next qualifying rest block within 8 h",
+   "family": "spell",
+   "id": "hybrid.accelerated_regeneration",
+   "pending": {},
+   "row_sha256": "ff1901be51b9099634779cf16e8bf0c5ec23f53111ba46d2cf22ee48924f5f78",
+   "tests": [
+    "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations",
+    "test_stream_a_rituals.py::Rituals.test_accelerated_regeneration_heals_now_and_at_the_next_rest"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "displacing weak loose debris": "R-M8-03",
+    "mastered shifting the centre 3 m per action": "A2 geometry"
+   },
+   "covers": "25 m, 4 m radius zone, 1 min (concentration): first hit per target per round 2d6 fire, SPI once on the cast's first hit; allies affected; refined 6 m",
+   "family": "spell",
+   "id": "hybrid.fire_vortex",
+   "pending": {},
+   "row_sha256": "fe1d2392fd68914b6520448fc0b82b4157d9943c4c6af8830350da13553b18d8",
+   "tests": [
+    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "difficult movement": "no zone movement consumer",
+    "mastered shifting the centre 5 m per action": "A2 geometry"
+   },
+   "covers": "40 m, 8 m radius zone with moisture, 1 min (concentration): 3d6 cold per hit per round, SPI once on the cast's first hit; allies affected; refined 10 m",
+   "family": "spell",
+   "id": "hybrid.northern_gale",
+   "pending": {},
+   "row_sha256": "99ec739da55718b47e7480ed6bd79143fb6ab153065842e977c63fcb4af23a10",
+   "tests": [
+    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "mastered fixed 2 m clear zone": "A2 geometry",
+    "obscured sight": "no zone sight consumer"
+   },
+   "covers": "25 m, 5 m radius zone with loose grit, 1 min (concentration): first hit per target per round 2d6 bludgeoning, SPI once on the cast's first hit; allies affected; refined 7 m",
+   "family": "spell",
+   "id": "hybrid.sandstorm",
+   "pending": {},
+   "row_sha256": "78eb360b24e628381f6a9e101863b5b51ae8e2d0eac4d1e98de13d69f921dfcc",
+   "tests": [
+    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "mastered: a second related functional impairment of the same injury": "no functional-impairment record (A9)"
+   },
+   "covers": "1 h ritual (refined 30 min), willing living creature touched: heal max(0,5d6+SPI) within the recoverable ceiling and repair one identified structural or catastrophic injury the DM attests reconstructible; never regrows absent anatomy",
+   "family": "spell",
+   "id": "radiance.restoration",
+   "pending": {},
+   "row_sha256": "ed6c10b4e8ebbef8a0783d8d229a22da13c994d0601414f35fc3e0545519c6d3",
+   "tests": [
+    "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "tested",
+   "blocked": {
+    "the hearing penalty outside a managed battle (no round identity)": "A5"
+   },
+   "covers": "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI; round two A5: each hit target takes -2 on checks relying on hearing for one battle round (until the caster's next turn)",
+   "family": "spell",
+   "id": "storm.thunderclap",
+   "pending": {},
+   "row_sha256": "c8de873f4d50c2b4ff8ec864928dfb32219dea413e3cd13f3e3d27053d945743",
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_area_damage",
+    "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_hearing_penalty_for_one_battle_round"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {},
+   "covers": "30 min ritual (refined 15 min), willing living creature touched: +1d6+SPI HP at the next qualifying rest block within 8 h (mastered 1d8); recast replaces",
+   "family": "spell",
+   "id": "verdance.accelerate_recovery",
+   "pending": {},
+   "row_sha256": "7f033400e0da063842aee10175e2bc7ee1abcbf6d2af30868cea008578c6987d",
+   "tests": [
+    "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations",
+    "test_stream_a_rituals.py::Rituals.test_reserves_at_commencement_spends_once_at_completion_after_the_exact_duration",
+    "test_stream_a_rituals.py::Rituals.test_mastery_shortens_the_ritual_and_raises_the_die"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {
+    "magical beasts and monstrosities": "A6 per-row review (refused as ambiguous)"
+   },
+   "covers": "one willing touched animal (a reviewed animal creature sheet, its willingness declared): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
+   "family": "spell",
+   "id": "verdance.animal_vigor",
+   "pending": {},
+   "row_sha256": "7c80eb31104b8a23b2359af50afd6360029df55a2b214086bbd173560fff1bf7",
+   "tests": [
+    "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {},
+   "covers": "one willing touched living creature with available plant material: +2 to linked Medicine immobilization or first aid checks made on that patient by any present practitioner, 10 min; refined 1 h; mastered +3; no healing or automatic stabilization",
+   "family": "spell",
+   "id": "verdance.natural_splint",
+   "pending": {},
+   "row_sha256": "a3c01fd8710f9b40f71360f123d8808150426c3b2b7ef37e42475a0e2450cdc0",
+   "tests": [
+    "test_stream_a_spells.py::WardsAndBurdens.test_natural_splint_linked_check_on_the_named_patient"
+   ]
+  },
+  {
+   "after": "tested",
+   "before": "staged",
+   "blocked": {},
+   "covers": "1 h ritual (refined 30 min), willing living creature touched: +2d6+SPI HP at the next qualifying rest block within 24 h (mastered 2d8); recast replaces",
+   "family": "spell",
+   "id": "verdance.tissue_renewal",
+   "pending": {},
+   "row_sha256": "b9b559c7ebf586cd2ed61e8bb906d9f6758f1456e00feefacc691e662218e342",
+   "tests": [
+    "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations"
+   ]
+  }
+ ],
+ "runtime_head": "d9c49a9",
+ "spell_work_groups": {
+  "S-ANTIMAGIC": {
+   "after": 5,
+   "before": 8
+  },
+  "S-AREA": {
+   "after": 56,
+   "before": 61
+  },
+  "S-CONDITION": {
+   "after": 3,
+   "before": 3
+  },
+  "S-ILLUSION": {
+   "after": 2,
+   "before": 2
+  },
+  "S-NONLIVING": {
+   "after": 19,
+   "before": 19
+  },
+  "S-PERSIST": {
+   "after": 31,
+   "before": 33
+  },
+  "S-RITUAL": {
+   "after": 54,
+   "before": 58
+  },
+  "S-UTILITY": {
+   "after": 11,
+   "before": 11
+  }
+ },
+ "tool": "review/m8/ledger.py"
+}

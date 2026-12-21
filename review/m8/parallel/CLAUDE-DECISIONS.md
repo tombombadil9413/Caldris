@@ -161,3 +161,45 @@ Each entry gives:
   - Recommend (b), which is the player's call. It would make 5 perks purchasable without inventing a mundane
     research rule.
   - Affects 5 rows. Prerequisite to the magic-perk chain.
+
+## New in round two (spec `6f6bd7c`; rulings A1–A11 approved at `9f13ff7`)
+
+Each is an implementation reading of an approved ruling, or a facet left gated. The current behaviour fails closed.
+
+- **Q-R2-01 · Ritual and rest continuity when other actors advance time (A1, A8).** A ritual is interrupted when
+  world time has moved outside its own activity (`at != now`); a reserved rest block is cancelled the same way. In a
+  party, another actor's timed action therefore breaks it. Recommend keeping this until a shared party activity
+  clock exists. Affects 4 ritual rows and every recovery benefit.
+- **Q-R2-02 · Ritual interruption by harm (A1).** Damage, a failed Concentration check or a condition does not
+  interrupt a ritual automatically (a battle start does); the DM cancels it. Recommend: a failed Concentration check
+  or incapacitation interrupts it. Needs a ruling on which events count.
+- **Q-R2-03 · Well Read rounding (A10).** Credit is `elapsed × speed × 125 // 100`, floored per study action.
+  Recommend keeping floor rounding (never more credit than earned).
+- **Q-R2-04 · Counterspell scope (A3).** Only the single-target `cast` path accepts `counter`. Area, group, zone,
+  feature and ritual-completion casts cannot be countered yet. Recommend extending the same pre-RNG validation to
+  every cast path at integration.
+- **Q-R2-05 · Dispellable basis (A3).** A basis is pinned for a spell's main persistent effect, its recovery
+  companion, feature seals and zones. Burden and retaliation companions end with their main effect and are not
+  separately dispellable. Recommend confirming.
+- **Q-R2-06 · Fire Shield "adjacent melee" (A5).** Qualifying hits are battle melee attacks without a reach or
+  extended-reach weapon, not volleys, and natural attacks of reach ≤ 2 m. Reach contact needs DM geometry.
+- **Q-R2-07 · Thunderclap "for one round" (A5).** Ends at the start of the caster's next turn (the existing
+  one-round rider convention), with a two-round backstop. Flare ("until end of next turn", whose turn, and a
+  non-damage hostile area attack) stays staged.
+- **Q-R2-08 · Marginal animal rows (A6).** 20 magical beasts and 10 monstrosities are classified `review` and refused
+  as ambiguous. Giant fauna (10) are classified animal but not ordinary. Recommend a per-row review list; until then
+  Animal Vigor reaches 30 creatures and the three "ordinary animal" spells would reach 20.
+- **Q-R2-09 · Animal willingness (A6).** The caster declares `willing: true`, as for other willing targets. For a
+  DM-controlled creature, recommend requiring the DM path. Animal Scout, Beast Rapport and Calm Animal stay staged:
+  no consumer exists for remote senses, communication or agitation.
+- **Q-R2-10 · Natural Splint duration (A7).** Mapped as an ongoing benefit for its authored 10 min / 1 h (the ruling
+  preserves ongoing linked benefits), not one use. The qualifying purpose ("immobilization or first aid") is the
+  claimant's declaration, as for other check-modifier claims.
+- **Q-R2-11 · Zone facets (A2).**
+  - Wall of Flame: "SPI on first exposure per cast" — a first exposure that misses may or may not spend the SPI.
+  - Thunder Barrier and Wall of Flame: damage only on a crossing; whether creation exposes creatures in the line.
+  - Cyclone: a push per entry with damage only on the cast's first hit.
+  - Crown of Tempests: its source says "final mixed component rules pending".
+  - Centre movement, exclusion zones, obscured sight and movement hindrance have no consumer.
+  - A zone stays at the place where it was cast while its caster concentrates, wherever the caster goes.
+  These 4 rows stay staged and these facets blocked.
