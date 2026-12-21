@@ -1,0 +1,9 @@
+{
+ "archive": "Caldris-Beta-0.1-Host-Candidate-3.zip",
+ "sha256": "fa387311380710ca0ae0963349a77cc811f7070102d58b65e59e462eaaa677f5",
+ "commit": "dc888fa03363a8eb24662f6139088b8af5ca65c4",
+ "tree": "054005de682b3df09c7cc2165c96c20795b1a62b",
+ "build": "6.0-master-M8.4",
+ "runtime_fingerprint": "ea9906d12822b394f2a9bab45b10514814792cd1a177866f52c0862cc1ed74d9",
+ "members": 585
+}
