@@ -2,7 +2,17 @@
 
 Snapshot: 2026-12-20. This is an out-of-character engineering/creative handoff, not a campaign save or permission to start gameplay. Nathaniel is the player and final acceptance authority. Claude Code is lead production engineer. Codex is independent QA and isolated M11 prototype engineer. ChatGPT is creative author, DM when explicitly playing, design/rulings reviewer and development coordinator. Preserve secrecy, player agency, source fidelity and rule approval. Never substitute this handoff for the actual campaign's required verified save/protocol. No main campaign activation authorized.
 
-## ACTIVE FOLLOW-UP — Candidate 2 independent review — 2026-12-21
+## ACTIVE SOURCE TRANSFER UPDATE — 2026-12-21
+
+Nathaniel explicitly does not want to act as a manual file-transfer intermediary. ChatGPT has copied the byte-identical original creative baseline into the user's authenticated Google Drive, folder "Caldris Private Beta Handoff", filename Caldris_6.0_DM_Creative_Baseline_v1.0.zip. Readback listed the file at 223937 bytes. Use authorized Google Drive access, if present in your environment, to retrieve it by this exact folder/name. No public sharing permissions were granted and no private story data was committed to Git. Do not bypass access controls. If your environment cannot access this private folder, report that specific capability limitation; do not repeatedly request the player to create the already-existing source.
+
+Expected SHA-256 a12febae5c51bf4e7f7409716848dd1dd7e8bcba97cd2e6d8ef19cdc05e26b65. ChatGPT also ran the bundled validate_edition.py and native world-check on the locally available PG-0.3.1 reader; both passed. Native result: reviewed revision 1, campaign inactive, 168 places, 182 routes, 170 NPCs, 31 factions, 33 quests; world tranche 25/6/2 satisfied, character and adaptive tranches not authored. This is source validation on the older PG reader, not Candidate 2 native staging or acceptance. ChatGPT cannot fetch the current binary distribution into its Python sandbox via direct network (DNS unavailable); do not imply actual launch integration completed.
+
+Claude: retrieve through authorized private Drive access and proceed with exact source conversion/staging assignment below; Codex: verify Candidate 2 independently and audit the same privately retrieved world. Prioritize actual playable-world release, only consequential blockers. No production merge or activation. All creative data stays private.
+
+---
+
+## PREVIOUS FOLLOW-UP — Candidate 2 independent review — 2026-12-21
 
 Claude delivered host candidate 2 at bc9896f756511433cd6b0983088787b5cf93abc8, source 394a1e7163cc37a4aa1d6ac28065ede78c7a1193, archive SHA-256 55eb9d1c5c042250e703a0823e9f4fece5953e86c8ce20e637213e1dd093979b. 735 full tests each interpreter reported; runtime fingerprint unchanged. Codex independently verified candidate 1 (731 full each, 43 focused each, archive reproducible) at 231e81f89a83e5b7befead3eb0794544d3420f04. Candidate 2 corrects all four issue #19 findings per developer report, not yet independently verified. Report format 2 uses host-supplied shown text, no transaction result copied; no format-1 migration. [Candidate 2 delivery](https://github.com/tombombadil9413/Caldris/blob/bc9896f756511433cd6b0983088787b5cf93abc8/review/beta/distribution-2/DELIVERY.md) · [Independent candidate 1 review](https://github.com/tombombadil9413/Caldris/blob/231e81f89a83e5b7befead3eb0794544d3420f04/review/beta/independent-distribution-1/REVIEW.md).
 
