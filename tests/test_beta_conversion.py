@@ -119,6 +119,20 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def fake_distribution(path, fingerprint="f" * 64, tool=b"# host tool"):
+    """A minimal host distribution zip: the members the package builder reads from inside it."""
+    from beta import build_private_package as bp
+    top = "Caldris-Beta-0.1-Host-Candidate-0/"
+    files = {doc: f"# {doc}".encode() for doc in bp.DOCS}
+    files["beta/" + bp.TOOL] = tool
+    manifest = dict(runtime_fingerprint=fingerprint, files={k: hashlib.sha256(v).hexdigest() for k, v in files.items()})
+    with zipfile.ZipFile(path, "w") as z:
+        for name, body in files.items():
+            z.writestr(top + name, body)
+        z.writestr(top + "DISTRIBUTION.json", json.dumps(manifest))
+    return path
+
+
 class PrivatePackage(unittest.TestCase):
     """The private package builder takes a reviewed launch request and the DM rulings only as checked inputs."""
 
@@ -132,22 +146,22 @@ class PrivatePackage(unittest.TestCase):
         stage.mkdir()
         archive = b"synthetic staged archive"
         (stage / "staging-edition-1.zip").write_bytes(archive)
-        (stage / "staging-edition-1.receipt.json").write_text(json.dumps({"sha256": hashlib.sha256(archive).hexdigest()}))
+        (stage / "staging-edition-1.receipt.json").write_text(json.dumps(
+            {"sha256": hashlib.sha256(archive).hexdigest(), "runtime": {"sha256": "f" * 64}}))
         self.launch = {"edition": "e1", "manifest": "0" * 64, "origins": [{"id": "o.a", "version": 1}, {"id": "o.b", "version": 1}],
                        "review": {"authorship": {"by": "author", "notes": "authored"}}}
         (stage / "launch-edition-1.json").write_text(json.dumps(self.launch))
-        for name, body in (("conversion.json", b"{}"), ("source.zip", b"source"), ("rulings.json", b'{"ruling": "synthetic"}'),
-                           ("dist.zip", b"distribution")):
+        for name, body in (("conversion.json", b"{}"), ("source.zip", b"source"), ("rulings.json", b'{"ruling": "synthetic"}')):
             (root / name).write_bytes(body)
+        fake_distribution(root / "Caldris-Beta-0.1-Host-Candidate-0.zip")
         self.root = root
-        self.base = dict(distribution=str(root / "dist.zip"), staging=str(stage), conversion=str(root / "conversion.json"),
-                         source=str(root / "source.zip"))
+        self.base = dict(distribution=str(root / "Caldris-Beta-0.1-Host-Candidate-0.zip"), staging=str(stage),
+                         conversion=str(root / "conversion.json"), source=str(root / "source.zip"))
 
-    def run_plan(self, name, **extra):
+    def run_plan(self, name, base=None, **extra):
         plan = self.root / f"{name}.plan.json"
-        plan.write_text(json.dumps(dict(self.base, out=str(self.root / name), **extra)))
+        plan.write_text(json.dumps(dict(self.base if base is None else base, out=str(self.root / name), **extra)))
         return self.bp.build(plan)
-
     def reviewed(self, name, **change):
         doc = dict(deepcopy(self.launch), **change)
         doc["review"]["critical"] = {"by": "independent reviewer", "notes": "independent critical pass"}
@@ -185,3 +199,30 @@ class PrivatePackage(unittest.TestCase):
         self.assertIn("two distinct review passes", str(caught.exception))
         with self.assertRaises(SystemExit):
             self.run_plan("inside", rulings=str(Path(self.bp.ROOT) / "README.md"))
+
+    def test_procedures_and_host_tool_come_from_the_distribution(self):
+        result = self.run_plan("tools")
+        with zipfile.ZipFile(result["package"]) as z:
+            prefix = self.bp.NAME + "/"
+            self.assertEqual(z.read(prefix + "host_session.py"), b"# host tool")
+            self.assertEqual(z.read(prefix + "BETA-LAUNCH.md"), b"# BETA-LAUNCH.md")
+        fake_distribution(self.root / "other.zip", fingerprint="e" * 64)
+        with self.assertRaises(SystemExit) as caught:
+            self.run_plan("runtime", distribution=str(self.root / "other.zip"))
+        self.assertIn("different runtime", str(caught.exception))
+
+    def test_a_rebuild_carries_the_world_and_rulings_byte_identically(self):
+        first = self.run_plan("first", launch=self.reviewed("ok"), rulings=str(self.root / "rulings.json"))
+        fake_distribution(self.root / "Caldris-Beta-0.1-Host-Candidate-1.zip", tool=b"# newer host tool")
+        rebuilt = dict(distribution=str(self.root / "Caldris-Beta-0.1-Host-Candidate-1.zip"),
+                       from_package=first["package"], from_package_sha256=first["sha256"])
+        second = self.run_plan("second", base=rebuilt)
+        carried = {k: v for k, v in first["files"].items() if k.startswith(self.bp.CARRIED)}
+        self.assertEqual({k: v for k, v in second["files"].items() if k.startswith(self.bp.CARRIED)}, carried)
+        self.assertIn("dm-rulings/rulings.json", carried)
+        self.assertNotIn("Caldris-Beta-0.1-Host-Candidate-0.zip", second["files"])
+        for name, extra in (("wrong-sha", dict(rebuilt, from_package_sha256="0" * 64)),
+                            ("mixed", dict(rebuilt, rulings=str(self.root / "rulings.json")))):
+            with self.subTest(name), self.assertRaises(SystemExit):
+                self.run_plan(name, base=extra)
+

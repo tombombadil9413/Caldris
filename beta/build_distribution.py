@@ -35,6 +35,8 @@ def included(name):
         return False
     if path.parts[:2] == ("review", "beta") and len(path.parts) > 2 and path.parts[2].startswith(("distribution-", "launch-")):
         return False   # earlier published host candidates are delivered separately, never nested in a later one
+    if path.parts[:3] == ("review", "beta", "pending"):
+        return False   # stored host reports from play sessions are development notes, not part of a host
     return not any(part.startswith("integration-evidence") for part in path.parts)
 
 
@@ -65,7 +67,7 @@ def build(commit, out, name=NAME):
                           capture_output=True, text=True).stdout.strip()
     files = members(commit)
     for needed in ("caldris.py", "beta/bugreport.py", "beta/stage_world.py", "beta/verify_distribution.py",
-                   "beta/convert_baseline.py", "beta/build_private_package.py", "BETA-LAUNCH.md",
+                   "beta/convert_baseline.py", "beta/build_private_package.py", "beta/host_session.py", "dm/PROTOCOL.md", "BETA-LAUNCH.md",
                    "BETA-QUICKSTART.md", "BETA-HOST-SETUP.md", "BETA-WORLD-STAGING.md", *KEEP_ARCHIVES):
         if needed not in files:
             raise SystemExit(f"commit {commit[:12]} lacks {needed}")

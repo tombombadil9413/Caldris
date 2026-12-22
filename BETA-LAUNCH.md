@@ -69,30 +69,49 @@ anywhere else. It contains:
 | `dm-rulings/<rulings>.json` | Optional, from the plan's `rulings` input: the private DM rulings, byte-identical, checked against `rulings_sha256`. A DM reference only, not an edition amendment or native import |
 | `world/conversion-report.json` | What the conversion supplied from the launch plan, and what it left unmapped |
 | `source/<creative baseline>.zip` | The original private creative baseline, byte-identical, as DM reference |
+| `host_session.py` | The host session tool (§3), a byte-identical copy of the distribution's `beta/host_session.py`, so it runs before anything is unpacked |
 | `PACKAGE.json` | SHA-256 of every member |
 | `BETA-LAUNCH.md`, `BETA-HOST-SETUP.md`, `BETA-QUICKSTART.md`, `dm/PROTOCOL.md` | Procedures |
 
-## 3. Launch on ChatGPT (once)
+## 3. Launch and play on ChatGPT
 
-ChatGPT runs code in a per-chat sandbox (`/mnt/data`), which does not persist. Persistence comes from the files the
-player downloads and keeps, for example in the ChatGPT Library.
+ChatGPT runs code in a per-chat sandbox (`/mnt/data`) that **can reset at any time, also mid-chat**, and nothing in it
+persists. Persistence exists only in the files the player downloads and keeps. The host runs the package's
+`host_session.py` for every step below. It checks its own results, so the procedure is short, and each command
+prints raw JSON that the host shows the player unedited.
 
-1. The player uploads the private launch package. Check its SHA-256 against the value Claude reported, then unzip it.
-2. Unzip the distribution and run `python3 -B beta/verify_distribution.py`. Check every SHA-256 in `PACKAGE.json`.
-3. Restore the staged world:
-   `python3 -B caldris.py --db /dev/null verify-restore world/staging-edition-1.zip slot <sha256 from the receipt>`.
-4. Run `campaign-status`. It must show inactive. Then run `activation-statement` with the launch file.
-5. Show the player the statement **verbatim** and ask for explicit confirmation. Without it, stop. With it, run
-   `dm-guard`, build `activate.json` as in §1, and run `adjudicate`. Report the receipt: armed events and clock.
-6. Run character creation with `creator-choices`, `edit_draft`, `draft-view` and `confirm_draft`, using only the
-   offered origins and ancestries.
-7. Play with `look` and `turn`, following `dm/PROTOCOL.md`. Discover routes and places as play reveals them. When a
+**Host rules (no exceptions):**
+- Report state only from a `status` or `cli` output in the same turn, quoted raw. Never report a revision, a draft
+  or a result from memory.
+- `revision` in `status` is the save's current revision. `activated_at_revision` is fixed at 1 and says nothing
+  about progress.
+- A draft is identified by the `id` that `status` lists, not by `{}` and not by the character's name.
+- Never tell the player that state is lost without a `status` refusal or output that shows it. If `status` refuses
+  with "no live save", the sandbox was reset: start again from the newest checkpoint the player kept.
+- Run `checkpoint` after activation (automatic), after a character is confirmed, after any important event, every
+  few turns, and before the chat ends. Each time, the player downloads **both** files and keeps the SHA-256.
+  `status` reports `revisions_not_in_a_checkpoint`; above 0, that work is lost on a reset.
+
+**Commands.** `PKG` is the package zip, and `SHA` its SHA-256 from the build report.
+
+1. Extract only the tool, without unpacking the package:
+   `python3 -c "import zipfile; z=zipfile.ZipFile('PKG'); open('/mnt/data/host_session.py','wb').write(z.read('Caldris-Beta-0.1-Private-Launch/host_session.py'))"`
+2. Start:
+   - first launch: `python3 -I -B /mnt/data/host_session.py start PKG --package-sha SHA`;
+   - every later chat: add `--save <archive> --save-sha <its SHA-256>` with the newest checkpoint the player kept.
+
+   `start` checks the whole package and every member, unpacks it, checks the distribution, restores the save and
+   prints `status`. On any refusal, stop and show it.
+3. First launch only. Run `selftest` once (about a minute) and show its result. Then run `statement`, and show the
+   player the `statement` text **verbatim**. Ask for explicit confirmation of that text; without it, stop. With it,
+   write the exact text to a file and run `activate --statement-file <file>`. Activation checkpoints at once: give the
+   player both files and the SHA-256.
+4. Play through `python3 -I -B /mnt/data/host_session.py cli <command> <args>`, for example `cli creator-choices '{}'`,
+   `cli transact @request.json`, `cli draft-view pc`, `cli look ...`, `cli turn ...`, following `dm/PROTOCOL.md`.
+   Each `cli` call prints the engine's output unchanged, then a `session` line with the current revision. When a
    private settlement is due (`next.required = settle_pending`), settle it before any further play.
-8. Before the chat ends, and whenever the player asks, export the save:
-   - run `export` and give the player the archive, its receipt and its SHA-256;
-   - the player keeps all three;
-   - every later chat starts at step 3 with the newest archive, never with the staged world again.
-9. For bug reports, use `Report Bug` with the portable fallback and `report-bug-export` (`BETA-QUICKSTART.md`). Say
+5. Run `checkpoint` as the host rules say. An unchanged save returns its existing checkpoint.
+6. For bug reports, use `Report Bug` with the portable fallback and `report-bug-export` (`BETA-QUICKSTART.md`). Say
    plainly that a report is not stored until the player keeps the files.
 
 ## 4. Resolved rulings and known gameplay dependencies (from the actual-world conversion)
