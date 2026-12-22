@@ -17,7 +17,7 @@ start      Checks the whole package against the trusted SHA-256 and every PACKAG
            package's world. Refuses if a live save already exists here.
 status     The one state readback: save identity, CURRENT revision, activation, drafts with their IDs, characters,
            clock, last checkpoint and how many committed revisions no checkpoint holds yet.
-selftest   The distribution's targeted verification (about a minute).
+selftest   The distribution's targeted verification (one to two minutes).
 statement  The exact activation statement for this package's launch request.
 activate   Activates only if FILE holds exactly the statement the player confirmed. Builds the guarded request
            itself, then checkpoints at once.

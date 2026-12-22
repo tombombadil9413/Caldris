@@ -102,7 +102,9 @@ prints raw JSON that the host shows the player unedited.
 
    `start` checks the whole package and every member, unpacks it, checks the distribution, restores the save and
    prints `status`. On any refusal, stop and show it.
-3. First launch only. Run `selftest` once (about a minute) and show its result. Then run `statement`, and show the
+3. First launch only. Run `selftest` once (one to two minutes) and show its result. If the host's call times out,
+   say so plainly. `start` has already checked every byte of the runtime, and `selftest` adds only the regression
+   tests on this host's Python. Then run `statement`, and show the
    player the `statement` text **verbatim**. Ask for explicit confirmation of that text; without it, stop. With it,
    write the exact text to a file and run `activate --statement-file <file>`. Activation checkpoints at once: give the
    player both files and the SHA-256.
