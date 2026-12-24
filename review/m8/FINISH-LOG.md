@@ -208,3 +208,8 @@ Every catalogue row was already usable; this section closed the parts of rows th
 Judgements are S8-02 to S8-10 in [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
 
 Full regression: 934 tests pass on Python 3.12 and 3.13.
+
+## Balance matrix
+
+[BALANCE.md](BALANCE.md): 9,600 seeded fights through the real engine, exact spell, check and crafting tables, and ten exploit
+attempts. No number was changed. Two suggestions are in RULINGS-TO-REVIEW as B-1 and B-4.

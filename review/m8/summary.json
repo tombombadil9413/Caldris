@@ -8,7 +8,7 @@
    "version": 1
   }
  },
- "parent_commit": "f40397171375fc8fd8429cb9aadb9cd01aa51d40",
+ "parent_commit": "79f3bd7101996550d1d499e190e5cb38cbc16a51",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -77,6 +77,7 @@
   "tests/test_m8_ancestry.py": "c6e83460366577af4807c9ab7775f8a8aee8d1d5d7fa9adddea6b47729b7ea19",
   "tests/test_m8_ancestry_runtime.py": "6117efddbcbf2063334bcb5b1688b500084c0e216a4b0a89c944dbed32819270",
   "tests/test_m8_ancestry_traits.py": "98dcb75a6db553a3cc159aa6ed3d4396000b69521cd8a023a5eb704814b412af",
+  "tests/test_m8_balance.py": "68b8f1039fe0c5b62c9fe5a09c45ba55c04fb6eb393d78def462e68d30ae520f",
   "tests/test_m8_consumables.py": "f5912778b405ba9b1c89a9450f7996d4816482ae4bf3b444533601d41bed126e",
   "tests/test_m8_creature_scenes.py": "dfc4fee73bcdbcbf2452bbfc00271f581ec9de3bcbb05c7393c3431e5ddf241c",
   "tests/test_m8_creatures.py": "8dff34dc7c4347dd0e5c52e755ee8fcd248deb2a958ecffc92671fa721329dca",

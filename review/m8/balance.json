@@ -1,0 +1,6320 @@
+{
+ "checks": {
+  "1": {
+   "10": 0.8,
+   "15": 0.55,
+   "20": 0.3,
+   "25": 0.05,
+   "30": 0,
+   "35": 0
+  },
+  "4": {
+   "10": 0.95,
+   "15": 0.7,
+   "20": 0.45,
+   "25": 0.2,
+   "30": 0.05,
+   "35": 0
+  },
+  "10": {
+   "10": 0.95,
+   "15": 0.85,
+   "20": 0.6,
+   "25": 0.35,
+   "30": 0.1,
+   "35": 0.05
+  },
+  "20": {
+   "10": 0.95,
+   "15": 0.9,
+   "20": 0.65,
+   "25": 0.4,
+   "30": 0.15,
+   "35": 0.05
+  },
+  "30": {
+   "10": 0.95,
+   "15": 0.95,
+   "20": 0.7,
+   "25": 0.45,
+   "30": 0.2,
+   "35": 0.05
+  }
+ },
+ "crafts": [
+  {
+   "cost": 31,
+   "day": 451,
+   "dc": 15,
+   "hours": 3.0,
+   "id": "recipe.weapon.dagger",
+   "income": {
+    "expert +11": [
+     1195,
+     "superior"
+    ],
+    "master +13": [
+     1509,
+     "masterwork"
+    ],
+    "novice +5": [
+     402,
+     "fine"
+    ]
+   },
+   "value": 200
+  },
+  {
+   "cost": 67,
+   "day": 777,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.shortsword",
+   "income": {
+    "expert +11": [
+     1982,
+     "superior"
+    ],
+    "master +13": [
+     2491,
+     "masterwork"
+    ],
+    "novice +5": [
+     693,
+     "fine"
+    ]
+   },
+   "value": 650
+  },
+  {
+   "cost": 81,
+   "day": 946,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.rapier",
+   "income": {
+    "expert +11": [
+     991,
+     "fine"
+    ],
+    "master +13": [
+     1583,
+     "superior"
+    ],
+    "novice +5": [
+     338,
+     "poor"
+    ]
+   },
+   "value": 1500
+  },
+  {
+   "cost": 114,
+   "day": 1086,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.weapon.longsword",
+   "income": {
+    "expert +11": [
+     2752,
+     "superior"
+    ],
+    "master +13": [
+     3458,
+     "masterwork"
+    ],
+    "novice +5": [
+     968,
+     "fine"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 75,
+   "day": 1167,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.battleaxe",
+   "income": {
+    "expert +11": [
+     2924,
+     "superior"
+    ],
+    "master +13": [
+     3668,
+     "masterwork"
+    ],
+    "novice +5": [
+     1040,
+     "fine"
+    ]
+   },
+   "value": 950
+  },
+  {
+   "cost": 65,
+   "day": 1270,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.weapon.mace",
+   "income": {
+    "expert +11": [
+     3214,
+     "superior"
+    ],
+    "master +13": [
+     4037,
+     "masterwork"
+    ],
+    "novice +5": [
+     1132,
+     "fine"
+    ]
+   },
+   "value": 700
+  },
+  {
+   "cost": 87,
+   "day": 1351,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.warhammer",
+   "income": {
+    "expert +11": [
+     3385,
+     "superior"
+    ],
+    "master +13": [
+     4247,
+     "masterwork"
+    ],
+    "novice +5": [
+     1203,
+     "fine"
+    ]
+   },
+   "value": 1100
+  },
+  {
+   "cost": 8,
+   "day": 352,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.weapon.club",
+   "income": {
+    "expert +11": [
+     1640,
+     "masterwork"
+    ],
+    "master +13": [
+     1663,
+     "masterwork"
+    ],
+    "novice +5": [
+     1409,
+     "masterwork"
+    ]
+   },
+   "value": 30
+  },
+  {
+   "cost": 40,
+   "day": 827,
+   "dc": 15,
+   "hours": 3.0,
+   "id": "recipe.weapon.spear",
+   "income": {
+    "expert +11": [
+     2125,
+     "superior"
+    ],
+    "master +13": [
+     2674,
+     "masterwork"
+    ],
+    "novice +5": [
+     737,
+     "fine"
+    ]
+   },
+   "value": 350
+  },
+  {
+   "cost": 224,
+   "day": 1088,
+   "dc": 20,
+   "hours": 16.0,
+   "id": "recipe.weapon.greatsword",
+   "income": {
+    "expert +11": [
+     1148,
+     "fine"
+    ],
+    "master +13": [
+     1859,
+     "superior"
+    ],
+    "novice +5": [
+     365,
+     "poor"
+    ]
+   },
+   "value": 2400
+  },
+  {
+   "cost": 154,
+   "day": 1097,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.greataxe",
+   "income": {
+    "expert +11": [
+     1156,
+     "fine"
+    ],
+    "master +13": [
+     1867,
+     "superior"
+    ],
+    "novice +5": [
+     373,
+     "poor"
+    ]
+   },
+   "value": 1800
+  },
+  {
+   "cost": 226,
+   "day": 1174,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.weapon.maul",
+   "income": {
+    "expert +11": [
+     3128,
+     "superior"
+    ],
+    "master +13": [
+     3954,
+     "masterwork"
+    ],
+    "novice +5": [
+     1049,
+     "fine"
+    ]
+   },
+   "value": 1400
+  },
+  {
+   "cost": 134,
+   "day": 1044,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.halberd",
+   "income": {
+    "expert +11": [
+     1098,
+     "fine"
+    ],
+    "master +13": [
+     1770,
+     "superior"
+    ],
+    "novice +5": [
+     359,
+     "poor"
+    ]
+   },
+   "value": 1700
+  },
+  {
+   "cost": 74,
+   "day": 1235,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.pike",
+   "income": {
+    "expert +11": [
+     3083,
+     "superior"
+    ],
+    "master +13": [
+     3867,
+     "masterwork"
+    ],
+    "novice +5": [
+     1100,
+     "fine"
+    ]
+   },
+   "value": 1000
+  },
+  {
+   "cost": 109,
+   "day": 861,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.glaive",
+   "income": {
+    "expert +11": [
+     905,
+     "fine"
+    ],
+    "master +13": [
+     1459,
+     "superior"
+    ],
+    "novice +5": [
+     296,
+     "poor"
+    ]
+   },
+   "value": 1400
+  },
+  {
+   "cost": 17,
+   "day": 336,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.weapon.quarterstaff",
+   "income": {
+    "expert +11": [
+     1311,
+     "masterwork"
+    ],
+    "master +13": [
+     1375,
+     "masterwork"
+    ],
+    "novice +5": [
+     870,
+     "superior"
+    ]
+   },
+   "value": 80
+  },
+  {
+   "cost": 7,
+   "day": 288,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.weapon.sling",
+   "income": {
+    "expert +11": [
+     1362,
+     "masterwork"
+    ],
+    "master +13": [
+     1381,
+     "masterwork"
+    ],
+    "novice +5": [
+     1169,
+     "masterwork"
+    ]
+   },
+   "value": 25
+  },
+  {
+   "cost": 32,
+   "day": 757,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.shortbow",
+   "income": {
+    "expert +11": [
+     1865,
+     "superior"
+    ],
+    "master +13": [
+     2334,
+     "masterwork"
+    ],
+    "novice +5": [
+     674,
+     "fine"
+    ]
+   },
+   "value": 600
+  },
+  {
+   "cost": 40,
+   "day": 773,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.longbow",
+   "income": {
+    "expert +11": [
+     807,
+     "fine"
+    ],
+    "master +13": [
+     1281,
+     "superior"
+    ],
+    "novice +5": [
+     285,
+     "poor"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 84,
+   "day": 758,
+   "dc": 20,
+   "hours": 16.0,
+   "id": "recipe.weapon.light_crossbow",
+   "income": {
+    "expert +11": [
+     794,
+     "fine"
+    ],
+    "master +13": [
+     1268,
+     "superior"
+    ],
+    "novice +5": [
+     272,
+     "poor"
+    ]
+   },
+   "value": 1600
+  },
+  {
+   "cost": 190,
+   "day": 870,
+   "dc": 20,
+   "hours": 24.0,
+   "id": "recipe.weapon.heavy_crossbow",
+   "income": {
+    "expert +11": [
+     913,
+     "fine"
+    ],
+    "master +13": [
+     1467,
+     "superior"
+    ],
+    "novice +5": [
+     305,
+     "poor"
+    ]
+   },
+   "value": 2800
+  },
+  {
+   "cost": 17,
+   "day": 664,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.weapon.throwing_knife",
+   "income": {
+    "expert +11": [
+     2490,
+     "masterwork"
+    ],
+    "master +13": [
+     2611,
+     "masterwork"
+    ],
+    "novice +5": [
+     1660,
+     "superior"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 19,
+   "day": 752,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.weapon.javelin",
+   "income": {
+    "expert +11": [
+     2697,
+     "masterwork"
+    ],
+    "master +13": [
+     2828,
+     "masterwork"
+    ],
+    "novice +5": [
+     1809,
+     "superior"
+    ]
+   },
+   "value": 160
+  },
+  {
+   "cost": 12,
+   "day": 384,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.weapon.cudgel",
+   "income": {
+    "expert +11": [
+     1480,
+     "masterwork"
+    ],
+    "master +13": [
+     1553,
+     "masterwork"
+    ],
+    "novice +5": [
+     984,
+     "superior"
+    ]
+   },
+   "value": 60
+  },
+  {
+   "cost": 6,
+   "day": 552,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.weapon.knife",
+   "income": {
+    "expert +11": [
+     1918,
+     "masterwork"
+    ],
+    "master +13": [
+     2011,
+     "masterwork"
+    ],
+    "novice +5": [
+     1292,
+     "superior"
+    ]
+   },
+   "value": 75
+  },
+  {
+   "cost": 107,
+   "day": 1078,
+   "dc": 15,
+   "hours": 7.0,
+   "id": "recipe.weapon.falchion",
+   "income": {
+    "expert +11": [
+     2745,
+     "superior"
+    ],
+    "master +13": [
+     3451,
+     "masterwork"
+    ],
+    "novice +5": [
+     961,
+     "fine"
+    ]
+   },
+   "value": 1050
+  },
+  {
+   "cost": 73,
+   "day": 1163,
+   "dc": 15,
+   "hours": 5.0,
+   "id": "recipe.weapon.cutlass",
+   "income": {
+    "expert +11": [
+     2940,
+     "superior"
+    ],
+    "master +13": [
+     3693,
+     "masterwork"
+    ],
+    "novice +5": [
+     1037,
+     "fine"
+    ]
+   },
+   "value": 800
+  },
+  {
+   "cost": 127,
+   "day": 882,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.estoc",
+   "income": {
+    "expert +11": [
+     929,
+     "fine"
+    ],
+    "master +13": [
+     1502,
+     "superior"
+    ],
+    "novice +5": [
+     299,
+     "poor"
+    ]
+   },
+   "value": 1450
+  },
+  {
+   "cost": 37,
+   "day": 826,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.weapon.parrying_dagger",
+   "income": {
+    "expert +11": [
+     2075,
+     "superior"
+    ],
+    "master +13": [
+     2604,
+     "masterwork"
+    ],
+    "novice +5": [
+     736,
+     "fine"
+    ]
+   },
+   "value": 450
+  },
+  {
+   "cost": 13,
+   "day": 517,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.weapon.sickle",
+   "income": {
+    "expert +11": [
+     1854,
+     "masterwork"
+    ],
+    "master +13": [
+     1945,
+     "masterwork"
+    ],
+    "novice +5": [
+     1244,
+     "superior"
+    ]
+   },
+   "value": 110
+  },
+  {
+   "cost": 42,
+   "day": 821,
+   "dc": 15,
+   "hours": 3.0,
+   "id": "recipe.weapon.handaxe",
+   "income": {
+    "expert +11": [
+     2120,
+     "superior"
+    ],
+    "master +13": [
+     2669,
+     "masterwork"
+    ],
+    "novice +5": [
+     733,
+     "fine"
+    ]
+   },
+   "value": 350
+  },
+  {
+   "cost": 72,
+   "day": 1245,
+   "dc": 15,
+   "hours": 5.0,
+   "id": "recipe.weapon.pick_hammer",
+   "income": {
+    "expert +11": [
+     3132,
+     "superior"
+    ],
+    "master +13": [
+     3931,
+     "masterwork"
+    ],
+    "novice +5": [
+     1109,
+     "fine"
+    ]
+   },
+   "value": 850
+  },
+  {
+   "cost": 98,
+   "day": 1336,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.morningstar",
+   "income": {
+    "expert +11": [
+     3372,
+     "superior"
+    ],
+    "master +13": [
+     4234,
+     "masterwork"
+    ],
+    "novice +5": [
+     1191,
+     "fine"
+    ]
+   },
+   "value": 1100
+  },
+  {
+   "cost": 69,
+   "day": 770,
+   "dc": 15,
+   "hours": 5.0,
+   "id": "recipe.weapon.trident",
+   "income": {
+    "expert +11": [
+     1994,
+     "superior"
+    ],
+    "master +13": [
+     2513,
+     "masterwork"
+    ],
+    "novice +5": [
+     687,
+     "fine"
+    ]
+   },
+   "value": 550
+  },
+  {
+   "cost": 70,
+   "day": 928,
+   "dc": 15,
+   "hours": 5.0,
+   "id": "recipe.weapon.boar_spear",
+   "income": {
+    "expert +11": [
+     2374,
+     "superior"
+    ],
+    "master +13": [
+     2986,
+     "masterwork"
+    ],
+    "novice +5": [
+     828,
+     "fine"
+    ]
+   },
+   "value": 650
+  },
+  {
+   "cost": 149,
+   "day": 901,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.bardiche",
+   "income": {
+    "expert +11": [
+     951,
+     "fine"
+    ],
+    "master +13": [
+     1544,
+     "superior"
+    ],
+    "novice +5": [
+     299,
+     "poor"
+    ]
+   },
+   "value": 1500
+  },
+  {
+   "cost": 78,
+   "day": 829,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.weapon.military_fork",
+   "income": {
+    "expert +11": [
+     2127,
+     "superior"
+    ],
+    "master +13": [
+     2676,
+     "masterwork"
+    ],
+    "novice +5": [
+     740,
+     "fine"
+    ]
+   },
+   "value": 700
+  },
+  {
+   "cost": 47,
+   "day": 618,
+   "dc": 20,
+   "hours": 24.0,
+   "id": "recipe.weapon.composite_bow",
+   "income": {
+    "expert +11": [
+     643,
+     "fine"
+    ],
+    "master +13": [
+     1019,
+     "superior"
+    ],
+    "novice +5": [
+     230,
+     "poor"
+    ]
+   },
+   "value": 1900
+  },
+  {
+   "cost": 46,
+   "day": 969,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.weapon.hand_crossbow",
+   "income": {
+    "expert +11": [
+     1011,
+     "fine"
+    ],
+    "master +13": [
+     1604,
+     "superior"
+    ],
+    "novice +5": [
+     359,
+     "poor"
+    ]
+   },
+   "value": 1500
+  },
+  {
+   "cost": 11,
+   "day": 901,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.weapon.knuckle_guards",
+   "income": {
+    "expert +11": [
+     3086,
+     "masterwork"
+    ],
+    "master +13": [
+     3235,
+     "masterwork"
+    ],
+    "novice +5": [
+     2083,
+     "superior"
+    ]
+   },
+   "value": 180
+  },
+  {
+   "cost": 69,
+   "day": 165,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.armor.clothing",
+   "income": {
+    "expert +11": [
+     1399,
+     "masterwork"
+    ],
+    "master +13": [
+     1470,
+     "masterwork"
+    ],
+    "novice +5": [
+     866,
+     "superior"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 183,
+   "day": 423,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.armor.gambeson",
+   "income": {
+    "expert +11": [
+     1369,
+     "masterwork"
+    ],
+    "master +13": [
+     1764,
+     "masterwork"
+    ],
+    "novice +5": [
+     381,
+     "fine"
+    ]
+   },
+   "value": 500
+  },
+  {
+   "cost": 343,
+   "day": 1157,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.armor.leather",
+   "income": {
+    "expert +11": [
+     3261,
+     "superior"
+    ],
+    "master +13": [
+     4148,
+     "masterwork"
+    ],
+    "novice +5": [
+     1036,
+     "fine"
+    ]
+   },
+   "value": 1500
+  },
+  {
+   "cost": 473,
+   "day": 1551,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.armor.reinforced_leather",
+   "income": {
+    "expert +11": [
+     1663,
+     "fine"
+    ],
+    "master +13": [
+     2769,
+     "superior"
+    ],
+    "novice +5": [
+     445,
+     "poor"
+    ]
+   },
+   "value": 2800
+  },
+  {
+   "cost": 876,
+   "day": 825,
+   "dc": 20,
+   "hours": 40.0,
+   "id": "recipe.armor.chainmail",
+   "income": {
+    "expert +11": [
+     885,
+     "fine"
+    ],
+    "master +13": [
+     1478,
+     "superior"
+    ],
+    "novice +5": [
+     233,
+     "poor"
+    ]
+   },
+   "value": 5000
+  },
+  {
+   "cost": 1061,
+   "day": 906,
+   "dc": 20,
+   "hours": 48.0,
+   "id": "recipe.armor.brigandine",
+   "income": {
+    "expert +11": [
+     970,
+     "fine"
+    ],
+    "master +13": [
+     1613,
+     "superior"
+    ],
+    "novice +5": [
+     264,
+     "poor"
+    ]
+   },
+   "value": 6500
+  },
+  {
+   "cost": 1299,
+   "day": 1189,
+   "dc": 25,
+   "hours": 72.0,
+   "id": "recipe.armor.partial_plate",
+   "income": {
+    "expert +11": [
+     507,
+     "standard"
+    ],
+    "master +13": [
+     744,
+     "standard"
+    ],
+    "novice +5": [
+     64,
+     "poor"
+    ]
+   },
+   "value": 12000
+  },
+  {
+   "cost": 1697,
+   "day": 1220,
+   "dc": 25,
+   "hours": 120.0,
+   "id": "recipe.armor.full_plate",
+   "income": {
+    "expert +11": [
+     534,
+     "standard"
+    ],
+    "master +13": [
+     771,
+     "standard"
+    ],
+    "novice +5": [
+     91,
+     "poor"
+    ]
+   },
+   "value": 20000
+  },
+  {
+   "cost": 137,
+   "day": 366,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.armor.quilted_vest",
+   "income": {
+    "expert +11": [
+     1280,
+     "masterwork"
+    ],
+    "master +13": [
+     1659,
+     "masterwork"
+    ],
+    "novice +5": [
+     331,
+     "fine"
+    ]
+   },
+   "value": 320
+  },
+  {
+   "cost": 207,
+   "day": 591,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.armor.padded_coat",
+   "income": {
+    "expert +11": [
+     1815,
+     "masterwork"
+    ],
+    "master +13": [
+     2329,
+     "masterwork"
+    ],
+    "novice +5": [
+     531,
+     "fine"
+    ]
+   },
+   "value": 650
+  },
+  {
+   "cost": 167,
+   "day": 1377,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.armor.hide_jerkin",
+   "income": {
+    "expert +11": [
+     3607,
+     "superior"
+    ],
+    "master +13": [
+     4549,
+     "masterwork"
+    ],
+    "novice +5": [
+     1229,
+     "fine"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 283,
+   "day": 817,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.armor.layered_felt_armor",
+   "income": {
+    "expert +11": [
+     2363,
+     "superior"
+    ],
+    "master +13": [
+     3015,
+     "masterwork"
+    ],
+    "novice +5": [
+     732,
+     "fine"
+    ]
+   },
+   "value": 1100
+  },
+  {
+   "cost": 474,
+   "day": 1351,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.armor.boiled_leather_cuirass",
+   "income": {
+    "expert +11": [
+     1454,
+     "fine"
+    ],
+    "master +13": [
+     2443,
+     "superior"
+    ],
+    "novice +5": [
+     368,
+     "poor"
+    ]
+   },
+   "value": 2500
+  },
+  {
+   "cost": 443,
+   "day": 1771,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.armor.studded_leather_coat",
+   "income": {
+    "expert +11": [
+     1887,
+     "fine"
+    ],
+    "master +13": [
+     3113,
+     "superior"
+    ],
+    "novice +5": [
+     540,
+     "poor"
+    ]
+   },
+   "value": 3100
+  },
+  {
+   "cost": 683,
+   "day": 1358,
+   "dc": 20,
+   "hours": 16.0,
+   "id": "recipe.armor.scale_vest",
+   "income": {
+    "expert +11": [
+     1467,
+     "fine"
+    ],
+    "master +13": [
+     2475,
+     "superior"
+    ],
+    "novice +5": [
+     358,
+     "poor"
+    ]
+   },
+   "value": 3400
+  },
+  {
+   "cost": 317,
+   "day": 1628,
+   "dc": 20,
+   "hours": 24.0,
+   "id": "recipe.armor.lamellar_cuirass",
+   "income": {
+    "expert +11": [
+     1707,
+     "fine"
+    ],
+    "master +13": [
+     2734,
+     "superior"
+    ],
+    "novice +5": [
+     576,
+     "poor"
+    ]
+   },
+   "value": 5200
+  },
+  {
+   "cost": 597,
+   "day": 829,
+   "dc": 20,
+   "hours": 28.0,
+   "id": "recipe.armor.mail_shirt",
+   "income": {
+    "expert +11": [
+     889,
+     "fine"
+    ],
+    "master +13": [
+     1482,
+     "superior"
+    ],
+    "novice +5": [
+     237,
+     "poor"
+    ]
+   },
+   "value": 3500
+  },
+  {
+   "cost": 926,
+   "day": 796,
+   "dc": 20,
+   "hours": 48.0,
+   "id": "recipe.armor.mail_hauberk",
+   "income": {
+    "expert +11": [
+     851,
+     "fine"
+    ],
+    "master +13": [
+     1415,
+     "superior"
+    ],
+    "novice +5": [
+     232,
+     "poor"
+    ]
+   },
+   "value": 5700
+  },
+  {
+   "cost": 991,
+   "day": 868,
+   "dc": 20,
+   "hours": 48.0,
+   "id": "recipe.armor.coat_of_plates",
+   "income": {
+    "expert +11": [
+     929,
+     "fine"
+    ],
+    "master +13": [
+     1541,
+     "superior"
+    ],
+    "novice +5": [
+     255,
+     "poor"
+    ]
+   },
+   "value": 6200
+  },
+  {
+   "cost": 1364,
+   "day": 1142,
+   "dc": 25,
+   "hours": 64.0,
+   "id": "recipe.armor.segmented_harness",
+   "income": {
+    "expert +11": [
+     474,
+     "standard"
+    ],
+    "master +13": [
+     708,
+     "standard"
+    ],
+    "novice +5": [
+     38,
+     "poor"
+    ]
+   },
+   "value": 10500
+  },
+  {
+   "cost": 1219,
+   "day": 1087,
+   "dc": 25,
+   "hours": 72.0,
+   "id": "recipe.armor.half_harness",
+   "income": {
+    "expert +11": [
+     462,
+     "standard"
+    ],
+    "master +13": [
+     679,
+     "standard"
+    ],
+    "novice +5": [
+     56,
+     "poor"
+    ]
+   },
+   "value": 11000
+  },
+  {
+   "cost": 2016,
+   "day": 1166,
+   "dc": 25,
+   "hours": 144.0,
+   "id": "recipe.armor.tournament_harness",
+   "income": {
+    "expert +11": [
+     509,
+     "standard"
+    ],
+    "master +13": [
+     736,
+     "standard"
+    ],
+    "novice +5": [
+     84,
+     "poor"
+    ]
+   },
+   "value": 23000
+  },
+  {
+   "cost": 66,
+   "day": 624,
+   "dc": 15,
+   "hours": 3.0,
+   "id": "recipe.shield.buckler",
+   "income": {
+    "expert +11": [
+     1745,
+     "superior"
+    ],
+    "master +13": [
+     2218,
+     "masterwork"
+    ],
+    "novice +5": [
+     558,
+     "fine"
+    ]
+   },
+   "value": 300
+  },
+  {
+   "cost": 66,
+   "day": 768,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.shield.round",
+   "income": {
+    "expert +11": [
+     2023,
+     "superior"
+    ],
+    "master +13": [
+     2553,
+     "masterwork"
+    ],
+    "novice +5": [
+     686,
+     "fine"
+    ]
+   },
+   "value": 450
+  },
+  {
+   "cost": 90,
+   "day": 947,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.shield.heater",
+   "income": {
+    "expert +11": [
+     2430,
+     "superior"
+    ],
+    "master +13": [
+     3058,
+     "masterwork"
+    ],
+    "novice +5": [
+     844,
+     "fine"
+    ]
+   },
+   "value": 800
+  },
+  {
+   "cost": 153,
+   "day": 765,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.shield.tower",
+   "income": {
+    "expert +11": [
+     811,
+     "fine"
+    ],
+    "master +13": [
+     1324,
+     "superior"
+    ],
+    "novice +5": [
+     245,
+     "poor"
+    ]
+   },
+   "value": 1300
+  },
+  {
+   "cost": 9,
+   "day": 324,
+   "dc": 10,
+   "hours": 2.0,
+   "id": "recipe.shield.wicker_shield",
+   "income": {
+    "expert +11": [
+     1144,
+     "masterwork"
+    ],
+    "master +13": [
+     1200,
+     "masterwork"
+    ],
+    "novice +5": [
+     769,
+     "superior"
+    ]
+   },
+   "value": 90
+  },
+  {
+   "cost": 70,
+   "day": 460,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.shield.hide_shield",
+   "income": {
+    "expert +11": [
+     1302,
+     "superior"
+    ],
+    "master +13": [
+     1657,
+     "masterwork"
+    ],
+    "novice +5": [
+     412,
+     "fine"
+    ]
+   },
+   "value": 300
+  },
+  {
+   "cost": 109,
+   "day": 741,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.shield.kite_shield",
+   "income": {
+    "expert +11": [
+     1924,
+     "superior"
+    ],
+    "master +13": [
+     2425,
+     "masterwork"
+    ],
+    "novice +5": [
+     661,
+     "fine"
+    ]
+   },
+   "value": 850
+  },
+  {
+   "cost": 192,
+   "day": 872,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.shield.pavise",
+   "income": {
+    "expert +11": [
+     926,
+     "fine"
+    ],
+    "master +13": [
+     1519,
+     "superior"
+    ],
+    "novice +5": [
+     274,
+     "poor"
+    ]
+   },
+   "value": 1500
+  },
+  {
+   "cost": 19,
+   "day": 641,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.focus.ash_channeling_staff",
+   "income": {
+    "expert +11": [
+     1563,
+     "superior"
+    ],
+    "master +13": [
+     1954,
+     "masterwork"
+    ],
+    "novice +5": [
+     571,
+     "fine"
+    ]
+   },
+   "value": 500
+  },
+  {
+   "cost": 44,
+   "day": 693,
+   "dc": 15,
+   "hours": 7.0,
+   "id": "recipe.focus.yew_ritual_staff",
+   "income": {
+    "expert +11": [
+     1722,
+     "superior"
+    ],
+    "master +13": [
+     2158,
+     "masterwork"
+    ],
+    "novice +5": [
+     617,
+     "fine"
+    ]
+   },
+   "value": 650
+  },
+  {
+   "cost": 312,
+   "day": 725,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.blackwood_shadow_staff",
+   "income": {
+    "expert +11": [
+     788,
+     "fine"
+    ],
+    "master +13": [
+     1341,
+     "superior"
+    ],
+    "novice +5": [
+     179,
+     "poor"
+    ]
+   },
+   "value": 1400
+  },
+  {
+   "cost": 302,
+   "day": 732,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.sunwood_healing_staff",
+   "income": {
+    "expert +11": [
+     793,
+     "fine"
+    ],
+    "master +13": [
+     1347,
+     "superior"
+    ],
+    "novice +5": [
+     185,
+     "poor"
+    ]
+   },
+   "value": 1400
+  },
+  {
+   "cost": 560,
+   "day": 227,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.emberglass_rod",
+   "income": {
+    "expert +11": [
+     298,
+     "fine"
+    ],
+    "master +13": [
+     654,
+     "superior"
+    ],
+    "novice +5": [
+     -93,
+     "poor"
+    ]
+   },
+   "value": 900
+  },
+  {
+   "cost": 560,
+   "day": 227,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.ice_quartz_wand",
+   "income": {
+    "expert +11": [
+     298,
+     "fine"
+    ],
+    "master +13": [
+     654,
+     "superior"
+    ],
+    "novice +5": [
+     -93,
+     "poor"
+    ]
+   },
+   "value": 900
+  },
+  {
+   "cost": 7,
+   "day": 991,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.focus.basalt_rod",
+   "income": {
+    "expert +11": [
+     2370,
+     "superior"
+    ],
+    "master +13": [
+     2956,
+     "masterwork"
+    ],
+    "novice +5": [
+     881,
+     "fine"
+    ]
+   },
+   "value": 750
+  },
+  {
+   "cost": 231,
+   "day": 759,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.focus.copper_storm_wand",
+   "income": {
+    "expert +11": [
+     2262,
+     "masterwork"
+    ],
+    "master +13": [
+     2894,
+     "masterwork"
+    ],
+    "novice +5": [
+     681,
+     "fine"
+    ]
+   },
+   "value": 800
+  },
+  {
+   "cost": 198,
+   "day": 668,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.livingwood_wand",
+   "income": {
+    "expert +11": [
+     715,
+     "fine"
+    ],
+    "master +13": [
+     1190,
+     "superior"
+    ],
+    "novice +5": [
+     194,
+     "poor"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 770,
+   "day": 287,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.prismatic_wand",
+   "income": {
+    "expert +11": [
+     384,
+     "fine"
+    ],
+    "master +13": [
+     858,
+     "superior"
+    ],
+    "novice +5": [
+     -138,
+     "poor"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 3,
+   "day": 794,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.focus.willow_precision_wand",
+   "income": {
+    "expert +11": [
+     1898,
+     "superior"
+    ],
+    "master +13": [
+     2366,
+     "masterwork"
+    ],
+    "novice +5": [
+     706,
+     "fine"
+    ]
+   },
+   "value": 400
+  },
+  {
+   "cost": 138,
+   "day": 708,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.ivory_control_scepter",
+   "income": {
+    "expert +11": [
+     750,
+     "fine"
+    ],
+    "master +13": [
+     1224,
+     "superior"
+    ],
+    "novice +5": [
+     228,
+     "poor"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 166,
+   "day": 689,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.obsidian_scepter",
+   "income": {
+    "expert +11": [
+     734,
+     "fine"
+    ],
+    "master +13": [
+     1208,
+     "superior"
+    ],
+    "novice +5": [
+     212,
+     "poor"
+    ]
+   },
+   "value": 1200
+  },
+  {
+   "cost": 470,
+   "day": 753,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.silver_purification_scepter",
+   "income": {
+    "expert +11": [
+     834,
+     "fine"
+    ],
+    "master +13": [
+     1467,
+     "superior"
+    ],
+    "novice +5": [
+     139,
+     "poor"
+    ]
+   },
+   "value": 1600
+  },
+  {
+   "cost": 29,
+   "day": 938,
+   "dc": 15,
+   "hours": 7.0,
+   "id": "recipe.focus.iron_geomantic_scepter",
+   "income": {
+    "expert +11": [
+     2281,
+     "superior"
+    ],
+    "master +13": [
+     2851,
+     "masterwork"
+    ],
+    "novice +5": [
+     835,
+     "fine"
+    ]
+   },
+   "value": 850
+  },
+  {
+   "cost": 23,
+   "day": 774,
+   "dc": 15,
+   "hours": 7.0,
+   "id": "recipe.focus.clear_quartz_sphere",
+   "income": {
+    "expert +11": [
+     1879,
+     "superior"
+    ],
+    "master +13": [
+     2349,
+     "masterwork"
+    ],
+    "novice +5": [
+     689,
+     "fine"
+    ]
+   },
+   "value": 700
+  },
+  {
+   "cost": 1200,
+   "day": -67,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.smokestone_sphere",
+   "income": {
+    "expert +11": [
+     65,
+     "fine"
+    ],
+    "master +13": [
+     500,
+     "superior"
+    ],
+    "novice +5": [
+     -413,
+     "poor"
+    ]
+   },
+   "value": 1100
+  },
+  {
+   "cost": 2400,
+   "day": -733,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.aquamarine_sphere",
+   "income": {
+    "expert +11": [
+     -492,
+     "fine"
+    ],
+    "master +13": [
+     22,
+     "superior"
+    ],
+    "novice +5": [
+     -1057,
+     "poor"
+    ]
+   },
+   "value": 1300
+  },
+  {
+   "cost": 1980,
+   "day": -320,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.resonant_sphere",
+   "income": {
+    "expert +11": [
+     -110,
+     "fine"
+    ],
+    "master +13": [
+     483,
+     "superior"
+    ],
+    "novice +5": [
+     -762,
+     "poor"
+    ]
+   },
+   "value": 1500
+  },
+  {
+   "cost": 1750,
+   "day": -33,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.focus.arcane_lens_sphere",
+   "income": {
+    "expert +11": [
+     161,
+     "fine"
+    ],
+    "master +13": [
+     833,
+     "superior"
+    ],
+    "novice +5": [
+     -578,
+     "poor"
+    ]
+   },
+   "value": 1700
+  },
+  {
+   "cost": 212,
+   "day": 517,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.focus.blank_practitioner_grimoire",
+   "income": {
+    "expert +11": [
+     1651,
+     "masterwork"
+    ],
+    "master +13": [
+     2126,
+     "masterwork"
+    ],
+    "novice +5": [
+     466,
+     "fine"
+    ]
+   },
+   "value": 600
+  },
+  {
+   "cost": 244,
+   "day": 750,
+   "dc": 15,
+   "hours": 7.0,
+   "id": "recipe.focus.research_folio",
+   "income": {
+    "expert +11": [
+     2197,
+     "superior"
+    ],
+    "master +13": [
+     2807,
+     "masterwork"
+    ],
+    "novice +5": [
+     672,
+     "fine"
+    ]
+   },
+   "value": 900
+  },
+  {
+   "cost": 313,
+   "day": 785,
+   "dc": 15,
+   "hours": 7.0,
+   "id": "recipe.focus.botanical_folio",
+   "income": {
+    "expert +11": [
+     2399,
+     "masterwork"
+    ],
+    "master +13": [
+     3077,
+     "masterwork"
+    ],
+    "novice +5": [
+     705,
+     "fine"
+    ]
+   },
+   "value": 1000
+  },
+  {
+   "cost": 41,
+   "day": 1118,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.focus.silver_prayer_talisman",
+   "income": {
+    "expert +11": [
+     2781,
+     "superior"
+    ],
+    "master +13": [
+     3486,
+     "masterwork"
+    ],
+    "novice +5": [
+     996,
+     "fine"
+    ]
+   },
+   "value": 600
+  },
+  {
+   "cost": 10,
+   "day": 980,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.focus.obsidian_meditation_talisman",
+   "income": {
+    "expert +11": [
+     2361,
+     "superior"
+    ],
+    "master +13": [
+     2947,
+     "masterwork"
+    ],
+    "novice +5": [
+     872,
+     "fine"
+    ]
+   },
+   "value": 500
+  },
+  {
+   "cost": 11,
+   "day": 1278,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.focus.quartz_mnemonic_talisman",
+   "income": {
+    "expert +11": [
+     3073,
+     "superior"
+    ],
+    "master +13": [
+     3835,
+     "masterwork"
+    ],
+    "novice +5": [
+     1137,
+     "fine"
+    ]
+   },
+   "value": 650
+  },
+  {
+   "cost": 33,
+   "day": 634,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.focus.copper_ritual_bowl",
+   "income": {
+    "expert +11": [
+     1606,
+     "superior"
+    ],
+    "master +13": [
+     2018,
+     "masterwork"
+    ],
+    "novice +5": [
+     565,
+     "fine"
+    ]
+   },
+   "value": 350
+  },
+  {
+   "cost": 79,
+   "day": 628,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.focus.bronze_ritual_bell",
+   "income": {
+    "expert +11": [
+     1650,
+     "superior"
+    ],
+    "master +13": [
+     2082,
+     "masterwork"
+    ],
+    "novice +5": [
+     561,
+     "fine"
+    ]
+   },
+   "value": 550
+  },
+  {
+   "cost": 18,
+   "day": 843,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.focus.stone_binding_tablet",
+   "income": {
+    "expert +11": [
+     2040,
+     "superior"
+    ],
+    "master +13": [
+     2548,
+     "masterwork"
+    ],
+    "novice +5": [
+     750,
+     "fine"
+    ]
+   },
+   "value": 650
+  },
+  {
+   "cost": 2511,
+   "day": -104,
+   "dc": 25,
+   "hours": 24.0,
+   "id": "recipe.focus.crystal_binding_lattice",
+   "income": {
+    "expert +11": [
+     -380,
+     "standard"
+    ],
+    "master +13": [
+     -250,
+     "standard"
+    ],
+    "novice +5": [
+     -623,
+     "poor"
+    ]
+   },
+   "value": 2200
+  },
+  {
+   "cost": 22,
+   "day": 104,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.linen_shirt",
+   "income": {
+    "expert +11": [
+     751,
+     "masterwork"
+    ],
+    "master +13": [
+     789,
+     "masterwork"
+    ],
+    "novice +5": [
+     469,
+     "superior"
+    ]
+   },
+   "value": 35
+  },
+  {
+   "cost": 27,
+   "day": 96,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.wool_trousers",
+   "income": {
+    "expert +11": [
+     650,
+     "masterwork"
+    ],
+    "master +13": [
+     683,
+     "masterwork"
+    ],
+    "novice +5": [
+     408,
+     "superior"
+    ]
+   },
+   "value": 45
+  },
+  {
+   "cost": 40,
+   "day": 80,
+   "dc": 10,
+   "hours": 2.0,
+   "id": "recipe.item.work_tunic",
+   "income": {
+    "expert +11": [
+     635,
+     "masterwork"
+    ],
+    "master +13": [
+     667,
+     "masterwork"
+    ],
+    "novice +5": [
+     394,
+     "superior"
+    ]
+   },
+   "value": 60
+  },
+  {
+   "cost": 59,
+   "day": 244,
+   "dc": 10,
+   "hours": 2.0,
+   "id": "recipe.item.travel_cloak",
+   "income": {
+    "expert +11": [
+     1349,
+     "masterwork"
+    ],
+    "master +13": [
+     1416,
+     "masterwork"
+    ],
+    "novice +5": [
+     862,
+     "superior"
+    ]
+   },
+   "value": 120
+  },
+  {
+   "cost": 41,
+   "day": 261,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.hooded_mantle",
+   "income": {
+    "expert +11": [
+     1365,
+     "masterwork"
+    ],
+    "master +13": [
+     1433,
+     "masterwork"
+    ],
+    "novice +5": [
+     877,
+     "superior"
+    ]
+   },
+   "value": 90
+  },
+  {
+   "cost": 75,
+   "day": 50,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.leather_boots",
+   "income": {
+    "expert +11": [
+     344,
+     "masterwork"
+    ],
+    "master +13": [
+     462,
+     "masterwork"
+    ],
+    "novice +5": [
+     47,
+     "fine"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 28,
+   "day": 108,
+   "dc": 10,
+   "hours": 2.0,
+   "id": "recipe.item.soft_shoes",
+   "income": {
+    "expert +11": [
+     615,
+     "masterwork"
+    ],
+    "master +13": [
+     645,
+     "masterwork"
+    ],
+    "novice +5": [
+     392,
+     "superior"
+    ]
+   },
+   "value": 55
+  },
+  {
+   "cost": 14,
+   "day": 112,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.work_gloves",
+   "income": {
+    "expert +11": [
+     541,
+     "masterwork"
+    ],
+    "master +13": [
+     567,
+     "masterwork"
+    ],
+    "novice +5": [
+     350,
+     "superior"
+    ]
+   },
+   "value": 35
+  },
+  {
+   "cost": 11,
+   "day": 192,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.winter_mittens",
+   "income": {
+    "expert +11": [
+     833,
+     "masterwork"
+    ],
+    "master +13": [
+     875,
+     "masterwork"
+    ],
+    "novice +5": [
+     546,
+     "superior"
+    ]
+   },
+   "value": 35
+  },
+  {
+   "cost": 6,
+   "day": 224,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.wool_cap",
+   "income": {
+    "expert +11": [
+     1083,
+     "masterwork"
+    ],
+    "master +13": [
+     1098,
+     "masterwork"
+    ],
+    "novice +5": [
+     929,
+     "masterwork"
+    ]
+   },
+   "value": 20
+  },
+  {
+   "cost": 13,
+   "day": 96,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.leather_belt",
+   "income": {
+    "expert +11": [
+     557,
+     "masterwork"
+    ],
+    "master +13": [
+     585,
+     "masterwork"
+    ],
+    "novice +5": [
+     354,
+     "superior"
+    ]
+   },
+   "value": 25
+  },
+  {
+   "cost": 76,
+   "day": 272,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.silk_scarf",
+   "income": {
+    "expert +11": [
+     2308,
+     "masterwork"
+    ],
+    "master +13": [
+     2425,
+     "masterwork"
+    ],
+    "novice +5": [
+     1428,
+     "superior"
+    ]
+   },
+   "value": 110
+  },
+  {
+   "cost": 85,
+   "day": 180,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.item.formal_robe",
+   "income": {
+    "expert +11": [
+     597,
+     "masterwork"
+    ],
+    "master +13": [
+     771,
+     "masterwork"
+    ],
+    "novice +5": [
+     162,
+     "fine"
+    ]
+   },
+   "value": 220
+  },
+  {
+   "cost": 196,
+   "day": 69,
+   "dc": 20,
+   "hours": 12.0,
+   "id": "recipe.item.fur_lined_coat",
+   "income": {
+    "expert +11": [
+     94,
+     "fine"
+    ],
+    "master +13": [
+     212,
+     "superior"
+    ],
+    "novice +5": [
+     -37,
+     "poor"
+    ]
+   },
+   "value": 300
+  },
+  {
+   "cost": 12,
+   "day": 139,
+   "dc": 10,
+   "hours": 0.75,
+   "id": "recipe.item.belt_pouch",
+   "income": {
+    "expert +11": [
+     752,
+     "masterwork"
+    ],
+    "master +13": [
+     790,
+     "masterwork"
+    ],
+    "novice +5": [
+     482,
+     "superior"
+    ]
+   },
+   "value": 25
+  },
+  {
+   "cost": 63,
+   "day": 74,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.backpack",
+   "income": {
+    "expert +11": [
+     365,
+     "masterwork"
+    ],
+    "master +13": [
+     483,
+     "masterwork"
+    ],
+    "novice +5": [
+     68,
+     "fine"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 3,
+   "day": 192,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.canvas_sack",
+   "income": {
+    "expert +11": [
+     836,
+     "masterwork"
+    ],
+    "master +13": [
+     848,
+     "masterwork"
+    ],
+    "novice +5": [
+     719,
+     "masterwork"
+    ]
+   },
+   "value": 15
+  },
+  {
+   "cost": 31,
+   "day": 178,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.small_chest",
+   "income": {
+    "expert +11": [
+     515,
+     "superior"
+    ],
+    "master +13": [
+     658,
+     "masterwork"
+    ],
+    "novice +5": [
+     160,
+     "fine"
+    ]
+   },
+   "value": 120
+  },
+  {
+   "cost": 95,
+   "day": 155,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.item.travel_trunk",
+   "income": {
+    "expert +11": [
+     510,
+     "masterwork"
+    ],
+    "master +13": [
+     658,
+     "masterwork"
+    ],
+    "novice +5": [
+     140,
+     "fine"
+    ]
+   },
+   "value": 250
+  },
+  {
+   "cost": 4,
+   "day": 139,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.wicker_basket",
+   "income": {
+    "expert +11": [
+     503,
+     "masterwork"
+    ],
+    "master +13": [
+     528,
+     "masterwork"
+    ],
+    "novice +5": [
+     337,
+     "superior"
+    ]
+   },
+   "value": 30
+  },
+  {
+   "cost": 15,
+   "day": 16,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.waterskin_empty",
+   "income": {
+    "expert +11": [
+     239,
+     "masterwork"
+    ],
+    "master +13": [
+     251,
+     "masterwork"
+    ],
+    "novice +5": [
+     144,
+     "superior"
+    ]
+   },
+   "value": 18
+  },
+  {
+   "cost": 3,
+   "day": 64,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.clay_jug",
+   "income": {
+    "expert +11": [
+     247,
+     "masterwork"
+    ],
+    "master +13": [
+     259,
+     "masterwork"
+    ],
+    "novice +5": [
+     164,
+     "superior"
+    ]
+   },
+   "value": 15
+  },
+  {
+   "cost": 6,
+   "day": 296,
+   "dc": 15,
+   "hours": 2.0,
+   "id": "recipe.item.glass_vial",
+   "income": {
+    "expert +11": [
+     740,
+     "superior"
+    ],
+    "master +13": [
+     928,
+     "masterwork"
+    ],
+    "novice +5": [
+     264,
+     "fine"
+    ]
+   },
+   "value": 80
+  },
+  {
+   "cost": 16,
+   "day": 224,
+   "dc": 15,
+   "hours": 2.0,
+   "id": "recipe.item.glass_bottle",
+   "income": {
+    "expert +11": [
+     628,
+     "superior"
+    ],
+    "master +13": [
+     798,
+     "masterwork"
+    ],
+    "novice +5": [
+     200,
+     "fine"
+    ]
+   },
+   "value": 72
+  },
+  {
+   "cost": 20,
+   "day": 187,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.scroll_case",
+   "income": {
+    "expert +11": [
+     860,
+     "masterwork"
+    ],
+    "master +13": [
+     902,
+     "masterwork"
+    ],
+    "novice +5": [
+     559,
+     "superior"
+    ]
+   },
+   "value": 55
+  },
+  {
+   "cost": 53,
+   "day": 129,
+   "dc": 15,
+   "hours": 6.0,
+   "id": "recipe.item.lockbox",
+   "income": {
+    "expert +11": [
+     413,
+     "masterwork"
+    ],
+    "master +13": [
+     531,
+     "masterwork"
+    ],
+    "novice +5": [
+     116,
+     "fine"
+    ]
+   },
+   "value": 150
+  },
+  {
+   "cost": 116,
+   "day": -16,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.item.barrel",
+   "income": {
+    "expert +11": [
+     136,
+     "masterwork"
+    ],
+    "master +13": [
+     196,
+     "masterwork"
+    ],
+    "novice +5": [
+     -12,
+     "fine"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 96,
+   "day": 16,
+   "dc": 10,
+   "hours": 2.0,
+   "id": "recipe.item.bedroll",
+   "income": {
+    "expert +11": [
+     948,
+     "masterwork"
+    ],
+    "master +13": [
+     997,
+     "masterwork"
+    ],
+    "novice +5": [
+     555,
+     "superior"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 62,
+   "day": 16,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.blanket",
+   "income": {
+    "expert +11": [
+     824,
+     "masterwork"
+    ],
+    "master +13": [
+     866,
+     "masterwork"
+    ],
+    "novice +5": [
+     483,
+     "superior"
+    ]
+   },
+   "value": 65
+  },
+  {
+   "cost": 45,
+   "day": 205,
+   "dc": 15,
+   "hours": 8.0,
+   "id": "recipe.item.one_person_tent",
+   "income": {
+    "expert +11": [
+     554,
+     "superior"
+    ],
+    "master +13": [
+     702,
+     "masterwork"
+    ],
+    "novice +5": [
+     183,
+     "fine"
+    ]
+   },
+   "value": 250
+  },
+  {
+   "cost": 77,
+   "day": 258,
+   "dc": 15,
+   "hours": 10.0,
+   "id": "recipe.item.two_person_tent",
+   "income": {
+    "expert +11": [
+     706,
+     "superior"
+    ],
+    "master +13": [
+     895,
+     "masterwork"
+    ],
+    "novice +5": [
+     231,
+     "fine"
+    ]
+   },
+   "value": 400
+  },
+  {
+   "cost": 21,
+   "day": 396,
+   "dc": 10,
+   "hours": 2.0,
+   "id": "recipe.item.tarp",
+   "income": {
+    "expert +11": [
+     1492,
+     "masterwork"
+    ],
+    "master +13": [
+     1564,
+     "masterwork"
+    ],
+    "novice +5": [
+     994,
+     "superior"
+    ]
+   },
+   "value": 120
+  },
+  {
+   "cost": 16,
+   "day": 181,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.hemp_rope_10_m",
+   "income": {
+    "expert +11": [
+     792,
+     "masterwork"
+    ],
+    "master +13": [
+     831,
+     "masterwork"
+    ],
+    "novice +5": [
+     519,
+     "superior"
+    ]
+   },
+   "value": 50
+  },
+  {
+   "cost": 47,
+   "day": 146,
+   "dc": 10,
+   "hours": 4.0,
+   "id": "recipe.item.hemp_rope_30_m",
+   "income": {
+    "expert +11": [
+     697,
+     "masterwork"
+    ],
+    "master +13": [
+     731,
+     "masterwork"
+    ],
+    "novice +5": [
+     452,
+     "superior"
+    ]
+   },
+   "value": 120
+  },
+  {
+   "cost": 28,
+   "day": 134,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.grappling_hook",
+   "income": {
+    "expert +11": [
+     402,
+     "masterwork"
+    ],
+    "master +13": [
+     515,
+     "masterwork"
+    ],
+    "novice +5": [
+     120,
+     "fine"
+    ]
+   },
+   "value": 95
+  },
+  {
+   "cost": 5,
+   "day": 320,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.tent_peg_set",
+   "income": {
+    "expert +11": [
+     1393,
+     "masterwork"
+    ],
+    "master +13": [
+     1413,
+     "masterwork"
+    ],
+    "novice +5": [
+     1199,
+     "masterwork"
+    ]
+   },
+   "value": 25
+  },
+  {
+   "cost": 15,
+   "day": 240,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.torch",
+   "income": {
+    "expert +11": [
+     1530,
+     "masterwork"
+    ],
+    "master +13": [
+     1552,
+     "masterwork"
+    ],
+    "novice +5": [
+     1306,
+     "masterwork"
+    ]
+   },
+   "value": 30
+  },
+  {
+   "cost": 7,
+   "day": 208,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.walking_pole",
+   "income": {
+    "expert +11": [
+     1067,
+     "masterwork"
+    ],
+    "master +13": [
+     1082,
+     "masterwork"
+    ],
+    "novice +5": [
+     915,
+     "masterwork"
+    ]
+   },
+   "value": 20
+  },
+  {
+   "cost": 39,
+   "day": 32,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.blank_notebook",
+   "income": {
+    "expert +11": [
+     590,
+     "masterwork"
+    ],
+    "master +13": [
+     620,
+     "masterwork"
+    ],
+    "novice +5": [
+     353,
+     "superior"
+    ]
+   },
+   "value": 45
+  },
+  {
+   "cost": 96,
+   "day": 8,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.blank_ledger",
+   "income": {
+    "expert +11": [
+     307,
+     "masterwork"
+    ],
+    "master +13": [
+     426,
+     "masterwork"
+    ],
+    "novice +5": [
+     11,
+     "fine"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 84,
+   "day": 72,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.smith_hammer",
+   "income": {
+    "expert +11": [
+     423,
+     "masterwork"
+    ],
+    "master +13": [
+     565,
+     "masterwork"
+    ],
+    "novice +5": [
+     67,
+     "fine"
+    ]
+   },
+   "value": 120
+  },
+  {
+   "cost": 4,
+   "day": 152,
+   "dc": 15,
+   "hours": 4.0,
+   "id": "recipe.item.mortar_and_pestle",
+   "income": {
+    "expert +11": [
+     373,
+     "superior"
+    ],
+    "master +13": [
+     467,
+     "masterwork"
+    ],
+    "novice +5": [
+     135,
+     "fine"
+    ]
+   },
+   "value": 80
+  },
+  {
+   "cost": 33,
+   "day": 432,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.linen_bandage_roll",
+   "income": {
+    "expert +11": [
+     3013,
+     "masterwork"
+    ],
+    "master +13": [
+     3056,
+     "masterwork"
+    ],
+    "novice +5": [
+     2568,
+     "masterwork"
+    ]
+   },
+   "value": 60
+  },
+  {
+   "cost": 50,
+   "day": 400,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.clean_dressing_bundle",
+   "income": {
+    "expert +11": [
+     2242,
+     "masterwork"
+    ],
+    "master +13": [
+     2354,
+     "masterwork"
+    ],
+    "novice +5": [
+     1431,
+     "superior"
+    ]
+   },
+   "value": 100
+  },
+  {
+   "cost": 8,
+   "day": 144,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.splint_set",
+   "income": {
+    "expert +11": [
+     571,
+     "masterwork"
+    ],
+    "master +13": [
+     599,
+     "masterwork"
+    ],
+    "novice +5": [
+     378,
+     "superior"
+    ]
+   },
+   "value": 35
+  },
+  {
+   "cost": 31,
+   "day": 155,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.arrow",
+   "income": {
+    "expert +11": [
+     892,
+     "masterwork"
+    ],
+    "master +13": [
+     936,
+     "masterwork"
+    ],
+    "novice +5": [
+     568,
+     "superior"
+    ]
+   },
+   "value": 60
+  },
+  {
+   "cost": 38,
+   "day": 224,
+   "dc": 10,
+   "hours": 1.5,
+   "id": "recipe.item.crossbow_bolt",
+   "income": {
+    "expert +11": [
+     1206,
+     "masterwork"
+    ],
+    "master +13": [
+     1266,
+     "masterwork"
+    ],
+    "novice +5": [
+     772,
+     "superior"
+    ]
+   },
+   "value": 80
+  },
+  {
+   "cost": 18,
+   "day": 496,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.hand_crossbow_bolt",
+   "income": {
+    "expert +11": [
+     1959,
+     "masterwork"
+    ],
+    "master +13": [
+     2055,
+     "masterwork"
+    ],
+    "novice +5": [
+     1298,
+     "superior"
+    ]
+   },
+   "value": 80
+  },
+  {
+   "cost": 2,
+   "day": 128,
+   "dc": 5,
+   "hours": 0.5,
+   "id": "recipe.item.sling_stone",
+   "income": {
+    "expert +11": [
+     557,
+     "masterwork"
+    ],
+    "master +13": [
+     565,
+     "masterwork"
+    ],
+    "novice +5": [
+     479,
+     "masterwork"
+    ]
+   },
+   "value": 10
+  },
+  {
+   "cost": 1,
+   "day": 136,
+   "dc": 10,
+   "hours": 1.0,
+   "id": "recipe.item.bowstring",
+   "income": {
+    "expert +11": [
+     464,
+     "masterwork"
+    ],
+    "master +13": [
+     486,
+     "masterwork"
+    ],
+    "novice +5": [
+     313,
+     "superior"
+    ]
+   },
+   "value": 18
+  }
+ ],
+ "duels": {
+  "archer from 60 m|10|3 wolves": {
+   "hp": 31.5,
+   "mp": 0.0,
+   "rounds": 17.4,
+   "win": 1.0
+  },
+  "archer from 60 m|10|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.5,
+   "win": 0.0
+  },
+  "archer from 60 m|10|bear": {
+   "hp": 29.8,
+   "mp": 0.0,
+   "rounds": 11.1,
+   "win": 1.0
+  },
+  "archer from 60 m|10|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 7.3,
+   "win": 0.0
+  },
+  "archer from 60 m|10|giant boar": {
+   "hp": 6.1,
+   "mp": 0.0,
+   "rounds": 13.4,
+   "win": 0.325
+  },
+  "archer from 60 m|10|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 9.5,
+   "win": 0.0
+  },
+  "archer from 60 m|10|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 10.2,
+   "win": 0.0
+  },
+  "archer from 60 m|10|wolf": {
+   "hp": 48.7,
+   "mp": 0.0,
+   "rounds": 5.9,
+   "win": 1.0
+  },
+  "archer from 60 m|1|3 wolves": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 9.7,
+   "win": 0.0
+  },
+  "archer from 60 m|1|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.5,
+   "win": 0.0
+  },
+  "archer from 60 m|1|bear": {
+   "hp": 0.4,
+   "mp": 0.0,
+   "rounds": 9.1,
+   "win": 0.025
+  },
+  "archer from 60 m|1|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.5,
+   "win": 0.0
+  },
+  "archer from 60 m|1|giant boar": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 7.8,
+   "win": 0.0
+  },
+  "archer from 60 m|1|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 6.3,
+   "win": 0.0
+  },
+  "archer from 60 m|1|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 6.9,
+   "win": 0.0
+  },
+  "archer from 60 m|1|wolf": {
+   "hp": 18.9,
+   "mp": 0.0,
+   "rounds": 10.3,
+   "win": 0.975
+  },
+  "archer from 60 m|20|3 wolves": {
+   "hp": 46.5,
+   "mp": 0.0,
+   "rounds": 16.4,
+   "win": 1.0
+  },
+  "archer from 60 m|20|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.8,
+   "win": 0.0
+  },
+  "archer from 60 m|20|bear": {
+   "hp": 41.8,
+   "mp": 0.0,
+   "rounds": 10.1,
+   "win": 1.0
+  },
+  "archer from 60 m|20|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 8.2,
+   "win": 0.0
+  },
+  "archer from 60 m|20|giant boar": {
+   "hp": 19.2,
+   "mp": 0.0,
+   "rounds": 13.8,
+   "win": 0.825
+  },
+  "archer from 60 m|20|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 10.9,
+   "win": 0.0
+  },
+  "archer from 60 m|20|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 11.7,
+   "win": 0.0
+  },
+  "archer from 60 m|20|wolf": {
+   "hp": 57.1,
+   "mp": 0.0,
+   "rounds": 6.0,
+   "win": 1.0
+  },
+  "archer from 60 m|30|3 wolves": {
+   "hp": 51.2,
+   "mp": 0.0,
+   "rounds": 16.4,
+   "win": 1.0
+  },
+  "archer from 60 m|30|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 6.0,
+   "win": 0.0
+  },
+  "archer from 60 m|30|bear": {
+   "hp": 45.0,
+   "mp": 0.0,
+   "rounds": 10.1,
+   "win": 1.0
+  },
+  "archer from 60 m|30|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 8.4,
+   "win": 0.0
+  },
+  "archer from 60 m|30|giant boar": {
+   "hp": 23.3,
+   "mp": 0.0,
+   "rounds": 14.0,
+   "win": 0.875
+  },
+  "archer from 60 m|30|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 11.3,
+   "win": 0.0
+  },
+  "archer from 60 m|30|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 12.2,
+   "win": 0.0
+  },
+  "archer from 60 m|30|wolf": {
+   "hp": 57.5,
+   "mp": 0.0,
+   "rounds": 6.0,
+   "win": 1.0
+  },
+  "archer from 60 m|4|3 wolves": {
+   "hp": 0.5,
+   "mp": 0.0,
+   "rounds": 12.4,
+   "win": 0.1
+  },
+  "archer from 60 m|4|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.7,
+   "win": 0.0
+  },
+  "archer from 60 m|4|bear": {
+   "hp": 4.1,
+   "mp": 0.0,
+   "rounds": 9.6,
+   "win": 0.45
+  },
+  "archer from 60 m|4|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.7,
+   "win": 0.0
+  },
+  "archer from 60 m|4|giant boar": {
+   "hp": 0.1,
+   "mp": 0.0,
+   "rounds": 8.2,
+   "win": 0.025
+  },
+  "archer from 60 m|4|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 6.4,
+   "win": 0.0
+  },
+  "archer from 60 m|4|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 7.7,
+   "win": 0.0
+  },
+  "archer from 60 m|4|wolf": {
+   "hp": 23.6,
+   "mp": 0.0,
+   "rounds": 7.5,
+   "win": 1.0
+  },
+  "archer|10|3 wolves": {
+   "hp": 27.0,
+   "mp": 0.0,
+   "rounds": 17.5,
+   "win": 1.0
+  },
+  "archer|10|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.9,
+   "win": 0.0
+  },
+  "archer|10|bear": {
+   "hp": 20.7,
+   "mp": 0.0,
+   "rounds": 10.8,
+   "win": 0.875
+  },
+  "archer|10|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.9,
+   "win": 0.0
+  },
+  "archer|10|giant boar": {
+   "hp": 3.4,
+   "mp": 0.0,
+   "rounds": 11.4,
+   "win": 0.2
+  },
+  "archer|10|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 6.2,
+   "win": 0.0
+  },
+  "archer|10|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 7.0,
+   "win": 0.0
+  },
+  "archer|10|wolf": {
+   "hp": 47.1,
+   "mp": 0.0,
+   "rounds": 6.0,
+   "win": 1.0
+  },
+  "archer|1|3 wolves": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 6.2,
+   "win": 0.0
+  },
+  "archer|1|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "archer|1|bear": {
+   "hp": 0.4,
+   "mp": 0.0,
+   "rounds": 6.3,
+   "win": 0.025
+  },
+  "archer|1|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.6,
+   "win": 0.0
+  },
+  "archer|1|giant boar": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.6,
+   "win": 0.0
+  },
+  "archer|1|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.4,
+   "win": 0.0
+  },
+  "archer|1|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.9,
+   "win": 0.0
+  },
+  "archer|1|wolf": {
+   "hp": 13.3,
+   "mp": 0.0,
+   "rounds": 10.2,
+   "win": 0.825
+  },
+  "archer|20|3 wolves": {
+   "hp": 42.8,
+   "mp": 0.0,
+   "rounds": 16.9,
+   "win": 1.0
+  },
+  "archer|20|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.0,
+   "win": 0.0
+  },
+  "archer|20|bear": {
+   "hp": 34.9,
+   "mp": 0.0,
+   "rounds": 10.1,
+   "win": 1.0
+  },
+  "archer|20|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.0,
+   "win": 0.0
+  },
+  "archer|20|giant boar": {
+   "hp": 11.6,
+   "mp": 0.0,
+   "rounds": 12.7,
+   "win": 0.625
+  },
+  "archer|20|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 7.0,
+   "win": 0.0
+  },
+  "archer|20|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 8.2,
+   "win": 0.0
+  },
+  "archer|20|wolf": {
+   "hp": 55.8,
+   "mp": 0.0,
+   "rounds": 5.7,
+   "win": 1.0
+  },
+  "archer|30|3 wolves": {
+   "hp": 48.9,
+   "mp": 0.0,
+   "rounds": 16.9,
+   "win": 1.0
+  },
+  "archer|30|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.1,
+   "win": 0.0
+  },
+  "archer|30|bear": {
+   "hp": 39.5,
+   "mp": 0.0,
+   "rounds": 10.1,
+   "win": 1.0
+  },
+  "archer|30|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.1,
+   "win": 0.0
+  },
+  "archer|30|giant boar": {
+   "hp": 15.4,
+   "mp": 0.0,
+   "rounds": 13.2,
+   "win": 0.7
+  },
+  "archer|30|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 7.5,
+   "win": 0.0
+  },
+  "archer|30|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 8.8,
+   "win": 0.0
+  },
+  "archer|30|wolf": {
+   "hp": 56.7,
+   "mp": 0.0,
+   "rounds": 5.7,
+   "win": 1.0
+  },
+  "archer|4|3 wolves": {
+   "hp": 0.5,
+   "mp": 0.0,
+   "rounds": 8.0,
+   "win": 0.025
+  },
+  "archer|4|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.9,
+   "win": 0.0
+  },
+  "archer|4|bear": {
+   "hp": 1.8,
+   "mp": 0.0,
+   "rounds": 7.2,
+   "win": 0.2
+  },
+  "archer|4|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.2,
+   "win": 0.0
+  },
+  "archer|4|giant boar": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.4,
+   "win": 0.0
+  },
+  "archer|4|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.9,
+   "win": 0.0
+  },
+  "archer|4|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.5,
+   "win": 0.0
+  },
+  "archer|4|wolf": {
+   "hp": 20.5,
+   "mp": 0.0,
+   "rounds": 7.4,
+   "win": 1.0
+  },
+  "greatsword|10|3 wolves": {
+   "hp": 43.6,
+   "mp": 0.0,
+   "rounds": 5.9,
+   "win": 1.0
+  },
+  "greatsword|10|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.6,
+   "win": 0.0
+  },
+  "greatsword|10|bear": {
+   "hp": 40.6,
+   "mp": 0.0,
+   "rounds": 2.8,
+   "win": 1.0
+  },
+  "greatsword|10|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.6,
+   "win": 0.0
+  },
+  "greatsword|10|giant boar": {
+   "hp": 35.7,
+   "mp": 0.0,
+   "rounds": 3.1,
+   "win": 1.0
+  },
+  "greatsword|10|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.7,
+   "win": 0.0
+  },
+  "greatsword|10|stone elemental": {
+   "hp": 13.9,
+   "mp": 0.0,
+   "rounds": 4.0,
+   "win": 0.775
+  },
+  "greatsword|10|wolf": {
+   "hp": 44.0,
+   "mp": 0.0,
+   "rounds": 2.0,
+   "win": 1.0
+  },
+  "greatsword|1|3 wolves": {
+   "hp": 13.4,
+   "mp": 0.0,
+   "rounds": 9.8,
+   "win": 0.975
+  },
+  "greatsword|1|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "greatsword|1|bear": {
+   "hp": 14.3,
+   "mp": 0.0,
+   "rounds": 4.2,
+   "win": 0.95
+  },
+  "greatsword|1|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "greatsword|1|giant boar": {
+   "hp": 1.8,
+   "mp": 0.0,
+   "rounds": 4.2,
+   "win": 0.3
+  },
+  "greatsword|1|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.4,
+   "win": 0.0
+  },
+  "greatsword|1|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.7,
+   "win": 0.0
+  },
+  "greatsword|1|wolf": {
+   "hp": 26.6,
+   "mp": 0.0,
+   "rounds": 3.0,
+   "win": 1.0
+  },
+  "greatsword|20|3 wolves": {
+   "hp": 57.5,
+   "mp": 0.0,
+   "rounds": 6.0,
+   "win": 1.0
+  },
+  "greatsword|20|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.0,
+   "win": 0.0
+  },
+  "greatsword|20|bear": {
+   "hp": 57.0,
+   "mp": 0.0,
+   "rounds": 2.8,
+   "win": 1.0
+  },
+  "greatsword|20|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.0,
+   "win": 0.0
+  },
+  "greatsword|20|giant boar": {
+   "hp": 55.2,
+   "mp": 0.0,
+   "rounds": 3.1,
+   "win": 1.0
+  },
+  "greatsword|20|iron golem": {
+   "hp": 0.2,
+   "mp": 0.0,
+   "rounds": 10.0,
+   "win": 0.025
+  },
+  "greatsword|20|stone elemental": {
+   "hp": 42.8,
+   "mp": 0.0,
+   "rounds": 4.2,
+   "win": 1.0
+  },
+  "greatsword|20|wolf": {
+   "hp": 58.0,
+   "mp": 0.0,
+   "rounds": 2.0,
+   "win": 1.0
+  },
+  "greatsword|30|3 wolves": {
+   "hp": 57.8,
+   "mp": 0.0,
+   "rounds": 6.0,
+   "win": 1.0
+  },
+  "greatsword|30|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.2,
+   "win": 0.0
+  },
+  "greatsword|30|bear": {
+   "hp": 57.5,
+   "mp": 0.0,
+   "rounds": 2.8,
+   "win": 1.0
+  },
+  "greatsword|30|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.1,
+   "win": 0.0
+  },
+  "greatsword|30|giant boar": {
+   "hp": 56.0,
+   "mp": 0.0,
+   "rounds": 3.1,
+   "win": 1.0
+  },
+  "greatsword|30|iron golem": {
+   "hp": 0.4,
+   "mp": 0.0,
+   "rounds": 10.9,
+   "win": 0.025
+  },
+  "greatsword|30|stone elemental": {
+   "hp": 44.5,
+   "mp": 0.0,
+   "rounds": 4.2,
+   "win": 1.0
+  },
+  "greatsword|30|wolf": {
+   "hp": 58.0,
+   "mp": 0.0,
+   "rounds": 2.0,
+   "win": 1.0
+  },
+  "greatsword|4|3 wolves": {
+   "hp": 16.8,
+   "mp": 0.0,
+   "rounds": 7.5,
+   "win": 1.0
+  },
+  "greatsword|4|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.4,
+   "win": 0.0
+  },
+  "greatsword|4|bear": {
+   "hp": 17.8,
+   "mp": 0.0,
+   "rounds": 3.4,
+   "win": 1.0
+  },
+  "greatsword|4|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "greatsword|4|giant boar": {
+   "hp": 7.8,
+   "mp": 0.0,
+   "rounds": 3.7,
+   "win": 0.775
+  },
+  "greatsword|4|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.4,
+   "win": 0.0
+  },
+  "greatsword|4|stone elemental": {
+   "hp": 0.2,
+   "mp": 0.0,
+   "rounds": 2.7,
+   "win": 0.025
+  },
+  "greatsword|4|wolf": {
+   "hp": 26.8,
+   "mp": 0.0,
+   "rounds": 2.3,
+   "win": 1.0
+  },
+  "mage|10|3 wolves": {
+   "hp": 13.4,
+   "mp": 0.0,
+   "rounds": 6.8,
+   "win": 1.0
+  },
+  "mage|10|ash dragon": {
+   "hp": 0.3,
+   "mp": 14.4,
+   "rounds": 1.2,
+   "win": 0.025
+  },
+  "mage|10|bear": {
+   "hp": 18.6,
+   "mp": 5.8,
+   "rounds": 1.8,
+   "win": 1.0
+  },
+  "mage|10|elder treant": {
+   "hp": 0.0,
+   "mp": 14.0,
+   "rounds": 1.2,
+   "win": 0.0
+  },
+  "mage|10|giant boar": {
+   "hp": 14.6,
+   "mp": 3.9,
+   "rounds": 1.9,
+   "win": 0.975
+  },
+  "mage|10|iron golem": {
+   "hp": 0.4,
+   "mp": 7.5,
+   "rounds": 1.7,
+   "win": 0.025
+  },
+  "mage|10|stone elemental": {
+   "hp": 8.9,
+   "mp": 7.2,
+   "rounds": 1.6,
+   "win": 0.725
+  },
+  "mage|10|wolf": {
+   "hp": 23.6,
+   "mp": 17.0,
+   "rounds": 1.0,
+   "win": 1.0
+  },
+  "mage|1|3 wolves": {
+   "hp": 0.0,
+   "mp": 0.7,
+   "rounds": 4.3,
+   "win": 0.0
+  },
+  "mage|1|ash dragon": {
+   "hp": 0.0,
+   "mp": 9.7,
+   "rounds": 1.1,
+   "win": 0.0
+  },
+  "mage|1|bear": {
+   "hp": 3.2,
+   "mp": 0.7,
+   "rounds": 3.8,
+   "win": 0.375
+  },
+  "mage|1|elder treant": {
+   "hp": 0.0,
+   "mp": 9.7,
+   "rounds": 1.1,
+   "win": 0.0
+  },
+  "mage|1|giant boar": {
+   "hp": 0.6,
+   "mp": 2.1,
+   "rounds": 2.9,
+   "win": 0.05
+  },
+  "mage|1|iron golem": {
+   "hp": 0.0,
+   "mp": 6.9,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "mage|1|stone elemental": {
+   "hp": 0.2,
+   "mp": 6.0,
+   "rounds": 1.7,
+   "win": 0.025
+  },
+  "mage|1|wolf": {
+   "hp": 17.6,
+   "mp": 2.1,
+   "rounds": 3.7,
+   "win": 0.975
+  },
+  "mage|20|3 wolves": {
+   "hp": 48.3,
+   "mp": 1.0,
+   "rounds": 3.0,
+   "win": 1.0
+  },
+  "mage|20|ash dragon": {
+   "hp": 3.8,
+   "mp": 8.8,
+   "rounds": 2.5,
+   "win": 0.25
+  },
+  "mage|20|bear": {
+   "hp": 48.0,
+   "mp": 22.0,
+   "rounds": 1.6,
+   "win": 1.0
+  },
+  "mage|20|elder treant": {
+   "hp": 0.0,
+   "mp": 7.7,
+   "rounds": 2.6,
+   "win": 0.0
+  },
+  "mage|20|giant boar": {
+   "hp": 44.1,
+   "mp": 18.2,
+   "rounds": 1.9,
+   "win": 1.0
+  },
+  "mage|20|iron golem": {
+   "hp": 17.8,
+   "mp": 1.6,
+   "rounds": 3.1,
+   "win": 0.825
+  },
+  "mage|20|stone elemental": {
+   "hp": 37.2,
+   "mp": 17.1,
+   "rounds": 1.9,
+   "win": 1.0
+  },
+  "mage|20|wolf": {
+   "hp": 51.8,
+   "mp": 31.0,
+   "rounds": 1.0,
+   "win": 1.0
+  },
+  "mage|30|3 wolves": {
+   "hp": 50.8,
+   "mp": 1.0,
+   "rounds": 3.0,
+   "win": 1.0
+  },
+  "mage|30|ash dragon": {
+   "hp": 6.8,
+   "mp": 4.2,
+   "rounds": 3.0,
+   "win": 0.425
+  },
+  "mage|30|bear": {
+   "hp": 50.6,
+   "mp": 22.4,
+   "rounds": 1.6,
+   "win": 1.0
+  },
+  "mage|30|elder treant": {
+   "hp": 0.0,
+   "mp": 3.3,
+   "rounds": 3.2,
+   "win": 0.0
+  },
+  "mage|30|giant boar": {
+   "hp": 48.4,
+   "mp": 17.9,
+   "rounds": 1.9,
+   "win": 1.0
+  },
+  "mage|30|iron golem": {
+   "hp": 26.8,
+   "mp": 1.2,
+   "rounds": 3.3,
+   "win": 0.95
+  },
+  "mage|30|stone elemental": {
+   "hp": 44.5,
+   "mp": 17.1,
+   "rounds": 1.9,
+   "win": 1.0
+  },
+  "mage|30|wolf": {
+   "hp": 52.0,
+   "mp": 31.0,
+   "rounds": 1.0,
+   "win": 1.0
+  },
+  "mage|4|3 wolves": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.6,
+   "win": 0.0
+  },
+  "mage|4|ash dragon": {
+   "hp": 0.0,
+   "mp": 6.2,
+   "rounds": 1.1,
+   "win": 0.0
+  },
+  "mage|4|bear": {
+   "hp": 3.3,
+   "mp": 0.1,
+   "rounds": 3.8,
+   "win": 0.2
+  },
+  "mage|4|elder treant": {
+   "hp": 0.0,
+   "mp": 5.8,
+   "rounds": 1.1,
+   "win": 0.0
+  },
+  "mage|4|giant boar": {
+   "hp": 1.1,
+   "mp": 0.3,
+   "rounds": 2.9,
+   "win": 0.1
+  },
+  "mage|4|iron golem": {
+   "hp": 0.0,
+   "mp": 2.2,
+   "rounds": 1.7,
+   "win": 0.0
+  },
+  "mage|4|stone elemental": {
+   "hp": 0.0,
+   "mp": 1.4,
+   "rounds": 1.9,
+   "win": 0.0
+  },
+  "mage|4|wolf": {
+   "hp": 18.9,
+   "mp": 0.8,
+   "rounds": 3.2,
+   "win": 0.95
+  },
+  "shield|10|3 wolves": {
+   "hp": 43.2,
+   "mp": 0.0,
+   "rounds": 7.8,
+   "win": 1.0
+  },
+  "shield|10|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.5,
+   "win": 0.0
+  },
+  "shield|10|bear": {
+   "hp": 40.1,
+   "mp": 0.0,
+   "rounds": 3.9,
+   "win": 1.0
+  },
+  "shield|10|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.5,
+   "win": 0.0
+  },
+  "shield|10|giant boar": {
+   "hp": 31.5,
+   "mp": 0.0,
+   "rounds": 4.6,
+   "win": 1.0
+  },
+  "shield|10|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 4.9,
+   "win": 0.0
+  },
+  "shield|10|stone elemental": {
+   "hp": 4.5,
+   "mp": 0.0,
+   "rounds": 5.9,
+   "win": 0.45
+  },
+  "shield|10|wolf": {
+   "hp": 44.0,
+   "mp": 0.0,
+   "rounds": 2.5,
+   "win": 1.0
+  },
+  "shield|1|3 wolves": {
+   "hp": 8.9,
+   "mp": 0.0,
+   "rounds": 14.1,
+   "win": 0.75
+  },
+  "shield|1|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "shield|1|bear": {
+   "hp": 9.6,
+   "mp": 0.0,
+   "rounds": 6.6,
+   "win": 0.875
+  },
+  "shield|1|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.6,
+   "win": 0.0
+  },
+  "shield|1|giant boar": {
+   "hp": 0.2,
+   "mp": 0.0,
+   "rounds": 5.8,
+   "win": 0.1
+  },
+  "shield|1|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.6,
+   "win": 0.0
+  },
+  "shield|1|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.2,
+   "win": 0.0
+  },
+  "shield|1|wolf": {
+   "hp": 25.7,
+   "mp": 0.0,
+   "rounds": 4.9,
+   "win": 1.0
+  },
+  "shield|20|3 wolves": {
+   "hp": 57.4,
+   "mp": 0.0,
+   "rounds": 7.7,
+   "win": 1.0
+  },
+  "shield|20|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.7,
+   "win": 0.0
+  },
+  "shield|20|bear": {
+   "hp": 56.8,
+   "mp": 0.0,
+   "rounds": 3.9,
+   "win": 1.0
+  },
+  "shield|20|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.7,
+   "win": 0.0
+  },
+  "shield|20|giant boar": {
+   "hp": 52.8,
+   "mp": 0.0,
+   "rounds": 4.5,
+   "win": 1.0
+  },
+  "shield|20|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 11.8,
+   "win": 0.0
+  },
+  "shield|20|stone elemental": {
+   "hp": 30.9,
+   "mp": 0.0,
+   "rounds": 7.0,
+   "win": 0.95
+  },
+  "shield|20|wolf": {
+   "hp": 58.0,
+   "mp": 0.0,
+   "rounds": 2.5,
+   "win": 1.0
+  },
+  "shield|30|3 wolves": {
+   "hp": 57.7,
+   "mp": 0.0,
+   "rounds": 7.7,
+   "win": 1.0
+  },
+  "shield|30|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.8,
+   "win": 0.0
+  },
+  "shield|30|bear": {
+   "hp": 57.2,
+   "mp": 0.0,
+   "rounds": 3.9,
+   "win": 1.0
+  },
+  "shield|30|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 5.9,
+   "win": 0.0
+  },
+  "shield|30|giant boar": {
+   "hp": 53.8,
+   "mp": 0.0,
+   "rounds": 4.5,
+   "win": 1.0
+  },
+  "shield|30|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 13.2,
+   "win": 0.0
+  },
+  "shield|30|stone elemental": {
+   "hp": 33.6,
+   "mp": 0.0,
+   "rounds": 7.0,
+   "win": 0.95
+  },
+  "shield|30|wolf": {
+   "hp": 58.0,
+   "mp": 0.0,
+   "rounds": 2.5,
+   "win": 1.0
+  },
+  "shield|4|3 wolves": {
+   "hp": 14.4,
+   "mp": 0.0,
+   "rounds": 10.6,
+   "win": 1.0
+  },
+  "shield|4|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "shield|4|bear": {
+   "hp": 14.5,
+   "mp": 0.0,
+   "rounds": 4.8,
+   "win": 0.925
+  },
+  "shield|4|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 1.6,
+   "win": 0.0
+  },
+  "shield|4|giant boar": {
+   "hp": 4.8,
+   "mp": 0.0,
+   "rounds": 5.0,
+   "win": 0.475
+  },
+  "shield|4|iron golem": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 2.6,
+   "win": 0.0
+  },
+  "shield|4|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.4,
+   "win": 0.025
+  },
+  "shield|4|wolf": {
+   "hp": 26.6,
+   "mp": 0.0,
+   "rounds": 3.5,
+   "win": 1.0
+  },
+  "spellblade|10|3 wolves": {
+   "hp": 22.6,
+   "mp": 0.0,
+   "rounds": 8.1,
+   "win": 1.0
+  },
+  "spellblade|10|ash dragon": {
+   "hp": 0.0,
+   "mp": 1.7,
+   "rounds": 1.5,
+   "win": 0.0
+  },
+  "spellblade|10|bear": {
+   "hp": 17.3,
+   "mp": 0.1,
+   "rounds": 4.5,
+   "win": 1.0
+  },
+  "spellblade|10|elder treant": {
+   "hp": 0.0,
+   "mp": 1.7,
+   "rounds": 1.6,
+   "win": 0.0
+  },
+  "spellblade|10|giant boar": {
+   "hp": 8.7,
+   "mp": 0.1,
+   "rounds": 4.9,
+   "win": 0.85
+  },
+  "spellblade|10|iron golem": {
+   "hp": 0.0,
+   "mp": 0.6,
+   "rounds": 2.5,
+   "win": 0.0
+  },
+  "spellblade|10|stone elemental": {
+   "hp": 0.0,
+   "mp": 0.4,
+   "rounds": 3.3,
+   "win": 0.0
+  },
+  "spellblade|10|wolf": {
+   "hp": 23.9,
+   "mp": 0.5,
+   "rounds": 2.8,
+   "win": 1.0
+  },
+  "spellblade|1|3 wolves": {
+   "hp": 2.7,
+   "mp": 0.0,
+   "rounds": 12.2,
+   "win": 0.425
+  },
+  "spellblade|1|ash dragon": {
+   "hp": 0.0,
+   "mp": 4.1,
+   "rounds": 1.3,
+   "win": 0.0
+  },
+  "spellblade|1|bear": {
+   "hp": 2.7,
+   "mp": 0.0,
+   "rounds": 6.5,
+   "win": 0.375
+  },
+  "spellblade|1|elder treant": {
+   "hp": 0.0,
+   "mp": 4.0,
+   "rounds": 1.4,
+   "win": 0.0
+  },
+  "spellblade|1|giant boar": {
+   "hp": 0.4,
+   "mp": 0.5,
+   "rounds": 4.4,
+   "win": 0.025
+  },
+  "spellblade|1|iron golem": {
+   "hp": 0.0,
+   "mp": 2.6,
+   "rounds": 1.9,
+   "win": 0.0
+  },
+  "spellblade|1|stone elemental": {
+   "hp": 0.0,
+   "mp": 2.0,
+   "rounds": 2.4,
+   "win": 0.0
+  },
+  "spellblade|1|wolf": {
+   "hp": 20.2,
+   "mp": 0.1,
+   "rounds": 6.2,
+   "win": 1.0
+  },
+  "spellblade|20|3 wolves": {
+   "hp": 51.6,
+   "mp": 0.0,
+   "rounds": 6.6,
+   "win": 1.0
+  },
+  "spellblade|20|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.4,
+   "win": 0.0
+  },
+  "spellblade|20|bear": {
+   "hp": 50.3,
+   "mp": 0.1,
+   "rounds": 2.6,
+   "win": 1.0
+  },
+  "spellblade|20|elder treant": {
+   "hp": 0.0,
+   "mp": 0.0,
+   "rounds": 3.4,
+   "win": 0.0
+  },
+  "spellblade|20|giant boar": {
+   "hp": 44.9,
+   "mp": 0.1,
+   "rounds": 3.2,
+   "win": 1.0
+  },
+  "spellblade|20|iron golem": {
+   "hp": 0.2,
+   "mp": 0.0,
+   "rounds": 5.8,
+   "win": 0.025
+  },
+  "spellblade|20|stone elemental": {
+   "hp": 20.3,
+   "mp": 0.1,
+   "rounds": 4.6,
+   "win": 0.8
+  },
+  "spellblade|20|wolf": {
+   "hp": 52.0,
+   "mp": 0.9,
+   "rounds": 1.1,
+   "win": 1.0
+  },
+  "spellblade|30|3 wolves": {
+   "hp": 52.0,
+   "mp": 0.0,
+   "rounds": 3.5,
+   "win": 1.0
+  },
+  "spellblade|30|ash dragon": {
+   "hp": 0.0,
+   "mp": 0.5,
+   "rounds": 4.1,
+   "win": 0.0
+  },
+  "spellblade|30|bear": {
+   "hp": 51.8,
+   "mp": 16.4,
+   "rounds": 1.6,
+   "win": 1.0
+  },
+  "spellblade|30|elder treant": {
+   "hp": 0.0,
+   "mp": 0.2,
+   "rounds": 4.2,
+   "win": 0.0
+  },
+  "spellblade|30|giant boar": {
+   "hp": 50.7,
+   "mp": 11.9,
+   "rounds": 1.9,
+   "win": 1.0
+  },
+  "spellblade|30|iron golem": {
+   "hp": 28.5,
+   "mp": 0.2,
+   "rounds": 4.7,
+   "win": 0.925
+  },
+  "spellblade|30|stone elemental": {
+   "hp": 48.1,
+   "mp": 11.1,
+   "rounds": 1.9,
+   "win": 1.0
+  },
+  "spellblade|30|wolf": {
+   "hp": 52.0,
+   "mp": 25.0,
+   "rounds": 1.0,
+   "win": 1.0
+  },
+  "spellblade|4|3 wolves": {
+   "hp": 6.5,
+   "mp": 0.0,
+   "rounds": 10.8,
+   "win": 0.775
+  },
+  "spellblade|4|ash dragon": {
+   "hp": 0.0,
+   "mp": 8.1,
+   "rounds": 1.3,
+   "win": 0.0
+  },
+  "spellblade|4|bear": {
+   "hp": 6.5,
+   "mp": 0.1,
+   "rounds": 5.8,
+   "win": 0.8
+  },
+  "spellblade|4|elder treant": {
+   "hp": 0.0,
+   "mp": 7.9,
+   "rounds": 1.4,
+   "win": 0.0
+  },
+  "spellblade|4|giant boar": {
+   "hp": 0.7,
+   "mp": 1.4,
+   "rounds": 4.3,
+   "win": 0.15
+  },
+  "spellblade|4|iron golem": {
+   "hp": 0.0,
+   "mp": 6.2,
+   "rounds": 1.9,
+   "win": 0.0
+  },
+  "spellblade|4|stone elemental": {
+   "hp": 0.0,
+   "mp": 5.0,
+   "rounds": 2.4,
+   "win": 0.0
+  },
+  "spellblade|4|wolf": {
+   "hp": 21.3,
+   "mp": 0.8,
+   "rounds": 4.5,
+   "win": 1.0
+  }
+ },
+ "fights": 40,
+ "plan": {
+  "1": {
+   "quality": "standard",
+   "rank": 2
+  },
+  "4": {
+   "quality": "standard",
+   "rank": 3
+  },
+  "10": {
+   "quality": "fine",
+   "rank": 4
+  },
+  "20": {
+   "quality": "superior",
+   "rank": 5
+  },
+  "30": {
+   "quality": "masterwork",
+   "rank": 6
+  }
+ },
+ "sheets": {
+  "archer 1": {
+   "perks": [
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye"
+   ],
+   "sheet": {
+    "magical_resistance": 9,
+    "maxima": {
+     "hp": 28,
+     "mp": null,
+     "sp": 15
+    },
+    "physical_defense": 13
+   },
+   "stats": {
+    "AGI": 3,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": -1,
+    "STR": 0,
+    "VIT": 1
+   }
+  },
+  "archer 10": {
+   "perks": [
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 50,
+     "mp": null,
+     "sp": 31
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": 0,
+    "STR": 0,
+    "VIT": 5
+   }
+  },
+  "archer 20": {
+   "perks": [
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death",
+    "perk.vit.resilient",
+    "perk.vit.seasoned_body",
+    "perk.vit.second_wind",
+    "perk.vit.steady_march",
+    "perk.vit.unflagging",
+    "perk.vit.weathered",
+    "perk.agi_vit.survivalist",
+    "perk.agi_vit.trailblazer",
+    "perk.int.analyze",
+    "perk.int.clinical_eye"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 58,
+     "mp": null,
+     "sp": 37
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 1,
+    "SPI": 0,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "archer 30": {
+   "perks": [
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death",
+    "perk.vit.resilient",
+    "perk.vit.seasoned_body",
+    "perk.vit.second_wind",
+    "perk.vit.steady_march",
+    "perk.vit.unflagging",
+    "perk.vit.weathered",
+    "perk.agi_vit.survivalist",
+    "perk.agi_vit.trailblazer",
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher",
+    "perk.int.methodical_craftsman",
+    "perk.int.revolutionary_mind",
+    "perk.int.steady_hands",
+    "perk.int.well_read",
+    "perk.spi.arcane_vessel",
+    "perk.spi.attuned_sense"
+   ],
+   "sheet": {
+    "magical_resistance": 14,
+    "maxima": {
+     "hp": 58,
+     "mp": null,
+     "sp": 37
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 4,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "archer 4": {
+   "perks": [
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 28,
+     "mp": null,
+     "sp": 15
+    },
+    "physical_defense": 15
+   },
+   "stats": {
+    "AGI": 5,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": 0,
+    "STR": 0,
+    "VIT": 1
+   }
+  },
+  "greatsword 1": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip"
+   ],
+   "sheet": {
+    "magical_resistance": 9,
+    "maxima": {
+     "hp": 28,
+     "mp": null,
+     "sp": 15
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": -1,
+    "STR": 3,
+    "VIT": 1
+   }
+  },
+  "greatsword 10": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.vit.deep_reserves"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 44,
+     "mp": null,
+     "sp": 31
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": 0,
+    "STR": 7,
+    "VIT": 5
+   }
+  },
+  "greatsword 20": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death",
+    "perk.vit.resilient",
+    "perk.vit.seasoned_body",
+    "perk.vit.second_wind",
+    "perk.vit.steady_march",
+    "perk.vit.unflagging"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 58,
+     "mp": null,
+     "sp": 37
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 1,
+    "SPI": 0,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "greatsword 30": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death",
+    "perk.vit.resilient",
+    "perk.vit.seasoned_body",
+    "perk.vit.second_wind",
+    "perk.vit.steady_march",
+    "perk.vit.unflagging",
+    "perk.vit.weathered",
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.agi_vit.survivalist",
+    "perk.agi_vit.trailblazer",
+    "perk.int.analyze"
+   ],
+   "sheet": {
+    "magical_resistance": 14,
+    "maxima": {
+     "hp": 58,
+     "mp": null,
+     "sp": 37
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 4,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "greatsword 4": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 28,
+     "mp": null,
+     "sp": 15
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": 0,
+    "STR": 5,
+    "VIT": 1
+   }
+  },
+  "mage 1": {
+   "perks": [
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind"
+   ],
+   "sheet": {
+    "magical_resistance": 11,
+    "maxima": {
+     "hp": 24,
+     "mp": 16,
+     "sp": 12
+    },
+    "physical_defense": 9
+   },
+   "stats": {
+    "AGI": -1,
+    "CHA": -1,
+    "INT": 3,
+    "SPI": 1,
+    "STR": 0,
+    "VIT": 0
+   }
+  },
+  "mage 10": {
+   "perks": [
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher",
+    "perk.int.methodical_craftsman",
+    "perk.int.revolutionary_mind",
+    "perk.int.spell_architect",
+    "perk.int.steady_hands",
+    "perk.int.well_read",
+    "perk.spi.arcane_vessel"
+   ],
+   "sheet": {
+    "magical_resistance": 15,
+    "maxima": {
+     "hp": 24,
+     "mp": 32,
+     "sp": 12
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 5,
+    "STR": 0,
+    "VIT": 0
+   }
+  },
+  "mage 20": {
+   "perks": [
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher",
+    "perk.int.methodical_craftsman",
+    "perk.int.revolutionary_mind",
+    "perk.int.spell_architect",
+    "perk.int.steady_hands",
+    "perk.int.well_read",
+    "perk.spi.arcane_vessel",
+    "perk.spi.attuned_sense",
+    "perk.spi.deep_capacity",
+    "perk.spi.inner_resolve",
+    "perk.spi.living_relic",
+    "perk.spi.mana_well",
+    "perk.spi.overcast",
+    "perk.spi.reservoir_keeper",
+    "perk.spi.spiritual_ward",
+    "perk.spi.steady_mind",
+    "perk.int_spi.archmage"
+   ],
+   "sheet": {
+    "magical_resistance": 17,
+    "maxima": {
+     "hp": 52,
+     "mp": 46,
+     "sp": 33
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 7,
+    "STR": 1,
+    "VIT": 7
+   }
+  },
+  "mage 30": {
+   "perks": [
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher",
+    "perk.int.methodical_craftsman",
+    "perk.int.revolutionary_mind",
+    "perk.int.spell_architect",
+    "perk.int.steady_hands",
+    "perk.int.well_read",
+    "perk.spi.arcane_vessel",
+    "perk.spi.attuned_sense",
+    "perk.spi.deep_capacity",
+    "perk.spi.inner_resolve",
+    "perk.spi.living_relic",
+    "perk.spi.mana_well",
+    "perk.spi.overcast",
+    "perk.spi.reservoir_keeper",
+    "perk.spi.spiritual_ward",
+    "perk.spi.steady_mind",
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.agi_int.surgical_precision",
+    "perk.agi_spi.arcane_duelist",
+    "perk.int_spi.archmage",
+    "perk.int_spi.ritual_architect",
+    "perk.str.forceful_blow"
+   ],
+   "sheet": {
+    "magical_resistance": 17,
+    "maxima": {
+     "hp": 52,
+     "mp": 46,
+     "sp": 33
+    },
+    "physical_defense": 14
+   },
+   "stats": {
+    "AGI": 4,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 7,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "mage 4": {
+   "perks": [
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher"
+   ],
+   "sheet": {
+    "magical_resistance": 11,
+    "maxima": {
+     "hp": 24,
+     "mp": 16,
+     "sp": 12
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 5,
+    "SPI": 1,
+    "STR": 0,
+    "VIT": 0
+   }
+  },
+  "shield 1": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip"
+   ],
+   "sheet": {
+    "magical_resistance": 9,
+    "maxima": {
+     "hp": 28,
+     "mp": null,
+     "sp": 15
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": -1,
+    "STR": 3,
+    "VIT": 1
+   }
+  },
+  "shield 10": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.vit.deep_reserves"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 44,
+     "mp": null,
+     "sp": 31
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": 0,
+    "STR": 7,
+    "VIT": 5
+   }
+  },
+  "shield 20": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death",
+    "perk.vit.resilient",
+    "perk.vit.seasoned_body",
+    "perk.vit.second_wind",
+    "perk.vit.steady_march",
+    "perk.vit.unflagging"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 58,
+     "mp": null,
+     "sp": 37
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 1,
+    "SPI": 0,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "shield 30": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.vit.deep_reserves",
+    "perk.vit.efficient_exertion",
+    "perk.vit.hardy",
+    "perk.vit.long_haul",
+    "perk.vit.rapid_recovery",
+    "perk.vit.refuse_death",
+    "perk.vit.resilient",
+    "perk.vit.seasoned_body",
+    "perk.vit.second_wind",
+    "perk.vit.steady_march",
+    "perk.vit.unflagging",
+    "perk.vit.weathered",
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.agi_vit.survivalist",
+    "perk.agi_vit.trailblazer",
+    "perk.int.analyze"
+   ],
+   "sheet": {
+    "magical_resistance": 14,
+    "maxima": {
+     "hp": 58,
+     "mp": null,
+     "sp": 37
+    },
+    "physical_defense": 17
+   },
+   "stats": {
+    "AGI": 7,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 4,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "shield 4": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 28,
+     "mp": null,
+     "sp": 15
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 0,
+    "SPI": 0,
+    "STR": 5,
+    "VIT": 1
+   }
+  },
+  "spellblade 1": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip"
+   ],
+   "sheet": {
+    "magical_resistance": 9,
+    "maxima": {
+     "hp": 24,
+     "mp": 8,
+     "sp": 12
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 1,
+    "SPI": -1,
+    "STR": 3,
+    "VIT": 0
+   }
+  },
+  "spellblade 10": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.int.analyze"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 24,
+     "mp": 12,
+     "sp": 12
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 5,
+    "SPI": 0,
+    "STR": 7,
+    "VIT": 0
+   }
+  },
+  "spellblade 20": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher",
+    "perk.int.methodical_craftsman",
+    "perk.int.revolutionary_mind",
+    "perk.int.spell_architect",
+    "perk.int.steady_hands",
+    "perk.int.well_read"
+   ],
+   "sheet": {
+    "magical_resistance": 11,
+    "maxima": {
+     "hp": 52,
+     "mp": 16,
+     "sp": 33
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 1,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "spellblade 30": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault",
+    "perk.str.shield_arm",
+    "perk.str.shield_ram",
+    "perk.str.siegebreaker",
+    "perk.str.sweeping_strike",
+    "perk.str.wrestling_expert",
+    "perk.int.analyze",
+    "perk.int.clinical_eye",
+    "perk.int.experimental_mind",
+    "perk.int.field_scholar",
+    "perk.int.forensic_reconstruction",
+    "perk.int.master_researcher",
+    "perk.int.methodical_craftsman",
+    "perk.int.revolutionary_mind",
+    "perk.int.spell_architect",
+    "perk.int.steady_hands",
+    "perk.int.well_read",
+    "perk.agi.fleetfoot",
+    "perk.agi.light_fingers",
+    "perk.agi.marksmans_eye",
+    "perk.agi.quick_draw",
+    "perk.agi.silent_step",
+    "perk.agi.surefooted",
+    "perk.agi_int.surgical_precision",
+    "perk.spi.arcane_vessel",
+    "perk.spi.attuned_sense",
+    "perk.spi.deep_capacity"
+   ],
+   "sheet": {
+    "magical_resistance": 17,
+    "maxima": {
+     "hp": 52,
+     "mp": 40,
+     "sp": 33
+    },
+    "physical_defense": 14
+   },
+   "stats": {
+    "AGI": 4,
+    "CHA": -1,
+    "INT": 7,
+    "SPI": 7,
+    "STR": 7,
+    "VIT": 7
+   }
+  },
+  "spellblade 4": {
+   "perks": [
+    "perk.str.forceful_blow",
+    "perk.str.heavy_hitter",
+    "perk.str.iron_grip",
+    "perk.str.laborers_strength",
+    "perk.str.powerful_build",
+    "perk.str.relentless_assault"
+   ],
+   "sheet": {
+    "magical_resistance": 10,
+    "maxima": {
+     "hp": 24,
+     "mp": 12,
+     "sp": 12
+    },
+    "physical_defense": 10
+   },
+   "stats": {
+    "AGI": 0,
+    "CHA": -1,
+    "INT": 1,
+    "SPI": 0,
+    "STR": 5,
+    "VIT": 0
+   }
+  }
+ },
+ "spells": [
+  {
+   "currents": [
+    "Arcane"
+   ],
+   "id": "arcane.force_cataclysm",
+   "lasting": false,
+   "many": true,
+   "mean": 31.0,
+   "mp": 15,
+   "op": "damage",
+   "per_mp": 2.07,
+   "tier": 5
+  },
+  {
+   "currents": [
+    "Arcane"
+   ],
+   "id": "arcane.force_dart",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Arcane"
+   ],
+   "id": "arcane.force_lance",
+   "lasting": false,
+   "many": false,
+   "mean": 10.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 3.33,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.combustion_pulse",
+   "lasting": false,
+   "many": true,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.fire_lash",
+   "lasting": false,
+   "many": false,
+   "mean": 10.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 3.33,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.fireball",
+   "lasting": false,
+   "many": true,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.firebolt",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.firestorm",
+   "lasting": true,
+   "many": true,
+   "mean": 13.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 1.35,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.heat_metal",
+   "lasting": true,
+   "many": true,
+   "mean": 6.5,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 2.17,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.inferno",
+   "lasting": false,
+   "many": true,
+   "mean": 20.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 2.05,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.solar_furnace",
+   "lasting": true,
+   "many": true,
+   "mean": 20.5,
+   "mp": 15,
+   "op": "damage",
+   "per_mp": 1.37,
+   "tier": 5
+  },
+  {
+   "currents": [
+    "Flame"
+   ],
+   "id": "flame.wall_of_flame",
+   "lasting": true,
+   "many": true,
+   "mean": 10.0,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 1.67,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Frost"
+   ],
+   "id": "frost.avalanche",
+   "lasting": false,
+   "many": true,
+   "mean": 20.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 2.05,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Frost"
+   ],
+   "id": "frost.glacial_silence",
+   "lasting": false,
+   "many": true,
+   "mean": 31.0,
+   "mp": 15,
+   "op": "damage",
+   "per_mp": 2.07,
+   "tier": 5
+  },
+  {
+   "currents": [
+    "Frost"
+   ],
+   "id": "frost.glacial_spear",
+   "lasting": false,
+   "many": false,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Frost"
+   ],
+   "id": "frost.ice_lance",
+   "lasting": false,
+   "many": false,
+   "mean": 10.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 3.33,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Frost"
+   ],
+   "id": "frost.ice_shard",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Frost"
+   ],
+   "id": "frost.water_jet",
+   "lasting": false,
+   "many": false,
+   "mean": 8.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 2.67,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Radiance",
+    "Verdance"
+   ],
+   "id": "hybrid.accelerated_regeneration",
+   "lasting": false,
+   "many": false,
+   "mean": 10.0,
+   "mp": 6,
+   "op": "healing",
+   "per_mp": 1.67,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Flame",
+    "Storm",
+    "Arcane"
+   ],
+   "id": "hybrid.crown_of_tempests",
+   "lasting": true,
+   "many": true,
+   "mean": 17.0,
+   "mp": 15,
+   "op": "damage",
+   "per_mp": 1.13,
+   "tier": 5
+  },
+  {
+   "currents": [
+    "Flame",
+    "Storm"
+   ],
+   "id": "hybrid.fire_vortex",
+   "lasting": true,
+   "many": true,
+   "mean": 10.0,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 1.67,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Frost",
+    "Storm"
+   ],
+   "id": "hybrid.hail_squall",
+   "lasting": false,
+   "many": true,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Frost",
+    "Storm"
+   ],
+   "id": "hybrid.northern_gale",
+   "lasting": true,
+   "many": true,
+   "mean": 13.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 1.35,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Stone",
+    "Storm"
+   ],
+   "id": "hybrid.sandstorm",
+   "lasting": true,
+   "many": true,
+   "mean": 10.0,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 1.67,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.dawn_chorus",
+   "lasting": false,
+   "many": true,
+   "mean": 10.0,
+   "mp": 10,
+   "op": "healing",
+   "per_mp": 1.0,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.greater_mend",
+   "lasting": false,
+   "many": false,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "healing",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.mend",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "healing",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.radiant_lance",
+   "lasting": false,
+   "many": false,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.restoration",
+   "lasting": false,
+   "many": false,
+   "mean": 20.5,
+   "mp": 10,
+   "op": "healing",
+   "per_mp": 2.05,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.shared_mend",
+   "lasting": false,
+   "many": true,
+   "mean": 6.5,
+   "mp": 3,
+   "op": "healing",
+   "per_mp": 2.17,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Radiance"
+   ],
+   "id": "radiance.sun_dart",
+   "lasting": false,
+   "many": false,
+   "mean": 6.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 6.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Stone"
+   ],
+   "id": "stone.earth_tremor",
+   "lasting": false,
+   "many": true,
+   "mean": 10.0,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 1.67,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Stone"
+   ],
+   "id": "stone.earthshatter",
+   "lasting": false,
+   "many": true,
+   "mean": 31.0,
+   "mp": 15,
+   "op": "damage",
+   "per_mp": 2.07,
+   "tier": 5
+  },
+  {
+   "currents": [
+    "Stone"
+   ],
+   "id": "stone.fault_strike",
+   "lasting": false,
+   "many": true,
+   "mean": 20.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 2.05,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Stone"
+   ],
+   "id": "stone.stone_dart",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Stone"
+   ],
+   "id": "stone.stone_fist",
+   "lasting": false,
+   "many": false,
+   "mean": 10.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 3.33,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.cyclone",
+   "lasting": true,
+   "many": true,
+   "mean": 10.0,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 1.67,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.lightning_bolt",
+   "lasting": false,
+   "many": true,
+   "mean": 13.5,
+   "mp": 6,
+   "op": "damage",
+   "per_mp": 2.25,
+   "tier": 3
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.lightning_chain",
+   "lasting": false,
+   "many": true,
+   "mean": 8.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 2.67,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.skybreaker",
+   "lasting": false,
+   "many": true,
+   "mean": 31.0,
+   "mp": 15,
+   "op": "damage",
+   "per_mp": 2.07,
+   "tier": 5
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.spark",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.tempest",
+   "lasting": false,
+   "many": true,
+   "mean": 20.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 2.05,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.thunder_barrier",
+   "lasting": true,
+   "many": true,
+   "mean": 13.5,
+   "mp": 10,
+   "op": "damage",
+   "per_mp": 1.35,
+   "tier": 4
+  },
+  {
+   "currents": [
+    "Storm"
+   ],
+   "id": "storm.thunderclap",
+   "lasting": false,
+   "many": true,
+   "mean": 10.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 3.33,
+   "tier": 2
+  },
+  {
+   "currents": [
+    "Verdance"
+   ],
+   "id": "verdance.thorn_dart",
+   "lasting": false,
+   "many": false,
+   "mean": 7.5,
+   "mp": 1,
+   "op": "damage",
+   "per_mp": 7.5,
+   "tier": 1
+  },
+  {
+   "currents": [
+    "Verdance"
+   ],
+   "id": "verdance.vine_lash",
+   "lasting": false,
+   "many": false,
+   "mean": 10.0,
+   "mp": 3,
+   "op": "damage",
+   "per_mp": 3.33,
+   "tier": 2
+  }
+ ]
+}

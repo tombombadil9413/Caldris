@@ -14,6 +14,15 @@ repeated here; they are in [DECISIONS](../../DECISIONS.md).
 | S8-00 | **Shield Wall** (3 stamina, "coordinate adjacent allies") has no effect written. **Suggestion:** an action; until your next turn, you and each adjacent ally holding a shield get +1 physical defense. | It cannot be used. Bash, Block, Brace and Take Cover work. |
 | S8-01 | **Gear in another material**, such as a mithril sword. The catalogue has draft durability and enchantment-capacity numbers for 36 materials, but not which items may be made of which. **Suggestion:** metal for metal, wood for wood, cloth for cloth, chosen when the item is made; its numbers replace the usual material's. | Items are made only of the material their recipe names. |
 
+## Balance suggestions
+
+Nothing here is broken or blocked. The numbers are yours, so I changed none of them. Details in [BALANCE](BALANCE.md).
+
+| # | What I found | Suggestion | If you say nothing |
+|---|---|---|---|
+| B-1 | Bows do the same damage at level 30 as at level 1, because the rules give them no attribute bonus | Add half of AGI to bow damage | Bows stay as written |
+| B-4 | A crafter earns far more than any wage, because higher quality costs no extra time or materials | Double the work time for superior, four times for masterwork | The DM limits it through what shops will buy |
+
 ## Section 8 · the last partial rules
 
 | # | Text | Ruling | Alternative |

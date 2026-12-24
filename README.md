@@ -1,13 +1,13 @@
-# Caldris 6.0 · M7 persistence and interface
+# Caldris 6.0
 
-Build **6.0-master-M7.2**, schema 8, Python standard library and SQLite. See [the M7 review](M7-REVIEW.md), [M7.1](M7.1-REVIEW.md) and [M7.2](M7.2-REVIEW.md) for this build, [the DM protocol](dm/PROTOCOL.md) for operation, [M6.1-REVIEW.md](M6.1-REVIEW.md) for the accepted corrective baseline and DECISIONS.md for binding rulings. No campaign is active.
+Build **6.0-master-M8.5**, schema 11, Python standard library and SQLite. Start with [the M8 review](M8-REVIEW.md) for what works, [the launch guide](BETA-LAUNCH.md) for playing, [the DM protocol](dm/PROTOCOL.md) for operation and DECISIONS.md for binding rulings. No campaign is active.
 
 Beta 0.1 players and hosts: see [BETA-QUICKSTART.md](BETA-QUICKSTART.md) for the `Report Bug` command.
 
-## M7 quick start
+## Quick start
 
 ```sh
-python caldris.py verify-restore checkpoint/Caldris-6.0-master-M7.2-staging.zip slot @checkpoint/Caldris-6.0-master-M7.2-staging.receipt.json
+python caldris.py verify-restore checkpoint/Caldris-6.0-master-M8.5-staging.zip slot @checkpoint/Caldris-6.0-master-M8.5-staging.receipt.json
 python slot/caldris.py --db slot/state.sqlite look '{}'
 python caldris.py views
 ```
@@ -16,7 +16,7 @@ Use `verify-restore` with a separately trusted digest for every resume. `look` o
 
 ## M6.1 handoff
 
-[Start with the ChatGPT authoring guide](authoring/m6/README.md) and the [field dictionary](authoring/m6/DICTIONARY.md). The synthetic example is isolated from the checkpoint. The reviewed staging database includes 1,420 distinct IDs and 1,426 revisions, including ten ancestry definitions and 100 creature archetypes awaiting effect mapping. No campaign is active.
+[Start with the ChatGPT authoring guide](authoring/m6/README.md) and the [field dictionary](authoring/m6/DICTIONARY.md). The synthetic example is isolated from the checkpoint. The reviewed staging database includes 1,420 distinct IDs and 1,430 revisions, including ten ancestry definitions and 100 creature archetypes. No campaign is active.
 
 ```sh
 python caldris.py world-check @authoring/m6/synthetic.json

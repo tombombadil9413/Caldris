@@ -1,0 +1,1058 @@
+{
+ "note": "run one after another on the four-CPU development container; host time is not included",
+ "python": "3.12.3",
+ "results": {
+  "benchmark": {
+   "fixture_sizes": [
+    {
+     "committed_batches": 275,
+     "metrics": {
+      "cache_hit": {
+       "max_ms": 0.118,
+       "max_result_bytes": 93,
+       "median_ms": 0.067,
+       "n": 120,
+       "p95_ms": 0.106
+      },
+      "check_including_sqlite_commit": {
+       "max_ms": 3.597,
+       "max_result_bytes": 145,
+       "median_ms": 1.201,
+       "n": 120,
+       "p95_ms": 1.851
+      },
+      "cold_cli_check": {
+       "max_ms": 126.663,
+       "max_result_bytes": 146,
+       "median_ms": 114.36,
+       "n": 24,
+       "p95_ms": 126.293
+      },
+      "cold_cli_context": {
+       "max_ms": 110.193,
+       "max_result_bytes": 222,
+       "median_ms": 98.756,
+       "n": 24,
+       "p95_ms": 109.628
+      },
+      "context": {
+       "max_ms": 0.19,
+       "max_result_bytes": 222,
+       "median_ms": 0.062,
+       "n": 120,
+       "p95_ms": 0.108
+      },
+      "export_including_verify": {
+       "max_ms": 109.453,
+       "max_result_bytes": 376,
+       "median_ms": 109.453,
+       "n": 1,
+       "p95_ms": 109.453
+      },
+      "fresh_restore": {
+       "max_ms": 30.321,
+       "max_result_bytes": 5798,
+       "median_ms": 28.925,
+       "n": 3,
+       "p95_ms": 30.321
+      },
+      "json_packet_encode_decode": {
+       "max_ms": 0.034,
+       "max_result_bytes": 222,
+       "median_ms": 0.006,
+       "n": 120,
+       "p95_ms": 0.01
+      },
+      "six_days": {
+       "max_ms": 1.538,
+       "max_result_bytes": 89,
+       "median_ms": 1.106,
+       "n": 60,
+       "p95_ms": 1.443
+      },
+      "six_days_three_due_notices": {
+       "max_ms": 4.265,
+       "max_result_bytes": 280,
+       "median_ms": 1.492,
+       "n": 30,
+       "p95_ms": 3.544
+      },
+      "skill_check_compute_only": {
+       "max_ms": 0.058,
+       "max_result_bytes": 116,
+       "median_ms": 0.01,
+       "n": 120,
+       "p95_ms": 0.018
+      }
+     },
+     "prior_history_batches": 10,
+     "query_plans": {
+      "context": [
+       "SEARCH observation USING INDEX public_observations (scope=?)"
+      ],
+      "scheduler": [
+       "SEARCH scheduled USING INDEX due_queue (due<?)"
+      ]
+     },
+     "roundtrips": {
+      "cached_pure_dialogue": 0,
+      "context_and_transaction": 2,
+      "context_only": 1
+     },
+     "unchanged_future_events": 32,
+     "unrelated_future_events": 32,
+     "unrelated_observations": 32
+    },
+    {
+     "committed_batches": 765,
+     "metrics": {
+      "cache_hit": {
+       "max_ms": 0.142,
+       "max_result_bytes": 93,
+       "median_ms": 0.068,
+       "n": 120,
+       "p95_ms": 0.119
+      },
+      "check_including_sqlite_commit": {
+       "max_ms": 4.922,
+       "max_result_bytes": 146,
+       "median_ms": 1.025,
+       "n": 120,
+       "p95_ms": 2.477
+      },
+      "cold_cli_check": {
+       "max_ms": 131.68,
+       "max_result_bytes": 146,
+       "median_ms": 105.773,
+       "n": 24,
+       "p95_ms": 128.082
+      },
+      "cold_cli_context": {
+       "max_ms": 108.821,
+       "max_result_bytes": 222,
+       "median_ms": 100.597,
+       "n": 24,
+       "p95_ms": 108.668
+      },
+      "context": {
+       "max_ms": 0.39,
+       "max_result_bytes": 222,
+       "median_ms": 0.071,
+       "n": 120,
+       "p95_ms": 0.128
+      },
+      "export_including_verify": {
+       "max_ms": 489.335,
+       "max_result_bytes": 379,
+       "median_ms": 489.335,
+       "n": 1,
+       "p95_ms": 489.335
+      },
+      "fresh_restore": {
+       "max_ms": 167.15,
+       "max_result_bytes": 5798,
+       "median_ms": 133.18,
+       "n": 3,
+       "p95_ms": 167.15
+      },
+      "json_packet_encode_decode": {
+       "max_ms": 0.035,
+       "max_result_bytes": 222,
+       "median_ms": 0.009,
+       "n": 120,
+       "p95_ms": 0.015
+      },
+      "six_days": {
+       "max_ms": 6.104,
+       "max_result_bytes": 89,
+       "median_ms": 1.357,
+       "n": 60,
+       "p95_ms": 2.801
+      },
+      "six_days_three_due_notices": {
+       "max_ms": 2.638,
+       "max_result_bytes": 280,
+       "median_ms": 1.329,
+       "n": 30,
+       "p95_ms": 2.298
+      },
+      "skill_check_compute_only": {
+       "max_ms": 0.046,
+       "max_result_bytes": 116,
+       "median_ms": 0.008,
+       "n": 120,
+       "p95_ms": 0.016
+      }
+     },
+     "prior_history_batches": 500,
+     "query_plans": {
+      "context": [
+       "SEARCH observation USING INDEX public_observations (scope=?)"
+      ],
+      "scheduler": [
+       "SEARCH scheduled USING INDEX due_queue (due<?)"
+      ]
+     },
+     "roundtrips": {
+      "cached_pure_dialogue": 0,
+      "context_and_transaction": 2,
+      "context_only": 1
+     },
+     "unchanged_future_events": 25000,
+     "unrelated_future_events": 25000,
+     "unrelated_observations": 25000
+    }
+   ],
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "sqlite": "3.45.1"
+  },
+  "benchmark_characters": {
+   "fixtures": [
+    {
+     "database_bytes": 1138688,
+     "metrics": {
+      "award_including_commit": {
+       "max_ms": 4.76,
+       "max_result_bytes": 40,
+       "median_ms": 2.239,
+       "n": 120,
+       "p95_ms": 2.968
+      },
+      "check_including_commit": {
+       "max_ms": 4.565,
+       "max_result_bytes": 145,
+       "median_ms": 1.914,
+       "n": 120,
+       "p95_ms": 2.947
+      },
+      "cold_cli_sheet": {
+       "max_ms": 110.321,
+       "max_result_bytes": 1901,
+       "median_ms": 96.708,
+       "n": 24,
+       "p95_ms": 110.054
+      },
+      "quote": {
+       "max_ms": 0.445,
+       "max_result_bytes": 251,
+       "median_ms": 0.181,
+       "n": 120,
+       "p95_ms": 0.236
+      },
+      "sheet": {
+       "max_ms": 0.66,
+       "max_result_bytes": 1812,
+       "median_ms": 0.359,
+       "n": 120,
+       "p95_ms": 0.554
+      }
+     },
+     "sheet_plan": [
+      "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+     ],
+     "unchanged": 20,
+     "unrelated_actors": 20
+    },
+    {
+     "database_bytes": 15835136,
+     "metrics": {
+      "award_including_commit": {
+       "max_ms": 6.09,
+       "max_result_bytes": 40,
+       "median_ms": 2.124,
+       "n": 120,
+       "p95_ms": 3.336
+      },
+      "check_including_commit": {
+       "max_ms": 5.689,
+       "max_result_bytes": 145,
+       "median_ms": 1.965,
+       "n": 120,
+       "p95_ms": 2.746
+      },
+      "cold_cli_sheet": {
+       "max_ms": 115.649,
+       "max_result_bytes": 1901,
+       "median_ms": 95.671,
+       "n": 24,
+       "p95_ms": 106.094
+      },
+      "quote": {
+       "max_ms": 0.295,
+       "max_result_bytes": 251,
+       "median_ms": 0.125,
+       "n": 120,
+       "p95_ms": 0.203
+      },
+      "sheet": {
+       "max_ms": 1.005,
+       "max_result_bytes": 1812,
+       "median_ms": 0.435,
+       "n": 120,
+       "p95_ms": 0.496
+      }
+     },
+     "sheet_plan": [
+      "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+     ],
+     "unchanged": 10000,
+     "unrelated_actors": 10000
+    }
+   ],
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "sqlite": "3.45.1"
+  },
+  "benchmark_combat": {
+   "fixtures": [
+    {
+     "committed_transactions": 478,
+     "import_ms": 58.484,
+     "imported": {
+      "accepted": 320,
+      "groups": {
+       "core": 240,
+       "hybrid": 40,
+       "minor": 40
+      },
+      "living_target_programs": 8,
+      "staged_without_program": 312,
+      "visibility": "dm_only"
+     },
+     "metrics": {
+      "fresh_cli_mend": {
+       "max_ms": 129.431,
+       "max_result_bytes": 157,
+       "median_ms": 107.625,
+       "n": 24,
+       "p95_ms": 126.259
+      },
+      "learned_mend": {
+       "max_ms": 5.595,
+       "max_result_bytes": 157,
+       "median_ms": 2.896,
+       "n": 150,
+       "p95_ms": 3.656
+      },
+      "spell_attack": {
+       "max_ms": 4.945,
+       "max_result_bytes": 405,
+       "median_ms": 2.811,
+       "n": 150,
+       "p95_ms": 3.592
+      },
+      "standard_attack": {
+       "max_ms": 6.734,
+       "max_result_bytes": 248,
+       "median_ms": 3.284,
+       "n": 150,
+       "p95_ms": 4.143
+      }
+     },
+     "plans": {
+      "active_concentration": [
+       "SEARCH effect USING INDEX concentrating (caster=?)"
+      ],
+      "actor": [
+       "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+      ],
+      "due": [
+       "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+      ],
+      "typed_protection": [
+       "SEARCH effect USING INDEX projected_effects (target=? AND channel=?)"
+      ]
+     },
+     "unchanged_actors": 20,
+     "unrelated_actors": 20,
+     "unrelated_future_events": 20,
+     "untouched_future_events": 20
+    },
+    {
+     "committed_transactions": 478,
+     "import_ms": 46.541,
+     "imported": {
+      "accepted": 320,
+      "groups": {
+       "core": 240,
+       "hybrid": 40,
+       "minor": 40
+      },
+      "living_target_programs": 8,
+      "staged_without_program": 312,
+      "visibility": "dm_only"
+     },
+     "metrics": {
+      "fresh_cli_mend": {
+       "max_ms": 136.843,
+       "max_result_bytes": 157,
+       "median_ms": 108.773,
+       "n": 24,
+       "p95_ms": 123.67
+      },
+      "learned_mend": {
+       "max_ms": 14.815,
+       "max_result_bytes": 157,
+       "median_ms": 3.224,
+       "n": 150,
+       "p95_ms": 4.756
+      },
+      "spell_attack": {
+       "max_ms": 12.087,
+       "max_result_bytes": 406,
+       "median_ms": 3.407,
+       "n": 150,
+       "p95_ms": 5.233
+      },
+      "standard_attack": {
+       "max_ms": 40.415,
+       "max_result_bytes": 248,
+       "median_ms": 3.906,
+       "n": 150,
+       "p95_ms": 5.923
+      }
+     },
+     "plans": {
+      "active_concentration": [
+       "SEARCH effect USING INDEX concentrating (caster=?)"
+      ],
+      "actor": [
+       "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+      ],
+      "due": [
+       "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+      ],
+      "typed_protection": [
+       "SEARCH effect USING INDEX projected_effects (target=? AND channel=?)"
+      ]
+     },
+     "unchanged_actors": 10000,
+     "unrelated_actors": 10000,
+     "unrelated_future_events": 10000,
+     "untouched_future_events": 10000
+    }
+   ],
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "sqlite": "3.45.1"
+  },
+  "benchmark_items": {
+   "fixtures": [
+    {
+     "metrics": {
+      "day_with_one_due_worker": {
+       "max_ms": 6.063,
+       "max_result_bytes": 58,
+       "median_ms": 2.838,
+       "n": 100,
+       "p95_ms": 4.828
+      },
+      "fractional_purchase": {
+       "max_ms": 6.013,
+       "max_result_bytes": 199,
+       "median_ms": 3.843,
+       "n": 100,
+       "p95_ms": 4.56
+      },
+      "inventory_move": {
+       "max_ms": 6.765,
+       "max_result_bytes": 2,
+       "median_ms": 2.928,
+       "n": 100,
+       "p95_ms": 3.915
+      },
+      "start_batch": {
+       "max_ms": 7.588,
+       "max_result_bytes": 52,
+       "median_ms": 2.712,
+       "n": 100,
+       "p95_ms": 3.624
+      },
+      "work_batch": {
+       "max_ms": 4.757,
+       "max_result_bytes": 87,
+       "median_ms": 2.799,
+       "n": 100,
+       "p95_ms": 3.761
+      }
+     },
+     "plans": {
+      "condition_loss": [
+       "SEARCH condition_instance USING INDEX condition_source (source=? AND cause=?)"
+      ],
+      "due": [
+       "SEARCH scheduled USING COVERING INDEX due_by_priority (due<?)"
+      ],
+      "load_worker": [
+       "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+      ],
+      "settle": [
+       "SEARCH settlement_remainder USING INDEX sqlite_autoindex_settlement_remainder_1 (low_id=? AND high_id=?)"
+      ]
+     },
+     "unrelated_actors": 20,
+     "unrelated_future_events": 20,
+     "verified_untouched": true
+    },
+    {
+     "metrics": {
+      "day_with_one_due_worker": {
+       "max_ms": 5.543,
+       "max_result_bytes": 58,
+       "median_ms": 2.748,
+       "n": 100,
+       "p95_ms": 3.694
+      },
+      "fractional_purchase": {
+       "max_ms": 5.815,
+       "max_result_bytes": 199,
+       "median_ms": 3.854,
+       "n": 100,
+       "p95_ms": 4.874
+      },
+      "inventory_move": {
+       "max_ms": 4.979,
+       "max_result_bytes": 2,
+       "median_ms": 3.063,
+       "n": 100,
+       "p95_ms": 4.103
+      },
+      "start_batch": {
+       "max_ms": 5.31,
+       "max_result_bytes": 52,
+       "median_ms": 2.798,
+       "n": 100,
+       "p95_ms": 3.453
+      },
+      "work_batch": {
+       "max_ms": 4.614,
+       "max_result_bytes": 87,
+       "median_ms": 2.897,
+       "n": 100,
+       "p95_ms": 3.654
+      }
+     },
+     "plans": {
+      "condition_loss": [
+       "SEARCH condition_instance USING INDEX condition_source (source=? AND cause=?)"
+      ],
+      "due": [
+       "SEARCH scheduled USING COVERING INDEX due_by_priority (due<?)"
+      ],
+      "load_worker": [
+       "SEARCH actor USING INDEX sqlite_autoindex_actor_1 (id=?)"
+      ],
+      "settle": [
+       "SEARCH settlement_remainder USING INDEX sqlite_autoindex_settlement_remainder_1 (low_id=? AND high_id=?)"
+      ]
+     },
+     "unrelated_actors": 10000,
+     "unrelated_future_events": 10000,
+     "verified_untouched": true
+    }
+   ],
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "sqlite": "3.45.1"
+  },
+  "benchmark_m5": {
+   "fixtures": [
+    {
+     "each_unrelated_population": 20,
+     "metrics": {
+      "books": {
+       "max_ms": 0.196,
+       "max_result_bytes": 344,
+       "median_ms": 0.03,
+       "n": 100,
+       "p95_ms": 0.065
+      },
+      "cached_dialogue": {
+       "max_ms": 0.187,
+       "max_result_bytes": 93,
+       "median_ms": 0.115,
+       "n": 120,
+       "p95_ms": 0.167
+      },
+      "dialogue": {
+       "max_ms": 0.174,
+       "max_result_bytes": 223,
+       "median_ms": 0.105,
+       "n": 120,
+       "p95_ms": 0.143
+      },
+      "fresh_cli_finances": {
+       "max_ms": 113.062,
+       "max_result_bytes": 344,
+       "median_ms": 94.583,
+       "n": 12,
+       "p95_ms": 113.062
+      },
+      "merchant_quote": {
+       "max_ms": 0.43,
+       "max_result_bytes": 385,
+       "median_ms": 0.225,
+       "n": 100,
+       "p95_ms": 0.309
+      },
+      "thirty_wage_periods": {
+       "max_ms": 3.024,
+       "max_result_bytes": 60,
+       "median_ms": 1.677,
+       "n": 80,
+       "p95_ms": 2.278
+      },
+      "trade_with_commit": {
+       "max_ms": 14.176,
+       "max_result_bytes": 514,
+       "median_ms": 8.002,
+       "n": 100,
+       "p95_ms": 13.09
+      }
+     },
+     "plans": {
+      "account": [
+       "SEARCH account USING INDEX sqlite_autoindex_account_1 (id=?)"
+      ],
+      "credit": [
+       "SEARCH exposure USING INDEX sqlite_autoindex_exposure_1 (kind=? AND party=?)"
+      ],
+      "due": [
+       "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+      ],
+      "market": [
+       "SEARCH offer USING INDEX sqlite_autoindex_offer_1 (id=?)"
+      ],
+      "memory": [
+       "SEARCH memory USING COVERING INDEX recent_memory (observer=?)"
+      ],
+      "posting": [
+       "SEARCH posting USING INDEX by_debit (debit=?)"
+      ],
+      "residual": [
+       "SEARCH account_carry USING INDEX sqlite_autoindex_account_carry_1 (account=? AND customer=?)"
+      ]
+     },
+     "verified_untouched": true
+    },
+    {
+     "each_unrelated_population": 10000,
+     "metrics": {
+      "books": {
+       "max_ms": 0.243,
+       "max_result_bytes": 344,
+       "median_ms": 0.05,
+       "n": 100,
+       "p95_ms": 0.077
+      },
+      "cached_dialogue": {
+       "max_ms": 0.184,
+       "max_result_bytes": 93,
+       "median_ms": 0.114,
+       "n": 120,
+       "p95_ms": 0.145
+      },
+      "dialogue": {
+       "max_ms": 0.215,
+       "max_result_bytes": 223,
+       "median_ms": 0.117,
+       "n": 120,
+       "p95_ms": 0.159
+      },
+      "fresh_cli_finances": {
+       "max_ms": 107.568,
+       "max_result_bytes": 344,
+       "median_ms": 84.173,
+       "n": 12,
+       "p95_ms": 107.568
+      },
+      "merchant_quote": {
+       "max_ms": 0.482,
+       "max_result_bytes": 385,
+       "median_ms": 0.204,
+       "n": 100,
+       "p95_ms": 0.262
+      },
+      "thirty_wage_periods": {
+       "max_ms": 5.184,
+       "max_result_bytes": 60,
+       "median_ms": 1.797,
+       "n": 80,
+       "p95_ms": 2.423
+      },
+      "trade_with_commit": {
+       "max_ms": 13.041,
+       "max_result_bytes": 514,
+       "median_ms": 6.406,
+       "n": 100,
+       "p95_ms": 10.299
+      }
+     },
+     "plans": {
+      "account": [
+       "SEARCH account USING INDEX sqlite_autoindex_account_1 (id=?)"
+      ],
+      "credit": [
+       "SEARCH exposure USING INDEX sqlite_autoindex_exposure_1 (kind=? AND party=?)"
+      ],
+      "due": [
+       "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+      ],
+      "market": [
+       "SEARCH offer USING INDEX sqlite_autoindex_offer_1 (id=?)"
+      ],
+      "memory": [
+       "SEARCH memory USING COVERING INDEX recent_memory (observer=?)"
+      ],
+      "posting": [
+       "SEARCH posting USING INDEX by_debit (debit=?)"
+      ],
+      "residual": [
+       "SEARCH account_carry USING INDEX sqlite_autoindex_account_carry_1 (account=? AND customer=?)"
+      ]
+     },
+     "verified_untouched": true
+    }
+   ],
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "sqlite": "3.45.1"
+  },
+  "benchmark_m6": {
+   "fixtures": [
+    {
+     "deferred_untouched": 10000,
+     "import_ms": 130.438,
+     "metrics": {
+      "books": {
+       "max_ms": 0.381,
+       "max_result_bytes": 1967,
+       "median_ms": 0.138,
+       "n": 200,
+       "p95_ms": 0.197
+      },
+      "npc": {
+       "max_ms": 0.406,
+       "max_result_bytes": 672,
+       "median_ms": 0.096,
+       "n": 200,
+       "p95_ms": 0.128
+      },
+      "one_year_twelve_wages": {
+       "max_ms": 3.762,
+       "max_result_bytes": 60,
+       "median_ms": 1.56,
+       "n": 30,
+       "p95_ms": 2.274
+      },
+      "quest": {
+       "max_ms": 0.265,
+       "max_result_bytes": 1186,
+       "median_ms": 0.062,
+       "n": 200,
+       "p95_ms": 0.11
+      },
+      "routes": {
+       "max_ms": 0.12,
+       "max_result_bytes": 136,
+       "median_ms": 0.017,
+       "n": 200,
+       "p95_ms": 0.025
+      },
+      "statement": {
+       "max_ms": 0.643,
+       "max_result_bytes": 3597,
+       "median_ms": 0.215,
+       "n": 200,
+       "p95_ms": 0.33
+      },
+      "travel_quote": {
+       "max_ms": 0.351,
+       "max_result_bytes": 54,
+       "median_ms": 0.137,
+       "n": 200,
+       "p95_ms": 0.259
+      }
+     },
+     "obligations": 1000,
+     "other_personas_and_accounts_each": 1000,
+     "own_memories": 10000,
+     "own_postings": 10000,
+     "plans": {
+      "books": [
+       "SEARCH cashflow USING INDEX sqlite_autoindex_cashflow_1 (book=?)"
+      ],
+      "dues": [
+       "SEARCH obligation USING INDEX outstanding (debit=? AND (due,id)>(?,?))"
+      ],
+      "npc": [
+       "SEARCH memory USING INDEX memory_history (observer=?)"
+      ],
+      "quest": [
+       "SEARCH arc USING INDEX sqlite_autoindex_arc_1 (id=?)"
+      ],
+      "queue": [
+       "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+      ],
+      "routes": [
+       "SEARCH edge USING INDEX sqlite_autoindex_edge_1 (origin=? AND route>?)"
+      ],
+      "statement": [
+       "SEARCH posting USING INDEX by_debit (debit=? AND seq<?)"
+      ]
+     },
+     "world": {
+      "calendar": 1,
+      "culture": 1,
+      "era": 1,
+      "faction": 1,
+      "history": 1,
+      "layer": 1,
+      "milestone": 1,
+      "npc": 101,
+      "place": 502,
+      "quest": 101,
+      "region": 1,
+      "religion": 1,
+      "route": 501,
+      "state": 1,
+      "trade": 1
+     },
+     "years": 30
+    },
+    {
+     "deferred_untouched": 100000,
+     "import_ms": 1034.451,
+     "metrics": {
+      "books": {
+       "max_ms": 0.419,
+       "max_result_bytes": 1969,
+       "median_ms": 0.161,
+       "n": 200,
+       "p95_ms": 0.232
+      },
+      "npc": {
+       "max_ms": 0.305,
+       "max_result_bytes": 672,
+       "median_ms": 0.067,
+       "n": 200,
+       "p95_ms": 0.092
+      },
+      "one_year_twelve_wages": {
+       "max_ms": 4.264,
+       "max_result_bytes": 60,
+       "median_ms": 1.605,
+       "n": 30,
+       "p95_ms": 2.702
+      },
+      "quest": {
+       "max_ms": 0.164,
+       "max_result_bytes": 1186,
+       "median_ms": 0.047,
+       "n": 200,
+       "p95_ms": 0.063
+      },
+      "routes": {
+       "max_ms": 0.088,
+       "max_result_bytes": 136,
+       "median_ms": 0.016,
+       "n": 200,
+       "p95_ms": 0.025
+      },
+      "statement": {
+       "max_ms": 0.575,
+       "max_result_bytes": 3620,
+       "median_ms": 0.185,
+       "n": 200,
+       "p95_ms": 0.326
+      },
+      "travel_quote": {
+       "max_ms": 0.285,
+       "max_result_bytes": 54,
+       "median_ms": 0.098,
+       "n": 200,
+       "p95_ms": 0.126
+      }
+     },
+     "obligations": 10000,
+     "other_personas_and_accounts_each": 10000,
+     "own_memories": 100000,
+     "own_postings": 100000,
+     "plans": {
+      "books": [
+       "SEARCH cashflow USING INDEX sqlite_autoindex_cashflow_1 (book=?)"
+      ],
+      "dues": [
+       "SEARCH obligation USING INDEX outstanding (debit=? AND (due,id)>(?,?))"
+      ],
+      "npc": [
+       "SEARCH memory USING INDEX memory_history (observer=?)"
+      ],
+      "quest": [
+       "SEARCH arc USING INDEX sqlite_autoindex_arc_1 (id=?)"
+      ],
+      "queue": [
+       "SEARCH scheduled USING INDEX due_by_priority (due<?)"
+      ],
+      "routes": [
+       "SEARCH edge USING INDEX sqlite_autoindex_edge_1 (origin=? AND route>?)"
+      ],
+      "statement": [
+       "SEARCH posting USING INDEX by_debit (debit=? AND seq<?)"
+      ]
+     },
+     "world": {
+      "calendar": 1,
+      "culture": 1,
+      "era": 1,
+      "faction": 1,
+      "history": 1,
+      "layer": 1,
+      "milestone": 1,
+      "npc": 1001,
+      "place": 5002,
+      "quest": 1001,
+      "region": 1,
+      "religion": 1,
+      "route": 5001,
+      "state": 1,
+      "trade": 1
+     },
+     "years": 30
+    }
+   ],
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "sqlite": "3.45.1"
+  },
+  "benchmark_m61": {
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "results": {
+    "dense": {
+     "discoveries": 20000,
+     "max_ms": 1.346,
+     "max_result_bytes": 3587,
+     "median_ms": 0.596,
+     "mutations": 0,
+     "n": 150,
+     "p95_ms": 1.026,
+     "sql_calls": 30,
+     "visible_page": 25,
+     "vm_steps": 1179
+    },
+    "history_0": {
+     "agenda": {
+      "max_ms": 0.252,
+      "max_result_bytes": 1375,
+      "median_ms": 0.109,
+      "mutations": 0,
+      "n": 150,
+      "p95_ms": 0.187,
+      "sql_calls": 7,
+      "vm_steps": 268
+     },
+     "npc": {
+      "max_ms": 0.726,
+      "max_result_bytes": 1121,
+      "median_ms": 0.204,
+      "mutations": 0,
+      "n": 150,
+      "p95_ms": 0.302,
+      "sql_calls": 16,
+      "vm_steps": 393
+     },
+     "pending": 10,
+     "scene": {
+      "max_ms": 4.849,
+      "max_result_bytes": 3317,
+      "median_ms": 0.894,
+      "mutations": 0,
+      "n": 150,
+      "p95_ms": 1.121,
+      "sql_calls": 49,
+      "vm_steps": 936
+     },
+     "unrelated": 0
+    },
+    "history_100000": {
+     "agenda": {
+      "max_ms": 0.182,
+      "max_result_bytes": 1375,
+      "median_ms": 0.064,
+      "mutations": 0,
+      "n": 150,
+      "p95_ms": 0.112,
+      "sql_calls": 7,
+      "vm_steps": 268
+     },
+     "npc": {
+      "max_ms": 0.343,
+      "max_result_bytes": 1121,
+      "median_ms": 0.148,
+      "mutations": 0,
+      "n": 150,
+      "p95_ms": 0.199,
+      "sql_calls": 16,
+      "vm_steps": 386
+     },
+     "pending": 10,
+     "scene": {
+      "max_ms": 1.091,
+      "max_result_bytes": 3317,
+      "median_ms": 0.516,
+      "mutations": 0,
+      "n": 150,
+      "p95_ms": 0.942,
+      "sql_calls": 49,
+      "vm_steps": 906
+     },
+     "unrelated": 10000
+    },
+    "import_ms": 1412.709569,
+    "plans": {
+     "agenda": [
+      "SEARCH s USING COVERING INDEX sqlite_autoindex_appointment_2 (subject=?)",
+      "SEARCH m USING INDEX sqlite_autoindex_milestone_1 (event=?)"
+     ],
+     "cash": [
+      "SEARCH obligation USING INDEX contract_due (due=?)"
+     ],
+     "exits": [
+      "SEARCH e USING INDEX sqlite_autoindex_exits_1 (viewer=? AND origin=? AND route>?)",
+      "SEARCH c USING INDEX sqlite_autoindex_canon_1 (id=?)"
+     ],
+     "people": [
+      "SEARCH actor_location USING COVERING INDEX present_at (place=? AND person>?)"
+     ]
+    },
+    "sparse": {
+     "discoveries": 3,
+     "max_ms": 0.285,
+     "max_result_bytes": 163,
+     "median_ms": 0.047,
+     "mutations": 0,
+     "n": 150,
+     "p95_ms": 0.095,
+     "sql_calls": 4,
+     "visible_page": 1,
+     "vm_steps": 89
+    },
+    "traveled": {
+     "discoveries": 10001,
+     "max_ms": 0.09,
+     "max_result_bytes": 163,
+     "median_ms": 0.04,
+     "mutations": 0,
+     "n": 150,
+     "p95_ms": 0.072,
+     "sql_calls": 4,
+     "visible_page": 1,
+     "vm_steps": 89
+    }
+   },
+   "sqlite": "3.45.1"
+  }
+ }
+}

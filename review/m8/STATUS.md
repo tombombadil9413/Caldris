@@ -2,7 +2,9 @@
 
 This is an intermediate report, published so the work can be reviewed without waiting for the gate. It is not the M8 gate.
 
-**Current baseline (2026-12-21): M8.2 corrected limited-use lifecycle.** Production `m8-catalogues`, merge `35fa83c` of the reviewed delivery `b397887`. Runtime `e7ab3f8`, build `6.0-master-M8.2`, schema 9, fingerprint `304b1fb6…` with 45 members ([M82-CONSOLIDATION.md](M82-CONSOLIDATION.md)). Issue #18 is closed after production verification. Perks: 76 complete (72 purchasable, 4 prerequisite-locked), 11 partial, 38 pending, 25 blocked. Enchantments: 13 prebound executable, 87 staged; all 100 binding techniques staged.
+**Latest (2026-12-24): M8 is complete and waiting for review.** See [M8-REVIEW](../../M8-REVIEW.md) for the current state. Everything below is history.
+
+**Earlier baseline (2026-12-21): M8.2 corrected limited-use lifecycle.** Production `m8-catalogues`, merge `35fa83c` of the reviewed delivery `b397887`. Runtime `e7ab3f8`, build `6.0-master-M8.2`, schema 9, fingerprint `304b1fb6…` with 45 members ([M82-CONSOLIDATION.md](M82-CONSOLIDATION.md)). Issue #18 is closed after production verification. Perks: 76 complete (72 purchasable, 4 prerequisite-locked), 11 partial, 38 pending, 25 blocked. Enchantments: 13 prebound executable, 87 staged; all 100 binding techniques staged.
 
 **Unapproved candidate (2026-12-21): M8.3 shared primitives.** Branch `m82-shared-primitives`, runtime `0370e65`, build `6.0-master-M8.3`, schema 10, fingerprint `8511df49…` with 47 members ([M82-SHARED-PRIMITIVES.md](M82-SHARED-PRIMITIVES.md)). Bounded persistent features (R-M8-03): destructible restraints, DM objects, the container seal. Spells tested 59 → 64; perks complete 76 → 77 (Siegebreaker, prerequisite-locked). Not promoted; the baseline above is unchanged until review.
 
