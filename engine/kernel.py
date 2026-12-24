@@ -204,6 +204,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in social.DM_ACTIONS:
         require(dm, "DM adjudication required")
         return social.dispatch(db, a, aid, slot, rev, rng)
+    if op in commerce.DM_NPC_ACTIONS:
+        require(dm, "DM adjudication required")
+        require(not db.execute("select active from encounter_guard").fetchone()[0], "commerce unavailable during encounter")
+        return commerce.npc_sheet(db, a, aid, slot) if op == "npc_sheet" else commerce.npc_stock(db, a)
     if op in accounts.DM_ACTIONS or op in ("purchase_materials", "trade", "open_offer", "close_offer", "deposit", "withdraw"):
         require(not db.execute("select active from encounter_guard").fetchone()[0], "commerce unavailable during encounter")
         if op in ("purchase_materials", "trade"):
@@ -224,6 +228,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in professions.FACILITY_DM_ACTIONS:   # integration B1/B10: authenticated DM only, before receipt replay
         require(dm,"DM adjudication required")
         return professions.facility_admin(db,a)
+    from . import ancestry
+    if op in ancestry.DM_ACTIONS:
+        require(dm,"DM adjudication required")
+        return ancestry.dispatch(db,a,encounter.Rolls(rng))
     from . import zones
     if op in zones.DM_ACTIONS:
         require(dm,"DM adjudication required")
@@ -301,9 +309,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, creatures, features, professions, social, stories, timeline, zones
+    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, timeline, zones
     return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS | professions.FACILITY_DM_ACTIONS
-            | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
+            | commerce.DM_NPC_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
 
 
 def item_scope_adjudication(action):
@@ -330,7 +338,7 @@ def transact(db,q,rng=None,*,dm=False):
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
     require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
-                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a))
+                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a or "surroundings" in a))
                       and not relentless_claim(a)
                       and not (a.get("op")=="use_item" and "area" in a)          # B1: thrown area exposure
                       and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
@@ -364,7 +372,7 @@ def transact(db,q,rng=None,*,dm=False):
                 # M7: a migration review precedes any legacy player decision that may depend on it.
                 review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
             require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
-            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate","hold_breath") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

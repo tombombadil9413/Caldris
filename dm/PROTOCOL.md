@@ -67,7 +67,7 @@ python caldris.py view '{"view":"sheet","viewer":"pc"}'
 python caldris.py --text view '{"view":"journal","viewer":"pc"}'
 ```
 
-Views: sheet, spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items; its text lists only disclosed names, connections and distances; `svg` is null when nothing is drawable yet, and the text still stands), calendar (`args` calendar), and creator (the viewer's own open draft, before confirmation). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
+Views: sheet, market (goods for sale at the viewer's place), spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items; its text lists only disclosed names, connections and distances; `svg` is null when nothing is drawable yet, and the text still stands), calendar (`args` calendar), and creator (the viewer's own open draft, before confirmation). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
 
 ### Limited-use perks (M8.2)
 
@@ -79,6 +79,31 @@ The engine records each use against a native scope. A scope is a battle turn or 
 - `relentless: {"reason": ...}` on a melee attack needs `adjudicate: true`: it is your ruling that the target is a hostile, meaningful threat.
 - Opportunist, Refuse Death, Quick Draw and Unflagging apply automatically when the engine's own state meets their trigger.
 - Restarting a battle in a continuing encounter resets no encounter use. Only ending the encounter does.
+
+### Shops, stock and workshops
+
+An NPC is only a description until you give that person a sheet. All of these need `adjudicate: true`, outside combat, with a recorded `basis`.
+
+| Step | Action |
+|---|---|
+| Give a named NPC a simple sheet (no abilities) with opening coin | `{"op":"npc_sheet","npc":{"id":"npc.x","version":1},"place":{"id":"place.y","version":1},"copper":500,"basis":"..."}` |
+| Stock finite catalogue goods; `retail` (100 to 120) also puts them on sale at that percentage of catalogue price | `{"op":"npc_stock","actor":"npc.x","lines":[{"entry":{"id":"weapon.dagger","version":1},"lot":"daggers","count":3}],"retail":110,"basis":"..."}` |
+| Buy used goods from the player | `open_offer` with `side` `bid`, `channel` `merchant`, `modifier` 50 to 75 |
+| Open a workshop run by that NPC, then permit the player | `introduce_facility`, then `grant_facility` |
+
+Stock only what the shop would plausibly hold. The player sees goods for sale at their own place with the `market` view, which lists each `offer`, `seller` and `lot`. Read `market-quote` for the exact price, then commit `trade` with that `accepted_copper`. Ingredients are bought the same way.
+
+### Surroundings and ancestry
+
+You state the circumstance and its penalty; the engine decides whether the character's ancestry changes it. Never apply an ancestry trait yourself as well.
+
+- On a `character_check`, `surroundings` takes any of:
+  - `passage` `{"squeezing":3,"fits":true}`: the penalty for a tight space the body and gear do fit.
+  - `lighting` `{"light":"ordinary_dim","distance_m":10,"penalty":2}`: a check that also declares `sight`. The light may also be `total_darkness` or `magical_darkness`.
+  - `acclimation` `{"environment":"high-desert","resided_days":7,"basis":"..."}`: Human only, +2 after a week's residence, once for each environment.
+- `incidental_harm` `{"actor","cause","loss","reason","public"}`: a scrape outside combat. Cause is `incidental_noncombat_abrasion` or `noncombat_rough_surface`.
+- `hold_breath` `{"actor","baseline_seconds","seconds","basis","public"}`: you set the ordinary limit for the situation; the engine applies the trait and spends the time. In combat it only returns the limit.
+- Attacks take no lighting term: do not impose a dim-light penalty on an Elf attacking within 30 m in ordinary dim light.
 
 ## 5. Save
 

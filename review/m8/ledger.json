@@ -29,7 +29,9 @@
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
-   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages"
+   "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
+   "test_m8_ancestry_traits.py::Traits.test_every_check_purpose_counts_once_through_the_resolver"
   ]
  },
  {
@@ -43,24 +45,25 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "884bb451940aa6bd4b4c4be8834f1beef12748bdc8970546fef308dad99fda2e",
   "dependencies": [],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
-  "executable": false,
-  "acquisition": "none",
+  "executable": true,
+  "acquisition": "creator",
   "evidence": "native",
-  "covers": [],
-  "pending": {
-   "warm-lineage": "A-OPPOSITION",
-   "cold-lineage": "A-OPPOSITION"
-  },
-  "blocked": {
-   "scaled-extremities": "A-TRAIT"
-  },
+  "covers": [
+   "check:resist_ordinary_heat_exposure",
+   "check:resist_ordinary_cold_exposure",
+   "trait:scaled-extremities"
+  ],
+  "pending": {},
+  "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
+   "test_m8_ancestry_traits.py::Traits.test_every_check_purpose_counts_once_through_the_resolver",
    "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
@@ -75,18 +78,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ba54373b95aeea25d601b95fd19c3ff900cf01580b2562bb0c37fa53308ca49c",
   "dependencies": [],
-  "status": "partial",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
   "executable": true,
   "acquisition": "creator",
   "evidence": "native",
   "covers": [
+   "check:resist_forced_displacement_on_solid_ground",
    "check:identify_natural_stone_or_ore_by_examination"
   ],
-  "pending": {
-   "grounded-stance": "A-OPPOSITION"
-  },
+  "pending": {},
   "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
@@ -100,6 +102,7 @@
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
    "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
    "test_m8_ancestry_runtime.py::Runtime.test_m81_layout_exports_ancestry_and_restores_with_retry",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
    "test_m8_stream_b.py::StreamBAncestry.test_restore_uses_original_allowlist_and_opposition_requires_selected_scope",
    "test_m8_stream_b.py::StreamBAncestry.test_selectable_ancestries_keep_exact_native_check_scopes"
   ]
@@ -115,19 +118,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "73fb9f6bded71d723f2dcb45ec8842406726c7ce4ddc9f7c7770cb79f152f941",
   "dependencies": [],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
-  "executable": false,
-  "acquisition": "none",
+  "executable": true,
+  "acquisition": "creator",
   "evidence": "native",
   "covers": [
-   "check:investigate_faint_audible_details"
+   "check:investigate_faint_audible_details",
+   "trait:twilight-sight"
   ],
   "pending": {},
-  "blocked": {
-   "twilight-sight": "A-TRAIT"
-  },
+  "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
@@ -138,6 +140,7 @@
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
    "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
    "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
@@ -152,21 +155,21 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "725473904037c4b1fde1ecdccbca8067e0be02e9a1d40fe88e2135baec06a999",
   "dependencies": [],
-  "status": "partial",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
   "executable": true,
   "acquisition": "creator",
   "evidence": "native",
   "covers": [
-   "check:compare_observable_visual_illusion_contradiction"
+   "check:compare_observable_visual_illusion_contradiction",
+   "check:resist_external_supernatural_sleep"
   ],
-  "pending": {
-   "unfettered-sleep": "A-OPPOSITION"
-  },
+  "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator"
+   "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait"
   ]
  },
  {
@@ -180,22 +183,22 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8521737f4e1b42cd352f04f97e8caf1a5495cfd1b2000136259f7686ac306e90",
   "dependencies": [],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
-  "executable": false,
-  "acquisition": "none",
+  "executable": true,
+  "acquisition": "creator",
   "evidence": "native",
   "covers": [
-   "check:balance_on_narrow_stable_surface"
+   "check:balance_on_narrow_stable_surface",
+   "trait:small-passage"
   ],
   "pending": {},
-  "blocked": {
-   "small-passage": "A-TRAIT"
-  },
+  "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
-   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait"
   ]
  },
  {
@@ -209,26 +212,28 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "bd887bce26a9bd54dd4f45fca210a066a51305177d0a074e4b2438c5e1543fee",
   "dependencies": [],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
-  "executable": false,
-  "acquisition": "none",
+  "executable": true,
+  "acquisition": "creator",
   "evidence": "native",
   "covers": [
-   "check:consequential_unfamiliar_tools_or_local_methods"
+   "check:consequential_unfamiliar_tools_or_local_methods",
+   "trait:acclimation"
   ],
   "pending": {},
-  "blocked": {
-   "acclimation": "A-TRAIT"
-  },
+  "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_packages_with_unexecutable_traits_are_refused",
-   "test_beta_staging.py::StagingWorkflow.test_an_unexecutable_starting_ancestry_stops_at_readiness",
+   "test_beta_staging.py::StagingWorkflow.test_an_unexecutable_starting_choice_stops_at_readiness",
+   "test_beta_staging.py::StagingWorkflow.test_a_formerly_blocked_ancestry_is_ready",
    "test_m6.py::Contracts.test_original_catalogue_population",
    "test_m8_ancestry.py::Ancestry.test_scope_and_lineages",
    "test_m8_ancestry.py::Ancestry.test_mixed_selects_one_complete_package",
-   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes"
+   "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
+   "test_m8_ancestry_traits.py::Traits.test_every_check_purpose_counts_once_through_the_resolver"
   ]
  },
  {
@@ -242,7 +247,7 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "ca7dd6f56e458026589a388ecf214af3c82a09fcc60503e793c7ea55ab501d6a",
   "dependencies": [],
-  "status": "partial",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
   "executable": true,
@@ -251,9 +256,7 @@
   "covers": [
    "R-M8-11 selection"
   ],
-  "pending": {
-   "selected package": "inherits that package's pending facets"
-  },
+  "pending": {},
   "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
@@ -262,6 +265,7 @@
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
    "test_m8_stream_b.py::StreamBAncestry.test_restore_uses_original_allowlist_and_opposition_requires_selected_scope"
   ]
  },
@@ -276,17 +280,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "37d807b7ecde8499ca7cb98149ed3ca22e0f74cf6e86098606d5fe6445c85aab",
   "dependencies": [],
-  "status": "partial",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
   "executable": true,
   "acquisition": "creator",
   "evidence": "native",
-  "covers": [],
-  "pending": {
-   "steady-under-strain": "A-OPPOSITION",
-   "hardy-constitution": "A-OPPOSITION"
-  },
+  "covers": [
+   "check:resist_grip_loss_from_ordinary_impact",
+   "check:resist_ordinary_foodborne_illness"
+  ],
+  "pending": {},
   "blocked": {},
   "tests": [
    "test_aw01_readiness.py::AuthoredAncestryReadiness.test_supported_authored_packages_are_ready",
@@ -296,6 +300,7 @@
    "test_m8_ancestry_runtime.py::Runtime.test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages",
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
    "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
    "test_m8_stream_b.py::StreamBAncestry.test_restore_uses_original_allowlist_and_opposition_requires_selected_scope",
    "test_m8_stream_b.py::StreamBAncestry.test_selectable_ancestries_keep_exact_native_check_scopes"
   ]
@@ -311,22 +316,22 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c719cc41fa0bedec8931bc7fd93aa311db3fe214900f17b781cca0e8a2ae8478",
   "dependencies": [],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "engine/ancestry.py (M8.1)",
   "family_handler": "M8C.ancestry",
-  "executable": false,
-  "acquisition": "none",
+  "executable": true,
+  "acquisition": "creator",
   "evidence": "native",
   "covers": [
-   "check:swim_in_ordinary_current"
+   "check:swim_in_ordinary_current",
+   "trait:breath-control"
   ],
   "pending": {},
-  "blocked": {
-   "breath-control": "A-TRAIT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_ancestry_runtime.py::Runtime.test_reviewed_adapter_and_runtime_share_pins_options_and_purposes",
    "test_m8_ancestry_runtime.py::Runtime.test_blocked_traits_are_refused_by_name_and_listed_for_the_creator",
+   "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
    "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
@@ -1150,6 +1155,7 @@
   "tests": [
    "test_integration.py::Facilities.test_endurance_expiry_clamps_the_current_actor_through_native_time_without_manual_reconciliation",
    "test_m8_round2_b.py::Round2.test_endurance_candidate_changes_effective_vit_and_clamps_at_expiry",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc",
    "test_qa_p2_beta.py::RestReceiptAtExpiry.test_receipt_sheet_and_retry_agree_when_a_temporary_maximum_expires",
    "test_qa_p2_consolidated.py::LedgerDispatch.test_installed_paths_are_not_listed_as_staged"
   ],
@@ -1210,6 +1216,7 @@
    "test_integration.py::AreaDoses.test_area_dose_routes_dm_only_before_replay_prevalidates_and_retries_exactly",
    "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed",
    "test_m8_stream_b.py::StreamB.test_area_candidate_authority_radius_refusal_and_target_specific_damage",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc",
    "test_qa_p2_consolidated.py::LedgerDispatch.test_installed_paths_are_not_listed_as_staged"
   ],
   "blocked": {}
@@ -1573,7 +1580,8 @@
   "tests": [
    "test_integration.py::CapturedDoseCheckpoint.test_an_incomplete_project_cannot_back_a_dose",
    "test_integration.py::CapturedDoseCheckpoint.test_over_supply_spread_across_owners_and_mislabelled_doses_are_refused",
-   "test_m8_round2_b.py::Round2.test_capture_reserves_personal_mana_and_conserves_exact_final_output"
+   "test_m8_round2_b.py::Round2.test_capture_reserves_personal_mana_and_conserves_exact_final_output",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc"
   ],
   "blocked": {
    "administer to another creature": "P3-OTHER"
@@ -1725,7 +1733,8 @@
    "use": "consumed by a repair project (start_project resin), not by use_item"
   },
   "tests": [
-   "test_m8_stream_b.py::StreamB.test_repair_resin_atomic_and_single_check"
+   "test_m8_stream_b.py::StreamB.test_repair_resin_atomic_and_single_check",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc"
   ],
   "blocked": {}
  },
@@ -7117,7 +7126,8 @@
    "test_integration.py::Facilities.test_native_keen_edge_acquisition_needs_the_authorized_fixed_facility_and_nothing_else",
    "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
-   "test_m8_round2_b.py::Round2.test_binding_acquisition_fixed_capacity_and_expired_grant"
+   "test_m8_round2_b.py::Round2.test_binding_acquisition_fixed_capacity_and_expired_grant",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc"
   ]
  },
  {
@@ -27586,7 +27596,7 @@
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
    "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
    "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use",
-   "test_m8_workshops.py::RealModeWorkshop.test_a_workshop_opens_and_only_the_ingredients_are_missing"
+   "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy"
   ],
   "blocked": {},
   "restrictions": {
@@ -37177,7 +37187,10 @@
    "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
    "test_m8_equipment.py::Equipment.test_concealable_weapon_gives_advantage_to_conceal_it",
    "test_m8_qa.py::QA.test_qa004_the_held_weapon_decides_proficiency_and_delivery",
-   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage"
+   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc",
+   "test_m8_workshops.py::RealModeShops.test_a_player_browses_buys_sells_and_the_shop_survives_a_restore",
+   "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy"
   ]
  },
  {

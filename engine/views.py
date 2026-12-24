@@ -131,7 +131,13 @@ def _perk_tree(db, viewer, q):
     return characters.perk_tree(db, characters.load(db, viewer), q.get("tree"))
 
 
-VIEWS = {"perk_tree": _perk_tree, "sheet": _sheet, "spellbook": _spellbook, "inventory": _inventory, "journal": _journal,
+def _market(db, viewer, q):
+    fields(q, ())
+    from .commerce import market_view
+    return market_view(db, viewer)
+
+
+VIEWS = {"market": _market, "perk_tree": _perk_tree, "sheet": _sheet, "spellbook": _spellbook, "inventory": _inventory, "journal": _journal,
          "relationships": _relationships, "finances": _finances, "routes": _routes, "map": _map,
          "calendar": _calendar, "creator": _creator}
 # Listed in XVIII.5 without a supported projection yet: perk tree and crafting queues. Reported, not invented.
@@ -140,6 +146,9 @@ UNSUPPORTED = {"crafting_queues": "Queued work is visible on the sheet's assigne
 
 def text(name, data):
     """Plain-text fallback. Deterministic, no markup, no hidden fields beyond the structured data."""
+    if name == "market":
+        return "\n".join([f"{o['name']} ({o['quality']}) · {o['unit_copper']} copper each · {o['available']['count']} available · "
+                          f"{o['seller_name']}" for o in data["offers"]] or ["Nothing is offered for sale here."])
     if name == "sheet":
         lines = [f"{data['profile'].get('name', data['id'])} · Level {data['level']} · {data['aptitude']}",
                  f"{data['xp']} lifetime XP · {data['copper']} copper",

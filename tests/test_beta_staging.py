@@ -65,11 +65,20 @@ class StagingWorkflow(unittest.TestCase):
                          "dm-manifest", "world-ready", "verify", "play-refused", "inactive", "export"):
             self.assertIn(expected, names)
 
-    def test_an_unexecutable_starting_ancestry_stops_at_readiness(self):
-        receipt = stage_world.stage(self.plan(ancestry=("ancestry.human", 1)))
+    def test_an_unexecutable_starting_choice_stops_at_readiness(self):
+        # Every reviewed ancestry is executable since M8 section 2, so the stop is shown with a staged starting spell.
+        path = self.plan(ancestry=("ancestry.human", 1))
+        envelope = Path(json.loads(path.read_text())["envelope"])
+        body = json.loads(envelope.read_text())
+        body["catalogue"][0]["data"]["spells"] = [dict(id="arcane.alarm", version=1)]
+        envelope.write_text(json.dumps(body))
+        receipt = stage_world.stage(path)
         self.assertEqual(receipt["stopped_at"], "world-ready")
-        self.assertIn("not yet executable: acclimation", receipt["readiness"]["error"])
+        self.assertIn("unmapped starting choice", receipt["readiness"]["error"])
         self.assertFalse(receipt["ok"])
+
+    def test_a_formerly_blocked_ancestry_is_ready(self):
+        self.assertTrue(stage_world.stage(self.plan(ancestry=("ancestry.human", 1)))["ok"])
 
     def test_refusals_before_any_import(self):
         inside = ROOT / "review"

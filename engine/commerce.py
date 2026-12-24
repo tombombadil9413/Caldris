@@ -54,8 +54,8 @@ def validate_offer(db, row):
     require("price_c" in price["data"], "missing price revision")
     require(record["kind"] in c.GEAR and "price_c" in record["data"], "unpriced item")
     if record["kind"] == "consumable":
-        from .professions import consumable
-        require(consumable({"id": record["id"], "version": record["version"]}, record["data"]), "staged consumable")
+        from .professions import usable_consumable
+        require(usable_consumable({"id": record["id"], "version": record["version"]}, record["data"]), "staged consumable")
     remaining = accounts.stored(row["remaining"])
     if remaining:
         qty.validate(qty.put({}, remaining), record)
@@ -107,6 +107,104 @@ def offer(db, a):
     db.execute("INSERT INTO offer VALUES(:id,:merchant,:account,:place,:version,:item,:revision,"
                ":price_version,:quality,:side,:channel,:availability,:conditions,:modifier,:remaining,:reason,:appraisal,:fee_account,:fee)", row)
     return {"concealed": True}
+
+
+DM_NPC_ACTIONS = {"npc_sheet", "npc_stock"}
+
+
+def npc_sheet(db, a, aid, slot):
+    """A simple sheet for one authored NPC, so that person can hold stock, coin and workshop duties. The sheet claims no
+    ability: every attribute is zero, with no rank, perk or spell. The DM states where the NPC is and the opening purse."""
+    fields(a, ("op", "npc", "place", "copper", "basis"))
+    label(a["basis"])
+    fields(a["npc"], ("id", "version"))
+    who = identifier(a["npc"]["id"])
+    require(not db.execute("SELECT 1 FROM actor WHERE id=?", (who,)).fetchone()
+            and not db.execute("SELECT 1 FROM creator_draft WHERE id=?", (who,)).fetchone(), "NPC already has a sheet")
+    c.record(db, a["place"], {"place"})
+    from . import atlas
+    require(atlas.accessible(db, a["place"]["id"]), "closed place")
+    actor = dict(profile={"name": c.npc_name(db, a["npc"])}, npc=a["npc"], place=a["place"], relationships=[],
+                 stats={key: 0 for key in c.ATTRIBUTES}, aptitude="Unkindled", affinities=[], perks=[], gear=[], spells=[],
+                 xp=0, bonus_points=0, copper=accounts.money(a["copper"]), carried_g=0, modifiers={}, rest_seconds=0,
+                 rest_until=None, skills={})
+    actor["resources"] = dict(c.derived(db, actor)["maxima"])
+    c.validate_actor(db, who, actor)
+    db.execute("INSERT INTO actor VALUES(?,?)", (who, kernel.encode(actor)))
+    if db.execute("SELECT 1 FROM canon WHERE id=? AND kind='npc'", (who,)).fetchone():
+        from . import stories   # the canon person and the sheet are one identity
+        stories.dispatch(db, dict(op="introduce", id=who, sheet=who), aid, slot)
+    return {"concealed": True}
+
+
+def npc_stock(db, a):
+    """Finite catalogue goods entering play as one NPC's stock, on the DM's recorded basis. Goods reach a player only by
+    trade or an ordinary transfer. `retail` also opens one asking offer per line, at that percentage of catalogue price."""
+    fields(a, ("op", "actor", "lines", "basis"), ("retail", "copper"))
+    label(a["basis"])
+    who = identifier(a["actor"])
+    actor = c.load(db, who)
+    require("npc" in actor, "stock belongs to an NPC with a simple sheet")
+    encounter.living(actor, True)
+    require(isinstance(a["lines"], list) and len(a["lines"]) <= 64 and (a["lines"] or "copper" in a), "stock lines required")
+    from .catalogue_map import capture_terms
+    held = {eq.identity(g) for g in actor["gear"]}
+    for line in a["lines"]:
+        fields(line, ("entry", "lot", "count"), ("micros", "quality"))
+        fields(line["entry"], ("id", "version"))
+        lot, quality = identifier(line["lot"]), line.get("quality", "standard")
+        require(lot not in held, "duplicate inventory lot")
+        held.add(lot)
+        record = kernel.lookup(db, **line["entry"])
+        data = record["data"]
+        head = db.execute("SELECT version FROM head WHERE id=?", (record["id"],)).fetchone()
+        require(record["kind"] in c.GEAR and head and head[0] == record["version"] and quality in QUALITY,
+                "stock needs a current catalogue item and quality")
+        require("workshop" not in data and integer(data.get("price_c", 0)) > 0, "unpriced item")
+        if record["kind"] == "consumable":
+            from .professions import usable_consumable
+            require(not capture_terms(line["entry"], data), "a stored-mana dose must be manufactured")
+            require(usable_consumable(line["entry"], data), "staged consumable")
+        units = qty.validate(line, record)
+        require(units > 0, "stock quantity required")
+        actor["gear"].append(qty.put(dict(entry=line["entry"], lot=lot, quality=quality), units))
+    if "copper" in a:
+        actor["copper"] += accounts.money(a["copper"], 1)
+    actor["carried_g"] = eq.mass(db, actor)
+    encounter.save(db, who, actor)
+    if "retail" in a:
+        for line in a["lines"]:
+            offer(db, dict(op="open_offer", id=f"{who}.{line['lot']}", merchant=who, entry=line["entry"],
+                           quality=line.get("quality", "standard"), side="ask", channel="retail", availability=100,
+                           conditions=100, modifier=a["retail"], reason=a["basis"],
+                           limit={key: line[key] for key in ("count", "micros") if key in line}))
+    return {"concealed": True}
+
+
+def market_view(db, viewer):
+    """Asking offers of the merchants at the viewer's own place, with what a trade needs: seller, lot, offer and price."""
+    from . import atlas
+    here = atlas.presence(db, viewer)
+    if here["kind"] != "place" or not atlas.accessible(db, here["place"]):
+        return dict(offers=[])
+    out = []
+    for row in db.execute("SELECT * FROM offer WHERE place=? AND version=? AND side='ask' AND merchant<>? ORDER BY merchant,id",
+                          (here["place"], here["version"], viewer)).fetchall():
+        seller = c.load(db, row["merchant"])
+        remaining = accounts.stored(row["remaining"])
+        if not remaining or row["appraisal"] or atlas.presence(db, row["merchant"]) != here:
+            continue
+        for lot in seller["gear"]:
+            if (lot["entry"] != dict(id=row["item"], version=row["revision"]) or eq.where(lot) not in ("carried", "pouch", "backpack")
+                    or lot.get("quality", "standard") != row["quality"] or lot.get("enchants") or "condition" in lot):
+                continue
+            price = market_price(row, kernel.lookup(db, row["item"], row["price_version"]), row["merchant"], {}, lot)
+            entry = kernel.lookup(db, row["item"], row["revision"])
+            out.append(dict(offer=row["id"], seller=row["merchant"], seller_name=seller["profile"]["name"], lot=eq.identity(lot),
+                            entry=lot["entry"], name=entry["name"], kind=entry["kind"], quality=row["quality"],
+                            unit_copper=liabilities.decimal_copper(qty.SCALE * price),
+                            available=qty.put({}, min(remaining, qty.amount(lot)))))
+    return dict(offers=out)
 
 
 def market_price(row, record, seller_id, line, lot):

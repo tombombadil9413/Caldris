@@ -8,13 +8,13 @@
    "version": 1
   }
  },
- "parent_commit": "9237b1858edab3c5cafafe14ca740b9cf3f575dc",
+ "parent_commit": "6d7a0a485b03dae47d3cfa239fba84315117cae7",
  "evidence": "the commit that contains this summary",
  "inputs": {
   "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "engine/accounts.py": "017c17d3183e919b8476a54517da5b7e5aafe6d0a5cbc83e25d3a438041b78c9",
   "engine/adjudication.py": "d536104eebb489d291dae8b9f4f6f150142ca3dce436f25fe4144dd52c235551",
-  "engine/ancestry.py": "07e190333365fceb6dff2c62e17ccef2d337af8850e7dabe92fe9aa27936f5d1",
+  "engine/ancestry.py": "d7fc2c7c05278f25996f46a1e3983ecad8e090304b7aec3331b6264ba7e8a3d8",
   "engine/antimagic.py": "12fa5073905a90d40f696b6b196a6024e438d225e6a22e3e18dc5dd0e81eb7d4",
   "engine/atlas.py": "3206ca3c9e4afc303d571f3237e215c39aa812d3c20d5e1197de276cf4816f58",
   "engine/author.py": "5a3f8e80a635182567e25c92aad92d4d96b16c63fe8ebd0ae3721dcdbd089bcb",
@@ -22,21 +22,21 @@
   "engine/catalogue_integration.py": "af494287c0530ed1c84147c692f9f83cefd4610bf229f57b0b428dfec6d3f551",
   "engine/catalogue_map.py": "408b407759179ab46dee7a91f06deeab6468e866a3032b75591acaeba5294c86",
   "engine/catalogue_pins.py": "7be99f904790af9d17524babbfd06f9e56be48cf3d7a93b97eeb982d265553ed",
-  "engine/characters.py": "e1b64b75d4a8fafd3fd42e544f844bf8c86db64f9a2625858806097c2844a648",
-  "engine/commerce.py": "1632f5dac0baed3df8a3ffee07158fba3469683b4d7b4fcf49f3f7b824ee4def",
+  "engine/characters.py": "4ec059dc58a99bb2448dc60040ce2d2fd6e6485207544a9980d2837cb4877719",
+  "engine/commerce.py": "73f61755df8890256e3dfbbfebe4ab8eb65e9584d2c68113c1973629c84fb938",
   "engine/creatures.py": "5b7d889bf3ec1f29e2165ca607d9d364344ea763a0e9fde8822e8beb69cc36ad",
   "engine/encounter.py": "9a1cb8883f3491b275b3b826fb2ee15e482f8b60370c4ac87d71eecee62b6297",
   "engine/equipment.py": "29cab419ea3f285164f08a83b9fcdabea0fcdfc0452f4147609529356b8a239e",
   "engine/features.py": "72de61737b65b130472ceb8423d959d6d3d5c4e74faf22677876574827afb38b",
   "engine/geography.py": "150f8ece27f56f085b27807d229fc626ddf1b964a0efa56b01849d5d2ef892e8",
   "engine/host.py": "00efb176fbe0bae78943f3102be7037dd0dc5582748596a5bed1198ccbf2d3d2",
-  "engine/kernel.py": "fba57fd8f766f733fd7c503d7fa0016d8cbd29424eafb05277b6349e2edb9ea2",
+  "engine/kernel.py": "dee7edb3bf25043419e8404c814af465b10af2bfa48922554dd1f482f3874aa3",
   "engine/liabilities.py": "74d90f93be3f1c6e5d349febedee4ce042e6ac85b0db4d43c4d50a990b20ec67",
   "engine/limited.py": "a3c35f9dfe9f7050c0b60905704a00e5c315bb180332b1134982770da06fb985",
-  "engine/overload.py": "3f750c9c3afd419d18c7555abf9b1c18f7979142a80329a86ae8906fe338b3f2",
+  "engine/overload.py": "c9ece568a73dd349e7085d88bda83add815f4b27c0fdc30457b58f8f5cdb92ff",
   "engine/perk_review.py": "da6091fd3cc31f4be5bb94ecad64b1f5cbc2159622f198e1e767865b15706051",
   "engine/portable.py": "1e7a8cfd80ac1770a17e58d093e41c86f3ef14b3dbcf76d0ddb909469b51f488",
-  "engine/professions.py": "4931b826d9497271dc9fb8a69b84438113c936cbdbecaf170b50a0cdeeb24990",
+  "engine/professions.py": "2a5c4361e677424a06105ec3f6e5a8b9b55a78e350fe1e16978dc4a18f58ad4d",
   "engine/quantities.py": "e6929f40117b8c0fa56037c9b6e2f6f9d41caeb7dc1879ca5223eb5713b565d4",
   "engine/resolution.py": "8763fe74a73d1c7be88ab8e4f1b188f8f00501fc52c5baf4194cd569844782c7",
   "engine/scope.py": "5373cd3900c96b67e798ca3027e488efe115e74bca9e92c45c8314b49ede536b",
@@ -44,20 +44,20 @@
   "engine/spells.py": "61db7a90d349eef7b4859c12fb2743c2e0f71b17a12407182ffccc4257ea2fb1",
   "engine/stories.py": "a5db47f176a724068f95912e45c04830cd5baa0444bf3cb27023746dbe895a03",
   "engine/timeline.py": "49dfe23c459718f4c9bbf009fc2e41d6ab75287e6ecae53d2e913a40d6488609",
-  "engine/views.py": "fbb9082d89f46ae5cf6e76ff8b2461110def411a2f73d4d2fefe583445f9775d",
+  "engine/views.py": "b0e41ae5af98e8a95eb5109f96f4120ee9bfbbf58d113fa0e3d881ddf6c61ac1",
   "engine/world.py": "634c8ce8fcccdfadeca687e0240aa52c95f103af1505bfe130f79fe0b2af2175",
   "engine/zones.py": "224db109343a4a4904fea8cd9e7bd3e5b10c24857f395824997f31c8291af54b",
-  "tests/test_aw01_readiness.py": "874b4814225e37888e2a082bcdc2ce9a3d01a63b216b06af7a4bb4bdb221a111",
-  "tests/test_beta_activation.py": "e75f8bd6d92700925a2bab2773ea6dd27ed44c0b8082529aee8b98957285e503",
+  "tests/test_aw01_readiness.py": "537e0a59297caad1d84d5c9d577bf27ec6dacb70b081096b8f43ca586c65c88f",
+  "tests/test_beta_activation.py": "9d5b4ada38e7aa1a672d0ccd9339f5f9874bd5ed56c35c1b226640edc68ae0bc",
   "tests/test_beta_conversion.py": "fdbf793cc3e716c2ddfba3eb54e12a8bb4f809a46f6f495b3b521ae75ef599c4",
-  "tests/test_beta_host_session.py": "ece77cf3dc0f172bb2701e4f779e6046f99e2aefbe5530f247ecc39189e2b287",
-  "tests/test_beta_staging.py": "5c7a66e087c462e51affdb8333ebfb2ce0daabfcbe4610a09a096574e4202afb",
+  "tests/test_beta_host_session.py": "77acfd555c3cbd08392cfb5bf59088d176355e4b7a7f1d2dbca982aa3869ec5c",
+  "tests/test_beta_staging.py": "2ca4cd5913189b492dbed8f5ff46982ec48c2d96c64c8d36efe0329b8e720607",
   "tests/test_bug_reports.py": "a9f9a21dbd82df249a974b3d06db6908b58870c9bdd4923f8511ec3910d07165",
   "tests/test_catalogue_integration.py": "a35e17fb8419e1e3ca1fdf1bfa9f3b252f65941eac45c65e087fde589b903b83",
   "tests/test_characters.py": "93f79b581325584ac754541116a64e694578e6a0f010822b7985f014c12ea0ea",
   "tests/test_directive.py": "6e0961085baa410ef8c98b01c1bf57a8f7854d9c5369d5c8df64746f35c99545",
   "tests/test_foundation.py": "0d302a9efd6fe0d601c755bb87ab3982f30c15b2a1d7059da01fcee02d9d6882",
-  "tests/test_integration.py": "028ecc8380781fcca67f7f1d41693b89d665b60d4742e53bc934bfb149f801ab",
+  "tests/test_integration.py": "38a570933ddb7e2e76e1980c82c1cada81f5f9e975635061b5048ebfe7a701a5",
   "tests/test_m3.py": "a41bf0768bf27f09e79731b9ef91c6c7b2f6eb966529d241750080c2136c256b",
   "tests/test_m4.py": "73fd20cea061cb625df3abf471928da9f690210c774d133bfde8b4544037834e",
   "tests/test_m41_directive.py": "b5eecbda18625dd1dc08ad2b186d2bd7534eaed47c0d566c5433d57043493f75",
@@ -71,8 +71,9 @@
   "tests/test_m81_perk_tranche.py": "29b20af551ff57b6affa52b31bad6727f87b9d6fa5468e234aad785ce4812f26",
   "tests/test_m82_limited_use.py": "46c5886db0f87334553f09db4485fc7d64b1c5355a3a6d29052b3cb138086873",
   "tests/test_m83_features.py": "d982d293b4ba5eaa1023d3e6e3c83aa1ba9141b3590d5741359d903b5043cce0",
-  "tests/test_m8_ancestry.py": "8e8bb1226206dce66a014d56b292ee574c7d365189f16b49f5b295d428edb3a2",
-  "tests/test_m8_ancestry_runtime.py": "66a200c329f83d7c048539e6d5fd621295e2b832816387e4192e867547ba3105",
+  "tests/test_m8_ancestry.py": "c6e83460366577af4807c9ab7775f8a8aee8d1d5d7fa9adddea6b47729b7ea19",
+  "tests/test_m8_ancestry_runtime.py": "1c7ba4f876d6e2d3a38e69eb5b3e78d39a12d7dca124882042bfdbf47a263fb8",
+  "tests/test_m8_ancestry_traits.py": "a680662b4756db9cba3f857d87251f51e6305e923f4d0b954afe06ed27dd8a27",
   "tests/test_m8_creatures.py": "8dff34dc7c4347dd0e5c52e755ee8fcd248deb2a958ecffc92671fa721329dca",
   "tests/test_m8_enchantments.py": "2beb9d315f79a4541db1045aa73a1c2920b8e7fe33ce2778af4db97640e4af5e",
   "tests/test_m8_equipment.py": "1d4e4e12f3344a3d46aa572f2a03d76e0ac09ccbdee990b0595a7fb03215db6d",
@@ -81,10 +82,10 @@
   "tests/test_m8_portable.py": "c4fb36d0ba4a2909aa996735d99230070d6fe31dc55eab2a33c6495ef75f95dd",
   "tests/test_m8_production.py": "cac600b77844c53b773e4e44e833cc3fd22d20ceb5beb3c5d16c54e680a9ede5",
   "tests/test_m8_qa.py": "7f48403d5bc78e4201447309bcd4717adc08f8fbd7169a79bdc66f1a6677bc9f",
-  "tests/test_m8_round2_b.py": "60de2efb54bc0773e24b3d1f6ada6c940aa82ab74cc9932fc0a10efcae4eee22",
+  "tests/test_m8_round2_b.py": "0959d42095a07f50111771b547fa4791061b17b4c7be2748803ab2efd1d7c3c6",
   "tests/test_m8_spells.py": "6deb8473e37dae5f95b1f6275e6c86580278635517696ca9305f6e3f5c45b631",
   "tests/test_m8_stream_b.py": "c95b5d73aa865a319a48e560d21f4c8ae24a93bfe5459064dc94ed1ae7ff2e28",
-  "tests/test_m8_workshops.py": "ccfe8c902a71a25f26a525bae785a38fa8bf1ef8d19e59fca73f6d18d23b6f11",
+  "tests/test_m8_workshops.py": "d9b8cdf38751ab89081c57ffcbb33943e587606b9486492d1bcf91548f54fe0e",
   "tests/test_m8d_candidates.py": "9634aaf7d72aa9a49ed3bdd65646c546ff70b21c1c000f3ddf8fe0f7df6872c3",
   "tests/test_m8d_replay.py": "0b0f537fe851e2652e952cdb7914788b17771556e1048e2a07df0333beb8b366",
   "tests/test_pg_review.py": "db1798b3d2ff8332f70f034d2441cf5355e9a646cb9fb0bd71382b870f14757c",
@@ -138,9 +139,7 @@
    "staged": 3
   },
   "ancestry": {
-   "tested": 1,
-   "blocked": 5,
-   "partial": 4
+   "tested": 10
   },
   "binding-technique": {
    "staged": 99,
@@ -188,7 +187,6 @@
   "S-ILLUSION": 2
  },
  "blocked_facets": {
-  "A-TRAIT": 5,
   "R-M8-03": 27,
   "P3-OTHER": 30,
   "B-INJURY": 3,
@@ -241,8 +239,6 @@
   "B-GEOMETRY": 7
  },
  "pending_facets": {
-  "A-OPPOSITION": 6,
-  "inherits that package's pending facets": 1,
   "B-ACQUIRE": 2,
   "E-COMPONENT-KEY": 1,
   "P-COMBAT": 24,
@@ -255,8 +251,7 @@
  },
  "acquisition": {
   "ancestry": {
-   "creator": 5,
-   "none": 5
+   "creator": 10
   },
   "enchantment": {
    "none": 99,

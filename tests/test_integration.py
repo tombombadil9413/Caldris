@@ -13,7 +13,7 @@ import test_m8_stream_b as sb
 import test_stream_a_rituals as ritual_tests
 import test_m8_creatures as creature_tests
 from test_m3 import Faces, HARM
-from engine import (atlas, bindings, characters as c, encounter, equipment as eq, kernel as k, portable,
+from engine import (ancestry, atlas, bindings, characters as c, encounter, equipment as eq, kernel as k, portable,
                     professions, quantities as q)
 
 ref = sb.ref
@@ -31,7 +31,8 @@ class Advertised(unittest.TestCase):
         self.assertIs(encounter.ITEM_REACTION_V2, True)
         # No proven native consumer exists for these: they stay unadvertised and their candidates stay gated.
         self.assertFalse(getattr(c, "ITEM_SCOPE_CAUSES_V2", False))
-        self.assertFalse(getattr(c, "ANCESTRY_NATIVE_TRAITS", frozenset()))
+        # M8 section 2: every formerly blocked ancestry trait has its consumer (test_m8_ancestry_traits).
+        self.assertEqual(c.ANCESTRY_NATIVE_TRAITS, {(key, trait) for key, traits in ancestry.BLOCKED.items() for trait in traits})
         self.assertLessEqual(professions.FACILITY_DM_ACTIONS, k.dm_actions())
 
 

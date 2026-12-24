@@ -246,7 +246,8 @@ class Round2Ancestry(unittest.TestCase):
         traits = {("ancestry.draconic", "scaled-extremities"),
                   ("ancestry.elf", "twilight-sight"),
                   ("ancestry.riverborn", "breath-control")}
-        blocked = self.create("blocked", self.doc("elf", {}))
+        with patch.object(c, "ANCESTRY_NATIVE_TRAITS", frozenset()):
+            blocked = self.create("blocked", self.doc("elf", {}))
         self.assertIn("not yet executable", blocked["invalid"])
         with patch.object(c, "ANCESTRY_NATIVE_TRAITS", traits, create=True):
             elf = self.create("elf", self.doc("elf", {}))

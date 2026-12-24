@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 
-from .resolution import CURRENTS, fields, integer, label, require
+from .resolution import CURRENTS, boolean, fields, identifier, integer, label, require
 
 PINS = {
     "ancestry.beastkin": "de4949b2ff7724c6d76c7ff922a49a1a8253a96b7982661fbd9ef0877195e1e8",
@@ -34,8 +34,8 @@ OPTIONS = {
     "ancestry.beastkin": {"sense": ("scent", "hearing"), "locomotion": ("climbing", "surefooted")},
     "ancestry.draconic": {"thermal": ("warm", "cold")},
 }
-# Authored traits with no native consumer (review/m8/ancestry/FACETS.md). A package holding any of them is not
-# selectable until the consumer exists; nothing is simulated in its place.
+# Authored traits that need a native consumer (review/m8/ancestry/FACETS.md). A package holding any of them is
+# selectable only while characters.ANCESTRY_NATIVE_TRAITS advertises that consumer; nothing is simulated in its place.
 BLOCKED = {
     "ancestry.draconic": {"scaled-extremities": "typed incidental noncombat abrasion HP path"},
     "ancestry.elf": {"twilight-sight": "ordinary versus total or magical darkness, distance and sight consumer"},
@@ -337,3 +337,103 @@ def voluntary_breath_seconds(db, actor, seconds, *, cause):
     if cause == "ordinary_voluntary_breath_holding" and native_trait_owner(db, actor, "ancestry.riverborn"):
         return integer(seconds * 2)
     return seconds
+
+
+# ---- Native consumers of the five traits above -------------------------------------------------------------------
+DM_ACTIONS = {"incidental_harm", "hold_breath"}
+LIGHT = ("ordinary_dim", "total_darkness", "magical_darkness")
+
+
+def residence_days(db):
+    """"At least a week" in the installed world's own calendar; seven days where none names its weekdays."""
+    for (body,) in db.execute("SELECT body FROM canon WHERE kind='calendar' ORDER BY id"):
+        week = json.loads(body).get("weekdays")
+        if week:
+            return len(week)
+    return 7
+
+
+def surroundings(db, ident, actor, terms, sighted):
+    """The DM's typed circumstances of one check, as a signed modifier. The DM states each penalty; the engine decides
+    only whether this character's ancestry removes it, or grants the authored acclimation bonus.
+      passage: a tight space the body and carried gear physically fit, with its squeezing penalty (Small passage).
+      lighting: the effective light on a sight-reliant check, with its penalty (Twilight sight).
+      acclimation: one ordinary environmental check after a week's residence, once for each environment (Acclimation)."""
+    fields(terms, (), ("passage", "lighting", "acclimation"))
+    require(terms, "declare a surrounding")
+    change = 0
+    if "passage" in terms:
+        p = terms["passage"]
+        fields(p, ("squeezing", "fits"))
+        require(p["fits"] is True, "the body and carried gear must physically fit")
+        penalty = integer(p["squeezing"], 1, 20)
+        change -= 0 if native_trait_owner(db, actor, "ancestry.halfling") else penalty
+    if "lighting" in terms:
+        p = terms["lighting"]
+        fields(p, ("light", "distance_m", "penalty"))
+        require(sighted, "lighting affects a sight-reliant check")
+        require(p["light"] in LIGHT, "unknown lighting")
+        penalty = integer(p["penalty"], 1, 20)
+        change -= 0 if twilight_illumination(db, actor, p["light"], p["distance_m"]) == "ordinary_daylight" else penalty
+    if "acclimation" in terms:
+        p = terms["acclimation"]
+        fields(p, ("environment", "resided_days", "basis"))
+        label(p["basis"])
+        environment = identifier(p["environment"])
+        require(native_trait_owner(db, actor, "ancestry.human"), "acclimation not held")
+        require(integer(p["resided_days"]) >= residence_days(db), "acclimation needs a week of residence")
+        used = actor.get("acclimated", [])
+        require(environment not in used, "acclimation already used for this environment")
+        actor["acclimated"] = sorted([*used, environment])
+        from .encounter import save
+        save(db, ident, actor)
+        change += 2
+    return change
+
+
+def validate_acclimated(db, actor):
+    used = actor["acclimated"]
+    require(isinstance(used, list) and used and used == sorted(set(map(identifier, used)))
+            and native_trait_owner(db, actor, "ancestry.human"), "invalid acclimation record")
+
+
+def dispatch(db, a, rolls):
+    from . import characters as c, encounter as e
+    who = identifier(a["actor"])
+    actor = c.load(db, who)
+    fighting = bool(db.execute("SELECT active FROM encounter_guard").fetchone()[0])
+    if a["op"] == "incidental_harm":
+        # A scrape or rough surface outside combat. Anything large enough to threaten an injury or 0 HP is not incidental.
+        fields(a, ("op", "actor", "cause", "loss", "reason", "public"))
+        label(a["reason"])
+        e.living(actor, True)
+        require(not fighting, "incidental harm belongs outside combat")
+        require(a["cause"] in ("incidental_noncombat_abrasion", "noncombat_rough_surface"), "unknown incidental cause")
+        declared = integer(a["loss"], 1)
+        require(2 * declared < c.derived(db, actor)["maxima"]["hp"] and declared < actor["resources"]["hp"],
+                "too severe for incidental harm")
+        loss = incidental_abrasion(db, actor, declared, cause=a["cause"])
+        dealt = e.damage(db, who, actor, [dict(type="abrasion", raw=loss, armor=False, traits=[])], "abrasion",
+                         dict(dr=0, penetration=0, susceptibility="ordinary", wound="acute", lethal=False, injury_dc=1,
+                              binary="threshold"), rolls) if loss else 0
+        e.save(db, who, actor)
+        out = dict(damage=dealt, reduced=declared - loss, resources=actor["resources"])
+        if rolls.records:
+            from .adjudication import projection
+            out["rolls"] = projection(rolls.records, {})
+    else:
+        # The DM supplies the ordinary limit for this person and situation; the engine owns the doubling and the clock.
+        fields(a, ("op", "actor", "baseline_seconds", "seconds", "basis", "public"))
+        label(a["basis"])
+        e.living(actor, True)
+        limit = voluntary_breath_seconds(db, actor, integer(a["baseline_seconds"], 1), cause="ordinary_voluntary_breath_holding")
+        seconds = integer(a["seconds"], 1)
+        require(seconds <= limit, f"beyond the voluntary limit of {limit} seconds")
+        out = dict(limit_seconds=limit)
+        if fighting:   # rounds own the clock: the DM compares elapsed rounds with this limit
+            out["held_seconds"] = 0
+        else:
+            interval, held = e.timed_activity(db, who, actor, seconds, True)
+            e.save(db, who, actor)
+            out.update(interval, held_seconds=held)
+    return out if boolean(a["public"]) else {"concealed": True}

@@ -1,10 +1,11 @@
 """AW-01 (independent authored-world gate 1954dc4): launch readiness recognizes supported authored ancestry packages
 and refuses unavailable, unreviewed or tampered ones. Synthetic saves only."""
 import json
+from unittest import mock
 
 import test_m8_ancestry_runtime as rt
 from test_m61 import ready
-from engine import ancestry, kernel, scope, world
+from engine import ancestry, characters, kernel, scope, world
 
 
 class AuthoredAncestryReadiness(rt.Runtime):
@@ -30,6 +31,7 @@ class AuthoredAncestryReadiness(rt.Runtime):
         for name in ("dwarf", "orc", "beastkin", "mixed_heritage"):
             self.assertTrue(check(name)["ready"], name)
 
+    @mock.patch.object(characters, "ANCESTRY_NATIVE_TRAITS", frozenset())   # the gate itself, with no consumer advertised
     def test_packages_with_unexecutable_traits_are_refused(self):
         blocked = ("ancestry.human", "ancestry.elf", "ancestry.halfling", "ancestry.draconic")
         check = self.install({k.split(".")[1]: ancestry.ref(k) for k in blocked})

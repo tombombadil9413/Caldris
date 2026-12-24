@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
 from authoring.character_example import content, draft
 from authoring import ancestry_program as ancestry
@@ -173,6 +174,7 @@ class Ancestry(unittest.TestCase):
         self.assertFalse(self.db.execute("SELECT 1 FROM actor").fetchone())
 
 
+    @mock.patch.object(characters, "ANCESTRY_NATIVE_TRAITS", frozenset())   # the gate itself, with no consumer advertised
     def test_existing_staged_gate_and_portable_reader_remain_in_effect(self):
         doc = draft()
         origin = kernel.lookup(self.db, doc["origin"]["id"], doc["origin"]["version"])

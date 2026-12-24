@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class HostSession(test_beta_staging.StagingWorkflow):
     test_reviewed_edition_stages_inactive_with_a_redacted_receipt = None
-    test_an_unexecutable_starting_ancestry_stops_at_readiness = None
+    test_an_unexecutable_starting_choice_stops_at_readiness = None
+    test_a_formerly_blocked_ancestry_is_ready = None
     test_refusals_before_any_import = None
     test_a_changed_catalogue_archive_or_launch_manifest_is_refused = None
 

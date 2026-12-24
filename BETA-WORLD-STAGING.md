@@ -29,19 +29,7 @@ Each playable origin must name only these:
 - **spells:** spells with an executable program (see the [readiness ledger](review/m8/ledger.json); 181 spells are still staged);
 - **gear:** records present in the catalogues.
 
-At this build the executable reviewed ancestries are `ancestry.beastkin`, `ancestry.dwarf`, `ancestry.fae_blooded`,
-`ancestry.mixed_heritage` and `ancestry.orc`. The other five are blocked, each by one trait with no native consumer:
-
-| Ancestry | Blocking trait |
-| --- | --- |
-| `ancestry.draconic` | `scaled-extremities` |
-| `ancestry.elf` | `twilight-sight` |
-| `ancestry.halfling` | `small-passage` |
-| `ancestry.human` | `acclimation` |
-| `ancestry.riverborn` | `breath-control` |
-
-Readiness refuses an origin offering a blocked ancestry and names the trait. Do not change the world to get around
-this; report it.
+All ten reviewed ancestries are executable. An origin offers only the ones its author lists.
 
 ## 2. Run the workflow
 

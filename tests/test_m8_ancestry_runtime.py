@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sqlite3
 import unittest
+from unittest import mock
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from authoring.character_example import content, draft
@@ -85,6 +86,7 @@ class Runtime(unittest.TestCase):
         self.assertNotIn("ancestry", views.view(self.db, dict(view="sheet", viewer="legacy", args={}))["data"])
         portable.validate(self.db)
 
+    @mock.patch.object(characters, "ANCESTRY_NATIVE_TRAITS", frozenset())   # the gate itself, with no consumer advertised
     def test_blocked_traits_are_refused_by_name_and_listed_for_the_creator(self):
         for key, trait in (("elf", "twilight-sight"), ("draconic", "scaled-extremities"), ("halfling", "small-passage"),
                            ("human", "acclimation")):
@@ -103,6 +105,7 @@ class Runtime(unittest.TestCase):
                          ["ancestry.beastkin", "ancestry.dwarf", "ancestry.fae_blooded", "ancestry.orc"])
         self.assertNotIn("ancestry.riverborn", options)   # the origin allowlist governs what is offered
 
+    @mock.patch.object(characters, "ANCESTRY_NATIVE_TRAITS", frozenset())   # the gate itself, with no consumer advertised
     def test_r_m8_11_mixed_heritage_takes_one_full_package_from_the_selected_heritages(self):
         good = dict(heritages=["ancestry.orc", "ancestry.elf"], package="ancestry.orc", package_choices={})
         actor = self.create("mixed", self.doc("mixed_heritage", good))
@@ -166,6 +169,7 @@ class Runtime(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate trait scope claim"):
             self.check("dwarf", "Lore", [dup, dup])
 
+    @mock.patch.object(characters, "ANCESTRY_NATIVE_TRAITS", frozenset())   # the gate itself, with no consumer advertised
     def test_tampered_or_misplaced_selections_fail_validation(self):
         self.create("beast", self.doc("beastkin", {"sense": "hearing", "locomotion": "climbing"}))
         self.create("legacy", dict(draft(), origin=self.origin))

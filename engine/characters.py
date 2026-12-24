@@ -351,6 +351,12 @@ def draft_view(db, ident):
     return result
 
 
+# Section 2 (ancestries): each trait below has its consumer in ancestry.py (surroundings, incidental_harm, hold_breath).
+ANCESTRY_NATIVE_TRAITS = frozenset({
+    ("ancestry.draconic","scaled-extremities"),("ancestry.elf","twilight-sight"),("ancestry.halfling","small-passage"),
+    ("ancestry.human","acclimation"),("ancestry.riverborn","breath-control")})
+
+
 def heritage_options(db, allowed):
     from .ancestry import options
     return options(db, allowed)
@@ -451,7 +457,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False, *, cause=None):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -514,6 +520,10 @@ def check_terms(db, action, dm=False, *, cause=None):
         holds = {r[0] for r in db.execute("select kind from condition_instance where target=? and cause='spell'", (action["actor"],))}
         require(not holds & {"unseeing", "nightmare"}, "the creature cannot see")
         dreaded = "misdirected" in holds and action["sight"] in ("navigation", "locate")
+    if "surroundings" in action:
+        require(dm, "DM adjudication required")
+        from .ancestry import surroundings
+        spell_bonus += surroundings(db, action["actor"], actor, action["surroundings"], "sight" in action)
     if "against" in action:
         require(action["against"] in ("intimidation", "fear"), "unknown resisted influence")
         if context == "resistance" and action["against"] == "intimidation":
@@ -535,7 +545,7 @@ def check_terms(db, action, dm=False, *, cause=None):
         require(dm, "DM adjudication required")
         from .features import opening_dc
         dc = opening_dc(db, action["actor"], action["opening"], integer(dc, 1))
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
@@ -709,7 +719,7 @@ def dispatch(db,a,rev,rng,aid,slot):
     actor=load(db,ident)
     require(actor.get("life","alive")!="dead","true death is irreversible")
     if op!="rest": require(actor["resources"]["hp"]>0,"actor incapacitated")
-    require("creature" not in actor or op in ("spend_resource","rest"),"creatures do not progress as characters")
+    require("creature" not in actor and "npc" not in actor or op in ("spend_resource","rest"),"creatures do not progress as characters")
     before=derived(db,actor)
     result={}
     if op=="award_xp":
@@ -970,6 +980,20 @@ def validate_draft_fields(doc):
 
 
 
+def npc_name(db,ref):
+    """The authored name of a world or catalogue NPC."""
+    data=record(db,ref,{"npc"})
+    return label(data["name"] if "name" in data else kernel.lookup(db,ref["id"],ref["version"])["name"],200)
+
+
+def validate_npc(db,ident,actor):
+    """A simple NPC sheet (commerce.npc_sheet) holds goods, coin and duties. It never claims an authored ability."""
+    fields(actor["npc"],("id","version"))
+    require(ident==actor["npc"]["id"] and "creature" not in actor and actor["profile"]=={"name":npc_name(db,actor["npc"])},"NPC identity mismatch")
+    require(not any(actor["stats"].values()) and not actor["skills"] and not actor["perks"] and not actor["spells"]
+            and actor["aptitude"]=="Unkindled" and actor["xp"]==0 and actor["bonus_points"]==0,"a simple NPC sheet claims no ability")
+
+
 def validate_actor(db,ident,actor):
     identifier(ident)
     if "creature" in actor:  # M8E: a pinned archetype sheet, not a created character
@@ -1030,7 +1054,8 @@ def validate_actor(db,ident,actor):
             require(b["channel"].startswith("recovery:"),"invalid reserved rest benefit")
     for project,item in actor.get("research",{}).items():
         identifier(project);integer(item["next"],0,5);integer(item["elapsed"]);record(db,item["spell"],{"spell"})
-    if "creature" not in actor:
+    if "npc" in actor: validate_npc(db,ident,actor)
+    elif "creature" not in actor:
         fields(actor["profile"],PROFILE)
         for key,value in actor["profile"].items():
             if key=="age": integer(value)
@@ -1045,7 +1070,10 @@ def validate_actor(db,ident,actor):
         require(actor.get("wounds",[])==[i["type"] for i in injuries],"injury record mismatch")
     integer(actor.get("mana_seconds",0),0,3599)
     view=derived(db,actor)
-    creature="creature" in actor
+    creature="creature" in actor or "npc" in actor
+    if "acclimated" in actor:
+        from .ancestry import validate_acclimated
+        validate_acclimated(db,actor)
     require(creature or view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
     require(actor["aptitude"] in ("Kindled","Unkindled"),"invalid saved aptitude")
     require(type(actor["copper"]) is int and actor["copper"] >= 0, "invalid copper")

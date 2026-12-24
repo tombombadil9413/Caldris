@@ -16,7 +16,7 @@ No engine change. Evidence: `tests/test_m8_workshops.py`.
 
 The ledger no longer records the workshop record as a block on recipes and formulas. It is a play-time restriction.
 
-### Open for the player
+### Rulings (both approved 2026-12-24)
 
 - **S1-01 · scroll inscription cost.** The scroll text says the creator pays and records the casting energy, but its
   amount is unauthored (`production_mana_cost_draft` is null). The spells for Light and Alarm are also unmapped, so
@@ -26,3 +26,38 @@ The ledger no longer records the workshop record as a block on recipes and formu
   activated world can buy a weapon, armour, food or an ingredient. Trade itself works between sheets that own goods.
 
 Full regression: 762 tests pass on Python 3.12 and 3.13.
+
+## Shops (S1-02)
+
+`npc_sheet` and `npc_stock` (DM only) and the player `market` view, in `engine/commerce.py`. No schema change.
+Trade, offers, prices and workshops are the existing ones. Evidence: `RealModeShops` in `tests/test_m8_workshops.py`,
+where a player buys ingredients from a canon NPC and forges a dagger at that NPC's workshop.
+
+On a disposable activated copy of the private world (redacted counts): 170 of 170 NPCs accept a sheet, and 362 of 410
+catalogue goods can be stocked. The rest are the 46 staged consumables and the two stored-mana doses, which must be made.
+
+The scroll ruling (S1-01) is recorded. All three scrolls share one stored-spell mechanism and two need their spell
+first, so they are built in the spell section.
+
+## Section 2 · ancestries
+
+All ten are selectable. Evidence: `tests/test_m8_ancestry_traits.py`.
+
+| Trait | Consumer |
+|---|---|
+| Halfling small passage | removes a declared squeezing penalty when the body and gear fit |
+| Elf twilight sight | removes a declared penalty for ordinary dim light within 30 m on a sight check |
+| Human acclimation | +2 on one environmental check after a week's residence, once for each environment |
+| Draconic scaled extremities | 1 HP less from incidental abrasion outside combat, never below zero |
+| Riverborn breath control | doubles the DM's ordinary breath limit; the time is really spent |
+
+Every check bonus of every ancestry is now also shown to count exactly once through the real check route.
+
+### Interpretations for review
+
+- **S2-01.** "At least a week" is one week of the installed calendar, or seven days where the world names no weekdays.
+- **S2-02.** "One ordinary environmental acclimation check" is read as once for each environment, not once in a lifetime.
+- **S2-03.** The authored text gives no squeezing, dim-light or breath numbers, so the DM states them. None is invented.
+- Attacks have no lighting term, so Twilight sight has nothing to remove there. The protocol tells the DM so.
+
+Full regression: 773 tests pass on Python 3.12 and 3.13.

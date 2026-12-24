@@ -210,17 +210,17 @@ def main(out):
                          **({"locked_by": unreachable} if unreachable else {}))
         elif kind == "ancestry" and ident in ancestry.PINS and version == 1 \
                 and hashlib.sha256(doc["data"]["m6_source"].encode()).hexdigest() == ancestry.PINS[ident]:
-            # M8C: whole packages only. Selectable iff no authored trait is blocked; resistance scopes are partial.
+            # M8C: whole packages only. Selectable iff no authored trait is blocked. Resistance scopes run in the DM's
+            # resistance check (and Grounded stance in a shove): no engine event yet generates the other causes.
             checks = ancestry.CHECKS.get(ident, ())
-            pending = {c.trait: "A-OPPOSITION" for c in checks if c.context == "resistance"}
-            blocked = {t: "A-TRAIT" for t in ancestry.BLOCKED.get(ident, {})}
-            if ident == ancestry.MIXED:
-                pending = {"selected package": "inherits that package's pending facets"}
+            pending = {}
+            blocked = {t: "A-TRAIT" for t in ancestry.blockers(ident)}
             state = "blocked" if blocked else "partial" if pending else ("tested" if tests[ident] else "mapped")
             entry.update(status=state, mapping="engine/ancestry.py (M8.1)", family_handler="M8C.ancestry",
                          executable=not blocked, acquisition="creator" if not blocked else "none", evidence="native",
                          covers=(["R-M8-11 selection"] if ident == ancestry.MIXED else [])
-                         + [f"check:{c.purpose}" for c in checks if c.context == "active"],
+                         + [f"check:{c.purpose}" for c in checks]
+                         + [f"trait:{t}" for t in ancestry.BLOCKED.get(ident, {}) if t not in blocked],
                          pending=pending, blocked=blocked, tests=tests[ident])
         elif kind == "enchantment" and (ident in bindings.CATALOGUE_BINDINGS or ident in bindings.REACTION_CANDIDATES) \
                 and bindings.catalogue_effect(dict(id=ident, version=version), doc["data"]) is not None:

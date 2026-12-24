@@ -132,6 +132,14 @@ def consumable(ref,data):
     return consumable_program(ref,data)
 
 
+def usable_consumable(ref,data):
+    """Whether some native path uses this consumable: a program, or one of the dedicated consumers below. Trade asks this."""
+    from .catalogue_map import AREA_DOSES
+    if ref["id"] in AREA_DOSES or ref["id"] in (ENDURANCE_KEY,"consumable.repair_resin"):
+        return type(ref["version"]) is int and ref["version"]==1
+    return bool(consumable(ref,data))
+
+
 def consumable_effect(db,ident,ref,channel,power,seconds):
     """QA-007: each dose keeps its own expiry; identical enhancements do not stack because protection() projects
     only the strongest active consumable effect per channel, and a check effect is claimed once per source."""
