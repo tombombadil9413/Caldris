@@ -1,0 +1,1 @@
+py3.12 parts=80 ok=80 tests=944
