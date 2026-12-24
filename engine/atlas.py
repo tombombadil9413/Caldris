@@ -153,7 +153,9 @@ def audit(db):
             require(r["mode"] in route["modes"] and (not terms.get("returning") or route["direction"]=="both")
                     and terms["route_version"]==route["version"] and terms["origin_version"]==world.item(db,r["origin"])["version"]
                     and terms["destination_version"]==world.item(db,edge[0])["version"],"invalid travel pin")
-            require(r["duration"]==duration(route,r["mode"],terms["weather_percent"],terms.get("vessel_km_day"),pinned_pace(terms)),"wrong travel duration")
+            due=duration(route,r["mode"],terms["weather_percent"],terms.get("vessel_km_day"),pinned_pace(terms))
+            if "wind_seconds" in terms: due=windy(due,integer(terms["wind_seconds"],1))
+            require(r["duration"]==due,"wrong travel duration")
             integer(r["started"],0,kernel.state(db)["seconds"])
             if r["active_since"] is not None:
                 integer(r["active_since"],r["started"],kernel.state(db)["seconds"])
@@ -203,10 +205,20 @@ def plan(db, actor, route, mode, weather_percent=100, vessel_km_day=None, pace="
     out = dict(destination=link[0],seconds=duration(data,mode,weather_percent,vessel_km_day,effects),distance_m=data["distance_m"])
     if effects:
         out["perk_pace"] = effects   # pinned on the journey so a later respec cannot change its audit
+    from .workings import wind
+    blown = wind(db, actor) if mode not in world.VESSELS else 0
+    if blown:   # Air Passage: land speed +50% while it lasts, pinned like any other pace
+        out["wind_seconds"] = blown
+        out["seconds"] = windy(out["seconds"], blown)
     return out
 
 
 PACE = ("walk_speed_pct", "foot_terrain_bonus")
+
+
+def windy(seconds, blown):
+    """Travel time when the first `blown` seconds run at one and a half times the pace."""
+    return -(-2 * seconds // 3) if 3 * blown >= 2 * seconds else seconds - blown // 2
 
 
 def pinned_pace(terms):
@@ -334,7 +346,7 @@ def check_action(db,a):
     # A third party casting a reaction for the defender must be with them.
     for key in ("reaction_spell","target_reaction"):
         spec=a.get(key)
-        if isinstance(spec,dict) and spec.get("caster") and a.get("target") and spec["caster"]!=a["target"]:
+        if isinstance(spec,dict) and spec.get("caster") and "relay" not in spec and a.get("target") and spec["caster"]!=a["target"]:
             together(db,[spec["caster"],a["target"]])
     if op=="open_offer":
         actor=a["merchant"]
@@ -483,6 +495,8 @@ def travel(db, a, event):
         pins["pace_divisor"]=divisor
     if "perk_pace" in terms:
         pins["perk_pace"]=terms["perk_pace"]
+    if "wind_seconds" in terms:
+        pins["wind_seconds"]=terms["wind_seconds"]
     db.execute("INSERT INTO scheduled VALUES(?,?,?,0,0,0)", (event,due,"Arrival"))
     db.execute("INSERT INTO journey VALUES(?,?,?,?,?,?)", (actor,a["route"],terms["destination"],due,event,a["mode"]))
     db.execute("""INSERT INTO journey_state(actor,origin,started,duration,active_since,status,terms)

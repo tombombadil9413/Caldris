@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 from beta import stage_world
+from test_m3 import fixture_records
 from test_m4 import records
 from test_m61 import ready
 
@@ -66,11 +67,19 @@ class StagingWorkflow(unittest.TestCase):
             self.assertIn(expected, names)
 
     def test_an_unexecutable_starting_choice_stops_at_readiness(self):
-        # Every reviewed ancestry is executable since M8 section 2, so the stop is shown with a staged starting spell.
+        # Every catalogue ancestry and spell is executable since M8 section 7, so the stop is shown with a synthetic spell
+        # that carries authored text and no program.
         path = self.plan(ancestry=("ancestry.human", 1))
         envelope = Path(json.loads(path.read_text())["envelope"])
         body = json.loads(envelope.read_text())
-        body["catalogue"][0]["data"]["spells"] = [dict(id="arcane.alarm", version=1)]
+        spell = deepcopy(next(r for r in fixture_records() if r["kind"] == "spell"))
+        spell.update(id="test.unmapped", version=1)
+        data = spell["data"]
+        data["authored"] = dict(id="test.unmapped", name="Synthetic unmapped spell", revision=1, visibility="dm_only",
+                                currents=data["currents"], tier=data["tier"], base_mp=data["mp"])
+        spell["data"].pop("program", None)
+        body["catalogue"].insert(0, spell)
+        body["catalogue"][1]["data"]["spells"] = [dict(id="test.unmapped", version=1)]
         envelope.write_text(json.dumps(body))
         receipt = stage_world.stage(path)
         self.assertEqual(receipt["stopped_at"], "world-ready")

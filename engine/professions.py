@@ -51,7 +51,8 @@ def validate_contract(kind,data,refs,*,derived=False):
             integer(b["damage_flat"],1,1000)
     if "production" not in data: return
     p=data["production"]
-    fields(p,("type","attribute","base_dc","quality_limit","mp","tier","severe","exceptional","extraordinary"),("binding","repair_points","vessel_entry","risk","salvage","composite","capture"))
+    fields(p,("type","attribute","base_dc","quality_limit","mp","tier","severe","exceptional","extraordinary"),("binding","repair_points","vessel_entry","risk","salvage","composite","capture","inscribe"))
+    if "inscribe" in p: require(p["type"]=="alchemy" and p["mp"]==0 and label(p["inscribe"]),"a scroll is alchemy that costs its spell's own mana")
     typ=p["type"];tier=integer(p["tier"],0,5)
     require(typ in ("craft","alchemy","enchant","repair") and p["attribute"] in ATTRIBUTES and p["quality_limit"] in eq.QUALITIES,"invalid production terms")
     integer(p["mp"]);integer(p["base_dc"],1,100)
@@ -171,6 +172,9 @@ def validate_imprint(db, ref, value):
         require(db.execute("select 1 from identity_ref where id=? and kind='place'", (identifier(value),)).fetchone(), "an anchor stands at an authored place")
     elif kind == "text":
         label(value, 120)
+    elif kind == "potency":   # a scroll: the maker's own terms when the spell was written and paid for
+        fields(value, ("INT", "SPI", "prof", "affinity"))
+        integer(value["INT"], -5, 30); integer(value["SPI"], -10, 30); integer(value["prof"], 0, 10); integer(value["affinity"], 0, 1)
     else:
         require(value in kind, "choose one of: " + ", ".join(kind))
 
@@ -180,8 +184,8 @@ def maker_choice(db, ident, recipe_data, value):
     from .catalogue_map import IMPRINTS
     ref = recipe_data["outputs"][0]["entry"] if recipe_data.get("outputs") else {"id": ""}
     kind = IMPRINTS.get(ref["id"])
-    require((value is not None) == (kind is not None and kind != "check"),
-            "state what the dose is prepared for" if kind and kind != "check" else "this recipe fixes no choice")
+    require((value is not None) == (kind is not None and kind not in ("check", "potency")),
+            "state what the dose is prepared for" if kind and kind not in ("check", "potency") else "this recipe fixes no choice")
     if value is not None:
         validate_imprint(db, ref, value)
         if kind == "anchor":
@@ -214,7 +218,8 @@ def item_states(db, viewer):
             continue
         out.append(dict(item=f["source"], effect_on="this place", feature=f["id"], at=f["label"], **t,
                         **({"effect": f["effect"], "ends": f["due"]} if f["effect"] else {})))
-    return out
+    from .workings import active
+    return out + active(db, viewer)
 
 
 def sees_by_item(db, ident, light, distance):
@@ -647,6 +652,13 @@ def start(db,actor,a):
     data=recipe(db,a["recipe"]);p=data["production"]
     imprint=maker_choice(db,a["actor"],data,a.get("imprint"))
     batch=integer(a["batch"],1,10000)
+    if "inscribe" in p:   # the spell's normal mana, once for each scroll, paid now by a maker who knows the spell
+        from .catalogue_map import spell_program
+        from .workings import potency
+        ref=dict(id=p["inscribe"],version=1);entry=c.record(db,ref,{"spell"});prog=spell_program(ref,entry)
+        plan=combat.spell_plan(db,dict(requirements=prog["requirements"],distance_m=0),actor,ref,entry,"ritual" in prog)
+        imprint=potency(plan)
+        data=dict(data,production=dict(p,mp=plan["cost"]))
     station(db,actor,a["station"],data,batch,ident=a["actor"])
     quality=a["quality"]
     require(quality in eq.QUALITIES and eq.QUALITIES.index(quality)<=eq.QUALITIES.index(p["quality_limit"]),"material quality limit")
@@ -804,7 +816,7 @@ def project_action(db,actor,a,rolls):
             aid=eq.focus_bonus(db,actor,"enchanting",currents)
         if "resin" in project and "last_degree" not in project:
             aid += 2  # The one authored check; subsequent rework uses its ordinary interval and check.
-        if project.get("tempered"): aid+=2   # Tempering Frame, to the final Smithing check
+        if project.get("tempered"): aid+=2 if project["tempered"] is True else project["tempered"]   # Tempering Frame, or a linked spell
         quality_dc=QUALITY_DC[q] if p["type"] in ("craft","alchemy") else 0
         if mundane_object(db,data):
             # M8.1 perks: Methodical Craftsman (+2; the known recipe and validated station are the design and tools),
@@ -818,7 +830,7 @@ def project_action(db,actor,a,rolls):
             if project.get("method")=="check" and "last_degree" not in project: aid+=c.perk_effect(db,actor,"method_check")
         from .ancestry import skill_bonus
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
-                          WORKSHOP[w["grade"]]+aid+skill_bonus(actor,data["skill"]),p["base_dc"]+quality_dc,who=actor)  # R-M8-07(b)
+                          max(WORKSHOP[w["grade"]],forge(db,a["actor"],data))+aid+skill_bonus(actor,data["skill"]),p["base_dc"]+quality_dc,who=actor)  # R-M8-07(b)
         degree=check["degree"]
         if degree=="severe failure":
             project["status"] = "failed"
@@ -844,6 +856,14 @@ def project_action(db,actor,a,rolls):
     if fixed_station(project["station"]):
         result["station"] = "fixed workshop"
     return result
+
+
+def forge(db,ident,data):
+    """Forge of Embers: +3 to eligible Smithing checks at its forge, in place of a smaller workshop bonus."""
+    if data["skill"]!="Smithing": return -99
+    from .workings import place_best
+    best=place_best(db,ident,"smithing")
+    return best[1]["smithing"] if best else -99
 
 
 def mundane_object(db,data):
@@ -873,7 +893,7 @@ def validate_projects(db,actor,ident=None):
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
         fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint","method","tempered"))
-        require(proj.get("tempered",True) is True and proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
+        require((proj.get("tempered",True) is True or proj["tempered"] in (2,3)) and proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
         if "imprint" in proj:
             validate_imprint(db, data["outputs"][0]["entry"], proj["imprint"])
@@ -1012,7 +1032,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene")}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene","cast","attested")}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     if "area" in a:
         require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")
@@ -1134,6 +1154,15 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             require("scene" in a and "area" not in a and "target_lot" not in a, "DM scene adjudication required")
             result, spent = scene_use(db, actor, ident, g, prog, a["scene"], a.get("safe",False), factor, rolls)
             g=eq.lot(actor,a["lot"])
+        elif "scroll" in (dedicated(g["entry"],data) or {}):
+            from .workings import read_scroll
+            require("cast" in a and "area" not in a and "target_lot" not in a and "imprint" in g, "declare the casting; this scroll needs its maker's record")
+            made, spell = g["imprint"], dedicated(g["entry"],data)["scroll"]
+            eq.take(actor,g,1)
+            actor["carried_g"]=eq.mass(db,actor);combat.save(db,ident,actor)
+            result = {"released": spell, "cast": read_scroll(db, ident, made, spell, a, rolls)}
+            actor = c.load(db, ident)
+            spent = False
         elif "capture" in g:
             from .catalogue_map import capture_terms
             require(getattr(c, "CAPTURE_ESCROW_V1", False) and "area" not in a and "target_lot" not in a,

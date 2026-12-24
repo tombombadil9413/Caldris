@@ -442,6 +442,14 @@ def still_active(db, ident, ref):
                            (ident, ref["id"])).fetchone(), "this binding is still at work")
 
 
+def stasis_ready(db, who, other):
+    require(other.get("life", "alive") in ("alive", "dead"), "a dying creature must first be stabilized")
+    require(other.get("life") == "dead" or other["resources"]["hp"] > 0, "a living occupant must be able to consent")
+    require(not db.execute("select 1 from combatant where actor=?", (who,)).fetchone(), "leave the battle order first")
+    require("ritual" not in other and "assigned_work" not in other, "the occupant's work must end first")
+    require(not e.maintained(db, who), "the occupant must stop concentrating")
+
+
 def use(db, a, rolls):
     from . import atlas, features
     from .bindings import definition, energy_at
@@ -498,11 +506,7 @@ def use(db, a, rolls):
         if "injury_id" in scene:
             require(any(i["id"] == scene["injury_id"] and i["type"] == "structural" for i in other.get("injuries", [])), "name one structural injury")
     if act == "stasis":
-        require(other.get("life", "alive") in ("alive", "dead"), "a dying creature must first be stabilized")
-        require(other.get("life") == "dead" or other["resources"]["hp"] > 0, "a living occupant must be able to consent")
-        require(not db.execute("select 1 from combatant where actor=?", (who,)).fetchone(), "leave the battle order first")
-        require("ritual" not in other and "assigned_work" not in other, "the occupant's work must end first")
-        require(not e.maintained(db, who), "the occupant must stop concentrating")
+        stasis_ready(db, who, other)
     if act == "step": require(not e.movement_held(db, ident), "release the hold first")
     if act == "cone": exposed, people = exposure(db, ident, scene, work)
     if act == "disjoin":

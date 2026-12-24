@@ -192,7 +192,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
-    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op in ("use_item","command_allies","vanish","rally","use_binding","character_check","train","study_spell")):
+    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op in ("use_item","command_allies","vanish","rally","use_binding","use_working","character_check","train","study_spell")):
         # Round two A1: no overlapping activity while a ritual is in progress (a battle start interrupts it).
         row=db.execute("select json_type(document,'$.ritual') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"continue or cancel the ritual in progress first")
@@ -254,6 +254,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in enchanting.DM_ACTIONS:
         require(dm,"DM adjudication required")
         return enchanting.dispatch(db,a,aid,slot,encounter.Rolls(rng))
+    from . import workings
+    if op in workings.DM_ACTIONS:
+        require(dm,"DM adjudication required")
+        return workings.dispatch(db,a,aid,slot,encounter.Rolls(rng))
     if op in encounter.ACTIONS:
         return encounter.dispatch(db,a,aid,slot,rng)
     if op in characters.ACTIONS:
@@ -326,9 +330,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, techniques, timeline, zones, enchanting
+    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, techniques, timeline, zones, enchanting, workings
     return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS | professions.FACILITY_DM_ACTIONS
-            | commerce.DM_NPC_ACTIONS | techniques.DM_ACTIONS | enchanting.DM_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
+            | commerce.DM_NPC_ACTIONS | techniques.DM_ACTIONS | enchanting.DM_ACTIONS | workings.DM_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
 
 
 def item_scope_adjudication(action):
@@ -360,6 +364,7 @@ def transact(db,q,rng=None,*,dm=False):
                       and not relentless_claim(a)
                       and not (a.get("op")=="use_item" and ("area" in a or "scene" in a))   # B1: thrown area exposure; an item's scene
                       and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
+                      and not (a.get("op") in ("cast","ritual","use_item") and "scene" in (a.get("cast") if isinstance(a.get("cast"),dict) else a))   # section 7: the scene of a working
                       and not (a.get("op")=="ritual" and a.get("attested"))      # A1: site and material prerequisites
                       and not (a.get("op")=="cast" and (a.get("observed")=="attested" or "circumstance" in a
                                or (isinstance(a.get("counter"),dict) and a["counter"].get("observed")=="attested")))   # A3: observation, changed circumstances

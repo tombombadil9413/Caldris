@@ -2,6 +2,7 @@
 from contextlib import closing
 import copy
 import unittest
+from unittest import mock
 
 from engine import ancestry, author, bindings, catalogue_integration as ci, catalogue_map as cm
 from engine import characters as c, encounter, equipment as eq, kernel as k, portable, professions, quantities as q
@@ -170,7 +171,10 @@ class StreamB(unittest.TestCase):
                 cm.production_plan(crafted, data | tamper)
         staged = ref("consumable.scroll_gust")
         data = c.record(self.db, staged, {"consumable"})
-        self.assertIsNone(professions.consumable(staged, data | {"use": {"pool": "hp"}}))
+        self.assertNotIn("use", professions.consumable(staged, data | {"use": {"pool": "hp"}}))
+        with mock.patch.dict(cm.CONSUMABLE_PINS):   # an unpinned catalogue row never falls back to a legacy use
+            del cm.CONSUMABLE_PINS["consumable.scroll_gust"]
+            self.assertIsNone(professions.consumable(staged, data | {"use": {"pool": "hp"}}))
 
     def test_area_candidate_authority_radius_refusal_and_target_specific_damage(self):
         self.make("npc")

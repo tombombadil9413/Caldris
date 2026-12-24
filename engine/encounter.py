@@ -77,9 +77,9 @@ def stop_effect(db,ident):
     if vit:
         from .professions import reconcile_stored
         for who in vit: reconcile_stored(db,who)
-    for companion in (":burden",":retaliation"):   # a burden or retaliation ends with its benefit
-        if db.execute("select 1 from effect where id=?",(ident+companion,)).fetchone():
-            stop_effect(db,ident+companion)
+    # A burden, a retaliation, and each further part of one working end with it.
+    for (part,) in db.execute("select id from effect where substr(id,1,?)=?",(len(ident)+1,ident+":")).fetchall():
+        if db.execute("select 1 from effect where id=?",(part,)).fetchone(): stop_effect(db,part)
     db.execute("delete from condition_instance where id=? and cause='spell'",(ident,))
     released(db,held)
 
@@ -409,6 +409,8 @@ def staged_restraint(delta,declared,conditional):
 
 
 def spell_plan(db,a,caster,ref,entry,ritual=False):
+    from .workings import Scroll, scroll_plan
+    if isinstance(a,Scroll): return scroll_plan(db,a,caster,ref,entry,ritual)
     require(ref in caster["spells"] and caster["aptitude"]=="Kindled","requires known Kindled spell")
     from .catalogue_map import spell_program
     p=spell_program(ref,entry)
@@ -426,7 +428,7 @@ def spell_plan(db,a,caster,ref,entry,ritual=False):
         alt=mode.get("alternatives",{}).get(a["alternative"])
         require(alt,"alternative not available at this mastery")
         mode.update(effect=alt["effect"],**{x:alt[x] for x in ("rider","restraint","requirements") if x in alt})
-    require(set(a["requirements"])==set(mode["requirements"])|conditional,"unconfirmed casting conditions")
+    require(set(a["requirements"])==set(mode["requirements"])|conditional,"unconfirmed casting conditions: this spell needs exactly "+k.encode(sorted(mode["requirements"])))
     require(integer(a["distance_m"])<=mode["range_m"],"target out of range")
     affinity=set(entry["currents"])<=set(caster["affinities"])
     prof=min(rank(caster,current) for current in entry["currents"])
@@ -491,6 +493,9 @@ def spell_plan(db,a,caster,ref,entry,ritual=False):
                   any(g["entry"]==source and eq.active(g) for g in caster["gear"]))
         if eligible: discounts[d["group"]]=max(discounts.get(d["group"],0),d["amount"])
     mode["cost"]=(max(1,cost-int(affinity)-sum(discounts.values()))*factor+1)//2 if cost else 0
+    from .workings import Prepaid, shaped
+    if isinstance(a,Prepaid): mode["cost"]=0   # paid when the matrix was set
+    if "actor" in a and ({"somatic","verbal","focus"}&set(mode["requirements"])): require(not shaped(db,a["actor"]),"this animal form has neither voice nor hands to cast with")
     return mode
 
 
@@ -510,6 +515,7 @@ def scaled(raw,plan):
 def impaired(db,ident,sight):
     """O1 holds on the attacker itself: a nightmare imposes disadvantage on all its attacks; being unable to see
     or misdirected does so on attacks declared sight-dependent."""
+    if db.execute("select 1 from effect where target=? and channel='condition:terror'",(ident,)).fetchone(): return True   # terror field
     kinds=("nightmare","unseeing","misdirected") if sight else ("nightmare",)
     return bool(db.execute(f"select 1 from condition_instance where target=? and cause='spell' and kind in ({','.join('?'*len(kinds))}) limit 1",(ident,*kinds)).fetchone())
 
@@ -569,7 +575,7 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     """A protective spell cast as a declared reaction to one incoming event, before that event's RNG (D07).
     It protects only that event; nothing persists, so nothing can be replayed or carried into a later attack."""
     from .spells import spi_term
-    fields(spec,("caster","spell","distance_m","requirements","vitality"),("reservoirs","willing"))
+    fields(spec,("caster","spell","distance_m","requirements","vitality"),("reservoirs","willing","relay"))
     who=spec["caster"]
     require(who!=source,"the source of the event cannot react to it")
     caster=actor if who==defender else c.load(db,who)
@@ -578,13 +584,22 @@ def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
     plan=spell_plan(db,spec,caster,ref,entry)
     reaction=plan.get("reaction")
     require(reaction and reaction["trigger"] in triggers,"ineligible reaction trigger")
-    if who!=defender:
+    stored=None
+    if "relay" in spec:   # Ward Relay: the bearer's own reaction releases a ward paid for beforehand
+        stored=db.execute("select * from effect where id=?",(label(spec["relay"]),)).fetchone()
+        require(stored and stored["target"]==defender and stored["caster"]==who and stored["channel"].startswith("relay:"),"no such stored ward")
+        _,kept,lot=stored["channel"].split(":",2)
+        line=eq.lot(actor,lot)
+        require(kept==ref["id"] and eq.where(line) in eq.ON_BODY and line.get("condition",1)>0,"the prepared focus is not at hand")
+        require("reservoirs" not in spec,"a stored ward is already paid")
+    elif who!=defender:
         require(plan.get("targets")=="self_or_willing" and spec.get("willing") is True,"protected creature must be eligible and willing")
     e=plan["effect"]
     require(e["op"]!="absorb" or any(eligible(e["channel"],kind,"supernatural_damage" in triggers) for kind in kinds),"reaction cannot protect against this damage type")
     boolean(spec["vitality"])
-    consume_turn(db,who,True)
-    payment=pay(db,who,caster,plan["cost"],spec["vitality"],spec.get("reservoirs",[]))
+    consume_turn(db,defender if stored else who,True)
+    payment=pay(db,who,caster,0 if stored else plan["cost"],spec["vitality"],spec.get("reservoirs",[]))
+    if stored: stop_effect(db,stored["id"])
     spi=spi_term(e,plan["stat"]["SPI"])
     power=max(0,rolls.dice("Reaction magnitude",e["count"],e["sides"],e["flat"]+spi) if e["count"] else e["flat"]+spi)
     caster["rest_until"]=None
@@ -618,7 +633,7 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
     hp=missing if "mastery" in rule else 2*missing-1 if "channel" in rule and missing else 2*missing
     require(not hp or boolean(allow_vitality),"vitality payment requires consent")
     require(actor["resources"]["hp"]>=hp,"insufficient combined resources")
-    actor["resources"]["mp"]=current-min(free,cost)
+    if cost: actor["resources"]["mp"]=current-min(free,cost)   # a scroll costs nothing, whoever reads it
     if hp:
         actor["resources"]["hp"]-=hp
         actor["vitality"]=actor.get("vitality",0)+hp
@@ -764,11 +779,15 @@ def cast_area(db,a,rolls):
             outcome[who]={"hit":False,**told};continue
         if zone:
             count,sides,extra=zones.dice_for(db,key,who,zterms)
-            raw=max(0,rolls.dice("Area spell damage",count*(1+crit),sides,e["flat"]+extra))
+            raw=max(0,rolls.dice("Area spell damage",count*(1+crit),sides,e["flat"]+extra)) if count else 0
             zones.record(db,key,who,now,True)
+            raw=zones.components(raw,zterms,t["harm"])
         else: raw=scaled(max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi)),plan)
         terms=dict(t["harm"],penetration=t["harm"]["penetration"]+plan["penetration"])
         outcome[who]={"hit":True,**told,"damage":damage(db,who,other,raw,e["channel"],terms,rolls,supernatural=True)}
+        if zone or plan.get("topple"):
+            from .zones import thrown_down
+            thrown_down(db,ident,who,other,zterms if zone else dict(topple=True),outcome[who])
         if plan.get("penalty") and other.get("life","alive")=="alive":
             outcome[who]["penalty"]=sense_penalty(db,ident,who,ref,plan["penalty"])
     caster["rest_until"]=None
@@ -785,6 +804,9 @@ def cast(db,a,rolls,ritual=False):
     if "feature" in a:
         from .features import cast_on
         return cast_on(db,a,rolls)
+    if "scene" in a:   # section 7: a working the DM frames
+        from .workings import cast as working
+        return working(db,a,rolls,ritual)
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
     if "effect_id" in a:   # A3: Dispel / Greater Dispel against one observed ongoing effect
@@ -799,6 +821,9 @@ def cast(db,a,rolls,ritual=False):
     ref=a["spell"]
     entry=c.record(db,ref,{"spell"})
     plan=spell_plan(db,a,caster,ref,entry,ritual)
+    if plan["effect"]["op"]=="scene":
+        from .workings import ask
+        raise ValueError("the DM frames the scene of this spell: "+ask(ref["id"],plan["level"]))
     require(not plan.get("reaction"),"reaction spell is cast only against its triggering event")
     require(not plan.get("group"),"declare every recipient of a group restoration")
     require(not plan.get("area"),"declare the area's exposed creatures")
@@ -824,7 +849,7 @@ def cast(db,a,rolls,ritual=False):
     price=plan["cost"]
     reservoirs=a.get("reservoirs",[])
     _,remainder=reservoir_draws(db,caster,reservoirs,price)
-    life_cost=2*max(0,remainder-caster["resources"]["mp"])
+    life_cost=2*max(0,remainder-(caster["resources"]["mp"] or 0))
     require(life_cost<=caster["resources"]["hp"] and (not life_cost or a["vitality"]),"insufficient authorized payment")
     if life_cost==caster["resources"]["hp"]:
         require(a.get("sacrificial_outcome","stable")=="stable","sacrifice alone is nonlethal")
@@ -917,7 +942,7 @@ def cast(db,a,rolls,ritual=False):
         pain,dreaded=afflictions(db,ident)
         dis=dreaded or bool((guard or {}).get("disadvantage")) or bool((defended or {}).get("disadvantage")) or impaired(db,ident,a.get("sight_dependent") is True)
         if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,target,other)
-        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis,who=caster)
+        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+(0 if plan.get("stored") else eq.focus_bonus(db,caster,"spell_attack",entry["currents"]))-pain,dc,"attack",dis=dis,who=caster)
         told=tq.spell_defended(db,target,other,defended,roll) if defended else None
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
@@ -1473,6 +1498,8 @@ def physical(db,a,rolls,consume=True,bash=False):
                 if "weapon_lot" in a:
                     equipped=eq.lot(actor,a["weapon_lot"])
                     require(equipped["entry"]==a["weapon"] and eq.active(equipped) and eq.where(equipped) in eq.HAND,"unavailable weapon lot")
+                from .workings import shaped
+                require(not shaped(db,ident),"an animal form wields no weapon")
                 accuracy, intrinsic, binding_penetration, binding_components = eq.weapon_terms(db, equipped, other)
                 from .enchanting import first_strike
                 ghost=first_strike(db, actor, equipped)
@@ -1664,6 +1691,9 @@ def physical(db,a,rolls,consume=True,bash=False):
             if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]):
                 called-=perk("called_strike_dc_reduction")   # Precision Strike: finesse melee or ranged weapon
             dice=weapon["damage"]; channel=weapon["damage_type"]
+            if a["weapon"] is not None:
+                from .workings import edge
+                intrinsic+=edge(db,ident,equipped,channel)
             hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else max(rank(actor,skill),rank(actor,"Blunt Weapons")) if bash else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+called*(maneuver=="called"),"attack",adv,dis,who=actor)
             if evasion and hit["hit"]: tq.evade(db,target,other,evasion,hit)
             if a["weapon"] is not None and "versatile" in weapon["properties"] and eq.where(equipped)=="both":
@@ -2094,6 +2124,9 @@ def audit_world(db):
         if row["spell"].startswith("enchant."):
             from .enchanting import audit_effect as audit_binding
             audit_binding(db,row)
+        else:
+            from .workings import WORKS,audit_effect as audit_working
+            if row["spell"] in WORKS: audit_working(db,row)
     for row in db.execute("select a.id,a.document,s.deadline,q.due,q.resolved,q.decision from actor a left join survival s on a.id=s.actor left join scheduled q on s.deadline=q.id"):
         dying=json.loads(row["document"]).get("life")=="dying"
         require(dying==(row["deadline"] is not None),"survival/life mismatch")

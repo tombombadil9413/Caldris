@@ -22,7 +22,8 @@ def open_zone(db, ident, ref, entry, plan, caster, shape, key):
     terms = dict(INT=plan["stat"]["INT"], prof=plan["prof"],
                  modifier=plan["accuracy"] + 2 * plan["affinity"] + eq.focus_bonus(db, caster, "spell_attack", entry["currents"]),
                  first=[e["count"], e["sides"]], later=[later["count"], later["sides"]], flat=e["flat"],
-                 spi=spi_term(e, plan["stat"]["SPI"]), spi_rule=z["spi"], channel=e["channel"], penetration=plan["penetration"])
+                 spi=spi_term(e, plan["stat"]["SPI"]), spi_rule=z["spi"], channel=e["channel"], penetration=plan["penetration"],
+                 **{x: z[x] for x in ("first_only", "push_m", "split", "automatic_later") if x in z}, **({"topple": True} if plan.get("topple") else {}))
     db.execute("insert into zone values(?,?,?,?,?)", (key, k.encode(caster.get("place")), shape, plan["area"]["size_m"], k.encode(terms)))
     return terms
 
@@ -33,7 +34,28 @@ def dice_for(db, zone, target, terms):
     count, sides = terms["later" if hit_before else "first"]
     if terms["spi_rule"] == "target": spi = 0 if hit_before else terms["spi"]
     else: spi = 0 if db.execute("select 1 from zone_hit where zone=? and hit=1", (zone,)).fetchone() else terms["spi"]
+    if terms.get("first_only") and db.execute("select 1 from zone_hit where zone=? and hit=1", (zone,)).fetchone(): count = 0
     return count, sides, spi
+
+
+def components(raw, terms, harm):
+    """One roll as the authored damage: a single type, or even shares (an odd point goes to the first type named)."""
+    if "split" not in terms: return raw
+    traits = [] if harm["susceptibility"] == "ordinary" else [harm["susceptibility"]]
+    return [dict(type=kind, raw=(raw + 1 - n) // 2, armor=True, traits=traits) for n, kind in enumerate(terms["split"])]
+
+
+def thrown_down(db, caster, who, other, terms, out):
+    """What a hit does besides damage: the authored push, and prone."""
+    from . import adjudication as adj
+    from .encounter import save
+    if other.get("life", "alive") != "alive": return
+    if "push_m" in terms: out["pushed_m"] = terms["push_m"]
+    if terms.get("topple"):
+        out["prone"] = True
+        if who != caster and not db.execute("select 1 from condition_instance where target=? and kind='prone'", (who,)).fetchone():
+            save(db, who, other)
+            adj.condition(db, who, caster, "prone", "shove")
 
 
 def record(db, zone, target, round_key, hit):
@@ -48,6 +70,7 @@ def exposure(db, a, rolls):
     fields(a, ("op", "zone", "exposed", "public"))
     row = db.execute("select z.*, e.caster, e.spell from zone z join effect e on e.id=z.effect where z.effect=?", (label(a["zone"]),)).fetchone()
     require(row, "no such active zone")
+    require("field" not in json.loads(row["terms"]), "this ground affects each creature once: use its own step")
     now = round_key(db)
     require(now, "a zone's later exposures need a managed battle round")
     exposed = a["exposed"]
@@ -74,22 +97,42 @@ def exposure(db, a, rolls):
     for t in exposed:
         who = t["target"]; other = people[who]
         if other.get("life") == "dead": outcome[who] = {"hit": False, "dead": True}; continue
+        again = terms.get("automatic_later")
+        if again:   # Heat Metal: contact goes on without another roll, for a creature the metal has already burned
+            require(db.execute("select 1 from zone_hit where zone=? and target=? and hit=1", (row["effect"], who)).fetchone()
+                    or not db.execute("select 1 from zone_hit where zone=? and hit=1", (row["effect"],)).fetchone(), "the metal already burns another holder")
+            again = db.execute("select 1 from zone_hit where zone=? and target=? and hit=1", (row["effect"], who)).fetchone()
         view = c.derived(db, other)
         dc = view["physical_defense"] + protection(db, who, "defense") + COVER[t.get("cover", "none")]
         dis = dreaded or impaired(db, caster, False); dreaded = False
-        roll = rolls.check("Zone exposure attack", "INT", terms["INT"], terms["prof"], terms["modifier"] - pain, dc, "attack", dis=dis)
+        roll = dict(hit=True, double_base_dice=0) if again else \
+            rolls.check("Zone exposure attack", "INT", terms["INT"], terms["prof"], terms["modifier"] - pain, dc, "attack", dis=dis)
         if not roll["hit"]:
             record(db, row["effect"], who, now, False); outcome[who] = {"hit": False}; continue
         count, sides, spi = dice_for(db, row["effect"], who, terms)
-        raw = max(0, rolls.dice("Zone damage", count * (1 + roll["double_base_dice"]), sides, terms["flat"] + spi))
+        raw = max(0, rolls.dice("Zone damage", count * (1 + roll["double_base_dice"]), sides, terms["flat"] + spi)) if count else 0
         record(db, row["effect"], who, now, True)
         harm = dict(t["harm"], penetration=t["harm"]["penetration"] + terms["penetration"])
-        outcome[who] = {"hit": True, "damage": damage(db, who, other, raw, terms["channel"], harm, rolls, supernatural=True)}
+        outcome[who] = {"hit": True, "damage": damage(db, who, other, components(raw, terms, harm), terms["channel"], harm, rolls, supernatural=True) if count else 0}
+        thrown_down(db, caster, who, other, terms, outcome[who])
         save(db, who, other)
     return {"zone": row["effect"], "spell": row["spell"], "round": now, "targets": outcome}
 
 
 def audit(db):
     """Every zone belongs to a live concentration effect of its caster; every occurrence names its zone."""
-    for r in db.execute("select z.effect, e.concentration from zone z left join effect e on e.id=z.effect"):
-        require(r["concentration"] == 1, "zone without its concentration effect")
+    for r in db.execute("select z.effect, z.terms, e.concentration, e.spell from zone z left join effect e on e.id=z.effect"):
+        if "field" in json.loads(r["terms"]):   # section 7: ground that affects each creature once, by its pinned spell
+            audit_field(db, r)
+        else: require(r["concentration"] == 1, "zone without its concentration effect")
+
+
+def audit_field(db, r):
+    from .workings import WORKS, resolve
+    z = json.loads(r["terms"])
+    spec = WORKS.get(r["spell"], {})
+    require(spec.get("act") == "field" and z["field"] == r["spell"].split(".")[1], "ground without its spell")
+    t = resolve(spec, integer(z["level"], 0, 2), integer(z["spi"], -20, 40))
+    require((z["hit"], z["defense"], z["power"]) == (t["hit"], t["defense"], t["hp"] if t["power"] == "hp" else t["power"])
+            and len(z["spared"]) <= t.get("excludes", 0), "ground does not match its spell")
+    integer(z["standing"], -20, 60)

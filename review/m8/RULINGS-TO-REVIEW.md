@@ -12,6 +12,35 @@ repeated here; they are in [DECISIONS](../../DECISIONS.md).
 |---|---|---|
 | S4-00 | The shade elemental resists physical damage "while incorporeal", but nothing says when that is. You approved leaving this out until someone defines it (A4). **Suggestion:** it is incorporeal except in bright light, or for one round after radiant damage hits it. | It never gets the resistance. Everything else about it works. |
 
+## Section 7 · spells and scrolls
+
+| # | Text | Ruling | Alternative |
+|---|---|---|---|
+| S7-01 | 175 spells change a scene rather than roll damage | The engine takes the cost, time, range, mastery and duration, and works out every number. The DM says where and on whom, and applies the written effect | |
+| S7-02 | Slick, terror, briar, gravel, pollen and flare name no defense | Physical defense against matter and glare, magical resistance against fear, calming and rebuke. Rime Slick's DC is 10 + INT + proficiency + affinity | |
+| S7-03 | Ground that affects creatures | One attack roll for each creature per casting. Leaving ends it, coming back applies it again without a new roll; roots hold until escaped or cut | A new roll each round |
+| S7-04 | Flare has no duration | Two rounds | One round |
+| S7-05 | Terror Field's dread | Disadvantage on the creature's attacks and checks while it stays inside | Fear that also forbids approaching |
+| S7-06 | Barriers "in 2 m sections"; Force Bastion and Force Cage give none | Each 2 m has its own HP and DR, and the barrier ends when its last section falls. The bastion has four sections, the cage one | One pool for the whole barrier |
+| S7-07 | Stone Wall | The stone stays after the casting, as ordinary structure | It crumbles |
+| S7-08 | Stone Sentinel and Ancient Ent | An object with HP and DR that strikes once a round when the DM says so. One of each kind per caster | A full creature with its own turn |
+| S7-09 | Crown of Tempests, "split" damage | One roll, half fire and half lightning; an odd point is fire | |
+| S7-10 | Cyclone | Damage only on the first hit of the casting; every later hit still pushes and knocks down | Damage each round |
+| S7-11 | Spell Matrix and Ward Relay | The stored spell's full cost is paid when it is stored, and is lost if it expires. The relay takes Radiance wards only, which today means Radiant Ward | |
+| S7-12 | Spatial Satchel and Cold Vault close | Everything inside can always be taken back, even after the spell ends | Contents spill or are lost |
+| S7-13 | Teleport and Gateway | Teleport needs an anchor point or a place the caster knows. A gateway needs an anchor point at both ends. The DM states the distance | |
+| S7-14 | Beast Form | Any reviewed ordinary animal. It gives movement and senses; HP and attributes stay your own. No weapons, and no spells that need a voice or hands | The animal's own attack |
+| S7-15 | Great Metamorphosis lists no options | Three: aquatic (breathe water), winged (fly 10 m), night-eyed (see in the dark to 30 m) | More options |
+| S7-16 | Garden and Sanctuary | A rest uses the better one, not both, and each serves every rest while it lasts | |
+| S7-17 | Forge of Embers +3 | Replaces a smaller workshop bonus, does not add to it. Tempered Steel or a crystal prism still adds | |
+| S7-18 | Sharpen | +1 slashing damage; not on an enchanted blade | |
+| S7-19 | Air Passage "travel speed +50%" | Land travel only, for the hours the wind lasts | Boats too |
+| S7-20 | Unbinding, Sever Malediction | Your magic against the binding's own strength; for a curse of the story the DM states its tier and strength. One try until something changes | |
+| S7-21 | Purify, Respite, Regenerate | Purify needs no roll. Respite suspends an injury's penalties without healing it. Regenerate restores a lost part and heals 8d6 + SPI | |
+| S7-22 | Who may read a scroll | Anyone, Kindled or not. It works with its maker's strength, and always at Learned level | Kindled only |
+| S7-23 | Scroll of Alarm | Reading it still takes the ritual's ten minutes and its prepared site. Light and Gust take one action | One action for all |
+| S7-24 | When a scroll is paid for | When the work starts. A failed scroll loses the mana with its materials | When it succeeds |
+
 ## Section 6 · enchantments
 
 | # | Text | Ruling | Alternative |

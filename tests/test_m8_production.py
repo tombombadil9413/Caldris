@@ -3,6 +3,7 @@ production handlers, and every mapped consumable through use_item."""
 import copy
 import json
 import unittest
+from unittest import mock
 from pathlib import Path
 import test_m4
 from engine import author, catalogue_integration as ci, catalogue_map as cm, characters as c, encounter, spells
@@ -11,6 +12,9 @@ from engine import equipment as eq, kernel as k, professions, quantities as q
 ROOT = Path(__file__).resolve().parents[1]
 FACILITIES = ("forge", "woodshop", "sewing_bench", "leather_shop", "jewel_bench", "artifice_shop", "bindery", "glassworks", "kiln",
               "alchemy_bench", "alchemy_lab")
+
+
+SCROLLS = ("scroll_light", "scroll_gust", "scroll_alarm")   # written, paid for and read in test_m8_workings.py
 
 
 class Manufacturing(unittest.TestCase):
@@ -115,7 +119,9 @@ class Manufacturing(unittest.TestCase):
                     self.assertEqual(before[line["entry"]["id"]] - self.held(who, line["entry"]["id"]), q.amount(line))
 
     def test_changed_source_row_and_unmapped_recipe_fail_closed(self):
-        with self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
+        # Every catalogue formula is pinned since M8 section 7, so one pin is withheld to show the refusal.
+        with mock.patch.dict(cm.ALCHEMY), self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
+            del cm.ALCHEMY["alchemy.scroll_light"]
             self.tx("learn_recipe", source="Synthetic instruction", recipe={"id": "alchemy.scroll_light", "version": 1})
         data = k.lookup(self.db, "recipe.weapon.dagger")["data"]
         tampered = dict(data, catalogue_source=data["catalogue_source"].replace('"base_dc":15', '"base_dc":5'))
@@ -181,7 +187,7 @@ class Alchemy(Manufacturing):
             "alchemy.ward_break", "alchemy.warming_balm", "alchemy.water_clear", "alchemy.willow_draught", "alchemy.windlift",
             "alchemy.windstride", "alchemy.winter_seed", "alchemy.worldshade",
         )
-        self.assertEqual(set(FORMULAS), set(cm.ALCHEMY))
+        self.assertEqual(set(FORMULAS) | {"alchemy." + x for x in SCROLLS}, set(cm.ALCHEMY))
         self.assertEqual(len(FORMULAS), 75)
         for n, key in enumerate(FORMULAS):
             with self.subTest(formula=key):
@@ -259,9 +265,10 @@ class Alchemy(Manufacturing):
 
     def test_unpinned_and_changed_formulas_fail_closed(self):
         self.make("s")
-        # Integration: Mana Crystal's reviewed capture terms are executable (B4); the scroll stays gated (B5).
+        # Every catalogue formula is pinned since M8 section 7, so one pin is withheld to show the refusal.
         for key in ("alchemy.scroll_light",):
-            with self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
+            with mock.patch.dict(cm.ALCHEMY), self.assertRaisesRegex(ValueError, "recipe needs executable terms"):
+                del cm.ALCHEMY[key]
                 self.tx("learn_recipe", actor="s", source="Synthetic instruction", recipe={"id": key, "version": 1})
         data = k.lookup(self.db, "alchemy.field_clot")["data"]
         formula = k.lookup(self.db, "consumable.field_clot")["data"]
@@ -311,7 +318,7 @@ class Consumables(Manufacturing):
             "consumable.willow_draught", "consumable.windstride",
         )
         from test_m8_consumables import SECTION3
-        self.assertEqual(set(MAPPED) | SECTION3, set(cm.CONSUMABLE_PROGRAMS))
+        self.assertEqual(set(MAPPED) | SECTION3 | {"consumable." + x for x in SCROLLS}, set(cm.CONSUMABLE_PROGRAMS))
         for n, key in enumerate(MAPPED):
             with self.subTest(consumable=key):
                 who = f"user{n}"
@@ -400,9 +407,9 @@ class Consumables(Manufacturing):
         self.assertEqual(self.use("pc", "consumable.stamina_tonic", lot="tonic", faces=[1, 1])["restored"], 2)
         self.assertEqual(self.use("pc", "consumable.stamina_tonic", lot="tonic")["restored"], 0)   # within 10 min: no effect
         self.assertEqual(self.held("pc", "consumable.stamina_tonic"), 0)                         # but still consumed
-        for key in ("consumable.fire_burst", "consumable.scroll_light"):
+        for key, why in (("consumable.fire_burst", "missing executable consumable"), ("consumable.scroll_light", "maker's record")):
             self.give("pc", key, key)
-            with self.assertRaisesRegex(ValueError, "missing executable consumable"):
+            with self.assertRaisesRegex(ValueError, why):
                 self.tx("use_item", lot=key)
         data = k.lookup(self.db, "consumable.trail_eyes")["data"]
         with self.assertRaisesRegex(ValueError, "needs consumable mapping review"):

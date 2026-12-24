@@ -1750,10 +1750,13 @@ def see_through(db, a, rolls):
     require(("feature" in a) != ("target" in a) and ("stationary" in a) == ("target" in a), "name one illusion or one still creature")
     if "feature" in a:
         f = features.row(db, a["feature"])
-        require(json.loads(f["terms"]).get("illusion") and f["source"] == "creature.mirror_sphinx", "nothing here is revealed by investigation")
+        require(json.loads(f["terms"]).get("illusion") and (f["source"] == "creature.mirror_sphinx" or f["origin"] == "spell"), "nothing here is revealed by investigation")
         require(features.where(db, who) == f["place"], "the feature is not here")
         owner = c.load(db, f["owner"])
         attribute, standing = "INT", 5
+        if f["origin"] == "spell":   # the magic's own pinned strength
+            basis = db.execute("select * from effect_basis where effect=?", (f["effect"].partition(":")[0],)).fetchone()
+            attribute, standing = None, sum(basis[n] for n in ("attribute", "proficiency", "affinity", "modifier"))
     else:
         owner = c.load(db, a["target"])
         together(db, [who, a["target"]])
@@ -1762,7 +1765,7 @@ def see_through(db, a, rolls):
         attribute, standing = "AGI", e.rank(owner, "Stealth")
     e.consume_turn(db, who)
     mine = rolls.dice("See through: Investigation", 1, 20, c.derived(db, actor)["effective"]["INT"] + e.rank(actor, "Investigation") + skill_bonus(actor, "Investigation"))
-    theirs = rolls.dice("See through: deception", 1, 20, c.derived(db, owner)["effective"][attribute] + standing)
+    theirs = rolls.dice("See through: deception", 1, 20, (c.derived(db, owner)["effective"][attribute] if attribute else 0) + standing)
     return {"revealed": mine > theirs, **({"rolls": adj.projection(rolls.records, {"1": "concealed"})} if a["public"] else {})}
 
 

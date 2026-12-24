@@ -282,9 +282,11 @@ class M3(unittest.TestCase):
 
     def test_unsupported_entry_archived_but_never_silently_cast(self):
         self.make(spells=[])
-        from engine.catalogue_map import SPELLS
-        row=next(r for r in self.db.execute("select id,version from content where kind='spell' and json_extract(body,'$.data.authored') is not null and json_extract(body,'$.data.program') is null order by id") if r[0] not in SPELLS)
-        ref2=dict(row)
+        # Every catalogue spell is mapped since M8 section 7, so one mapping is withheld to show the refusal.
+        from unittest import mock
+        from engine import workings
+        held=mock.patch.dict(workings.WORKS);held.start();self.addCleanup(held.stop);del workings.WORKS["arcane.alarm"]
+        ref2={"id":"arcane.alarm","version":1}
         actor=self.actor();actor["spells"].append(ref2);e.save(self.db,"pc",actor)
         with self.assertRaisesRegex(ValueError,"mapping"):
             self.op(dict(op="cast",actor="pc",target="pc",spell=ref2,distance_m=0,requirements=[],vitality=True,public=True))

@@ -766,6 +766,9 @@ ALCHEMY.update({
     "alchemy.river_breath": "7605b19124270447d85e4b8796cd58d4dcd3fafc6ffb1ba43692d0ad94ec45c3",
     "alchemy.root_tangle": "8e7337c729220fad40afe0a7663684ed8c3c899786d58f880fab77c2f374e05b",
     "alchemy.sanctuary_incense": "6c72ace661b2efa8686c06e5a7368f2252f5b9dcf618d4d92e9c50f459662519",
+    "alchemy.scroll_alarm": "c71e609192c25ce80bed5f664a79cbe5c984e6888f0eddfddaca3faac3ea7bfb",
+    "alchemy.scroll_gust": "799ce28a6d426af4e0f14175506e39068d180fa246675c6ac90d09f9c07e4fbf",
+    "alchemy.scroll_light": "d65e7ce10f0a41d6761efcdb579fbe7faaaa38bc35a3f64e5321485f82dcd911",
     "alchemy.seed_surge": "ea54f2d016867454c89be2e0500dd892bbb845cb67368bbabeeeb27daaa64967",
     "alchemy.settling_tea": "682beada5506375b34614d6f1ebcb35932f1f7ef0a798587f8a2ef34e561d3e6",
     "alchemy.shadow_body": "1c74cc46d37060e924e4f58f76aee8e4706173027f6bc94b7c26758e3cb61675",
@@ -839,13 +842,15 @@ def alchemy_plan(ref, data, formula):
     src = _json.loads(text, parse_float=Decimal)
     p = src["production"]
     inputs = material_lines(p["ingredients"]) + ([dict(entry=cref(p["packaging_item_id"]), count=1)] if p["package_consumed"] else [])
-    mp = p["production_mana_cost_draft"]
+    scroll = CONSUMABLE_PROGRAMS.get(src["id"], {}).get("scroll")
+    # A scroll's mana is its spell's normal cost for the maker, quoted when the work starts (player ruling, DECISIONS.md).
+    mp = 0 if scroll and p["production_mana_cost_draft"] is None and p["requires_qualified_magical_source"] is True else p["production_mana_cost_draft"]
     require(p["recipe_id"] == ref["id"] and p["skill"] == "Alchemy" and p["attribute"] == "INT"
             and p["batch_additional_work_fraction"] == Decimal("0.6")
             and (p["energy_reservation"] is None if capture is None
                  else p["energy_reservation"] == f"ceil({capture[1] * 6} * quality multiplier) actual MP")
-            and isinstance(mp, int) and p["requires_qualified_magical_source"] == (mp > 0)
-            and src["quality"] == "standard" and src["quantity_per_batch_unit"] == 1 and src["scroll_spell_id"] is None
+            and isinstance(mp, int) and (scroll or p["requires_qualified_magical_source"] == (mp > 0))
+            and src["quality"] == "standard" and src["quantity_per_batch_unit"] == 1 and src["scroll_spell_id"] == p["pinned_spell_id"] == scroll
             and data["inputs"] == inputs and data["outputs"] == [dict(entry=cref(src["id"]), count=1)]
             and data["work_seconds"] == p["work_minutes"] * 60 and data["facility"] == p["facility"]
             and data["skill"] == p["skill"], "unreviewed production terms")
@@ -853,6 +858,7 @@ def alchemy_plan(ref, data, formula):
                   severe="lose_inputs", exceptional="improve", extraordinary="improve")
     if capture:
         result["capture"] = capture[1]
+    if scroll: result["inscribe"] = scroll
     return result
 
 
@@ -1014,11 +1020,14 @@ CONSUMABLE_PROGRAMS = {
     "consumable.ward_break": _scene("dispel", 0, "none", ["the spell is identified and within reach"], max_tier=2),
     "consumable.venom_veil": _scene("coat", None, "none", [], dc=14, lasts=600),
 }
+CONSUMABLE_PROGRAMS.update({"consumable.scroll_" + n: dict(scroll=spell, blocked={}) for n, spell in (
+    ("light", "radiance.light"), ("gust", "storm.gust"), ("alarm", "arcane.alarm"))})
 # What the maker fixes at manufacture and the finished dose carries: a choice, or the maker's own INT + Alchemy.
 IMPRINTS = {
     "consumable.antivenom_basic": "text", "consumable.sound_bead": "text", "consumable.farstep": "anchor",
     "consumable.verdant_adapt": ("respiration", "sight"),
     "consumable.cleansing_draught": "check", "consumable.ward_break": "check",
+    "consumable.scroll_light": "potency", "consumable.scroll_gust": "potency", "consumable.scroll_alarm": "potency",
 }
 CONSUMABLE_PINS = {}  # consumable id -> sha256 of catalogue_source; filled below
 
@@ -1064,6 +1073,9 @@ CONSUMABLE_PINS.update({
     "consumable.river_breath": "7605b19124270447d85e4b8796cd58d4dcd3fafc6ffb1ba43692d0ad94ec45c3",
     "consumable.root_tangle": "8e7337c729220fad40afe0a7663684ed8c3c899786d58f880fab77c2f374e05b",
     "consumable.sanctuary_incense": "6c72ace661b2efa8686c06e5a7368f2252f5b9dcf618d4d92e9c50f459662519",
+    "consumable.scroll_alarm": "c71e609192c25ce80bed5f664a79cbe5c984e6888f0eddfddaca3faac3ea7bfb",
+    "consumable.scroll_gust": "799ce28a6d426af4e0f14175506e39068d180fa246675c6ac90d09f9c07e4fbf",
+    "consumable.scroll_light": "d65e7ce10f0a41d6761efcdb579fbe7faaaa38bc35a3f64e5321485f82dcd911",
     "consumable.seed_surge": "ea54f2d016867454c89be2e0500dd892bbb845cb67368bbabeeeb27daaa64967",
     "consumable.settling_tea": "682beada5506375b34614d6f1ebcb35932f1f7ef0a798587f8a2ef34e561d3e6",
     "consumable.shadow_body": "1c74cc46d37060e924e4f58f76aee8e4706173027f6bc94b7c26758e3cb61675",
@@ -1111,11 +1123,13 @@ def consumable_program(ref, data):
     prog = CONSUMABLE_PROGRAMS[ref["id"]]
     effect, act = src["effect"], src["activation"]
     scaled = effect["quality_scaled_field"]
-    require(src["scroll_spell_id"] is None and src["form"] != "scroll" and (src["form"] != "throw" or "scene" in prog) and act["consumes_unit"] is True
+    require(src["scroll_spell_id"] == prog.get("scroll") and (src["form"] == "scroll") == ("scroll" in prog) and (src["form"] != "throw" or "scene" in prog) and act["consumes_unit"] is True
             and effect["personal_arcane_load"] == 0 and data["uses"] == 1
             and (act["seconds_override"] or 0) == (0 if "wear_treatment" in prog else prog.get("application", 0)),
             "unreviewed consumable terms")
-    if "wear_treatment" in prog:
+    if "scroll" in prog:
+        require(scaled == "none" and effect["creator_potency_snapshot"] is True and effect["duration_seconds"] is None, "unreviewed scroll terms")
+    elif "wear_treatment" in prog:
         from .equipment import LEATHER_WAX_SECONDS
         require(src["form"] == "oil" and scaled == "none" and effect["duration_seconds"] == LEATHER_WAX_SECONDS,
                 "unreviewed wear treatment")
@@ -1551,6 +1565,48 @@ SPELLS.update({
 })
 
 
+# Section 7 · the last damaging areas. A line is a declared shape like any other; a zone's authored exceptions are typed:
+# `first_only` (only the cast's first hit deals damage), `push_m`, `split` (even shares of one roll) and
+# `automatic_later` (later contact needs no attack roll).
+S7D = ("VII.3-4", "R-M8-01", "D08", "A2")
+
+
+def _ground(digest, covers, rng, dice, channel, shape, size, stages, zone=None, req=(), blocked=None, **extra):
+    row = _area(digest, covers, rng, dice, channel, [shape], size, stages, req=req, blocked=blocked)
+    row["family"], row["rules"] = "S7.ground", S7D
+    if zone is not None: row["program"]["zone"] = dict({"spi": "cast", "seconds": 60}, **zone)
+    row["program"].update(extra)
+    return row
+
+
+def _line(n):
+    return {"area": {"shapes": ["line"], "size_m": n}}
+
+
+SPELLS.update({
+    "flame.wall_of_flame": _ground("ea49561ef544602126dfaf930629e1f86a383830878a52aed22e82ce638e7282",
+        "25 m, line up to 12 m, 1 min (concentration): 2d6 fire on each creature's first exposure in a round, SPI once per cast; refined 18 m; mastered 10 min",
+        25, (2, 6), "fire", "line", 12, {"refined": _line(18), "mastered": {"zone": {"spi": "cast", "seconds": 600}}}, zone={}),
+    "flame.heat_metal": _ground("005f0d4934921693bc6e507f9368b263523372c648a15854717639946c1e2ca6",
+        "15 m, one exposed metal object, 1 min (concentration): 1d6+SPI fire to an unwilling holder on the first hit, then 1d6 without a roll at each turn start while contact continues; refined 25 m; mastered 10 kg",
+        15, (1, 6), "fire", "radius", 1, {"refined": {"range_m": 25}, "mastered": {}}, zone={"automatic_later": True},
+        req=["one exposed metal object within the authored mass"], area=dict(shapes=["radius"], size_m=1, max=1)),
+    "hybrid.crown_of_tempests": _ground("cf1b3ad70df65cba5556a2a92e975ea59969d97814143803f26fdd7da956f60e",
+        "60 m, 10 m radius, 1 min (concentration): first hit per creature per round 4d6 split evenly between fire and lightning, SPI once per cast; allies affected; refined 13 m",
+        60, (4, 6), "fire", "radius", 10, {"refined": _radius(13), "mastered": {}}, zone={"split": ["fire", "lightning"]},
+        blocked={"mastered: two clear 2 m zones": "the DM leaves those creatures out of the exposure"}),
+    "stone.earth_tremor": _ground("fa45e52d3d217ddb62bff55986963921d02087ad4c8f5a66c3b46043631106dd",
+        "20 m, 5 m radius: 2d6+SPI bludgeoning and prone for each creature hit; refined 7 m; mastered 3d6; flying creatures are not exposed",
+        20, (2, 6), "bludgeoning", "radius", 5, {"refined": _radius(7), "mastered": {"effect": _dmg(3, 6, "bludgeoning")}}, topple=True),
+    "storm.cyclone": _ground("6f2d54848f762d06f3f5b8a6c02668c94a6729e3f2b5de79f66900909f6ca4ec",
+        "25 m, 5 m radius, 1 min (concentration): each creature's first hit in a round pushes it 3 m and knocks it prone; 2d6+SPI thunder on the cast's first hit only; allies affected; refined 7 m; mastered the DM may shift the centre 3 m per action",
+        25, (2, 6), "thunder", "radius", 5, {"refined": _radius(7), "mastered": {}}, zone={"first_only": True, "push_m": 3}, topple=True),
+    "storm.thunder_barrier": _ground("30697832a62f8d0c8b48bca5d37311acd225329c4c04c0641ae897ff3ce050d6",
+        "30 m, line 12 m, 1 min (concentration): 3d6 thunder on each creature's first crossing in a round, SPI on the cast's first hit; refined 18 m; mastered 10 min",
+        30, (3, 6), "thunder", "line", 12, {"refined": _line(18), "mastered": {"zone": {"spi": "cast", "seconds": 600}}}, zone={}),
+})
+
+
 def row_digest(authored):
     from .kernel import encode
     return hashlib.sha256(encode(authored).encode()).hexdigest()
@@ -1561,7 +1617,10 @@ def spell_program(ref, entry):
     if "program" in entry:
         return entry["program"]
     m = SPELLS.get(ref["id"])
-    if not m or ref["version"] != 1:
+    if not m:   # M8 section 7: a spell the DM frames
+        from .workings import program
+        return program(ref, entry)
+    if ref["version"] != 1:
         return None
     require(row_digest(entry["authored"]) == m["digest"], "source revision needs mapping review")
     return m["program"]

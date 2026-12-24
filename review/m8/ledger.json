@@ -2099,9 +2099,17 @@
   "dependencies": [
    "arcane.alarm@1"
   ],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.scroll",
+  "tests": [
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.scroll_alarm)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2116,9 +2124,18 @@
   "dependencies": [
    "storm.gust@1"
   ],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.scroll",
+  "tests": [
+   "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use",
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.scroll_gust)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2133,9 +2150,20 @@
   "dependencies": [
    "radiance.light@1"
   ],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.scroll",
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_scroll_cannot_be_a_starting_offer",
+   "test_m8_production.py::Consumables.test_application_time_lockout_and_fail_closed",
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once",
+   "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.scroll_light)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -3029,7 +3057,8 @@
   "tests": [
    "test_m8_creature_scenes.py::Scenes.test_breaths_and_the_pressure_wave",
    "test_m8_creature_scenes.py::Scenes.test_a_breath_meets_a_warding_reaction",
-   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
+   "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
+   "test_m8_workings.py::Specials.test_beast_form"
   ]
  },
  {
@@ -3192,7 +3221,8 @@
   "tests": [
    "test_m8_creature_scenes.py::Scenes.test_a_held_creature_cannot_teleport_away",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
-   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
+   "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull",
+   "test_m8_workings.py::Specials.test_beast_form"
   ]
  },
  {
@@ -3782,7 +3812,8 @@
    "test_m8_creature_scenes.py::Scenes.test_keen_senses_and_dark_sight_on_checks",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_battle_movement_uses_the_authored_speed",
-   "test_m8_creatures.py::Creatures.test_repeated_mode_switches_conserve_the_exact_round_share"
+   "test_m8_creatures.py::Creatures.test_repeated_mode_switches_conserve_the_exact_round_share",
+   "test_m8_workings.py::Specials.test_beast_form"
   ]
  },
  {
@@ -9465,7 +9496,8 @@
   },
   "tests": [
    "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back"
   ]
  },
  {
@@ -14013,7 +14045,9 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
+   "test_m8_workings.py::Specials.test_spell_matrix_stores_and_releases_once",
+   "test_m8_workings.py::Specials.test_ward_relay"
   ]
  },
  {
@@ -15230,7 +15264,8 @@
    "test_m4.py::M4.test_review_catalogue_and_import_atomicity",
    "test_m8_creatures.py::Creatures.test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling",
    "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back"
   ]
  },
  {
@@ -21670,9 +21705,28 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "65fb8f3553ca57acdb92232aa6c547c17c85c4f676040697c266630cc50a5981",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve",
+   "inscribe": "arcane.alarm"
+  },
+  "tests": [
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ],
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -21685,9 +21739,28 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2c7e9940196d0175771e208076dcdd27e5cd3c3b01bda05e8cecc1b0475c3601",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve",
+   "inscribe": "storm.gust"
+  },
+  "tests": [
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ],
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -21700,9 +21773,31 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6606824119744cb379cd5a358f35553536008fca9924d7d8165b6b29ef8a024c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "alchemical-formula: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P2.alchemy",
+  "plan": {
+   "type": "alchemy",
+   "attribute": "INT",
+   "base_dc": 10,
+   "quality_limit": "masterwork",
+   "mp": 0,
+   "tier": 1,
+   "severe": "lose_inputs",
+   "exceptional": "improve",
+   "extraordinary": "improve",
+   "inscribe": "radiance.light"
+  },
+  "tests": [
+   "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
+   "test_m8_production.py::Alchemy.test_unpinned_and_changed_formulas_fail_closed",
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once",
+   "test_m8_workings.py::Craft.test_a_maker_must_know_the_spell"
+  ],
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
+  }
  },
  {
   "family": "alchemical-formula",
@@ -28921,6 +29016,7 @@
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
    "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
    "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use",
+   "test_m8_workings.py::Craft.test_heat_treatment_a_lens_and_the_ember_forge",
    "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy"
   ],
   "blocked": {},
@@ -30254,9 +30350,23 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
+   "test_m3.py::M3.test_unsupported_entry_archived_but_never_silently_cast",
+   "test_m8_workings.py::Table.test_a_changed_row_is_refused",
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place",
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ]
  },
  {
   "family": "spell",
@@ -30274,9 +30384,21 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_a_recast_replaces_and_a_master_marks_several_subjects",
+   "test_m8_workings.py::Travel.test_teleport_and_gateway"
+  ]
  },
  {
   "family": "spell",
@@ -30294,9 +30416,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.probe",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_probe"
+  ]
  },
  {
   "family": "spell",
@@ -30379,9 +30511,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.blink",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_vector_gate_and_blink_as_reactions"
+  ]
  },
  {
   "family": "spell",
@@ -30399,9 +30541,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_caster_alone"
+  ]
  },
  {
   "family": "spell",
@@ -30517,9 +30669,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.wall",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_barriers_stand_in_sections_and_fall_with_the_last"
+  ]
  },
  {
   "family": "spell",
@@ -30537,9 +30699,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.wall",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_barriers_stand_in_sections_and_fall_with_the_last"
+  ]
  },
  {
   "family": "spell",
@@ -30557,9 +30729,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.wall",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_barriers_stand_in_sections_and_fall_with_the_last"
+  ]
  },
  {
   "family": "spell",
@@ -30611,7 +30793,7 @@
   "currents": [
    "Arcane"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -30621,7 +30803,10 @@
    "D08"
   ],
   "tests": [
-   "test_m83_features.py::Restraints.test_spell_restraint_is_a_feature_destroyed_at_zero"
+   "test_m83_features.py::Restraints.test_spell_restraint_is_a_feature_destroyed_at_zero",
+   "test_m8_workings.py::Specials.test_spell_matrix_stores_and_releases_once",
+   "test_m8_workings.py::Specials.test_ward_relay",
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
@@ -30644,9 +30829,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -30732,9 +30927,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.gateway",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Travel.test_teleport_and_gateway"
+  ]
  },
  {
   "family": "spell",
@@ -30786,9 +30991,20 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings",
+   "test_m8_workings.py::Craft.test_a_maker_must_know_the_spell"
+  ]
  },
  {
   "family": "spell",
@@ -30806,9 +31022,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -30826,9 +31052,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -30913,9 +31149,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.store",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back"
+  ]
  },
  {
   "family": "spell",
@@ -30963,9 +31209,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.matrix",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_spell_matrix_stores_and_releases_once"
+  ]
  },
  {
   "family": "spell",
@@ -30983,9 +31239,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31003,9 +31269,19 @@
   "currents": [
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.teleport",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Travel.test_teleport_and_gateway"
+  ]
  },
  {
   "family": "spell",
@@ -31023,9 +31299,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31043,9 +31329,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31097,9 +31393,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31257,7 +31563,7 @@
   "currents": [
    "Flame"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -31267,7 +31573,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
@@ -31290,9 +31596,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31344,9 +31660,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.field",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Fields.test_affected_ground"
+  ]
  },
  {
   "family": "spell",
@@ -31364,9 +31690,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31384,9 +31720,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31404,9 +31750,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31424,9 +31780,21 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.ground",
+  "rules": [
+   "VII.3-4",
+   "R-M8-01",
+   "D08",
+   "A2"
+  ],
+  "covers": "15 m, one exposed metal object, 1 min (concentration): 1d6+SPI fire to an unwilling holder on the first hit, then 1d6 without a roll at each turn start while contact continues; refined 25 m; mastered 10 kg",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Damage.test_zones_and_the_tremor",
+   "test_m8_workings.py::Damage.test_later_rounds_of_a_zone"
+  ]
  },
  {
   "family": "spell",
@@ -31474,9 +31842,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31528,9 +31906,20 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Table.test_a_refusal_says_what_the_spell_needs",
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31548,9 +31937,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31568,9 +31967,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31588,9 +31997,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31644,9 +32063,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.aid",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Craft.test_heat_treatment_a_lens_and_the_ember_forge"
+  ]
  },
  {
   "family": "spell",
@@ -31664,9 +32093,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31684,9 +32123,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31704,9 +32153,19 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31724,9 +32183,21 @@
   "currents": [
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.ground",
+  "rules": [
+   "VII.3-4",
+   "R-M8-01",
+   "D08",
+   "A2"
+  ],
+  "covers": "25 m, line up to 12 m, 1 min (concentration): 2d6 fire on each creature's first exposure in a round, SPI once per cast; refined 18 m; mastered 10 min",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Damage.test_zones_and_the_tremor",
+   "test_m8_workings.py::Damage.test_later_rounds_of_a_zone"
+  ]
  },
  {
   "family": "spell",
@@ -31808,9 +32279,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing"
+  ]
  },
  {
   "family": "spell",
@@ -31828,9 +32309,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31878,9 +32369,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31898,9 +32399,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.stasis",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_body_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31918,9 +32429,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -31938,9 +32459,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -31958,9 +32489,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32009,9 +32550,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32099,9 +32650,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.wall",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_barriers_stand_in_sections_and_fall_with_the_last"
+  ]
  },
  {
   "family": "spell",
@@ -32119,9 +32680,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32139,9 +32710,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32223,7 +32804,7 @@
   "currents": [
    "Frost"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -32233,7 +32814,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
@@ -32256,9 +32837,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32276,9 +32867,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32296,9 +32897,20 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_an_opposed_threshold"
+  ]
  },
  {
   "family": "spell",
@@ -32316,9 +32928,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32336,9 +32958,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32387,9 +33019,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32442,9 +33084,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32462,9 +33114,20 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_slow_ground_and_braced_stone_reach_the_rules_that_read_them"
+  ]
  },
  {
   "family": "spell",
@@ -32482,9 +33145,19 @@
   "currents": [
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32537,9 +33210,19 @@
    "Flame",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32558,9 +33241,19 @@
    "Storm",
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32579,9 +33272,19 @@
    "Frost",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.store",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back"
+  ]
  },
  {
   "family": "spell",
@@ -32600,9 +33303,19 @@
    "Flame",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32622,9 +33335,23 @@
    "Storm",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.ground",
+  "rules": [
+   "VII.3-4",
+   "R-M8-01",
+   "D08",
+   "A2"
+  ],
+  "covers": "60 m, 10 m radius, 1 min (concentration): first hit per creature per round 4d6 split evenly between fire and lightning, SPI once per cast; allies affected; refined 13 m",
+  "blocked": {
+   "mastered: two clear 2 m zones": "the DM leaves those creatures out of the exposure"
+  },
+  "tests": [
+   "test_m8_workings.py::Damage.test_zones_and_the_tremor",
+   "test_m8_workings.py::Damage.test_later_rounds_of_a_zone"
+  ]
  },
  {
   "family": "spell",
@@ -32643,9 +33370,19 @@
    "Umbra",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32700,9 +33437,19 @@
    "Stone",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32721,9 +33468,20 @@
    "Flame",
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place",
+   "test_m8_workings.py::Craft.test_heat_treatment_a_lens_and_the_ember_forge"
+  ]
  },
  {
   "family": "spell",
@@ -32742,9 +33500,19 @@
    "Umbra",
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32763,9 +33531,19 @@
    "Frost",
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.wall",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_barriers_stand_in_sections_and_fall_with_the_last"
+  ]
  },
  {
   "family": "spell",
@@ -32784,9 +33562,19 @@
    "Umbra",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32839,9 +33627,19 @@
    "Umbra",
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32860,9 +33658,20 @@
    "Stone",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_slow_ground_and_braced_stone_reach_the_rules_that_read_them"
+  ]
  },
  {
   "family": "spell",
@@ -32881,9 +33690,19 @@
    "Verdance",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32902,9 +33721,19 @@
    "Flame",
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -32923,9 +33752,19 @@
    "Umbra",
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -32980,9 +33819,19 @@
    "Umbra",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -33001,9 +33850,19 @@
    "Radiance",
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing"
+  ]
  },
  {
   "family": "spell",
@@ -33022,9 +33881,21 @@
    "Radiance",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_the_garden_serves_a_rest_again_and_again",
+   "test_m8_workings.py::Tamper.test_a_forged_working_is_refused"
+  ]
  },
  {
   "family": "spell",
@@ -33043,9 +33914,20 @@
    "Radiance",
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_an_opposed_threshold"
+  ]
  },
  {
   "family": "spell",
@@ -33065,9 +33947,20 @@
    "Frost",
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks",
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -33153,9 +34046,19 @@
    "Umbra",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -33174,9 +34077,19 @@
    "Radiance",
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -33195,9 +34108,20 @@
    "Radiance",
    "Flame"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings",
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks"
+  ]
  },
  {
   "family": "spell",
@@ -33217,9 +34141,19 @@
    "Frost",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -33238,9 +34172,19 @@
    "Stone",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -33260,9 +34204,20 @@
    "Storm",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing",
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks"
+  ]
  },
  {
   "family": "spell",
@@ -33281,9 +34236,19 @@
    "Flame",
    "Frost"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -33302,9 +34267,19 @@
    "Umbra",
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -33323,9 +34298,19 @@
    "Storm",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_vector_gate_and_blink_as_reactions"
+  ]
  },
  {
   "family": "spell",
@@ -33344,9 +34329,19 @@
    "Umbra",
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -33365,9 +34360,19 @@
    "Radiance",
    "Arcane"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.relay",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_ward_relay"
+  ]
  },
  {
   "family": "spell",
@@ -33417,9 +34422,19 @@
    "Frost",
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_hybrid_workings_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -34601,9 +35616,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -34653,9 +35678,20 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks",
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -34673,9 +35709,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -34734,7 +35780,8 @@
   "covers": "willing touched living creature: the pain-condition penalty on its checks is reduced by 1 (never below 0), 1 h; refined by 2; mastered 8 h; strongest relief only",
   "blocked": {},
   "tests": [
-   "test_m83_features.py::Modifiers.test_comfort_reduces_pain_on_checks_only"
+   "test_m83_features.py::Modifiers.test_comfort_reduces_pain_on_checks_only",
+   "test_m8_workings.py::Specials.test_spell_matrix_stores_and_releases_once"
   ]
  },
  {
@@ -34753,9 +35800,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -34838,9 +35895,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -34891,9 +35958,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -34911,9 +35988,20 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks",
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -34931,9 +36019,23 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
+   "test_m8_equipment.py::Equipment.test_focus_reaches_each_wired_check",
+   "test_m8_workings.py::Held.test_personal_and_object_workings",
+   "test_m8_workings.py::Specials.test_probe",
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ]
  },
  {
   "family": "spell",
@@ -34951,9 +36053,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -35001,7 +36113,7 @@
   "currents": [
    "Radiance"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -35011,7 +36123,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "blocked": {}
  },
@@ -35031,9 +36143,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.purify",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_body_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35100,7 +36222,8 @@
    "test_m8_qa.py::QA.test_qa003_a_remote_ally_cannot_cast_a_protective_reaction",
    "test_m8_spells.py::Protection.test_radiant_ward_only_against_spell_damage",
    "test_m8_spells.py::Rulings.test_radiant_ward_supernatural_ability_but_not_mundane_attack",
-   "test_m8_spells.py::Rulings.test_radiant_ward_pool_takes_only_the_supernatural_part_of_a_mixed_hit"
+   "test_m8_spells.py::Rulings.test_radiant_ward_pool_takes_only_the_supernatural_part_of_a_mixed_hit",
+   "test_m8_workings.py::Specials.test_ward_relay"
   ]
  },
  {
@@ -35119,9 +36242,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.sway",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_rebuke_reaches_only_the_undead"
+  ]
  },
  {
   "family": "spell",
@@ -35139,9 +36272,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.regenerate",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_body_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35159,9 +36302,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.respite",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_body_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35213,9 +36366,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35233,9 +36396,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.lift",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_lifting_a_binding"
+  ]
  },
  {
   "family": "spell",
@@ -35284,9 +36457,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35304,7 +36487,7 @@
   "currents": [
    "Radiance"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -35314,7 +36497,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "blocked": {}
  },
@@ -35334,9 +36517,19 @@
   "currents": [
    "Radiance"
   ],
-  "status": "staged",
-  "work_group": "S-ANTIMAGIC",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.lift",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_lifting_a_binding"
+  ]
  },
  {
   "family": "spell",
@@ -35388,9 +36581,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35408,9 +36611,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.aid",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Craft.test_heat_treatment_a_lens_and_the_ember_forge"
+  ]
  },
  {
   "family": "spell",
@@ -35428,9 +36641,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -35448,9 +36671,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.ground",
+  "rules": [
+   "VII.3-4",
+   "R-M8-01",
+   "D08",
+   "A2"
+  ],
+  "covers": "20 m, 5 m radius: 2d6+SPI bludgeoning and prone for each creature hit; refined 7 m; mastered 3d6; flying creatures are not exposed",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Damage.test_zones_and_the_tremor"
+  ]
  },
  {
   "family": "spell",
@@ -35468,9 +36702,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35556,9 +36800,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_slow_ground_and_braced_stone_reach_the_rules_that_read_them"
+  ]
  },
  {
   "family": "spell",
@@ -35576,9 +36831,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.field",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Fields.test_affected_ground"
+  ]
  },
  {
   "family": "spell",
@@ -35596,9 +36861,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35616,9 +36891,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35636,9 +36921,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35656,9 +36951,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -35676,9 +36981,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35696,9 +37011,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35716,9 +37041,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35767,9 +37102,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -35787,9 +37132,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.sharpen",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_sharpen_adds_one_to_a_slash"
+  ]
  },
  {
   "family": "spell",
@@ -35807,9 +37162,20 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_slow_ground_and_braced_stone_reach_the_rules_that_read_them"
+  ]
  },
  {
   "family": "spell",
@@ -35827,7 +37193,7 @@
   "currents": [
    "Stone"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -35837,7 +37203,8 @@
    "D08"
   ],
   "tests": [
-   "test_m8_spells.py::Rulings.test_wind_ward_follows_material_delivery_not_origin"
+   "test_m8_spells.py::Rulings.test_wind_ward_follows_material_delivery_not_origin",
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
@@ -35921,9 +37288,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.guardian",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_guardians_strike_once_a_round"
+  ]
  },
  {
   "family": "spell",
@@ -35973,9 +37350,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.raise",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_a_raised_wall_stays"
+  ]
  },
  {
   "family": "spell",
@@ -36055,9 +37442,19 @@
   "currents": [
    "Stone"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36075,9 +37472,20 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing",
+   "test_m8_workings.py::Travel.test_air_passage_shortens_a_real_journey"
+  ]
  },
  {
   "family": "spell",
@@ -36095,9 +37503,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing"
+  ]
  },
  {
   "family": "spell",
@@ -36115,9 +37533,21 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.ground",
+  "rules": [
+   "VII.3-4",
+   "R-M8-01",
+   "D08",
+   "A2"
+  ],
+  "covers": "25 m, 5 m radius, 1 min (concentration): each creature's first hit in a round pushes it 3 m and knocks it prone; 2d6+SPI thunder on the cast's first hit only; allies affected; refined 7 m; mastered the DM may shift the centre 3 m per action",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Damage.test_zones_and_the_tremor",
+   "test_m8_workings.py::Damage.test_later_rounds_of_a_zone"
+  ]
  },
  {
   "family": "spell",
@@ -36135,9 +37565,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -36216,9 +37656,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_flight_carries_its_caster_and_then_a_companion"
+  ]
  },
  {
   "family": "spell",
@@ -36236,9 +37686,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36272,7 +37732,8 @@
   },
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
-   "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement"
+   "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement",
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
   ]
  },
  {
@@ -36291,9 +37752,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -36376,9 +37847,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36430,9 +37911,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -36480,7 +37971,7 @@
   "currents": [
    "Storm"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -36490,7 +37981,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {
@@ -36513,9 +38004,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36567,9 +38068,20 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "S7.ground",
+  "rules": [
+   "VII.3-4",
+   "R-M8-01",
+   "D08",
+   "A2"
+  ],
+  "covers": "30 m, line 12 m, 1 min (concentration): 3d6 thunder on each creature's first crossing in a round, SPI on the cast's first hit; refined 18 m; mastered 10 min",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Damage.test_zones_and_the_tremor"
+  ]
  },
  {
   "family": "spell",
@@ -36622,9 +38134,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36642,9 +38164,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_caster_alone"
+  ]
  },
  {
   "family": "spell",
@@ -36662,9 +38194,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36682,9 +38224,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -36702,9 +38254,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -36722,9 +38284,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings"
+  ]
  },
  {
   "family": "spell",
@@ -36773,9 +38345,19 @@
   "currents": [
    "Storm"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_lights_earth_and_wind_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36921,9 +38503,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_animals"
+  ]
  },
  {
   "family": "spell",
@@ -36941,9 +38533,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -36961,9 +38563,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing"
+  ]
  },
  {
   "family": "spell",
@@ -36981,9 +38593,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-ILLUSION",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_caster_alone"
+  ]
  },
  {
   "family": "spell",
@@ -37035,9 +38657,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing"
+  ]
  },
  {
   "family": "spell",
@@ -37055,9 +38687,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37075,9 +38717,20 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_an_illusion_is_seen_through_against_its_own_strength"
+  ]
  },
  {
   "family": "spell",
@@ -37095,9 +38748,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-ILLUSION",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37115,9 +38778,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37135,9 +38808,20 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_willing",
+   "test_m8_workings.py::Tamper.test_the_player_sees_their_own_workings"
+  ]
  },
  {
   "family": "spell",
@@ -37251,9 +38935,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37271,9 +38965,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37322,9 +39026,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37374,9 +39088,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_workings_on_the_caster_alone"
+  ]
  },
  {
   "family": "spell",
@@ -37394,9 +39118,20 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place",
+   "test_m8_workings.py::Tamper.test_a_forged_working_is_refused"
+  ]
  },
  {
   "family": "spell",
@@ -37414,9 +39149,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-NONLIVING",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37434,9 +39179,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37484,9 +39239,21 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.field",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Fields.test_affected_ground",
+   "test_m8_workings.py::Fields.test_those_spared_and_the_dread",
+   "test_m8_workings.py::Tamper.test_a_forged_working_is_refused"
+  ]
  },
  {
   "family": "spell",
@@ -37504,9 +39271,19 @@
   "currents": [
    "Umbra"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37588,9 +39365,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.guardian",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Walls.test_guardians_strike_once_a_round"
+  ]
  },
  {
   "family": "spell",
@@ -37608,9 +39395,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_animals"
+  ]
  },
  {
   "family": "spell",
@@ -37723,9 +39520,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.beast",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_beast_form"
+  ]
  },
  {
   "family": "spell",
@@ -37743,9 +39550,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_animals"
+  ]
  },
  {
   "family": "spell",
@@ -37763,9 +39580,20 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place",
+   "test_m8_workings.py::Ground.test_slow_ground_and_braced_stone_reach_the_rules_that_read_them"
+  ]
  },
  {
   "family": "spell",
@@ -37783,9 +39611,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-CONDITION",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.sway",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_animals"
+  ]
  },
  {
   "family": "spell",
@@ -37803,9 +39641,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.field",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Fields.test_affected_ground"
+  ]
  },
  {
   "family": "spell",
@@ -37823,9 +39671,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37843,9 +39701,20 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.held",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_personal_and_object_workings",
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks"
+  ]
  },
  {
   "family": "spell",
@@ -37863,9 +39732,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.adapt",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Specials.test_great_metamorphosis"
+  ]
  },
  {
   "family": "spell",
@@ -37883,9 +39762,20 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Held.test_scopes_reach_their_checks",
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -37903,9 +39793,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -37923,9 +39823,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -37943,9 +39853,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-PERSIST",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.fixed",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Ground.test_shadows_and_growth_fixed_at_a_place"
+  ]
  },
  {
   "family": "spell",
@@ -38023,9 +39943,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-RITUAL",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -38073,9 +40003,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.field",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Fields.test_affected_ground"
+  ]
  },
  {
   "family": "spell",
@@ -38093,9 +40033,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-AREA",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -38176,9 +40126,19 @@
   "currents": [
    "Verdance"
   ],
-  "status": "staged",
-  "work_group": "S-UTILITY",
-  "tests": []
+  "status": "tested",
+  "mapping": "workings",
+  "family_handler": "S7.now",
+  "rules": [
+   "VII.3",
+   "VII.5",
+   "D01"
+  ],
+  "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+  "blocked": {},
+  "tests": [
+   "test_m8_workings.py::Moments.test_instant_workings"
+  ]
  },
  {
   "family": "spell",
@@ -38196,7 +40156,7 @@
   "currents": [
    "Verdance"
   ],
-  "status": "ready",
+  "status": "tested",
   "mapping": "content program (M3 review)",
   "family_handler": "M3.living-target",
   "rules": [
@@ -38206,7 +40166,7 @@
    "D08"
   ],
   "tests": [
-   "test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "blocked": {}
  },
@@ -38983,7 +40943,8 @@
    "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule",
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
    "test_m8_equipment.py::Equipment.test_concentration_focus_uses_the_maintained_spells_currents",
-   "test_m8_qa.py::QA.test_qa004_the_held_weapon_decides_proficiency_and_delivery"
+   "test_m8_qa.py::QA.test_qa004_the_held_weapon_decides_proficiency_and_delivery",
+   "test_m8_workings.py::Specials.test_sharpen_adds_one_to_a_slash"
   ]
  },
  {

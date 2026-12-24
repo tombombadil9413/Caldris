@@ -219,6 +219,10 @@ def destroy(db, f):
         else:
             adj.remove_condition(db, cond)
     db.execute("DELETE FROM feature WHERE id=?", (f["id"],))
+    if f["origin"] == "spell" and f["kind"] == "enclosure" and f["effect"] is None and not db.execute(
+            "SELECT 1 FROM feature WHERE subject_feature=?", (f["subject_feature"],)).fetchone():
+        if db.execute("SELECT 1 FROM effect WHERE id=?", (f["subject_feature"],)).fetchone():
+            e.stop_effect(db, f["subject_feature"])   # the last section of a barrier takes the barrier with it
 
 
 def remove(db, a):
@@ -468,6 +472,9 @@ def audit(db):
                     and t == spec["place"] and eff["caster"] == eff["target"] == f["owner"] and eff["power"] == 0
                     and eff["concentration"] == int(spec["concentration"]) and f["hp"] is None and f["dr"] == 0
                     and f["hold"] is None and f["subject_actor"] is None and f["subject_feature"] is None, "invalid creature effect at a place")
+        elif f["origin"] == "spell":   # section 7: what a working placed
+            from .workings import audit_feature as audit_working
+            audit_working(db, f, t, db.execute("SELECT * FROM effect WHERE id=?", (f["effect"],)).fetchone() if f["effect"] else None)
         elif (f["source"] or "").startswith("enchant."):   # section 6: what an enchantment placed
             from .enchanting import audit_feature
             audit_feature(db, f, t, db.execute("SELECT * FROM effect WHERE id=?", (f["effect"],)).fetchone() if f["effect"] else None)

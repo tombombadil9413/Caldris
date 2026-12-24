@@ -199,6 +199,30 @@ charge or mana, and returns the authored effect and limits. If the conditions ar
   work by themselves.
 - Binding a new item: learn the technique, then `start_project` at an artifice shop where the character has a grant.
 
+### Spells that change the scene
+
+Many spells need you to say where and on whom they work. Cast them with your DM authority: `cast` or `ritual` as usual, with no
+`target`, plus `scene`. If a term is missing, the refusal lists exactly what that spell needs. The engine takes the action or
+ritual time and the mana, and returns the numbers and the authored effect. Narrate from that; never add numbers.
+
+- Most take `"scene":{"at":"the north gate"}`. On people: `"scene":{"targets":[{"target":"ID","willing":true}]}`.
+- Ground that affects creatures: `"scene":{"at":"...","exposed":[{"target":"ID","basis":"standing in it"}]}`.
+- Later moments use `use_working`: {action, reason, public} and the terms below. `effect` is the id the cast returned.
+
+| `action` | Terms | When |
+|---|---|---|
+| `enter`, `leave` | `effect`, `exposed` or `targets` | a creature steps onto or off affected ground |
+| `cross` | `effect`, `travellers` | through a gateway, either way |
+| `stow`, `take` | `actor`, `effect`, `lots` | a satchel or vault; `take` works even after it closes |
+| `strike` | `effect`, `target`, `harm` | a sentinel or ent, once a round |
+| `oppose` | `actor`, `effect`, `circumstance` | overcoming a warded threshold or noticing a veil |
+| `release` | `actor`, `effect`, `cast` | the spell stored in a matrix |
+| `suspend`, `resume` | `actor`, `effect` | a mastered beast form |
+| `end` | `effect` | an authored early ending |
+
+- A bonus from a working is claimed in `effects` on the check. A stored ward is released in `target_reaction` with `relay`.
+- Reading a scroll: `use_item` with `cast` holding the spell's own terms. Alarm also needs `attested` and `safe`.
+
 ### Surroundings and ancestry
 
 You state the circumstance and its penalty; the engine decides whether the character's ancestry or an active sight salve changes it. Never apply an ancestry trait yourself as well.

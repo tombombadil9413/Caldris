@@ -172,3 +172,22 @@ uses each new effect through a real save and works every technique from its own 
 the working versions. Judgements are S6-01 to S6-19 in [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
 
 Full regression: 876 tests pass on Python 3.12 and 3.13.
+
+## Section 7 · spells and scrolls
+
+All 320 catalogue spells are executable, and so are the last three consumables, the scrolls of Light, Gust and Alarm, with
+their formulas. Evidence: `tests/test_m8_workings.py` casts every new spell at Learned, Refined and Mastered through a real
+save, and checks each number against the authored row.
+
+| Group | Rows | How it works |
+|---|---|---|
+| Scene spells | 175 | `cast` or `ritual` with a `scene` the DM declares; `engine/workings.py` holds the reviewed table |
+| Damaging areas | 6 | the existing area and zone rules, with split damage, push and prone |
+| First bolts and Mend | 8 | worked before; now tested one by one |
+| Scrolls | 3 | the maker must know the spell and pays its mana once; the scroll is read once, for free |
+
+Each scene spell is pinned to its exact authored text, so a changed row is refused. The save check recomputes every number a
+working left behind. A refusal now lists the exact `scene` terms and conditions a spell needs. Judgements are S7-01 to S7-24 in
+[RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
+
+Full regression: 923 tests pass on Python 3.12 and 3.13.

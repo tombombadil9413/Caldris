@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from engine import ancestry, bindings, catalogue_map, characters, creatures, enchanting, kernel, portable, professions  # noqa: E402
+from engine import ancestry, bindings, catalogue_map, characters, creatures, enchanting, kernel, portable, professions, workings  # noqa: E402
 from decimal import Decimal  # noqa: E402
 from engine.catalogue_pins import REVIEWED  # noqa: E402
 
@@ -144,7 +144,7 @@ def main(out):
             entry.update(authored_sha256=catalogue_map.row_digest(a), tier=a["tier"], currents=a["currents"])
             m = catalogue_map.SPELLS.get(ident)
             if ident in REVIEWED:
-                entry.update(status="ready", mapping="content program (M3 review)", family_handler="M3.living-target",
+                entry.update(status="tested" if tests[ident] else "ready", mapping="content program (M3 review)", family_handler="M3.living-target",
                              rules=["VII.3", "VII.5", "D01", "D08"], tests=tests[ident] or ["test_m3.py::M3.test_all_reviewed_authored_programs_at_each_mastery_stage"],
                              # M8.3: a strike on a feature with authored HP is executable (strike_feature); ordinary
                              # objects without authored durability and material consequences stay on R-M8-03.
@@ -154,6 +154,10 @@ def main(out):
                 entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                              family_handler=m["family"], rules=list(m["rules"]), covers=m["covers"],
                              blocked=m["blocked"], tests=tests[ident])
+            elif ident in workings.WORKS:   # section 7: the DM frames the scene; the numbers are the pinned row's
+                entry.update(status="tested" if tests[ident] else "mapped", mapping="workings", family_handler="S7." + workings.WORKS[ident]["act"],
+                             rules=["VII.3", "VII.5", "D01"], covers="cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
+                             blocked={}, tests=tests[ident])
             else:
                 entry.update(status="staged", work_group=spell_group(a), tests=[])
         elif kind == "recipe" and (ident in catalogue_map.CRAFT or ident in catalogue_map.ALCHEMY
@@ -173,7 +177,7 @@ def main(out):
         elif kind == "consumable" and ident in catalogue_map.CONSUMABLE_PROGRAMS:
             prog = catalogue_map.consumable_program(dict(id=ident, version=version), doc["data"])
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
-                         family_handler="P4.scene" if "scene" in prog else "P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
+                         family_handler="P4.scene" if "scene" in prog else "S7.scroll" if "scroll" in prog else "P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
                          executable=True, acquisition=made_by(ident),
                          blocked={**prog["blocked"], "administer to another creature": "P3-OTHER"})
         elif kind == "consumable" and dispatch_consumable(ident):

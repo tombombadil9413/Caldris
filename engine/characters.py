@@ -581,7 +581,7 @@ def spell_modifiers(db, action, context, *, cause=None, enhancements=None):
     bonus, advantage, spells, groups = 0, False, set(), set()
     for ident in ids:
         row = db.execute("select * from effect where id=? and channel like 'check:%'", (label(ident),)).fetchone()
-        source = db.execute("select place from feature where effect=?", (ident,)).fetchone() if row and row["spell"].startswith(("consumable.","enchant.")) else None
+        source = db.execute("select place from feature where effect=?", (ident,)).fetchone() if row else None
         if source:   # a fixed source (sanctuary incense) serves whoever is there, and nobody who has left
             from .features import where
             require(where(db, action["actor"]) == source["place"], "the source is not here")
@@ -865,6 +865,8 @@ def dispatch(db,a,rev,rng,aid,slot):
             if t==block and (reserved is None or reserved["block"]!=block):
                 reserved={"block":block,"benefits":[dict(id=r[0],spell=r[1],channel=r[2],power=r[3]) for r in db.execute(
                     "select id,spell,channel,power from effect where target=? and substr(channel,1,9)='recovery:' order by id",(ident,))]}
+                from .workings import rest_benefit
+                reserved["benefits"]+=rest_benefit(db,ident)
             if reserved is not None and reserved["block"]!=block: reserved=None
             stop=min(end,block+28800)
             from .encounter import hold
@@ -874,7 +876,7 @@ def dispatch(db,a,rev,rng,aid,slot):
                 for b in reserved["benefits"]:
                     count,sides=map(int,b["channel"][9:].split("d"))
                     bonus+=max(0,rolls.dice("Rest recovery: "+b["spell"],count,sides,b["power"]))
-                    if db.execute("select 1 from effect where id=?",(b["id"],)).fetchone():
+                    if db.execute("select 1 from effect where id=? and substr(channel,1,9)='recovery:'",(b["id"],)).fetchone():   # a place serves again
                         # stop_effect writes the stored document: compose it with this rest's in-flight state
                         from .encounter import save
                         save(db,ident,actor); stop_effect(db,b["id"]); actor.clear(); actor.update(load(db,ident))

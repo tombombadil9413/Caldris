@@ -107,7 +107,9 @@ def validate_zone(z):
     """Round two A2: a persistent area zone. Each target's first hit takes the program's dice, later round hits
     the authored later dice (default the same); SPI on each target's first hit ("target") or once on the cast's
     first hit ("cast"). seconds: the authored duration."""
-    fields(z,("spi","seconds"),("later",))
+    fields(z,("spi","seconds"),("later","first_only","push_m","split","automatic_later"))
+    if "split" in z: require(isinstance(z["split"],list) and len(set(z["split"]))==len(z["split"])==2,"invalid damage split")
+    if "push_m" in z: integer(z["push_m"],1,30)
     require(z["spi"] in ("target","cast"),"unknown zone SPI rule");integer(z["seconds"],6,3600)
     if "later" in z:
         fields(z["later"],("count","sides"));integer(z["later"]["count"],1,20);integer(z["later"]["sides"],2,12)
@@ -183,7 +185,8 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone","topple"))
+    if "topple" in p: require(p["topple"] is True and "area" in p and p["effect"]["op"]=="damage","falling prone rides an area damage spell's hits")
     require(("sense" in p)==(p["effect"]["op"]=="sense"),"a sense effect needs its authored sense")
     if "sense" in p: validate_sense(p["sense"],p["effect"])
     if "ritual" in p:

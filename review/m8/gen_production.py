@@ -36,11 +36,12 @@ def formula_pins():
     out, excluded = {}, {}
     for src in json.loads(ci.archive_files(ARCHIVE, "MANIFEST.json", "files")["consumables.json"], parse_float=Decimal):
         p = src["production"]
+        scroll = src["scroll_spell_id"] is not None   # its mana is the spell's own cost (player ruling, DECISIONS.md)
         reasons = [why for ok, why in (
-            (src["scroll_spell_id"] is None, "scroll inscription has no mana terms (scroll programs pending)"),
+            (not scroll or p["production_mana_cost_draft"] is None and p["requires_qualified_magical_source"], "unreviewed scroll terms"),
             (p["energy_reservation"] is None, "energy reservation needs a stored-energy program"),
-            (isinstance(p["production_mana_cost_draft"], int), "no production mana terms"),
-            (p["requires_qualified_magical_source"] == bool(p["production_mana_cost_draft"]), "magical source without mana"),
+            (scroll or isinstance(p["production_mana_cost_draft"], int), "no production mana terms"),
+            (scroll or p["requires_qualified_magical_source"] == bool(p["production_mana_cost_draft"]), "magical source without mana"),
             (p["batch_additional_work_fraction"] == Decimal("0.6"), "nonstandard batch fraction"),
             (src["quantity_per_batch_unit"] == 1 and src["quality"] == "standard", "nonstandard unit or quality")) if not ok]
         if reasons:
