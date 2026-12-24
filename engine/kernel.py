@@ -237,7 +237,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
         require(dm,"DM adjudication required")
         return zones.exposure(db,a,encounter.Rolls(rng))
     if op in professions.ACTIONS:
-        if "area" in a:   # B1: a thrown area dose; authority checked in transact before replay, forwarded here
+        if "area" in a or "scene" in a:   # B1: a thrown area dose; authority checked in transact before replay, forwarded here
             import inspect
             require(dm and "dm" in inspect.signature(professions.dispatch).parameters,"area item use awaits integration")
             return professions.dispatch(db,a,aid,slot,rng,dm=dm)
@@ -341,7 +341,7 @@ def transact(db,q,rng=None,*,dm=False):
     require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
                       and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a or "surroundings" in a))
                       and not relentless_claim(a)
-                      and not (a.get("op")=="use_item" and "area" in a)          # B1: thrown area exposure
+                      and not (a.get("op")=="use_item" and ("area" in a or "scene" in a))   # B1: thrown area exposure; an item's scene
                       and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
                       and not (a.get("op")=="ritual" and a.get("attested"))      # A1: site and material prerequisites
                       and not (a.get("op")=="cast" and (a.get("observed")=="attested" or "circumstance" in a

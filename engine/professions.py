@@ -132,6 +132,12 @@ def consumable(ref,data):
     return consumable_program(ref,data)
 
 
+def dedicated(ref,data):
+    """The reviewed catalogue program, or None for an authored M4 use or an item with its own consumer."""
+    from .catalogue_map import CONSUMABLE_PROGRAMS
+    return consumable(ref,data) if "catalogue_source" in data and ref["id"] in CONSUMABLE_PROGRAMS else None
+
+
 def usable_consumable(ref,data):
     """Whether some native path uses this consumable: a program, or one of the dedicated consumers below. Trade asks this."""
     from .catalogue_map import AREA_DOSES
@@ -140,13 +146,304 @@ def usable_consumable(ref,data):
     return bool(consumable(ref,data))
 
 
-def consumable_effect(db,ident,ref,channel,power,seconds):
+def consumable_effect(db,ident,ref,channel,power,seconds,*,target=None,note="Private effect expires"):
     """QA-007: each dose keeps its own expiry; identical enhancements do not stack because protection() projects
     only the strongest active consumable effect per channel, and a check effect is claimed once per source."""
     key=uuid.uuid4().hex
-    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,kernel.state(db)["seconds"]+integer(seconds,1),"Private effect expires"))
-    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,ident,ref["id"],ref["version"],channel,power,0,key))
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,kernel.state(db)["seconds"]+integer(seconds,1),note))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,target or ident,ref["id"],ref["version"],channel,power,0,key))
     return key
+
+
+# ---- Section 3: doses that depend on the scene, on their maker or on a patient ------------------------------------
+COAT = {"id": "consumable.venom_veil", "version": 1}
+
+
+def validate_imprint(db, ref, value):
+    """What the maker fixed in a dose: free text (venom family, recorded sound), one authored choice, a prepared
+    anchor's place, or the maker's own INT + Alchemy."""
+    from .catalogue_map import IMPRINTS
+    kind = IMPRINTS.get(ref["id"])
+    require(kind, "this item carries no maker's record")
+    if kind == "check":
+        integer(value, -5, 30)
+    elif kind == "anchor":
+        require(db.execute("select 1 from identity_ref where id=? and kind='place'", (identifier(value),)).fetchone(), "an anchor stands at an authored place")
+    elif kind == "text":
+        label(value, 120)
+    else:
+        require(value in kind, "choose one of: " + ", ".join(kind))
+
+
+def maker_choice(db, ident, recipe_data, value):
+    """The choice a new project fixes in its output, or None. The maker's own check is recorded on completion."""
+    from .catalogue_map import IMPRINTS
+    ref = recipe_data["outputs"][0]["entry"] if recipe_data.get("outputs") else {"id": ""}
+    kind = IMPRINTS.get(ref["id"])
+    require((value is not None) == (kind is not None and kind != "check"),
+            "state what the dose is prepared for" if kind and kind != "check" else "this recipe fixes no choice")
+    if value is not None:
+        validate_imprint(db, ref, value)
+        if kind == "anchor":
+            from . import atlas
+            here = atlas.presence(db, ident)
+            require(here.get("place") == value or atlas.known(db, ident, value), "the maker has not inspected that anchor")
+    return value
+
+
+def output_imprint(db, actor, project, ref):
+    from .catalogue_map import IMPRINTS
+    from .ancestry import skill_bonus
+    if IMPRINTS.get(ref["id"]) == "check":
+        return {"imprint": c.derived(db, actor)["effective"]["INT"] + combat.rank(actor, "Alchemy") + skill_bonus(actor, "Alchemy")}
+    return {"imprint": project["imprint"]} if "imprint" in project else {}
+
+
+def item_states(db, viewer):
+    """The item effects a player can see: on their own body, and placed where they are."""
+    import json
+    from .features import where
+    out = [dict(effect=r["id"], item=r["spell"], effect_on="you", kind=r["channel"].split(":", 1)[-1], power=r["power"], ends=r["due"],
+                **({} if r["prompt"] == "Private effect expires" else {"note": r["prompt"]})) for r in db.execute(
+        "select e.*,s.due,s.prompt from effect e join scheduled s on s.id=e.expiry where e.target=? and e.spell like 'consumable.%' "
+        "and e.id not in (select effect from feature where effect is not null) order by s.due,e.id", (viewer,))]
+    for f in db.execute("select f.*,s.due from feature f left join effect e on e.id=f.effect left join scheduled s on s.id=e.expiry "
+                        "where f.place=? and f.kind='enclosure' order by f.id", (where(db, viewer),)):
+        t = json.loads(f["terms"])
+        out.append(dict(item=f["source"], effect_on="this place", feature=f["id"], at=f["label"], **t,
+                        **({"effect": f["effect"], "ends": f["due"]} if f["effect"] else {})))
+    return out
+
+
+def sees_by_item(db, ident, light, distance):
+    """Dusk eye: ordinary dim light as daylight. Night salve and the sight adaptation: ordinary darkness, to their range."""
+    if light not in ("ordinary_dim", "ordinary_darkness"):
+        return False
+    channel = "state:dark_sight"
+    if light == "ordinary_dim" and db.execute("select 1 from effect where target=? and channel='state:dim_sight'", (ident,)).fetchone():
+        return True
+    return bool(db.execute("select 1 from effect where target=? and channel=? and power>=?", (ident, channel, integer(distance))).fetchone())
+
+
+def soften_fall(db, target, raw, rolls):
+    row = db.execute("select id,power from effect where target=? and channel='state:fall_guard' order by id limit 1", (target,)).fetchone()
+    if not row:
+        return raw, None
+    combat.stop_effect(db, row["id"])
+    left = cut = rolls.dice("Windlift", row["power"], 6)
+    if not isinstance(raw, list):
+        kept = max(0, raw - cut)
+        return kept, raw - kept
+    parts = []
+    for part in raw:
+        taken = min(left, part["raw"])
+        left -= taken
+        parts.append({**part, "raw": part["raw"] - taken})
+    return parts, cut - left
+
+
+def coated_hit(db, attacker, lot, target, other, dealt, rolls):
+    """Venom veil: the first damaging hit within ten minutes spends the coat. No effect on a poison-immune target."""
+    now = kernel.state(db)["seconds"]
+    actor = c.load(db, attacker)
+    line = eq.lot(actor, lot)
+    if now > line["coat"]["until"]:
+        del line["coat"]
+        combat.save(db, attacker, actor)
+        return {"expired": True}
+    if dealt <= 0:
+        return None
+    until = line["coat"]["until"]
+    del line["coat"]
+    combat.save(db, attacker, actor)
+    from .creatures import resist, terms
+    prog = terms(db, other)
+    if other.get("life") == "dead" or prog and "poison" in prog["immune_conditions"]:
+        return {"affected": False}
+    test = resist(db, target, "SPI", 14, None, "Resist venom veil", rolls)
+    if test["met_dc"] or until <= now:
+        return {"affected": False, "resisted": test["met_dc"]}
+    consumable_effect(db, attacker, COAT, "condition:dazzled", 1, until - now, target=target)
+    return {"affected": True, "resisted": False}
+
+
+def finish_regrowth(db, row):
+    """The end of a regrowth elixir's 24 hours. Death before then interrupted it; ending the effect early gives nothing."""
+    other = c.load(db, row["target"])
+    if other.get("life") == "dead":
+        return
+    injury = row["channel"][7:]
+    if injury != "none":
+        mended(other, injury)
+    combat.restore(db, row["target"], other, {"op": "heal"}, row["power"], False)
+    combat.save(db, row["target"], other)
+
+
+def mended(other, injury):
+    other["injuries"] = [i for i in other.get("injuries", []) if i["id"] != injury]
+    other["wounds"] = [i["type"] for i in other["injuries"]]
+
+
+SCENE_FIELDS = {"placed": ("at",), "mark": ("at",), "signal": ("at",), "step": (), "anchor": (), "clot": ("patient",), "mend": ("patient", "injury_id"),
+                "regrow": ("patient",), "toxin": ("toxin", "dc"), "dispel": ("effect",), "coat": ("weapon",)}
+SCENE_OPTIONAL = {"placed": ("feature",), "clot": ("injury_id", "dc", "binary"), "regrow": ("injury_id",), "toxin": ("venom", "effect")}
+
+
+def scene_use(db, actor, ident, lot, prog, scene, safe, factor, rolls):
+    """One dose whose use the DM frames. The DM states the place, distance and authored conditions; the engine owns every
+    number, the application time, the action and the lifetime. Returns (result, whether the unit is used up)."""
+    from . import antimagic, atlas, features
+    from .creatures import biological
+    t = prog["scene"]
+    kind, ref = t["kind"], dict(lot["entry"])
+    fields(scene, ("basis", "confirmed") + SCENE_FIELDS[kind] + (("distance_m",) if "range_m" in t else ()), SCENE_OPTIONAL.get(kind, ()))
+    label(scene["basis"])
+    require(scene["confirmed"] == t["needs"], "the DM confirms exactly: " + ("; ".join(t["needs"]) or "nothing"))
+    if "range_m" in t:
+        integer(scene["distance_m"], 0, t["range_m"])
+    if "at" in scene:
+        label(scene["at"], 120)
+    from .catalogue_map import IMPRINTS
+    require(ref["id"] not in IMPRINTS or "imprint" in lot, "this dose has no maker's record")
+    imprint = lot.get("imprint")
+    patient, other = scene.get("patient"), None
+    also = []
+    if patient is not None:
+        other = actor if identifier(patient) == ident else c.load(db, patient)
+        require(atlas.colocated(db, [ident, patient]), "the patient is not present")
+        biological(db, other, "this treatment")
+        require(other.get("life") != "dead", "true death is irreversible")
+        if other is not actor:
+            also = [(patient, other)]
+        if "injury_id" in scene:
+            allowed = {"clot": ("hemorrhage",), "mend": ("acute", "structural"), "regrow": ("structural", "catastrophic")}[kind]
+            require(any(i["id"] == scene["injury_id"] and i["type"] in allowed for i in other.get("injuries", [])),
+                    "this treatment does not suit that injury")
+    subject = None
+    if kind == "placed":
+        require(("feature" in scene) == bool(t.get("subject")), "name the existing object" if t.get("subject") else "no object is named here")
+        if t.get("subject"):
+            subject = features.structure(db, ident, scene["feature"])
+    if kind == "mark":
+        require(qty.amount(lot) == qty.SCALE, "separate one stick of chalk first")
+    if kind == "coat":
+        blade = eq.lot(actor, identifier(scene["weapon"]))
+        data = kernel.lookup(db, blade["entry"]["id"], blade["entry"]["version"])
+        require(data["kind"] == "weapon" and eq.where(blade) in eq.ON_BODY and qty.amount(blade) == qty.SCALE
+                and not data["data"].get("profile", {}).get("ammunition_id"), "treat one held or carried weapon that strikes the target itself")
+    if kind == "toxin":
+        label(scene["toxin"], 120)
+        require(not {"venom", "effect"} <= scene.keys(), "one toxin for each dose")
+        if "venom" in scene:
+            require(any(x["id"] == scene["venom"] for x in actor.get("delayed", [])), "that venom is not in this body")
+        if "effect" in scene:
+            require(db.execute("select 1 from effect where id=? and target=? and spell like 'creature.%'", (label(scene["effect"]), ident)).fetchone(),
+                    "that toxin is not on this body")
+        integer(scene["dc"], 1, 40)
+    if kind == "dispel":
+        magic = db.execute("select * from effect where id=?", (label(scene["effect"]),)).fetchone()
+        basis = db.execute("select * from effect_basis where effect=?", (scene["effect"],)).fetchone()
+        require(magic and basis and 1 <= basis["tier"] <= t["max_tier"], "only an active tier I or II spell can be dispelled this way")
+        antimagic.anchored(db, ident, magic)
+    if kind == "anchor":
+        require(atlas.presence(db, ident)["kind"] == "place" and atlas.accessible(db, imprint), "the anchor cannot be reached")
+        require(imprint != atlas.presence(db, ident)["place"], "already at the anchor")
+        require(not combat.movement_held(db, ident), "release the hold first")
+        require(not db.execute("select 1 from combatant where actor=?", (ident,)).fetchone(), "leave the battle order first")
+
+    if kind == "clot":   # the check comes first: a dying patient cannot wait for the dressing
+        return clot(db, actor, ident, patient, other, also, scene, prog, rolls), True
+    wait = prog["application"] or t.get("setup", 0)
+    if wait:
+        _, elapsed = combat.timed_activity(db, ident, actor, wait, safe, also)
+        require(elapsed == wait, "application interrupted before completion")
+        if other is not None:
+            require(other.get("life") != "dead" and atlas.colocated(db, [ident, patient]), "the patient was lost")
+        if subject is not None:
+            subject = features.structure(db, ident, scene["feature"])
+    else:
+        combat.consume_turn(db, ident)
+    actor["rest_until"] = None
+
+    def lasting(seconds):
+        return seconds * factor // 100 if t["scaled"] == "duration" else seconds
+    if kind == "placed":
+        hp = max(1, t["hp"] * factor // 100) if "hp" in t else None
+        seconds = lasting(t["seconds"])
+        key = consumable_effect(db, ident, ref, t.get("channel", "place:" + ref["id"][11:]), t.get("power", hp or 0), seconds)
+        feature = features.create_dose(db, key, ref, ident, scene["at"], hp, t["place"], subject)
+        return dict(effect_id=key, feature=feature, seconds=seconds, **t["place"], **({"hp": hp} if hp else {})), True
+    if kind == "mark":
+        feature = features.create_dose(db, None, ref, ident, scene["at"], None, {}, None)
+        lot = eq.lot(actor, eq.identity(lot))
+        made = lot.get("marks", 0) + 1
+        if made < t["marks"]:
+            lot["marks"] = made
+        return dict(feature=feature, marks_left=t["marks"] - made), made == t["marks"]
+    if kind == "signal":
+        out = dict(t["place"], at=scene["at"], **({"seconds": t["seconds"]} if t["seconds"] else {}))
+        if t["scaled"] == "volume":
+            out["volume_ml"] = out["volume_ml"] * factor // 100
+        return dict(out, **({"sound": imprint} if ref["id"] == "consumable.sound_bead" else {})), True
+    if kind == "step":
+        return {"teleported_m": scene["distance_m"]}, True
+    if kind == "anchor":
+        combat.save(db, ident, actor)
+        atlas.locate(db, ident, imprint)
+        actor.clear()
+        actor.update(c.load(db, ident))
+        return {"arrived": imprint}, True
+    if kind in ("mend", "regrow"):
+        count, flat = t["heal"]
+        raw = rolls.dice("Restorative potency", count, 6, flat) * factor // 100
+        if kind == "regrow":
+            key = consumable_effect(db, ident, ref, "regrow:" + scene.get("injury_id", "none"), raw, t["seconds"], target=patient)
+            return {"effect_id": key, "seconds": t["seconds"], "patient": patient}, True
+        mended(other, scene["injury_id"])
+        healed = combat.restore(db, patient, other, {"op": "heal"}, raw, False)
+        if other is not actor:
+            combat.save(db, patient, other)
+        return {"repaired": scene["injury_id"], "healed": healed}, True
+    if kind == "toxin":
+        ended = rolls.check("Cleansing draught", "INT", imprint, 0, 0, scene["dc"])["met_dc"]
+        if ended and "venom" in scene:
+            actor["delayed"] = [x for x in actor["delayed"] if x["id"] != scene["venom"]]
+            if not actor["delayed"]:
+                del actor["delayed"]
+            db.execute("update scheduled set resolved=1 where id=?", ("venom/" + scene["venom"],))
+        if ended and "effect" in scene:
+            combat.stop_effect(db, scene["effect"])
+        return {"ended": ended, "toxin": scene["toxin"]}, True
+    if kind == "dispel":
+        out = antimagic.contest(rolls, "Ward break", imprint, sum(basis[x] for x in ("attribute", "proficiency", "affinity", "modifier")))
+        if out["succeeded"]:
+            combat.stop_effect(db, magic["id"])
+        return {"dispelled": out["succeeded"], "opposition": out}, True
+    blade["coat"] = dict(entry=ref, until=kernel.state(db)["seconds"] + t["lasts"])
+    return {"coated": eq.identity(blade), "until": blade["coat"]["until"]}, True
+
+
+def clot(db, actor, ident, patient, other, also, scene, prog, rolls):
+    """Field clot: +1 on the Medicine stabilization check; success stabilizes a dying patient and, after the minute's
+    dressing, controls the named external bleeding. No HP. The dose is spent either way."""
+    from .ancestry import skill_bonus
+    dying = other.get("life") == "dying"
+    require(patient != ident or not dying, "a dying patient cannot treat themselves")
+    require(dying or "injury_id" in scene, "name the bleeding this treats")
+    require({"dc", "binary"} <= scene.keys(), "declare the Medicine check")
+    require(not db.execute("select active from encounter_guard").fetchone()[0], "activity unavailable in combat")
+    check = rolls.check("Stabilization", "INT", c.derived(db, actor)["effective"]["INT"], combat.rank(actor, "Medicine"),
+                        1 + skill_bonus(actor, "Medicine"), integer(scene["dc"], 1), who=actor)
+    passed = combat.binary(check, scene["binary"]) or (check["degree"] == "near success" and c.perk_effect(db, actor, "treatment_near_success") > 0)
+    if passed and dying:
+        combat.set_life(db, patient, other, "stable")
+    _, elapsed = combat.timed_activity(db, ident, actor, prog["application"], True, also)
+    controlled = passed and "injury_id" in scene and elapsed == prog["application"]
+    if controlled:
+        mended(other, scene["injury_id"])
+    if other is not actor:
+        combat.save(db, patient, other)
+    return {"stabilized": passed and dying, "bleeding_controlled": controlled}
 
 
 def station(db,actor,key,data,batch,*,ident=None):
@@ -315,6 +612,7 @@ def start(db,actor,a):
     projects=actor.setdefault("projects",{})
     require(key not in projects and a["recipe"] in actor.get("recipes",[]),"unknown recipe or used project id")
     data=recipe(db,a["recipe"]);p=data["production"]
+    imprint=maker_choice(db,a["actor"],data,a.get("imprint"))
     batch=integer(a["batch"],1,10000)
     station(db,actor,a["station"],data,batch,ident=a["actor"])
     quality=a["quality"]
@@ -378,6 +676,8 @@ def start(db,actor,a):
         project["resin"] = resin["entry"]
     if composite:
         project["composite"] = True
+    if imprint is not None:
+        project["imprint"] = imprint
     if "risk" in p:
         project["risk_consent"] = True
     projects[key]=project
@@ -403,7 +703,7 @@ def complete(db,actor,key,project,data,quality,*,ident=None):
                 project["risk_result"] = "bound"
     else:
         for i,output in enumerate(data["outputs"]):
-            line = dict(lot="output/"+key+"/"+str(i), entry=output["entry"], quality=quality)
+            line = dict(lot="output/"+key+"/"+str(i), entry=output["entry"], quality=quality, **output_imprint(db, actor, project, output["entry"]))
             if "capture" in data["production"]:
                 per_unit = capture_amount(data["production"]["capture"], quality)
                 release_capture(db, actor, project, per_unit * project["batch"])
@@ -528,9 +828,11 @@ def validate_projects(db,actor,ident=None):
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid"))
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint"))
         require(proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
+        if "imprint" in proj:
+            validate_imprint(db, data["outputs"][0]["entry"], proj["imprint"])
         if boolean(proj.get("composite", False)):
             spec = data["production"].get("composite")
             require(spec and eq.QUALITIES.index(proj["quality"]) <= eq.QUALITIES.index(spec["quality_limit"]), "invalid composite")
@@ -609,6 +911,7 @@ def area_dose(db, actor, ident, declaration, terms, factor, rolls, what="manufac
     # Determine both resistance and damage terms before the first roll. An area dose has no caster SPI.
     modifiers = {who: c.derived(db, other)["effective"][terms["stat"]] for who, other in people.items()}
     combat.consume_turn(db, ident)
+    combat.reveal(db, ident)
     results = {}
     for target in exposed:
         who = target["target"]
@@ -661,10 +964,12 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area")}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene")}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     if "area" in a:
         require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")
+    if "scene" in a:
+        require(dm and "area" not in a and "target_lot" not in a, "DM scene adjudication required")
     public=boolean(a["public"])
     ident=a["actor"];actor=c.load(db,ident)
     combat.living(actor,True)
@@ -763,6 +1068,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
         require(eq.where(g) in {"carried","pouch"}|eq.HAND,"consumable not accessible")
         data=c.record(db,g["entry"],{"consumable"})
         factor=POTENCY_PERCENT[eq.QUALITIES.index(g.get("quality","standard"))]
+        spent=True
         if g["entry"]["id"] == ENDURANCE_KEY:
             require(getattr(combat, "ENDURANCE_EXPIRY_V1", False) and "area" not in a and "target_lot" not in a,
                     "endurance elixir awaits shared expiry support")
@@ -771,6 +1077,12 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             effect = consumable_effect(db, ident, g["entry"], ENDURANCE_CHANNEL, power, seconds)
             reconcile_endurance(db, ident, actor)
             result = {"duration_seconds": seconds, "effect": effect}
+        elif "scene" in a or "scene" in (dedicated(g["entry"],data) or {}):
+            prog=dedicated(g["entry"],data) or {}
+            require("scene" in prog, "this item needs no scene")
+            require("scene" in a and "area" not in a and "target_lot" not in a, "DM scene adjudication required")
+            result, spent = scene_use(db, actor, ident, g, prog, a["scene"], a.get("safe",False), factor, rolls)
+            g=eq.lot(actor,a["lot"])
         elif "capture" in g:
             from .catalogue_map import capture_terms
             require(getattr(c, "CAPTURE_ESCROW_V1", False) and "area" not in a and "target_lot" not in a,
@@ -814,8 +1126,8 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 pool=use["pool"];maxima=c.derived(db,actor)["maxima"]
                 require(maxima[pool] is not None,"unavailable resource")
                 cap=maxima[pool]-(actor.get("vitality",0) if pool=="hp" else 0)
-                spent=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(ident,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
-                if spent:
+                locked=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(ident,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
+                if locked:
                     gain=0  # the authored interval: another dose has no effect, and is still consumed
                 else:
                     magnitude=rolls.dice("Manufactured potency",use["count"],use["sides"],use["flat"])
@@ -825,13 +1137,18 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 result={"pool":pool,"restored":gain}
             else:
                 effects={}
+                note={}
+                if "imprint" in g and "variants" not in prog: note=dict(note="Prepared for "+g["imprint"])
+                from .catalogue_map import IMPRINTS
+                require(g["entry"]["id"] not in IMPRINTS or "imprint" in g,"this dose has no maker's record")
                 for e in prog["effects"]:
+                    if "variants" in prog and prog["variants"][g["imprint"]]!=e["channel"]: continue
                     seconds=e["seconds"]*factor//100 if prog["scaled"] else e["seconds"]
                     channel=e["op"]+":"+e["channel"]
-                    effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds),seconds=seconds)
+                    effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds,**note),seconds=seconds)
                 result={"effects":effects}
             if prog["blocked"]: result["not_modelled"]=sorted(prog["blocked"])
-        eq.take(actor,g,1)
+        if spent: eq.take(actor,g,1)
     actor["carried_g"]=eq.mass(db,actor);c.clamp(db,actor,ident);combat.save(db,ident,actor)
     if rolls.records: db.execute("insert into dice values(?,?,?,?)",(aid,slot,kernel.encode(a),kernel.encode(rolls.records)))
     if public and rolls.records: result["rolls"]=projection(rolls.records,visibility)

@@ -42,7 +42,8 @@ class Workshops(helpers.StreamB):
                 self.document(who, lambda a: a["gear"].pop(next(
                     i for i, g in enumerate(a["gear"]) if g["entry"]["id"] == "fixture.workshop." + kind)))
                 self.tx("learn_recipe", actor=who, recipe=recipe, source="Synthetic")
-                start = dict(actor=who, project="p", recipe=recipe, quality="standard", batch=1)
+                start = dict(actor=who, project="p", recipe=recipe, quality="standard", batch=1,
+                             **({"imprint": "river adder"} if key == "alchemy.antivenom_basic" else {}))
                 wrong = self.workshop("kiln" if kind != "kiln" else "forge", who)
                 with self.assertRaisesRegex(ValueError, "facility or batch capacity mismatch"):
                     self.tx("start_project", station=wrong, **start)

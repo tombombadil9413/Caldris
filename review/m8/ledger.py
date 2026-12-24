@@ -173,7 +173,7 @@ def main(out):
         elif kind == "consumable" and ident in catalogue_map.CONSUMABLE_PROGRAMS:
             prog = catalogue_map.consumable_program(dict(id=ident, version=version), doc["data"])
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
-                         family_handler="P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
+                         family_handler="P4.scene" if "scene" in prog else "P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
                          executable=True, acquisition=made_by(ident),
                          blocked={**prog["blocked"], "administer to another creature": "P3-OTHER"})
         elif kind == "consumable" and dispatch_consumable(ident):

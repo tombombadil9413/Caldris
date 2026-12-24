@@ -168,7 +168,7 @@ class StreamB(unittest.TestCase):
         for tamper in (dict(inputs=[]), dict(work_seconds=data["work_seconds"]+1), dict(skill="Alchemy")):
             with self.subTest(tamper=tamper), self.assertRaisesRegex(ValueError, "unreviewed production terms"):
                 cm.production_plan(crafted, data | tamper)
-        staged = ref("consumable.shadow_pass")
+        staged = ref("consumable.scroll_gust")
         data = c.record(self.db, staged, {"consumable"})
         self.assertIsNone(professions.consumable(staged, data | {"use": {"pool": "hp"}}))
 

@@ -525,6 +525,8 @@ def check_terms(db, action, dm=False, *, cause=None):
         holds = {r[0] for r in db.execute("select kind from condition_instance where target=? and cause='spell'", (action["actor"],))}
         require(not holds & {"unseeing", "nightmare"}, "the creature cannot see")
         dreaded = "misdirected" in holds and action["sight"] in ("navigation", "locate")
+        from .encounter import expend_hindered
+        dreaded = expend_hindered(db, action["actor"], "dazzled") or dreaded   # venom veil: the next visual check
     from .ancestry import lucky, skill_bonus
     spell_bonus += skill_bonus(actor, action["skill"])
     if "surroundings" in action:
@@ -565,7 +567,13 @@ def spell_modifiers(db, action, context, *, cause=None, enhancements=None):
     from .encounter import stop_effect
     bonus, advantage, spells, groups = 0, False, set(), set()
     for ident in ids:
-        row = db.execute("select * from effect where id=? and target=? and channel like 'check:%'", (label(ident), action["actor"])).fetchone()
+        row = db.execute("select * from effect where id=? and channel like 'check:%'", (label(ident),)).fetchone()
+        source = db.execute("select place from feature where effect=?", (ident,)).fetchone() if row and row["spell"].startswith("consumable.") else None
+        if source:   # a fixed source (sanctuary incense) serves whoever is there, and nobody who has left
+            from .features import where
+            require(where(db, action["actor"]) == source["place"], "the source is not here")
+        else:
+            require(row and row["target"] == action["actor"], "effect does not apply to this actor")
         require(row, "effect does not apply to this actor")
         ref = {"id": row["spell"], "version": row["version"]}
         if row["spell"].startswith("consumable."):

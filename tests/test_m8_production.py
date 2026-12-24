@@ -149,11 +149,18 @@ class Alchemy(Manufacturing):
         self.tx("edit_draft", actor=key, changes=doc, public=None)
         self.tx("confirm_draft", actor=key, draft_revision=k.state(self.db)["revision"], confirm=True, public=None)
 
+    CHOICES = {"alchemy.antivenom_basic": "river adder", "alchemy.sound_bead": "two horn calls", "alchemy.verdant_adapt": "sight"}
+
     def brew(self, who, key, batch=1, shop=None):
         recipe = {"id": key, "version": 1}
         shop = shop or self.stock(who, recipe)
         self.tx("learn_recipe", actor=who, source="Synthetic instruction", recipe=recipe)
-        return recipe, shop, self.tx("start_project", actor=who, project="p", recipe=recipe, station=shop, quality="standard", batch=batch)
+        return recipe, shop, self.tx("start_project", actor=who, project="p", recipe=recipe, station=shop, quality="standard", batch=batch,
+                                      **self.fixed(who, key))
+
+    def fixed(self, who, key):
+        choice = c.load(self.db, who)["place"]["id"] if key == "alchemy.farstep" else self.CHOICES.get(key)
+        return {"imprint": choice} if choice else {}
 
     def test_every_pinned_formula_brews_its_consumable(self):
         FORMULAS = (
@@ -303,7 +310,8 @@ class Consumables(Manufacturing):
             "consumable.stone_skin", "consumable.storm_dash", "consumable.trail_eyes", "consumable.warming_balm",
             "consumable.willow_draught", "consumable.windstride",
         )
-        self.assertEqual(set(MAPPED), set(cm.CONSUMABLE_PROGRAMS))
+        from test_m8_consumables import SECTION3
+        self.assertEqual(set(MAPPED) | SECTION3, set(cm.CONSUMABLE_PROGRAMS))
         for n, key in enumerate(MAPPED):
             with self.subTest(consumable=key):
                 who = f"user{n}"
@@ -392,7 +400,7 @@ class Consumables(Manufacturing):
         self.assertEqual(self.use("pc", "consumable.stamina_tonic", lot="tonic", faces=[1, 1])["restored"], 2)
         self.assertEqual(self.use("pc", "consumable.stamina_tonic", lot="tonic")["restored"], 0)   # within 10 min: no effect
         self.assertEqual(self.held("pc", "consumable.stamina_tonic"), 0)                         # but still consumed
-        for key in ("consumable.fire_burst", "consumable.antivenom_basic", "consumable.scroll_light"):
+        for key in ("consumable.fire_burst", "consumable.scroll_light"):
             self.give("pc", key, key)
             with self.assertRaisesRegex(ValueError, "missing executable consumable"):
                 self.tx("use_item", lot=key)

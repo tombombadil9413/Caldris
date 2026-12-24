@@ -448,7 +448,7 @@ def voluntary_breath_seconds(db, actor, seconds, *, cause):
 
 # ---- Native consumers of the five traits above -------------------------------------------------------------------
 DM_ACTIONS = {"incidental_harm", "hold_breath", "breath_weapon"}
-LIGHT = ("ordinary_dim", "total_darkness", "magical_darkness")
+LIGHT = ("ordinary_dim", "ordinary_darkness", "total_darkness", "magical_darkness")
 
 
 def residence_days(db):
@@ -481,7 +481,9 @@ def surroundings(db, ident, actor, terms, sighted):
         require(sighted, "lighting affects a sight-reliant check")
         require(p["light"] in LIGHT, "unknown lighting")
         penalty = integer(p["penalty"], 1, 20)
-        change -= 0 if twilight_illumination(db, actor, p["light"], p["distance_m"]) == "ordinary_daylight" else penalty
+        from .professions import sees_by_item
+        change -= 0 if (twilight_illumination(db, actor, p["light"], p["distance_m"]) == "ordinary_daylight"
+                        or sees_by_item(db, ident, p["light"], p["distance_m"])) else penalty
     if "acclimation" in terms:
         p = terms["acclimation"]
         fields(p, ("environment", "resided_days", "basis"))
@@ -551,7 +553,8 @@ def dispatch(db, a, rolls):
         fields(a, ("op", "actor", "baseline_seconds", "seconds", "basis", "public"))
         label(a["basis"])
         e.living(actor, True)
-        limit = voluntary_breath_seconds(db, actor, integer(a["baseline_seconds"], 1), cause="ordinary_voluntary_breath_holding")
+        limit = voluntary_breath_seconds(db, actor, integer(a["baseline_seconds"], 1), cause="ordinary_voluntary_breath_holding") \
+            + e.protection(db, who, "state:breath")   # lung tonic: five minutes, never doubled
         seconds = integer(a["seconds"], 1)
         require(seconds <= limit, f"beyond the voluntary limit of {limit} seconds")
         out = dict(limit_seconds=limit)

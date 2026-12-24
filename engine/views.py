@@ -47,7 +47,10 @@ def _spellbook(db, viewer, q):
 def _inventory(db, viewer, q):
     fields(q, ())
     from .equipment import inventory
-    return inventory(db, characters.load(db, viewer))
+    from .professions import item_states
+    out = inventory(db, characters.load(db, viewer))
+    states = item_states(db, viewer)
+    return {**out, "active_items": states} if states else out
 
 
 def _journal(db, viewer, q):

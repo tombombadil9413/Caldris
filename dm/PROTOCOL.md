@@ -91,18 +91,50 @@ An NPC is only a description until you give that person a sheet. All of these ne
 | Buy used goods from the player | `open_offer` with `side` `bid`, `channel` `merchant`, `modifier` 50 to 75 |
 | Open a workshop run by that NPC, then permit the player | `introduce_facility`, then `grant_facility` |
 
-Stock only what the shop would plausibly hold. The player sees goods for sale at their own place with the `market` view, which lists each `offer`, `seller` and `lot`. Read `market-quote` for the exact price, then commit `trade` with that `accepted_copper`. Ingredients are bought the same way.
+Stock only what the shop would plausibly hold. The player sees goods for sale at their own place with the `market` view, which lists each `offer`, `seller` and `lot`. Read `market-quote` for the exact price, then commit `trade` with that `accepted_copper`. Ingredients are bought the same way. A dose whose maker fixed something needs `imprint` on its stock line: a venom family (`antivenom_basic`), a sound (`sound_bead`), a place id (`farstep`), `respiration` or `sight` (`verdant_adapt`), or the maker's INT + Alchemy as a number (`cleansing_draught`, `ward_break`). A player who makes one of the first four states it as `imprint` on `start_project`.
+
+### Consumables that depend on the scene
+
+Ordinary doses need only `use_item`. These also need `adjudicate: true` and `scene`; without it the engine refuses. You state circumstances; the engine owns the numbers, time, action and duration. Report its result, never your own numbers.
+
+`{"op":"use_item","actor":"pc","lot":"...","public":true,"safe":true,"scene":{"basis":"...","confirmed":["the ground is wet"],"distance_m":6,"at":"The ford"}}`
+
+- `confirmed` lists the item's authored conditions word for word, or `[]`. The refusal prints the exact list. Confirm only what is true in the fiction; otherwise the use is not possible.
+- `safe` is needed only for the items marked with a time below.
+
+| Items | Also in `scene` |
+|---|---|
+| `force_cell`, `frost_patch`, `root_tangle`, `smoke_veil`, `winter_seed` | `at`, `distance_m` |
+| `firebreak`, `ice_bridge`, `still_dust`, `worldshade`, `resin_patch`, `sanctuary_incense`, `verdant_refuge` (10 min) | `at` |
+| `monolith_seal` (10 min) | `at`, `feature`: an existing object |
+| `track_chalk` (ten marks a stick), `flash_bead`, `sound_bead`, `storm_beacon`, `clear_ink`, `seed_surge`, `water_clear` | `at` |
+| `arcane_step`, `farstep` (not from a battle or while held) | `distance_m` |
+| `field_clot` (check, then 1 min) | `patient`, `dc`, `binary`; `injury_id` for bleeding |
+| `renewal_salve` (1 h) | `patient`, `injury_id` |
+| `regrowth_elixir` (heals after 24 h) | `patient`; `injury_id` if recorded |
+| `cleansing_draught` | `toxin`, `dc`; `venom` or `effect` if recorded |
+| `ward_break` | `effect` |
+| `venom_veil` | `weapon`: its lot |
+
+The `inventory` view lists `active_items`: every item effect on the player or placed where they are, with its `effect` or `feature` id.
+
+- End one early when the fiction does (a double touched, incense smashed, ice broken): `end_item_effect` `{"effect","reason","public"}`, or `remove_object` with its `feature`.
+- Rapidly crossing frost: `cross_ground` `{"actor","feature","reason","public"}`. Battle movement over tangled roots: `move` with `"ground":{"feature":"...","meters":3}`; those metres cost double. Flight: `move` with `"mode":"flight"`.
+- Declare `sight_dependent` on attacks that rely on sight: against an invisible target they have disadvantage. Shadow body ends on an attack, grapple, shove, disarm or attacking spell; for any other hostile act end it yourself. Shadow pass does not end.
+- Sanctuary incense: a creature within 3 m claims the effect id in `effects` on its resistance check.
+- Smoke, dimmed light and suppressed light change nothing by themselves. Apply them through cover and `surroundings`.
+- Windlift applies only to `trauma` with `"cause":"fall"`. When flight expires in the air, adjudicate the fall.
 
 ### Surroundings and ancestry
 
-You state the circumstance and its penalty; the engine decides whether the character's ancestry changes it. Never apply an ancestry trait yourself as well.
+You state the circumstance and its penalty; the engine decides whether the character's ancestry or an active sight salve changes it. Never apply an ancestry trait yourself as well.
 
 - On a `character_check`, `surroundings` takes any of:
   - `passage` `{"squeezing":3,"fits":true}`: the penalty for a tight space the body and gear do fit.
-  - `lighting` `{"light":"ordinary_dim","distance_m":10,"penalty":2}`: a check that also declares `sight`. The light may also be `total_darkness` or `magical_darkness`.
+  - `lighting` `{"light":"ordinary_dim","distance_m":10,"penalty":2}`: a check that also declares `sight`. The light may also be `ordinary_darkness`, `total_darkness` or `magical_darkness`.
   - `acclimation` `{"environment":"high-desert","resided_days":7,"basis":"..."}`: Human only, +2 after a week's residence, once for each environment.
 - `incidental_harm` `{"actor","cause","loss","reason","public"}`: a scrape outside combat. Cause is `incidental_noncombat_abrasion` or `noncombat_rough_surface`.
-- `hold_breath` `{"actor","baseline_seconds","seconds","basis","public"}`: you set the ordinary limit for the situation; the engine applies the trait and spends the time. In combat it only returns the limit.
+- `hold_breath` `{"actor","baseline_seconds","seconds","basis","public"}`: you set the ordinary limit for the situation; the engine applies the trait and any lung tonic, and spends the time. In combat it only returns the limit.
 - `breath_weapon` `{"actor","area":{"point":"...","distance_m":3,"exposed":[{"target","basis","separation_m","harm"}]},"public"}`: Draconic only, up to 5 m, once per eight-hour rest. You declare who stands in it; the engine sets the DC, dice and damage type.
 - The always-on bonuses (attribute, skill, HP, resistances, movement, Lucky, claws, Relentless endurance) are applied by the engine. Never add them to a `modifier`. The sheet lists them. An attack outcome with `relentless_endurance` means the orc stayed up at 1 HP.
 - Attacks take no lighting term: do not impose a dim-light penalty on an Elf attacking within 30 m in ordinary dim light.

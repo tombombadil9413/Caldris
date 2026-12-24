@@ -11,6 +11,7 @@ from .resolution import ATTRIBUTES, fields, identifier, integer, require
 QUALITIES = ("crude", "poor", "standard", "fine", "superior", "masterwork")
 CAPACITY = (1, 3, 6, 10, 16, 24)
 DURABILITY_PERCENT = (50, 75, 100, 125, 150, 200)
+COAT_SECONDS = 600   # venom_veil: ten minutes or one damaging hit
 LEATHER_WAX_SECONDS = 86400
 INCIDENTAL_WEAR = {
     "ordinary_heat": ("ordinary", "ordinary_heat"),
@@ -258,7 +259,7 @@ def validate(db,actor):
     keys=set()
     hands=set()
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture","imprint","coat","marks"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)
@@ -280,6 +281,17 @@ def validate(db,actor):
             require(dice and total % qty.SCALE == 0
                     and integer(captured["mp"]) == capture_amount(dice, info["quality"]),
                     "invalid captured mana dose")
+        if "imprint" in g:
+            from .professions import validate_imprint
+            validate_imprint(db, g["entry"], g["imprint"])
+        if "coat" in g:
+            from .professions import COAT
+            fields(g["coat"], ("entry", "until"))
+            require(g["coat"]["entry"] == COAT and "damage" in data and total == qty.SCALE, "invalid weapon coating")
+            integer(g["coat"]["until"], 0, c.kernel.state(db)["seconds"] + COAT_SECONDS)
+        if "marks" in g:
+            require(g["entry"]["id"] == "consumable.track_chalk" and total == qty.SCALE, "marks belong to one opened chalk")
+            integer(g["marks"], 1, 9)
         if "leather_wax_until" in g:
             require(total == qty.SCALE and info["maximum"] is not None and leather_vessel(data),
                     "wax requires an individual leather item")

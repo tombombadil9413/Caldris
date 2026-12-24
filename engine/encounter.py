@@ -93,6 +93,9 @@ def on_due(db,event):
     if row:
         actor=c.load(db,row[0])
         set_life(db,row[0],actor,"dead");save(db,row[0],actor)
+    for due in db.execute("select * from effect where expiry=? and channel like 'regrow:%'",(event,)).fetchall():
+        from .professions import finish_regrowth
+        finish_regrowth(db,due)
     held=[r[0] for r in db.execute("select target from condition_instance where expiry=? or cause='spell' and id in "
                                     "(select id from effect where expiry=?)",(event,event))]
     db.execute("delete from condition_instance where expiry=?",(event,))
@@ -505,6 +508,7 @@ def expend_dread(db,ident,part):
 def sight_guard(db,target,actor):
     """A declared sight-dependent attack against a blurred or duplicated creature has disadvantage. Blur covers its
     first N such attacks each round; otherwise one duplicate is spent. They never stack on the same attack."""
+    if db.execute("select 1 from effect where target=? and channel in ('state:invisible','state:invisible_lasting')",(target,)).fetchone(): return True
     rnd=k.state(db)["seconds"]//6
     used=actor.get("sight_guard",{})
     live={r["id"]:r["power"] for r in db.execute("select id,power from effect where target=? and channel='condition:blur' order by id",(target,))}
@@ -519,6 +523,11 @@ def sight_guard(db,target,actor):
     if double["power"]<=1: stop_effect(db,double["id"])
     else: db.execute("update effect set power=power-1 where id=?",(double["id"],))
     return True
+
+
+def reveal(db,ident):
+    """A hostile action ends the invisibility that lasts only until one (shadow body); shadow pass survives it."""
+    for (key,) in db.execute("select id from effect where target=? and channel='state:invisible'",(ident,)).fetchall(): stop_effect(db,key)
 
 
 def reaction_spell(db,spec,defender,actor,triggers,kinds,rolls,source):
@@ -693,6 +702,7 @@ def cast_area(db,a,rolls):
         pin_basis(db,key,entry,plan)
         zterms=zones.open_zone(db,ident,ref,entry,plan,caster,a["shape"],key)
         now=round_key(db)
+    if exposed: reveal(db,ident)
     for t in exposed:
         who=t["target"];other=people[who]
         if other.get("life")=="dead": outcome[who]={"hit":False,"dead":True};continue
@@ -860,6 +870,7 @@ def cast(db,a,rolls,ritual=False):
         roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis,who=caster)
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
+    if target!=ident and plan["resolve"]!="automatic": reveal(db,ident)
     if guard: result["reaction"]=guard
     if backlash and not test["met_dc"]:
         from .overload import harm
@@ -1110,7 +1121,7 @@ def dispatch(db,a,aid,slot,rng):
         db.execute("update encounter_guard set active=1")
         result={"order":ids,"round":1,**({"interrupted_rituals":interrupted} if interrupted else {})}
     elif op in ("end_turn","end_battle","move"):
-        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium"))
+        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium","ground"))
         else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"),("encounter_continues",) if op=="end_battle" else ())
         b=db.execute("select turn,round,remaining from battle").fetchone()
         require(b,"no active battle")
@@ -1138,11 +1149,15 @@ def dispatch(db,a,aid,slot,rng):
         elif op=="move":
             mover=c.load(db,row[0]);living(mover,True)
             require(not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(row[0],)).fetchone(),"movement restricted")
-            from .creatures import declare_mode, round_share
+            from .creatures import declare_mode, round_share, movement as base_speed
             hampered=db.execute("select 1 from condition_instance where target=? and kind='hampered'",(row[0],)).fetchone()
             budget=lambda cap:max(0,eq.movement(db,mover,cap)//(2 if hampered else 1)-protection(db,row[0],"slow")-protection(db,row[0],"slow:through")-protection(db,row[0],"burden")+protection(db,row[0],"stride:ordinary"))
             before=budget(row[2])
-            moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
+            flying="creature" not in mover and a.get("mode")=="flight"
+            if flying:   # sky current: flight at the ordinary 10 m, so no separate share and no walking bonus
+                require(protection(db,row[0],"state:flight") and "medium" not in a and "ground" not in a,"characters move on the ground without controlled flight")
+                moved,limit,change=row[1],row[2],None
+            else: moved,limit,change=declare_mode(db,mover,a,row[1],row[2])
             used=round_share(mover)
             if change:   # R-M8-09(g): bank the exact share spent in the old mode; the new mode starts its own count
                 from fractions import Fraction
@@ -1150,9 +1165,16 @@ def dispatch(db,a,aid,slot,rng):
                 if used: mover["creature"]["round_used"]=[used.numerator,used.denominator]
                 moved=0
             from math import floor
-            meters=integer(a["meters"],0,max(0,floor((1-used)*budget(limit))-moved))
-            db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters,limit,row[0]))
-            result={"moved_m":meters}
+            allowance=max(0,floor((1-used)*budget(limit))-moved)
+            if flying: allowance=min(allowance,max(0,protection(db,row[0],"state:flight")*limit//base_speed(db,mover)-moved))
+            meters=integer(a["meters"],0,allowance)
+            tangled=0
+            if "ground" in a:   # root tangle: metres over the affected ground cost double
+                from .features import tangled_metres
+                tangled=tangled_metres(db,row[0],a["ground"],meters)
+                integer(meters+tangled,0,allowance)
+            db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters+tangled,limit,row[0]))
+            result={"moved_m":meters,**({"spent_m":meters+tangled} if tangled else {}),**({"mode":"flight"} if flying else {})}
             if change:
                 save(db,row[0],mover);result["mode"]=change
         else:
@@ -1204,8 +1226,10 @@ def dispatch(db,a,aid,slot,rng):
         result={"reloaded":eq.identity(g)}
     elif op=="maneuver":
         result=maneuver(db,a,rolls)
+        if a["name"]!="sprint": reveal(db,a["actor"])
     elif op in ("attack","trauma","decisive"):
         result=physical(db,a,rolls)
+        if op!="trauma": reveal(db,a["actor"])
     else:
         result=work(db,a,rolls)
     if rolls.records:
@@ -1543,11 +1567,16 @@ def physical(db,a,rolls,consume=True):
                         value = effect["component_flat"]
                     raw.append(dict(type=element, raw=value, armor=False, traits=[]))
                 supernatural = [supernatural, *([True] * len(binding_components))]
+        if op=="trauma" and a.get("cause")=="fall":   # windlift: the first ordinary fall only
+            from .professions import soften_fall
+            raw,softened=soften_fall(db,target,raw,rolls)
+        else: softened=None
         pools=[guard["pool"]] if guard and "pool" in guard else []
         unspent=other.get("ancestry_used")
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
                   supernatural=supernatural)
         out={"damage":harm,"hit":True}
+        if softened is not None: out["fall_reduced"]=softened
         if other.get("ancestry_used")!=unspent: out["relentless_endurance"]=True
         if op=="attack" and opportunist: out["opportunist"]=True
         if relentless and other["resources"]["hp"]==0:
@@ -1556,6 +1585,10 @@ def physical(db,a,rolls,consume=True):
             from .creatures import on_hit
             rider=on_hit(db,ident,actor,target,other,a,harm,rolls)
             if rider: out["rider"]=rider
+        if op=="attack" and a["weapon"] is not None and "coat" in equipped:
+            from .professions import coated_hit
+            coat=coated_hit(db,ident,eq.identity(equipped),target,other,harm,rolls)
+            if coat: out["coating"]=coat
         if guard:
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)
             out["reaction"]=guard

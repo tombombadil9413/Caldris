@@ -150,7 +150,7 @@ def npc_stock(db, a):
     from .catalogue_map import capture_terms
     held = {eq.identity(g) for g in actor["gear"]}
     for line in a["lines"]:
-        fields(line, ("entry", "lot", "count"), ("micros", "quality"))
+        fields(line, ("entry", "lot", "count"), ("micros", "quality", "imprint"))
         fields(line["entry"], ("id", "version"))
         lot, quality = identifier(line["lot"]), line.get("quality", "standard")
         require(lot not in held, "duplicate inventory lot")
@@ -165,9 +165,18 @@ def npc_stock(db, a):
             from .professions import usable_consumable
             require(not capture_terms(line["entry"], data), "a stored-mana dose must be manufactured")
             require(usable_consumable(line["entry"], data), "staged consumable")
+            from .professions import validate_imprint
+            from .catalogue_map import IMPRINTS
+            require(("imprint" in line) == (line["entry"]["id"] in IMPRINTS), "state what the maker fixed in this dose"
+                    if line["entry"]["id"] in IMPRINTS else "this item carries no maker's record")
+            if "imprint" in line:
+                validate_imprint(db, line["entry"], line["imprint"])
+        else:
+            require("imprint" not in line, "this item carries no maker's record")
         units = qty.validate(line, record)
         require(units > 0, "stock quantity required")
-        actor["gear"].append(qty.put(dict(entry=line["entry"], lot=lot, quality=quality), units))
+        actor["gear"].append(qty.put(dict(entry=line["entry"], lot=lot, quality=quality,
+                                          **({"imprint": line["imprint"]} if "imprint" in line else {})), units))
     if "copper" in a:
         actor["copper"] += accounts.money(a["copper"], 1)
     actor["carried_g"] = eq.mass(db, actor)

@@ -999,9 +999,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "44bedf22137b329bb7b35ebafa9c8926460a027b9b0f34631e030c36d9bf41ec",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_one_use_check_bonuses_are_spent_by_the_check_they_name"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.antivenom_basic)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1038,9 +1046,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "c993d87b4b8dcd05e20fecebd294b0ce361e1f71d7044367abf641100da28403",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_arcane_step_stays_within_ten_metres_of_a_clear_point"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.arcane_step)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1053,9 +1069,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "75c74b6ffbf91b01a3c712f1bf665b713fcb5d66fabc796c12821579cb063a74",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_states_on_the_body_last_their_authored_time_and_the_player_sees_them"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.beast_speech)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1068,9 +1092,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "78be6677731e1e19f264d371625d7ef27085e3f8a1399e05425ec72291f11457",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_one_use_check_bonuses_are_spent_by_the_check_they_name"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.cleanser)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1083,9 +1115,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8cedd65acdd61018007131c6c354e488e13e610ebdd9194e6c293fee63213ce5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_cleansing_draught_rolls_its_makers_skill_once"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.cleansing_draught)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1098,9 +1138,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "1c4fad1b8e8ea80c58affcb63a1d776bf7c57783c325583473f234686698fbd9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_signals_and_simple_treatments_report_their_authored_reach"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.clear_ink)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1159,9 +1207,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f0554b87a7b53e7df96fcea08bfa266604292277bdb7ec61f7502c15e7346fd7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_sight_salves_remove_only_the_darkness_they_name"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.dusk_eye)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1204,9 +1260,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "50629b525314942e69284c6d07dc9c0676a29b5c7d6b5f353bb86b9b945c2d6d",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Shops.test_stocked_doses_state_their_maker_and_farstep_reaches_its_anchor"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.farstep)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1219,9 +1283,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fc61a8ceac747882b32520915da758ec8a8f4b6c5370f17590e840bbbd704ad3",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_field_clot_stabilizes_and_stops_external_bleeding_without_healing",
+   "test_m8_production.py::Alchemy.test_unpinned_and_changed_formulas_fail_closed"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.field_clot)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1285,9 +1358,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "28f8bd0477cc4a0bfe37ee6e84ea6666744e6a0730e2a763969fdbacb780be02",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.firebreak)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1300,9 +1381,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f28fc69acee156f12df15210a7e00e158914a8908b224560415034ce17ec1740",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_signals_and_simple_treatments_report_their_authored_reach"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.flash_bead)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1315,9 +1404,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b1bb4b6fbbc572b126801ea1c772a02934493b33ea9c8462190949be8f92a583",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_a_force_barrier_breaks_and_a_stone_seal_reinforces",
+   "test_m8_consumables.py::Doses.test_a_makers_choice_and_skill_travel_with_the_dose_through_a_restore"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.force_cell)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1354,9 +1452,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7c87c9515e23ce5237afe6d642fa856ec1cd53e29222908db043318b7bb72733",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime",
+   "test_m8_consumables.py::Doses.test_the_ice_trips_whoever_fails_the_authored_check"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.frost_patch)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1464,9 +1571,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8d6aeb56413003bd34cf4a7c507107884132fc0574d9653a29334e1957a0291b",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_states_on_the_body_last_their_authored_time_and_the_player_sees_them"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.heat_stone)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1502,9 +1617,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5b88c5d39a4b3e0547cfaa28fb4c7cbf565795f780e171bf4ad72ee43064d886",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.ice_bridge)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1517,9 +1640,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "03f520b91c4669a0a8252ba436de27431f6c1e23490c7fd830d90437a81de0c5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_states_on_the_body_last_their_authored_time_and_the_player_sees_them"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.insect_balm)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1584,9 +1715,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "31162ec8c0b8c7124db0ef1cb82af2e81df21aa99921fd9111c33580be356b18",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_lung_tonic_adds_five_minutes_to_a_held_breath"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.lung_tonic)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1655,9 +1794,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3d6011c5b89d0f9ede98084abe133310d031372eb439681a337698509189294f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_states_on_the_body_last_their_authored_time_and_the_player_sees_them"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.mirror_skin)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1670,9 +1817,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "fe5f90696ed57096a55a87e6156a3a867ca710797d0a195f15b41da46f9575eb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_a_force_barrier_breaks_and_a_stone_seal_reinforces"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.monolith_seal)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1685,9 +1840,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "21186c3ca445424f3560d1c3972d58251e028a6d305d059843367b7383b2fe05",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_sight_salves_remove_only_the_darkness_they_name"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.night_salve)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1724,9 +1887,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0109c1fa15adab67c0d0b513d756aeaab6d1e02a29771bb37e92a732c9f1da8e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_renewal_salve_and_regrowth_elixir_treat_one_named_injury"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.regrowth_elixir)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1739,9 +1910,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "cb52eac9e9b102c8a258bcb0812d03d677e2eac7cca0f85271a0d43f01ef4505",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_renewal_salve_and_regrowth_elixir_treat_one_named_injury"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.renewal_salve)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1779,9 +1958,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6a490226e0632462b62d1be8e4b1fe9c9dc05a903d3ede2d342927b812ca9983",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.resin_patch)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1842,9 +2029,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e82764d9161b1b92163411c88be9269275592c8e7b83becc72475edcf4d329b6",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_states_on_the_body_last_their_authored_time_and_the_player_sees_them"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.river_breath)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1857,9 +2052,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "54efc711f9dae9c4903b0556ef94b7f031a6cd1c041d8cec81ea1d5f5fafc5f7",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_flight_and_tangled_ground_use_the_battle_movement"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.root_tangle)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1872,9 +2075,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "2b4cd1a9ced1ebeaaf6b7058e99d5aa8632f04486d7e58f6113a8ed0e16d834c",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_incense_helps_everyone_near_it_and_nobody_who_has_left"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.sanctuary_incense)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1938,9 +2149,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5e2582c2580000119d496726e763ea66f96ac7e86d7ead4e0d9e66dbf6f5a67a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_signals_and_simple_treatments_report_their_authored_reach"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.seed_surge)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1976,9 +2195,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e1d21f1b7acfd0b472cd390d3eab9a6edbfe25078ee56648ada37aed50d1ea01",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_invisibility_defeats_sight_and_the_lesser_draught_ends_on_a_hostile_act"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.shadow_body)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -1991,9 +2218,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "7588de8d30fc2ec45e1a2d3d0e1c2d8ad4053a606945c165f6f753a649ca4d36",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_invisibility_defeats_sight_and_the_lesser_draught_ends_on_a_hostile_act"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.shadow_pass)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2006,9 +2241,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6122381774524aebbfd40167ae2f4d0d1d5e9baa8d4f6f209b005a785c2317cb",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_flight_and_tangled_ground_use_the_battle_movement"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.sky_current)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2021,9 +2264,19 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "a6464c9346d85da2aa3eeefc96e5092ba4b36f9a30d203a3eeca54c8cad60a3f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime",
+   "test_m8_consumables.py::Shops.test_stocked_doses_state_their_maker_and_farstep_reaches_its_anchor",
+   "test_qa_p2_consolidated.py::LedgerDispatch.test_classification_follows_the_engine_dispatch_tables"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.smoke_veil)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2059,9 +2312,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "712b3dac61151dd47f10a42b5264d1c161584a99eee4b889178ff9a2799c30f5",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_signals_and_simple_treatments_report_their_authored_reach"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.sound_bead)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2168,9 +2429,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "0f5d80b085f65a6de5ca93febf7fad50b60bec2c5329460f34b9aae97c847546",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime",
+   "test_m8_consumables.py::Doses.test_the_ice_trips_whoever_fails_the_authored_check"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.still_dust)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2257,9 +2527,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3a079e49fd537c7677870618adc50d800711bd38b5f54689e32dc65cecf8dd99",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_signals_and_simple_treatments_report_their_authored_reach"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.storm_beacon)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2299,9 +2577,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "f4a87d5787a04a5021db7788809c0c502b5426d351f25687798d9cdb8f3b0e32",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_chalk_makes_ten_marks_one_at_a_time"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.track_chalk)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2340,9 +2626,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "39e30f05e4c090b08e19a1e82d8ae876994bcfab27bcca07b4fe5548b7211164",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_a_venom_veil_acts_on_the_first_damaging_hit_only"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.venom_veil)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2355,9 +2649,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3127a287d22922fa67232a5ba346148cd42f6246145da8c57e61df11dd0cc91a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_sight_salves_remove_only_the_darkness_they_name"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.verdant_adapt)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2370,9 +2672,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "3d5ad605132115ec46f7170bfadd7d3741fdf7fdd1faa562aacf8e0e87e6b94a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.verdant_refuge)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2385,9 +2695,18 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8eec70dd991063fbd98546d494264d4064df2ce39314f6d20d1c73f01f5d12b9",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::WardBreak.test_ward_break_contests_a_low_tier_spell_with_its_makers_skill",
+   "test_m8_consumables.py::Shops.test_stocked_doses_state_their_maker_and_farstep_reaches_its_anchor"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.ward_break)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2423,9 +2742,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "b3414f25d9a68cfac6e288a1a708fde1602f365e8c1e25bc8eb8bb776064d155",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_signals_and_simple_treatments_report_their_authored_reach"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.water_clear)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2461,9 +2788,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e9fca6e3c9e94f4fa42006d5f004395880c04ca99131dd25ca071daad4d4ce1a",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P3.effect",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_windlift_softens_only_the_first_fall"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.windlift)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2480,6 +2815,7 @@
   "mapping": "catalogue_map v1",
   "family_handler": "P3.effect",
   "tests": [
+   "test_m8_consumables.py::Doses.test_flight_and_tangled_ground_use_the_battle_movement",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
    "test_m8_production.py::Consumables.test_quality_scales_only_the_declared_field",
    "test_m8_qa.py::QA.test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one",
@@ -2502,9 +2838,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "5732791360a24c16cedd00d39dec5f12bca06b7caeffeb8f6f249994cfcee79f",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.winter_seed)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "consumable",
@@ -2517,9 +2861,17 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "e7e317bcdc239be46c67597dc9eca8323c12a8f0f4d3a6e8d616abb130a3404e",
   "dependencies": [],
-  "status": "staged",
-  "work_group": "consumable: family triage pending",
-  "tests": []
+  "status": "tested",
+  "mapping": "catalogue_map v1",
+  "family_handler": "P4.scene",
+  "tests": [
+   "test_m8_consumables.py::Doses.test_placed_effects_hold_their_numbers_place_and_lifetime"
+  ],
+  "executable": true,
+  "acquisition": "manufacture (alchemy.worldshade)",
+  "blocked": {
+   "administer to another creature": "P3-OTHER"
+  }
  },
  {
   "family": "creature",
@@ -19263,7 +19615,8 @@
    "extraordinary": "improve"
   },
   "tests": [
-   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
+   "test_m8_workshops.py::Workshops.test_every_workshop_type_runs_a_pinned_recipe"
   ],
   "blocked": {},
   "restrictions": {
@@ -19626,6 +19979,7 @@
    "extraordinary": "improve"
   },
   "tests": [
+   "test_m8_consumables.py::Doses.test_a_makers_choice_and_skill_travel_with_the_dose_through_a_restore",
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
   "blocked": {},
@@ -21590,6 +21944,7 @@
    "extraordinary": "improve"
   },
   "tests": [
+   "test_m8_consumables.py::Doses.test_a_makers_choice_and_skill_travel_with_the_dose_through_a_restore",
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
   "blocked": {},
@@ -37211,6 +37566,8 @@
   "tests": [
    "test_m4.py::M4.test_review_catalogue_and_import_atomicity",
    "test_m82_limited_use.py::Lifecycle.test_turn_and_round_scopes_reset_only_at_their_native_boundary",
+   "test_m8_consumables.py::Doses.test_a_venom_veil_acts_on_the_first_damaging_hit_only",
+   "test_m8_consumables.py::Shops.test_stocked_doses_state_their_maker_and_farstep_reaches_its_anchor",
    "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
@@ -37710,6 +38067,7 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m8_consumables.py::Doses.test_a_force_barrier_breaks_and_a_stone_seal_reinforces",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_equipment.py::Equipment.test_weapon_properties"
   ]

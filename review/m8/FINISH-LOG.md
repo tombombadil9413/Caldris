@@ -64,3 +64,39 @@ Every check bonus of every ancestry is now also shown to count exactly once thro
 - Attacks have no lighting term, so Twilight sight has nothing to remove there. The protocol tells the DM so.
 
 Full regression: 780 tests pass on Python 3.12 and 3.13.
+
+## Section 3 · consumables
+
+43 of the 46 staged consumables now execute. The three scrolls wait for the spell section, as ruled. Evidence:
+`tests/test_m8_consumables.py`. No schema change and no new engine file.
+
+| Group | How it works |
+|---|---|
+| States on the body | a timed effect the existing consumers read: sight penalties, held breath, falls, movement, attacks by sight, claimed check bonuses |
+| Effects placed in the scene | a record fixed to that place with its own lifetime; a force barrier can be broken, a stone seal adds DR to a named object |
+| Treatments | field clot, renewal salve and regrowth elixir act on a present patient and one recorded injury |
+| The maker's record | a dose carries what its maker chose (venom family, sound, anchor, adaptation) or their INT + Alchemy |
+| Uses the DM frames | `use_item` takes a DM-only `scene`; the item's authored conditions are confirmed word for word |
+
+On a disposable activated copy of the private world, 405 of 410 catalogue goods can be stocked (362 before). The rest are
+the three scrolls and the two stored-mana doses, which must be made.
+
+### Interpretations for review
+
+- **S3-01.** Cleanser is authored as instant with a limit of "1 minute". Read as: the +1 applies to the next Medicine check within one minute.
+- **S3-02.** Field clot rolls its check before the minute's dressing, because a dying patient's window is shorter than a minute.
+- **S3-03.** An invisible creature gives disadvantage to attacks declared as relying on sight, as Blur already does. No other combat bonus is inferred.
+- **S3-04.** "Hostile action" ends shadow body on an attack, grapple, shove, disarm, attacking spell, thrown burst or breath weapon. The DM ends it for anything else.
+- **S3-05.** Ward break uses the existing dispel contest, so a tie keeps the spell.
+- **S3-06.** Venom veil's disadvantage lapses unused when the coating's own ten minutes would have ended.
+- **S3-07.** Farstep cannot be used from a battle order or while held. The authored text covers neither case.
+- **S3-08.** The verdant sight adaptation covers ordinary dim light and ordinary darkness, both within 30 m.
+
+### Limits
+
+- The engine has no map. Distances, who stands in smoke, wet ground, a clear landing point and similar facts are the DM's to state; the engine checks only the authored limits.
+- Smoke, dimmed light, animal speech, underwater breathing, insect repelling, warmth and shelter are recorded, timed and shown, but have no automatic effect. The DM applies them.
+- A character who trips on their own ice is reported prone without a stored condition, because that condition must name another creature as its source.
+- These doses are taken by the user, except the three treatments. Giving a drink to someone else is still not supported.
+
+Full regression: 801 tests pass on Python 3.12 and 3.13.

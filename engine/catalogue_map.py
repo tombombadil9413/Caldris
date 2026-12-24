@@ -915,6 +915,14 @@ def _checks(*pairs, blocked=None, application=0, extra=()):
     return _apply(effects, scopes, blocked, application)
 
 
+def _state(name, seconds, power=0):
+    return _eff("state", flat=power, seconds=seconds, channel=name)
+
+
+def _scene(kind, seconds, scaled, needs, application=0, **terms):
+    return dict(scene=dict(terms, kind=kind, seconds=seconds, scaled=scaled, needs=list(needs)), blocked={}, application=application)
+
+
 CONSUMABLE_PROGRAMS = {
     "consumable.leather_wax": dict(wear_treatment="leather_wax", application=600, blocked={}),
     "consumable.restorative": _restore("hp", 1, 6, 2),
@@ -948,38 +956,144 @@ CONSUMABLE_PROGRAMS = {
     "consumable.settling_tea": _checks(_bonus("motion_sickness", ["any"], "resisting motion sickness", 1, 7200, contexts=("resistance",))),
     "consumable.warming_balm": _checks(_bonus("cold_exposure", ["any"], "ordinary cold exposure", 2, 7200, contexts=_ANY_CHECK)),
     "consumable.cooling_salve": _checks(_bonus("heat_exposure", ["any"], "ordinary heat exposure", 2, 7200, contexts=_ANY_CHECK)),
+    # M8 section 3. States on the user: a `state:` channel the named consumer reads; the rest is the DM's to judge.
+    "consumable.antivenom_basic": _checks(_bonus("antivenom", ["any"], "resisting the venom family recorded on the dose", 2, 7200,
+                                                 contexts=("resistance",))),
+    # Authored as instant with a one-minute limit: read as a bonus to the next Medicine check within that minute.
+    "consumable.cleanser": dict(_checks(_bonus("clean_treatment", ["Medicine"], "contamination matters to the cleaned wound or tool",
+                                               1, 60)), interval=0),
+    "consumable.dusk_eye": _apply([_state("dim_sight", 1800)], application=60),
+    "consumable.night_salve": _apply([_state("dark_sight", 3600, 15)], application=60),
+    "consumable.verdant_adapt": dict(_apply([_state("water_breathing", 3600), _state("dark_sight", 3600, 30)]),
+                                     variants={"respiration": "water_breathing", "sight": "dark_sight"}),
+    "consumable.lung_tonic": _apply([_state("breath", 600, 300)]),
+    "consumable.river_breath": _apply([_state("water_breathing", 600)]),
+    "consumable.beast_speech": _apply([_state("beast_speech", 600)]),
+    "consumable.insect_balm": _apply([_state("insects_repelled", 14400)]),
+    "consumable.heat_stone": _apply([_state("heat_source", 7200)]),
+    "consumable.shadow_body": _apply([_state("invisible", 60)]),
+    "consumable.shadow_pass": _apply([_state("invisible_lasting", 60)]),
+    "consumable.mirror_skin": _apply([_state("visual_double", 60)]),
+    "consumable.sky_current": _apply([_state("flight", 600, 10)]),
+    "consumable.windlift": _apply([_state("fall_guard", 600, 2)]),
+    # Uses that depend on the scene. `needs` are the authored conditions, which the DM confirms word for word.
+    "consumable.force_cell": _scene("placed", 60, "barrier HP", ["the volume is unoccupied"], range_m=10, hp=12, place=dict(width_m=1)),
+    "consumable.frost_patch": _scene("placed", 60, "duration", ["the ground is wet"], range_m=10, place=dict(radius_m=2, dc=14)),
+    "consumable.root_tangle": _scene("placed", 60, "duration", ["living rooted plants cover the ground"], range_m=10,
+                                     place=dict(radius_m=2, half_movement=True)),
+    "consumable.smoke_veil": _scene("placed", 60, "duration", [], range_m=10, place=dict(radius_m=2)),
+    "consumable.winter_seed": _scene("placed", 600, "duration", ["water is present and can freeze here"], range_m=15,
+                                     place=dict(radius_m=5, depth_cm=30)),
+    "consumable.firebreak": _scene("placed", 60, "duration", ["the flames are ordinary"], place=dict(length_m=3)),
+    "consumable.ice_bridge": _scene("placed", 600, "duration", ["surface water is present"],
+                                    place=dict(length_m=3, width_m=1, capacity_kg=100)),
+    "consumable.still_dust": _scene("placed", 600, "duration", [], place=dict(radius_m=1)),
+    "consumable.worldshade": _scene("placed", 3600, "duration", [], place=dict(radius_m=15)),
+    "consumable.resin_patch": _scene("placed", 7200, "duration", ["the crack is small, unpressurized and in an inorganic container"], place={}),
+    "consumable.verdant_refuge": _scene("placed", 86400, "duration", ["fertile soil, water and sufficient suitable plants are present"],
+                                        setup=600, place=dict(shelters=4)),
+    "consumable.sanctuary_incense": dict(_scene("placed", 600, "duration", [], channel="check:sanctuary", power=2, place=dict(radius_m=3)),
+                                         scopes={"sanctuary": _scope(["any"], "a willing creature within 3 m of the source resisting fear "
+                                                                     "or a coercive spiritual effect", ("resistance",))}),
+    "consumable.monolith_seal": _scene("placed", 86400, "duration", ["the section is existing stone of at most 1 cubic metre"],
+                                       application=600, subject=True, place=dict(structural_dr=5)),
+    "consumable.track_chalk": _scene("mark", None, "none", [], marks=10),
+    "consumable.flash_bead": _scene("signal", 6, "none", [], place=dict(visible_m=100)),
+    "consumable.sound_bead": _scene("signal", 6, "none", [], place=dict(audible_m=20)),
+    "consumable.storm_beacon": _scene("signal", 6, "none", [], place=dict(audible_m=1000)),
+    "consumable.clear_ink": _scene("signal", 0, "none", ["the page holds ordinary concealed magical ink of a compatible technique"], place={}),
+    "consumable.seed_surge": _scene("signal", 0, "none", ["the plants are healthy, watered and untreated today"], place=dict(radius_m=2, growth_days=1)),
+    "consumable.water_clear": _scene("signal", 0, "volume", ["the contamination is ordinary and biological"], place=dict(volume_ml=2000)),
+    "consumable.arcane_step": _scene("step", 0, "none", ["the point is visible and unoccupied", "no anti-teleport ward bars it"], range_m=10),
+    "consumable.farstep": _scene("anchor", 0, "none", ["the prepared anchor exists and is accessible", "no anti-teleport ward bars it"], range_m=1000),
+    "consumable.field_clot": _scene("clot", 0, "none", ["the bleeding is external and accessible"], application=60),
+    "consumable.renewal_salve": _scene("mend", None, "healing", ["Medicine diagnosed an uncomplicated fracture or torn tissue"],
+                                       application=3600, heal=(1, 0)),
+    "consumable.regrowth_elixir": _scene("regrow", 86400, "healing", ["the patient is living and the treatment is supervised"], heal=(6, 6)),
+    "consumable.cleansing_draught": _scene("toxin", 0, "none", ["the toxin is identified and mundane"]),
+    "consumable.ward_break": _scene("dispel", 0, "none", ["the spell is identified and within reach"], max_tier=2),
+    "consumable.venom_veil": _scene("coat", None, "none", [], dc=14, lasts=600),
+}
+# What the maker fixes at manufacture and the finished dose carries: a choice, or the maker's own INT + Alchemy.
+IMPRINTS = {
+    "consumable.antivenom_basic": "text", "consumable.sound_bead": "text", "consumable.farstep": "anchor",
+    "consumable.verdant_adapt": ("respiration", "sight"),
+    "consumable.cleansing_draught": "check", "consumable.ward_break": "check",
 }
 CONSUMABLE_PINS = {}  # consumable id -> sha256 of catalogue_source; filled below
 
 # BEGIN GENERATED CONSUMABLE PINS
 CONSUMABLE_PINS.update({
+    "consumable.antivenom_basic": "f4b66e05703c39bf4f614477f4fa09544cfa4915e8a14783369fc5309ded82a6",
     "consumable.arcane_lens": "1a04049010fc0d2f5af37161ab1f8d37e1a99459e19646bcbaffadf36e4a8509",
+    "consumable.arcane_step": "ef972abf14920944647e5fb2d0de17f48e577f101e07df824d943c8e9ecb761d",
+    "consumable.beast_speech": "97d2ac327a43cbcd4adaedd26d5d949ec7f441bba4aeb77b7d4a5c0c475c9eea",
+    "consumable.cleanser": "2b902e0d8fc34a5b24a2e6f8e57c08cc44ac85fdb7cbf6f1271a7fcc2adb7d6f",
+    "consumable.cleansing_draught": "cbf594a8368da8309db5e6086a7c6edb873441bf87bdd001d9fb3422ba47323a",
+    "consumable.clear_ink": "8db9393ee0ebabc8d46c1814f535358b9c6a54a9e3f1696441a8ac9ddac2db5e",
     "consumable.cold_resist": "247dbf87c2f78386630d2bc63c5abd225b262b4991d9cf6c04a0e221486adefe",
     "consumable.cooling_salve": "668f582cedde7903a8e550023ba0fb8e4a28b5ffcfaaaba6be663daff80542e5",
+    "consumable.dusk_eye": "bce9d175d3f8530480ca1740cf69dd6573ae94f02fe2584890136ca660914469",
+    "consumable.farstep": "d7d2958dc20313dc8a4d965e27172698ce4331eee9173015985ec9e8910d4d38",
+    "consumable.field_clot": "7d07f87dfec25f4734fa9f1e3553fcbeb931aba82c2fff463809087155d62af7",
     "consumable.fire_ward": "4ef9bf73f1752d53fc83eef4ff2ab10ae16f32ca30e0752efbb3c6dcd483afce",
+    "consumable.firebreak": "8684307b865cf6c6f237c13ed17dd74128285caaddf0b38bb21ea89c9b6e71e6",
+    "consumable.flash_bead": "3d10a54807dad61824833045b9b281d4c4fd1a7120fb8948aaead8f843bab804",
+    "consumable.force_cell": "a01f6d132a81df1ec75a737e33c7ef95e19a23153cf5de00d694f8b12fe5c302",
+    "consumable.frost_patch": "082fa8eafc237143ac26d1b4f29bcd8d6d5bd94143b98707590328991959d9a0",
     "consumable.frost_ward": "982d68e5f48a1023fa0e42b7da35dc86bc700df1637e6b9a081da0187cec1823",
     "consumable.healing_elixir": "903f0f22fefd79d46df22b0c451ee15cc12a7729032094ab4dc1adb163729ba2",
     "consumable.healing_major": "76a84b86deced3f8c6bcc6017fd5947f54567e2dbb9ba5842d25312892323a53",
     "consumable.heat_resist": "4de473e2da28195f6848ddb838151119d241e08a2ab1a9112f9eb603b7e2cf1b",
+    "consumable.heat_stone": "5ee50421345f086b80a965b8eb61882e5ea349eb6943b5b4d9dd98ec9b9d1119",
     "consumable.herbal_poultice": "ea461ed5e0de7514e3d665af497283a382831bbc9efd98dd0e0250ebed0f80af",
+    "consumable.ice_bridge": "a17baad563f48a0548b6d7f599d6263cf67927b17518ce70dd8c0297f90e3c99",
+    "consumable.insect_balm": "cf6e2d33679a10241cfaec8db3907a98340bfa44e52d8e4d35ba1b23418a3ab4",
     "consumable.leather_wax": "de18754455e2d3b46bab79fe9488c93f0bceb8797e9f5355ec7189bea59bb2c6",
     "consumable.lock_trace": "c29095723ee5451a30483e715781a515f06e3ec9fc8bb75b139e4be2173e02c5",
+    "consumable.lung_tonic": "bbe9f53acfa226b8997b5b74b1a81e479edd598d6ba6152f37451b5432fe6e58",
+    "consumable.mirror_skin": "3b8b9b366c25008ff229d2f184e7925c2563fd33f5bd05c7edaa42ab40253af6",
+    "consumable.monolith_seal": "cfd4e9115f5465cc3d05ba20b0dabf32674b4e8a6dd558d95d60ceb0a23faa5d",
+    "consumable.night_salve": "0c2682e56be70b3d9bee2b50358d09efd2f143b8539289dc3bc7c2259d5a8f0a",
     "consumable.quiet_mind": "fc02cbbf38c4c12b894fe6e3458af6cedf72f306835b9dd737ca20178f5d84c8",
+    "consumable.regrowth_elixir": "36d16f1817b048b787ed5e51f732f341e9b304b7601a163311b2ec9d307eb5b0",
+    "consumable.renewal_salve": "6c9195e7386129f4119b1beaabf53f85e9e2339fdada5ef655a3a76a135fe108",
+    "consumable.resin_patch": "b00620ad493e80fa644fd38939a4acbeecaf8da7f1705b7bdcf8c34a68b60246",
     "consumable.restoration_elixir": "c08224d08d75441c8908c215c96e1566d3635b10708d2aa2840653216b8adde5",
     "consumable.restorative": "bd325e2448d6f13149eb851d48decc2cbb23505b73ad389fab926868849aa3f7",
+    "consumable.river_breath": "7605b19124270447d85e4b8796cd58d4dcd3fafc6ffb1ba43692d0ad94ec45c3",
+    "consumable.root_tangle": "8e7337c729220fad40afe0a7663684ed8c3c899786d58f880fab77c2f374e05b",
+    "consumable.sanctuary_incense": "6c72ace661b2efa8686c06e5a7368f2252f5b9dcf618d4d92e9c50f459662519",
+    "consumable.seed_surge": "ea54f2d016867454c89be2e0500dd892bbb845cb67368bbabeeeb27daaa64967",
     "consumable.settling_tea": "682beada5506375b34614d6f1ebcb35932f1f7ef0a798587f8a2ef34e561d3e6",
+    "consumable.shadow_body": "1c74cc46d37060e924e4f58f76aee8e4706173027f6bc94b7c26758e3cb61675",
+    "consumable.shadow_pass": "f85c0f481ded4cc406a8128bb0ae8b600e538ccf207f815b2fcd46347c055d29",
+    "consumable.sky_current": "d7e69a5ce706080f5a8d6c146b90b6334dc89bb1614bcbd87e79b7870bde217a",
+    "consumable.smoke_veil": "abc29239d8ae378d0bc1c2fbd820984a3beaea87707455eb34e7941f078cefce",
     "consumable.soft_step": "d4fe7289494639ec23eb87a57696119f159bc4cd9ee4dd08ff68cbe34d0fed36",
+    "consumable.sound_bead": "dbad5f31dd6cbf41adb8d16aff4797d011f729403d94f6f998a341f8c1d03f5f",
     "consumable.stamina_tonic": "03e130d578da64c6ffa9b048bdc8318038487af77be8b5cb36ce23ad35973842",
     "consumable.steadfast": "2b198f0deb1c00b098e8aa796877bd05b51ea636606ea28274446dc07196e599",
     "consumable.steady_hand": "d86d394e65bb6c492e564f332825e07912c4a25783030d085420bf20cfeabf59",
+    "consumable.still_dust": "6317c3a5072a8eef5abedd85462a23b21028670edd757803048166dae0a44ffd",
     "consumable.stone_grip": "fa33b480854a9cf8477de99ee3a41453ea6c34235ba673256906391f80f1d2a3",
     "consumable.stone_guard": "781902d5b3c36d7a798a0ccb44ea418d3d4fbaa9dd1181d08bb72de1c5709086",
     "consumable.stone_skin": "a0817e383d85f5bce76c4fc37ae10d254fcc918c990d071cb0bc0e1a027beae5",
+    "consumable.storm_beacon": "0f3bcbaec4b6cd762c926bfd92ce51ec8c56cd1a1acde8022dc01904318e0352",
     "consumable.storm_dash": "dfdb18bd47617a7d8fe2fb193f5c65c2608806f1457f9f998b68d44bd79d6405",
+    "consumable.track_chalk": "461a770a0d0262bc35638a608f67dc1bb27b3835d4814f97f5211cbcfb12e231",
     "consumable.trail_eyes": "3d2918c5ee3254631132f3ea15c8bbccc945a12dfc53f8a6e647935775448901",
+    "consumable.venom_veil": "e010f3ca2f75f6485ef72a19388eb2b683277aba4c45f97d15356f31e817226e",
+    "consumable.verdant_adapt": "646c1027ed22dc2bc1954f79f61713c43558aeaa0232ac6bbd3899524bc0df19",
+    "consumable.verdant_refuge": "0c1347cc25c936f0b1bee06ad79a0b234a8216e5edf90ae843fb4fb3cb061311",
+    "consumable.ward_break": "c54be0317282fa2418fd8133b6de2ce6c67e89c39de6e4028e75503ddc66b310",
     "consumable.warming_balm": "340f7a24da1844d94f9299dfc722c94c2c3c688dda1a1104b94c9312c1fe3219",
+    "consumable.water_clear": "df829c1fdea5c746ec59023d3f0e36078acb0cbd1e77fc447a78be7a7fe3aba3",
     "consumable.willow_draught": "a8c8d5d29b3b68072943b40e44ee567ba814cb2ff93978bee4a3464d46722d15",
+    "consumable.windlift": "e05f25b084dfd83d5a0c395109ac2c1a61d70694a8e6a6f74974bbaa97318a03",
     "consumable.windstride": "7f1db10d93b07a1af1921b298efedfe542d4129d85fa702bd033d0838463ed15",
+    "consumable.winter_seed": "7ad64a1055e3d5e9ea28d0d450cc61ce944e515cea3fcc2f22389d737cd8a97a",
+    "consumable.worldshade": "c0ab4ff339ce1abac6b15550502eca1fa9dc5ae098399a3add3c8ed742261a05",
 })
 # END GENERATED CONSUMABLE PINS
 
@@ -997,7 +1111,7 @@ def consumable_program(ref, data):
     prog = CONSUMABLE_PROGRAMS[ref["id"]]
     effect, act = src["effect"], src["activation"]
     scaled = effect["quality_scaled_field"]
-    require(src["scroll_spell_id"] is None and src["form"] not in ("throw", "scroll") and act["consumes_unit"] is True
+    require(src["scroll_spell_id"] is None and src["form"] != "scroll" and (src["form"] != "throw" or "scene" in prog) and act["consumes_unit"] is True
             and effect["personal_arcane_load"] == 0 and data["uses"] == 1
             and (act["seconds_override"] or 0) == (0 if "wear_treatment" in prog else prog.get("application", 0)),
             "unreviewed consumable terms")
@@ -1005,10 +1119,13 @@ def consumable_program(ref, data):
         from .equipment import LEATHER_WAX_SECONDS
         require(src["form"] == "oil" and scaled == "none" and effect["duration_seconds"] == LEATHER_WAX_SECONDS,
                 "unreviewed wear treatment")
+    elif "scene" in prog:
+        require(scaled == prog["scene"]["scaled"] and effect["duration_seconds"] == prog["scene"]["seconds"], "unreviewed consumable terms")
     elif "use" in prog:
         require(RESTORE_POOLS.get(scaled) == prog["use"]["pool"] and effect["duration_seconds"] == 0, "unreviewed consumable terms")
     else:
-        require(scaled in ("duration", "none") and all(e["seconds"] == effect["duration_seconds"] for e in prog["effects"]),
+        require(scaled in ("duration", "none") and (effect["duration_seconds"] == prog["interval"] if "interval" in prog else
+                all(e["seconds"] == effect["duration_seconds"] for e in prog["effects"])),
                 "unreviewed consumable terms")
     return dict(prog, scaled=scaled == "duration")
 

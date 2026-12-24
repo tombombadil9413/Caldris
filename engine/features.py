@@ -6,6 +6,8 @@ A feature is a mechanically relevant object with a stable engine-issued identity
           concentration, expiry, dispelling) through the foreign-key cascade, and destroying it ends the condition.
   object  a DM-introduced container, mechanism, door, surface or workpiece at one authored place. HP and DR exist only
           where the DM authors them for that object; there is no generic object HP or destruction table.
+  enclosure  what one dose placed at a location (a barrier, ice, smoke, a chalk mark), anchored to its effect row where
+          the dose has a duration. Its numbers are the reviewed program's; only a barrier has HP.
   seal    Arcane Seal on one closed container object, anchored to its effect row: it ends with the effect's expiry or
           dispelling, and with the container.
 Strikes (strike_feature) are DM-adjudicated before any RNG: the feature, its presence, the hit basis (automatic or a
@@ -19,7 +21,7 @@ from . import characters as c, kernel as k
 from .resolution import boolean, fields, integer, label, require
 
 SCHEMA = Path(__file__).with_name("m83-schema.sql")
-DM_ACTIONS = {"introduce_object", "remove_object", "strike_feature"}
+DM_ACTIONS = {"introduce_object", "remove_object", "strike_feature", "end_item_effect", "cross_ground"}
 OBJECTS = ("container", "mechanism", "door", "surface", "workpiece")
 PER_PLACE = 64
 DC = (5, 30)
@@ -113,6 +115,68 @@ def cast_on(db, a, rolls):
     return {"applied": True, "payment": payment, "effect_id": key, "sealed": f["id"]}
 
 
+def structure(db, actor, feature):
+    f = row(db, feature)
+    require(f["kind"] == "object" and json.loads(f["terms"])["object"] in ("surface", "door", "workpiece") and where(db, actor) == f["place"],
+            "name an existing structure here")
+    return f
+
+
+def create_dose(db, effect, ref, owner, at, hp, terms, subject):
+    place = where(db, owner)
+    require(db.execute("SELECT count(*) FROM feature WHERE place=? AND kind='enclosure'", (place,)).fetchone()[0] < PER_PLACE,
+            "too many item effects at this place")
+    ident = effect or uuid.uuid4().hex
+    _insert(db, ident, "enclosure", "dm", ref, owner, place, at, hp, 0, terms, subject_feature=subject["id"] if subject else None, effect=effect)
+    return ident
+
+
+def reinforcement(db, feature):
+    """Monolith seal: the strongest structural DR on this object, against ordinary physical damage only."""
+    return max((json.loads(r[0]).get("structural_dr", 0) for r in db.execute(
+        "SELECT terms FROM feature WHERE kind='enclosure' AND subject_feature=?", (feature,))), default=0)
+
+
+def tangled_metres(db, actor, ground, moved):
+    fields(ground, ("feature", "meters"))
+    f = row(db, ground["feature"])
+    require(json.loads(f["terms"]).get("half_movement") and f["place"] == where(db, actor), "that ground does not slow movement here")
+    return integer(ground["meters"], 0, moved)
+
+
+def end_item_effect(db, a):
+    """The authored early endings the engine cannot see: a double touched, incense destroyed, a bridge broken."""
+    from .encounter import stop_effect
+    fields(a, ("op", "effect", "reason", "public"))
+    label(a["reason"], 2000)
+    found = db.execute("SELECT spell,channel FROM effect WHERE id=?", (label(a["effect"]),)).fetchone()
+    require(found and found["spell"].startswith("consumable."), "unknown item effect")
+    require(not found["channel"].startswith("lockout:"), "a waiting interval does not end early")
+    stop_effect(db, a["effect"])
+    return {"ended": a["effect"]}
+
+
+def cross_ground(db, a, rolls):
+    """Rapidly crossing a frost patch: AGI + Acrobatics against its authored DC, or fall prone."""
+    from . import adjudication as adj, encounter as e
+    from .ancestry import skill_bonus
+    fields(a, ("op", "actor", "feature", "reason", "public"))
+    label(a["reason"], 2000)
+    who = a["actor"]
+    actor = c.load(db, who)
+    e.living(actor, True)
+    f = row(db, a["feature"])
+    dc = json.loads(f["terms"]).get("dc")
+    require(f["kind"] == "enclosure" and dc and f["place"] == where(db, who), "no slippery ground here")
+    armor, hindered = e.eq.impaired_check(db, actor, {"skill": "Acrobatics", "strenuous": True})
+    kept = rolls.check("Cross the ice", "AGI", c.derived(db, actor)["effective"]["AGI"], e.rank(actor, "Acrobatics"),
+                       skill_bonus(actor, "Acrobatics") + armor, dc, dis=hindered, who=actor)["met_dc"]
+    # A prone condition names another creature as its source, so the one who made the ice only gets the result.
+    if not kept and who != f["owner"] and not db.execute("SELECT 1 FROM condition_instance WHERE target=? AND kind='prone'", (who,)).fetchone():
+        adj.condition(db, who, f["owner"], "prone", "shove")
+    return {"crossed": kept, "prone": not kept, "rolls": adj.projection(rolls.records, {})}
+
+
 # --- DM operations -------------------------------------------------------------------------------------------------
 
 def introduce(db, a):
@@ -152,7 +216,7 @@ def remove(db, a):
     fields(a, ("op", "feature", "reason", "public"))
     label(a["reason"], 2000)
     f = row(db, a["feature"])
-    require(f["kind"] == "object", "only a DM object is removed by adjudication")
+    require(f["kind"] in ("object", "enclosure"), "only an object or a placed item effect is removed by adjudication")
     destroy(db, f)
     return {"removed": f["id"]}
 
@@ -258,7 +322,8 @@ def strike(db, a, rolls):
     result.update(hit=landed, **({"roll": roll["total"]} if roll else {}))
     if not landed:
         return result
-    dealt = multiplier * int(sum(adj.mitigation([dict(type=channel, raw=raw, armor=True, traits=[])], f["dr"], penetration)))
+    dealt = multiplier * int(sum(adj.mitigation([dict(type=channel, raw=raw, armor=True, traits=[])],
+                                                    f["dr"] + (reinforcement(db, f["id"]) if not by_spell and channel in e.PHYSICAL else 0), penetration)))
     left = max(0, f["hp"] - dealt)
     result.update(damage=dealt, feature=f["id"])
     if left == 0:
@@ -275,6 +340,10 @@ def dispatch(db, a, rolls):
         return introduce(db, a)
     if a["op"] == "remove_object":
         return remove(db, a)
+    if a["op"] == "end_item_effect":
+        return end_item_effect(db, a)
+    if a["op"] == "cross_ground":
+        return cross_ground(db, a, rolls)
     return strike(db, a, rolls)
 
 
@@ -330,7 +399,7 @@ def upgrade(db):
 
 
 def audit(db):
-    from .catalogue_map import spell_program
+    from .catalogue_map import consumable_program, spell_program
     from .creatures import hold_spec
     rev = k.state(db)["revision"]
     places = {}
@@ -377,8 +446,24 @@ def audit(db):
                     and prog["effect"]["op"] == "seal" and t == {"bonus": eff["power"], "against": ["force", "lockpicking"]}
                     and eff["power"] in {x["effect"]["flat"] for x in [prog, *prog.get("stages", {}).values()] if "effect" in x}
                     and f["hp"] is None and f["dr"] == 0 and f["hold"] is None and f["subject_actor"] is None, "invalid seal feature")
-        else:
-            require(False, "unsupported feature kind")
+        else:   # what one dose placed: the reviewed program's own numbers, and its effect's owner and strength
+            ref = {"id": f["source"], "version": f["source_version"]}
+            prog = consumable_program(ref, c.record(db, ref, {"consumable"})) if f["source"] else None
+            scene = (prog or {}).get("scene", {})
+            eff = db.execute("SELECT * FROM effect WHERE id=?", (f["effect"],)).fetchone() if f["effect"] else None
+            box = db.execute("SELECT kind,place FROM feature WHERE id=?", (f["subject_feature"],)).fetchone() if f["subject_feature"] else None
+            require(f["origin"] == "dm" and f["owner"] and f["hold"] is None and f["subject_actor"] is None and f["dr"] == 0
+                    and scene.get("kind") in ("placed", "mark") and t == scene.get("place", {})
+                    and (eff is not None) == (scene["kind"] == "placed") and bool(box) == bool(scene.get("subject"))
+                    and (not box or box["kind"] == "object" and box["place"] == f["place"])
+                    and (f["hp"] is not None) == ("hp" in scene), "invalid item effect at a place")
+            require(f["place"].startswith("journey:") or db.execute("SELECT 1 FROM identity_ref WHERE id=? AND kind='place'", (f["place"],)).fetchone(),
+                    "item effect outside an authored place")
+            if eff:
+                require(f["effect"] == f["id"] and eff["caster"] == eff["target"] == f["owner"]
+                        and (eff["spell"], eff["version"]) == (f["source"], f["source_version"])
+                        and eff["channel"] == scene.get("channel", "place:" + f["source"][11:])
+                        and eff["power"] == scene.get("power", f["hp_max"] or 0), "item effect does not match its source")
     # Every authored-HP hold has its feature; every seal effect has its seal.
     for r in db.execute("SELECT ci.id,ci.cause,ci.source,ci.kind,e.spell,e.version,e.channel FROM condition_instance ci "
                         "LEFT JOIN effect e ON e.id=ci.id WHERE ci.kind='restrained'").fetchall():
@@ -392,3 +477,5 @@ def audit(db):
                 "restraint without its feature")
     require(not db.execute("SELECT 1 FROM effect WHERE channel='seal:container' AND id NOT IN (SELECT id FROM feature WHERE kind='seal')").fetchone(),
             "seal effect without its feature")
+    require(not db.execute("SELECT 1 FROM effect WHERE (channel LIKE 'place:%' OR channel='check:sanctuary') AND id NOT IN "
+                           "(SELECT id FROM feature WHERE kind='enclosure')").fetchone(), "placed item effect without its place")
