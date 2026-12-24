@@ -262,12 +262,12 @@ class QA(sp.M3):
         weak = self.held_weapon("weak", "weapon.javelin")                      # a negative STR also carries to damage
         self.assertEqual(self.strike("weak", weak, "Polearms", "STR", [15, 3], thrown=True, distance_m=10)["damage"], 2)
         self.learn("ar", [], perks=[], stats={"STR": 0, "AGI": 2, "VIT": 0, "INT": 0, "SPI": 0, "CHA": 0})
-        bow = self.held_weapon("ar", "weapon.shortbow", hand="both")            # a bow: AGI accuracy, no attribute damage
+        bow = self.held_weapon("ar", "weapon.shortbow", hand="both")            # a bow: AGI accuracy, half of AGI to damage (B-1)
         actor = c.load(self.db, "ar")
         actor["gear"].append(dict(entry={"id": "item.arrow", "version": 1}, location="pouch", count=2))
         actor["carried_g"] = eq.mass(self.db, actor)
         self.db.execute("UPDATE actor SET document=? WHERE id=?", (k.encode(actor), "ar"))
-        self.assertEqual(self.strike("ar", bow, "Archery", "AGI", [15, 3], distance_m=20)["damage"], 3)
+        self.assertEqual(self.strike("ar", bow, "Archery", "AGI", [15, 3], distance_m=20)["damage"], 4)
         with self.assertRaisesRegex(ValueError, "invalid attack attribute"):
             self.strike("ar", bow, "Archery", "STR", [15, 3], distance_m=20)
 

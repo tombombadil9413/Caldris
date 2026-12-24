@@ -1200,8 +1200,7 @@ def equipment_facets(kind, data):
         covers += ["dr", "armor class", "min_str"]
     elif kind == "shield":
         covers += ["defense", "shield block", "interception", "min_str"] + (["movement penalty"] if p.get("movement_penalty_m") else [])
-        covers += ["bash", "brace"] + (["take cover"] if p.get("profile") == "tower" else [])
-        blocked["shield wall"] = "PLAYER-RULING"
+        covers += ["bash", "brace"] + (["take cover"] if p.get("profile") == "tower" else []) + ["shield wall"]
     elif kind == "focus":
         fn = p["quality_check_function"]
         require(not p["innate_enchantment_ids"] and not p["contains_spell_knowledge"] and p["reservoir_capacity"] == 0,
@@ -1214,8 +1213,9 @@ def equipment_facets(kind, data):
         blocked["contextual use"] = "DM"
     elif kind == "material":
         covers.append("sale unit")
-        if p.get("item_capacity_adjustment") or p.get("relative_durability_multiplier") not in (None, 1):
-            blocked["making other items of this material"] = "PLAYER-RULING"
+        from .equipment import family
+        if family(p):
+            covers.append("substitution")
     return covers, blocked
 
 
@@ -1741,6 +1741,8 @@ USE_SCOPES = {"second_wind_sp": "encounter", "relentless_sp": "round", "opportun
 # Bows and crossbows by pinned catalogue id (a sling is an Archery weapon but neither).
 BOWS = frozenset({"weapon.shortbow", "weapon.longbow", "weapon.composite_bow", "weapon.light_crossbow",
                   "weapon.heavy_crossbow", "weapon.hand_crossbow"})
+# B-1 (approved): drawn bows add half of AGI to damage. A crossbow's force is mechanical.
+DRAWN_BOWS = frozenset({"weapon.shortbow", "weapon.longbow", "weapon.composite_bow"})
 PERK_PENDING = {
     "P-COMBAT": "attack, maneuver or reaction consumer exists; wiring is a later tranche",
     "P-MAGIC": "casting, vitality, Overcast, modification or learning consumer exists; wiring is a later tranche",

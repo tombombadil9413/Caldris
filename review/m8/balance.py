@@ -261,7 +261,7 @@ def income(row, bonus):
         plain, fine = p.get("success", 0), p.get("exceptional success", 0) + p.get("extraordinary success", 0)
         sale = row["base_output_value_copper"] * 0.75 / 100
         gain = (plain * commerce.QUALITY[quality] + fine * commerce.QUALITY[eq.QUALITIES[min(q + 1, 5)]]) * sale / ends - row["input_cost_copper"]
-        minutes = row["base_work_minutes"] * (1 + (0.10 * near + 0.25 * fail) / ends)
+        minutes = row["base_work_minutes"] * {"superior": 2, "masterwork": 4}.get(quality, 1) * (1 + (0.10 * near + 0.25 * fail) / ends)
         if best is None or gain * 480 / minutes > best[0]: best = (gain * 480 / minutes, quality)
     return [round(best[0]), best[1]]
 

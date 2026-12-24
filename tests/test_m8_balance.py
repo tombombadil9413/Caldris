@@ -45,5 +45,5 @@ class Matrix(unittest.TestCase):
     def test_income_follows_the_production_outcomes(self):
         row = dict(base_dc=15, base_output_value_copper=1000, input_cost_copper=100, base_work_minutes=480)
         self.assertAlmostEqual(sum(balance.degrees(5, 15).values()), 1)
-        self.assertEqual(balance.income(dict(row, base_output_value_copper=0), 30)[0], -100)
+        self.assertEqual(balance.income(dict(row, base_output_value_copper=0), 30)[0], -25)   # B-4: masterwork takes four days, so a worthless item loses least per day
         self.assertGreater(balance.income(row, 13)[0], balance.income(row, 5)[0])

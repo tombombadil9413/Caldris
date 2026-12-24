@@ -412,8 +412,8 @@ class Crafting(Tranche):
         self.person("pc", stats={"INT": 5}, perks=perks,
                     gear=[dict(entry=m4.ref("equipment"), count=1)])
         self.tx("learn_recipe", source="Synthetic instruction", recipe=recipe)
-        self.tx("start_project", project="a", recipe=recipe, station="fixture.equipment", batch=1, quality=quality)
-        self.tx("work_project", project="a", seconds=60)
+        begun = self.tx("start_project", project="a", recipe=recipe, station="fixture.equipment", batch=1, quality=quality)
+        self.tx("work_project", project="a", seconds=begun["required_seconds"])
         self.tx("finish_project", project="a", faces=[10])
         rolls = json.loads(self.db.execute("select result from dice order by rowid desc limit 1").fetchone()[0])
         return rolls[0]["terms"] | rolls[0]["result"]

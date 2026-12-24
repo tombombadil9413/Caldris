@@ -702,7 +702,8 @@
   "blocked": {},
   "tests": [
    "test_m4.py::M4.test_authored_range_ammunition_and_armor_on_normal_attack",
-   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule"
+   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ]
  },
  {
@@ -4353,7 +4354,7 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_creature_scenes.py::Scenes.test_what_is_left_to_the_dm_is_stated_and_only_a4_stays_blocked",
+   "test_m8_creature_scenes.py::Scenes.test_what_is_left_to_the_dm_is_stated_and_nothing_stays_blocked",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4515,7 +4516,7 @@
   "blocked": {},
   "tests": [
    "test_m8_creature_scenes.py::Scenes.test_carrying",
-   "test_m8_creature_scenes.py::Scenes.test_what_is_left_to_the_dm_is_stated_and_only_a4_stays_blocked",
+   "test_m8_creature_scenes.py::Scenes.test_what_is_left_to_the_dm_is_stated_and_nothing_stays_blocked",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5773,14 +5774,15 @@
    "mode:ground"
   ],
   "adjudicated": [],
-  "blocked": {
-   "physical resistance while incorporeal.": "C-STATE"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
    "test_m8_creatures.py::Magic.test_wight_fear_and_shade_lash_conditions_are_spent_by_the_next_action",
-   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
+   "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state",
+   "test_rulings.py::Shade.test_it_resists_physical_harm_except_in_bright_light_or_after_radiant_damage",
+   "test_rulings.py::Shade.test_in_battle_it_stays_solid_for_one_full_round",
+   "test_rulings.py::Shade.test_light_is_declared_only_against_such_a_creature"
   ]
  },
  {
@@ -9156,7 +9158,8 @@
   "tests": [
    "test_m8_equipment.py::Equipment.test_weapon_properties",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
-   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage"
+   "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ],
   "dm_frames": [
    "contextual use"
@@ -11235,7 +11238,8 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ],
   "dm_frames": [
    "contextual use"
@@ -14384,11 +14388,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14436,9 +14439,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14462,9 +14463,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14488,11 +14487,10 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ]
  },
  {
@@ -14512,7 +14510,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -14538,9 +14537,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14586,11 +14583,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14614,9 +14610,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14638,11 +14632,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14664,7 +14657,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -14760,11 +14754,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14786,7 +14779,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -14812,9 +14806,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14838,9 +14830,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -14936,9 +14926,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15010,9 +14998,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15036,9 +15022,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15084,11 +15068,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15208,9 +15191,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15256,7 +15237,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -15284,13 +15266,13 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ]
  },
  {
@@ -15312,9 +15294,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15336,11 +15316,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15412,9 +15391,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15436,7 +15413,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -15460,11 +15438,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15510,13 +15487,14 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_a_mithril_sword_takes_every_number_from_its_material",
+   "test_rulings.py::Shop.test_a_mithril_dagger_is_named_and_priced_by_its_material"
   ]
  },
  {
@@ -15538,9 +15516,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15562,7 +15538,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -15588,9 +15565,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15660,11 +15635,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15736,9 +15710,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_integration.py::Facilities.test_place_closure_departure_and_revocation_settle_earned_work_without_rent",
    "test_integration.py::Facilities.test_native_keen_edge_acquisition_needs_the_authorized_fixed_facility_and_nothing_else",
@@ -15767,9 +15739,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15817,9 +15787,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15915,9 +15883,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -15939,13 +15905,13 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ]
  },
  {
@@ -15965,11 +15931,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -16041,9 +16006,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -16067,9 +16030,7 @@
    "price",
    "sale unit"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -16091,11 +16052,14 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_a_mithril_sword_takes_every_number_from_its_material",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ]
  },
  {
@@ -16115,11 +16079,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -16165,11 +16128,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -16263,11 +16225,10 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
-  "blocked": {
-   "making other items of this material": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
@@ -16313,7 +16274,8 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
@@ -16361,11 +16323,13 @@
   "covers": [
    "mass",
    "price",
-   "sale unit"
+   "sale unit",
+   "substitution"
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ]
  },
  {
@@ -22385,7 +22349,8 @@
    "extraordinary": "improve"
   },
   "tests": [
-   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
+   "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
+   "test_rulings.py::Crafts.test_finer_work_takes_longer"
   ],
   "blocked": {},
   "restrictions": {
@@ -29016,7 +28981,9 @@
    "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
    "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use",
    "test_m8_workings.py::Craft.test_heat_treatment_a_lens_and_the_ember_forge",
-   "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy"
+   "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy",
+   "test_rulings.py::Crafts.test_finer_work_takes_longer",
+   "test_rulings.py::Crafts.test_masterwork_takes_four_times_and_a_lucky_improvement_none"
   ],
   "blocked": {},
   "restrictions": {
@@ -29511,7 +29478,9 @@
    "extraordinary": "improve"
   },
   "tests": [
-   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
+   "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
+   "test_rulings.py::Crafts.test_a_mithril_sword_takes_every_number_from_its_material",
+   "test_rulings.py::Crafts.test_only_a_material_of_the_same_family_replaces_the_usual_one"
   ],
   "blocked": {},
   "restrictions": {
@@ -30103,11 +30072,10 @@
    "interception",
    "min_str",
    "bash",
-   "brace"
+   "brace",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
   ]
@@ -30136,11 +30104,10 @@
    "interception",
    "min_str",
    "bash",
-   "brace"
+   "brace",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
   ]
@@ -30169,11 +30136,10 @@
    "interception",
    "min_str",
    "bash",
-   "brace"
+   "brace",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
   ]
@@ -30202,11 +30168,10 @@
    "interception",
    "min_str",
    "bash",
-   "brace"
+   "brace",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
   ]
@@ -30237,11 +30202,10 @@
    "movement penalty",
    "bash",
    "brace",
-   "take cover"
+   "take cover",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
    "test_m8_facets.py::Shields.test_take_cover_adds_substantial_cover_on_the_side_it_faces"
@@ -30271,11 +30235,10 @@
    "interception",
    "min_str",
    "bash",
-   "brace"
+   "brace",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
    "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
@@ -30311,11 +30274,10 @@
    "movement penalty",
    "bash",
    "brace",
-   "take cover"
+   "take cover",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
    "test_m8_facets.py::Shields.test_take_cover_adds_substantial_cover_on_the_side_it_faces"
@@ -30345,11 +30307,10 @@
    "interception",
    "min_str",
    "bash",
-   "brace"
+   "brace",
+   "shield wall"
   ],
-  "blocked": {
-   "shield wall": "PLAYER-RULING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
   ]
@@ -37772,7 +37733,8 @@
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
    "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement",
-   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+   "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once",
+   "test_rulings.py::StartingSpells.test_every_origin_offers_the_tier_1_spells_of_the_own_affinities"
   ],
   "dm_frames": [
    "environmental damage from the displacement",
@@ -37807,7 +37769,8 @@
   "covers": "cost, time, range, mastery, duration, numbers and typed effects; the DM frames the scene",
   "blocked": {},
   "tests": [
-   "test_m8_workings.py::Moments.test_instant_workings"
+   "test_m8_workings.py::Moments.test_instant_workings",
+   "test_rulings.py::StartingSpells.test_every_origin_offers_the_tier_1_spells_of_the_own_affinities"
   ]
  },
  {
@@ -38026,7 +37989,8 @@
    "D08"
   ],
   "tests": [
-   "test_m8_workings.py::Damage.test_the_eight_first_bolts"
+   "test_m8_workings.py::Damage.test_the_eight_first_bolts",
+   "test_rulings.py::StartingSpells.test_every_origin_offers_the_tier_1_spells_of_the_own_affinities"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
   "blocked": {},
@@ -38532,7 +38496,8 @@
   "blocked": {},
   "tests": [
    "test_m8_spells.py::AttackConditions.test_blur_first_sight_attack_each_round",
-   "test_m8_spells.py::AttackConditions.test_mirror_double_spent_after_blur"
+   "test_m8_spells.py::AttackConditions.test_mirror_double_spent_after_blur",
+   "test_rulings.py::StartingSpells.test_every_origin_offers_the_tier_1_spells_of_the_own_affinities"
   ]
  },
  {
@@ -39359,7 +39324,8 @@
   "covers": "self: +2 Stealth relying on visual concealment in dim light or shadow, 10 min; refined also ordinary light while partially concealed; mastered 1 h; not with Mask Presence on the same check",
   "blocked": {},
   "tests": [
-   "test_m8_spells.py::CheckModifiers.test_veil_scope_self_target_and_exclusivity"
+   "test_m8_spells.py::CheckModifiers.test_veil_scope_self_target_and_exclusivity",
+   "test_rulings.py::StartingSpells.test_every_origin_offers_the_tier_1_spells_of_the_own_affinities"
   ]
  },
  {
@@ -40428,7 +40394,8 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
+   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
+   "test_rulings.py::Bows.test_drawn_bows_add_half_of_agility_and_crossbows_nothing"
   ]
  },
  {
@@ -40528,7 +40495,8 @@
    "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage",
    "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc",
    "test_m8_workshops.py::RealModeShops.test_a_player_browses_buys_sells_and_the_shop_survives_a_restore",
-   "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy"
+   "test_m8_workshops.py::RealModeShops.test_ingredients_bought_from_the_smith_become_a_dagger_at_the_smithy",
+   "test_rulings.py::Shop.test_a_mithril_dagger_is_named_and_priced_by_its_material"
   ]
  },
  {
@@ -40921,7 +40889,8 @@
   "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
-   "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity"
+   "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
+   "test_rulings.py::Bows.test_drawn_bows_add_half_of_agility_and_crossbows_nothing"
   ]
  },
  {
@@ -40954,7 +40923,8 @@
   "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
-   "test_m8_equipment.py::Equipment.test_weapon_properties"
+   "test_m8_equipment.py::Equipment.test_weapon_properties",
+   "test_rulings.py::Bows.test_drawn_bows_add_half_of_agility_and_crossbows_nothing"
   ]
  },
  {
@@ -41295,7 +41265,8 @@
    "test_m8_enchantments.py::Enchantments.test_keen_edge_and_penetration_obey_actual_vessel_and_capacity",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage",
-   "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks"
+   "test_m8_spells.py::Protection.test_wind_ward_only_against_ranged_weapon_attacks",
+   "test_rulings.py::Bows.test_drawn_bows_add_half_of_agility_and_crossbows_nothing"
   ]
  },
  {
@@ -41383,7 +41354,8 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
+   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
+   "test_rulings.py::Bows.test_drawn_bows_add_half_of_agility_and_crossbows_nothing"
   ]
  },
  {

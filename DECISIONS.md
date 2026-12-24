@@ -369,3 +369,19 @@ This supersedes the master specification's "not fixed stat bonus/penalty" (line 
 | Mixed heritage | the one chosen package | | |
 
 The attribute bonus counts in every roll and pool. It is not a natural score: it does not meet a perk's natural minimum or a spell's natural INT gate, and does not raise base arcane capacity. The skill bonus applies to checks, opposed maneuvers, crafting, harvesting and stabilization, not to attack rolls.
+
+## Rules completed after M9 (binding)
+
+**Player decision, 2026-12-24:** "I take all your suggestions and approve them", given in answer to the six open questions in
+[RULINGS-TO-REVIEW](review/m8/RULINGS-TO-REVIEW.md).
+
+| ID | Approved rule |
+|---|---|
+| L-01 | Every origin offers all tier 1 spells of the character's own affinities. They are paid for with the starting spell points. |
+| S8-00 | Shield Wall: 3 stamina, an action. Until the bearer's next turn, the bearer and each adjacent ally holding a shield get +1 physical defense. |
+| S8-01 | Gear in another material: metal for metal, wood for wood, cloth for cloth, chosen when the item is made. Its numbers replace the usual material's. |
+| S4-00 | The shade elemental is incorporeal, and so resists physical damage, except in bright light or for one round after radiant damage hits it. This authors the state that A4 kept blocked. |
+| B-1 | Bows add half of AGI to damage. This amends master VI, where bows add no attribute. |
+| B-4 | Superior work takes twice the recipe's time, masterwork four times. |
+
+How the engine reads the details is in section 9 of RULINGS-TO-REVIEW.

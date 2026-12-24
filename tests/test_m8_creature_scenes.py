@@ -401,13 +401,13 @@ class Scenes(base.Creatures):
         self.assertEqual(self.res("pc")["hp"], hp)
         self.round_trip("held")
 
-    def test_what_is_left_to_the_dm_is_stated_and_only_a4_stays_blocked(self):
+    def test_what_is_left_to_the_dm_is_stated_and_nothing_stays_blocked(self):
         left = {}
         for key in sorted(cr.PROGRAMS):
             version, = self.db.execute("SELECT version FROM head WHERE id=?", ("creature." + key,)).fetchone()
             ref = {"id": "creature." + key, "version": version}
             left.update({key: set(p["blocked"].values()) for p in [cr.program(ref, cr.source(self.db, ref))] if p["blocked"]})
-        self.assertEqual(left, {"shade_elemental": {"C-STATE"}})                            # DECISIONS.md A4: the player's to author
+        self.assertEqual(left, {})                            # S4-00 authored the last one (A4)
         self.spawn("g", "creature.giant_lizard"); self.spawn("h", "creature.horse")
         view = cr.dm_view(self.db, "g")
         self.assertEqual(view["facts"], ["cold exposure affects as ordinary ectotherm."])

@@ -878,7 +878,7 @@ def lifted(x, lots, limit):
         require(eq.where(line) in eq.ON_BODY and eq.where(line) not in eq.WORN, "that lot is not at hand")
         require(not any(eq.where(g) == "inside/" + name for g in x.caster["gear"]) and "energy" not in line, "no container with contents and no other magical storage")
         out.append(line)
-        grams += c.record(x.db, line["entry"], c.GEAR)["mass_g"] * qty.amount(line)
+        grams += eq.unit_mass(x.db, line) * qty.amount(line)
     require(grams <= limit * qty.SCALE, "more than the space can hold")
     return out
 
@@ -1286,7 +1286,7 @@ def use(db, a, rolls):
         if step == "stow":
             require(row["channel"].startswith("store:") and row["target"] == a["actor"], "this working stores nothing here")
             held_ = [g for g in actor["gear"] if eq.where(g) == spot]
-            grams = sum(c.record(db, g["entry"], c.GEAR)["mass_g"] * qty.amount(g) for g in held_)
+            grams = sum(eq.unit_mass(db, g) * qty.amount(g) for g in held_)
             lines = lifted(SimpleNamespace(db=db, caster=actor), a["lots"], row["power"] - -(-grams // qty.SCALE))
             require(row["channel"][6:] not in a["lots"], "the container cannot hold itself")
         else:                                                     # the space gives everything back, even after it has closed

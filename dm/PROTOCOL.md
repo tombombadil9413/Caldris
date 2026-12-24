@@ -69,6 +69,9 @@ python caldris.py --text view '{"view":"journal","viewer":"pc"}'
 
 Views: sheet, market (goods for sale at the viewer's place), spellbook, inventory, journal, relationships, finances, routes, map (`args` layer and items; its text lists only disclosed names, connections and distances; `svg` is null when nothing is drawable yet, and the text still stands), calendar (`args` calendar), and creator (the viewer's own open draft, before confirmation). Each returns `data` for a rendered component and `text`, the mandatory plain-text fallback. Views are player projections of the viewer's own character and disclosed facts. Pass the player character as viewer. Offer views on request, not every turn. Perk tree and crafting queues have no projection yet; say so rather than improvise one.
 
+A new Kindled character has spell points to spend before confirmation (`draft-view` shows `spell_points_available`). Every origin offers all tier 1 spells of the
+character's own affinities, one point each: `creator-choices` lists them in `background_spell_pool`. Set them with `edit_draft` as `"changes":{"spells":[{"id":"storm.spark","version":1}]}`.
+
 ### Limited-use perks (M8.2)
 
 The engine records each use against a native scope. A scope is a battle turn or round, the current encounter, or the actor's completed safe 8-hour rests. You never name a scope. The sheet's `limited_uses` shows each held use as available, spent, or having no current scope.
@@ -88,11 +91,19 @@ An NPC is only a description until you give that person a sheet. All of these ne
 |---|---|
 | Give a named NPC a simple sheet (no abilities) with opening coin | `{"op":"npc_sheet","npc":{"id":"npc.x","version":1},"place":{"id":"place.y","version":1},"copper":500,"basis":"..."}` |
 | Give the player character a social record, once, before any `reputation`, `membership`, `local_case`, `remember` or `relate` that concerns them. NPCs get theirs from `introduce` | `{"op":"persona","id":"hero","sheet":"pc","profile":{"name":"…"}}` |
-| Stock finite catalogue goods; `retail` (100 to 120) also puts them on sale at that percentage of catalogue price | `{"op":"npc_stock","actor":"npc.x","lines":[{"entry":{"id":"weapon.dagger","version":1},"lot":"daggers","count":3}],"retail":110,"basis":"..."}` |
+| Stock finite catalogue goods; `retail` (100 to 120) also puts them on sale at that percentage of catalogue price | `{"op":"npc_stock","actor":"npc.x","lines":[{"entry":{"id":"weapon.dagger","version":1},"lot":"daggers","count":3}],"retail":110,"basis":"..."}`. A line may add `"material":{"id":"material.mithril","version":1}` (see Crafting quality and materials) |
 | Buy used goods from the player | `open_offer` with `side` `bid`, `channel` `merchant`, `modifier` 50 to 75 |
 | Open a workshop run by that NPC, then permit the player | `introduce_facility`, then `grant_facility` |
 
 Stock only what the shop would plausibly hold. The player sees goods for sale at their own place with the `market` view, which lists each `offer`, `seller` and `lot`. Read `market-quote` for the exact price, then commit `trade` with that `accepted_copper`. Ingredients are bought the same way. A dose whose maker fixed something needs `imprint` on its stock line: a venom family (`antivenom_basic`), a sound (`sound_bead`), a place id (`farstep`), `respiration` or `sight` (`verdant_adapt`), or the maker's INT + Alchemy as a number (`cleansing_draught`, `ward_break`). A player who makes one of the first four states it as `imprint` on `start_project`.
+
+### Crafting quality and materials
+
+- **Time:** superior work takes twice the recipe's time, masterwork four times. `start_project` returns `required_seconds`.
+- **Another material:** add `material` to `start_project`, for example `{"id":"material.mithril","version":1}`. Metal replaces metal, wood
+  replaces wood, and cloth (cotton, linen, silk, wool) replaces cloth, only for the item's main material. The maker needs that material
+  instead of the usual one. The engine sets durability, weight, enchantment capacity and price; damage and armor stay the same. Such
+  items are rare: stock or allow them only where the fiction supports it.
 
 ### Consumables that depend on the scene
 
@@ -229,6 +240,10 @@ ritual time and the mana, and returns the numbers and the authored effect. Narra
 - **Dose for someone else:** `use_item` with `patient`: ID. A potion that treats an injury also takes `injury_id`.
 - **Shields:** `maneuver` with `name`: `brace` (held against shoves and falls) or `take_cover` (tower shield or pavise). Each is an
   action, costs 2 stamina and lasts until that creature's next turn starts. Cover counts only on attacks marked `interceptable`: true.
+- **Shield wall:** `maneuver` with `name`: `shield_wall`, `allies`: [ids of adjacent allies who hold a shield, or empty] and
+  `adjacent`: true. An action, 3 stamina. The bearer and each named ally get +1 physical defense until the bearer's next turn starts.
+- **Shade elemental:** it resists physical damage. When it stands in bright light, put `"bright_light": true` in the attack's `harm`.
+  After radiant damage hurts it, the engine drops the resistance for one round by itself.
 - **Melee reach:** `distance_m` on a melee attack is refused beyond 2 m, 3 m with reach, 5 m with extended reach.
 - **Detection spheres and ritual instruments:** claim them on the check with `trait_scopes`: [{source, purpose, lot}]; the purpose
   is `magical_detection` or `ritual_control`.

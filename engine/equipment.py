@@ -114,6 +114,51 @@ def active(line):
     return where(line) in HAND | WORN and line.get("condition",1)>0
 
 
+CLOTH = frozenset({"material.cotton", "material.linen", "material.silk", "material.wool"})
+
+
+def family(profile):
+    """S8-01 (approved): metal replaces metal, wood wood, cloth cloth. Every other material stays as its recipe names it."""
+    return "cloth" if profile["id"] in CLOTH else profile["category"] if profile["category"] in ("metal", "wood") else None
+
+
+def substitution(db, entry, material):
+    """The catalogue's own numbers for one item made of another material, relative to its usual one: durability, weight of the
+    main material's share alone, enchantment capacity and the exact input. Only an item with a reviewed recipe has them."""
+    from fractions import Fraction
+    fields(material, ("id", "version"))
+    item = c.kernel.lookup(db, entry["id"], entry["version"])["data"]
+    usual = item.get("profile", {}).get("default_material_id")
+    require(usual and material["id"] != usual, "name another material than the usual one")
+    old = c.record(db, {"id": usual, "version": 1}, {"material"})
+    new = c.record(db, material, {"material"})
+    a, b = old["profile"], new["profile"]
+    require(family(a) and family(a) == family(b) and a["unit"] == b["unit"], "metal replaces metal, wood wood and cloth cloth")
+    row = db.execute("select body from content where id=? and version=1 and kind='recipe'", ("recipe." + entry["id"],)).fetchone()
+    require(row, "no reviewed recipe makes this item")
+    inputs = json.loads(row[0])["data"]["inputs"]
+    main = next((x for x in inputs if x["entry"]["id"] == usual), None)
+    require(main, "no reviewed recipe makes this item from its usual material")
+    ratio = lambda key: Fraction(str(b[key])) / Fraction(str(a[key]))
+    heavier = ratio("relative_weight_multiplier")
+    amount = -(-qty.amount(main) * heavier // 1) if a["unit"] == "kg" else qty.amount(main)   # the same volume, or the same area
+    parts = {x["entry"]["id"]: c.record(db, x["entry"], {"material"})["mass_g"] * qty.amount(x) for x in inputs if x["entry"]["id"] != "material.charcoal"}
+    share = Fraction(parts[usual], sum(parts.values()))
+    return dict(family=family(a), usual=main["entry"], amount=int(amount), durability=ratio("relative_durability_multiplier"),
+                capacity=b["item_capacity_adjustment"], mass_g=max(1, int(-(-item["mass_g"] * (1 + share * (heavier - 1)) // 1))),
+                copper=(new["price_c"] * int(amount) - old["price_c"] * qty.amount(main)) // qty.SCALE)
+
+
+def unit_mass(db, line, data=None):
+    return substitution(db, line["entry"], line["material"])["mass_g"] if "material" in line else (data or c.record(db, line["entry"], c.GEAR))["mass_g"]
+
+
+def title(db, line):
+    """The item's name, with its material when that is not the usual one."""
+    name = c.kernel.lookup(db, line["entry"]["id"], line["entry"]["version"])["name"]
+    return c.kernel.lookup(db, line["material"]["id"], line["material"]["version"])["name"] + " " + name if "material" in line else name
+
+
 def item_info(db,line):
     data = c.record(db,line["entry"],c.GEAR)
     quality = line.get("quality","standard")
@@ -123,13 +168,16 @@ def item_info(db,line):
     base = profile.get("base_durability",data.get("base_durability"))
     # Exact hundredths of a durability point avoid inventing a rounding rule.
     maximum = None if base is None else base*DURABILITY_PERCENT[tier]
+    made = substitution(db,line["entry"],line["material"]) if "material" in line else None
+    if made and maximum is not None: maximum = int(maximum*made["durability"])
     hp = line.get("condition",maximum)
     if hp is not None:
         require(maximum is not None,"untracked durability")
         integer(hp,0,maximum)
     band = "untracked" if hp is None else "broken" if hp==0 else "severe" if 4*hp<=maximum else "damaged" if 2*hp<=maximum else "worn" if 4*hp<=3*maximum else "excellent"
     adjustment = 0
-    if profile.get("default_material_id"):
+    if made: adjustment = made["capacity"]
+    elif profile.get("default_material_id"):
         mat = c.record(db,{"id":profile["default_material_id"],"version":1},{"material"})
         adjustment = mat["profile"]["item_capacity_adjustment"]
     return dict(quality=quality,maximum=maximum,condition=hp,band=band,penalty={"severe":-2,"damaged":-1}.get(band,0),
@@ -202,13 +250,13 @@ def effects(db, actor):
 
 def mass_micrograms(db,actor):
     if not any(where(g).startswith("inside/") for g in actor["gear"]):
-        return sum(c.record(db,g["entry"],c.GEAR)["mass_g"]*qty.amount(g) for g in actor["gear"] if where(g) in ON_BODY)
+        return sum(unit_mass(db,g)*qty.amount(g) for g in actor["gear"] if where(g) in ON_BODY)
     from .enchanting import compartment
     by_key={identity(g):g for g in actor["gear"]}
     weights={};volumes={};total=0
     for g in actor["gear"]:
         data=c.record(db,g["entry"],c.GEAR)
-        weight=data["mass_g"]*qty.amount(g)
+        weight=unit_mass(db,g,data)*qty.amount(g)
         unit=data.get("sale_unit",data.get("profile",{}).get("unit"))
         volume=data.get("volume_ml",{"liter":1000,"m3":1000000}.get(unit))
         if volume is not None: volume*=qty.amount(g)
@@ -248,7 +296,7 @@ def mass(db,actor):
 
 def visible_lot(db, line):
     from .bindings import energy_at
-    result = {**line, "lot":identity(line), "location":where(line), **item_info(db, line)}
+    result = {**line, **({"name":title(db, line)} if "material" in line else {}), "lot":identity(line), "location":where(line), **item_info(db, line)}
     if "capture" in line:
         # QA-P2-07: the player sees the dose's stored mana only. The maker and project stay in the save record,
         # where the checkpoint reconciles them; they are not disclosed through a lot's description.
@@ -269,7 +317,7 @@ def validate(db,actor):
     keys=set()
     hands=set();gripped=None
     for g in actor["gear"]:
-        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture","imprint","coat","marks"))
+        fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture","imprint","coat","marks","material"))
         key=identifier(identity(g))
         require(key not in keys,"duplicate inventory lot")
         keys.add(key)

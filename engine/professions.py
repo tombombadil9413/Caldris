@@ -478,6 +478,21 @@ def resources_for_work(db, actor, project, data, *, ident=None, settling=False):
     return workshop
 
 
+EFFORT = {"superior": 2, "masterwork": 4}   # B-4 (approved): finer work takes longer; rolling a better result than intended does not
+
+
+def remade(db, data, material):
+    """S8-01: the recipe with its usual material replaced by another of the same family."""
+    require(data["production"]["type"] == "craft" and len(data["outputs"]) == 1, "only a crafted item is made of another material")
+    made = eq.substitution(db, data["outputs"][0]["entry"], material)
+    inputs, extra = [], made["amount"]
+    for line in data["inputs"]:
+        if line["entry"] == made["usual"]: continue
+        if line["entry"] == material: extra += qty.amount(line)
+        else: inputs.append(line)
+    return dict(data, inputs=[qty.put(dict(entry=dict(material)), extra)] + inputs)
+
+
 def duration(data,batch):
     if data["production"]["type"]=="alchemy":
         return ((data["work_seconds"]*(5+3*(batch-1))+299)//300)*60
@@ -697,7 +712,11 @@ def start(db,actor,a):
         require(spec and eq.QUALITIES.index(quality) <= eq.QUALITIES.index(spec["quality_limit"]), "unavailable composite")
         inputs = [line for line in data["inputs"] if line != spec["replaces"]] + spec["components"]
         data = dict(data, inputs=inputs)
-    required = duration(data, batch)
+    if "material" in a:
+        require(not composite, "choose the composite or another material")
+        data = remade(db, data, a["material"])
+    effort = EFFORT.get(quality, 1) if p["type"] in ("craft", "alchemy") else 1
+    required = duration(data, batch) * effort
     if "method" in a:   # Master of Methods, chosen once as the project starts
         require(a["method"] in ("check", "time") and mundane_object(db, data) and c.perk_effect(db, actor, "method_check"), "no such project method")
         if a["method"] == "time": required = methodical(required)
@@ -728,6 +747,10 @@ def start(db,actor,a):
         project["imprint"] = imprint
     if "method" in a:
         project["method"] = a["method"]
+    if "material" in a:
+        project["material"] = a["material"]
+    if effort > 1:
+        project["effort"] = effort
     if "risk" in p:
         project["risk_consent"] = True
     projects[key]=project
@@ -753,7 +776,8 @@ def complete(db,actor,key,project,data,quality,*,ident=None):
                 project["risk_result"] = "bound"
     else:
         for i,output in enumerate(data["outputs"]):
-            line = dict(lot="output/"+key+"/"+str(i), entry=output["entry"], quality=quality, **output_imprint(db, actor, project, output["entry"]))
+            line = dict(lot="output/"+key+"/"+str(i), entry=output["entry"], quality=quality, **output_imprint(db, actor, project, output["entry"]),
+                        **({"material": project["material"]} if "material" in project else {}))
             if "capture" in data["production"]:
                 per_unit = capture_amount(data["production"]["capture"], quality)
                 release_capture(db, actor, project, per_unit * project["batch"])
@@ -798,7 +822,7 @@ def project_action(db,actor,a,rolls):
     if a["op"]=="resolve_project":
         require(project["status"]=="choice","no pending project choice")
         if a["choice"]=="rework":
-            extension=(duration(data,project["batch"])*project["extension_percent"]+99)//100
+            extension=(duration(data,project["batch"])*project.get("effort",1)*project["extension_percent"]+99)//100
             project.update(required=project["required"]+extension,status="working")
         else:
             require(a["choice"]=="lower" and p["type"]=="craft" and a.get("quality") in eq.QUALITIES and eq.QUALITIES.index(a["quality"])<eq.QUALITIES.index(project["quality"]),"choose a lower feasible quality")
@@ -892,7 +916,7 @@ def validate_projects(db,actor,ident=None):
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint","method","tempered"))
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint","method","material","effort","tempered"))
         require((proj.get("tempered",True) is True or proj["tempered"] in (2,3)) and proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
         if "imprint" in proj:
@@ -916,6 +940,12 @@ def validate_projects(db,actor,ident=None):
         if proj["vessel"] is not None: identifier(proj["vessel"])
         require((proj["vessel"] is not None)==(data["production"]["type"] in ("repair","enchant")),"vessel mismatch")
         base_required = duration(data, batch)
+        if "effort" in proj:   # absent on projects begun before B-4, and on ordinary quality
+            require(proj["effort"] in EFFORT.values() and data["production"]["type"] in ("craft", "alchemy"), "invalid project effort")
+            base_required *= proj["effort"]
+        if "material" in proj:
+            require("composite" not in proj, "invalid project material")
+            remade(db, data, proj["material"])
         if "method" in proj:
             require(proj["method"] in ("check", "time") and mundane_object(db, data), "invalid project method")
             if proj["method"] == "time": base_required = methodical(base_required)
@@ -1032,7 +1062,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene","cast","attested","patient","injury_id")}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method","material"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene","cast","attested","patient","injury_id")}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     if "area" in a:
         require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")

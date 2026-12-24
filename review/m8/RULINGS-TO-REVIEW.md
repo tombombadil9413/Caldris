@@ -4,25 +4,25 @@ One running list of every judgement made while finishing M8, where the written r
 already working as described. To change one, name its number and what you want instead. Approved rulings are not
 repeated here; they are in [DECISIONS](../../DECISIONS.md).
 
-**Worth your time first:** the four decisions just below, then the two balance suggestions, S4-01, S4-02, S3-01, S3-03, S2-05.
+**All six open decisions were approved on 2026-12-24** and are built (L-01, S8-00, S8-01, S4-00, B-1, B-4; see
+[DECISIONS](../../DECISIONS.md)). Nothing is waiting for you. Section 9 lists the details I had to settle to build them.
+Of the rest, S4-01, S4-02, S3-01, S3-03 and S2-05 are most worth a look.
 
-## Needs a decision
+## Section 9 · details of the six approved rules
 
-| # | Question | What happens until you decide |
-|---|---|---|
-| S4-00 | The shade elemental resists physical damage "while incorporeal", but nothing says when that is. You approved leaving this out until someone defines it (A4). **Suggestion:** it is incorporeal except in bright light, or for one round after radiant damage hits it. | It never gets the resistance. Everything else about it works. |
-| S8-00 | **Shield Wall** (3 stamina, "coordinate adjacent allies") has no effect written. **Suggestion:** an action; until your next turn, you and each adjacent ally holding a shield get +1 physical defense. | It cannot be used. Bash, Block, Brace and Take Cover work. |
-| S8-01 | **Gear in another material**, such as a mithril sword. The catalogue has draft durability and enchantment-capacity numbers for 36 materials, but not which items may be made of which. **Suggestion:** metal for metal, wood for wood, cloth for cloth, chosen when the item is made; its numbers replace the usual material's. | Items are made only of the material their recipe names. |
-| L-01 | **Starting spells.** The rules give a new mage spell points at creation (two for a mage with two affinities), but the world's origins offer no spells to spend them on. **Suggestion:** every origin offers all tier 1 spells of the character's own affinities. | A new mage starts with none and learns them by study, about 2 hours for tier 1. |
-
-## Balance suggestions
-
-Nothing here is broken or blocked. The numbers are yours, so I changed none of them. Details in [BALANCE](BALANCE.md).
-
-| # | What I found | Suggestion | If you say nothing |
+| # | Rule | Ruling | Alternative |
 |---|---|---|---|
-| B-1 | Bows do the same damage at level 30 as at level 1, because the rules give them no attribute bonus | Add half of AGI to bow damage | Bows stay as written |
-| B-4 | A crafter earns far more than any wage, because higher quality costs no extra time or materials | Double the work time for superior, four times for masterwork | The DM limits it through what shops will buy |
+| S9-01 | Bows (B-1) | Shortbow, longbow and composite bow. Crossbows and slings stay as written: a crossbow's force is mechanical, and it already ignores some armor | Crossbows too |
+| S9-02 | Half of AGI | Rounded toward zero: AGI 3 gives +1, AGI 7 gives +3, AGI -3 gives -1. Not doubled by a critical hit | |
+| S9-03 | Time for finer work (B-4) | Counts for crafting and alchemy, by the quality aimed for. A lucky roll that improves the result costs no extra time. Repairs and enchantments keep their own times | |
+| S9-04 | Material families (S8-01) | Metals; woods; and cotton, linen, silk and wool as cloth. Leather, hide, crystal, stone and the rest are not swapped | Rawhide and fur for leather |
+| S9-05 | What changes with the material | Durability, enchantment capacity, price, and the weight of that material's share of the item. Damage and armor do not change, because the catalogue gives materials no such number | |
+| S9-06 | How much is needed | The same volume of metal or wood, so light mithril needs fewer kilograms; the same area of cloth | |
+| S9-07 | Price | The usual price plus the difference in material cost, added once and not multiplied by quality | Multiply it by quality too |
+| S9-08 | Which items | Items with a recipe, since the recipe says how much of the item is that material. Shops can stock them too | |
+| S9-09 | Shield Wall | The DM names the adjacent allies. An ally who lowers their shield drops out; if the bearer does, the wall ends. Two walls do not add up | |
+| S9-10 | Shade elemental | Any physical damage, magical or not. The DM states bright light on each attack; the engine tracks the round after radiant damage | |
+| S9-11 | Starting spells (L-01) | One point each, and the usual INT minimum applies. Tier 0 spells are not in the offer, because you approved tier 1 | Offer tier 0 too |
 
 ## Section 8 · the last partial rules
 

@@ -26,8 +26,7 @@ PHYSICAL = ("bludgeoning", "piercing", "slashing")
 DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest", "creature_sense", "see_through"}
 MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL", "CHECK",
           "AREA", "TELEPORT", "CONCEAL", "PLACE", "SOOTHE", "SENSE", "PASS", "CHARGE", "PACK", "REACH", "CARRY", "LOCATION", "FACT"}
-BLOCKED = {   # the only two left: A4 (DECISIONS.md) keeps the first; revision 2 of each row resolves the second
-    "C-STATE": "trait depending on a state the source does not define (incorporeal): ruling A4",
+BLOCKED = {   # revision 2 of each row resolves this
     "AUTH-CONFLICT": "the authored attack block contradicts its own prose: needs an authoring revision",
 }
 
@@ -114,7 +113,7 @@ PROGRAMS = {
     "paper_familiar": ("LIFE MODE TRAIT NOTE", T(("fire", "vulnerable"), ("water", "vulnerable"))),
     "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
     "weaver_automaton": ("LIFE CHECK GRAPPLE", {}),
-    "shade_elemental": ("MAGIC*3 C-STATE", {}),
+    "shade_elemental": ("MAGIC*3 TRAIT", T(incorporeal=True)),
     "radiant_elemental": ("LIFE MAGIC HEAL", {}),
     "flame_elemental": ("LIFE TRAIT MAGIC PLACE", T(("fire", "immune"), ("cold", "vulnerable"))),
     "frost_elemental": ("LIFE TRAIT PASS MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
@@ -183,7 +182,7 @@ CONFLICTED = ("ember_hound", "thunderhawk")
 # revision-1 rows. Each names the v1 digest it amends and replaces only the listed fields; the v1 row, record and
 # pin are never rewritten, and sheets pinned to v1 keep validating against v1. New spawns use the head revision.
 # A2 (paper familiar: flight 8 m only) already holds for v1 and needs no amendment. A3's winged ground speeds are
-# approved only if needed: no consumer needs them, so none is authored. A4 stays blocked.
+# approved only if needed: no consumer needs them, so none is authored. A4 is authored by S4-00.
 _PHYSICAL = dict(attribute="STR", damage_attribute="STR", mp_cost=0, resolution="physical_attack", skill="Unarmed",
                  skill_rank=3)   # A5: 1d8 piercing, 2 m reach kept from the block; the magical ability is unchanged
 AMENDMENTS = {
@@ -414,7 +413,8 @@ EXPOSED = {"world_turtle": 2}    # natural DR on a justified called strike at th
 ENCOUNTER_BOUND = ("condition:dread", "condition:hindered", "condition:numbed")
 # R-M8-09(d): turn-bound riders end at the declared boundary of the named combatant ("caster" or "target").
 VEIL = "place:sable_moth_swarm.veil"   # kept up one round at a time
-TURN_BOUND = {"slow": "caster", "slow:through": "target", "dr:turn": "caster", VEIL: "caster"}
+SOLID = "state:solid"   # S4-00: struck by radiant damage, an incorporeal creature takes physical harm normally for a round
+TURN_BOUND = {SOLID: "caster", "slow": "caster", "slow:through": "target", "dr:turn": "caster", VEIL: "caster"}
 TURN_SECONDS = 6   # the six-second turn-equivalent of R-M8-09(f), used where no turn order exists
 
 
@@ -459,7 +459,7 @@ def abilities_of(key, src):
     return out
 
 
-EXTRAS = ("traits", "immune_conditions", "type_dr", "mundane", "no_bleeding", "no_breathing", "ranks", "partial",
+EXTRAS = ("traits", "immune_conditions", "type_dr", "mundane", "incorporeal", "no_bleeding", "no_breathing", "ranks", "partial",
           "builtin_shield", "regen", "volley")
 TRAITS = ("immune", "resistant", "vulnerable")
 
@@ -601,7 +601,7 @@ def program(ref, src):
                 remains=None if src["living"] is True else ("wreck" if src["category"] == "construct" else "destroyed"),
                 affinities=named if src["resources"]["mp_max"] else [],
                 traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
-                mundane=tuple(extra.get("mundane", ())), immune_conditions=tuple(extra.get("immune_conditions", ())),
+                mundane=tuple(extra.get("mundane", ())), incorporeal=extra.get("incorporeal", False), immune_conditions=tuple(extra.get("immune_conditions", ())),
                 no_bleeding=extra.get("no_bleeding", False), no_breathing=extra.get("no_breathing", False),
                 hp_max=None if hp_override is None else integer(hp_override, 1),
                 movement_m=integer(src["movement_m"], 0), natural_dr=integer(src["natural_dr"], 0),
@@ -1020,6 +1020,17 @@ def injury_eligible(db, actor, terms_):
     require(prog["living"] or terms_["wound"] in NONLIVING_WOUNDS, "no biological injury for a nonliving creature")
 
 
+def made_solid(db, ident, actor):
+    """S4-00: one round, until the turn on which the radiant damage landed comes round again (six seconds outside a battle)."""
+    from .encounter import stop_effect
+    if not terms(db, actor)["incorporeal"]:
+        return
+    for (key,) in db.execute("select id from effect where target=? and channel=?", (ident, SOLID)).fetchall():
+        stop_effect(db, key)
+    turn = db.execute("select actor from combatant where position=(select turn from battle)").fetchone()
+    _effect(db, turn[0] if turn else ident, ident, actor["creature"]["entry"], SOLID, 0)
+
+
 def protect(db, actor, raw, terms_, flags, ident=None, natural=None):
     """Natural DR and authored type traits for a creature target; applied in encounter.damage for every source."""
     prog = terms(db, actor)
@@ -1027,12 +1038,17 @@ def protect(db, actor, raw, terms_, flags, ident=None, natural=None):
         return raw, terms_
     injury_eligible(db, actor, terms_)   # already enforced before RNG at every entry point; kept as a backstop
     out = []
+    # S4-00: incorporeal except in bright light (declared by the DM) or for a round after radiant damage
+    ghostly = prog["incorporeal"] and not terms_.get("bright_light") and not (
+        ident and db.execute("select 1 from effect where target=? and channel=?", (ident, SOLID)).fetchone())
     for r, supernatural in zip(raw, flags):
         traits = list(r["traits"])
         trait = prog["traits"].get(r["type"])
         if trait and trait not in traits:
             traits.append(trait)
         if r["type"] in prog["mundane"] and not supernatural and "resistant" not in traits:
+            traits.append("resistant")
+        if ghostly and r["type"] in PHYSICAL and "resistant" not in traits:
             traits.append("resistant")
         out.append(dict(r, traits=traits))
     if not terms_.get("bypass_armor"):
@@ -1863,7 +1879,7 @@ def dm_view(db, actor):
     require(prog, "not a creature")
     src = source(db, beast["creature"]["entry"])
     view = {x: prog[x] for x in ("modes", "abilities", "scopes", "rider", "grapple", "volley", "charge", "pack", "sense", "passage", "exposed_dr",
-                                 "traits", "type_dr", "facts", "blocked")}
+                                 "traits", "type_dr", "incorporeal", "facts", "blocked")}
     attack = {x: str(v) if isinstance(v, Decimal) else v for x, v in prog["attack"].items()}
     return dict(actor=actor, name=beast["profile"]["name"], entry=beast["creature"]["entry"], authored=src["special_abilities_text"],
                 behavior=src["behavior"], resources=beast["resources"], mode=beast["creature"]["mode"], attack=attack,

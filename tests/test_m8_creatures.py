@@ -535,9 +535,9 @@ class Magic(Creatures):
             self.assertEqual({m: v["speed"] for m, v in cr.terms(self.db, c.load(self.db, key[9:]))["modes"].items()}, modes, key)
         for key in ("creature.giant_bat", "creature.thunderhawk", "creature.sunwing"):   # A3: authored only if needed
             self.assertNotIn("ground", cr.program({"id": key, "version": 1}, self.src(key))["modes"])
-        self.spawn("sh", "creature.shade_elemental")                                # A4 stays blocked: no state authored
+        self.spawn("sh", "creature.shade_elemental")                                # A4: authored by S4-00 as a program, not a source amendment
         self.assertEqual(cr.AMENDMENTS.get("creature.shade_elemental"), None)
-        self.assertIn("C-STATE", cr.terms(self.db, c.load(self.db, "sh"))["blocked"].values())
+        self.assertEqual((cr.terms(self.db, c.load(self.db, "sh"))["blocked"], cr.terms(self.db, c.load(self.db, "sh"))["incorporeal"]), ({}, True))
         # A changed amendment text fails its pin; the v2 sheet restores intact.
         with self.assertRaisesRegex(ValueError, "unreviewed population source"):
             ci.population_record(dict(cr.source(self.db, {"id": "creature.night_owl", "version": 2}), movement_m=20))

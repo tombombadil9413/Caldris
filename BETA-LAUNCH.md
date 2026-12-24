@@ -129,8 +129,9 @@ observances stay narrative. Place extensions, workplace hints and the character 
   DM rulings for that milestone.
 - **Deadlines.** Absolute fixed deadlines resolve automatically at the authored second. The launch plan's "DM verify
   prerequisites" step has no native counterpart.
-- **Starting kit.** Origins grant a place and the executable ancestries only: no starting gear, spells or innate
-  techniques, because the plan authorizes no inferred possessions or capability. Characters start with the creation
+- **Starting kit.** Origins grant a place and the executable ancestries only: no starting gear or innate techniques,
+  because the plan authorizes no inferred possessions or capability. Spells are the engine's own rule (L-01): a new
+  Kindled character may choose tier 1 spells of their own affinities. Characters start with the creation
   rules' coin.
 - **Unmapped prose.** Origin context and limitations, workplace hints and place extensions have no native fields, or
   are unconfirmed proposals. They stay with the DM in the private source.

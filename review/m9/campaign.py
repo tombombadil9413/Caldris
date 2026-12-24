@@ -257,7 +257,13 @@ class Campaign:
             doc["ancestry"] = kin
             rev = k.transact(self.db, dict(id=f"draft-{i}", expected_revision=1 + i, actions=[dict(op="edit_draft", actor="pc", changes=doc)]))["revision"]
             draft = c.draft_view(self.db, "pc")
-            if draft["confirmable"]: break
+            if draft["confirmable"]:
+                pool = c.creator_choices(self.db, "pc")["background_spell_pool"]   # L-01
+                if pool:
+                    doc["spells"] = self.r.sample(pool, min(len(pool), draft["review"]["spell_points_available"]))
+                    rev = k.transact(self.db, dict(id="draft-spells", expected_revision=rev, actions=[dict(op="edit_draft", actor="pc", changes=dict(spells=doc["spells"]))]))["revision"]
+                    if not c.draft_view(self.db, "pc")["confirmable"]: raise SystemExit("starting spells refused")
+                break
         else: raise SystemExit("no confirmable draft: " + draft.get("invalid", ""))
         k.transact(self.db, dict(id="confirm", expected_revision=rev, actions=[dict(op="confirm_draft", actor="pc", draft_revision=rev, confirm=True)]))
 
@@ -278,13 +284,25 @@ class Campaign:
         self.audit()
         self.stats["veteran"] = 1
 
+    def other_material(self, key):
+        """S8-01: now and then an item of another lawful material."""
+        if self.r.random() > .3: return {}
+        usual = k.lookup(self.db, key)["data"].get("profile", {}).get("default_material_id")
+        family = lambda m: eq.family(k.lookup(self.db, m)["data"]["profile"])
+        if not usual or not family(usual): return {}
+        ref = self.ref(self.r.choice([m for m in self.ids("material", "material.%") if m != usual and family(m) == family(usual)]))
+        try: eq.substitution(self.db, self.ref(key), ref)
+        except ValueError: return {}
+        self.stats["other materials"] += 1
+        return dict(material=ref)
+
     def arm(self):
         who = self.trader()
         if not who: return
-        for key, spot in ((self.r.choice(("weapon.longsword", "weapon.dagger", "weapon.mace", "weapon.battleaxe")), "right"), (self.r.choice(("armor.leather", "armor.chainmail", "armor.brigandine", "armor.gambeson")), "torso")):
+        for key, spot in ((self.r.choice(("weapon.longsword", "weapon.dagger", "weapon.mace", "weapon.battleaxe")), "right"), (self.r.choice(("armor.leather", "armor.chainmail", "armor.brigandine", "armor.gambeson")), "torso"), (self.r.choice(("shield.round", "shield.buckler")), "left")):
             if not self.known(key): continue
             lot = key.replace(".", "-")
-            if not self.send(dict(op="npc_stock", actor=who, lines=[dict(entry=self.ref(key), lot=lot, count=1)], retail=100, basis="Simulated"), dm=True): continue
+            if not self.send(dict(op="npc_stock", actor=who, lines=[dict(entry=self.ref(key), lot=lot, count=1, **self.other_material(key))], retail=100, basis="Simulated"), dm=True): continue
             offer = next((o for o in views.view(self.db, dict(view="market", viewer="pc"))["data"]["offers"] if o["lot"] == lot), None)
             if offer: self.deal(dict(buyer="pc", seller=who, lines=[dict(lot=lot, new_lot="my-" + lot, count=1, offer=offer["offer"])]))
             self.send(dict(op="move_item", actor="pc", lot="my-" + lot, count=1, location="both" if "bow" in key else spot, public=True))
@@ -463,6 +481,8 @@ class Campaign:
         key = self.r.choice(self.ids("recipe", self.r.choice(("recipe.%", "alchemy.%", "binding.%", "binding.%"))) or self.ids("recipe"))
         recipe = professions.recipe(self.db, self.ref(key))
         kind = recipe["facility"]
+        other = self.other_material(recipe["outputs"][0]["entry"]["id"]) if key.startswith("recipe.") else {}
+        if other: recipe = professions.remade(self.db, recipe, other["material"])
         lines = [dict(line, lot=f"i{self.n}-{i}") for i, line in enumerate(recipe["inputs"])]
         if not self.send(dict(op="npc_stock", actor=who, lines=lines, retail=100, basis="Simulated"), dm=True): return
         offers = {o["lot"]: o for o in views.view(self.db, dict(view="market", viewer="pc"))["data"]["offers"] if o["seller"] == who}
@@ -483,10 +503,10 @@ class Campaign:
                 offer = next((o for o in views.view(self.db, dict(view="market", viewer="pc"))["data"]["offers"] if o["lot"] == lot), None)
                 if offer: self.deal(dict(buyer="pc", seller=who, lines=[dict(lot=lot, new_lot=lot + "-mine", count=1, offer=offer["offer"])]))
             vessel = dict(vessel=lot + "-mine")
-        begun = self.fit(dict(op="start_project", actor="pc", project=project, recipe=self.ref(key), quality=self.r.choice(("poor", "standard", "fine")), batch=1, public=True,
-                               station=dict(kind="fixed", id=site, type=dict(id=kind, version=1), grant=permit), **vessel), "pc", dm=False)
+        begun = self.fit(dict(op="start_project", actor="pc", project=project, recipe=self.ref(key), quality=self.r.choice(("poor", "standard", "fine", "superior", "masterwork")), batch=1, public=True,
+                               station=dict(kind="fixed", id=site, type=dict(id=kind, version=1), grant=permit), **vessel, **other), "pc", dm=False)
         if not begun: return
-        for _ in range(12):
+        for _ in range(24):
             row = self.me()["projects"].get(project)
             if not row or row["status"] in ("done", "failed", "complete", "finished"): break
             if row["status"] == "choice": self.send(dict(op="resolve_project", actor="pc", project=project, choice=self.r.choice(("rework", "abandon", "accept", "extend")), public=True))
@@ -602,7 +622,7 @@ class Campaign:
         roll = self.r.random()
         if roll < .1: a["maneuver"] = self.r.choice(("power", "precise", "called", "cleave", "aggressive"))
         elif roll < .2:
-            return self.send(dict(op="maneuver", name=self.r.choice(("shove", "grapple", "disarm")), actor="pc", target=target, public=True, outcome=self.r.choice(("prone", "displaced", "restrained", "disarmed", "2 m")),
+            return self.send(dict(op="maneuver", name="shield_wall", actor="pc", allies=[], adjacent=True, public=True)) if self.r.random() < .2 else self.send(dict(op="maneuver", name=self.r.choice(("shove", "grapple", "disarm")), actor="pc", target=target, public=True, outcome=self.r.choice(("prone", "displaced", "restrained", "disarmed", "2 m")),
                                   opposition=dict(attribute="STR", skill="Athletics")), dm=True)
         self.fit(a, target)
 

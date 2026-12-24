@@ -275,6 +275,19 @@ def derived(db, actor):
             "perk_points":base["level"]+2+heritage.get("perk_points",0)+actor["bonus_points"]-perk_cost(db,actor["perks"],stats,actor["aptitude"])}
 
 
+def background_spells(db, origin, aptitude, affinities):
+    """L-01 (approved): every origin offers all tier 1 spells of the character's own affinities, beside its own list."""
+    pool = list(origin["spells"])
+    if aptitude == "Kindled":
+        for ident, version, body in db.execute("select c.id,c.version,c.body from head h join content c using(id,version) "
+                                               "where c.kind='spell' and json_extract(c.body,'$.data.tier')=1 order by c.id"):
+            data = json.loads(body)["data"]
+            ref = {"id": ident, "version": version}
+            if data["currents"] and set(data["currents"]) <= set(affinities) and not data["requirements"] and ref not in pool:
+                pool.append(ref)
+    return pool
+
+
 def starting_actor(db, doc):
     fields(doc,DRAFT,DRAFT_OPTIONAL)
     fields(doc["profile"],PROFILE)
@@ -328,10 +341,11 @@ def starting_actor(db, doc):
         if doc["aptitude"]=="Kindled" and set(data["currents"])<=set(doc["affinities"]) and ref not in spell_refs:
             spell_refs.append(ref)
     points = 0
+    offered=background_spells(db,origin,doc["aptitude"],doc["affinities"])
     for ref in spell_refs:
         data = record(db,ref,{"spell"})
         require(doc["aptitude"]=="Kindled" and doc["stats"]["INT"]>=data["int_gate"], "ineligible starting spell")
-        require(ref in origin["spells"] and data["tier"]<=3 and not data["requirements"],"inaccessible spell or unresolved requirement")
+        require(ref in offered and data["tier"]<=3 and not data["requirements"],"inaccessible spell or unresolved requirement")
         innate = data["tier"]==0 and ref in origin["innate_minors"] and all(c in doc["affinities"] for c in data["currents"])
         points += 0 if innate else max(1,data["tier"])
     require(points<=budget["spell_points_available"],"starting spell budget exceeded")
@@ -375,7 +389,7 @@ def creator_choices(db, ident):
     origin=record(db,doc["origin"],{"origin"}) if "origin" in doc else {}
     pool=[]
     if doc.get("aptitude")=="Kindled" and "INT" in doc.get("stats",{}):
-        for ref in origin.get("spells",[]):
+        for ref in background_spells(db,{"spells":origin.get("spells",[])},doc["aptitude"],doc.get("affinities",[])):
             data=record(db,ref,{"spell"})
             if data["tier"]<=3 and data["int_gate"]<=doc["stats"]["INT"] and not data["requirements"]:
                 pool.append(ref)

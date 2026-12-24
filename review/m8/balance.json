@@ -50,12 +50,12 @@
    "id": "recipe.weapon.dagger",
    "income": {
     "expert +11": [
-     1195,
-     "superior"
+     688,
+     "fine"
     ],
     "master +13": [
-     1509,
-     "masterwork"
+     766,
+     "fine"
     ],
     "novice +5": [
      402,
@@ -72,12 +72,12 @@
    "id": "recipe.weapon.shortsword",
    "income": {
     "expert +11": [
-     1982,
-     "superior"
+     1160,
+     "fine"
     ],
     "master +13": [
-     2491,
-     "masterwork"
+     1288,
+     "fine"
     ],
     "novice +5": [
      693,
@@ -98,8 +98,8 @@
      "fine"
     ],
     "master +13": [
-     1583,
-     "superior"
+     1211,
+     "fine"
     ],
     "novice +5": [
      338,
@@ -116,12 +116,12 @@
    "id": "recipe.weapon.longsword",
    "income": {
     "expert +11": [
-     2752,
-     "superior"
+     1616,
+     "fine"
     ],
     "master +13": [
-     3458,
-     "masterwork"
+     1793,
+     "fine"
     ],
     "novice +5": [
      968,
@@ -138,12 +138,12 @@
    "id": "recipe.weapon.battleaxe",
    "income": {
     "expert +11": [
-     2924,
-     "superior"
+     1725,
+     "fine"
     ],
     "master +13": [
-     3668,
-     "masterwork"
+     1912,
+     "fine"
     ],
     "novice +5": [
      1040,
@@ -160,12 +160,12 @@
    "id": "recipe.weapon.mace",
    "income": {
     "expert +11": [
-     3214,
-     "superior"
+     1888,
+     "fine"
     ],
     "master +13": [
-     4037,
-     "masterwork"
+     2095,
+     "fine"
     ],
     "novice +5": [
      1132,
@@ -182,12 +182,12 @@
    "id": "recipe.weapon.warhammer",
    "income": {
     "expert +11": [
-     3385,
-     "superior"
+     1997,
+     "fine"
     ],
     "master +13": [
-     4247,
-     "masterwork"
+     2214,
+     "fine"
     ],
     "novice +5": [
      1203,
@@ -204,16 +204,16 @@
    "id": "recipe.weapon.club",
    "income": {
     "expert +11": [
-     1640,
-     "masterwork"
+     768,
+     "fine"
     ],
     "master +13": [
-     1663,
-     "masterwork"
+     808,
+     "superior"
     ],
     "novice +5": [
-     1409,
-     "masterwork"
+     659,
+     "fine"
     ]
    },
    "value": 30
@@ -226,12 +226,12 @@
    "id": "recipe.weapon.spear",
    "income": {
     "expert +11": [
-     2125,
-     "superior"
+     1240,
+     "fine"
     ],
     "master +13": [
-     2674,
-     "masterwork"
+     1377,
+     "fine"
     ],
     "novice +5": [
      737,
@@ -252,8 +252,8 @@
      "fine"
     ],
     "master +13": [
-     1859,
-     "superior"
+     1411,
+     "fine"
     ],
     "novice +5": [
      365,
@@ -274,8 +274,8 @@
      "fine"
     ],
     "master +13": [
-     1867,
-     "superior"
+     1419,
+     "fine"
     ],
     "novice +5": [
      373,
@@ -292,12 +292,12 @@
    "id": "recipe.weapon.maul",
    "income": {
     "expert +11": [
-     3128,
-     "superior"
+     1796,
+     "fine"
     ],
     "master +13": [
-     3954,
-     "masterwork"
+     2002,
+     "fine"
     ],
     "novice +5": [
      1049,
@@ -318,8 +318,8 @@
      "fine"
     ],
     "master +13": [
-     1770,
-     "superior"
+     1347,
+     "fine"
     ],
     "novice +5": [
      359,
@@ -336,12 +336,12 @@
    "id": "recipe.weapon.pike",
    "income": {
     "expert +11": [
-     3083,
-     "superior"
+     1822,
+     "fine"
     ],
     "master +13": [
-     3867,
-     "masterwork"
+     2019,
+     "fine"
     ],
     "novice +5": [
      1100,
@@ -362,8 +362,8 @@
      "fine"
     ],
     "master +13": [
-     1459,
-     "superior"
+     1110,
+     "fine"
     ],
     "novice +5": [
      296,
@@ -380,16 +380,16 @@
    "id": "recipe.weapon.quarterstaff",
    "income": {
     "expert +11": [
-     1311,
-     "masterwork"
+     617,
+     "fine"
     ],
     "master +13": [
-     1375,
-     "masterwork"
+     655,
+     "fine"
     ],
     "novice +5": [
-     870,
-     "superior"
+     505,
+     "fine"
     ]
    },
    "value": 80
@@ -402,16 +402,16 @@
    "id": "recipe.weapon.sling",
    "income": {
     "expert +11": [
-     1362,
-     "masterwork"
+     635,
+     "fine"
     ],
     "master +13": [
-     1381,
-     "masterwork"
+     671,
+     "superior"
     ],
     "novice +5": [
-     1169,
-     "masterwork"
+     544,
+     "fine"
     ]
    },
    "value": 25
@@ -424,12 +424,12 @@
    "id": "recipe.weapon.shortbow",
    "income": {
     "expert +11": [
-     1865,
-     "superior"
+     1109,
+     "fine"
     ],
     "master +13": [
-     2334,
-     "masterwork"
+     1228,
+     "fine"
     ],
     "novice +5": [
      674,
@@ -450,8 +450,8 @@
      "fine"
     ],
     "master +13": [
-     1281,
-     "superior"
+     984,
+     "fine"
     ],
     "novice +5": [
      285,
@@ -472,8 +472,8 @@
      "fine"
     ],
     "master +13": [
-     1268,
-     "superior"
+     970,
+     "fine"
     ],
     "novice +5": [
      272,
@@ -494,8 +494,8 @@
      "fine"
     ],
     "master +13": [
-     1467,
-     "superior"
+     1119,
+     "fine"
     ],
     "novice +5": [
      305,
@@ -512,16 +512,16 @@
    "id": "recipe.weapon.throwing_knife",
    "income": {
     "expert +11": [
-     2490,
-     "masterwork"
+     1190,
+     "fine"
     ],
     "master +13": [
-     2611,
-     "masterwork"
+     1263,
+     "fine"
     ],
     "novice +5": [
-     1660,
-     "superior"
+     980,
+     "fine"
     ]
    },
    "value": 100
@@ -534,16 +534,16 @@
    "id": "recipe.weapon.javelin",
    "income": {
     "expert +11": [
-     2697,
-     "masterwork"
+     1313,
+     "fine"
     ],
     "master +13": [
-     2828,
-     "masterwork"
+     1390,
+     "fine"
     ],
     "novice +5": [
-     1809,
-     "superior"
+     1086,
+     "fine"
     ]
    },
    "value": 160
@@ -556,16 +556,16 @@
    "id": "recipe.weapon.cudgel",
    "income": {
     "expert +11": [
-     1480,
-     "masterwork"
+     700,
+     "fine"
     ],
     "master +13": [
-     1553,
-     "masterwork"
+     743,
+     "fine"
     ],
     "novice +5": [
-     984,
-     "superior"
+     574,
+     "fine"
     ]
    },
    "value": 60
@@ -578,16 +578,16 @@
    "id": "recipe.weapon.knife",
    "income": {
     "expert +11": [
-     1918,
-     "masterwork"
+     946,
+     "fine"
     ],
     "master +13": [
-     2011,
-     "masterwork"
+     1001,
+     "fine"
     ],
     "novice +5": [
-     1292,
-     "superior"
+     785,
+     "fine"
     ]
    },
    "value": 75
@@ -600,12 +600,12 @@
    "id": "recipe.weapon.falchion",
    "income": {
     "expert +11": [
-     2745,
-     "superior"
+     1608,
+     "fine"
     ],
     "master +13": [
-     3451,
-     "masterwork"
+     1785,
+     "fine"
     ],
     "novice +5": [
      961,
@@ -622,12 +622,12 @@
    "id": "recipe.weapon.cutlass",
    "income": {
     "expert +11": [
-     2940,
-     "superior"
+     1728,
+     "fine"
     ],
     "master +13": [
-     3693,
-     "masterwork"
+     1917,
+     "fine"
     ],
     "novice +5": [
      1037,
@@ -648,8 +648,8 @@
      "fine"
     ],
     "master +13": [
-     1502,
-     "superior"
+     1142,
+     "fine"
     ],
     "novice +5": [
      299,
@@ -666,12 +666,12 @@
    "id": "recipe.weapon.parrying_dagger",
    "income": {
     "expert +11": [
-     2075,
-     "superior"
+     1223,
+     "fine"
     ],
     "master +13": [
-     2604,
-     "masterwork"
+     1356,
+     "fine"
     ],
     "novice +5": [
      736,
@@ -688,16 +688,16 @@
    "id": "recipe.weapon.sickle",
    "income": {
     "expert +11": [
-     1854,
-     "masterwork"
+     903,
+     "fine"
     ],
     "master +13": [
-     1945,
-     "masterwork"
+     956,
+     "fine"
     ],
     "novice +5": [
-     1244,
-     "superior"
+     747,
+     "fine"
     ]
    },
    "value": 110
@@ -710,12 +710,12 @@
    "id": "recipe.weapon.handaxe",
    "income": {
     "expert +11": [
-     2120,
-     "superior"
+     1235,
+     "fine"
     ],
     "master +13": [
-     2669,
-     "masterwork"
+     1372,
+     "fine"
     ],
     "novice +5": [
      733,
@@ -732,12 +732,12 @@
    "id": "recipe.weapon.pick_hammer",
    "income": {
     "expert +11": [
-     3132,
-     "superior"
+     1845,
+     "fine"
     ],
     "master +13": [
-     3931,
-     "masterwork"
+     2046,
+     "fine"
     ],
     "novice +5": [
      1109,
@@ -754,12 +754,12 @@
    "id": "recipe.weapon.morningstar",
    "income": {
     "expert +11": [
-     3372,
-     "superior"
+     1983,
+     "fine"
     ],
     "master +13": [
-     4234,
-     "masterwork"
+     2200,
+     "fine"
     ],
     "novice +5": [
      1191,
@@ -776,12 +776,12 @@
    "id": "recipe.weapon.trident",
    "income": {
     "expert +11": [
-     1994,
-     "superior"
+     1159,
+     "fine"
     ],
     "master +13": [
-     2513,
-     "masterwork"
+     1289,
+     "fine"
     ],
     "novice +5": [
      687,
@@ -798,12 +798,12 @@
    "id": "recipe.weapon.boar_spear",
    "income": {
     "expert +11": [
-     2374,
-     "superior"
+     1388,
+     "fine"
     ],
     "master +13": [
-     2986,
-     "masterwork"
+     1541,
+     "fine"
     ],
     "novice +5": [
      828,
@@ -824,8 +824,8 @@
      "fine"
     ],
     "master +13": [
-     1544,
-     "superior"
+     1170,
+     "fine"
     ],
     "novice +5": [
      299,
@@ -842,12 +842,12 @@
    "id": "recipe.weapon.military_fork",
    "income": {
     "expert +11": [
-     2127,
-     "superior"
+     1242,
+     "fine"
     ],
     "master +13": [
-     2676,
-     "masterwork"
+     1380,
+     "fine"
     ],
     "novice +5": [
      740,
@@ -868,8 +868,8 @@
      "fine"
     ],
     "master +13": [
-     1019,
-     "superior"
+     784,
+     "fine"
     ],
     "novice +5": [
      230,
@@ -890,8 +890,8 @@
      "fine"
     ],
     "master +13": [
-     1604,
-     "superior"
+     1232,
+     "fine"
     ],
     "novice +5": [
      359,
@@ -908,16 +908,16 @@
    "id": "recipe.weapon.knuckle_guards",
    "income": {
     "expert +11": [
-     3086,
-     "masterwork"
+     1532,
+     "fine"
     ],
     "master +13": [
-     3235,
-     "masterwork"
+     1619,
+     "fine"
     ],
     "novice +5": [
-     2083,
-     "superior"
+     1274,
+     "fine"
     ]
    },
    "value": 180
@@ -930,15 +930,15 @@
    "id": "recipe.armor.clothing",
    "income": {
     "expert +11": [
-     1399,
-     "masterwork"
+     638,
+     "superior"
     ],
     "master +13": [
-     1470,
-     "masterwork"
+     664,
+     "superior"
     ],
     "novice +5": [
-     866,
+     433,
      "superior"
     ]
    },
@@ -952,12 +952,12 @@
    "id": "recipe.armor.gambeson",
    "income": {
     "expert +11": [
-     1369,
-     "masterwork"
+     725,
+     "fine"
     ],
     "master +13": [
-     1764,
-     "masterwork"
+     822,
+     "fine"
     ],
     "novice +5": [
      381,
@@ -974,12 +974,12 @@
    "id": "recipe.armor.leather",
    "income": {
     "expert +11": [
-     3261,
-     "superior"
+     1828,
+     "fine"
     ],
     "master +13": [
-     4148,
-     "masterwork"
+     2048,
+     "fine"
     ],
     "novice +5": [
      1036,
@@ -1000,8 +1000,8 @@
      "fine"
     ],
     "master +13": [
-     2769,
-     "superior"
+     2068,
+     "fine"
     ],
     "novice +5": [
      445,
@@ -1022,8 +1022,8 @@
      "fine"
     ],
     "master +13": [
-     1478,
-     "superior"
+     1102,
+     "fine"
     ],
     "novice +5": [
      233,
@@ -1044,8 +1044,8 @@
      "fine"
     ],
     "master +13": [
-     1613,
-     "superior"
+     1206,
+     "fine"
     ],
     "novice +5": [
      264,
@@ -1106,12 +1106,12 @@
    "id": "recipe.armor.quilted_vest",
    "income": {
     "expert +11": [
-     1280,
-     "masterwork"
+     658,
+     "fine"
     ],
     "master +13": [
-     1659,
-     "masterwork"
+     750,
+     "fine"
     ],
     "novice +5": [
      331,
@@ -1128,12 +1128,12 @@
    "id": "recipe.armor.padded_coat",
    "income": {
     "expert +11": [
-     1815,
-     "masterwork"
+     981,
+     "fine"
     ],
     "master +13": [
-     2329,
-     "masterwork"
+     1108,
+     "fine"
     ],
     "novice +5": [
      531,
@@ -1150,12 +1150,12 @@
    "id": "recipe.armor.hide_jerkin",
    "income": {
     "expert +11": [
-     3607,
-     "superior"
+     2087,
+     "fine"
     ],
     "master +13": [
-     4549,
-     "masterwork"
+     2322,
+     "fine"
     ],
     "novice +5": [
      1229,
@@ -1172,12 +1172,12 @@
    "id": "recipe.armor.layered_felt_armor",
    "income": {
     "expert +11": [
-     2363,
-     "superior"
+     1310,
+     "fine"
     ],
     "master +13": [
-     3015,
-     "masterwork"
+     1471,
+     "fine"
     ],
     "novice +5": [
      732,
@@ -1198,8 +1198,8 @@
      "fine"
     ],
     "master +13": [
-     2443,
-     "superior"
+     1816,
+     "fine"
     ],
     "novice +5": [
      368,
@@ -1220,8 +1220,8 @@
      "fine"
     ],
     "master +13": [
-     3113,
-     "superior"
+     2338,
+     "fine"
     ],
     "novice +5": [
      540,
@@ -1242,8 +1242,8 @@
      "fine"
     ],
     "master +13": [
-     2475,
-     "superior"
+     1835,
+     "fine"
     ],
     "novice +5": [
      358,
@@ -1264,8 +1264,8 @@
      "fine"
     ],
     "master +13": [
-     2734,
-     "superior"
+     2088,
+     "fine"
     ],
     "novice +5": [
      576,
@@ -1286,8 +1286,8 @@
      "fine"
     ],
     "master +13": [
-     1482,
-     "superior"
+     1107,
+     "fine"
     ],
     "novice +5": [
      237,
@@ -1308,8 +1308,8 @@
      "fine"
     ],
     "master +13": [
-     1415,
-     "superior"
+     1058,
+     "fine"
     ],
     "novice +5": [
      232,
@@ -1330,8 +1330,8 @@
      "fine"
     ],
     "master +13": [
-     1541,
-     "superior"
+     1153,
+     "fine"
     ],
     "novice +5": [
      255,
@@ -1414,12 +1414,12 @@
    "id": "recipe.shield.buckler",
    "income": {
     "expert +11": [
-     1745,
-     "superior"
+     981,
+     "fine"
     ],
     "master +13": [
-     2218,
-     "masterwork"
+     1099,
+     "fine"
     ],
     "novice +5": [
      558,
@@ -1436,12 +1436,12 @@
    "id": "recipe.shield.round",
    "income": {
     "expert +11": [
-     2023,
-     "superior"
+     1167,
+     "fine"
     ],
     "master +13": [
-     2553,
-     "masterwork"
+     1300,
+     "fine"
     ],
     "novice +5": [
      686,
@@ -1458,12 +1458,12 @@
    "id": "recipe.shield.heater",
    "income": {
     "expert +11": [
-     2430,
-     "superior"
+     1419,
+     "fine"
     ],
     "master +13": [
-     3058,
-     "masterwork"
+     1576,
+     "fine"
     ],
     "novice +5": [
      844,
@@ -1484,8 +1484,8 @@
      "fine"
     ],
     "master +13": [
-     1324,
-     "superior"
+     1000,
+     "fine"
     ],
     "novice +5": [
      245,
@@ -1502,16 +1502,16 @@
    "id": "recipe.shield.wicker_shield",
    "income": {
     "expert +11": [
-     1144,
-     "masterwork"
+     561,
+     "fine"
     ],
     "master +13": [
-     1200,
-     "masterwork"
+     593,
+     "fine"
     ],
     "novice +5": [
-     769,
-     "superior"
+     464,
+     "fine"
     ]
    },
    "value": 90
@@ -1524,12 +1524,12 @@
    "id": "recipe.shield.hide_shield",
    "income": {
     "expert +11": [
-     1302,
-     "superior"
+     728,
+     "fine"
     ],
     "master +13": [
-     1657,
-     "masterwork"
+     816,
+     "fine"
     ],
     "novice +5": [
      412,
@@ -1546,12 +1546,12 @@
    "id": "recipe.shield.kite_shield",
    "income": {
     "expert +11": [
-     1924,
-     "superior"
+     1118,
+     "fine"
     ],
     "master +13": [
-     2425,
-     "masterwork"
+     1243,
+     "fine"
     ],
     "novice +5": [
      661,
@@ -1572,8 +1572,8 @@
      "fine"
     ],
     "master +13": [
-     1519,
-     "superior"
+     1145,
+     "fine"
     ],
     "novice +5": [
      274,
@@ -1590,12 +1590,12 @@
    "id": "recipe.focus.ash_channeling_staff",
    "income": {
     "expert +11": [
-     1563,
-     "superior"
+     934,
+     "fine"
     ],
     "master +13": [
-     1954,
-     "masterwork"
+     1033,
+     "fine"
     ],
     "novice +5": [
      571,
@@ -1612,12 +1612,12 @@
    "id": "recipe.focus.yew_ritual_staff",
    "income": {
     "expert +11": [
-     1722,
-     "superior"
+     1020,
+     "fine"
     ],
     "master +13": [
-     2158,
-     "masterwork"
+     1130,
+     "fine"
     ],
     "novice +5": [
      617,
@@ -1638,8 +1638,8 @@
      "fine"
     ],
     "master +13": [
-     1341,
-     "superior"
+     989,
+     "fine"
     ],
     "novice +5": [
      179,
@@ -1660,8 +1660,8 @@
      "fine"
     ],
     "master +13": [
-     1347,
-     "superior"
+     995,
+     "fine"
     ],
     "novice +5": [
      185,
@@ -1682,12 +1682,12 @@
      "fine"
     ],
     "master +13": [
-     654,
-     "superior"
+     421,
+     "fine"
     ],
     "novice +5": [
-     -93,
-     "poor"
+     -52,
+     "masterwork"
     ]
    },
    "value": 900
@@ -1704,12 +1704,12 @@
      "fine"
     ],
     "master +13": [
-     654,
-     "superior"
+     421,
+     "fine"
     ],
     "novice +5": [
-     -93,
-     "poor"
+     -52,
+     "masterwork"
     ]
    },
    "value": 900
@@ -1722,12 +1722,12 @@
    "id": "recipe.focus.basalt_rod",
    "income": {
     "expert +11": [
-     2370,
-     "superior"
+     1429,
+     "fine"
     ],
     "master +13": [
-     2956,
-     "masterwork"
+     1577,
+     "fine"
     ],
     "novice +5": [
      881,
@@ -1744,12 +1744,12 @@
    "id": "recipe.focus.copper_storm_wand",
    "income": {
     "expert +11": [
-     2262,
-     "masterwork"
+     1238,
+     "fine"
     ],
     "master +13": [
-     2894,
-     "masterwork"
+     1394,
+     "fine"
     ],
     "novice +5": [
      681,
@@ -1770,8 +1770,8 @@
      "fine"
     ],
     "master +13": [
-     1190,
-     "superior"
+     889,
+     "fine"
     ],
     "novice +5": [
      194,
@@ -1792,12 +1792,12 @@
      "fine"
     ],
     "master +13": [
-     858,
-     "superior"
+     548,
+     "fine"
     ],
     "novice +5": [
-     -138,
-     "poor"
+     -72,
+     "masterwork"
     ]
    },
    "value": 1200
@@ -1810,12 +1810,12 @@
    "id": "recipe.focus.willow_precision_wand",
    "income": {
     "expert +11": [
-     1898,
-     "superior"
+     1144,
+     "fine"
     ],
     "master +13": [
-     2366,
-     "masterwork"
+     1263,
+     "fine"
     ],
     "novice +5": [
      706,
@@ -1836,8 +1836,8 @@
      "fine"
     ],
     "master +13": [
-     1224,
-     "superior"
+     925,
+     "fine"
     ],
     "novice +5": [
      228,
@@ -1858,8 +1858,8 @@
      "fine"
     ],
     "master +13": [
-     1208,
-     "superior"
+     908,
+     "fine"
     ],
     "novice +5": [
      212,
@@ -1880,8 +1880,8 @@
      "fine"
     ],
     "master +13": [
-     1467,
-     "superior"
+     1063,
+     "fine"
     ],
     "novice +5": [
      139,
@@ -1898,12 +1898,12 @@
    "id": "recipe.focus.iron_geomantic_scepter",
    "income": {
     "expert +11": [
-     2281,
-     "superior"
+     1365,
+     "fine"
     ],
     "master +13": [
-     2851,
-     "masterwork"
+     1509,
+     "fine"
     ],
     "novice +5": [
      835,
@@ -1920,12 +1920,12 @@
    "id": "recipe.focus.clear_quartz_sphere",
    "income": {
     "expert +11": [
-     1879,
-     "superior"
+     1125,
+     "fine"
     ],
     "master +13": [
-     2349,
-     "masterwork"
+     1243,
+     "fine"
     ],
     "novice +5": [
      689,
@@ -1946,12 +1946,12 @@
      "fine"
     ],
     "master +13": [
-     500,
+     250,
      "superior"
     ],
     "novice +5": [
-     -413,
-     "poor"
+     -142,
+     "masterwork"
     ]
    },
    "value": 1100
@@ -1964,16 +1964,16 @@
    "id": "recipe.focus.aquamarine_sphere",
    "income": {
     "expert +11": [
-     -492,
-     "fine"
+     -155,
+     "masterwork"
     ],
     "master +13": [
-     22,
+     11,
      "superior"
     ],
     "novice +5": [
-     -1057,
-     "poor"
+     -319,
+     "masterwork"
     ]
    },
    "value": 1300
@@ -1986,16 +1986,16 @@
    "id": "recipe.focus.resonant_sphere",
    "income": {
     "expert +11": [
-     -110,
-     "fine"
+     -55,
+     "superior"
     ],
     "master +13": [
-     483,
+     241,
      "superior"
     ],
     "novice +5": [
-     -762,
-     "poor"
+     -247,
+     "masterwork"
     ]
    },
    "value": 1500
@@ -2012,12 +2012,12 @@
      "fine"
     ],
     "master +13": [
-     833,
+     417,
      "superior"
     ],
     "novice +5": [
-     -578,
-     "poor"
+     -204,
+     "masterwork"
     ]
    },
    "value": 1700
@@ -2030,12 +2030,12 @@
    "id": "recipe.focus.blank_practitioner_grimoire",
    "income": {
     "expert +11": [
-     1651,
-     "masterwork"
+     879,
+     "fine"
     ],
     "master +13": [
-     2126,
-     "masterwork"
+     996,
+     "fine"
     ],
     "novice +5": [
      466,
@@ -2052,12 +2052,12 @@
    "id": "recipe.focus.research_folio",
    "income": {
     "expert +11": [
-     2197,
-     "superior"
+     1212,
+     "fine"
     ],
     "master +13": [
-     2807,
-     "masterwork"
+     1362,
+     "fine"
     ],
     "novice +5": [
      672,
@@ -2074,12 +2074,12 @@
    "id": "recipe.focus.botanical_folio",
    "income": {
     "expert +11": [
-     2399,
-     "masterwork"
+     1300,
+     "fine"
     ],
     "master +13": [
-     3077,
-     "masterwork"
+     1467,
+     "fine"
     ],
     "novice +5": [
      705,
@@ -2096,12 +2096,12 @@
    "id": "recipe.focus.silver_prayer_talisman",
    "income": {
     "expert +11": [
-     2781,
-     "superior"
+     1647,
+     "fine"
     ],
     "master +13": [
-     3486,
-     "masterwork"
+     1824,
+     "fine"
     ],
     "novice +5": [
      996,
@@ -2118,12 +2118,12 @@
    "id": "recipe.focus.obsidian_meditation_talisman",
    "income": {
     "expert +11": [
-     2361,
-     "superior"
+     1419,
+     "fine"
     ],
     "master +13": [
-     2947,
-     "masterwork"
+     1567,
+     "fine"
     ],
     "novice +5": [
      872,
@@ -2140,12 +2140,12 @@
    "id": "recipe.focus.quartz_mnemonic_talisman",
    "income": {
     "expert +11": [
-     3073,
-     "superior"
+     1848,
+     "fine"
     ],
     "master +13": [
-     3835,
-     "masterwork"
+     2041,
+     "fine"
     ],
     "novice +5": [
      1137,
@@ -2162,12 +2162,12 @@
    "id": "recipe.focus.copper_ritual_bowl",
    "income": {
     "expert +11": [
-     1606,
-     "superior"
+     943,
+     "fine"
     ],
     "master +13": [
-     2018,
-     "masterwork"
+     1046,
+     "fine"
     ],
     "novice +5": [
      565,
@@ -2184,12 +2184,12 @@
    "id": "recipe.focus.bronze_ritual_bell",
    "income": {
     "expert +11": [
-     1650,
-     "superior"
+     953,
+     "fine"
     ],
     "master +13": [
-     2082,
-     "masterwork"
+     1061,
+     "fine"
     ],
     "novice +5": [
      561,
@@ -2206,12 +2206,12 @@
    "id": "recipe.focus.stone_binding_tablet",
    "income": {
     "expert +11": [
-     2040,
-     "superior"
+     1223,
+     "fine"
     ],
     "master +13": [
-     2548,
-     "masterwork"
+     1351,
+     "fine"
     ],
     "novice +5": [
      750,
@@ -2228,16 +2228,16 @@
    "id": "recipe.focus.crystal_binding_lattice",
    "income": {
     "expert +11": [
-     -380,
-     "standard"
+     -146,
+     "masterwork"
     ],
     "master +13": [
-     -250,
-     "standard"
+     -135,
+     "masterwork"
     ],
     "novice +5": [
-     -623,
-     "poor"
+     -208,
+     "masterwork"
     ]
    },
    "value": 2200
@@ -2250,15 +2250,15 @@
    "id": "recipe.item.linen_shirt",
    "income": {
     "expert +11": [
-     751,
-     "masterwork"
+     343,
+     "superior"
     ],
     "master +13": [
-     789,
-     "masterwork"
+     357,
+     "superior"
     ],
     "novice +5": [
-     469,
+     235,
      "superior"
     ]
    },
@@ -2272,15 +2272,15 @@
    "id": "recipe.item.wool_trousers",
    "income": {
     "expert +11": [
-     650,
-     "masterwork"
+     297,
+     "superior"
     ],
     "master +13": [
-     683,
-     "masterwork"
+     309,
+     "superior"
     ],
     "novice +5": [
-     408,
+     204,
      "superior"
     ]
    },
@@ -2294,15 +2294,15 @@
    "id": "recipe.item.work_tunic",
    "income": {
     "expert +11": [
-     635,
-     "masterwork"
+     290,
+     "superior"
     ],
     "master +13": [
-     667,
-     "masterwork"
+     302,
+     "superior"
     ],
     "novice +5": [
-     394,
+     197,
      "superior"
     ]
    },
@@ -2316,16 +2316,16 @@
    "id": "recipe.item.travel_cloak",
    "income": {
     "expert +11": [
-     1349,
-     "masterwork"
+     620,
+     "superior"
     ],
     "master +13": [
-     1416,
-     "masterwork"
+     644,
+     "superior"
     ],
     "novice +5": [
-     862,
-     "superior"
+     443,
+     "fine"
     ]
    },
    "value": 120
@@ -2338,16 +2338,16 @@
    "id": "recipe.item.hooded_mantle",
    "income": {
     "expert +11": [
-     1365,
-     "masterwork"
+     628,
+     "superior"
     ],
     "master +13": [
-     1433,
-     "masterwork"
+     653,
+     "superior"
     ],
     "novice +5": [
-     877,
-     "superior"
+     459,
+     "fine"
     ]
    },
    "value": 90
@@ -2360,12 +2360,12 @@
    "id": "recipe.item.leather_boots",
    "income": {
     "expert +11": [
-     344,
-     "masterwork"
+     171,
+     "superior"
     ],
     "master +13": [
-     462,
-     "masterwork"
+     194,
+     "superior"
     ],
     "novice +5": [
      47,
@@ -2382,16 +2382,16 @@
    "id": "recipe.item.soft_shoes",
    "income": {
     "expert +11": [
-     615,
-     "masterwork"
+     282,
+     "superior"
     ],
     "master +13": [
-     645,
-     "masterwork"
+     294,
+     "superior"
     ],
     "novice +5": [
-     392,
-     "superior"
+     199,
+     "fine"
     ]
    },
    "value": 55
@@ -2404,16 +2404,16 @@
    "id": "recipe.item.work_gloves",
    "income": {
     "expert +11": [
-     541,
-     "masterwork"
+     249,
+     "superior"
     ],
     "master +13": [
-     567,
-     "masterwork"
+     259,
+     "superior"
     ],
     "novice +5": [
-     350,
-     "superior"
+     188,
+     "fine"
     ]
    },
    "value": 35
@@ -2426,16 +2426,16 @@
    "id": "recipe.item.winter_mittens",
    "income": {
     "expert +11": [
-     833,
-     "masterwork"
+     386,
+     "superior"
     ],
     "master +13": [
-     875,
-     "masterwork"
+     402,
+     "fine"
     ],
     "novice +5": [
-     546,
-     "superior"
+     305,
+     "fine"
     ]
    },
    "value": 35
@@ -2448,16 +2448,16 @@
    "id": "recipe.item.wool_cap",
    "income": {
     "expert +11": [
-     1083,
-     "masterwork"
+     502,
+     "superior"
     ],
     "master +13": [
-     1098,
-     "masterwork"
+     533,
+     "superior"
     ],
     "novice +5": [
-     929,
-     "masterwork"
+     429,
+     "fine"
     ]
    },
    "value": 20
@@ -2470,16 +2470,16 @@
    "id": "recipe.item.leather_belt",
    "income": {
     "expert +11": [
-     557,
-     "masterwork"
+     256,
+     "superior"
     ],
     "master +13": [
-     585,
-     "masterwork"
+     266,
+     "superior"
     ],
     "novice +5": [
-     354,
-     "superior"
+     179,
+     "fine"
     ]
    },
    "value": 25
@@ -2492,15 +2492,15 @@
    "id": "recipe.item.silk_scarf",
    "income": {
     "expert +11": [
-     2308,
-     "masterwork"
+     1052,
+     "superior"
     ],
     "master +13": [
-     2425,
-     "masterwork"
+     1096,
+     "superior"
     ],
     "novice +5": [
-     1428,
+     714,
      "superior"
     ]
    },
@@ -2514,12 +2514,12 @@
    "id": "recipe.item.formal_robe",
    "income": {
     "expert +11": [
-     597,
-     "masterwork"
+     313,
+     "fine"
     ],
     "master +13": [
-     771,
-     "masterwork"
+     356,
+     "fine"
     ],
     "novice +5": [
      162,
@@ -2540,12 +2540,12 @@
      "fine"
     ],
     "master +13": [
-     212,
-     "superior"
+     135,
+     "fine"
     ],
     "novice +5": [
-     -37,
-     "poor"
+     -19,
+     "masterwork"
     ]
    },
    "value": 300
@@ -2558,16 +2558,16 @@
    "id": "recipe.item.belt_pouch",
    "income": {
     "expert +11": [
-     752,
-     "masterwork"
+     346,
+     "superior"
     ],
     "master +13": [
-     790,
-     "masterwork"
+     360,
+     "superior"
     ],
     "novice +5": [
-     482,
-     "superior"
+     249,
+     "fine"
     ]
    },
    "value": 25
@@ -2580,12 +2580,12 @@
    "id": "recipe.item.backpack",
    "income": {
     "expert +11": [
-     365,
-     "masterwork"
+     181,
+     "superior"
     ],
     "master +13": [
-     483,
-     "masterwork"
+     205,
+     "superior"
     ],
     "novice +5": [
      68,
@@ -2602,16 +2602,16 @@
    "id": "recipe.item.canvas_sack",
    "income": {
     "expert +11": [
-     836,
-     "masterwork"
+     400,
+     "fine"
     ],
     "master +13": [
-     848,
-     "masterwork"
+     412,
+     "superior"
     ],
     "novice +5": [
-     719,
-     "masterwork"
+     345,
+     "fine"
     ]
    },
    "value": 15
@@ -2624,12 +2624,12 @@
    "id": "recipe.item.small_chest",
    "income": {
     "expert +11": [
-     515,
-     "superior"
+     286,
+     "fine"
     ],
     "master +13": [
-     658,
-     "masterwork"
+     321,
+     "fine"
     ],
     "novice +5": [
      160,
@@ -2646,12 +2646,12 @@
    "id": "recipe.item.travel_trunk",
    "income": {
     "expert +11": [
-     510,
-     "masterwork"
+     268,
+     "fine"
     ],
     "master +13": [
-     658,
-     "masterwork"
+     305,
+     "fine"
     ],
     "novice +5": [
      140,
@@ -2668,16 +2668,16 @@
    "id": "recipe.item.wicker_basket",
    "income": {
     "expert +11": [
-     503,
-     "masterwork"
+     244,
+     "fine"
     ],
     "master +13": [
-     528,
-     "masterwork"
+     258,
+     "fine"
     ],
     "novice +5": [
-     337,
-     "superior"
+     201,
+     "fine"
     ]
    },
    "value": 30
@@ -2690,15 +2690,15 @@
    "id": "recipe.item.waterskin_empty",
    "income": {
     "expert +11": [
-     239,
-     "masterwork"
+     108,
+     "superior"
     ],
     "master +13": [
-     251,
-     "masterwork"
+     113,
+     "superior"
     ],
     "novice +5": [
-     144,
+     72,
      "superior"
     ]
    },
@@ -2712,16 +2712,16 @@
    "id": "recipe.item.clay_jug",
    "income": {
     "expert +11": [
-     247,
-     "masterwork"
+     117,
+     "fine"
     ],
     "master +13": [
-     259,
-     "masterwork"
+     124,
+     "fine"
     ],
     "novice +5": [
-     164,
-     "superior"
+     96,
+     "fine"
     ]
    },
    "value": 15
@@ -2734,12 +2734,12 @@
    "id": "recipe.item.glass_vial",
    "income": {
     "expert +11": [
-     740,
-     "superior"
+     437,
+     "fine"
     ],
     "master +13": [
-     928,
-     "masterwork"
+     484,
+     "fine"
     ],
     "novice +5": [
      264,
@@ -2756,12 +2756,12 @@
    "id": "recipe.item.glass_bottle",
    "income": {
     "expert +11": [
-     628,
-     "superior"
+     353,
+     "fine"
     ],
     "master +13": [
-     798,
-     "masterwork"
+     395,
+     "fine"
     ],
     "novice +5": [
      200,
@@ -2778,16 +2778,16 @@
    "id": "recipe.item.scroll_case",
    "income": {
     "expert +11": [
-     860,
-     "masterwork"
+     397,
+     "superior"
     ],
     "master +13": [
-     902,
-     "masterwork"
+     412,
+     "superior"
     ],
     "novice +5": [
-     559,
-     "superior"
+     306,
+     "fine"
     ]
    },
    "value": 55
@@ -2800,12 +2800,12 @@
    "id": "recipe.item.lockbox",
    "income": {
     "expert +11": [
-     413,
-     "masterwork"
+     220,
+     "fine"
     ],
     "master +13": [
-     531,
-     "masterwork"
+     249,
+     "fine"
     ],
     "novice +5": [
      116,
@@ -2822,16 +2822,16 @@
    "id": "recipe.item.barrel",
    "income": {
     "expert +11": [
-     136,
-     "masterwork"
+     67,
+     "superior"
     ],
     "master +13": [
-     196,
-     "masterwork"
+     78,
+     "superior"
     ],
     "novice +5": [
-     -12,
-     "fine"
+     -6,
+     "superior"
     ]
    },
    "value": 100
@@ -2844,15 +2844,15 @@
    "id": "recipe.item.bedroll",
    "income": {
     "expert +11": [
-     948,
-     "masterwork"
+     426,
+     "superior"
     ],
     "master +13": [
-     997,
-     "masterwork"
+     445,
+     "superior"
     ],
     "novice +5": [
-     555,
+     278,
      "superior"
     ]
    },
@@ -2866,15 +2866,15 @@
    "id": "recipe.item.blanket",
    "income": {
     "expert +11": [
-     824,
-     "masterwork"
+     370,
+     "superior"
     ],
     "master +13": [
-     866,
-     "masterwork"
+     387,
+     "superior"
     ],
     "novice +5": [
-     483,
+     242,
      "superior"
     ]
    },
@@ -2888,12 +2888,12 @@
    "id": "recipe.item.one_person_tent",
    "income": {
     "expert +11": [
-     554,
-     "superior"
+     316,
+     "fine"
     ],
     "master +13": [
-     702,
-     "masterwork"
+     353,
+     "fine"
     ],
     "novice +5": [
      183,
@@ -2910,12 +2910,12 @@
    "id": "recipe.item.two_person_tent",
    "income": {
     "expert +11": [
-     706,
-     "superior"
+     401,
+     "fine"
     ],
     "master +13": [
-     895,
-     "masterwork"
+     448,
+     "fine"
     ],
     "novice +5": [
      231,
@@ -2932,16 +2932,16 @@
    "id": "recipe.item.tarp",
    "income": {
     "expert +11": [
-     1492,
-     "masterwork"
+     712,
+     "fine"
     ],
     "master +13": [
-     1564,
-     "masterwork"
+     755,
+     "fine"
     ],
     "novice +5": [
-     994,
-     "superior"
+     586,
+     "fine"
     ]
    },
    "value": 120
@@ -2954,16 +2954,16 @@
    "id": "recipe.item.hemp_rope_10_m",
    "income": {
     "expert +11": [
-     792,
-     "masterwork"
+     367,
+     "superior"
     ],
     "master +13": [
-     831,
-     "masterwork"
+     381,
+     "fine"
     ],
     "novice +5": [
-     519,
-     "superior"
+     289,
+     "fine"
     ]
    },
    "value": 50
@@ -2976,16 +2976,16 @@
    "id": "recipe.item.hemp_rope_30_m",
    "income": {
     "expert +11": [
-     697,
-     "masterwork"
+     322,
+     "superior"
     ],
     "master +13": [
-     731,
-     "masterwork"
+     334,
+     "superior"
     ],
     "novice +5": [
-     452,
-     "superior"
+     244,
+     "fine"
     ]
    },
    "value": 120
@@ -2998,12 +2998,12 @@
    "id": "recipe.item.grappling_hook",
    "income": {
     "expert +11": [
-     402,
-     "masterwork"
+     219,
+     "fine"
     ],
     "master +13": [
-     515,
-     "masterwork"
+     247,
+     "fine"
     ],
     "novice +5": [
      120,
@@ -3020,16 +3020,16 @@
    "id": "recipe.item.tent_peg_set",
    "income": {
     "expert +11": [
-     1393,
-     "masterwork"
+     666,
+     "fine"
     ],
     "master +13": [
-     1413,
-     "masterwork"
+     687,
+     "superior"
     ],
     "novice +5": [
-     1199,
-     "masterwork"
+     575,
+     "fine"
     ]
    },
    "value": 25
@@ -3042,16 +3042,16 @@
    "id": "recipe.item.torch",
    "income": {
     "expert +11": [
-     1530,
-     "masterwork"
+     705,
+     "superior"
     ],
     "master +13": [
-     1552,
-     "masterwork"
+     752,
+     "superior"
     ],
     "novice +5": [
-     1306,
-     "masterwork"
+     569,
+     "superior"
     ]
    },
    "value": 30
@@ -3064,16 +3064,16 @@
    "id": "recipe.item.walking_pole",
    "income": {
     "expert +11": [
-     1067,
-     "masterwork"
+     494,
+     "superior"
     ],
     "master +13": [
-     1082,
-     "masterwork"
+     525,
+     "superior"
     ],
     "novice +5": [
-     915,
-     "masterwork"
+     413,
+     "fine"
     ]
    },
    "value": 20
@@ -3086,15 +3086,15 @@
    "id": "recipe.item.blank_notebook",
    "income": {
     "expert +11": [
-     590,
-     "masterwork"
+     267,
+     "superior"
     ],
     "master +13": [
-     620,
-     "masterwork"
+     278,
+     "superior"
     ],
     "novice +5": [
-     353,
+     176,
      "superior"
     ]
    },
@@ -3108,12 +3108,12 @@
    "id": "recipe.item.blank_ledger",
    "income": {
     "expert +11": [
-     307,
-     "masterwork"
+     152,
+     "superior"
     ],
     "master +13": [
-     426,
-     "masterwork"
+     174,
+     "superior"
     ],
     "novice +5": [
      11,
@@ -3130,12 +3130,12 @@
    "id": "recipe.item.smith_hammer",
    "income": {
     "expert +11": [
-     423,
-     "masterwork"
+     210,
+     "superior"
     ],
     "master +13": [
-     565,
-     "masterwork"
+     238,
+     "superior"
     ],
     "novice +5": [
      67,
@@ -3152,12 +3152,12 @@
    "id": "recipe.item.mortar_and_pestle",
    "income": {
     "expert +11": [
-     373,
-     "superior"
+     222,
+     "fine"
     ],
     "master +13": [
-     467,
-     "masterwork"
+     246,
+     "fine"
     ],
     "novice +5": [
      135,
@@ -3174,16 +3174,16 @@
    "id": "recipe.item.linen_bandage_roll",
    "income": {
     "expert +11": [
-     3013,
-     "masterwork"
+     1387,
+     "superior"
     ],
     "master +13": [
-     3056,
-     "masterwork"
+     1481,
+     "superior"
     ],
     "novice +5": [
-     2568,
-     "masterwork"
+     1114,
+     "superior"
     ]
    },
    "value": 60
@@ -3196,16 +3196,16 @@
    "id": "recipe.item.clean_dressing_bundle",
    "income": {
     "expert +11": [
-     2242,
-     "masterwork"
+     1030,
+     "superior"
     ],
     "master +13": [
-     2354,
-     "masterwork"
+     1071,
+     "superior"
     ],
     "novice +5": [
-     1431,
-     "superior"
+     732,
+     "fine"
     ]
    },
    "value": 100
@@ -3218,16 +3218,16 @@
    "id": "recipe.item.splint_set",
    "income": {
     "expert +11": [
-     571,
-     "masterwork"
+     267,
+     "fine"
     ],
     "master +13": [
-     599,
-     "masterwork"
+     284,
+     "fine"
     ],
     "novice +5": [
-     378,
-     "superior"
+     218,
+     "fine"
     ]
    },
    "value": 35
@@ -3240,16 +3240,16 @@
    "id": "recipe.item.arrow",
    "income": {
     "expert +11": [
-     892,
-     "masterwork"
+     410,
+     "superior"
     ],
     "master +13": [
-     936,
-     "masterwork"
+     426,
+     "superior"
     ],
     "novice +5": [
-     568,
-     "superior"
+     288,
+     "fine"
     ]
    },
    "value": 60
@@ -3262,16 +3262,16 @@
    "id": "recipe.item.crossbow_bolt",
    "income": {
     "expert +11": [
-     1206,
-     "masterwork"
+     555,
+     "superior"
     ],
     "master +13": [
-     1266,
-     "masterwork"
+     576,
+     "superior"
     ],
     "novice +5": [
-     772,
-     "superior"
+     400,
+     "fine"
     ]
    },
    "value": 80
@@ -3284,16 +3284,16 @@
    "id": "recipe.item.hand_crossbow_bolt",
    "income": {
     "expert +11": [
-     1959,
-     "masterwork"
+     918,
+     "fine"
     ],
     "master +13": [
-     2055,
-     "masterwork"
+     975,
+     "fine"
     ],
     "novice +5": [
-     1298,
-     "superior"
+     751,
+     "fine"
     ]
    },
    "value": 80
@@ -3306,16 +3306,16 @@
    "id": "recipe.item.sling_stone",
    "income": {
     "expert +11": [
-     557,
-     "masterwork"
+     267,
+     "fine"
     ],
     "master +13": [
-     565,
-     "masterwork"
+     275,
+     "superior"
     ],
     "novice +5": [
-     479,
-     "masterwork"
+     230,
+     "fine"
     ]
    },
    "value": 10
@@ -3328,16 +3328,16 @@
    "id": "recipe.item.bowstring",
    "income": {
     "expert +11": [
-     464,
-     "masterwork"
+     231,
+     "fine"
     ],
     "master +13": [
-     486,
-     "masterwork"
+     244,
+     "fine"
     ],
     "novice +5": [
-     313,
-     "superior"
+     192,
+     "fine"
     ]
    },
    "value": 18
@@ -3345,9 +3345,9 @@
  ],
  "duels": {
   "archer from 60 m|10|3 wolves": {
-   "hp": 31.5,
+   "hp": 41.1,
    "mp": 0.0,
-   "rounds": 17.4,
+   "rounds": 10.9,
    "win": 1.0
   },
   "archer from 60 m|10|ash dragon": {
@@ -3357,9 +3357,9 @@
    "win": 0.0
   },
   "archer from 60 m|10|bear": {
-   "hp": 29.8,
+   "hp": 43.4,
    "mp": 0.0,
-   "rounds": 11.1,
+   "rounds": 6.0,
    "win": 1.0
   },
   "archer from 60 m|10|elder treant": {
@@ -3369,10 +3369,10 @@
    "win": 0.0
   },
   "archer from 60 m|10|giant boar": {
-   "hp": 6.1,
+   "hp": 32.5,
    "mp": 0.0,
-   "rounds": 13.4,
-   "win": 0.325
+   "rounds": 8.0,
+   "win": 0.975
   },
   "archer from 60 m|10|iron golem": {
    "hp": 0.0,
@@ -3381,21 +3381,21 @@
    "win": 0.0
   },
   "archer from 60 m|10|stone elemental": {
-   "hp": 0.0,
+   "hp": 0.1,
    "mp": 0.0,
    "rounds": 10.2,
-   "win": 0.0
+   "win": 0.025
   },
   "archer from 60 m|10|wolf": {
-   "hp": 48.7,
+   "hp": 49.9,
    "mp": 0.0,
-   "rounds": 5.9,
+   "rounds": 3.7,
    "win": 1.0
   },
   "archer from 60 m|1|3 wolves": {
    "hp": 0.0,
    "mp": 0.0,
-   "rounds": 9.7,
+   "rounds": 10.4,
    "win": 0.0
   },
   "archer from 60 m|1|ash dragon": {
@@ -3405,10 +3405,10 @@
    "win": 0.0
   },
   "archer from 60 m|1|bear": {
-   "hp": 0.4,
+   "hp": 1.9,
    "mp": 0.0,
-   "rounds": 9.1,
-   "win": 0.025
+   "rounds": 8.9,
+   "win": 0.15
   },
   "archer from 60 m|1|elder treant": {
    "hp": 0.0,
@@ -3417,10 +3417,10 @@
    "win": 0.0
   },
   "archer from 60 m|1|giant boar": {
-   "hp": 0.0,
+   "hp": 0.2,
    "mp": 0.0,
    "rounds": 7.8,
-   "win": 0.0
+   "win": 0.025
   },
   "archer from 60 m|1|iron golem": {
    "hp": 0.0,
@@ -3435,15 +3435,15 @@
    "win": 0.0
   },
   "archer from 60 m|1|wolf": {
-   "hp": 18.9,
+   "hp": 20.6,
    "mp": 0.0,
-   "rounds": 10.3,
-   "win": 0.975
+   "rounds": 8.8,
+   "win": 1.0
   },
   "archer from 60 m|20|3 wolves": {
-   "hp": 46.5,
+   "hp": 51.6,
    "mp": 0.0,
-   "rounds": 16.4,
+   "rounds": 11.0,
    "win": 1.0
   },
   "archer from 60 m|20|ash dragon": {
@@ -3453,9 +3453,9 @@
    "win": 0.0
   },
   "archer from 60 m|20|bear": {
-   "hp": 41.8,
+   "hp": 51.9,
    "mp": 0.0,
-   "rounds": 10.1,
+   "rounds": 6.0,
    "win": 1.0
   },
   "archer from 60 m|20|elder treant": {
@@ -3465,10 +3465,10 @@
    "win": 0.0
   },
   "archer from 60 m|20|giant boar": {
-   "hp": 19.2,
+   "hp": 43.0,
    "mp": 0.0,
-   "rounds": 13.8,
-   "win": 0.825
+   "rounds": 7.8,
+   "win": 1.0
   },
   "archer from 60 m|20|iron golem": {
    "hp": 0.0,
@@ -3477,21 +3477,21 @@
    "win": 0.0
   },
   "archer from 60 m|20|stone elemental": {
-   "hp": 0.0,
+   "hp": 1.9,
    "mp": 0.0,
-   "rounds": 11.7,
-   "win": 0.0
+   "rounds": 11.6,
+   "win": 0.125
   },
   "archer from 60 m|20|wolf": {
-   "hp": 57.1,
+   "hp": 57.9,
    "mp": 0.0,
-   "rounds": 6.0,
+   "rounds": 3.8,
    "win": 1.0
   },
   "archer from 60 m|30|3 wolves": {
-   "hp": 51.2,
+   "hp": 54.0,
    "mp": 0.0,
-   "rounds": 16.4,
+   "rounds": 11.0,
    "win": 1.0
   },
   "archer from 60 m|30|ash dragon": {
@@ -3501,9 +3501,9 @@
    "win": 0.0
   },
   "archer from 60 m|30|bear": {
-   "hp": 45.0,
+   "hp": 53.2,
    "mp": 0.0,
-   "rounds": 10.1,
+   "rounds": 6.0,
    "win": 1.0
   },
   "archer from 60 m|30|elder treant": {
@@ -3513,10 +3513,10 @@
    "win": 0.0
   },
   "archer from 60 m|30|giant boar": {
-   "hp": 23.3,
+   "hp": 45.0,
    "mp": 0.0,
-   "rounds": 14.0,
-   "win": 0.875
+   "rounds": 7.8,
+   "win": 1.0
   },
   "archer from 60 m|30|iron golem": {
    "hp": 0.0,
@@ -3525,22 +3525,22 @@
    "win": 0.0
   },
   "archer from 60 m|30|stone elemental": {
-   "hp": 0.0,
+   "hp": 2.6,
    "mp": 0.0,
-   "rounds": 12.2,
-   "win": 0.0
+   "rounds": 12.0,
+   "win": 0.2
   },
   "archer from 60 m|30|wolf": {
-   "hp": 57.5,
+   "hp": 58.0,
    "mp": 0.0,
-   "rounds": 6.0,
+   "rounds": 3.8,
    "win": 1.0
   },
   "archer from 60 m|4|3 wolves": {
-   "hp": 0.5,
+   "hp": 7.5,
    "mp": 0.0,
-   "rounds": 12.4,
-   "win": 0.1
+   "rounds": 13.7,
+   "win": 0.7
   },
   "archer from 60 m|4|ash dragon": {
    "hp": 0.0,
@@ -3549,10 +3549,10 @@
    "win": 0.0
   },
   "archer from 60 m|4|bear": {
-   "hp": 4.1,
+   "hp": 15.4,
    "mp": 0.0,
-   "rounds": 9.6,
-   "win": 0.45
+   "rounds": 7.1,
+   "win": 0.95
   },
   "archer from 60 m|4|elder treant": {
    "hp": 0.0,
@@ -3561,10 +3561,10 @@
    "win": 0.0
   },
   "archer from 60 m|4|giant boar": {
-   "hp": 0.1,
+   "hp": 1.8,
    "mp": 0.0,
-   "rounds": 8.2,
-   "win": 0.025
+   "rounds": 8.0,
+   "win": 0.175
   },
   "archer from 60 m|4|iron golem": {
    "hp": 0.0,
@@ -3579,15 +3579,15 @@
    "win": 0.0
   },
   "archer from 60 m|4|wolf": {
-   "hp": 23.6,
+   "hp": 25.9,
    "mp": 0.0,
-   "rounds": 7.5,
+   "rounds": 5.5,
    "win": 1.0
   },
   "archer|10|3 wolves": {
-   "hp": 27.0,
+   "hp": 34.5,
    "mp": 0.0,
-   "rounds": 17.5,
+   "rounds": 10.9,
    "win": 1.0
   },
   "archer|10|ash dragon": {
@@ -3597,10 +3597,10 @@
    "win": 0.0
   },
   "archer|10|bear": {
-   "hp": 20.7,
+   "hp": 34.7,
    "mp": 0.0,
-   "rounds": 10.8,
-   "win": 0.875
+   "rounds": 6.2,
+   "win": 1.0
   },
   "archer|10|elder treant": {
    "hp": 0.0,
@@ -3609,10 +3609,10 @@
    "win": 0.0
   },
   "archer|10|giant boar": {
-   "hp": 3.4,
+   "hp": 22.0,
    "mp": 0.0,
-   "rounds": 11.4,
-   "win": 0.2
+   "rounds": 7.8,
+   "win": 0.875
   },
   "archer|10|iron golem": {
    "hp": 0.0,
@@ -3621,21 +3621,21 @@
    "win": 0.0
   },
   "archer|10|stone elemental": {
-   "hp": 0.0,
+   "hp": 0.4,
    "mp": 0.0,
-   "rounds": 7.0,
-   "win": 0.0
+   "rounds": 6.9,
+   "win": 0.025
   },
   "archer|10|wolf": {
-   "hp": 47.1,
+   "hp": 48.8,
    "mp": 0.0,
-   "rounds": 6.0,
+   "rounds": 3.8,
    "win": 1.0
   },
   "archer|1|3 wolves": {
    "hp": 0.0,
    "mp": 0.0,
-   "rounds": 6.2,
+   "rounds": 6.7,
    "win": 0.0
   },
   "archer|1|ash dragon": {
@@ -3645,10 +3645,10 @@
    "win": 0.0
   },
   "archer|1|bear": {
-   "hp": 0.4,
+   "hp": 0.7,
    "mp": 0.0,
-   "rounds": 6.3,
-   "win": 0.025
+   "rounds": 6.2,
+   "win": 0.075
   },
   "archer|1|elder treant": {
    "hp": 0.0,
@@ -3675,15 +3675,15 @@
    "win": 0.0
   },
   "archer|1|wolf": {
-   "hp": 13.3,
+   "hp": 15.5,
    "mp": 0.0,
-   "rounds": 10.2,
-   "win": 0.825
+   "rounds": 8.6,
+   "win": 0.9
   },
   "archer|20|3 wolves": {
-   "hp": 42.8,
+   "hp": 48.3,
    "mp": 0.0,
-   "rounds": 16.9,
+   "rounds": 10.8,
    "win": 1.0
   },
   "archer|20|ash dragon": {
@@ -3693,9 +3693,9 @@
    "win": 0.0
   },
   "archer|20|bear": {
-   "hp": 34.9,
+   "hp": 45.8,
    "mp": 0.0,
-   "rounds": 10.1,
+   "rounds": 5.8,
    "win": 1.0
   },
   "archer|20|elder treant": {
@@ -3705,10 +3705,10 @@
    "win": 0.0
   },
   "archer|20|giant boar": {
-   "hp": 11.6,
+   "hp": 30.4,
    "mp": 0.0,
-   "rounds": 12.7,
-   "win": 0.625
+   "rounds": 7.5,
+   "win": 0.975
   },
   "archer|20|iron golem": {
    "hp": 0.0,
@@ -3723,15 +3723,15 @@
    "win": 0.0
   },
   "archer|20|wolf": {
-   "hp": 55.8,
+   "hp": 56.8,
    "mp": 0.0,
-   "rounds": 5.7,
+   "rounds": 3.7,
    "win": 1.0
   },
   "archer|30|3 wolves": {
-   "hp": 48.9,
+   "hp": 52.2,
    "mp": 0.0,
-   "rounds": 16.9,
+   "rounds": 10.8,
    "win": 1.0
   },
   "archer|30|ash dragon": {
@@ -3741,9 +3741,9 @@
    "win": 0.0
   },
   "archer|30|bear": {
-   "hp": 39.5,
+   "hp": 48.2,
    "mp": 0.0,
-   "rounds": 10.1,
+   "rounds": 5.8,
    "win": 1.0
   },
   "archer|30|elder treant": {
@@ -3753,10 +3753,10 @@
    "win": 0.0
   },
   "archer|30|giant boar": {
-   "hp": 15.4,
+   "hp": 33.7,
    "mp": 0.0,
-   "rounds": 13.2,
-   "win": 0.7
+   "rounds": 7.5,
+   "win": 1.0
   },
   "archer|30|iron golem": {
    "hp": 0.0,
@@ -3765,22 +3765,22 @@
    "win": 0.0
   },
   "archer|30|stone elemental": {
-   "hp": 0.0,
+   "hp": 0.1,
    "mp": 0.0,
    "rounds": 8.8,
-   "win": 0.0
+   "win": 0.025
   },
   "archer|30|wolf": {
-   "hp": 56.7,
+   "hp": 57.3,
    "mp": 0.0,
-   "rounds": 5.7,
+   "rounds": 3.7,
    "win": 1.0
   },
   "archer|4|3 wolves": {
-   "hp": 0.5,
+   "hp": 1.1,
    "mp": 0.0,
-   "rounds": 8.0,
-   "win": 0.025
+   "rounds": 8.5,
+   "win": 0.125
   },
   "archer|4|ash dragon": {
    "hp": 0.0,
@@ -3789,10 +3789,10 @@
    "win": 0.0
   },
   "archer|4|bear": {
-   "hp": 1.8,
+   "hp": 6.6,
    "mp": 0.0,
-   "rounds": 7.2,
-   "win": 0.2
+   "rounds": 6.2,
+   "win": 0.625
   },
   "archer|4|elder treant": {
    "hp": 0.0,
@@ -3801,10 +3801,10 @@
    "win": 0.0
   },
   "archer|4|giant boar": {
-   "hp": 0.0,
+   "hp": 0.1,
    "mp": 0.0,
    "rounds": 5.4,
-   "win": 0.0
+   "win": 0.025
   },
   "archer|4|iron golem": {
    "hp": 0.0,
@@ -3819,9 +3819,9 @@
    "win": 0.0
   },
   "archer|4|wolf": {
-   "hp": 20.5,
+   "hp": 22.6,
    "mp": 0.0,
-   "rounds": 7.4,
+   "rounds": 5.6,
    "win": 1.0
   },
   "greatsword|10|3 wolves": {

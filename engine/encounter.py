@@ -2,8 +2,8 @@
 import json
 import uuid
 from . import ancestry as heritage, characters as c, kernel as k, equipment as eq, adjudication as adj
-from .resolution import boolean, check, fields, integer, label, require
-from .catalogue_map import BOWS
+from .resolution import boolean, check, fields, identifier, integer, label, require
+from .catalogue_map import BOWS, DRAWN_BOWS
 
 ACTIONS={"cast","attack","trauma","decisive","dismiss","activity","award_mastery","practice_spell",
          "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload","creature_ability","ritual"}
@@ -113,12 +113,17 @@ def on_due(db,event):
 ENHANCEMENTS=("defense","resistance","ward:","stride:","resist:","relief:")
 
 
+def enhancement(db,target,channel):
+    return db.execute("select coalesce(max(power),0) from effect where target=? and channel=?",(target,channel)).fetchone()[0]
+
+
 def protection(db,target,channel):
     # QA-007 and R-M8-07(d): an enhancement channel (one capability, scope and condition) is one identical group
     # whatever its source (spell, dose or item): only the strongest active benefit counts, each source keeping its
     # own expiry. Unlike mechanics stay in distinct channels; hostile conditions still group per source spell.
+    if channel=="defense": return shield_wall(db,target)+enhancement(db,target,channel)
     if channel in ENHANCEMENTS[:2] or channel.startswith(ENHANCEMENTS[2:]):
-        return db.execute("select coalesce(max(power),0) from effect where target=? and channel=?",(target,channel)).fetchone()[0]
+        return enhancement(db,target,channel)
     return db.execute("select coalesce(sum(strongest),0) from (select max(power) as strongest from effect where target=? and channel=? group by spell)",(target,channel)).fetchone()[0]
 
 
@@ -176,10 +181,10 @@ def set_life(db,ident,actor,status,*,cause=None):
 def harm_terms(terms):
     fields(terms,("dr","penetration","susceptibility","wound","lethal","injury_dc","binary"),
            ("concentration_loss","further","overkill","location","severity","threat","structural","bypass_armor","situational_dr",
-            "indomitable","shunt"))
+            "indomitable","shunt","bright_light"))
     require(terms.get("indomitable",True) is True,"Indomitable is declared as true or omitted")
     integer(terms["dr"]); integer(terms["penetration"])
-    boolean(terms.get("bypass_armor",False));integer(terms.get("situational_dr",0))
+    boolean(terms.get("bright_light",False));boolean(terms.get("bypass_armor",False));integer(terms.get("situational_dr",0))
     require(terms["susceptibility"] in ("ordinary","resistant","immune","vulnerable"),"declare typed susceptibility")
     require(terms["wound"] in ("acute","hemorrhage","structural","catastrophic"),"invalid injury class")
     boolean(terms["lethal"]);integer(terms["injury_dc"],1)
@@ -193,8 +198,9 @@ def harm_for(db,target,terms):
     payment (R-M8-08 c). damage() repeats the anatomical check as a backstop."""
     harm_terms(terms)
     if "creature" in target:
-        from .creatures import injury_eligible
+        from .creatures import injury_eligible, terms as beast
         injury_eligible(db,target,terms)
+    require("bright_light" not in terms or "creature" in target and beast(db,target)["incorporeal"],"bright light is declared only against an incorporeal creature")
 
 
 def wound(actor,kind,terms=None):
@@ -293,6 +299,9 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     if amount and "creature" in actor and any(v>0 and r["type"]=="fire" for v,r in zip(parts,raw)):
         actor["creature"]["burned"]=True   # C3: a troll's recovery stops after fire damage
     if not amount: return 0
+    if "creature" in actor and any(v>0 and r["type"]=="radiant" for v,r in zip(parts,raw)):
+        from .creatures import made_solid
+        made_solid(db,ident,actor)
     info=c.derived(db,actor)
     interrupt_work(db, ident, actor)
     prior=actor["resources"]["hp"]
@@ -1363,11 +1372,11 @@ def dispatch(db,a,aid,slot,rng):
             db.execute("update battle set turn=?,round=round+?",(pos,int(pos==0)))
             result["active"]=db.execute("select actor from combatant where position=?",(pos,)).fetchone()[0]
             from .creatures import turn_start
-            for (key,) in db.execute("select id from effect where target=? and channel like 'guard:%'",(result["active"],)).fetchall(): stop_effect(db,key)
+            for (key,) in db.execute("select id from effect where caster=? and channel like 'guard:%'",(result["active"],)).fetchall(): stop_effect(db,key)
             dealt=turn_start(db,result["active"],rolls)
             if dealt: result["venom"]=dealt
             now=k.state(db)["seconds"]
-            for ident in [r[0] for r in db.execute("select e.id from effect e left join scheduled s on s.id=e.expiry where e.caster=? and (e.channel='slow' or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
+            for ident in [r[0] for r in db.execute("select e.id from effect e left join scheduled s on s.id=e.expiry where e.caster=? and (e.channel in ('slow','state:solid') or (e.channel like '%:round' and s.due<=?))",(result["active"],now+6))]:
                 stop_effect(db,ident)
     elif op=="reload":
         fields(a,("op","actor","public","weapon_lot"))
@@ -1629,7 +1638,7 @@ def physical(db,a,rolls,consume=True,bash=False):
                 hands={"left","right"} if a["regrip"]=="both" else {a["regrip"]}
                 require(not any(g is not equipped and (eq.where(g) in hands or eq.where(g)=="both") for g in actor["gear"]),"the other hand is not free")
                 regrip=limited.require_available(db,ident,actor,"regrip_parry","Adaptive Blade")
-            # QA-006 (master VI): bows and crossbows use AGI with no attribute damage; a thrown melee weapon keeps
+            # QA-006 (master VI, amended by B-1): bows add half of AGI to damage, crossbows and slings nothing; a thrown melee weapon keeps
             # its melee attribute choice (STR, or AGI with finesse) and its applicable melee damage.
             archery=skill=="Archery"
             require(stat=="AGI" if archery else stat=="STR" or (stat=="AGI" and ("finesse" in weapon["properties"] or a["weapon"] is None)),"invalid attack attribute")
@@ -1776,7 +1785,7 @@ def physical(db,a,rolls,consume=True,bash=False):
                 out={"hit":False,**({"reaction":guard} if guard else {})}
                 if "riposte" in a and hit["total"]>=hit["dc"]-parried: out["riposte"]=riposte(db,a,ident,target,rolls)
                 return out
-            damage_bonus=0 if archery else bonus
+            damage_bonus=(int(bonus/2) if a["weapon"] and a["weapon"]["id"] in DRAWN_BOWS else 0) if archery else bonus   # B-1: half, toward zero
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
             # Brutal Critical: one extra base die after natural-20 doubling (STR melee weapon). Heavy Hitter: +2 once.
@@ -2188,7 +2197,7 @@ def audit_world(db):
             turn_label(db,row["expiry"],row[TURN_BOUND.get(row["channel"],"caster")] if row["channel"] in TURN_BOUND else None)
         else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"],-99 if row["channel"].startswith("recovery:") else 0); label(row["channel"])   # a weak spirit lowers a rest benefit; the rest itself floors at 0
-        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature","enchantment"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else {"shield"} if row["channel"] in ("guard:brace","guard:take_cover") else set()))
+        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature","enchantment"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else {"shield"} if row["channel"] in ("guard:brace","guard:take_cover","guard:shield_wall") else set()))
         if row["spell"].startswith("enchant."):
             from .enchanting import audit_effect as audit_binding
             audit_binding(db,row)
@@ -2311,13 +2320,19 @@ def on_guard(db,ident,actor,name):
     return bool(row and actor.get("life","alive")=="alive" and any(g["entry"]["id"]==row[0] for g in shields_held(db,actor)))
 
 
+def shield_wall(db,ident):
+    """S8-00 (approved): +1 physical defense while this creature and the wall's bearer both still hold their shields."""
+    row=db.execute("select caster from effect where target=? and channel='guard:shield_wall'",(ident,)).fetchone()
+    return int(bool(row) and all(on_guard(db,who,c.load(db,who),"shield_wall") for who in {ident,row[0]}))
+
+
 def maneuver(db,a,rolls):
     from .techniques import clinch_terms,limb_free,ref_of,warlord
     name=a["name"];ident=a["actor"]
     actor=c.load(db,ident);living(actor,True)
     row=db.execute("select * from combatant where actor=?",(ident,)).fetchone()
     require(row,"maneuver requires an active battle")
-    cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2,"crush":2,"shield_bash":2,"brace":2,"take_cover":2}[name]
+    cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2,"crush":2,"shield_bash":2,"brace":2,"take_cover":2,"shield_wall":3}[name]
     effects=c.perk_effects(db,actor)
     discount={"sprint":"sprint_sp_reduction","grapple":"grapple_sp_reduction","cleave":"cleave_sp_reduction",
               "offhand":"offhand_sp_reduction"}.get(name)
@@ -2351,12 +2366,29 @@ def maneuver(db,a,rolls):
         shield=next((g for g in shields_held(db,actor) if name=="brace" or g["entry"]["id"] in TOWERS),None)
         require(shield and "creature" not in actor,"bracing needs a held shield" if name=="brace" else "only a held tower shield gives that cover")
         limb_free(db,ident,shield)
+    if name=="shield_wall":   # S8-00: 3 SP; an action, until the start of the bearer's next turn
+        fields(a,("op","name","actor","allies","adjacent","public"))
+        shield=next(iter(shields_held(db,actor)),None)
+        require(shield and "creature" not in actor,"a shield wall needs a held shield")
+        limb_free(db,ident,shield)
+        require(isinstance(a["allies"],list) and len(a["allies"])<=8 and a["adjacent"] is True,"name the adjacent allies in the wall")
+        wall=[(ident,shield)]
+        for who in a["allies"]:
+            require(identifier(who) not in [w for w,_ in wall] and db.execute("select 1 from combatant where actor=?",(who,)).fetchone(),"each ally in the wall is a different combatant")
+            other=c.load(db,who);living(other,True)
+            held=next(iter(shields_held(db,other)),None)
+            require(held,"each ally in the wall holds a shield")
+            wall.append((who,held))
     if name!="offhand": consume_turn(db,ident)
     save(db,ident,actor)
     if name in ("brace","take_cover"):
         from .techniques import aid
         aid(db,ident,ident,shield["entry"],"guard:"+name,1)
         return {"until":"the start of your next turn"}
+    if name=="shield_wall":
+        from .techniques import aid
+        for who,held in wall: aid(db,ident,who,held["entry"],"guard:shield_wall",1)
+        return {"until":"the start of your next turn","physical_defense":1,"wall":[who for who,_ in wall]}
     if name=="sprint":
         fields(a,("op","name","actor","public"))
         from .creatures import movement as base_move

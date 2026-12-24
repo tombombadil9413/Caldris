@@ -152,7 +152,7 @@ def npc_stock(db, a):
     from .catalogue_map import capture_terms
     held = {eq.identity(g) for g in actor["gear"]}
     for line in a["lines"]:
-        fields(line, ("entry", "lot", "count"), ("micros", "quality", "imprint"))
+        fields(line, ("entry", "lot", "count"), ("micros", "quality", "imprint", "material"))
         fields(line["entry"], ("id", "version"))
         lot, quality = identifier(line["lot"]), line.get("quality", "standard")
         require(lot not in held, "duplicate inventory lot")
@@ -175,10 +175,12 @@ def npc_stock(db, a):
                 validate_imprint(db, line["entry"], line["imprint"])
         else:
             require("imprint" not in line, "this item carries no maker's record")
+        if "material" in line: eq.substitution(db, line["entry"], line["material"])
         units = qty.validate(line, record)
         require(units > 0, "stock quantity required")
         actor["gear"].append(qty.put(dict(entry=line["entry"], lot=lot, quality=quality,
-                                          **({"imprint": line["imprint"]} if "imprint" in line else {})), units))
+                                          **({"imprint": line["imprint"]} if "imprint" in line else {}),
+                                          **({"material": line["material"]} if "material" in line else {})), units))
     if "copper" in a:
         actor["copper"] += accounts.money(a["copper"], 1)
     actor["carried_g"] = eq.mass(db, actor)
@@ -209,16 +211,16 @@ def market_view(db, viewer):
             if (lot["entry"] != dict(id=row["item"], version=row["revision"]) or eq.where(lot) not in ("carried", "pouch", "backpack")
                     or lot.get("quality", "standard") != row["quality"] or lot.get("enchants") or "condition" in lot):
                 continue
-            price = market_price(row, kernel.lookup(db, row["item"], row["price_version"]), row["merchant"], {}, lot)
+            price = market_price(db, row, kernel.lookup(db, row["item"], row["price_version"]), row["merchant"], {}, lot)
             entry = kernel.lookup(db, row["item"], row["revision"])
             out.append(dict(offer=row["id"], seller=row["merchant"], seller_name=seller["profile"]["name"], lot=eq.identity(lot),
-                            entry=lot["entry"], name=entry["name"], kind=entry["kind"], quality=row["quality"],
+                            entry=lot["entry"], name=eq.title(db, lot), kind=entry["kind"], quality=row["quality"],
                             unit_copper=liabilities.decimal_copper(qty.SCALE * price),
                             available=qty.put({}, min(remaining, qty.amount(lot)))))
     return dict(offers=out)
 
 
-def market_price(row, record, seller_id, line, lot):
+def market_price(db, row, record, seller_id, line, lot):
     require(lot["entry"] == dict(id=row["item"], version=row["revision"]) and
             lot.get("quality", "standard") == row["quality"], "lot does not match offer")
     base = integer(record["data"]["price_c"]) * QUALITY[row["quality"]]
@@ -229,6 +231,8 @@ def market_price(row, record, seller_id, line, lot):
         base += 100 * sum(extra[key] for key in ("material", "enchantment", "history", "condition"))
     else:
         require(not lot.get("enchants") and "condition" not in lot, "individual appraisal required")
+        if "material" in lot:   # S8-01: the difference in material cost, once, whatever the quality
+            base = max(100, base + 100 * eq.substitution(db, lot["entry"], lot["material"])["copper"])
     require(base > 0, "positive valuation required")
     return base * row["availability"] * row["conditions"] * row["modifier"]
 
@@ -281,7 +285,7 @@ def calculate(db, buyer_id, seller_id, lines, customer=None, commit=False, befor
             require(available >= units, "offer exhausted")
             reserved[key] = available - units
             price = kernel.lookup(db, row["item"], row["price_version"])
-            gross += units * market_price(row, price, seller_id, line, lot)
+            gross += units * market_price(db, row, price, seller_id, line, lot)
         else:
             require(record["kind"] == "material" and lot.get("quality", "standard") == "standard"
                     and not lot.get("enchants") and "condition" not in lot, "standard material required")

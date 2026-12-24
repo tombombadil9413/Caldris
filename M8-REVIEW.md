@@ -36,9 +36,6 @@ revisions of four creatures from approved corrections, so it has 1,430 rows.
 
 | Rows | Part | Why |
 |---:|---|---|
-| 1 | Shade elemental's resistance while incorporeal | Needs your decision (S4-00) |
-| 8 | Shield Wall, for each shield | Needs your decision (S8-00) |
-| 36 | Making gear from another material | Needs your decision (S8-01) |
 | 4 | Limits in the rules: two dispels, Greater Mend, Animal Vigor | Correct as written; nothing to do |
 | 184 | What a spell does to scenery, what a tool is good for, and similar | Left to the DM by design |
 
@@ -47,14 +44,14 @@ The engine lists the facts it needs and then applies the numbers. It cannot tell
 
 ## 3. For the player to decide
 
-[RULINGS-TO-REVIEW](review/m8/RULINGS-TO-REVIEW.md) has every judgement made while finishing M8. Four need a decision (S4-00,
-S8-00, S8-01, L-01) and two are optional balance changes (B-1 bows, B-4 crafting income). Everything else already works as described and
-only needs a reply if you want it different.
+Nothing is open. The six questions this review raised (S4-00, S8-00, S8-01, L-01, B-1, B-4) were approved on 2026-12-24 and are built;
+see [DECISIONS](DECISIONS.md). [RULINGS-TO-REVIEW](review/m8/RULINGS-TO-REVIEW.md) has every other judgement made while finishing M8. Each
+works as described and only needs a reply if you want it different.
 
 ## 4. Balance
 
 [BALANCE](review/m8/BALANCE.md) covers 9,600 fights through the real engine, exact tables for spells, checks and crafting, and ten
-exploit attempts. No number was changed. In short: bows are too weak, crafting earns too much if shops buy without limit, and magic
+exploit attempts. Two numbers were changed afterwards, with approval: bows add half of AGI, and finer crafting takes longer. Magic still
 overtakes swords above level 10 when fighters do not use maneuvers. No way was found to create mana, XP or ability uses for free.
 
 ## 5. Speed

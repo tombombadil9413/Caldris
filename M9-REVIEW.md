@@ -87,4 +87,4 @@ Time grows with what the character carries, hardly with the length of the histor
 - One character per save. Parties were not simulated.
 - Some scenes depend on the DM's judgement. The engine records those rulings and cannot check them.
 
-Open player decisions are unchanged: [RULINGS-TO-REVIEW](review/m8/RULINGS-TO-REVIEW.md). M10, the private release, needs explicit approval.
+No player decision is open: the last six were approved after this review and are built ([DECISIONS](DECISIONS.md)). M10, the private release, needs explicit approval.
