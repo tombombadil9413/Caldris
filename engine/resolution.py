@@ -47,7 +47,7 @@ def outcome(face, total, dc, kind):
 
 
 def check(action, rng):
-    fields(action, ("op","kind","attribute","attribute_modifier","proficiency","modifier","dc","stakes","public"), ("advantage","disadvantage","skill"))
+    fields(action, ("op","kind","attribute","attribute_modifier","proficiency","modifier","dc","stakes","public"), ("advantage","disadvantage","skill","lucky"))
     require(action["kind"] in ("skill","attack"), "unsupported resolution type")
     require(action["attribute"] in ATTRIBUTES, "unknown attribute")
     label(action["stakes"])
@@ -58,8 +58,10 @@ def check(action, rng):
     adv = boolean(action.get("advantage", False))
     dis = boolean(action.get("disadvantage", False))
     faces = [rng.randint(1,20) for _ in range(2 if adv != dis else 1)]
+    rerolled = boolean(action.get("lucky", False)) and 1 in faces   # Halfling: each natural 1 is rerolled once
+    if rerolled: faces = [rng.randint(1,20) if n==1 else n for n in faces]
     face = max(faces) if adv else min(faces)
-    return {"faces":faces,"selected":face,"bonus":bonus,"dc":dc,"total":face+bonus, **outcome(face,face+bonus,dc,action["kind"])}
+    return {**({"lucky_reroll":True} if rerolled else {}),"faces":faces,"selected":face,"bonus":bonus,"dc":dc,"total":face+bonus, **outcome(face,face+bonus,dc,action["kind"])}
 
 
 def preview(stats, xp, sxp):

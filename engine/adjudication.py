@@ -180,7 +180,7 @@ def projection(records,visibility):
             show["modifier"]=out.get("bonus",r.get("flat",0))
             if access=="public" and "dc" in out: show["dc"]=out["dc"]
         if access=="public":
-            for key in ("hit","double_base_dice","degree","met_dc","selected"):
+            for key in ("hit","lucky_reroll","double_base_dice","degree","met_dc","selected"):
                 if key in out: show[key]=out[key]
             show["reason"]=r.get("why",r.get("terms",{}).get("stakes"))
         result.append(show)

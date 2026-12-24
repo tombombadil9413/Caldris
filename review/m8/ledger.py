@@ -220,6 +220,7 @@ def main(out):
                          executable=not blocked, acquisition="creator" if not blocked else "none", evidence="native",
                          covers=(["R-M8-11 selection"] if ident == ancestry.MIXED else [])
                          + [f"check:{c.purpose}" for c in checks]
+                         + [f"bonus:{k}" for k in ancestry.BONUSES.get(ident, {})]
                          + [f"trait:{t}" for t in ancestry.BLOCKED.get(ident, {}) if t not in blocked],
                          pending=pending, blocked=blocked, tests=tests[ident])
         elif kind == "enchantment" and (ident in bindings.CATALOGUE_BINDINGS or ident in bindings.REACTION_CANDIDATES) \

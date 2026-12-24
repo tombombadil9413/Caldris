@@ -103,6 +103,8 @@ You state the circumstance and its penalty; the engine decides whether the chara
   - `acclimation` `{"environment":"high-desert","resided_days":7,"basis":"..."}`: Human only, +2 after a week's residence, once for each environment.
 - `incidental_harm` `{"actor","cause","loss","reason","public"}`: a scrape outside combat. Cause is `incidental_noncombat_abrasion` or `noncombat_rough_surface`.
 - `hold_breath` `{"actor","baseline_seconds","seconds","basis","public"}`: you set the ordinary limit for the situation; the engine applies the trait and spends the time. In combat it only returns the limit.
+- `breath_weapon` `{"actor","area":{"point":"...","distance_m":3,"exposed":[{"target","basis","separation_m","harm"}]},"public"}`: Draconic only, up to 5 m, once per eight-hour rest. You declare who stands in it; the engine sets the DC, dice and damage type.
+- The always-on bonuses (attribute, skill, HP, resistances, movement, Lucky, claws, Relentless endurance) are applied by the engine. Never add them to a `modifier`. The sheet lists them. An attack outcome with `relentless_endurance` means the orc stayed up at 1 HP.
 - Attacks take no lighting term: do not impose a dim-light penalty on an Elf attacking within 30 m in ordinary dim light.
 
 ## 5. Save

@@ -29,7 +29,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 WORLD, PLAN = "world-reviewed.json", "launch-plan-provisional.json"
 PLAN_FORMAT = "caldris.authoring.provisional-launch.1"
-EXECUTABLE = ("ancestry.beastkin", "ancestry.dwarf", "ancestry.fae_blooded", "ancestry.mixed_heritage", "ancestry.orc")
+EXECUTABLE = ("ancestry.beastkin", "ancestry.draconic", "ancestry.dwarf", "ancestry.elf", "ancestry.fae_blooded",
+              "ancestry.halfling", "ancestry.human", "ancestry.mixed_heritage", "ancestry.orc", "ancestry.riverborn")
 
 
 class Refused(ValueError):
@@ -122,7 +123,7 @@ def convert(world, plan):
                             data=dict(spells=[], innate_minors=[], gear=[],
                                       places=[dict(id=o["place"], version=places[o["place"]])],
                                       ancestries=[dict(id=k, version=1) for k in EXECUTABLE])))
-    notes.append("origins: place and the five executable ancestries; no starting spells, techniques or gear, because "
+    notes.append("origins: place and all ten executable ancestries; no starting spells, techniques or gear, because "
                  "the plan authorizes no inferred capability or possessions. Context and limitations stay DM-facing")
     launch = dict(edition=pack["revision"], origins=[dict(id=o["id"], version=1) for o in origins],
                   review=dict(authorship=dict(by="ChatGPT (creative proposals); Claude (native conversion)",

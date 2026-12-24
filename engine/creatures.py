@@ -680,7 +680,7 @@ def resist(db, target, attribute, dc, declared, why, rolls, against=None, *, cau
     shared check bridge (context "resistance"), so a resistance blessing or tonic the target holds applies."""
     t = terms if terms is not None else resistance_terms(db, target, attribute, dc, declared, why, against, cause)
     return rolls.check(why, attribute, t["attribute_modifier"], t["proficiency"], t["modifier"], dc,
-                       adv=t["advantage"], dis=t["disadvantage"])
+                       adv=t["advantage"], dis=t["disadvantage"], lucky=t.get("lucky", False))
 
 
 def resistance_terms(db, target, attribute, dc, declared, why, against, cause=None):
@@ -958,7 +958,8 @@ def movement(db, actor):
     prog = terms(db, actor)
     if prog:
         return prog["modes"][actor["creature"]["mode"]]["speed"]
-    return 10 + c.perk_bonuses(db, actor["perks"]).get("movement_m", 0)   # Fleetfoot: before penalties and multipliers
+    from .ancestry import held   # Fleetfoot and an elf's fleet of foot: before penalties and multipliers
+    return 10 + c.perk_bonuses(db, actor["perks"]).get("movement_m", 0) + held(actor).get("movement_m", 0)
 
 
 def declare_mode(db, actor, a, moved, limit):
@@ -1207,8 +1208,9 @@ def harvest(db, a, rolls):
         save(db, a["actor"], hero); save(db, a["creature"], beast)
         return {**result, "harvested": None, "remaining_seconds": seconds - done, **out}
     pin["work"].pop(material, None)
+    from .ancestry import skill_bonus
     roll = rolls.check("Harvest", check["attribute"], c.derived(db, hero)["effective"][check["attribute"]],
-                       rank(hero, check["skill"]), 0, check["dc"])
+                       rank(hero, check["skill"]), skill_bonus(hero, check["skill"]), check["dc"], who=hero)
     pin["attempts"].append([a["actor"], material, retry])
     if roll["met_dc"]:
         pin["harvested"][material] = taken + total
@@ -1309,7 +1311,8 @@ def escape(db, a, row, actor, rolls):
     require((ability["attribute"], ability["skill"]) == (attribute, skill), "this restraint does not allow that escape")
     # Escape Artist: +3 against a mundane hold only (an authored hold with no current).
     bonus = c.perk_effect(db, actor, "escape_mundane") if spec["current"] is None and a["actor"] == a["target"] else 0
-    roll = rolls.check("Escape", attribute, c.derived(db, actor)["effective"][attribute], e.rank(actor, skill), bonus, dc)
+    from .ancestry import skill_bonus
+    roll = rolls.check("Escape", attribute, c.derived(db, actor)["effective"][attribute], e.rank(actor, skill), bonus + skill_bonus(actor, skill), dc, who=actor)
     if not roll["met_dc"]:
         return {"released": False}
     if row["cause"] == "spell":

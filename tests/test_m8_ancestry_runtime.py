@@ -60,7 +60,8 @@ class Runtime(unittest.TestCase):
 
     def test_reviewed_adapter_and_runtime_share_pins_options_and_purposes(self):
         self.assertEqual(ancestry.PINS, adapter.PINS)
-        self.assertEqual(ancestry.OPTIONS, adapter.OPTIONS)
+        # The player's ruling of 2026-12-24 adds only the attribute choices.
+        self.assertEqual({k: v for k, v in ancestry.OPTIONS.items() if set(v) != {"attribute"}}, adapter.OPTIONS)
         self.assertEqual({k: [(c.trait, c.purpose, c.amount, c.skill, c.choice, c.context) for c in v]
                           for k, v in ancestry.CHECKS.items()},
                          {k: [(c.trait, c.purpose, c.amount, c.skill, c.choice, c.context) for c in v]
@@ -73,11 +74,12 @@ class Runtime(unittest.TestCase):
         self.assertEqual(actor["ancestry_selection"], dict(package="ancestry.dwarf", heritages=[], choices={}))
         beast = self.create("beast", self.doc("beastkin", {"sense": "hearing", "locomotion": "climbing"}))
         self.assertEqual(beast["ancestry_selection"]["choices"], {"locomotion": "climbing", "sense": "hearing"})
-        # Ancestry contributes nothing to budgets or resources: the same draft on the legacy ancestry matches.
+        # Ancestry spends no budget: the same draft on the legacy ancestry matches, but for a dwarf's VIT and toughness.
         legacy = self.create("legacy", dict(draft(), origin=self.origin))
         self.assertNotIn("ancestry_selection", legacy)
-        for key in ("stats", "resources", "copper", "skills", "perks", "affinities", "spells", "xp"):
+        for key in ("stats", "copper", "skills", "perks", "affinities", "spells", "xp"):
             self.assertEqual(actor[key], legacy[key], key)
+        self.assertEqual({k: actor["resources"][k] - legacy["resources"][k] for k in ("hp", "sp", "mp")}, dict(hp=5, sp=3, mp=0))
         sheet = views.view(self.db, dict(view="sheet", viewer="beast", args={}))
         self.assertEqual(sheet["data"]["ancestry"]["name"], "Beastkin")
         self.assertEqual(sheet["data"]["ancestry"]["choices"], {"locomotion": "climbing", "sense": "hearing"})
@@ -116,7 +118,7 @@ class Runtime(unittest.TestCase):
                 (good | {"heritages": ["ancestry.orc"]}, "two or more distinct"),
                 (good | {"heritages": ["ancestry.orc", "ancestry.orc"]}, "two or more distinct"),
                 (good | {"heritages": ["ancestry.orc", "ancestry.mixed_heritage"]}, "established"),
-                (good | {"package": "ancestry.elf"}, "not yet executable: twilight-sight"),
+                (good | {"package": "ancestry.elf", "package_choices": {"attribute": "AGI"}}, "not yet executable: twilight-sight"),
                 (good | {"package_choices": {"sense": "scent"}}, "missing or unexpected"),
                 ({"heritages": ["ancestry.orc", "ancestry.elf"], "package": "ancestry.orc"}, "missing or unexpected"))):
             with self.subTest(reason=reason):

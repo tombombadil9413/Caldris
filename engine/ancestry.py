@@ -7,14 +7,17 @@ options and check purposes. This module adds what the native runtime needs:
   * R-M8-11 mixed heritage: two or more distinct established heritages and exactly one full package from them;
   * a normalized persisted selection, revalidated on every save path;
   * creator options, player projection and the scopes consumed by characters.trait_checks.
-Ancestry contributes no attributes, ranks, XP, perks, affinities, resources, gear or currency. It never computes a
-final check total: the shared resolver does, from a DM-scoped claim.
+The authored check scopes never compute a final check total: the shared resolver does, from a DM-scoped claim.
+The player's ruling of 2026-12-24 adds always-on bonuses modelled on D&D (BONUSES below): an attribute, a skill and a
+signature ability for each heritage. They replace the authored limits that ruled such bonuses out. The pinned sources
+stay unaltered. An attribute bonus is effective, not natural: it counts in every roll and pool, never as a purchased
+point, a natural perk minimum or a spell's natural INT gate.
 """
 from dataclasses import dataclass
 from hashlib import sha256
 import json
 
-from .resolution import CURRENTS, boolean, fields, identifier, integer, label, require
+from .resolution import ATTRIBUTES, CURRENTS, boolean, fields, identifier, integer, label, require
 
 PINS = {
     "ancestry.beastkin": "de4949b2ff7724c6d76c7ff922a49a1a8253a96b7982661fbd9ef0877195e1e8",
@@ -33,7 +36,48 @@ HERITAGES = tuple(key for key in PINS if key != MIXED)
 OPTIONS = {
     "ancestry.beastkin": {"sense": ("scent", "hearing"), "locomotion": ("climbing", "surefooted")},
     "ancestry.draconic": {"thermal": ("warm", "cold")},
+    "ancestry.elf": {"attribute": ("AGI", "INT")},
+    "ancestry.human": {"attribute": ATTRIBUTES},      # and one ordinary non-current skill
 }
+SKILL_BONUS = 2
+# Always-on bonuses: attribute (None: the "attribute" choice), skill (None: the human's chosen skill), and native keys.
+BONUSES = {
+    "ancestry.beastkin": dict(attribute="AGI", skill="Survival", claws=6),
+    "ancestry.draconic": dict(attribute="STR", breath=True),
+    "ancestry.dwarf": dict(attribute="VIT", skill="Smithing", hp_per_level=1, resist="poison"),
+    "ancestry.elf": dict(attribute=None, skill="Investigation", movement_m=2, magic_resistance=1),
+    "ancestry.fae_blooded": dict(attribute="CHA", skill="Persuasion", magic_resistance=2),
+    "ancestry.halfling": dict(attribute="AGI", skill="Stealth", lucky=True),
+    "ancestry.human": dict(attribute=None, skill=None, perk_points=1),
+    "ancestry.orc": dict(attribute="STR", skill="Intimidation", relentless=True, savage_dice=1),
+    "ancestry.riverborn": dict(attribute="SPI", skill="Athletics", resist="cold"),
+}
+SIGNATURES = {
+    "ancestry.beastkin": ("Claws: unarmed strikes deal 1d6 slashing instead of 1d4 bludgeoning.",),
+    "ancestry.draconic": ("Draconic resistance: half damage from fire (warm lineage) or cold (cold lineage).",
+                          "Breath weapon: once per eight-hour rest, an action that deals 2d6 fire or cold (by lineage) to creatures "
+                          "within 5 m in front of you; 3d6 from level 6, 4d6 from 11, 5d6 from 16. An AGI check against 12 + your "
+                          "VIT halves it."),
+    "ancestry.dwarf": ("Dwarven toughness: +1 maximum HP for each level.", "Dwarven resilience: half damage from poison."),
+    "ancestry.elf": ("Fleet of foot: +2 m movement each round.", "Fey ancestry: +1 magical resistance."),
+    "ancestry.fae_blooded": ("Fey ward: +2 magical resistance.",),
+    "ancestry.halfling": ("Lucky: a natural 1 on your d20 attacks, checks and resistances is rerolled once, automatically.",),
+    "ancestry.human": ("Versatile: one additional perk point.",),
+    "ancestry.orc": ("Relentless endurance: once per eight-hour rest, a blow that would drop you to 0 HP leaves you at 1 HP.",
+                     "Savage attacks: one additional weapon die on a critical melee hit made with STR."),
+    "ancestry.riverborn": ("Deepwater blood: half damage from cold.",),
+}
+# What remains of each authored limit once the ruling's bonuses apply.
+LIMITS = {
+    "ancestry.beastkin": "No automatic flight, supernatural senses or hybrid lineage stacking.",
+    "ancestry.draconic": "No armor DR or automatic magical affinity.",
+    "ancestry.dwarf": "No inherent armor DR or underground knowledge not learned.",
+    "ancestry.halfling": "Actual dimensions and carried equipment still govern access.",
+    "ancestry.human": "No affinity or extra attribute allocation points.",
+    "ancestry.orc": "No rage requirement, alignment or presumed occupation.",
+    "ancestry.riverborn": "No underwater respiration or pressure immunity.",
+}
+USES = {"ancestry.orc": "relentless", "ancestry.draconic": "breath"}     # one use per completed eight-hour rest
 # Authored traits that need a native consumer (review/m8/ancestry/FACETS.md). A package holding any of them is
 # selectable only while characters.ANCESTRY_NATIVE_TRAITS advertises that consumer; nothing is simulated in its place.
 BLOCKED = {
@@ -178,7 +222,8 @@ def select(db, reference, choices, *, origin_ancestries):
         choices = choices["package_choices"]
         require(isinstance(choices, dict), "package choices required")
     if package == "ancestry.human":
-        fields(choices, ("skill",))
+        fields(choices, ("attribute", "skill"))
+        require(choices["attribute"] in OPTIONS[package]["attribute"], "choose one attribute")
         skill = label(choices["skill"])
         require(skill not in CURRENTS and not skill.startswith("current:"), "choose an ordinary non-current skill")
         known_skill(db, skill, "Unkindled")
@@ -203,6 +248,65 @@ def confirm(db, reference, choices, *, origin_ancestries):
     selection = select(db, reference, choices, origin_ancestries=origin_ancestries)
     refuse(selection.package)
     return saved(selection)
+
+
+def held(actor):
+    """The always-on bonuses of a confirmed selection, with its choices resolved; empty for anyone else. The selection
+    itself is revalidated against its pinned sources on every save path (restored)."""
+    chosen = actor.get("ancestry_selection")
+    if not chosen:
+        return {}
+    choices = chosen["choices"]
+    out = dict(BONUSES[chosen["package"]])
+    out["attribute"] = out["attribute"] or choices["attribute"]
+    if chosen["package"] == "ancestry.human":
+        out["skill"] = choices["skill"]
+    if "thermal" in choices:
+        out["resist"] = {"warm": "fire", "cold": "cold"}[choices["thermal"]]
+    return out
+
+
+def bonus_text(package, choices=None):
+    row, choices = BONUSES[package], choices or {}
+    attribute = row["attribute"] or choices.get("attribute") or "your choice of " + ", ".join(OPTIONS[package]["attribute"])
+    lines = [f"+1 {attribute}."]
+    if "skill" in row:
+        lines.append(f"+{SKILL_BONUS} to {row['skill'] or choices.get('skill') or 'your chosen skill'} checks.")
+    return lines + list(SIGNATURES[package])
+
+
+def skill_bonus(actor, skill):
+    return SKILL_BONUS if held(actor).get("skill") == skill else 0
+
+
+def lucky(actor):
+    return bool(held(actor).get("lucky"))
+
+
+def use_ready(db, ident, actor):
+    """Whether this package's one use per completed eight-hour rest is unspent (the native rest-cycle identity)."""
+    from .limited import cycles
+    return actor.get("ancestry_used") != cycles(db, ident)
+
+
+def spend_use(db, ident, actor):
+    from .limited import cycles
+    actor["ancestry_used"] = cycles(db, ident)
+
+
+def relentless_endurance(db, ident, actor):
+    """Orc: the caller has just reduced a living actor to 0 HP by damage. Leaves 1 HP once per eight-hour rest."""
+    if held(actor).get("relentless") and use_ready(db, ident, actor):
+        spend_use(db, ident, actor)
+        actor["resources"]["hp"] = 1
+        return True
+    return False
+
+
+def validate_used(db, ident, actor):
+    from .limited import cycles
+    require(actor.get("ancestry_selection", {}).get("package") in USES
+            and integer(actor["ancestry_used"]) <= cycles(db, ident), "invalid ancestry use record")
 
 
 def saved(selection):
@@ -242,8 +346,8 @@ def options(db, origin_ancestries):
                        selectable_packages=sorted(k for k in HERITAGES if not blockers(k)), selectable=True)
         else:
             row.update(choices={k: list(v) for k, v in OPTIONS.get(key, {}).items()}
-                       if key != "ancestry.human" else dict(skill="one ordinary non-current skill"),
-                       selectable=not blockers(key))
+                       | (dict(skill="one ordinary non-current skill") if key == "ancestry.human" else {}),
+                       bonuses=bonus_text(key), selectable=not blockers(key))
             if pending := blockers(key):
                 row["not_executable"] = pending
         out.append(row)
@@ -254,11 +358,13 @@ def player_view(db, selection):
     """Authored public descriptions and confirmed choices only."""
     ancestry = source(db, ref(selection.ancestry))
     package = source(db, ref(selection.package)) if selection.package != selection.ancestry else ancestry
+    limits = [LIMITS.get(r["id"], r["limitations"]) for r in (ancestry, package)]
     return dict(name=ancestry["name"], appearance=ancestry["appearance"],
                 heritages=[source(db, ref(key))["name"] for key in selection.heritages],
                 package=package["name"], typical_lifespan=package["typical_lifespan"],
-                choices=dict(selection.choices), traits=package["traits"],
-                limitations=list(dict.fromkeys((ancestry["limitations"], package["limitations"]))))
+                choices=dict(selection.choices),
+                bonuses=bonus_text(selection.package, dict(selection.choices)), traits=package["traits"],
+                limitations=list(dict.fromkeys(limits)))
 
 
 def player_text(view):
@@ -268,7 +374,8 @@ def player_text(view):
         lines.append("Mechanical package — " + view["package"])
     lines.append("Typical lifespan — " + view["typical_lifespan"])
     lines.extend(f"{key.capitalize()} — {value}" for key, value in view["choices"].items())
-    return "\n".join(lines + view["traits"] + view["limitations"])
+    lines.extend(f"{use.capitalize()} — {state} (once per eight-hour rest)" for use, state in view.get("once_per_rest", {}).items())
+    return "\n".join(lines + view["bonuses"] + view["traits"] + view["limitations"])
 
 
 def scopes(selection):
@@ -340,7 +447,7 @@ def voluntary_breath_seconds(db, actor, seconds, *, cause):
 
 
 # ---- Native consumers of the five traits above -------------------------------------------------------------------
-DM_ACTIONS = {"incidental_harm", "hold_breath"}
+DM_ACTIONS = {"incidental_harm", "hold_breath", "breath_weapon"}
 LIGHT = ("ordinary_dim", "total_darkness", "magical_darkness")
 
 
@@ -402,7 +509,25 @@ def dispatch(db, a, rolls):
     who = identifier(a["actor"])
     actor = c.load(db, who)
     fighting = bool(db.execute("SELECT active FROM encounter_guard").fetchone()[0])
-    if a["op"] == "incidental_harm":
+    if a["op"] == "breath_weapon":
+        # Draconic: the DM declares who stands in the breath, as for a thrown area dose; the engine owns every number.
+        fields(a, ("op", "actor", "area", "public"))
+        e.living(actor, True)
+        mine = held(actor)
+        require(mine.get("breath"), "breath weapon not held")
+        require(use_ready(db, who, actor), "breath weapon already used since the last eight-hour rest")
+        require(isinstance(a["area"], dict) and all(isinstance(t, dict) and t.get("target") != who for t in a["area"].get("exposed", [])),
+                "the breath cannot include its source")
+        view = c.derived(db, actor)
+        terms = dict(channel=mine["resist"], count=2 + sum(view["level"] >= n for n in (6, 11, 16)), stat="AGI",
+                     dc=12 + view["effective"]["VIT"], radius=5, distance=5)
+        spend_use(db, who, actor)
+        from .professions import area_dose
+        out = area_dose(db, actor, who, a["area"], terms, 100, rolls, what="breath weapon")
+        e.save(db, who, actor)
+        from .adjudication import projection
+        out["rolls"] = projection(rolls.records, {})
+    elif a["op"] == "incidental_harm":
         # A scrape or rough surface outside combat. Anything large enough to threaten an injury or 0 HP is not incidental.
         fields(a, ("op", "actor", "cause", "loss", "reason", "public"))
         label(a["reason"])
@@ -433,7 +558,7 @@ def dispatch(db, a, rolls):
         if fighting:   # rounds own the clock: the DM compares elapsed rounds with this limit
             out["held_seconds"] = 0
         else:
-            interval, held = e.timed_activity(db, who, actor, seconds, True)
+            interval, kept = e.timed_activity(db, who, actor, seconds, True)
             e.save(db, who, actor)
-            out.update(interval, held_seconds=held)
+            out.update(interval, held_seconds=kept)
     return out if boolean(a["public"]) else {"concealed": True}

@@ -472,8 +472,9 @@ def project_action(db,actor,a,rolls):
             aid+=c.perk_effect(db,actor,"mundane_craft_check")
             if eq.QUALITIES[q] in ("superior","masterwork"):
                 quality_dc-=c.perk_effect(db,actor,"mundane_craft_quality_dc_reduction")
+        from .ancestry import skill_bonus
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
-                          WORKSHOP[w["grade"]]+aid,p["base_dc"]+quality_dc)  # R-M8-07(b)
+                          WORKSHOP[w["grade"]]+aid+skill_bonus(actor,data["skill"]),p["base_dc"]+quality_dc,who=actor)  # R-M8-07(b)
         degree=check["degree"]
         if degree=="severe failure":
             project["status"] = "failed"
@@ -574,7 +575,7 @@ def validate_projects(db,actor,ident=None):
         if proj["status"]=="choice": require(proj["extension_percent"] in (10,25),"invalid rework terms")
 
 
-def area_dose(db, actor, ident, declaration, terms, factor, rolls):
+def area_dose(db, actor, ident, declaration, terms, factor, rolls, what="manufactured burst"):
     """Resolve a DM's bounded exposure declaration through the existing D08 harm transaction."""
     fields(declaration, ("point", "distance_m", "exposed"), ("excluded",))
     label(declaration["point"])
@@ -612,8 +613,8 @@ def area_dose(db, actor, ident, declaration, terms, factor, rolls):
     for target in exposed:
         who = target["target"]
         other = people[who]
-        resisted = rolls.check("Resist manufactured burst", terms["stat"], modifiers[who], 0, 0, terms["dc"])["met_dc"]
-        raw = rolls.dice("Manufactured burst damage", terms["count"], 6) * factor // 100
+        resisted = rolls.check("Resist " + what, terms["stat"], modifiers[who], 0, 0, terms["dc"], who=other)["met_dc"]
+        raw = rolls.dice(what.capitalize() + " damage", terms["count"], 6) * factor // 100
         dealt = combat.damage(db, who, other, raw // (2 if resisted else 1), terms["channel"],
                               target["harm"], rolls, supernatural=True)
         results[who] = {"resisted": resisted, "damage": dealt}

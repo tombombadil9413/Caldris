@@ -255,6 +255,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op=="character_check":
         a=characters.check_terms(db,a,dm)
         op="check"
+    elif op=="check": require("lucky" not in a,"unexpected check terms")
     if op in ("check","dice"):
         if op=="check":
             result=check(a,rng)

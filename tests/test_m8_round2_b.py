@@ -250,7 +250,7 @@ class Round2Ancestry(unittest.TestCase):
             blocked = self.create("blocked", self.doc("elf", {}))
         self.assertIn("not yet executable", blocked["invalid"])
         with patch.object(c, "ANCESTRY_NATIVE_TRAITS", traits, create=True):
-            elf = self.create("elf", self.doc("elf", {}))
+            elf = self.create("elf", self.doc("elf", {"attribute": "INT"}))
             draconic = self.create("draconic", self.doc("draconic", {"thermal": "warm"}))
             self.assertEqual(ancestry.twilight_illumination(self.db, elf, "ordinary_dim", 30), "ordinary_daylight")
             self.assertEqual(ancestry.twilight_illumination(self.db, elf, "ordinary_dim", 31), "ordinary_dim")

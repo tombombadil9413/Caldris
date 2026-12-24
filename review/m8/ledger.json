@@ -20,7 +20,10 @@
    "check:scent_based_tracking",
    "check:hearing_based_detection",
    "check:ordinary_climbing",
-   "check:footing_on_uneven_natural_ground"
+   "check:footing_on_uneven_natural_ground",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:claws"
   ],
   "pending": {},
   "blocked": {},
@@ -54,6 +57,8 @@
   "covers": [
    "check:resist_ordinary_heat_exposure",
    "check:resist_ordinary_cold_exposure",
+   "bonus:attribute",
+   "bonus:breath",
    "trait:scaled-extremities"
   ],
   "pending": {},
@@ -86,7 +91,11 @@
   "evidence": "native",
   "covers": [
    "check:resist_forced_displacement_on_solid_ground",
-   "check:identify_natural_stone_or_ore_by_examination"
+   "check:identify_natural_stone_or_ore_by_examination",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:hp_per_level",
+   "bonus:resist"
   ],
   "pending": {},
   "blocked": {},
@@ -126,6 +135,10 @@
   "evidence": "native",
   "covers": [
    "check:investigate_faint_audible_details",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:movement_m",
+   "bonus:magic_resistance",
    "trait:twilight-sight"
   ],
   "pending": {},
@@ -141,6 +154,7 @@
    "test_m8_ancestry_runtime.py::Runtime.test_resolver_counts_only_the_confirmed_package_and_its_scope",
    "test_m8_ancestry_runtime.py::Runtime.test_tampered_or_misplaced_selections_fail_validation",
    "test_m8_ancestry_traits.py::Traits.test_every_ancestry_is_selectable_and_a_mixed_package_carries_its_trait",
+   "test_m8_ancestry_traits.py::Traits.test_every_check_purpose_counts_once_through_the_resolver",
    "test_m8_round2_b.py::Round2Ancestry.test_native_trait_adapters_are_bounded_and_creator_waits_for_consumers"
   ]
  },
@@ -163,7 +177,10 @@
   "evidence": "native",
   "covers": [
    "check:compare_observable_visual_illusion_contradiction",
-   "check:resist_external_supernatural_sleep"
+   "check:resist_external_supernatural_sleep",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:magic_resistance"
   ],
   "pending": {},
   "blocked": {},
@@ -191,6 +208,9 @@
   "evidence": "native",
   "covers": [
    "check:balance_on_narrow_stable_surface",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:lucky",
    "trait:small-passage"
   ],
   "pending": {},
@@ -220,6 +240,9 @@
   "evidence": "native",
   "covers": [
    "check:consequential_unfamiliar_tools_or_local_methods",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:perk_points",
    "trait:acclimation"
   ],
   "pending": {},
@@ -288,7 +311,11 @@
   "evidence": "native",
   "covers": [
    "check:resist_grip_loss_from_ordinary_impact",
-   "check:resist_ordinary_foodborne_illness"
+   "check:resist_ordinary_foodborne_illness",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:relentless",
+   "bonus:savage_dice"
   ],
   "pending": {},
   "blocked": {},
@@ -324,6 +351,9 @@
   "evidence": "native",
   "covers": [
    "check:swim_in_ordinary_current",
+   "bonus:attribute",
+   "bonus:skill",
+   "bonus:resist",
    "trait:breath-control"
   ],
   "pending": {},

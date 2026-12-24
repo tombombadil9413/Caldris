@@ -56,8 +56,11 @@ Every check bonus of every ancestry is now also shown to count exactly once thro
 ### Interpretations for review
 
 - **S2-01.** "At least a week" is one week of the installed calendar, or seven days where the world names no weekdays.
+- **S2-04 (ruled 2026-12-24).** Ancestries now carry D&D-style bonuses; table in [DECISIONS](../../DECISIONS.md).
+  Evidence: `Bonuses` in `tests/test_m8_ancestry_traits.py`. All ten are offered: on a disposable activated copy of the
+  re-staged private world, 120 of 120 origin and ancestry pairs create a valid character.
 - **S2-02.** "One ordinary environmental acclimation check" is read as once for each environment, not once in a lifetime.
 - **S2-03.** The authored text gives no squeezing, dim-light or breath numbers, so the DM states them. None is invented.
 - Attacks have no lighting term, so Twilight sight has nothing to remove there. The protocol tells the DM so.
 
-Full regression: 773 tests pass on Python 3.12 and 3.13.
+Full regression: 780 tests pass on Python 3.12 and 3.13.

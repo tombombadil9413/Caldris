@@ -28,6 +28,8 @@ def _sheet(db, viewer, q):
     if "ancestry_selection" in actor:   # M8C: the authored public ancestry text and the confirmed choices only
         from . import ancestry
         data["ancestry"] = ancestry.player_view(db, ancestry.restored(db, actor))
+        if use := ancestry.USES.get(actor["ancestry_selection"]["package"]):
+            data["ancestry"]["once_per_rest"] = {use: "available" if ancestry.use_ready(db, viewer, actor) else "spent"}
     return data
 
 

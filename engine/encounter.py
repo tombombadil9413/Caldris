@@ -1,7 +1,7 @@
 """Shared player/NPC combat and casting dispatch. All writes use the caller's transaction."""
 import json
 import uuid
-from . import characters as c, kernel as k, equipment as eq, adjudication as adj
+from . import ancestry as heritage, characters as c, kernel as k, equipment as eq, adjudication as adj
 from .resolution import boolean, check, fields, integer, label, require
 from .catalogue_map import BOWS
 
@@ -40,9 +40,10 @@ class Rolls:
         self.records.append({"why":why,"count":count,"sides":sides,"flat":flat,"faces":faces,"total":result})
         return result
 
-    def check(self,why,stat,bonus,prof,mod,dc,kind="skill",adv=False,dis=False):
+    def check(self,why,stat,bonus,prof,mod,dc,kind="skill",adv=False,dis=False,who=None,lucky=False):
         terms=dict(op="check",kind=kind,attribute=stat,attribute_modifier=bonus,proficiency=prof,
                    modifier=mod,dc=dc,stakes=why,public=False,advantage=adv,disadvantage=dis)
+        if lucky or (who is not None and heritage.lucky(who)): terms["lucky"]=True   # who: the document of the roller
         result=check(terms,self.rng)
         self.records.append({"terms":terms,"result":result})
         return result
@@ -273,7 +274,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     armor, _ = eq.primary_armor(db, actor)
     armor_resistance = armor.get("binding_resistance", ())
     raw = [dict(r, traits=r["traits"]+["resistant"])
-           if "resistant" not in r["traits"] and (r["type"] in armor_resistance
+           if "resistant" not in r["traits"] and (r["type"] in armor_resistance or r["type"]==heritage.held(actor).get("resist")
                                                or protection(db, ident, "resist:"+r["type"]))
            else r for r in raw]
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
@@ -287,18 +288,20 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     prior=actor["resources"]["hp"]
     actor["resources"]["hp"]=max(0,prior-amount)
     actor["rest_until"]=None
+    overkill=traumatic and terms["lethal"] and terms.get("overkill") and 2*(amount-prior)>=info["maxima"]["hp"]
+    if prior>0 and actor["resources"]["hp"]==0 and not overkill: heritage.relentless_endurance(db,ident,actor)
     if traumatic:
         wound(actor,terms["wound"],terms)
     elif amount*2>=info["maxima"]["hp"] or amount>=prior:
         perks=c.perk_bonuses(db,actor.get("perks",[]))
-        test=rolls.check("Resist injury","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"])
+        test=rolls.check("Resist injury","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"],who=actor)
         if not binary(test,terms["binary"]) and indomitable:
             from . import limited
             limited.spend(db,ident,indomitable)
-            test=rolls.check("Resist injury (Indomitable reroll)","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"])
+            test=rolls.check("Resist injury (Indomitable reroll)","VIT",info["effective"]["VIT"],0,perks.get("injury",0),terms["injury_dc"],who=actor)
         if not binary(test,terms["binary"]): wound(actor,terms["wound"],terms)
     if actor["resources"]["hp"]==0:
-        if traumatic and terms["lethal"] and terms.get("overkill") and 2*(amount-prior)>=info["maxima"]["hp"]:
+        if overkill:
             set_life(db,ident,actor,"dead")
         elif actor.get("life")=="dying":
             now=k.state(db)["seconds"]
@@ -313,7 +316,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
             # a current focus needs the spell's currents; a creature's innate hold has no spell, so no focus applies
             currents=[] if row[0].startswith("creature.") else c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]
             steady=c.perk_bonuses(db,actor.get("perks",[])).get("concentration",0)
-            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),steady+eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2))
+            roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),steady+eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2),who=actor)
             if not roll["met_dc"]: stop_effect(db,key)
     return amount
 
@@ -700,7 +703,7 @@ def cast_area(db,a,rolls):
             dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,who,"defense" if physical else "resistance")+COVER[t.get("cover","none")]
             dis=dreaded or impaired(db,ident,a.get("sight_dependent") is True);dreaded=False
             if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,who,other)
-            roll=rolls.check("Area spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
+            roll=rolls.check("Area spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis,who=caster)
             hit=roll["hit"];crit=roll["double_base_dice"]
         if not hit:
             if zone: zones.record(db,key,who,now,False)
@@ -820,7 +823,7 @@ def cast(db,a,rolls,ritual=False):
         require(a.get("binary") in ("threshold","degree"),"declare control outcome policy")
         # A spell_modification focus aids the modification check only, not Overcast-only control.
         aid=eq.focus_bonus(db,caster,"spell_modification",entry["currents"]) if plan.get("modified") else 0
-        test=rolls.check("Spell modification or Overcast control","INT",plan["stat"]["INT"],plan["prof"],2*plan["affinity"]+aid,plan["control_dc"],dis=c.derived(db,caster)["arcane_status"] in ("unstable", "overloaded", "critical"))
+        test=rolls.check("Spell modification or Overcast control","INT",plan["stat"]["INT"],plan["prof"],2*plan["affinity"]+aid,plan["control_dc"],dis=c.derived(db,caster)["arcane_status"] in ("unstable", "overloaded", "critical"),who=caster)
         succeeds=binary(test,a["binary"])
     if succeeds and "dismiss" in a:
         require(a["dismiss"] in maintained(db,ident),"cannot dismiss another caster's effect")
@@ -854,7 +857,7 @@ def cast(db,a,rolls,ritual=False):
         pain,dreaded=afflictions(db,ident)
         dis=dreaded or bool((guard or {}).get("disadvantage")) or impaired(db,ident,a.get("sight_dependent") is True)
         if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,target,other)
-        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis)
+        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis,who=caster)
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
     if guard: result["reaction"]=guard
@@ -1318,7 +1321,7 @@ def physical(db,a,rolls,consume=True):
         if uncertain:
             t=a["test"];fields(t,("stat","skill","dc","modifier","binary"))
             c.known_skill(db,t["skill"],actor["aptitude"])
-            test=rolls.check("Decisive uncertainty",t["stat"],c.derived(db,actor)["effective"][t["stat"]],rank(actor,t["skill"]),integer(t["modifier"],-100,100),integer(t["dc"],1))
+            test=rolls.check("Decisive uncertainty",t["stat"],c.derived(db,actor)["effective"][t["stat"]],rank(actor,t["skill"]),integer(t["modifier"],-100,100)+heritage.skill_bonus(actor,t["skill"]),integer(t["dc"],1),who=actor)
             if not binary(test,t["binary"]): return {"applied":False}
         from .creatures import terms as creature_terms
         living_body=not ("creature" in other and creature_terms(db,other)["remains"])
@@ -1355,6 +1358,8 @@ def physical(db,a,rolls,consume=True):
                 from .creatures import natural_attack
                 weapon=natural_attack(db,actor,a["skill"],a["attribute"],a,ident)
                 if "distance_m" in a: require(integer(a["distance_m"])<=weapon["reach_m"],"beyond natural reach")
+            elif a["weapon"] is None and heritage.held(actor).get("claws"):   # Beastkin
+                weapon=dict(weapon,damage={"count":1,"sides":heritage.held(actor)["claws"]},damage_type="slashing")
             if a["weapon"] is not None:
                 require(not db.execute("select 1 from condition_instance where target=? and kind='disarmed'",(ident,)).fetchone(),"recover weapon before use")
                 equipped=eq.held(actor,a["weapon"])
@@ -1499,7 +1504,7 @@ def physical(db,a,rolls,consume=True):
             if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]):
                 called-=perk("called_strike_dc_reduction")   # Precision Strike: finesse melee or ranged weapon
             dice=weapon["damage"]; channel=weapon["damage_type"]
-            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+called*(maneuver=="called"),"attack",adv,dis)
+            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+called*(maneuver=="called"),"attack",adv,dis,who=actor)
             if a["weapon"] is not None and "versatile" in weapon["properties"] and eq.where(equipped)=="both":
                 step={4:6,6:8,8:10,10:12}
                 require(dice["sides"] in step,"versatile die needs authored step")
@@ -1514,7 +1519,7 @@ def physical(db,a,rolls,consume=True):
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
             # Brutal Critical: one extra base die after natural-20 doubling (STR melee weapon). Heavy Hitter: +2 once.
-            brutal=perk("brutal_critical_dice") if hit["double_base_dice"] and stat=="STR" and melee_weapon else 0
+            brutal=perk("brutal_critical_dice")+heritage.held(actor).get("savage_dice",0) if hit["double_base_dice"] and stat=="STR" and melee_weapon else 0
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"])+brutal,dice["sides"],
                            damage_bonus+intrinsic+(perk("heavy_melee_damage") if heavy_melee else 0))
             opportunist=None
@@ -1539,9 +1544,11 @@ def physical(db,a,rolls,consume=True):
                     raw.append(dict(type=element, raw=value, armor=False, traits=[]))
                 supernatural = [supernatural, *([True] * len(binding_components))]
         pools=[guard["pool"]] if guard and "pool" in guard else []
+        unspent=other.get("ancestry_used")
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
                   supernatural=supernatural)
         out={"damage":harm,"hit":True}
+        if other.get("ancestry_used")!=unspent: out["relentless_endurance"]=True
         if op=="attack" and opportunist: out["opportunist"]=True
         if relentless and other["resources"]["hp"]==0:
             out["relentless"]=relentless_reward(db,ident,relentless)
@@ -1624,7 +1631,7 @@ def work(db,a,rolls):
         from .creatures import biological
         biological(db,target,"medical stabilization")
         consume_turn(db,ident)
-        check=rolls.check("Stabilization","INT",c.derived(db,actor)["effective"]["INT"],rank(actor,"Medicine"),0,integer(a["dc"],1))
+        check=rolls.check("Stabilization","INT",c.derived(db,actor)["effective"]["INT"],rank(actor,"Medicine"),heritage.skill_bonus(actor,"Medicine"),integer(a["dc"],1),who=actor)
         # Steady Hands needs no change: stabilization already takes one combat action, the authored minimum.
         # Clinical Authority: a near success on this nonmagical treatment counts as an ordinary success.
         passed=binary(check,a["binary"]) or (check["degree"]=="near success" and c.perk_effect(db,actor,"treatment_near_success")>0)
@@ -1714,7 +1721,7 @@ def work(db,a,rolls):
         if progress["credit"]>=progress["required"] and not out.get("stop"):   # QA-P2-13: settle first, then roll
             prof=min(rank(actor,x) for x in entry["currents"])
             hybrid=sum(fx.get("hybrid_learning_check",[])) if len(entry["currents"])>1 else 0   # Archmage
-            test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"]))+eq.focus_bonus(db,actor,"spell_learning",entry["currents"])+hybrid,dc)
+            test=rolls.check("Learn spell","INT",eff,prof,2*int(set(entry["currents"])<=set(actor["affinities"]))+eq.focus_bonus(db,actor,"spell_learning",entry["currents"])+hybrid,dc,who=actor)
             degree=test["degree"]
             if degree in ("success","exceptional success","extraordinary success"):
                 actor["spells"].append(ref)
@@ -1755,7 +1762,7 @@ def work(db,a,rolls):
                 prof=rank(actor,"Spellcraft") if index==1 else min(rank(actor,x) for x in entry["currents"])
                 perks=sum(fx.get("research_theory_check",[])) if index==1 else \
                     sum(fx.get("hybrid_learning_check",[])) if len(entry["currents"])>1 else 0   # Experimental Mind / Archmage
-                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,eq.focus_bonus(db,actor,"spell_research",entry["currents"])+perks,integer(a["dc"],1))
+                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,eq.focus_bonus(db,actor,"spell_research",entry["currents"])+perks,integer(a["dc"],1),who=actor)
                 passed=binary(test,a["binary"])
             if index==4:
                 require(item["elapsed"]>=3*(1,2,6,16,40,100)[entry["tier"]]*3600,"insufficient baseline research time")
@@ -1885,7 +1892,7 @@ def maneuver(db,a,rolls):
                                                          cause="solid_ground_displacement")
                 extra+=integer(gain,0,10);require(type(favored) is bool,"invalid ancestry scope result")
                 lineage=dict(applied=lineage,advantage=favored)
-            bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+integer(t["modifier"],-100,100)
+            bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+heritage.skill_bonus(participant,t["skill"])+integer(t["modifier"],-100,100)
             terms.append((who,bonus,who=="defender" and (bool(braced) or bool(lineage and lineage["advantage"])),lineage))
         # Every scope on both sides is validated above, before either opposed roll.
         lineage=None

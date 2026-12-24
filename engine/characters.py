@@ -247,8 +247,13 @@ def derived(db, actor):
     from .equipment import effects, load_band
     attributes,load=effects(db,actor)
     for key,value in attributes.items(): effective[key]+=value
+    from .ancestry import held
+    heritage = held(actor)
+    if heritage: effective[heritage["attribute"]]+=1
     base.update(resource_formulas(effective,stats["SPI"]))
     bonus = perk_bonuses(db, actor["perks"])
+    bonus["hp"] = bonus.get("hp",0)+heritage.get("hp_per_level",0)*base["level"]
+    bonus["magic_resistance"] = bonus.get("magic_resistance",0)+heritage.get("magic_resistance",0)
     if "creature" in actor:  # M8E: the archetype's exact HP where it overrides the formula
         from .creatures import derived_hp
         base["hp_max"]=derived_hp(db,actor,base["hp_max"])
@@ -264,7 +269,7 @@ def derived(db, actor):
             "carry_kg":base["capacity_kg"]+bonus.get("carry_kg",0),
             "arcane_capacity":base["base_arcane_capacity"]+bonus.get("capacity",0),
             "attribute_points":base["level"]+1-sum(stats.values()),
-            "perk_points":base["level"]+2+actor["bonus_points"]-perk_cost(db,actor["perks"],stats,actor["aptitude"])}
+            "perk_points":base["level"]+2+heritage.get("perk_points",0)+actor["bonus_points"]-perk_cost(db,actor["perks"],stats,actor["aptitude"])}
 
 
 def starting_actor(db, doc):
@@ -520,6 +525,8 @@ def check_terms(db, action, dm=False, *, cause=None):
         holds = {r[0] for r in db.execute("select kind from condition_instance where target=? and cause='spell'", (action["actor"],))}
         require(not holds & {"unseeing", "nightmare"}, "the creature cannot see")
         dreaded = "misdirected" in holds and action["sight"] in ("navigation", "locate")
+    from .ancestry import lucky, skill_bonus
+    spell_bonus += skill_bonus(actor, action["skill"])
     if "surroundings" in action:
         require(dm, "DM adjudication required")
         from .ancestry import surroundings
@@ -545,7 +552,7 @@ def check_terms(db, action, dm=False, *, cause=None):
         require(dm, "DM adjudication required")
         from .features import opening_dc
         dc = opening_dc(db, action["actor"], action["opening"], integer(dc, 1))
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings")},"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings")},**({"lucky":True} if lucky(actor) else {}),"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
@@ -1074,6 +1081,9 @@ def validate_actor(db,ident,actor):
     if "acclimated" in actor:
         from .ancestry import validate_acclimated
         validate_acclimated(db,actor)
+    if "ancestry_used" in actor:
+        from .ancestry import validate_used
+        validate_used(db,ident,actor)
     require(creature or view["attribute_points"]>=0 and view["perk_points"]>=0,"invalid saved budgets")
     require(actor["aptitude"] in ("Kindled","Unkindled"),"invalid saved aptitude")
     require(type(actor["copper"]) is int and actor["copper"] >= 0, "invalid copper")

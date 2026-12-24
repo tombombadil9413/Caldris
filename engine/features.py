@@ -206,7 +206,7 @@ def strike(db, a, rolls):
         if dc is not None:
             roll = rolls.check("Spell strike on a feature", "INT", plan["stat"]["INT"], plan["prof"],
                                plan["accuracy"] + 2 * plan["affinity"] + eq.focus_bonus(db, actor, "spell_attack", entry["currents"]) - pain,
-                               dc, "attack", dis=dreaded or e.impaired(db, ident, False))
+                               dc, "attack", dis=dreaded or e.impaired(db, ident, False), who=actor)
         from .spells import spi_term
         crit = bool(roll and roll["double_base_dice"])
         landed = roll is None or roll["hit"]
@@ -237,7 +237,7 @@ def strike(db, a, rolls):
         dis = dreaded or armor_dis or e.impaired(db, ident, False) or ("heavy" in weapon["properties"] and bonus < 2)
         roll = None
         if dc is not None:
-            roll = rolls.check("Weapon strike on a feature", stat, bonus, e.rank(actor, skill), accuracy + armor_mod - pain, dc, "attack", dis=dis)
+            roll = rolls.check("Weapon strike on a feature", stat, bonus, e.rank(actor, skill), accuracy + armor_mod - pain, dc, "attack", dis=dis, who=actor)
         dice = weapon["damage"]
         if "versatile" in weapon["properties"] and eq.where(g) == "both":
             step = {4: 6, 6: 8, 8: 10, 10: 12}

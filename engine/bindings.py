@@ -394,7 +394,7 @@ def activate(db, actor, item, ref, rolls):
         view = c.derived(db, actor)
         test = rolls.check("Binding control", "SPI", view["effective"]["SPI"],
                            encounter.rank(actor, "Spiritual Attunement"), 0, binding["control_dc"],
-                           dis=view["arcane_status"] in ("unstable", "overloaded", "critical"))
+                           dis=view["arcane_status"] in ("unstable", "overloaded", "critical"), who=actor)
         success = test["met_dc"]
     if success:
         item.get("disabled", {}).pop(key, None)

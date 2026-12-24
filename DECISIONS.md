@@ -348,3 +348,24 @@ Claude may merge exact delivery, retain approval docs, verify build 6.0-master-M
 
 - **Shops (S1-02).** The DM may give a named NPC a simple sheet and finite stock of catalogue goods at catalogue prices, ingredients included. No rule changes.
 - **Scroll inscription (S1-01).** Making a scroll costs the creator the pinned spell's normal mana cost, paid once at manufacture. Using the scroll costs no mana. The spell itself must be executable first.
+
+## Ancestry bonuses
+
+**Player ruling, 2026-12-24:** Nathaniel directed that ancestries use D&D as the reference and "provide meaningful either attribute, skill, or other ability", and that all ancestries be offered.
+
+This supersedes the master specification's "not fixed stat bonus/penalty" (line 416) and the authored ancestry limits that ruled out such bonuses. The earlier traits stay. The specific values below are the lead engineer's, open to change.
+
+| Ancestry | Attribute | Skill checks +2 | Signature |
+|---|---|---|---|
+| Human | +1, any | one of choice | +1 perk point |
+| Elf | +1 AGI or INT | Investigation | +2 m movement, +1 magical resistance |
+| Dwarf | +1 VIT | Smithing | +1 HP per level, poison resistance |
+| Orc | +1 STR | Intimidation | Relentless endurance (1 per eight-hour rest), +1 die on critical STR melee hits |
+| Halfling | +1 AGI | Stealth | Lucky: natural 1s rerolled once |
+| Draconic | +1 STR | none | fire or cold resistance; breath weapon (1 per eight-hour rest) |
+| Beastkin | +1 AGI | Survival | claws, 1d6 |
+| Fae-Blooded | +1 CHA | Persuasion | +2 magical resistance |
+| Riverborn | +1 SPI | Athletics | cold resistance |
+| Mixed heritage | the one chosen package | | |
+
+The attribute bonus counts in every roll and pool. It is not a natural score: it does not meet a perk's natural minimum or a spell's natural INT gate, and does not raise base arcane capacity. The skill bonus applies to checks, opposed maneuvers, crafting, harvesting and stabilization, not to attack rolls.

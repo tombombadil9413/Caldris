@@ -54,7 +54,7 @@ def resolve(db, row, aid, rng):
     rolls = encounter.Rolls(rng)
     dc = 20 if status == "critical" else 16
     test = rolls.check("Arcane overload", "SPI", c.derived(db, actor)["effective"]["SPI"],
-                       encounter.rank(actor, "Spiritual Attunement"), 0, dc)
+                       encounter.rank(actor, "Spiritual Attunement"), 0, dc, who=actor)
     result = {"band": status, "rolls": rolls.records}
     db.execute("DELETE FROM overload WHERE actor=?", (ident,))
     db.execute("UPDATE scheduled SET resolved=1 WHERE id=?", (row["event"],))
