@@ -4,7 +4,7 @@ One running list of every judgement made while finishing M8, where the written r
 already working as described. To change one, name its number and what you want instead. Approved rulings are not
 repeated here; they are in [DECISIONS](../../DECISIONS.md).
 
-**Worth your time first:** S4-00 (needs your decision), S4-01, S4-02, S3-01, S3-03, S2-05.
+**Worth your time first:** the four decisions just below, then the two balance suggestions, S4-01, S4-02, S3-01, S3-03, S2-05.
 
 ## Needs a decision
 
@@ -13,6 +13,7 @@ repeated here; they are in [DECISIONS](../../DECISIONS.md).
 | S4-00 | The shade elemental resists physical damage "while incorporeal", but nothing says when that is. You approved leaving this out until someone defines it (A4). **Suggestion:** it is incorporeal except in bright light, or for one round after radiant damage hits it. | It never gets the resistance. Everything else about it works. |
 | S8-00 | **Shield Wall** (3 stamina, "coordinate adjacent allies") has no effect written. **Suggestion:** an action; until your next turn, you and each adjacent ally holding a shield get +1 physical defense. | It cannot be used. Bash, Block, Brace and Take Cover work. |
 | S8-01 | **Gear in another material**, such as a mithril sword. The catalogue has draft durability and enchantment-capacity numbers for 36 materials, but not which items may be made of which. **Suggestion:** metal for metal, wood for wood, cloth for cloth, chosen when the item is made; its numbers replace the usual material's. | Items are made only of the material their recipe names. |
+| L-01 | **Starting spells.** The rules give a new mage spell points at creation (two for a mage with two affinities), but the world's origins offer no spells to spend them on. **Suggestion:** every origin offers all tier 1 spells of the character's own affinities. | A new mage starts with none and learns them by study, about 2 hours for tier 1. |
 
 ## Balance suggestions
 

@@ -1,0 +1,42 @@
+{
+ "build": "6.0-master-M8.5",
+ "commit": "3c677dbcd52cf9899ac4eb720a3168569c9d0ddf",
+ "distribution": "Caldris-Beta-0.1-Host-Candidate-7",
+ "full_suite": false,
+ "host": {
+  "exported_files": [
+   "BR-261fbd5983089273.json",
+   "BR-261fbd5983089273.md"
+  ],
+  "fallback_reason": "no persistent bug-report folder is configured",
+  "host_check": {
+   "configured": "/tmp/caldris-beta-verify-oo40rdma/bug-reports",
+   "ephemeral": true,
+   "existing_reports": 0,
+   "note": "A local write proves only that this folder is writable now. Persistence across chats, sessions or restores depends on the host and must be shown by reading a report back in a new session.",
+   "reason": null,
+   "runtime": {
+    "build": "6.0-master-M8.5",
+    "fingerprint": "a44d2ee590ff7067c6714ed0be3a5f93fc6621b77badc350a5b8bca867cb7b7e",
+    "python": "3.13.18",
+    "schema": 11
+   },
+   "usable": true,
+   "write_verified": true
+  },
+  "replay": true,
+  "report_id": "BR-ecd68e0559b9f5c6",
+  "restored_replay": true,
+  "save_unchanged": true,
+  "temporary": true,
+  "workspace": "/tmp/caldris-beta-verify-oo40rdma"
+ },
+ "members": 607,
+ "persistence": "not demonstrated: a local write shows only that the folder is writable now; read a report back in a new session on the real host to demonstrate persistence",
+ "python": "3.13.18",
+ "regression": [
+  "Ran 70 tests in 86.171s",
+  "OK"
+ ],
+ "runtime_fingerprint": "a44d2ee590ff7067c6714ed0be3a5f93fc6621b77badc350a5b8bca867cb7b7e"
+}

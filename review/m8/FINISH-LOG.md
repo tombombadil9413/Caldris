@@ -213,3 +213,7 @@ Full regression: 934 tests pass on Python 3.12 and 3.13.
 
 [BALANCE.md](BALANCE.md): 9,600 seeded fights through the real engine, exact spell, check and crafting tables, and ten exploit
 attempts. No number was changed. Two suggestions are in RULINGS-TO-REVIEW as B-1 and B-4.
+
+## Packaging and gate
+
+Host candidate 7 and its trial are in [launch-4](../beta/launch-4/REPORT.md). The gate document is [M8-REVIEW](../../M8-REVIEW.md).

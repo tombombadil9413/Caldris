@@ -47,8 +47,8 @@ The engine lists the facts it needs and then applies the numbers. It cannot tell
 
 ## 3. For the player to decide
 
-[RULINGS-TO-REVIEW](review/m8/RULINGS-TO-REVIEW.md) has every judgement made while finishing M8. Three need a decision (S4-00,
-S8-00, S8-01) and two are optional balance changes (B-1 bows, B-4 crafting income). Everything else already works as described and
+[RULINGS-TO-REVIEW](review/m8/RULINGS-TO-REVIEW.md) has every judgement made while finishing M8. Four need a decision (S4-00,
+S8-00, S8-01, L-01) and two are optional balance changes (B-1 bows, B-4 crafting income). Everything else already works as described and
 only needs a reply if you want it different.
 
 ## 4. Balance
