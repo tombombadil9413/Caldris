@@ -192,10 +192,11 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
-    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op in ("use_item","command_allies","vanish","rally")):
+    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op in ("use_item","command_allies","vanish","rally","use_binding","character_check","train","study_spell")):
         # Round two A1: no overlapping activity while a ritual is in progress (a battle start interrupts it).
         row=db.execute("select json_type(document,'$.ritual') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"continue or cancel the ritual in progress first")
+        require(not encounter.in_stasis(db,a["actor"]),"a creature in stasis cannot act")
     from . import accounts, commerce, social, overload
     from . import stories
     if op in stories.ACTIONS:
@@ -249,6 +250,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if op in techniques.ACTIONS | techniques.DM_ACTIONS:
         require(dm or op in techniques.ACTIONS,"DM adjudication required")
         return techniques.dispatch(db,a,aid,slot,encounter.Rolls(rng))
+    from . import enchanting
+    if op in enchanting.DM_ACTIONS:
+        require(dm,"DM adjudication required")
+        return enchanting.dispatch(db,a,aid,slot,encounter.Rolls(rng))
     if op in encounter.ACTIONS:
         return encounter.dispatch(db,a,aid,slot,rng)
     if op in characters.ACTIONS:
@@ -321,9 +326,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, techniques, timeline, zones
+    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, techniques, timeline, zones, enchanting
     return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS | professions.FACILITY_DM_ACTIONS
-            | commerce.DM_NPC_ACTIONS | techniques.DM_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
+            | commerce.DM_NPC_ACTIONS | techniques.DM_ACTIONS | enchanting.DM_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
 
 
 def item_scope_adjudication(action):
@@ -385,7 +390,7 @@ def transact(db,q,rng=None,*,dm=False):
                 # M7: a migration review precedes any legacy player decision that may depend on it.
                 review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
             require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
-            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate","hold_breath","undertake","prepare_perk") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate","hold_breath","undertake","prepare_perk","use_binding") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

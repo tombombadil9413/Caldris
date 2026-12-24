@@ -152,3 +152,23 @@ M8.4 saves still open. Judgements are S5-01 to S5-21 in [RULINGS-TO-REVIEW](RULI
 ordinary spell research and deserves a look.
 
 Full regression: 857 tests pass on Python 3.12 and 3.13.
+
+## Section 6 · enchantments
+
+All 100 enchantments have their effect and all 100 binding techniques can be worked. Evidence: `tests/test_m8_enchanting.py`
+uses each new effect through a real save and works every technique from its own bill to a bound item.
+
+| Group | Rows | How it works |
+|---|---|---|
+| Check bonuses | 15 | claimed on the check, through the shared trait resolver |
+| Applied by the engine | 7 | Darkglass, Ghost Edge, Unyielding Shield, Fallcatch, Thermal Shunt, the two spatial containers |
+| No number of their own | 30 | `use_binding` checks conditions, time and charges, and returns the authored text |
+| On the wearer or another creature | 12 | timed effects, healing, a cone, a dispel |
+| Fixed in a place | 14 | recorded like a placed potion, with their own lifetime |
+| Special | 4 | stasis, linked gates, reinforcement, tempering |
+| Mapped earlier | 18 | unchanged, now with a working technique |
+
+`engine/enchanting.py` is new (build label unchanged). The old gated scope candidates in `bindings.py` are gone, replaced by
+the working versions. Judgements are S6-01 to S6-19 in [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
+
+Full regression: 876 tests pass on Python 3.12 and 3.13.

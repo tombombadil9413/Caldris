@@ -176,7 +176,7 @@ def set_life(db,ident,actor,status,*,cause=None):
 def harm_terms(terms):
     fields(terms,("dr","penetration","susceptibility","wound","lethal","injury_dc","binary"),
            ("concentration_loss","further","overkill","location","severity","threat","structural","bypass_armor","situational_dr",
-            "indomitable"))
+            "indomitable","shunt"))
     require(terms.get("indomitable",True) is True,"Indomitable is declared as true or omitted")
     integer(terms["dr"]); integer(terms["penetration"])
     boolean(terms.get("bypass_armor",False));integer(terms.get("situational_dr",0))
@@ -282,6 +282,9 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
            if "resistant" not in r["traits"] and (r["type"] in armor_resistance or r["type"]==heritage.held(actor).get("resist")
                                                or protection(db, ident, "resist:"+r["type"]))
            else r for r in raw]
+    if "shunt" in terms:   # Thermal Shunt, declared for the target before the event's RNG
+        from .enchanting import shunt
+        raw=shunt(db,ident,actor,raw,terms["shunt"])
     parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"],
                          braced+(c.perk_effect(db,actor,"braced_dr") if actor.get("life","alive")=="alive" and actor["resources"]["hp"]>0
                                  and not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(ident,)).fetchone() else 0))
@@ -321,7 +324,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
         for key in active:
             row=db.execute("select spell,version from effect where id=?",(key,)).fetchone()
             # a current focus needs the spell's currents; a creature's innate hold has no spell, so no focus applies
-            currents=[] if row[0].startswith("creature.") else c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]
+            currents=[] if row[0].startswith(("creature.","enchant.")) else c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]
             from .techniques import use_aid
             steady=c.perk_bonuses(db,actor.get("perks",[])).get("concentration",0)+use_aid(db,ident,"aid:conduit:round")
             roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),steady+eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2),who=actor)
@@ -625,8 +628,13 @@ def pay(db,ident,actor,cost,allow_vitality,reservoirs):
             **({"compartments":[{"lot":name,"compartment":kind,"mp":mp} for (name,kind),mp in draws.items()]} if draws else {})}
 
 
+def in_stasis(db,ident):
+    return bool(db.execute("select 1 from effect where target=? and channel='state:stasis'",(ident,)).fetchone())
+
+
 def restore(db,target,other,e,raw,self_sacrifice):
     """Heal or Mend one living creature within its recoverable ceiling (D02)."""
+    require(not in_stasis(db,target),"a creature in stasis cannot recover")
     from .creatures import biological
     biological(db,other,"ordinary healing")
     old=other["resources"]["hp"]
@@ -1466,6 +1474,8 @@ def physical(db,a,rolls,consume=True,bash=False):
                     equipped=eq.lot(actor,a["weapon_lot"])
                     require(equipped["entry"]==a["weapon"] and eq.active(equipped) and eq.where(equipped) in eq.HAND,"unavailable weapon lot")
                 accuracy, intrinsic, binding_penetration, binding_components = eq.weapon_terms(db, equipped, other)
+                from .enchanting import first_strike
+                ghost=first_strike(db, actor, equipped)
                 weapon=c.record(db,a["weapon"],{"weapon"})
             stat=a["attribute"];skill=a["skill"]
             require(skill in ("Unarmed","Bladed Weapons","Blunt Weapons","Polearms","Archery"),"unknown weapon proficiency")
@@ -1485,6 +1495,10 @@ def physical(db,a,rolls,consume=True,bash=False):
             effects=c.perk_effects(db,actor)
             perk=lambda key:sum(effects.get(key,[]))
             melee_weapon=a["weapon"] is not None and not ranged
+            if not ranged:   # Ghost Edge: only the first melee attack of the encounter, and only against a seeing target
+                if a["weapon"] is not None and a.get("sight_dependent") is not False: accuracy+=ghost
+                from .enchanting import mark_strike
+                mark_strike(db, actor)
             # A5 Fire Shield: the attacker's own harm terms for a contact retaliation are validated before any RNG.
             retaliation=retaliation_due(db,target,not ranged and a.get("profile")!="volley" and
                                         not ({"reach","extended-reach"}&set(weapon.get("properties",()))) and weapon.get("reach_m",1)<=2)
@@ -1695,7 +1709,9 @@ def physical(db,a,rolls,consume=True,bash=False):
         if op=="trauma" and a.get("cause")=="fall":   # windlift: the first ordinary fall only
             from .professions import soften_fall
             raw,softened=soften_fall(db,target,raw,rolls)
-        else: softened=None
+            from .enchanting import fallcatch
+            raw,caught=fallcatch(db,target,other,raw)
+        else: softened=None;caught=False
         pools=[guard["pool"]] if guard and "pool" in guard else []
         unspent=other.get("ancestry_used")
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
@@ -1703,6 +1719,7 @@ def physical(db,a,rolls,consume=True,bash=False):
                   braced=c.perk_effect(db,other,"block_dr") if op=="attack" and a.get("reaction")=="shield_block" else 0)
         out={"damage":harm,"hit":True}
         if softened is not None: out["fall_reduced"]=softened
+        if caught: out["fall_halved"]=True
         if other.get("ancestry_used")!=unspent: out["relentless_endurance"]=True
         if op=="attack" and opportunist: out["opportunist"]=True
         if relentless and other["resources"]["hp"]==0:
@@ -2073,7 +2090,10 @@ def audit_world(db):
             turn_label(db,row["expiry"],row[TURN_BOUND.get(row["channel"],"caster")] if row["channel"] in TURN_BOUND else None)
         else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
-        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else set()))
+        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature","enchantment"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else set()))
+        if row["spell"].startswith("enchant."):
+            from .enchanting import audit_effect as audit_binding
+            audit_binding(db,row)
     for row in db.execute("select a.id,a.document,s.deadline,q.due,q.resolved,q.decision from actor a left join survival s on a.id=s.actor left join scheduled q on s.deadline=q.id"):
         dying=json.loads(row["document"]).get("life")=="dying"
         require(dying==(row["deadline"] is not None),"survival/life mismatch")
@@ -2132,6 +2152,9 @@ def contest_terms(db,name,ident,actor,a,braced=None):
             if any(eq.where(g) in eq.HAND and eq.active(g) and k.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="shield" for g in participant["gear"]):
                 extra+=sum(mine.get("brace_shield",[]))
             extra+=protection(db,a["target"],"aid:footing")
+        if name=="shove" and who=="defender":   # Unyielding Shield, with the same bracing as Shield Arm
+            from .enchanting import braced as shield_braced
+            extra+=shield_braced(db,a["target"],participant)
         lineage=None
         if "ancestry_scope" in t:   # Stream A/B2: a defender-only ancestry scope with a native typed cause
             fields(t["ancestry_scope"],("claim",))

@@ -65,9 +65,9 @@ def catalogue_effect(ref, data):
     mapped = CATALOGUE_BINDINGS.get(key)
     if mapped is None and getattr(encounter, "ITEM_REACTION_V2", False):
         mapped = REACTION_CANDIDATES.get(key)
-    if mapped is None and getattr(c, "ITEM_SCOPE_CAUSES_V2", False) and key in SCOPED_CANDIDATES:
-        pin, form, _, _, _ = SCOPED_CANDIDATES[key]
-        mapped = pin, dict(scope="wearer", group=key, scope_form=form)
+    if mapped is None:
+        from .enchanting import mapped as enchanted
+        mapped = enchanted(key)
     if mapped is None or type(ref["version"]) is not int or ref["version"] != 1:
         return None
     pin, effect = mapped
@@ -84,6 +84,9 @@ def catalogue_effect(ref, data):
         require(energy["storage_mp"] == effect["reservoir_cap"] and energy["initial_mp"] == 0
                 and energy["transfer_minutes_per_mp"] == 1 and energy["natural_regeneration"] is False,
                 "unreviewed reservoir terms")
+    if "form" in effect:   # M8 section 6 (engine/enchanting.py): charged and mana-fed rows act only through use_binding
+        if row["energy"]["type"] != "self_sustaining": effect = dict(effect, event="use")
+        elif row["unkindled_use"] != "yes": effect = dict(effect, kindled_only=True)
     if "event" in effect:
         effect = dict(effect, energy=row["energy"], kindled_only=row["unkindled_use"] != "yes")
         validate_energy(effect["energy"])
@@ -105,8 +108,10 @@ def require_vessel(db, item, binding):
         require(item["entry"] == {"id": vessel, "version": 1}
                 and data.get("profile", {}).get("category") == "clothing"
                 and (eq.where(item) not in eq.WORN or eq.where(item) == slot), "incompatible worn vessel")
-    if "scope_form" in effect:
-        require(scope_compatible(db, item, effect["scope_form"], active=False), "incompatible scope vessel")
+    if "form" in effect:
+        from .enchanting import compatible
+        require(compatible(db, item, effect["form"]), "incompatible vessel for this binding")
+        return
     if effect.get("reaction_location") == "worn":
         require(scope_compatible(db, item, "clothing", active=False), "incompatible worn vessel")
     if "tool_wear" in effect:
@@ -128,8 +133,9 @@ FEAR_CAPABILITY = ("bonus", "resist_supernatural_fear", ("resistance",), "fear",
 def item_scope(db, actor, lot_id, ref, purpose):
     """Return one vetted item scope for the shared check resolver."""
     fields(ref, ("id", "version"))
-    if getattr(c, "ITEM_SCOPE_CAUSES_V2", False) and ref["id"] in SCOPED_CANDIDATES:
-        return scoped_candidate(db, actor, lot_id, ref, purpose, cause=SCOPED_CANDIDATES[ref["id"]][2])
+    if ref["id"] != "enchant.steady_heart":
+        from .enchanting import item_scope as enchanted_scope
+        return enchanted_scope(db, actor, lot_id, ref, purpose)
     line = eq.lot(actor, identifier(lot_id))
     require(ref in line.get("enchants", ()), "binding not on the claimed lot")
     vessel = c.record(db, line["entry"], {"equipment"})
@@ -150,50 +156,6 @@ def item_scope(db, actor, lot_id, ref, purpose):
     return dict(purpose=purpose, skills=("any",), contexts=("resistance",), attributes=None,
                 grant="bonus", amount=2, against="fear", excludes=(), group=None,
                 cause="supernatural_fear", capability=FEAR_CAPABILITY)
-
-
-# Isolated scoped candidates. They are deliberately absent from CATALOGUE_BINDINGS
-# until the shared resolver has a corresponding trusted circumstance.
-SCOPED_CANDIDATES = {
-    "enchant.duskweave": ("5aa6b3d34845c7e0f6569f617913fda7386f71e7ffd899408052f11454e5f811",
-                          "clothing", "visual_stealth_in_partial_concealment_or_dim_light", "active", ("Stealth",)),
-    "enchant.quiet_sole": ("36e9923c5559e3170f6037c74864214cd36c528dea9486eee7e14cdbf3d80099",
-                           "footwear", "conceal_ordinary_footsteps", "active", ("Stealth",)),
-    "enchant.rime_treads": ("a0c6ace7ad5a57c67adc43b16a561ff474df9308c31797b4770955abaff0b176",
-                            "footwear", "avoid_slipping_on_ice", "active", ("any",)),
-    "enchant.surefoot_sole": ("142ced6e9e6767d875ed1183e431f58d13d8ae7e5757c57fdd699f4a57458025",
-                              "footwear", "keep_footing_on_loose_earth_or_gravel", "active", ("any",)),
-    "enchant.winter_lining": ("e8d3c1b4c6ac91aff500e4b77f3afc3a0fe073e8d7739feff0e32dde9fe6dd0d",
-                              "clothing", "resist_environmental_cold", "resistance", ("any",)),
-    "enchant.briar_guard": ("9e1844fc8ef4686343735a3193fc3c886d0c7dd65620b8bc83339ec19391de66",
-                            "armor", "resist_ordinary_plant_abrasion", "resistance", ("any",)),
-    "enchant.lens_of_appraisal": ("c9300ea6f6f3e09977d13ce6fa4cfdf1118008b139c3d944878ba038cbf7e4de",
-                                  "focus", "identify_enchantments_with_focus", "active", ("any",)),
-}
-
-
-def scoped_candidate(db, actor, lot_id, ref, purpose, *, cause):
-    """Prepare the exact claim terms after the shared consumer attests the actual circumstance and active use."""
-    fields(ref, ("id", "version"))
-    require(isinstance(ref["id"], str) and type(ref["version"]) is int and ref["version"] == 1
-            and ref["id"] in SCOPED_CANDIDATES, "unreviewed scope revision")
-    pin, vessel, expected, context, skills = SCOPED_CANDIDATES[ref["id"]]
-    require(purpose == cause == expected, "scope does not cover this native cause")
-    line = eq.lot(actor, identifier(lot_id))
-    require(ref in line.get("enchants", ()) and line["count"] == 1 and eq.active(line)
-            and ref["id"] not in line.get("disabled", {}), "binding is not active on the claimed lot")
-    data = c.record(db, ref, {"enchantment"})
-    raw = data.get("catalogue_source")
-    require(isinstance(raw, str) and sha256(raw.encode()).hexdigest() == pin, "unreviewed scope source")
-    source = json.loads(raw)
-    require(source["energy"]["type"] == data["power_source"] == "self_sustaining"
-            and data["item_capacity"] == source["item_capacity_cost"]
-            and data["wearer_load"] == source["personal_arcane_load"]["load"], "scope energy or capacity mismatch")
-    require(source["unkindled_use"] == "yes" or actor["aptitude"] == "Kindled", "Kindled scope")
-    require(scope_compatible(db, line, vessel, active=True), "incompatible scope vessel")
-    return dict(purpose=purpose, skills=skills, contexts=(context,), attributes=None,
-                grant="bonus", amount=2, against=None, excludes=(), group=None, cause=cause,
-                capability=("bonus", purpose, (context,), None, cause))
 
 
 def scope_compatible(db, line, vessel, *, active):
@@ -435,29 +397,27 @@ def validate_experiment(db, item, excess):
             and state["result"] == "bound" and plan["binding"] in item["enchants"] and 0 < excess == risk["excess"],
             "invalid experimental result")
 
-# The approved fixed-workshop proposal names this exact synthetic demonstration.
-# The production catalogue has no reviewed live technique/station pairing yet.
-KEEN_FIXTURE = {"binding": "enchant.keen_edge", "vessel": {"id": "weapon.dagger", "version": 1},
-                "facility": "bench"}
-
-
 def technique_plan(db, ref, data):
-    """Resolve the approved fixture pairing from the untouched binding row and exact bill."""
+    """Resolve a binding technique from its untouched enchantment row and exact bill. Every technique is worked at a
+    fixed artifice shop with a named grant; the vessel is whatever the binding itself accepts (S6-01, S6-02)."""
     from decimal import Decimal
     from .catalogue_integration import material_lines
-    if ref != {"id": "binding.keen_edge", "version": 1} or not db.execute(
+    from .enchanting import FACILITY
+    binding_ref = data["binding_source"]
+    if ref["version"] != 1 or not db.execute(
             "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='fixed_facility'").fetchone():
         return None
-    binding_ref = {"id": KEEN_FIXTURE["binding"], "version": 1}
-    bound = definition(db, binding_ref)
+    try:
+        bound = definition(db, binding_ref)
+    except ValueError:
+        return None
     source = json.loads(bound["catalogue_source"], parse_float=Decimal)
     bill = source["binding"]
-    require(data["binding_source"] == binding_ref and source["binding_technique_id"] == ref["id"]
+    require(source["binding_technique_id"] == ref["id"] and source["id"] == binding_ref["id"]
             and data["inputs"] == material_lines(bill["materials_provisional"])
             and data["outputs"] == [] and data["work_seconds"] == int(bill["base_work_hours"] * 3600)
             and data["skill"] == bill["check_skill"], "binding source or bill mismatch")
     plan = dict(type="enchant", attribute=bill["check_attribute"], base_dc=bill["completion_dc"],
                 quality_limit="masterwork", mp=bill["mana_cost_provisional"], tier=source["tier"],
                 binding=binding_ref, severe="lose_inputs", exceptional="target", extraordinary="target")
-    return dict(data, production=plan, requirements=[], facility=KEEN_FIXTURE["facility"],
-                reviewed_vessel=KEEN_FIXTURE["vessel"], fixed_required=True)
+    return dict(data, production=plan, requirements=[], facility=FACILITY, fixed_required=True)

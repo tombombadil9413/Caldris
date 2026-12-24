@@ -70,24 +70,16 @@ class Enchantments(unittest.TestCase):
                 self.assertEqual(staged["inputs"], ci.material_lines(row["binding"]["materials_provisional"]))
                 self.assertEqual(staged["binding_source"], binding_ref)
                 self.assertEqual(staged["work_seconds"], row["binding"]["base_work_hours"] * 3600)
-                if row["id"] == "enchant.keen_edge":
-                    # Integration (round-2 approved pairing): exactly one of the 100 techniques is executable, and
-                    # only through the authorized synthetic fixed facility; the other 99 stay refused below.
-                    plan = professions.recipe(self.db, technique)
-                    self.assertEqual((plan["facility"], plan["fixed_required"], plan["reviewed_vessel"]),
-                                     ("bench", True, {"id": "weapon.dagger", "version": 1}))
-                    executable.append(row["id"])
-                else:
-                    with self.assertRaisesRegex(ValueError, "needs executable terms"):
-                        professions.recipe(self.db, technique)
+                # Section 6: every technique runs from its own bill at a fixed artifice shop (test_m8_enchanting works all 100).
+                plan = professions.recipe(self.db, technique)
+                self.assertEqual((plan["facility"], plan["fixed_required"], plan["production"]["binding"]), ("artifice_shop", True, binding_ref))
+                executable.append(row["id"])
                 if bindings.catalogue_effect(binding_ref, original):
                     mapped.add(row["id"])
                     self.assertIsNone(bindings.catalogue_effect(dict(binding_ref, version=2), original))
                     self.assertIsNone(bindings.catalogue_effect(binding_ref, dict(
                         original, catalogue_source=original["catalogue_source"]+" ")))
-        self.assertEqual(executable, ["enchant.keen_edge"])
-        # Integration: Mirror Guard and Clear Thought are native charged-reaction consumers (ITEM_REACTION_V2).
-        self.assertEqual(mapped, set(bindings.CATALOGUE_BINDINGS) | {"enchant.mirror_guard", "enchant.clear_thought"})
+        self.assertEqual((len(executable), len(mapped)), (100, 100))
         portable.validate(self.db)
 
     def test_components_do_not_roll_on_miss_or_double_on_critical(self):

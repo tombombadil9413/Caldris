@@ -29,8 +29,6 @@ class Advertised(unittest.TestCase):
         self.assertIs(c.CAPTURE_ESCROW_V1, True)
         self.assertIs(encounter.ENDURANCE_EXPIRY_V1, True)
         self.assertIs(encounter.ITEM_REACTION_V2, True)
-        # No proven native consumer exists for these: they stay unadvertised and their candidates stay gated.
-        self.assertFalse(getattr(c, "ITEM_SCOPE_CAUSES_V2", False))
         # M8 section 2: every formerly blocked ancestry trait has its consumer (test_m8_ancestry_traits).
         self.assertEqual(c.ANCESTRY_NATIVE_TRAITS, {(key, trait) for key, traits in ancestry.BLOCKED.items() for trait in traits})
         self.assertLessEqual(professions.FACILITY_DM_ACTIONS, k.dm_actions())
@@ -38,7 +36,7 @@ class Advertised(unittest.TestCase):
 
 class Facilities(r2.Round2):
     def test_facility_administration_is_dm_only_before_replay_and_exactly_retryable(self):
-        action = dict(op="introduce_facility", id="demonstration", type=ref("bench"), place=ref("fixture.place"),
+        action = dict(op="introduce_facility", id="demonstration", type=ref("artifice_shop"), place=ref("fixture.place"),
                       operator="pc", grade="basic", batch_limit=4, slots=1, operational=True)
         rev = revision(self.db)
         with self.assertRaisesRegex(ValueError, "DM adjudication required"):
@@ -83,7 +81,7 @@ class Facilities(r2.Round2):
         self.assertEqual(k.state(self.db), before)
         self.assertEqual(self.held("pc", "material.quartz"), 100_000)    # refused before any payment
         with self.assertRaisesRegex(ValueError, "grant"):
-            self.tx("start_project", station=dict(kind="fixed", id="demonstration", type=ref("bench"), grant="absent"), **edge)
+            self.tx("start_project", station=dict(kind="fixed", id="demonstration", type=ref("artifice_shop"), grant="absent"), **edge)
         self.assertEqual(self.held("pc", "material.quartz"), 100_000)
         station = self.grant("pc", "primary")
         self.assertEqual(self.tx("start_project", station=station, **edge)["spent_mp"], 2)
@@ -91,10 +89,6 @@ class Facilities(r2.Round2):
         done = self.tx("finish_project", project="edge", faces=[15])
         self.assertEqual(done["status"], "complete")
         self.assertEqual(eq.lot(c.load(self.db, "pc"), "dagger")["enchants"], [ref("enchant.keen_edge")])
-        # Only the one approved technique/vessel/facility pairing is executable; every other technique is refused.
-        other = ref("binding.ember_edge")
-        with self.assertRaisesRegex(ValueError, "executable terms"):
-            professions.recipe(self.db, other)
         professions.audit_facilities(self.db)
 
     def test_endurance_expiry_clamps_the_current_actor_through_native_time_without_manual_reconciliation(self):

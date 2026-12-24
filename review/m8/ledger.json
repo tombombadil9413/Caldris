@@ -702,8 +702,7 @@
   "blocked": {},
   "tests": [
    "test_m4.py::M4.test_authored_range_ammunition_and_armor_on_normal_attack",
-   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule",
-   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
+   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule"
   ]
  },
  {
@@ -6886,11 +6885,15 @@
   "dependencies": [
    "verdance.natural_adaptation@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_adaptation_and_places_lend_their_bonus"
+  ]
  },
  {
   "family": "enchantment",
@@ -6905,11 +6908,15 @@
   "dependencies": [
    "radiance.beacon@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -6924,11 +6931,15 @@
   "dependencies": [
    "verdance.bark_guard@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -6943,11 +6954,15 @@
   "dependencies": [
    "verdance.calm_animal@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -6962,11 +6977,15 @@
   "dependencies": [
    "flame.heat_sense@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -6981,11 +7000,15 @@
   "dependencies": [
    "frost.condense@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7001,17 +7024,13 @@
    "radiance.clear_mind@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py REACTION_CANDIDATES (ITEM_REACTION_V2)",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.clear-thought",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
-   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
    "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
   ]
  },
@@ -7029,11 +7048,15 @@
    "frost.preserve@1",
    "arcane.force_barrier@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_adaptation_and_places_lend_their_bonus"
+  ]
  },
  {
   "family": "enchantment",
@@ -7048,16 +7071,15 @@
   "dependencies": [
    "radiance.rebuke@1"
   ],
-  "status": "mapped",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "status": "tested",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-undead-radiant",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
-  "tests": []
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit"
+  ]
  },
  {
   "family": "enchantment",
@@ -7072,11 +7094,15 @@
   "dependencies": [
    "frost.chill@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7091,11 +7117,15 @@
   "dependencies": [
    "umbra.shadow_sight@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.passive",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments"
+  ]
  },
  {
   "family": "enchantment",
@@ -7110,11 +7140,15 @@
   "dependencies": [
    "stone.tunnel@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7130,14 +7164,11 @@
    "arcane.shield@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.physical-defense-reaction",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
    "test_m81_item_consumers.py::Consumers.test_deflection_recharges_spends_on_miss_and_replays_exactly"
@@ -7156,11 +7187,15 @@
   "dependencies": [
    "arcane.dispel@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_furnace_scepter_and_disjunction_rod"
+  ]
  },
  {
   "family": "enchantment",
@@ -7175,11 +7210,15 @@
   "dependencies": [
    "storm.gust@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7194,11 +7233,15 @@
   "dependencies": [
    "umbra.dread@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_windstep_dread_and_mercy"
+  ]
  },
  {
   "family": "enchantment",
@@ -7213,11 +7256,15 @@
   "dependencies": [
    "storm.dry@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7232,11 +7279,15 @@
   "dependencies": [
    "umbra.veil@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7251,11 +7302,15 @@
   "dependencies": [
    "storm.echo_locate@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7270,16 +7325,15 @@
   "dependencies": [
    "flame.fire_lash@1"
   ],
-  "status": "mapped",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "status": "tested",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-fire-damage",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
-  "tests": []
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit"
+  ]
  },
  {
   "family": "enchantment",
@@ -7294,11 +7348,15 @@
   "dependencies": [
    "flame.kindle@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7313,11 +7371,15 @@
   "dependencies": [
    "radiance.light@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7332,11 +7394,15 @@
   "dependencies": [
    "storm.featherfall@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.passive",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_falls_are_halved_while_the_ring_has_charges"
+  ]
  },
  {
   "family": "enchantment",
@@ -7351,11 +7417,15 @@
   "dependencies": [
    "umbra.disguise_self@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_benefits_on_the_wearer"
+  ]
  },
  {
   "family": "enchantment",
@@ -7370,11 +7440,15 @@
   "dependencies": [
    "flame.fire_ward@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7389,16 +7463,15 @@
   "dependencies": [
    "arcane.force_dart@1"
   ],
-  "status": "mapped",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "status": "tested",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-force-damage",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
-  "tests": []
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit"
+  ]
  },
  {
   "family": "enchantment",
@@ -7413,11 +7486,15 @@
   "dependencies": [
    "arcane.mage_hand@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7433,14 +7510,11 @@
    "flame.tempered_steel@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.tool-heat-wear",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m8_stream_b.py::StreamB.test_forged_memory_exact_vessel_wear_capacity_and_source"
   ]
@@ -7458,11 +7532,15 @@
   "dependencies": [
    "stone.fortify_structure@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_stasis_reinforcement_and_tempering"
+  ]
  },
  {
   "family": "enchantment",
@@ -7477,11 +7555,15 @@
   "dependencies": [
    "flame.furnace_heart@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_furnace_scepter_and_disjunction_rod"
+  ]
  },
  {
   "family": "enchantment",
@@ -7496,11 +7578,15 @@
   "dependencies": [
    "umbra.false_image@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.passive",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_ghost_edge_helps_the_first_melee_attack_of_an_encounter"
+  ]
  },
  {
   "family": "enchantment",
@@ -7515,11 +7601,15 @@
   "dependencies": [
    "frost.breathe_water@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_benefits_on_the_wearer"
+  ]
  },
  {
   "family": "enchantment",
@@ -7535,14 +7625,11 @@
    "frost.ice_bastion@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.resist-cold",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes"
   ]
@@ -7560,11 +7647,15 @@
   "dependencies": [
    "verdance.graft@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7579,11 +7670,15 @@
   "dependencies": [
    "radiance.hallowed_refuge@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_adaptation_and_places_lend_their_bonus"
+  ]
  },
  {
   "family": "enchantment",
@@ -7598,11 +7693,15 @@
   "dependencies": [
    "frost.glacial_harbor@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -7617,11 +7716,15 @@
   "dependencies": [
    "flame.warmth@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7636,11 +7739,15 @@
   "dependencies": [
    "verdance.herbal_insight@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7655,11 +7762,15 @@
   "dependencies": [
    "umbra.shadow_screen@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7675,14 +7786,11 @@
    "verdance.thorn_dart@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-natural-beast-damage",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m8_enchantments.py::Enchantments.test_huntsman_edge_uses_pinned_target_and_actual_weapon_lot"
   ]
@@ -7701,19 +7809,14 @@
    "stone.sharpen@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.edged-weapon-damage",
   "executable": true,
-  "acquisition": "synthetic fixed facility",
-  "evidence": "synthetic facility",
-  "blocked": {},
-  "pending": {
-   "production pairing (only the synthetic bench and dagger are reviewed)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_vessel_review_exempts_only_matching_form_and_keeps_drafts_gated",
    "test_integration.py::Facilities.test_native_keen_edge_acquisition_needs_the_authorized_fixed_facility_and_nothing_else",
-   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
    "test_m8_round2_b.py::Round2.test_binding_acquisition_fixed_capacity_and_expired_grant",
    "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc"
@@ -7732,11 +7835,15 @@
   "dependencies": [
    "flame.smelt@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7751,11 +7858,15 @@
   "dependencies": [
    "arcane.identify@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7770,11 +7881,15 @@
   "dependencies": [
    "verdance.living_bridge@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -7789,11 +7904,15 @@
   "dependencies": [
    "stone.mason_s_touch@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -7808,11 +7927,15 @@
   "dependencies": [
    "radiance.mend@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_windstep_dread_and_mercy"
+  ]
  },
  {
   "family": "enchantment",
@@ -7827,11 +7950,15 @@
   "dependencies": [
    "stone.mineral_filter@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7847,18 +7974,14 @@
    "umbra.afterimage@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py REACTION_CANDIDATES (ITEM_REACTION_V2)",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.mirror-sight",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
    "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
-   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
    "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
   ]
  },
@@ -7875,11 +7998,15 @@
   "dependencies": [
    "frost.fog_veil@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -7894,11 +8021,16 @@
   "dependencies": [
    "umbra.shade_mark@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Rows.test_every_number_comes_from_its_pinned_row",
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7913,11 +8045,15 @@
   "dependencies": [
    "verdance.orchard_bloom@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -7932,11 +8068,15 @@
   "dependencies": [
    "stone.ore_appraisal@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -7952,11 +8092,15 @@
    "radiance.greater_mend@1",
    "verdance.accelerate_recovery@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_reliquary_and_physicians_rest"
+  ]
  },
  {
   "family": "enchantment",
@@ -7971,16 +8115,15 @@
   "dependencies": [
    "stone.metal_bend@1"
   ],
-  "status": "mapped",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "status": "tested",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-penetration",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
-  "tests": []
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit"
+  ]
  },
  {
   "family": "enchantment",
@@ -7995,11 +8138,15 @@
   "dependencies": [
    "stone.stone_brace@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8014,11 +8161,15 @@
   "dependencies": [
    "verdance.pollinate@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_adaptation_and_places_lend_their_bonus"
+  ]
  },
  {
   "family": "enchantment",
@@ -8033,11 +8184,15 @@
   "dependencies": [
    "frost.preserve@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8052,11 +8207,15 @@
   "dependencies": [
    "umbra.phantom_legion@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -8071,11 +8230,15 @@
   "dependencies": [
    "radiance.purify@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8090,11 +8253,15 @@
   "dependencies": [
    "storm.sound_mask@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -8110,14 +8277,11 @@
    "stone.stoneskin@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.armor-dr",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m8_enchantments.py::Enchantments.test_passive_armor_load_dr_and_resistance_keep_separate_scopes"
   ]
@@ -8136,14 +8300,11 @@
    "arcane.mana_transfer@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.bound-storage-i",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment"
   ]
@@ -8162,14 +8323,11 @@
    "arcane.mana_transfer@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.bound-storage-ii",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m8_round2_b.py::Round2.test_quarantine_does_not_refill_on_repeated_draws"
   ]
@@ -8187,11 +8345,15 @@
   "dependencies": [
    "radiance.greater_mend@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_reliquary_and_physicians_rest"
+  ]
  },
  {
   "family": "enchantment",
@@ -8206,11 +8368,15 @@
   "dependencies": [
    "frost.rime_slick@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -8225,11 +8391,15 @@
   "dependencies": [
    "verdance.root_grip@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -8244,11 +8414,15 @@
   "dependencies": [
    "storm.wind_sail@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -8263,11 +8437,15 @@
   "dependencies": [
    "radiance.sanitary_seal@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8282,11 +8460,15 @@
   "dependencies": [
    "verdance.sprout@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8301,11 +8483,15 @@
   "dependencies": [
    "stone.seismic_listen@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8320,11 +8506,15 @@
   "dependencies": [
    "arcane.alarm@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8340,11 +8530,15 @@
    "umbra.shadow_screen@1",
    "storm.silence@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -8359,11 +8553,15 @@
   "dependencies": [
    "storm.flight@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_benefits_on_the_wearer"
+  ]
  },
  {
   "family": "enchantment",
@@ -8378,11 +8576,15 @@
   "dependencies": [
    "flame.forgehand@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -8397,11 +8599,15 @@
   "dependencies": [
    "flame.smoke_vent@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8416,11 +8622,15 @@
   "dependencies": [
    "flame.solar_furnace@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8435,11 +8645,15 @@
   "dependencies": [
    "arcane.spatial_satchel@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.passive",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments"
+  ]
  },
  {
   "family": "enchantment",
@@ -8454,11 +8668,15 @@
   "dependencies": [
    "arcane.spatial_satchel@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.passive",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments"
+  ]
  },
  {
   "family": "enchantment",
@@ -8473,11 +8691,15 @@
   "dependencies": [
    "storm.whisper@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8492,11 +8714,15 @@
   "dependencies": [
    "frost.cryostasis@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_stasis_reinforcement_and_tempering"
+  ]
  },
  {
   "family": "enchantment",
@@ -8512,14 +8738,11 @@
    "radiance.courage@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.supernatural-fear",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m81_item_consumers.py::Consumers.test_steady_heart_native_fear_and_duplicate_lots",
    "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
@@ -8539,11 +8762,15 @@
   "dependencies": [
    "stone.gravel_grip@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -8559,11 +8786,15 @@
    "flame.tempered_steel@1",
    "stone.metal_weave@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_tempering_frame_aids_one_smithing_project"
+  ]
  },
  {
   "family": "enchantment",
@@ -8578,11 +8809,15 @@
   "dependencies": [
    "storm.weather_turn@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -8597,11 +8832,15 @@
   "dependencies": [
    "frost.thaw@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8616,14 +8855,15 @@
   "dependencies": [
    "flame.heat_sink@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "pending": {
-   "stable incoming fire-component identity (no ruling yet)": "E-COMPONENT-KEY"
-  },
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.harm",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_thermal_shunt_halves_one_fire_component_once"
+  ]
  },
  {
   "family": "enchantment",
@@ -8638,11 +8878,15 @@
   "dependencies": [
    "arcane.gateway@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Gate.test_threshold_gate_joins_two_charged_fixtures"
+  ]
  },
  {
   "family": "enchantment",
@@ -8657,16 +8901,15 @@
   "dependencies": [
    "storm.lightning_chain@1"
   ],
-  "status": "mapped",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "status": "tested",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-lightning-damage",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
-  "tests": []
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit"
+  ]
  },
  {
   "family": "enchantment",
@@ -8681,11 +8924,15 @@
   "dependencies": [
    "verdance.scent_trail@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8700,11 +8947,15 @@
   "dependencies": [
    "arcane.arcane_seal@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8719,11 +8970,15 @@
   "dependencies": [
    "umbra.mask_presence@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -8738,11 +8993,15 @@
   "dependencies": [
    "umbra.unseen_sanctuary@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "enchantment",
@@ -8757,11 +9016,15 @@
   "dependencies": [
    "stone.bulwark@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.passive",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments"
+  ]
  },
  {
   "family": "enchantment",
@@ -8776,11 +9039,15 @@
   "dependencies": [
    "umbra.invisibility@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_benefits_on_the_wearer"
+  ]
  },
  {
   "family": "enchantment",
@@ -8796,14 +9063,11 @@
    "radiance.mend@1"
   ],
   "status": "tested",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.enter-dying",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
   "tests": [
    "test_m81_item_consumers.py::Consumers.test_ward_uses_one_charge_on_lethal_transition_without_healing_or_reaction"
   ]
@@ -8821,11 +9085,15 @@
   "dependencies": [
    "storm.wind_compass@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Utility.test_uses_without_a_number_keep_their_conditions_and_time"
+  ]
  },
  {
   "family": "enchantment",
@@ -8840,11 +9108,15 @@
   "dependencies": [
    "storm.wind_step@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Active.test_windstep_dread_and_mercy"
+  ]
  },
  {
   "family": "enchantment",
@@ -8859,16 +9131,15 @@
   "dependencies": [
    "frost.ice_lance@1"
   ],
-  "status": "mapped",
-  "mapping": "engine/bindings.py CATALOGUE_BINDINGS",
+  "status": "tested",
+  "mapping": "engine/bindings.py",
   "family_handler": "M8D.binding.weapon-cold-damage",
   "executable": true,
-  "acquisition": "none",
-  "evidence": "synthetic prebound",
-  "blocked": {
-   "acquisition (binding technique)": "B-ACQUIRE"
-  },
-  "tests": []
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit"
+  ]
  },
  {
   "family": "enchantment",
@@ -8883,11 +9154,15 @@
   "dependencies": [
    "frost.frost_ward@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scope",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Checks.test_claimed_check_scopes"
+  ]
  },
  {
   "family": "enchantment",
@@ -8902,11 +9177,15 @@
   "dependencies": [
    "radiance.guiding_light@1"
   ],
-  "status": "staged",
-  "work_group": "enchantment: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/enchanting.py WORKS",
+  "family_handler": "S6.scene",
+  "executable": true,
+  "acquisition": "binding technique",
+  "evidence": "synthetic bound item",
+  "tests": [
+   "test_m8_enchanting.py::Places.test_effects_fixed_in_the_scene"
+  ]
  },
  {
   "family": "equipment-materials",
@@ -9185,6 +9464,7 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -10935,7 +11215,6 @@
    "test_m8_stream_b.py::StreamB.test_wax_follows_lot_across_restore_replay_and_transfer",
    "test_m8_stream_b.py::StreamB.test_wax_refuses_invalid_target_interruption_and_expired_cover",
    "test_m8_stream_b.py::StreamB.test_timed_treatment_preserves_assigned_work_and_pause_credit",
-   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel",
    "test_qa_p2_consolidated.py::TimedDecisionBarrier.test_instantaneous_use_and_ordinary_elapsed_time_are_unchanged",
    "test_qa_p2_consolidated.py::TransitTransfer.test_items_are_handed_only_to_a_creature_sharing_effective_presence",
    "test_qa_p2_final.py::ArrivalDuringTimedActions.test_wax_completing_at_the_arrival_second",
@@ -12533,6 +12812,7 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -12643,6 +12923,7 @@
    "contextual use": "DM-CONTEXT"
   },
   "tests": [
+   "test_m8_enchanting.py::Gate.test_threshold_gate_joins_two_charged_fixtures",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -13121,8 +13402,7 @@
    "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
    "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
-   "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs",
-   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
+   "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
   ]
  },
  {
@@ -13204,8 +13484,7 @@
   },
   "tests": [
    "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment",
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
-   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
  },
  {
@@ -13233,8 +13512,7 @@
   },
   "tests": [
    "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment",
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
-   "test_m8_stream_b.py::StreamB.test_scoped_candidates_require_native_provenance_and_the_actual_vessel"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
  },
  {
@@ -14951,6 +15229,7 @@
   "tests": [
    "test_m4.py::M4.test_review_catalogue_and_import_atomicity",
    "test_m8_creatures.py::Creatures.test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling",
+   "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
   ]
  },
@@ -22462,11 +22741,15 @@
   "dependencies": [
    "enchant.adaptation_cloak@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22481,11 +22764,15 @@
   "dependencies": [
    "enchant.beacon_lens@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22500,11 +22787,15 @@
   "dependencies": [
    "enchant.briar_guard@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22519,11 +22810,15 @@
   "dependencies": [
    "enchant.calm_rein@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22538,11 +22833,15 @@
   "dependencies": [
    "enchant.cinder_compass@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22557,11 +22856,15 @@
   "dependencies": [
    "enchant.clear_condenser@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22576,11 +22879,15 @@
   "dependencies": [
    "enchant.clear_thought@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22595,11 +22902,15 @@
   "dependencies": [
    "enchant.cold_archive@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22614,11 +22925,15 @@
   "dependencies": [
    "enchant.consecrated_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22633,11 +22948,15 @@
   "dependencies": [
    "enchant.cool_cup@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22652,11 +22971,15 @@
   "dependencies": [
    "enchant.darkglass@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22671,11 +22994,15 @@
   "dependencies": [
    "enchant.deepwork_frame@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22690,11 +23017,15 @@
   "dependencies": [
    "enchant.deflection_band@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22709,11 +23040,15 @@
   "dependencies": [
    "enchant.disjunction_rod@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22728,11 +23063,15 @@
   "dependencies": [
    "enchant.draught_fan@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22747,11 +23086,15 @@
   "dependencies": [
    "enchant.dread_seal@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22766,11 +23109,15 @@
   "dependencies": [
    "enchant.dryweave@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22785,11 +23132,15 @@
   "dependencies": [
    "enchant.duskweave@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22804,11 +23155,15 @@
   "dependencies": [
    "enchant.echo_chamber@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22823,11 +23178,15 @@
   "dependencies": [
    "enchant.ember_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22842,11 +23201,15 @@
   "dependencies": [
    "enchant.ember_key@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22861,11 +23224,15 @@
   "dependencies": [
    "enchant.everglow@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22880,11 +23247,15 @@
   "dependencies": [
    "enchant.fallcatch_ring@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22899,11 +23270,15 @@
   "dependencies": [
    "enchant.false_face_brooch@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22918,11 +23293,15 @@
   "dependencies": [
    "enchant.firesafe_apron@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22937,11 +23316,15 @@
   "dependencies": [
    "enchant.force_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22956,11 +23339,15 @@
   "dependencies": [
    "enchant.force_grip@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22975,11 +23362,15 @@
   "dependencies": [
    "enchant.forged_memory@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -22994,11 +23385,15 @@
   "dependencies": [
    "enchant.foundation_rune@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23013,11 +23408,15 @@
   "dependencies": [
    "enchant.furnace_scepter@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23032,11 +23431,15 @@
   "dependencies": [
    "enchant.ghost_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23051,11 +23454,15 @@
   "dependencies": [
    "enchant.gill_pendant@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23070,11 +23477,15 @@
   "dependencies": [
    "enchant.glacial_plate@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23089,11 +23500,15 @@
   "dependencies": [
    "enchant.graft_knife@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23108,11 +23523,15 @@
   "dependencies": [
    "enchant.hallowed_threshold@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23127,11 +23546,15 @@
   "dependencies": [
    "enchant.harbor_anchor@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23146,11 +23569,15 @@
   "dependencies": [
    "enchant.hearthstone@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23165,11 +23592,15 @@
   "dependencies": [
    "enchant.herbal_lens@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23184,11 +23615,15 @@
   "dependencies": [
    "enchant.hidden_compartment@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23203,11 +23638,15 @@
   "dependencies": [
    "enchant.huntsman_s_point@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23222,16 +23661,14 @@
   "dependencies": [
    "enchant.keen_edge@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "engine/bindings.py technique_plan",
-  "family_handler": "B12.facility",
+  "family_handler": "S6.technique",
   "executable": true,
-  "acquisition": "synthetic fixed facility",
-  "evidence": "synthetic facility",
-  "pending": {
-   "production pairing (only the synthetic bench and dagger are reviewed)": "B-ACQUIRE"
-  },
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
   "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill"
   ]
  },
@@ -23248,11 +23685,15 @@
   "dependencies": [
    "enchant.kiln_heart@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23267,11 +23708,15 @@
   "dependencies": [
    "enchant.lens_of_appraisal@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23286,11 +23731,15 @@
   "dependencies": [
    "enchant.living_span@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23305,11 +23754,15 @@
   "dependencies": [
    "enchant.mason_s_measure@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23324,11 +23777,15 @@
   "dependencies": [
    "enchant.merciful_band@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23343,11 +23800,15 @@
   "dependencies": [
    "enchant.mineral_sieve@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23362,11 +23823,15 @@
   "dependencies": [
    "enchant.mirror_guard@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23381,11 +23846,15 @@
   "dependencies": [
    "enchant.mist_cloak@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23400,11 +23869,15 @@
   "dependencies": [
    "enchant.night_ink@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23419,11 +23892,15 @@
   "dependencies": [
    "enchant.orchard_covenant@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23438,11 +23915,15 @@
   "dependencies": [
    "enchant.ore_needle@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23457,11 +23938,15 @@
   "dependencies": [
    "enchant.physician_s_rest@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23476,11 +23961,15 @@
   "dependencies": [
    "enchant.piercing_point@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23495,11 +23984,15 @@
   "dependencies": [
    "enchant.plumb_charm@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23514,11 +24007,15 @@
   "dependencies": [
    "enchant.pollinator_frame@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23533,11 +24030,15 @@
   "dependencies": [
    "enchant.preserver_chest@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23552,11 +24053,15 @@
   "dependencies": [
    "enchant.procession_of_echoes@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23571,11 +24076,15 @@
   "dependencies": [
    "enchant.purity_basin@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23590,11 +24099,15 @@
   "dependencies": [
    "enchant.quiet_sole@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23609,11 +24122,15 @@
   "dependencies": [
    "enchant.reinforced_harness@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23628,11 +24145,15 @@
   "dependencies": [
    "enchant.reservoir_i@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23647,11 +24168,15 @@
   "dependencies": [
    "enchant.reservoir_ii@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23666,11 +24191,15 @@
   "dependencies": [
    "enchant.restorative_reliquary@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23685,11 +24214,15 @@
   "dependencies": [
    "enchant.rime_treads@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23704,11 +24237,15 @@
   "dependencies": [
    "enchant.root_hook@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23723,11 +24260,15 @@
   "dependencies": [
    "enchant.sailkeeper@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23742,11 +24283,15 @@
   "dependencies": [
    "enchant.sanitary_vessel@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23761,11 +24306,15 @@
   "dependencies": [
    "enchant.seed_keeper@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23780,11 +24329,15 @@
   "dependencies": [
    "enchant.seismic_plate@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23799,11 +24352,15 @@
   "dependencies": [
    "enchant.sentinel_chime@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23818,11 +24375,15 @@
   "dependencies": [
    "enchant.silent_screen@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23837,11 +24398,15 @@
   "dependencies": [
    "enchant.sky_harness@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23856,11 +24421,15 @@
   "dependencies": [
    "enchant.smith_s_hand@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23875,11 +24444,15 @@
   "dependencies": [
    "enchant.smoke_draw@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23894,11 +24467,15 @@
   "dependencies": [
    "enchant.solar_crucible@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23913,11 +24490,15 @@
   "dependencies": [
    "enchant.spatial_coffer@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23932,11 +24513,15 @@
   "dependencies": [
    "enchant.spatial_pouch@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23951,11 +24536,15 @@
   "dependencies": [
    "enchant.speaking_horn@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23970,11 +24559,15 @@
   "dependencies": [
    "enchant.stasis_casket@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -23989,11 +24582,15 @@
   "dependencies": [
    "enchant.steady_heart@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24008,11 +24605,15 @@
   "dependencies": [
    "enchant.surefoot_sole@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24027,11 +24628,15 @@
   "dependencies": [
    "enchant.tempering_frame@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24046,11 +24651,15 @@
   "dependencies": [
    "enchant.tempest_bell@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24065,11 +24674,15 @@
   "dependencies": [
    "enchant.thawing_clasp@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24084,11 +24697,15 @@
   "dependencies": [
    "enchant.thermal_shunt@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24103,11 +24720,15 @@
   "dependencies": [
    "enchant.threshold_gate@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24122,11 +24743,15 @@
   "dependencies": [
    "enchant.thunder_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24141,11 +24766,15 @@
   "dependencies": [
    "enchant.trail_locket@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24160,11 +24789,15 @@
   "dependencies": [
    "enchant.true_mark@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24179,11 +24812,15 @@
   "dependencies": [
    "enchant.unremarkable_finish@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24198,11 +24835,15 @@
   "dependencies": [
    "enchant.unseen_pavilion@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24217,11 +24858,15 @@
   "dependencies": [
    "enchant.unyielding_shield@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24236,11 +24881,15 @@
   "dependencies": [
    "enchant.vanishing_mantle@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24255,11 +24904,15 @@
   "dependencies": [
    "enchant.ward_of_the_last_breath@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24274,11 +24927,15 @@
   "dependencies": [
    "enchant.wind_vane@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24293,11 +24950,15 @@
   "dependencies": [
    "enchant.windstep_boots@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_three"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24312,11 +24973,15 @@
   "dependencies": [
    "enchant.winter_edge@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_four"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24331,11 +24996,15 @@
   "dependencies": [
    "enchant.winter_lining@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_two"
+  ]
  },
  {
   "family": "binding-technique",
@@ -24350,11 +25019,15 @@
   "dependencies": [
    "enchant.witness_lamp@1"
   ],
-  "status": "staged",
-  "work_group": "binding-technique: family triage pending",
-  "tests": [],
-  "executable": false,
-  "acquisition": "none"
+  "status": "tested",
+  "mapping": "engine/bindings.py technique_plan",
+  "family_handler": "S6.technique",
+  "executable": true,
+  "acquisition": "learned",
+  "evidence": "synthetic fixed facility",
+  "tests": [
+   "test_m8_enchanting.py::Techniques.test_techniques_one"
+  ]
  },
  {
   "family": "recipe",
@@ -28244,6 +28917,7 @@
   },
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
+   "test_m8_enchanting.py::Techniques.test_tempering_frame_aids_one_smithing_project",
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
    "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
    "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use",
@@ -37837,7 +38511,7 @@
    "test_m82_limited_use.py::Lifecycle.test_turn_and_round_scopes_reset_only_at_their_native_boundary",
    "test_m8_consumables.py::Doses.test_a_venom_veil_acts_on_the_first_damaging_hit_only",
    "test_m8_consumables.py::Shops.test_stocked_doses_state_their_maker_and_farstep_reaches_its_anchor",
-   "test_m8_enchantments.py::Enchantments.test_all_authored_rows_and_independent_techniques",
+   "test_m8_enchanting.py::Passive.test_weapon_bindings_add_their_own_damage_to_a_hit",
    "test_m8_enchantments.py::Enchantments.test_synthetic_technique_uses_native_binding_and_exact_bill",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
@@ -38302,6 +38976,7 @@
   ],
   "blocked": {},
   "tests": [
+   "test_m8_enchanting.py::Passive.test_ghost_edge_helps_the_first_melee_attack_of_an_encounter",
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
    "test_m8_equipment.py::Equipment.test_weapon_properties",
    "test_m8_equipment.py::Equipment.test_concealable_weapon_gives_advantage_to_conceal_it",

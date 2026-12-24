@@ -150,7 +150,7 @@ def end_item_effect(db, a):
     fields(a, ("op", "effect", "reason", "public"))
     label(a["reason"], 2000)
     found = db.execute("SELECT spell,channel FROM effect WHERE id=?", (label(a["effect"]),)).fetchone()
-    require(found and (found["spell"].startswith("consumable.") or found["spell"].startswith("creature.")   # a duplicate touched, dim light lost
+    require(found and (found["spell"].startswith(("consumable.", "enchant.")) or found["spell"].startswith("creature.")   # a duplicate touched, dim light lost
                        and (found["channel"].startswith("place:") or found["channel"] == "state:invisible")), "unknown item effect")
     require(not found["channel"].startswith("lockout:"), "a waiting interval does not end early")
     stop_effect(db, a["effect"])
@@ -205,6 +205,11 @@ def destroy(db, f):
     from . import adjudication as adj, encounter as e
     for s in db.execute("SELECT effect FROM feature WHERE subject_feature=? AND effect IS NOT NULL", (f["id"],)).fetchall():
         e.stop_effect(db, s[0])
+    for s in db.execute("SELECT * FROM feature WHERE subject_feature=? AND effect IS NULL AND hold IS NULL", (f["id"],)).fetchall():
+        db.execute("DELETE FROM feature WHERE id=?", (s["id"],))
+    if (f["source"] or "").startswith("enchant.") and f["subject_feature"]:
+        from .enchanting import unreinforce
+        unreinforce(db, f)
     if f["effect"]:
         e.stop_effect(db, f["effect"])
     elif f["hold"]:
@@ -463,6 +468,9 @@ def audit(db):
                     and t == spec["place"] and eff["caster"] == eff["target"] == f["owner"] and eff["power"] == 0
                     and eff["concentration"] == int(spec["concentration"]) and f["hp"] is None and f["dr"] == 0
                     and f["hold"] is None and f["subject_actor"] is None and f["subject_feature"] is None, "invalid creature effect at a place")
+        elif (f["source"] or "").startswith("enchant."):   # section 6: what an enchantment placed
+            from .enchanting import audit_feature
+            audit_feature(db, f, t, db.execute("SELECT * FROM effect WHERE id=?", (f["effect"],)).fetchone() if f["effect"] else None)
         else:   # what one dose placed: the reviewed program's own numbers, and its effect's owner and strength
             ref = {"id": f["source"], "version": f["source_version"]}
             prog = consumable_program(ref, c.record(db, ref, {"consumable"})) if f["source"] else None

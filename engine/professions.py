@@ -205,11 +205,13 @@ def item_states(db, viewer):
     from .features import where
     out = [dict(effect=r["id"], item=r["spell"], effect_on="you", kind=r["channel"].split(":", 1)[-1], power=r["power"], ends=r["due"],
                 **({} if r["prompt"] == "Private effect expires" else {"note": r["prompt"]})) for r in db.execute(
-        "select e.*,s.due,s.prompt from effect e join scheduled s on s.id=e.expiry where e.target=? and e.spell like 'consumable.%' "
+        "select e.*,s.due,s.prompt from effect e join scheduled s on s.id=e.expiry where e.target=? and (e.spell like 'consumable.%' or e.spell like 'enchant.%' and e.channel not like 'lockout:%') "
         "and e.id not in (select effect from feature where effect is not null) order by s.due,e.id", (viewer,))]
     for f in db.execute("select f.*,s.due from feature f left join effect e on e.id=f.effect left join scheduled s on s.id=e.expiry "
                         "where f.place=? and f.kind='enclosure' and f.origin='dm' order by f.id", (where(db, viewer),)):
         t = json.loads(f["terms"])
+        if t.get("illusion") and f["owner"] != viewer:   # others learn of an illusion from the fiction
+            continue
         out.append(dict(item=f["source"], effect_on="this place", feature=f["id"], at=f["label"], **t,
                         **({"effect": f["effect"], "ends": f["due"]} if f["effect"] else {})))
     return out
@@ -219,6 +221,9 @@ def sees_by_item(db, ident, light, distance):
     """Dusk eye: ordinary dim light as daylight. Night salve and the sight adaptation: ordinary darkness, to their range."""
     if light not in ("ordinary_dim", "ordinary_darkness"):
         return False
+    from .enchanting import sees
+    if sees(db, ident, light, integer(distance)):   # Darkglass
+        return True
     channel = "state:dark_sight"
     if light == "ordinary_dim" and db.execute("select 1 from effect where target=? and channel='state:dim_sight'", (ident,)).fetchone():
         return True
@@ -799,6 +804,7 @@ def project_action(db,actor,a,rolls):
             aid=eq.focus_bonus(db,actor,"enchanting",currents)
         if "resin" in project and "last_degree" not in project:
             aid += 2  # The one authored check; subsequent rework uses its ordinary interval and check.
+        if project.get("tempered"): aid+=2   # Tempering Frame, to the final Smithing check
         quality_dc=QUALITY_DC[q] if p["type"] in ("craft","alchemy") else 0
         if mundane_object(db,data):
             # M8.1 perks: Methodical Craftsman (+2; the known recipe and validated station are the design and tools),
@@ -866,8 +872,8 @@ def validate_projects(db,actor,ident=None):
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint","method"))
-        require(proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint","method","tempered"))
+        require(proj.get("tempered",True) is True and proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
         if "imprint" in proj:
             validate_imprint(db, data["outputs"][0]["entry"], proj["imprint"])
@@ -1001,6 +1007,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
     from .adjudication import projection
     a=dict(a);visibility=a.pop("roll_visibility",{})
     op=a["op"]
+    from .enchanting import released
     params={"move_item":("lot","count","location"),"transfer_item":("lot","count","target","new_lot"),"wear_item":("lot","points","event"),
             "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
@@ -1049,6 +1056,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             elif free_draw and actor.get("draw_round")!=battle["round"]: actor["draw_round"]=battle["round"]
             elif free_draw and quick_draw(db,ident,actor,line): pass
             else: combat.consume_turn(db,ident)
+        if dest!=eq.where(line) and "new_lot" not in a: released(db,ident,line)
         eq.move(db,actor,a)
     elif op=="transfer_item":
         require(a["target"]!=ident,"use move_item for owned inventory")
@@ -1057,6 +1065,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
         require(colocated(db,[ident,a["target"]]),"recipient not at same place")
         line=eq.lot(actor,a["lot"]);n=qty.validate(a,kernel.lookup(db,line["entry"]["id"],line["entry"]["version"]))
         require(eq.where(line) in eq.ON_BODY,"item not present")
+        released(db, ident, line)
         eq.transfer_tree(db, actor, target, line, identifier(a["new_lot"]), n)
         target["carried_g"]=eq.mass(db,target);c.clamp(db,target,a["target"]);combat.save(db,a["target"],target)
     elif op=="wear_item":
@@ -1087,6 +1096,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
         require(eq.where(g) in eq.ON_BODY and a["binding"] in g.get("enchants",[]),"binding unavailable")
         require(not any(p["vessel"] == a["lot"] and p["status"] in ("working", "choice")
                         for p in actor.get("projects", {}).values()), "committed vessel")
+        released(db, ident, g, a["binding"])
         if "experiment" in g:
             plan = recipe(db, g["experiment"]["recipe"])["production"]
             require(plan["binding"] == a["binding"], "remove experimental effect first")

@@ -581,7 +581,7 @@ def spell_modifiers(db, action, context, *, cause=None, enhancements=None):
     bonus, advantage, spells, groups = 0, False, set(), set()
     for ident in ids:
         row = db.execute("select * from effect where id=? and channel like 'check:%'", (label(ident),)).fetchone()
-        source = db.execute("select place from feature where effect=?", (ident,)).fetchone() if row and row["spell"].startswith("consumable.") else None
+        source = db.execute("select place from feature where effect=?", (ident,)).fetchone() if row and row["spell"].startswith(("consumable.","enchant.")) else None
         if source:   # a fixed source (sanctuary incense) serves whoever is there, and nobody who has left
             from .features import where
             require(where(db, action["actor"]) == source["place"], "the source is not here")
@@ -592,6 +592,9 @@ def spell_modifiers(db, action, context, *, cause=None, enhancements=None):
         if row["spell"].startswith("consumable."):
             from .catalogue_map import consumable_program
             scope = consumable_program(ref, record(db, ref, {"consumable"}))["scopes"][row["channel"][6:]]
+        elif row["spell"].startswith("enchant."):
+            from .enchanting import scope_of
+            scope = scope_of(row["channel"])
         else:
             scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][6:]]
         # Quiet Mind's pinned magical-fear bonus has the same condition and capability as Steady Heart.
@@ -630,7 +633,10 @@ def linked_modifiers(db, action, actor, context):
         row = db.execute("select * from effect where id=? and channel like 'linked:%'", (label(ident),)).fetchone()
         require(row and row["target"] == subject, "the linked benefit is not on this subject")
         ref = {"id": row["spell"], "version": row["version"]}
-        scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][7:]]
+        if row["spell"].startswith("enchant."):
+            from .enchanting import scope_of
+            scope = scope_of(row["channel"])
+        else: scope = spell_program(ref, record(db, ref, {"spell"}))["scopes"][row["channel"][7:]]
         require(scope["skills"] == ["any"] or action["skill"] in scope["skills"], "effect does not cover this skill")
         require(context in scope["contexts"], "effect does not cover this kind of check")
         group = scope.get("exclusive", row["spell"])
@@ -1088,6 +1094,7 @@ def validate_actor(db,ident,actor):
         else: fields(item["mundane"],("topic","skill","hours"));integer(item["mundane"]["hours"],1,1000)
     from .techniques import validate as validate_techniques
     validate_techniques(db,actor)
+    if "ghost_edge" in actor: label(actor["ghost_edge"])   # the encounter whose first melee attack is spent
     if "npc" in actor: validate_npc(db,ident,actor)
     elif "creature" not in actor:
         fields(actor["profile"],PROFILE)

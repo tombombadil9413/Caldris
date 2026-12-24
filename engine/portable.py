@@ -30,7 +30,7 @@ M83_FILES={"engine/features.py","engine/m83-schema.sql"}
 # M8.3 (schema 10) archives keep their exact layout and are upgraded.
 M84_FILES={"engine/antimagic.py","engine/m84-schema.sql","engine/zones.py"}
 # M8.5 layout revision (schema 11 unchanged): the finished catalogues' runtime. M8.4 archives keep their exact layout.
-M85_FILES={"engine/techniques.py"}
+M85_FILES={"engine/techniques.py","engine/enchanting.py"}
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.

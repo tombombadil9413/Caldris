@@ -199,32 +199,6 @@ class StreamB(unittest.TestCase):
         for who, event in out["targets"].items():
             self.assertEqual(c.load(self.db, who)["resources"]["hp"], before[who] - event["damage"])
 
-    def test_scoped_candidates_require_native_provenance_and_the_actual_vessel(self):
-        vessels = {
-            "clothing": ("item.work_tunic", "torso"),
-            "footwear": ("item.leather_boots", "feet"),
-            "armor": ("armor.leather", "torso"),
-            "focus": ("focus.arcane_lens_sphere", "right"),
-        }
-        for key, (_, vessel, purpose, context, skills) in bindings.SCOPED_CANDIDATES.items():
-            with self.subTest(key=key):
-                actor = c.load(self.db, "pc")
-                item, slot = vessels[vessel]
-                g = dict(entry=ref(item), count=1, lot="borrowed", location=slot, enchants=[ref(key)])
-                actor["gear"].append(g)
-                scope = bindings.scoped_candidate(self.db, actor, "borrowed", ref(key), purpose, cause=purpose)
-                self.assertEqual((scope["amount"], scope["contexts"], scope["skills"]), (2, (context,), skills))
-                with self.assertRaisesRegex(ValueError, "native cause"):
-                    bindings.scoped_candidate(self.db, actor, "borrowed", ref(key), purpose, cause=None)
-                if vessel == "focus":
-                    actor["aptitude"] = "Unkindled"
-                    with self.assertRaisesRegex(ValueError, "Kindled scope"):
-                        bindings.scoped_candidate(self.db, actor, "borrowed", ref(key), purpose, cause=purpose)
-                g["disabled"] = {key: "overload"}
-                with self.assertRaisesRegex(ValueError, "not active"):
-                    bindings.scoped_candidate(self.db, actor, "borrowed", ref(key), purpose, cause=purpose)
-                self.assertIsNone(bindings.catalogue_effect(ref(key), c.record(self.db, ref(key), {"enchantment"})))
-
 
 class StreamBAncestry(unittest.TestCase):
     setUp = ancestry_tests.Runtime.setUp

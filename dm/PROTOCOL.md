@@ -174,6 +174,31 @@ DM actions between fights:
   lists orders the character is using, and `surroundings` takes `pace` or `injury_pain` with a penalty.
 - `research` with `mundane`: {topic, skill, hours} starts nonmagical research.
 
+### Enchanted items
+
+`use_binding`: {actor, lot, binding, reason, scene, public} uses one enchantment. The engine takes the action or time and the
+charge or mana, and returns the authored effect and limits. If the conditions are wrong, the refusal lists the exact
+`confirmed` text; confirm it only if it is true in the scene.
+
+| Enchantment | Extra `scene` terms |
+|---|---|
+| fixed in a place | `at`: where |
+| with a range | `distance_m` |
+| Adaptation Cloak | `against`: heat or cold |
+| Dread Seal | `target`, `distance_m`, optional `resistance` |
+| Merciful Band, Physician's Rest, Restorative Reliquary | `patient`; the reliquary also takes `injury_id` |
+| Furnace Scepter | `exposed`: [{target, basis, distance_m, harm, cover}] |
+| Disjunction Rod | `effect`, `distance_m`, `observed`: sense or attested |
+| Stasis Casket | `occupant` |
+| Threshold Gate | `partner` (the other gate's lot), `distance_m`, `travellers` |
+| Foundation Rune | `feature` · Tempering Frame: `project` |
+
+- A fixture must be set down first: `move_item` to `ground/` plus the place id. Moving it ends its effect.
+- A passive +2 is claimed on the check: `trait_scopes` [{source, purpose, lot}]. A place's or cloak's bonus is claimed in `effects`.
+- Thermal Shunt goes inside the `harm` terms as `shunt`: {lot, binding}. The fall ring, Ghost Edge, the shield and Darkglass
+  work by themselves.
+- Binding a new item: learn the technique, then `start_project` at an artifice shop where the character has a grant.
+
 ### Surroundings and ancestry
 
 You state the circumstance and its penalty; the engine decides whether the character's ancestry or an active sight salve changes it. Never apply an ancestry trait yourself as well.

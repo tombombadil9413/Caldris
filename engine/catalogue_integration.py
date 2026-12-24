@@ -204,8 +204,7 @@ def binding_review(db,actor_id,lot_id,binding_ref):
     form="needs authored compatibility"
     if category in ("weapon","focus","shield","armor"):
         form="matching class" if vessel["kind"]==category else "incompatible class"
-    elif category=="container" and data.get("container"): form="matching class"
-    elif category=="fixture" and eq.outer_location(actor,lot) in eq.ON_BODY: form="incompatible portable vessel"
+    elif vessel["kind"]=="equipment": form="matching class"
     effect = bindings.catalogue_effect(binding_ref, definition["data"])
     if effect and form == "matching class":
         try:

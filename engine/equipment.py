@@ -149,7 +149,8 @@ def load_band(load,capacity,thresholds,names):
 
 
 def energized(db, actor, include_suppressed_load=False):
-    from .bindings import definition, scope_compatible
+    from .bindings import definition
+    from .enchanting import placed_right
     for line in actor["gear"]:
         if not active(line):
             continue
@@ -166,7 +167,7 @@ def energized(db, actor, include_suppressed_load=False):
                 continue
             if "tool_wear" in binding and where(line) not in HAND:
                 continue
-            if "scope_form" in binding and not scope_compatible(db, line, binding["scope_form"], active=True):
+            if "form" in binding and not placed_right(db, line, binding["form"]):
                 continue
             location = binding.get("reaction_location")
             if (location == "held" and where(line) not in HAND
@@ -202,6 +203,7 @@ def effects(db, actor):
 def mass_micrograms(db,actor):
     if not any(where(g).startswith("inside/") for g in actor["gear"]):
         return sum(c.record(db,g["entry"],c.GEAR)["mass_g"]*qty.amount(g) for g in actor["gear"] if where(g) in ON_BODY)
+    from .enchanting import compartment
     by_key={identity(g):g for g in actor["gear"]}
     weights={};volumes={};total=0
     for g in actor["gear"]:
@@ -218,6 +220,12 @@ def mass_micrograms(db,actor):
             visited.add(parent)
             bag=by_key[parent]
             limits=c.record(db,bag["entry"],c.GEAR).get("container")
+            bound=compartment(db,bag)
+            if bound:
+                limits=bound
+                # No catalogue item states a volume. Both authored compartments allow 1.5 ml per gram, so an item without
+                # one is counted at that density and the weight limit decides (S6).
+                if volume is None: volume=weight*3//2
             require(limits and bag["count"]==1,"individual container required")
             require(not (spatial and limits["spatial"]),"nested spatial storage unsupported")
             spatial=spatial or limits["spatial"]

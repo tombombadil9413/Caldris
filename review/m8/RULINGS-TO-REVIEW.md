@@ -12,6 +12,30 @@ repeated here; they are in [DECISIONS](../../DECISIONS.md).
 |---|---|---|
 | S4-00 | The shade elemental resists physical damage "while incorporeal", but nothing says when that is. You approved leaving this out until someone defines it (A4). **Suggestion:** it is incorporeal except in bright light, or for one round after radiant damage hits it. | It never gets the resistance. Everything else about it works. |
 
+## Section 6 · enchantments
+
+| # | Text | Ruling | Alternative |
+|---|---|---|---|
+| S6-01 | No row says where a binding is worked | An artifice shop, by named grant, for all 100. Keen Edge moved there from the test bench | A forge for arms and armor, a sewing bench for clothing, and so on |
+| S6-02 | Vessels are named only by class ("wearable", "tool", "fixture") | Any item of that class: any clothing for a wearable, so a "ring" or "brooch" goes on a garment because the catalogue has no jewelry. Soles and boots need footwear; reins need the halter | Add rings, brooches and cloaks as their own items |
+| S6-03 | "Fixture" | A tool, furnishing or container set down where its owner is. It works only there, and moving it ends what it was doing | Fixtures built into a building and never portable |
+| S6-04 | Three bindings fit one garment only: Steady Heart (work tunic), Deflection Band (work gloves), Last Breath (travel cloak) | Left as approved earlier | Open them to any clothing, like the rest |
+| S6-05 | The +2 and +3 check bonuses | The DM claims the bonus on the check and so vouches for the circumstance. The same benefit twice counts once | |
+| S6-06 | Ghost Edge: "first melee attack each encounter" | The wielder's first melee attack in a declared encounter, whoever it is against. Attacking first with another weapon uses it up | The first attack against each creature |
+| S6-07 | Unyielding Shield "while braced" | Holding the shield is bracing, as for the Shield Arm perk; no action or stamina | Require a brace action (none is written) |
+| S6-08 | Thermal Shunt with several fire components | It halves the largest one that is not already halved. If there is nothing to halve, no charge is spent | |
+| S6-09 | Fallcatch Ring | Works by itself, after a windlift potion; halves round down | Ask before spending the charge |
+| S6-10 | Spatial pouch and coffer give litres, but no item has a volume | Both allow 1.5 L per kg, so the weight limit decides | Author item volumes |
+| S6-11 | Merciful Band "control minor acute bleeding" | It heals and stabilizes. A recorded hemorrhage still needs treatment | Remove one hemorrhage |
+| S6-12 | Restorative Reliquary "one complex acute structural injury" | One recorded structural injury, named before the ten minutes | |
+| S6-13 | Dread Seal and Vanishing Mantle | Same fear and invisibility effects as spells and potions. A creature's fear defenses count | |
+| S6-14 | Furnace Scepter "+6" | A flat +6 with nothing from the bearer. A natural 20 doubles its dice, like any attack | |
+| S6-15 | Stasis Casket | A dying creature must be stabilized first. An occupant cannot act or be healed | Let it pause a dying creature's clock |
+| S6-16 | Threshold Gate "traversable for 1 min" | Name the travellers when it opens. Both gates must belong to the same person. Return needs another charge | Track the open minute and two-way traffic |
+| S6-17 | Foundation Rune | Doubles recorded durability up to the engine's maximum of 500. Removing it halves what is left, rounded up | |
+| S6-18 | Orchard Covenant "cultivation work time 20% less" | Recorded for the DM. The engine has no farming activity to shorten | |
+| S6-19 | Kiln, crucible, lens, chime and other effects without a number | Conditions, time and charges are enforced; the DM applies the written effect | |
+
 ## Section 5 · perks
 
 All 150 perks can now be bought. The numbers are the authored ones. These are the gaps I had to fill.

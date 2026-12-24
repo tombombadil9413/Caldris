@@ -23,7 +23,7 @@ class Round2(unittest.TestCase):
 
     def workshop(self):
         # Integrated layout: the workshop relations are part of schema 11 (no isolated schema install).
-        self.admin(op="introduce_facility", id="demonstration", type=ref("bench"), place=ref("fixture.place"),
+        self.admin(op="introduce_facility", id="demonstration", type=ref("artifice_shop"), place=ref("fixture.place"),
                    operator="pc", grade="basic", batch_limit=4, slots=1, operational=True)
 
     def admin(self, **terms):
@@ -37,7 +37,7 @@ class Round2(unittest.TestCase):
         window = {} if ends is None else {"ends": ends}
         self.admin(op="grant_facility", id=name, facility="demonstration", principal=who,
                    grantor="pc", begins=k.state(self.db)["seconds"], **window)
-        return dict(kind="fixed", id="demonstration", type=ref("bench"), grant=name)
+        return dict(kind="fixed", id="demonstration", type=ref("artifice_shop"), grant=name)
 
     def stock_edge(self, who):
         self.give(who, "weapon.dagger", "dagger")
