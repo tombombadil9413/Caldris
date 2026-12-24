@@ -1,0 +1,532 @@
+{
+ "note": "review/m9/campaign.py --seconds 45 --wild .1 on the final M9 engine; even seeds played a disposable copy of the staged private world, odd seeds the public synthetic one; counts only",
+ "runs": [
+  {
+   "seed": 201,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 2368,
+   "committed": 1709,
+   "refused": 659,
+   "days": 381.2,
+   "level": 29,
+   "ms": {
+    "max": 371.3,
+    "median": 5.1,
+    "p95": 31.2
+   },
+   "transfers": 3
+  },
+  {
+   "seed": 202,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 1856,
+   "committed": 1467,
+   "refused": 390,
+   "days": 48.1,
+   "level": 5,
+   "ms": {
+    "max": 421.1,
+    "median": 4.6,
+    "p95": 33.9
+   },
+   "transfers": 3
+  },
+  {
+   "seed": 203,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 2401,
+   "committed": 1574,
+   "refused": 827,
+   "days": 62.1,
+   "level": 26,
+   "ms": {
+    "max": 503.3,
+    "median": 4.4,
+    "p95": 31.4
+   },
+   "transfers": 3
+  },
+  {
+   "seed": 204,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2452,
+   "committed": 1781,
+   "refused": 673,
+   "days": 64.8,
+   "level": 6,
+   "ms": {
+    "max": 347.7,
+    "median": 4.0,
+    "p95": 19.7
+   },
+   "transfers": 3
+  },
+  {
+   "seed": 205,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 3306,
+   "committed": 2193,
+   "refused": 1121,
+   "days": 66.2,
+   "level": 6,
+   "ms": {
+    "max": 44.3,
+    "median": 3.3,
+    "p95": 14.7
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 206,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2564,
+   "committed": 1945,
+   "refused": 621,
+   "days": 381.1,
+   "level": 10,
+   "ms": {
+    "max": 97.6,
+    "median": 4.9,
+    "p95": 15.0
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 207,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 3095,
+   "committed": 2230,
+   "refused": 865,
+   "days": 61.1,
+   "level": 19,
+   "ms": {
+    "max": 67.9,
+    "median": 4.4,
+    "p95": 19.2
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 208,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2399,
+   "committed": 1677,
+   "refused": 722,
+   "days": 44.7,
+   "level": 29,
+   "ms": {
+    "max": 61.9,
+    "median": 5.3,
+    "p95": 22.8
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 209,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 2773,
+   "committed": 1899,
+   "refused": 874,
+   "days": 42.2,
+   "level": 30,
+   "ms": {
+    "max": 808.7,
+    "median": 3.6,
+    "p95": 19.4
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 210,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2525,
+   "committed": 1679,
+   "refused": 848,
+   "days": 96.6,
+   "level": 29,
+   "ms": {
+    "max": 798.0,
+    "median": 4.0,
+    "p95": 18.0
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 211,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 3103,
+   "committed": 2143,
+   "refused": 960,
+   "days": 60.7,
+   "level": 17,
+   "ms": {
+    "max": 603.5,
+    "median": 3.6,
+    "p95": 15.3
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 212,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2280,
+   "committed": 1625,
+   "refused": 655,
+   "days": 100.7,
+   "level": 30,
+   "ms": {
+    "max": 61.6,
+    "median": 4.0,
+    "p95": 17.9
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 213,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 3487,
+   "committed": 2344,
+   "refused": 1143,
+   "days": 66.7,
+   "level": 22,
+   "ms": {
+    "max": 46.5,
+    "median": 3.2,
+    "p95": 16.2
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 214,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2956,
+   "committed": 2227,
+   "refused": 737,
+   "days": 72.8,
+   "level": 4,
+   "ms": {
+    "max": 30.8,
+    "median": 3.3,
+    "p95": 9.3
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 215,
+   "python": "3.12.3",
+   "world": "synthetic",
+   "turns": 3851,
+   "committed": 2845,
+   "refused": 1008,
+   "days": 67.2,
+   "level": 5,
+   "ms": {
+    "max": 65.7,
+    "median": 2.8,
+    "p95": 8.3
+   },
+   "transfers": 6
+  },
+  {
+   "seed": 216,
+   "python": "3.12.3",
+   "world": "staged",
+   "turns": 2376,
+   "committed": 1968,
+   "refused": 419,
+   "days": 443.3,
+   "level": 4,
+   "ms": {
+    "max": 68.5,
+    "median": 3.4,
+    "p95": 9.7
+   },
+   "transfers": 6
+  },
+  {
+   "seed": 301,
+   "python": "3.13",
+   "world": "synthetic",
+   "turns": 3879,
+   "committed": 2869,
+   "refused": 1010,
+   "days": 87.9,
+   "level": 4,
+   "ms": {
+    "max": 46.5,
+    "median": 2.8,
+    "p95": 10.0
+   },
+   "transfers": 7
+  },
+  {
+   "seed": 302,
+   "python": "3.13",
+   "world": "staged",
+   "turns": 2699,
+   "committed": 1916,
+   "refused": 784,
+   "days": 86.6,
+   "level": 23,
+   "ms": {
+    "max": 140.3,
+    "median": 3.5,
+    "p95": 14.5
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 303,
+   "python": "3.13",
+   "world": "synthetic",
+   "turns": 3290,
+   "committed": 2205,
+   "refused": 1085,
+   "days": 67.7,
+   "level": 30,
+   "ms": {
+    "max": 45.6,
+    "median": 3.4,
+    "p95": 16.1
+   },
+   "transfers": 6
+  },
+  {
+   "seed": 304,
+   "python": "3.13",
+   "world": "staged",
+   "turns": 2878,
+   "committed": 2057,
+   "refused": 821,
+   "days": 71.8,
+   "level": 29,
+   "ms": {
+    "max": 48.8,
+    "median": 4.0,
+    "p95": 18.1
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 305,
+   "python": "3.13",
+   "world": "synthetic",
+   "turns": 4138,
+   "committed": 3112,
+   "refused": 1027,
+   "days": 407.2,
+   "level": 3,
+   "ms": {
+    "max": 55.0,
+    "median": 2.6,
+    "p95": 7.2
+   },
+   "transfers": 6
+  },
+  {
+   "seed": 306,
+   "python": "3.13",
+   "world": "staged",
+   "turns": 3385,
+   "committed": 2435,
+   "refused": 950,
+   "days": 44.6,
+   "level": 10,
+   "ms": {
+    "max": 41.1,
+    "median": 3.5,
+    "p95": 9.8
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 307,
+   "python": "3.13",
+   "world": "synthetic",
+   "turns": 3385,
+   "committed": 2261,
+   "refused": 1125,
+   "days": 87.9,
+   "level": 18,
+   "ms": {
+    "max": 46.7,
+    "median": 3.1,
+    "p95": 13.8
+   },
+   "transfers": 6
+  },
+  {
+   "seed": 308,
+   "python": "3.13",
+   "world": "staged",
+   "turns": 2541,
+   "committed": 1916,
+   "refused": 633,
+   "days": 54.0,
+   "level": 30,
+   "ms": {
+    "max": 55.2,
+    "median": 4.3,
+    "p95": 18.7
+   },
+   "transfers": 4
+  },
+  {
+   "seed": 309,
+   "python": "3.13",
+   "world": "synthetic",
+   "turns": 3277,
+   "committed": 2432,
+   "refused": 845,
+   "days": 57.6,
+   "level": 29,
+   "ms": {
+    "max": 53.0,
+    "median": 4.0,
+    "p95": 17.2
+   },
+   "transfers": 5
+  },
+  {
+   "seed": 310,
+   "python": "3.13",
+   "world": "staged",
+   "turns": 3262,
+   "committed": 2376,
+   "refused": 889,
+   "days": 54.3,
+   "level": 29,
+   "ms": {
+    "max": 38.2,
+    "median": 3.7,
+    "p95": 14.7
+   },
+   "transfers": 3
+  },
+  {
+   "seed": 311,
+   "python": "3.13",
+   "world": "synthetic",
+   "turns": 3424,
+   "committed": 2459,
+   "refused": 965,
+   "days": 74.8,
+   "level": 29,
+   "ms": {
+    "max": 87.6,
+    "median": 3.7,
+    "p95": 13.6
+   },
+   "transfers": 6
+  },
+  {
+   "seed": 312,
+   "python": "3.13",
+   "world": "staged",
+   "turns": 3775,
+   "committed": 2760,
+   "refused": 1020,
+   "days": 73.7,
+   "level": 3,
+   "ms": {
+    "max": 19.0,
+    "median": 3.0,
+    "p95": 9.2
+   },
+   "transfers": 4
+  }
+ ],
+ "totals": {
+  "runs": 28,
+  "turns": 83725,
+  "committed": 60104,
+  "refused": 23676,
+  "days": 3228,
+  "transfers": 130,
+  "operations": {
+   "end_turn": 19068,
+   "attack": 13897,
+   "move": 3536,
+   "cast": 3425,
+   "rest": 3267,
+   "advance": 1492,
+   "spawn_creature": 1390,
+   "trade": 1064,
+   "character_check": 963,
+   "end_battle": 947,
+   "start_battle": 947,
+   "creature_ability": 784,
+   "buy_perk": 770,
+   "npc_stock": 691,
+   "award_skill": 529,
+   "creature_reward": 504,
+   "discover": 486,
+   "raise_attribute": 478,
+   "dismiss": 393,
+   "grant_facility": 332,
+   "introduce_facility": 332,
+   "introduce": 327,
+   "social_observation": 327,
+   "learn_recipe": 326,
+   "decisive": 324,
+   "award_xp": 312,
+   "travel": 258,
+   "harvest": 256,
+   "social_request": 250,
+   "journal_entry": 209,
+   "work_project": 208,
+   "story": 206,
+   "open_offer": 185,
+   "settle_pending": 183,
+   "study_spell": 177,
+   "attend": 152,
+   "finish_project": 148,
+   "reputation": 132,
+   "ritual": 116,
+   "start_project": 113,
+   "train": 108,
+   "activity": 106,
+   "practice_spell": 91,
+   "move_item": 84,
+   "npc_sheet": 74,
+   "resolve_project": 39,
+   "resume_travel": 33,
+   "use_item": 30,
+   "respec": 23,
+   "persona": 12
+  },
+  "events": {
+   "scenes": 7384,
+   "spoiled requests refused": 6831,
+   "casts": 3463,
+   "trades": 1061,
+   "fights": 939,
+   "creature abilities": 779,
+   "spoiled requests accepted": 503,
+   "journeys": 486,
+   "deaths": 480,
+   "harvests": 254,
+   "settled milestone": 183,
+   "projects": 113,
+   "spells learned": 108,
+   "veteran": 15
+  },
+  "different_spells_cast": 222,
+  "different_operations": 50
+ },
+ "findings": {}
+}

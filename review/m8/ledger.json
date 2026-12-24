@@ -12741,7 +12741,8 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+   "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
+   "test_m9_campaign.py::Found.test_restocking_under_an_old_lot_name_says_so"
   ],
   "dm_frames": [
    "contextual use"
@@ -39390,6 +39391,7 @@
   "covers": "30 min ritual (refined 15 min), willing living creature touched: +1d6+SPI HP at the next qualifying rest block within 8 h (mastered 1d8); recast replaces",
   "blocked": {},
   "tests": [
+   "test_m9_campaign.py::Found.test_a_weak_spirit_leaves_a_valid_save",
    "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations",
    "test_stream_a_rituals.py::Rituals.test_reserves_at_commencement_spends_once_at_completion_after_the_exact_duration",
    "test_stream_a_rituals.py::Rituals.test_mastery_shortens_the_ritual_and_raises_the_die"

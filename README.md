@@ -1,6 +1,6 @@
 # Caldris 6.0
 
-Build **6.0-master-M8.5**, schema 11, Python standard library and SQLite. Start with [the M8 review](M8-REVIEW.md) for what works, [the launch guide](BETA-LAUNCH.md) for playing, [the DM protocol](dm/PROTOCOL.md) for operation and DECISIONS.md for binding rulings. No campaign is active.
+Build **6.0-master-M8.5**, schema 11, Python standard library and SQLite. Start with [the M8 review](M8-REVIEW.md) for what works, [the M9 review](M9-REVIEW.md) for long play, [the launch guide](BETA-LAUNCH.md) for playing, [the DM protocol](dm/PROTOCOL.md) for operation and DECISIONS.md for binding rulings. No campaign is active.
 
 Beta 0.1 players and hosts: see [BETA-QUICKSTART.md](BETA-QUICKSTART.md) for the `Report Bug` command.
 
