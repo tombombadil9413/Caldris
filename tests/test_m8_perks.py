@@ -4,6 +4,7 @@ Every test uses a disposable synthetic save with the real review archive importe
 import copy
 import json
 import unittest
+from unittest import mock
 from pathlib import Path
 from zipfile import ZipFile
 import test_m3
@@ -18,6 +19,11 @@ ZERO = dict.fromkeys(c.ATTRIBUTES, 0)
 
 def perk(key):
     return {"id": "perk." + key, "version": 1}
+
+
+def withheld(key):
+    """The purchase gate stays fail closed: one row put back to an unfinished facet."""
+    return mock.patch.dict(cm.PERKS, {"perk." + key: {**cm.PERKS["perk." + key], "pending": {"synthetic facet": next(iter(cm.PERK_PENDING))}}})
 
 
 def rows():
@@ -78,7 +84,7 @@ class Coverage(Perks):
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 81, "partial": 15, "pending": 32, "blocked": 22})   # A10 Well Read; Stream A 81/14/33/22 (M8.3: 77/11/38/24)
+        self.assertEqual(counts, {"complete": 150})   # section 5 finished the catalogue
 
     def test_a_changed_catalogue_row_fails_closed(self):
         data = copy.deepcopy(c.record(self.db, perk("vit.hardy"), {"perk"}))
@@ -108,13 +114,13 @@ class Purchase(Perks):
         self.dm(dict(op="fixture_modifier", actor="pc", source="synthetic tonic", adjustment={}))
         with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
             self.buy("pc", "vit.iron_constitution")
-        with self.assertRaisesRegex(ValueError, "not yet executable"):
-            self.buy("pc", "int.well_read")                                       # pending: no consumer yet
+        with withheld("int.well_read"), self.assertRaisesRegex(ValueError, "not yet executable"):
+            self.buy("pc", "int.well_read")                                       # an unfinished facet
         self.assertEqual(c.load(self.db, "pc"), before)
         self.buy("pc", "int.clinical_eye")
         self.buy("pc", "int.field_scholar")
-        with self.assertRaisesRegex(ValueError, "not yet executable"):
-            self.buy("pc", "int.archivist")                                       # partial: one facet pending
+        with withheld("int.archivist"), self.assertRaisesRegex(ValueError, "not yet executable"):
+            self.buy("pc", "int.archivist")                                       # one unfinished facet is enough
         self.make("brute", perks=[], aptitude="Unkindled", affinities=[], spells=[],
                   stats=ZERO | {"SPI": 1, "INT": 1}, skill_ranks={"Medicine": 1})
         with self.assertRaisesRegex(ValueError, "perk aptitude unmet"):
@@ -276,7 +282,8 @@ class Respec(Perks):
     def test_dependency_cascade_refund_and_tree_projection(self):
         self.hero(stats=ZERO | {"VIT": 3, "INT": -1}, level=4)
         self.buy("pc", "vit.resilient"); self.buy("pc", "vit.iron_constitution")
-        tree = {p["entry"]["id"]: p for p in views.view(self.db, dict(view="perk_tree", viewer="pc"))["data"]["perks"]}
+        with withheld("int.well_read"):
+            tree = {p["entry"]["id"]: p for p in views.view(self.db, dict(view="perk_tree", viewer="pc"))["data"]["perks"]}
         self.assertEqual(len(tree), 150 + 1)                                       # the native fixture perk too
         self.assertEqual(tree["perk.vit.resilient"]["state"], "learned")
         self.assertEqual(tree["perk.vit.hardy"]["state"], "available")
@@ -305,7 +312,8 @@ class Respec(Perks):
         self.op(dict(op="edit_draft", actor="x", changes={**test_m3.draft(), "gear": [], "spells": [],
                                                           "perks": [perk("int.well_read")],
                                                           "stats": ZERO | {"VIT": 1, "INT": 1}}))
-        self.assertEqual(c.draft_view(self.db, "x")["invalid"], "perk not yet executable")
+        with withheld("int.well_read"):
+            self.assertEqual(c.draft_view(self.db, "x")["invalid"], "perk not yet executable")
         self.make("pc", perks=[perk("vit.hardy"), perk("int.analyze")], stats=ZERO | {"VIT": 1, "INT": 1})
         self.assertEqual(c.sheet(self.db, "pc")["maxima"]["hp"], 34)
         self.assertEqual(c.sheet(self.db, "pc")["resources"]["hp"], 34)            # starts at its maxima
@@ -344,41 +352,26 @@ class Entries(Perks):
             self.op(dict(op="award_xp", actor=who, amount=250 * level * (level - 1), source=who + "-xp", reason="Synthetic"))
         for attr, v in need.items():
             self.op(dict(op="raise_attribute", actor=who, attribute=attr, points=v))
-        for ref in sorted(closure, key=lambda r: c.record(self.db, r, {"perk"})["review_source"]["tier"]):
+        while closure:   # prerequisites first
+            ref = next(r for r in closure if not any(p in closure for p in c.record(self.db, r, {"perk"})["prerequisites"]))
+            closure.remove(ref)
             self.op(dict(op="buy_perk", actor=who, entry=ref))
         return cm.PERKS[key]
 
     def test_every_purchasable_entry_and_its_facets(self):
-        PURCHASABLE = (
-            "perk.str.powerful_build", "perk.agi.fleetfoot", "perk.agi.light_fingers", "perk.agi.surefooted",
-            "perk.agi.silent_step", "perk.vit.hardy", "perk.vit.deep_reserves", "perk.vit.resilient", "perk.vit.weathered",
-            "perk.vit.rapid_recovery", "perk.vit.iron_constitution", "perk.vit.seasoned_body", "perk.vit.survivors_instinct",
-            "perk.int.analyze", "perk.int.clinical_eye", "perk.int.field_scholar", "perk.spi.mana_well", "perk.spi.steady_mind",
-            "perk.spi.arcane_vessel", "perk.spi.inner_resolve", "perk.spi.attuned_sense", "perk.spi.mana_recovery",
-            "perk.spi.dual_focus", "perk.spi.deep_capacity", "perk.spi.font_of_power", "perk.spi.triple_focus",
-            "perk.cha.silver_tongue", "perk.cha.liars_face", "perk.cha.merchants_eye", "perk.cha.inspiring_presence",
-            "perk.cha.stagecraft", "perk.cha.intimidating_bearing", "perk.cha.negotiator", "perk.cha.bargain_broker",
-            "perk.cha.measured_threat", "perk.agi_int.surgical_precision", "perk.agi_cha.infiltrator",
-            "perk.vit_int.master_physician", "perk.vit_spi.templar", "perk.int_cha.statesman", "perk.spi_cha.hierophant",
-            # M8.1 perk tranche: native effect consumers (tests/test_m81_perk_tranche.py)
-            "perk.str.heavy_hitter", "perk.str.iron_grip", "perk.str.forceful_blow", "perk.str.armor_breaker",
-            "perk.str.sweeping_strike", "perk.str.wrestling_expert", "perk.str.brutal_critical", "perk.agi.marksmans_eye",
-            "perk.agi.deadeye", "perk.agi.escape_artist", "perk.agi.longshot", "perk.vit.long_haul",
-            "perk.vit.efficient_exertion", "perk.int.methodical_craftsman", "perk.int.steady_hands", "perk.int.clinical_authority",
-            "perk.spi.blood_channel", "perk.spi.blood_mastery", "perk.str_vit.juggernaut",
-            # M8.2 limited-use lifecycle (tests/test_m82_limited_use.py) and the chain Quick Draw unlocks
-            "perk.vit.second_wind", "perk.vit.hold_the_line", "perk.vit.immovable", "perk.vit.refuse_death",
-            "perk.vit.indomitable", "perk.vit.unflagging", "perk.str.relentless_assault", "perk.agi.quick_draw",
-            "perk.agi.precision_strike", "perk.agi.dual_weapon_expert", "perk.agi.opportunist", "perk.spi.mana_nexus",
-            "perk.spi.reservoir_keeper",   # Stream A
-            # Round two A10: Experimental Mind is acquirable through its tested magical facet
-            "perk.int.spell_architect", "perk.int.arcane_innovator", "perk.int_spi.archmage")
-        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
-                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan",
-                                  "perk.str.siegebreaker")   # M8.3: its prerequisite Laborer's Strength is pending
-        self.assertEqual({k for k, p in cm.PERKS.items() if cm.perk_status(p) == "complete"},
-                         set(PURCHASABLE) | set(LOCKED_BY_PREREQUISITE))
-        for i, key in enumerate(PURCHASABLE):
+        PASSIVE = (   # numbers and check scopes only: this test is their whole entry-specific evidence
+            "perk.agi.fleetfoot", "perk.agi.light_fingers", "perk.agi.silent_step", "perk.agi_cha.infiltrator",
+            "perk.agi_int.surgical_precision", "perk.cha.bargain_broker", "perk.cha.inspiring_presence",
+            "perk.cha.intimidating_bearing", "perk.cha.liars_face", "perk.cha.master_manipulator",
+            "perk.cha.measured_threat", "perk.cha.merchants_eye", "perk.cha.negotiator", "perk.cha.silver_tongue",
+            "perk.cha.stagecraft", "perk.int.analyze", "perk.int.field_scholar", "perk.int.living_index",
+            "perk.int_cha.statesman", "perk.spi.arcane_vessel", "perk.spi.attuned_sense", "perk.spi.deep_capacity",
+            "perk.spi.dual_focus", "perk.spi.font_of_power", "perk.spi.mana_recovery", "perk.spi.steady_mind",
+            "perk.spi.triple_focus", "perk.spi_cha.hierophant", "perk.str.powerful_build", "perk.vit.iron_constitution",
+            "perk.vit.rapid_recovery", "perk.vit.seasoned_body", "perk.vit.survivors_instinct", "perk.vit.weathered",
+            "perk.vit_int.master_physician", "perk.vit_spi.templar")
+        self.assertTrue(all(cm.PERKS[key]["maxima"] or cm.PERKS[key]["checks"] for key in PASSIVE))
+        for i, key in enumerate(cm.PERKS):   # section 5: every catalogue perk is purchasable
             with self.subTest(key):
                 who = f"e{i}"
                 prog = self.qualify(who, key)
@@ -394,12 +387,21 @@ class Entries(Perks):
                     attribute = (scope["attributes"] or ("INT",))[0]
                     extra = {} if scope["contexts"][0] == "active" else dict(context="resistance", circumstances="Synthetic")
                     claim = [dict(source={"id": key, "version": 1}, purpose=purpose)]
+                    if scope.get("prepared") or scope.get("once"):   # a named subject; preparation itself: test_m8_perk_techniques
+                        claim[0].update(subject="Synthetic subject", **({"person": "Witness"} if scope.get("person") else {}))
+                    if scope.get("prepared"):
+                        actor = c.load(self.db, who)
+                        now = k.state(self.db)["seconds"]
+                        actor["perk_marks"] = {key: {"Synthetic subject": dict(since=now, until=None, used=[])}}
+                        e.save(self.db, who, actor)
                     plain = self.check(who, skill, attribute, [], [7, 13], **extra)
                     out = self.check(who, skill, attribute, claim, [7, 13], **extra)
                     if scope["grant"] == "advantage":
                         self.assertEqual((plain["selected"], out["selected"]), (7, 13))
                     else:
                         self.assertEqual(out["total"] - plain["total"], scope["amount"])
+                    if "subject" in claim[0] and not scope.get("prepared"): claim[0]["subject"] = "Another subject"
+                    elif scope.get("once"): continue
                     if scope["skills"] != ("any",):
                         wrong = next(s for s in c.SKILLS if s not in scope["skills"] and s != "Armor Handling")
                         with self.assertRaisesRegex(ValueError, "does not cover"):
@@ -409,19 +411,15 @@ class Entries(Perks):
                         with self.assertRaisesRegex(ValueError, "does not cover"):
                             self.check(who, skill, wrong, claim, **extra)
 
-    def test_complete_entries_behind_a_pending_prerequisite_stay_locked(self):
-        LOCKED_BY_PREREQUISITE = ("perk.int.living_index", "perk.cha.master_manipulator",
-                                  "perk.agi_vit.trailblazer", "perk.int.master_artisan",
-                                  "perk.str.siegebreaker")   # M8.3: its prerequisite Laborer's Strength is pending
-        for key in LOCKED_BY_PREREQUISITE:
-            with self.subTest(key):
-                prereq = c.record(self.db, {"id": key, "version": 1}, {"perk"})["prerequisites"][0]
-                self.assertFalse(c.perk_reachable(self.db, prereq))   # Stream A: transitively (Arcane Innovator)
+    def test_a_perk_behind_an_unfinished_prerequisite_stays_locked(self):
         self.make("pc", perks=[], stats=dict(ZERO))
-        tree = {p["entry"]["id"]: p for p in c.perk_tree(self.db, c.load(self.db, "pc"))["perks"]}
-        for key in LOCKED_BY_PREREQUISITE:
-            self.assertIn("prerequisite not yet executable", tree[key]["reasons"])
-            self.assertEqual(tree[key]["implementation"], "complete")
+        for key, prereq in (("perk.str.siegebreaker", "str.laborers_strength"), ("perk.agi_vit.trailblazer", "agi_vit.survivalist")):
+            self.assertTrue(c.perk_reachable(self.db, perk(prereq)))
+            with withheld(prereq):
+                self.assertFalse(c.perk_reachable(self.db, perk(prereq)))
+                tree = {p["entry"]["id"]: p for p in c.perk_tree(self.db, c.load(self.db, "pc"))["perks"]}
+                self.assertIn("prerequisite not yet executable", tree[key]["reasons"])
+                self.assertEqual(tree[key]["implementation"], "complete")
 
 
 if __name__ == "__main__":

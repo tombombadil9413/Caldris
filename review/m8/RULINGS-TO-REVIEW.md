@@ -12,6 +12,34 @@ repeated here; they are in [DECISIONS](../../DECISIONS.md).
 |---|---|---|
 | S4-00 | The shade elemental resists physical damage "while incorporeal", but nothing says when that is. You approved leaving this out until someone defines it (A4). **Suggestion:** it is incorporeal except in bright light, or for one round after radiant damage hits it. | It never gets the resistance. Everything else about it works. |
 
+## Section 5 · perks
+
+All 150 perks can now be bought. The numbers are the authored ones. These are the gaps I had to fill.
+
+| # | Text | Ruling | Alternative |
+|---|---|---|---|
+| S5-01 | Overcast multiplies the "applicable scalable effect" and never says which spells or numbers | It scales the rolled total (dice, flat and SPI together) of damage, healing or an absorbing shield, rounded down. Duration, range, conditions, flat bonuses, zones, rituals and reactions do not scale | Scale only the dice, or name spells one by one |
+| S5-02 | Extreme Overcast "when circumstances require a control check" | The DM may add a control check with a stated difficulty; otherwise there is none | Always require one |
+| S5-03 | Acrobatic Recovery: standing "costs no movement" | Standing up costs an action in this engine, so the perk makes it free once per turn, on your own turn | Leave the action cost and make the perk nearly worthless |
+| S5-04 | Spellstep and Arcane Duelist assume you can Dodge a spell | Anyone may Dodge a spell attack that targets physical defense, for the usual reaction and 2 SP | Only holders of those perks |
+| S5-05 | Evasive Reflexes' extra reaction | It is spent before the ordinary one, so Block or a spell reaction stays available | The player picks each time |
+| S5-06 | Riposte and Perfect Evasion react to a result | Both are declared with the Parry or Dodge and cost nothing if they turn out not to apply. This keeps an attack to one message | Stop and ask after the roll |
+| S5-07 | Shield bash has a cost and dice but no skill | STR attack with the better of Unarmed and Blunt Weapons, and it uses the action. "May off-balance" gives nothing without Shield Ram | A free shove on every bash |
+| S5-08 | Titan's Grip allows a "light off-hand weapon" | Only weapons with the light property; the dagger does not have it in your catalogue | Count the dagger as light |
+| S5-09 | Commanding Voice and Warlord on one attack | The larger bonus applies and both are used up | Keep the unused one |
+| S5-10 | Spellblade is declared before the roll | The 2 MP are spent even on a miss | Spend them only on a hit |
+| S5-11 | Driving Charge's "straight unobstructed line" | The engine checks 5 m of real movement that turn; the DM judges the line | |
+| S5-12 | Living Fortress "physically capable of bracing" | Conscious and not restrained; being prone does not stop it | Also require standing |
+| S5-13 | Iron Advance and difficult footing | The rules have no difficult ground, so the DM states its extra cost in metres | Author a fixed cost |
+| S5-14 | Digging, record searches, rumours, planning, camp work | One DM action, `undertake`: the DM sets the hours, the perk speeds them. A failed closing check adds 10%, 25% or 50% work, like learning | |
+| S5-15 | Failed research stages cost nothing before | A failed check now adds the same 10%, 25% or 50% of one stage's work. **This also makes ordinary spell research slower after a failure.** Revolutionary Mind needs it to mean anything | Free retries, and Revolutionary Mind does nothing |
+| S5-16 | Mundane research has no rules | It follows the spell research stages; the DM sets the topic, skill and hours per stage | |
+| S5-17 | Perfect Understanding on recipes | Learning a recipe has no check, so only its spell half does anything | Add a check to learning recipes |
+| S5-18 | Two study or crafting speed perks together | They multiply: Well Read with Polymath is x1.5 on a nonmagical skill | Use only the best |
+| S5-19 | "Nonmagical mechanical device" | Any mundane, non-consumable item made with Artifice | |
+| S5-20 | Once per scene, audience, negotiation or person | The DM names the subject and the engine remembers it | |
+| S5-21 | Legendary Presence replaces "any other CHA-tree flat bonus" | Silver Tongue, Intimidating Bearing and Renowned Performer. Advantage from other perks still counts | |
+
 ## Section 4 · creatures
 
 | # | Text | Ruling | Alternative |

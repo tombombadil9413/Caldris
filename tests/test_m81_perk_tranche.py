@@ -44,9 +44,8 @@ NEW = {   # exact executable facets added by this tranche
     "perk.agi_vit.trailblazer": {"foot_terrain_bonus": 10},
 }
 # M8.2 (tests/test_m82_limited_use.py) completed or reclassified the facets this tranche left pending.
-M82_ADDED = {"perk.vit.immovable": {"hold_the_line_free": 1}}
-STILL_BLOCKED = {"perk.agi.acrobatic_recovery": "C-PRONE"}
-M82_COUNTS = {"complete": 81, "partial": 15, "pending": 32, "blocked": 22}   # A10 Well Read; Stream A 81/14/33/22; M8.3 77/11/38/24; M8.2 76/11/38/25; M8.1 66/13/50/21
+M82_ADDED = {"perk.vit.immovable": {"hold_the_line_free": 1}, "perk.agi.acrobatic_recovery": {"free_stand": 1}}
+M82_COUNTS = {"complete": 150}   # section 5
 
 
 def perk(key):
@@ -107,7 +106,7 @@ class Coverage(Tranche):
             prog = cm.perk_program(perk(key), c.record(self.db, perk(key), {"perk"}))
             self.assertEqual(prog["effects"], effects | M82_ADDED.get(key, {}), key)
             self.assertEqual(prog["pending"], {}, key)
-            self.assertEqual(set(prog["blocked"].values()), {STILL_BLOCKED[key]} if key in STILL_BLOCKED else set(), key)
+            self.assertEqual(set(prog["blocked"].values()), set(), key)
         self.assertLessEqual(set(NEW), {key for key, p in cm.PERKS.items() if p["effects"]})
         self.assertLessEqual({x for p in cm.PERKS.values() for x in p["effects"]}, set(cm.PERK_EFFECTS))
         counts = {}
@@ -141,12 +140,10 @@ class Purchase(Tranche):
             self.buy("un", "perk.spi.mana_well")                                         # Kindled only
         with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
             self.buy("un", "perk.spi.blood_channel")                                     # its chain starts Kindled-only
-        # A complete perk whose prerequisite is not yet executable stays unpurchasable (locked).
+        # A perk whose prerequisite is not learned stays unpurchasable.
         actor = self.person("lk", stats=dict.fromkeys(c.ATTRIBUTES, 5))
         with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
             self.buy("lk", "perk.agi_vit.trailblazer")
-        with self.assertRaisesRegex(ValueError, "not yet executable"):
-            self.buy("lk", "perk.int.well_read")
         # Individual respec refunds the perk's one point and removes its live effect.
         plan = dict(mode="individual", remove=[perk("perk.str.heavy_hitter")])
         quote = c.respec_plan(self.db, self.worker(), plan)

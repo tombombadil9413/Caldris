@@ -44,9 +44,9 @@ class MagicPerks(ts.M3):
         status = {p: cm.perk_status(cm.PERKS[p]) for p in ("perk.int.experimental_mind", "perk.int.master_researcher",
                                                              "perk.int.spell_architect", "perk.int.arcane_innovator",
                                                              "perk.int_spi.archmage", "perk.int.perfect_understanding")}
-        self.assertEqual(status, {"perk.int.experimental_mind": "partial", "perk.int.master_researcher": "partial",
+        self.assertEqual(status, {"perk.int.experimental_mind": "complete", "perk.int.master_researcher": "complete",
                                   "perk.int.spell_architect": "complete", "perk.int.arcane_innovator": "complete",
-                                  "perk.int_spi.archmage": "complete", "perk.int.perfect_understanding": "partial"})
+                                  "perk.int_spi.archmage": "complete", "perk.int.perfect_understanding": "complete"})
 
     def test_experimental_mind_theory_and_archmage_hybrid_experiment(self):
         self.make(spells=[])
@@ -116,13 +116,6 @@ class MagicPerks(ts.M3):
         half = c.load(self.db, "pm")["study"][DART["id"]]["required"] - base
         self.assertEqual(half, -(-(full // 20) * 50 // 6000) * 60 * 20)        # half the work, rounded up to whole minutes
         self.assertLess(half, full)
-    def test_a10_only_the_two_named_partial_perks_are_acquirable(self):
-        acquirable = {key for key, prog in cm.PERKS.items() if cm.perk_status(prog) == "partial" and cm.perk_acquirable(key, prog)}
-        self.assertEqual(acquirable, {"perk.int.experimental_mind", "perk.int.master_researcher"})
-        self.assertFalse(cm.perk_acquirable("perk.int.well_read", cm.PERKS["perk.int.well_read"]))
-        self.assertEqual(cm.PERKS["perk.int.well_read"]["effects"], {"spell_study_pct": 125})
-        self.assertIn("C-RESEARCH", cm.PERKS["perk.int.experimental_mind"]["blocked"].values())   # mundane facet stays out
-
     def test_a10_well_read_speeds_independent_and_incomplete_spell_study_only(self):
         study = dict(op="study_spell", source="Synthetic document", seconds=101, public=True, spell=DART)
         credit = {}

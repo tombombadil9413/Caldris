@@ -404,7 +404,10 @@ class M3(unittest.TestCase):
         self.make(perks=[],stats=dict.fromkeys(c.ATTRIBUTES,0)|{"VIT":1,"STR":1})
         # M8C: the review gate is now the pinned perk program. A perk with any facet not yet executable stays
         # unpurchasable (historical control kept on such a perk); fully mapped perks are tested in test_m8_perks.
-        with self.assertRaisesRegex(ValueError,"perk not yet executable"):
+        from unittest import mock
+        from engine import catalogue_map as cm
+        with mock.patch.dict(cm.PERKS,{"perk.str.shield_arm":{**cm.PERKS["perk.str.shield_arm"],"pending":{"synthetic":next(iter(cm.PERK_PENDING))}}}), \
+                self.assertRaisesRegex(ValueError,"perk not yet executable"):
             self.op(dict(op="buy_perk",actor="pc",entry={"id":"perk.str.shield_arm","version":1}))
         self.assertEqual(c.derived(self.db,self.actor())["maxima"]["hp"],28)
         self.assertEqual(import_review(self.db,ROOT/"review/Caldris-Perks-v0.1.zip"),result)

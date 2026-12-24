@@ -6,7 +6,7 @@ from .resolution import fields,integer,label,require
 
 DOWNTIME={"advance","train","study_spell","practice_spell","rest","activity","research","charge_reservoir",
           "start_project","queue_project","work_project","finish_project","resolve_project","unbind_item","learn_recipe",
-          "meditate"}
+          "meditate","undertake","prepare_perk","choose_relic"}
 CAUSE={"restrained":"grapple","prone":"shove","displaced":"shove","disarmed":"disarm"}
 ROUTES={"grapple":("release","escape","assist","source_loss","expiry"),"shove":("recover","assist","expiry"),
         "disarm":("recover","assist","expiry"),"spell":("escape","source_loss","expiry"),
@@ -29,9 +29,22 @@ def condition(db,target,source,kind,cause,seconds=None,live=True):
     return key
 
 
+def free_stand(db,ident,a,row):
+    """Acrobatic Recovery: once a turn, on the character's own turn, standing up costs no action."""
+    if row["kind"]!="prone" or a.get("route")!="recover" or ident!=a["target"]: return False
+    from . import limited
+    actor=c.load(db,ident)
+    use=limited.available(db,ident,actor,"free_stand")
+    if not use or not db.execute("select 1 from combatant join battle on position=turn where actor=?",(ident,)).fetchone(): return False
+    limited.spend(db,ident,use)
+    return True
+
+
 def remove_condition(db,row):
     if row["expiry"]: db.execute("update scheduled set resolved=1 where id=?",(row["expiry"],))
     db.execute("delete from condition_instance where id=?",(row["id"],))
+    from .techniques import drop_limbs
+    drop_limbs(db)
     from .encounter import released
     released(db,[row["target"]])
 
@@ -50,7 +63,7 @@ def release(db,a,rolls):
                 (ident not in (source,target) and route=="assist" and a.get("adjacent") is True),"invalid condition assistance or escape")
         from .atlas import colocated
         require(colocated(db,[ident,target]),"target out of reach")
-        e.consume_turn(db,ident)
+        if not free_stand(db,ident,a,row): e.consume_turn(db,ident)
         if row["cause"]=="creature":
             from .creatures import escape
             return escape(db,a,row,actor,rolls)
@@ -187,8 +200,9 @@ def projection(records,visibility):
     return result
 
 
-def mitigation(components,dr,penetration):
-    """Exact contributions. Only the hit boundary may discard fractional HP."""
+def mitigation(components,dr,penetration,braced=0):
+    """Exact contributions. Only the hit boundary may discard fractional HP. braced: a flat reduction of the physical
+    remainder after DR and before resistance or vulnerability, untouched by penetration (Block techniques)."""
     from fractions import Fraction
     require(isinstance(components,list) and 0<len(components)<=64,"invalid components")
     weights=[]
@@ -204,5 +218,9 @@ def mitigation(components,dr,penetration):
         weights.append(raw if comp["armor"] and factors[-1] else 0)
     total=sum(weights)
     block=min(total,max(0,integer(dr)-integer(penetration)))
-    return [Fraction((part["raw"]*(total or 1)-weight*block)*factor,2*(total or 1))
-            for part,weight,factor in zip(components,weights,factors)]
+    left=[Fraction(part["raw"]*(total or 1)-weight*block,total or 1) for part,weight in zip(components,weights)]
+    if integer(braced):
+        body=[value if part["type"] in ("bludgeoning","piercing","slashing","physical") and factor else 0 for value,part,factor in zip(left,components,factors)]
+        whole=sum(body);cut=min(whole,braced)
+        if whole: left=[value-Fraction(mine)*cut/whole for value,mine in zip(left,body)]
+    return [value*factor/2 for value,factor in zip(left,factors)]

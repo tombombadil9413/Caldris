@@ -131,3 +131,24 @@ Declared targets of creature abilities must now be present, as spell targets alr
 
 Full regression: 826 tests pass on Python 3.12 and 3.13. On a disposable activated copy of the private world, all 100
 creatures spawn and can be read with `dm-creature`, and the save validates.
+
+## Section 5 · perks
+
+All 150 perks are executable and purchasable; none is partial, pending or locked. Evidence:
+`tests/test_m8_perk_techniques.py`, and `test_m8_perks.py` buys every perk through its real prerequisites.
+
+| Group | How it works |
+|---|---|
+| Reactions, attacks, shields, grapples | extra terms on the ordinary attack, cast, move and maneuver; new maneuvers `shield_bash` and `crush` |
+| Orders and rally | `command_allies`, `rally`; the bonus is a stored effect that ends when used or at the turn's end |
+| Stealth | `vanish` |
+| Overcast | works on every catalogue spell of tier I or higher that rolls damage, healing or absorption |
+| Extended work | `undertake`, sized by the DM, kept between sittings |
+| Prepared or once-only social perks | `prepare_perk`, then a named subject on the check |
+| Study, research, crafting, rituals | rates and check bonuses on the existing activities |
+
+`engine/techniques.py` is new, so the build label is now `6.0-master-M8.5`. The database schema is unchanged (11) and
+M8.4 saves still open. Judgements are S5-01 to S5-21 in [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md); S5-15 changes
+ordinary spell research and deserves a look.
+
+Full regression: 857 tests pass on Python 3.12 and 3.13.

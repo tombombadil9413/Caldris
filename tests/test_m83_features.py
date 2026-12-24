@@ -372,8 +372,8 @@ class WeaponStrikes(tp.Tranche):
         key = "perk.str.siegebreaker"
         prog = cm.perk_program(tp.perk(key), c.record(self.db, tp.perk(key), {"perk"}))
         self.assertEqual((prog["effects"], cm.perk_status(prog)), ({"structure_damage_multiplier": 2}, "complete"))
-        with self.assertRaisesRegex(ValueError, "perk not yet executable|missing or circular perk prerequisite"):
-            self.person("pc", stats={"STR": 5}, perks=["perk.str.laborers_strength", key])   # locked: prerequisite pending
+        with self.assertRaisesRegex(ValueError, "missing or circular perk prerequisite"):
+            self.person("pc", stats={"STR": 5}, perks=[key])
         self.person("pc", stats={"STR": 5}, gear=[self.held("greatsword", "both")])
         door = self.target(dr=2)
         place = c.load(self.db, "pc")["place"]["id"]
@@ -413,7 +413,7 @@ class Persistence(Base):
         out = self.root / "save.zip"
         receipt = portable.export(self.db, out)
         restored = portable.verified_restore(out, self.root / "r", receipt)
-        self.assertEqual((restored["build"], restored["schema"]), ("6.0-master-M8.4", 11))   # round two layout
+        self.assertEqual((restored["build"], restored["schema"]), ("6.0-master-M8.5", 11))   # round two layout
         db = k.connect(self.root / "r/state.sqlite")
         self.addCleanup(db.close)
         self.assertEqual([dict(r) for r in db.execute("SELECT * FROM feature ORDER BY id")], before)
@@ -467,7 +467,7 @@ class Persistence(Base):
             reason="x", public=True, spell=DART, distance_m=0, requirements=req(DART), vitality=False)]), Faces([8]), dm=True)
         self.assertTrue(hit["outcomes"][0]["destroyed"])
         receipt2 = portable.export(db, self.root / "next.zip")
-        self.assertEqual(receipt2["build"], "6.0-master-M8.4")
+        self.assertEqual(receipt2["build"], "6.0-master-M8.5")
 
     def test_schema_9_reader_refuses_and_constraints_bound_durability(self):
         self.live()

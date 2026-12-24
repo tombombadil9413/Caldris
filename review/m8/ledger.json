@@ -16068,16 +16068,17 @@
   "dependencies": [
    "perk.agi.escape_artist@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:free_stand",
+   "effect:resist_prone"
+  ],
   "pending": {},
-  "blocked": {
-   "stand from prone without movement once per turn": "C-PRONE"
-  },
+  "blocked": {},
   "tests": [
-   "test_m82_limited_use.py::Mapping.test_exact_cohort_mapping_scopes_and_blocked_source_questions"
+   "test_m8_perk_techniques.py::Movement.test_acrobatic_recovery_stands_free_once_a_turn"
   ]
  },
  {
@@ -16096,12 +16097,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:ranged_cover_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot"
   ]
  },
  {
@@ -16120,12 +16122,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:offhand_sp_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades"
   ]
  },
  {
@@ -16144,13 +16147,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:escape_mundane"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape",
-   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only"
   ]
  },
  {
@@ -16166,15 +16170,17 @@
   "dependencies": [
    "perk.agi.fleetfoot@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "one more reaction per round for Dodge or Parry": "P-COMBAT"
-  },
+  "covers": [
+   "effect:extra_defense_reaction"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_evasive_reflexes_pays_with_its_own_reaction"
+  ]
  },
  {
   "family": "perk",
@@ -16212,15 +16218,17 @@
   "dependencies": [
    "perk.agi.silent_step@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:normal_pace_stealth"
+  ],
   "pending": {},
-  "blocked": {
-   "normal movement no stealth penalty": "C-STEALTH"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_ghostwalk_and_pain_tolerance_reduce_stated_penalties"
+  ]
  },
  {
   "family": "perk",
@@ -16261,12 +16269,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:bow_effective_range_pct"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot"
   ]
  },
  {
@@ -16283,14 +16292,15 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:stationary_ranged_accuracy"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
    "test_m81_perk_tranche.py::Physical.test_marksmans_eye_deadeye_and_longshot",
-   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_needs_a_stationary_shooter_in_battle",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Physical.test_marksmans_eye_needs_a_stationary_shooter_in_battle"
   ]
  },
  {
@@ -16309,13 +16319,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:opportunist_d6"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Consumers.test_opportunist_once_per_round_with_net_advantage_on_finesse_or_ranged",
-   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades"
   ]
  },
  {
@@ -16331,15 +16342,17 @@
   "dependencies": [
    "perk.agi.opportunist@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Called Strike ignores 3 DR and gains +2": "P-COMBAT"
-  },
+  "covers": [
+   "effect:peerless_dr"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_peerless_precision"
+  ]
  },
  {
   "family": "perk",
@@ -16354,17 +16367,16 @@
   "dependencies": [
    "perk.agi.evasive_reflexes@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "+4 defense after a Dodge is beaten": "P-COMBAT"
-  },
+  "covers": [
+   "effect:perfect_evasion"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi.evasive_reflexes@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_perfect_evasion_reuses_the_dice"
   ]
  },
  {
@@ -16380,17 +16392,16 @@
   "dependencies": [
    "perk.agi.vanishing_act@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:phantom_step_m"
+  ],
   "pending": {},
-  "blocked": {
-   "5 m after Vanishing Act": "C-STEALTH"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.agi.vanishing_act@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_vanishing_act_and_phantom_step"
   ]
  },
  {
@@ -16409,13 +16420,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:called_strike_dc_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Consumers.test_opportunist_once_per_round_with_net_advantage_on_finesse_or_ranged",
-   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades"
   ]
  },
  {
@@ -16432,7 +16444,9 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:quick_draw"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
@@ -16440,8 +16454,7 @@
    "test_m82_limited_use.py::Lifecycle.test_quick_draw_moves_weapons_and_foci_only",
    "test_m82_limited_use.py::Consumers.test_opportunist_once_per_round_with_net_advantage_on_finesse_or_ranged",
    "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records"
   ]
  },
  {
@@ -16457,17 +16470,16 @@
   "dependencies": [
    "perk.agi.evasive_reflexes@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "counterattack after a Parry-caused miss": "P-COMBAT"
-  },
+  "covers": [
+   "effect:riposte_sp"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi.evasive_reflexes@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_riposte_only_when_the_parry_bonus_made_the_miss"
   ]
  },
  {
@@ -16514,8 +16526,7 @@
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape",
-   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only"
   ]
  },
  {
@@ -16531,17 +16542,16 @@
   "dependencies": [
    "perk.agi.ghostwalk@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:vanish_sp"
+  ],
   "pending": {},
-  "blocked": {
-   "Stealth as part of movement to genuine concealment": "C-STEALTH"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.agi.ghostwalk@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_vanishing_act_and_phantom_step"
   ]
  },
  {
@@ -16584,15 +16594,17 @@
   "dependencies": [
    "perk.agi_cha.infiltrator@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:mimic the ordinary mannerisms of an observed group"
+  ],
   "pending": {},
-  "blocked": {
-   "after 30 minutes observing a group": "C-STATE"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims"
+  ]
  },
  {
   "family": "perk",
@@ -16607,15 +16619,19 @@
   "dependencies": [
    "perk.agi_int.surgical_precision@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "near-success extra work halved, or +1": "P-MEDICINE"
-  },
+  "covers": [
+   "effect:precise_binary",
+   "effect:precise_near_success_pct"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Allies.test_trauma_specialist_and_fine_surgery",
+   "test_m8_perk_techniques.py::Work.test_a_failed_closing_check_adds_scheduled_work"
+  ]
  },
  {
   "family": "perk",
@@ -16657,15 +16673,17 @@
    "perk.agi.fleetfoot@1",
    "perk.spi.steady_mind@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Dodge a physical-defense spell for 1 MP": "P-COMBAT"
-  },
+  "covers": [
+   "effect:dodge_mana"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_dodge_mana_and_spellstep_answer_a_physical_defense_spell"
+  ]
  },
  {
   "family": "perk",
@@ -16680,17 +16698,16 @@
   "dependencies": [
    "perk.agi_spi.arcane_duelist@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "3 m after dodging a spell attack": "P-COMBAT"
-  },
+  "covers": [
+   "effect:spellstep_m"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.agi_spi.arcane_duelist@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_dodge_mana_and_spellstep_answer_a_physical_defense_spell"
   ]
  },
  {
@@ -16707,18 +16724,18 @@
    "perk.agi.surefooted@1",
    "perk.vit.long_haul@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:traverse hazardous natural terrain or locate a campsite"
+   "check:traverse hazardous natural terrain or locate a campsite",
+   "effect:camp_pct"
   ],
   "pending": {},
-  "blocked": {
-   "x1.25 field camp work": "C-ACTIVITY"
-  },
+  "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held"
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
+   "test_m8_perk_techniques.py::Work.test_undertakings_progress_at_the_perks_rate"
   ]
  },
  {
@@ -16734,20 +16751,18 @@
   "dependencies": [
    "perk.agi_vit.survivalist@1"
   ],
-  "status": "locked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:foot_terrain_bonus"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
    "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
-   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
-  ],
-  "locked_by": [
-   "perk.agi_vit.survivalist@1"
+   "test_m8_perks.py::Entries.test_a_perk_behind_an_unfinished_prerequisite_stays_locked"
   ]
  },
  {
@@ -16788,17 +16803,16 @@
   "dependencies": [
    "perk.cha.rally@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Commanding Voice to three allies at 20 m": "P-COMBAT"
-  },
+  "covers": [
+   "effect:command_allies"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.cha.rally@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Allies.test_commanding_voice_born_leader_and_rally"
   ]
  },
  {
@@ -16814,15 +16828,17 @@
   "dependencies": [
    "perk.cha.stagecraft@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:an ongoing act before a willing audience"
+  ],
   "pending": {},
-  "blocked": {
-   "after 1 minute's attention, once per performance": "C-STATE"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims"
+  ]
  },
  {
   "family": "perk",
@@ -16837,15 +16853,17 @@
   "dependencies": [
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "ally +2 on next attack or physical check": "P-COMBAT"
-  },
+  "covers": [
+   "effect:command_bonus"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Allies.test_commanding_voice_born_leader_and_rally"
+  ]
  },
  {
   "family": "perk",
@@ -16906,15 +16924,18 @@
   "dependencies": [
    "perk.cha.negotiator@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:a consequential social encounter"
+  ],
   "pending": {},
-  "blocked": {
-   "+4 once per consequential social encounter": "C-NEGOTIATION"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims",
+   "test_m8_perk_techniques.py::Work.test_legendary_presence_replaces_every_flat_charisma_bonus"
+  ]
  },
  {
   "family": "perk",
@@ -16952,7 +16973,7 @@
   "dependencies": [
    "perk.cha.whisper_network@1"
   ],
-  "status": "locked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
@@ -16962,11 +16983,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
-   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
-  ],
-  "locked_by": [
-   "perk.cha.whisper_network@1"
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -16982,17 +16999,16 @@
   "dependencies": [
    "perk.cha.master_manipulator@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:maintain the prepared cover identity"
+  ],
   "pending": {},
-  "blocked": {
-   "after 1 hour preparing a cover identity": "C-STATE"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.cha.master_manipulator@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims"
   ]
  },
  {
@@ -17081,17 +17097,16 @@
   "dependencies": [
    "perk.cha.commanding_voice@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:rally_sp"
+  ],
   "pending": {},
-  "blocked": {
-   "three allies retry fear once per combat": "C-FEAR"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.cha.commanding_voice@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Allies.test_commanding_voice_born_leader_and_rally"
   ]
  },
  {
@@ -17107,17 +17122,16 @@
   "dependencies": [
    "perk.cha.captive_audience@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:persuade someone who witnessed the performance"
+  ],
   "pending": {},
-  "blocked": {
-   "+2 with a witness of a recent performance": "C-STATE"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.cha.captive_audience@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims"
   ]
  },
  {
@@ -17133,15 +17147,17 @@
   "dependencies": [
    "perk.cha.negotiator@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:one new check after a failed non-hostile one, with a new genuine concession"
+  ],
   "pending": {},
-  "blocked": {
-   "one new check with a new concession per negotiation": "C-NEGOTIATION"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims"
+  ]
  },
  {
   "family": "perk",
@@ -17202,17 +17218,18 @@
   "dependencies": [
    "perk.cha.bargain_broker@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:plan procurement, distribution or inventory"
+   "check:plan procurement, distribution or inventory",
+   "effect:planning_pct"
   ],
   "pending": {},
-  "blocked": {
-   "x1.25 personal planning": "C-ACTIVITY"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_undertakings_progress_at_the_perks_rate"
+  ]
  },
  {
   "family": "perk",
@@ -17227,17 +17244,18 @@
   "dependencies": [
    "perk.cha.liars_face@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:identify which existing contact may know a subject"
+   "check:identify which existing contact may know a subject",
+   "effect:rumors_pct"
   ],
   "pending": {},
-  "blocked": {
-   "x1.5 rumour gathering": "C-ACTIVITY"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_undertakings_progress_at_the_perks_rate"
+  ]
  },
  {
   "family": "perk",
@@ -17278,11 +17296,12 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:modification_surcharge_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
    "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
   ]
@@ -17300,17 +17319,18 @@
   "dependencies": [
    "perk.int.field_scholar@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:locate a relevant accessible source"
+   "check:locate a relevant accessible source",
+   "effect:records_pct"
   ],
   "pending": {},
-  "blocked": {
-   "x1.5 searching organized records": "C-ACTIVITY"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_undertakings_progress_at_the_perks_rate"
+  ]
  },
  {
   "family": "perk",
@@ -17328,12 +17348,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:treatment_near_success"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization"
   ]
  },
  {
@@ -17356,8 +17377,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization"
   ]
  },
  {
@@ -17373,16 +17393,17 @@
   "dependencies": [
    "perk.int.methodical_craftsman@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "x1.25 mundane non-consumable crafting": "P-CRAFT"
-  },
+  "covers": [
+   "effect:mundane_craft_pct"
+  ],
+  "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held"
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
+   "test_m8_perk_techniques.py::Work.test_crafting_rates_methods_and_device_quality"
   ]
  },
  {
@@ -17396,18 +17417,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ab74bb63c35f0a250dd98e34532a2200fe42fe3b3149e2e986f5dafbb5655980",
   "dependencies": [],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:research_theory_check"
+  ],
   "pending": {},
-  "blocked": {
-   "+2 theory-stage checks of original mundane research": "C-RESEARCH"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_perk_techniques.py::Work.test_study_and_mundane_research",
    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
-   "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment",
-   "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable"
+   "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment"
   ]
  },
  {
@@ -17446,15 +17467,17 @@
   "dependencies": [
    "perk.int.analyze@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:reconstruct a specific sequence of past events from an examined scene"
+  ],
   "pending": {},
-  "blocked": {
-   "10 minutes' examination, once per scene": "C-STATE"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_preparations_and_once_only_claims"
+  ]
  },
  {
   "family": "perk",
@@ -17469,7 +17492,7 @@
   "dependencies": [
    "perk.int.archivist@1"
   ],
-  "status": "locked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
@@ -17478,11 +17501,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
-   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
-  ],
-  "locked_by": [
-   "perk.int.archivist@1"
+   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
   ]
  },
  {
@@ -17498,19 +17517,16 @@
   "dependencies": [
    "perk.int.efficient_craftsman@1"
   ],
-  "status": "locked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:mundane_craft_quality_dc_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
-   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
-  ],
-  "locked_by": [
-   "perk.int.efficient_craftsman@1"
+   "test_m81_perk_tranche.py::Locked.test_the_locked_perks_cannot_be_held"
   ]
  },
  {
@@ -17526,17 +17542,16 @@
   "dependencies": [
    "perk.int.master_artisan@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "+3 or 25% less work once per project": "P-CRAFT"
-  },
+  "covers": [
+   "effect:method_check"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.master_artisan@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_crafting_rates_methods_and_device_quality"
   ]
  },
  {
@@ -17552,18 +17567,18 @@
   "dependencies": [
    "perk.int.experimental_mind@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:research_progress_pct"
+  ],
   "pending": {},
-  "blocked": {
-   "x1.5 original mundane research": "C-RESEARCH"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_perk_techniques.py::Work.test_study_and_mundane_research",
    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
-   "test_stream_a_perks.py::MagicPerks.test_master_researcher_credits_research_time",
-   "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable"
+   "test_stream_a_perks.py::MagicPerks.test_master_researcher_credits_research_time"
   ]
  },
  {
@@ -17580,12 +17595,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:mundane_craft_check"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Crafting.test_methodical_craftsman_aids_mundane_non_consumable_crafts_only",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Crafting.test_methodical_craftsman_aids_mundane_non_consumable_crafts_only"
   ]
  },
  {
@@ -17601,20 +17617,18 @@
   "dependencies": [
    "perk.int.polymath@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "halve extra work after a failed known-recipe learning check": "P-CRAFT"
-  },
+  "covers": [
+   "effect:learning_failure_work_pct"
+  ],
+  "pending": {},
   "blocked": {},
   "tests": [
+   "test_m8_perk_techniques.py::Work.test_study_and_mundane_research",
    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
    "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
-  ],
-  "locked_by": [
-   "perk.int.polymath@1"
   ]
  },
  {
@@ -17630,17 +17644,16 @@
   "dependencies": [
    "perk.int.well_read@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "x1.2 theoretical nonmagical skill study": "P-PROGRESS"
-  },
+  "covers": [
+   "effect:theory_study_pct"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.int.well_read@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_study_and_mundane_research"
   ]
  },
  {
@@ -17656,15 +17669,17 @@
   "dependencies": [
    "perk.int.master_researcher@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:research_retry_pct"
+  ],
   "pending": {},
-  "blocked": {
-   "research stage retry at 10% work": "C-RESEARCH"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_study_and_mundane_research"
+  ]
  },
  {
   "family": "perk",
@@ -17682,11 +17697,12 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:modification_dc_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
    "test_stream_a_perks.py::MagicPerks.test_architect_and_innovator_change_only_creative_modifications"
   ]
@@ -17708,13 +17724,13 @@
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:nonmagical treatment"
+   "check:nonmagical treatment",
+   "effect:routine_stabilization_time"
   ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_clinical_authority_turns_a_near_success_into_stabilization"
   ]
  },
  {
@@ -17728,18 +17744,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "f8f11cb77e30efadaea4576465fe7a32194d1a2600a2e4f79ded78ad2f329640",
   "dependencies": [],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "x1.25 independent or incomplete theoretical skill study": "P-PROGRESS"
-  },
+  "covers": [
+   "effect:skill_study_pct",
+   "effect:spell_study_pct"
+  ],
+  "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
+   "test_m8_perk_techniques.py::Work.test_study_and_mundane_research",
    "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
-   "test_stream_a_perks.py::MagicPerks.test_a10_only_the_two_named_partial_perks_are_acquirable",
    "test_stream_a_perks.py::MagicPerks.test_a10_well_read_speeds_independent_and_incomplete_spell_study_only"
   ]
  },
@@ -17756,17 +17772,18 @@
   "dependencies": [
    "perk.int_cha.statesman@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:organize willing implementation of a documented reform"
+   "check:organize willing implementation of a documented reform",
+   "effect:reform_pct"
   ],
   "pending": {},
-  "blocked": {
-   "x1.5 institutional planning": "C-ACTIVITY"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_undertakings_progress_at_the_perks_rate"
+  ]
  },
  {
   "family": "perk",
@@ -17812,11 +17829,12 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:hybrid_learning_check"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
    "test_stream_a_perks.py::MagicPerks.test_programs_are_exact_and_statuses_honest",
    "test_stream_a_perks.py::MagicPerks.test_experimental_mind_theory_and_archmage_hybrid_experiment",
    "test_stream_a_perks.py::MagicPerks.test_archmage_learning_and_perfect_understanding_failure_work"
@@ -17835,15 +17853,17 @@
   "dependencies": [
    "perk.int_spi.archmage@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:ritual_work_pct"
+  ],
   "pending": {},
-  "blocked": {
-   "x1.25 known ritual work": "C-RITUAL"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::RitualWork.test_ritual_architect_shortens_the_casters_own_work"
+  ]
  },
  {
   "family": "perk",
@@ -17907,13 +17927,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:vitality_rule"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
-   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs"
   ]
  },
  {
@@ -17932,12 +17953,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:vitality_rule"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs"
   ]
  },
  {
@@ -18003,17 +18025,16 @@
   "dependencies": [
    "perk.spi.greater_overcast@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Extreme Overcast": "P-MAGIC"
-  },
+  "covers": [
+   "effect:overcast_halves"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.spi.greater_overcast@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_overcast_scales_the_rolled_magnitude_and_the_discounted_cost"
   ]
  },
  {
@@ -18055,17 +18076,16 @@
   "dependencies": [
    "perk.spi.overcast@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Greater Overcast": "P-MAGIC"
-  },
+  "covers": [
+   "effect:overcast_halves"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.spi.overcast@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_overcast_scales_the_rolled_magnitude_and_the_discounted_cost"
   ]
  },
  {
@@ -18088,8 +18108,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_item_consumers.py::Consumers.test_steady_heart_keeps_distinct_sources_and_maxes_identical_magical_fear",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_item_consumers.py::Consumers.test_steady_heart_keeps_distinct_sources_and_maxes_identical_magical_fear"
   ]
  },
  {
@@ -18105,17 +18124,18 @@
   "dependencies": [
    "perk.spi.deep_capacity@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "maxima:capacity"
+   "maxima:capacity",
+   "effect:relic_load"
   ],
   "pending": {},
-  "blocked": {
-   "one wearable contributes 2 less load": "C-LOAD"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_living_relic_lightens_one_worn_enchantment"
+  ]
  },
  {
   "family": "perk",
@@ -18134,7 +18154,8 @@
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "maxima:mp"
+   "maxima:mp",
+   "effect:mana_nexus_mp"
   ],
   "pending": {},
   "blocked": {},
@@ -18142,8 +18163,7 @@
    "test_m82_limited_use.py::Lifecycle.test_respec_and_rebuy_never_reset_a_use",
    "test_m82_limited_use.py::Consumers.test_mana_nexus_meditation_conditions",
    "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records",
-   "test_m82_limited_use.py::Persistence.test_rest_scope_tamper_and_view_secrecy",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Persistence.test_rest_scope_tamper_and_view_secrecy"
   ]
  },
  {
@@ -18192,8 +18212,7 @@
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
-   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_blood_channel_and_mastery_vitality_costs"
   ]
  },
  {
@@ -18209,15 +18228,17 @@
   "dependencies": [
    "perk.spi.mana_well@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Enhanced Overcast": "P-MAGIC"
-  },
+  "covers": [
+   "effect:overcast_halves"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_overcast_scales_the_rolled_magnitude_and_the_discounted_cost"
+  ]
  },
  {
   "family": "perk",
@@ -18233,11 +18254,12 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:reservoir_transfer_pct"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
    "test_stream_a_perks.py::MagicPerks.test_reservoir_keeper_transfer_rate_conserves_mana"
   ]
  },
@@ -18254,19 +18276,17 @@
   "dependencies": [
    "perk.spi.spiritual_ward@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:forced possession or involuntary spiritual displacement"
+   "check:forced possession or involuntary spiritual displacement",
+   "effect:spiritual_ward_sp_reduction"
   ],
-  "pending": {
-   "Spiritual Ward costs 1 SP": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.spi.spiritual_ward@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_spiritual_ward_raises_magical_resistance_for_its_price"
   ]
  },
  {
@@ -18282,15 +18302,17 @@
   "dependencies": [
    "perk.spi.inner_resolve@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "reaction for +3 magical resistance": "P-COMBAT"
-  },
+  "covers": [
+   "effect:spiritual_ward"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_spiritual_ward_raises_magical_resistance_for_its_price"
+  ]
  },
  {
   "family": "perk",
@@ -18381,15 +18403,18 @@
   "dependencies": [
    "perk.spi_cha.hierophant@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "check:coordinate the prepared collaborative ritual",
+   "effect:ritual_coordination"
+  ],
   "pending": {},
-  "blocked": {
-   "ritual coordination": "C-RITUAL"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_ritual_convener"
+  ]
  },
  {
   "family": "perk",
@@ -18407,14 +18432,15 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:heavy_melee_armor_penetration"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Purchase.test_purchase_minima_prerequisites_aptitude_and_respec",
    "test_m81_perk_tranche.py::Physical.test_armor_breaker_reduces_worn_armor_only",
-   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
   ]
  },
  {
@@ -18433,12 +18459,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:brutal_critical_dice"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Physical.test_brutal_critical_adds_one_die_on_a_natural_twenty_only",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Physical.test_brutal_critical_adds_one_die_on_a_natural_twenty_only"
   ]
  },
  {
@@ -18454,15 +18481,17 @@
   "dependencies": [
    "perk.str.wrestling_expert@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "1d6+STR while maintaining a grapple": "P-COMBAT"
-  },
+  "covers": [
+   "effect:crush_dice"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_crushing_hold_and_master_of_the_clinch"
+  ]
  },
  {
   "family": "perk",
@@ -18477,15 +18506,17 @@
   "dependencies": [
    "perk.str.forceful_blow@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:driving_charge_damage"
+  ],
   "pending": {},
-  "blocked": {
-   "charge attack after 5 m straight movement": "C-MANEUVER"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_driving_charge_line_and_warlord"
+  ]
  },
  {
   "family": "perk",
@@ -18501,12 +18532,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:shove_attack",
+   "effect:shove_extra_displacement_m"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them"
   ]
  },
  {
@@ -18523,7 +18556,9 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:heavy_melee_damage"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
@@ -18536,8 +18571,7 @@
    "test_m81_perk_tranche.py::Persistence.test_export_restore_and_exact_retry_of_a_perk_driven_attack",
    "test_m82_limited_use.py::Consumers.test_relentless_assault_genuine_defeat_once_per_round_never_repeated",
    "test_m82_limited_use.py::Persistence.test_schema_8_upgrade_establishes_identities_and_refuses_unknown_defeat_history",
-   "test_m83_features.py::WeaponStrikes.test_melee_strike_terms_and_refusals",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m83_features.py::WeaponStrikes.test_melee_strike_terms_and_refusals"
   ]
  },
  {
@@ -18554,14 +18588,16 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:maintain_grapple",
+   "effect:resist_disarm"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
    "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them",
-   "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Maneuvers.test_iron_grip_and_escape_artist_in_a_grapple_escape"
   ]
  },
  {
@@ -18575,16 +18611,16 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "9acd1fce178e164d9c26e756ef0ed52a524ebae334215c5a82ab3c0c65b7e455",
   "dependencies": [],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:labor_pct"
+  ],
   "pending": {},
-  "blocked": {
-   "x1.25 manual digging, hauling, demolition": "C-ACTIVITY"
-  },
+  "blocked": {},
   "tests": [
-   "test_m83_features.py::WeaponStrikes.test_siegebreaker_doubles_after_dr_on_doors_and_surfaces_only"
+   "test_m8_perk_techniques.py::Work.test_undertakings_progress_at_the_perks_rate"
   ]
  },
  {
@@ -18600,17 +18636,16 @@
   "dependencies": [
    "perk.str.driving_charge@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:charge_follow_m"
+  ],
   "pending": {},
-  "blocked": {
-   "follow a Driving Charge target": "C-MANEUVER"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.str.driving_charge@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_driving_charge_line_and_warlord"
   ]
  },
  {
@@ -18626,17 +18661,16 @@
   "dependencies": [
    "perk.str.crushing_hold@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "win a grapple by 5: restrain a limb or move 3 m": "P-COMBAT"
-  },
+  "covers": [
+   "effect:clinch"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.crushing_hold@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_crushing_hold_and_master_of_the_clinch"
   ]
  },
  {
@@ -18678,13 +18712,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:relentless_sp"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Consumers.test_relentless_assault_genuine_defeat_once_per_round_never_repeated",
-   "test_m82_limited_use.py::Persistence.test_schema_8_upgrade_establishes_identities_and_refuses_unknown_defeat_history",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Persistence.test_schema_8_upgrade_establishes_identities_and_refuses_unknown_defeat_history"
   ]
  },
  {
@@ -18698,18 +18733,18 @@
   "source_sha256": "ed44bebcfa576fa13ec48a7aafa794f2887d1f5553903bbae8e7ed879563e419",
   "row_sha256": "ff35bc5ab32a0f53adcc696af855422db136935e0ebbaf4641156c01a5ca2f17",
   "dependencies": [],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "+2 brace a shield against displacement": "P-COMBAT"
-  },
-  "blocked": {
-   "shield bash costs 1 SP": "C-MANEUVER"
-  },
+  "covers": [
+   "effect:brace_shield",
+   "effect:shield_bash_sp_reduction"
+  ],
+  "pending": {},
+  "blocked": {},
   "tests": [
-   "test_m3.py::M3.test_full_perk_review_import_does_not_enable_draft_rules"
+   "test_m3.py::M3.test_full_perk_review_import_does_not_enable_draft_rules",
+   "test_m8_perk_techniques.py::Offense.test_shield_bash_arm_and_ram"
   ]
  },
  {
@@ -18725,17 +18760,16 @@
   "dependencies": [
    "perk.str.shield_ram@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "Block reduces the attack's physical damage by 2": "P-COMBAT"
-  },
+  "covers": [
+   "effect:block_dr"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.shield_ram@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_shield_fortress_and_living_fortress_reduce_after_dr"
   ]
  },
  {
@@ -18751,17 +18785,17 @@
   "dependencies": [
    "perk.str.shield_arm@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:shield_ram"
+  ],
   "pending": {},
-  "blocked": {
-   "shield bash with a free shove": "C-MANEUVER"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.str.shield_arm@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_shield_fortress_and_living_fortress_reduce_after_dr",
+   "test_m8_perk_techniques.py::Offense.test_shield_bash_arm_and_ram"
   ]
  },
  {
@@ -18777,19 +18811,17 @@
   "dependencies": [
    "perk.str.laborers_strength@1"
   ],
-  "status": "locked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:structure_damage_multiplier"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m83_features.py::WeaponStrikes.test_siegebreaker_doubles_after_dr_on_doors_and_surfaces_only",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets",
-   "test_m8_perks.py::Entries.test_complete_entries_behind_a_pending_prerequisite_stay_locked"
-  ],
-  "locked_by": [
-   "perk.str.laborers_strength@1"
+   "test_m8_perks.py::Entries.test_a_perk_behind_an_unfinished_prerequisite_stays_locked"
   ]
  },
  {
@@ -18808,12 +18840,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:cleave_sp_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Maneuvers.test_sweeping_strike_cleave_costs_two_and_still_resolves_both_attacks",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Maneuvers.test_sweeping_strike_cleave_costs_two_and_still_resolves_both_attacks"
   ]
  },
  {
@@ -18829,15 +18862,17 @@
   "dependencies": [
    "perk.str.armor_breaker@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:titans_grip"
+  ],
   "pending": {},
-  "blocked": {
-   "two-handed heavy weapon in one hand": "C-GRIP"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_grips"
+  ]
  },
  {
   "family": "perk",
@@ -18852,17 +18887,16 @@
   "dependencies": [
    "perk.str.linebreaker@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:charge_targets"
+  ],
   "pending": {},
-  "blocked": {
-   "Driving Charge shoves two more creatures": "C-MANEUVER"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.str.linebreaker@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_driving_charge_line_and_warlord"
   ]
  },
  {
@@ -18881,13 +18915,15 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:grapple_initiate",
+   "effect:grapple_sp_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
-   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Maneuvers.test_opposed_bonuses_belong_to_the_side_that_holds_them"
   ]
  },
  {
@@ -18903,17 +18939,16 @@
   "dependencies": [
    "perk.str_agi.weaponmaster@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:regrip_parry"
+  ],
   "pending": {},
-  "blocked": {
-   "change grip after a hit": "C-GRIP"
-  },
-  "tests": [],
-  "locked_by": [
-   "perk.str_agi.weaponmaster@1"
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_grips"
   ]
  },
  {
@@ -18930,15 +18965,17 @@
    "perk.str.heavy_hitter@1",
    "perk.agi.quick_draw@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "versatile weapon +1 attack two-handed or +1 Parry one-handed": "P-COMBAT"
-  },
+  "covers": [
+   "effect:weaponmaster"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_grips"
+  ]
  },
  {
   "family": "perk",
@@ -18953,19 +18990,17 @@
   "dependencies": [
    "perk.str_cha.warlord@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:organize combatants for a breach or defensive formation"
+   "check:organize combatants for a breach or defensive formation",
+   "effect:warlord_allies"
   ],
-  "pending": {
-   "Warlord affects two allies": "P-COMBAT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str_cha.warlord@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_driving_charge_line_and_warlord"
   ]
  },
  {
@@ -18982,15 +19017,17 @@
    "perk.str.forceful_blow@1",
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "ally +2 after a successful shove": "P-COMBAT"
-  },
+  "covers": [
+   "effect:warlord_bonus"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Offense.test_driving_charge_line_and_warlord"
+  ]
  },
  {
   "family": "perk",
@@ -19005,17 +19042,16 @@
   "dependencies": [
    "perk.str_int.master_artificer@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "fine-or-better quality DC 2 less for validated designs": "P-CRAFT"
-  },
+  "covers": [
+   "effect:device_quality_dc_reduction"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str_int.master_artificer@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_crafting_rates_methods_and_device_quality"
   ]
  },
  {
@@ -19032,19 +19068,18 @@
    "perk.str.laborers_strength@1",
    "perk.int.methodical_craftsman@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:design a nonmagical mechanical device"
+   "check:design a nonmagical mechanical device",
+   "effect:device_craft_check",
+   "effect:device_craft_pct"
   ],
-  "pending": {
-   "+2 construction checks and x1.25 construction": "P-CRAFT"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str.laborers_strength@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Work.test_crafting_rates_methods_and_device_quality"
   ]
  },
  {
@@ -19060,17 +19095,16 @@
   "dependencies": [
    "perk.str_spi.spellblade@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "+2 next concentration check after a Spellblade hit": "P-COMBAT"
-  },
+  "covers": [
+   "effect:conduit_concentration"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.str_spi.spellblade@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_spellblade_and_battle_conduit"
   ]
  },
  {
@@ -19087,15 +19121,17 @@
    "perk.str.heavy_hitter@1",
    "perk.spi.mana_well@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "2 MP for 1d6 force on a melee hit": "P-COMBAT"
-  },
+  "covers": [
+   "effect:spellblade_dice"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Spells.test_spellblade_and_battle_conduit"
+  ]
  },
  {
   "family": "perk",
@@ -19110,15 +19146,17 @@
   "dependencies": [
    "perk.str_vit.juggernaut@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "ignore loose-debris footing; +2 against displacement": "P-COMBAT"
-  },
+  "covers": [
+   "effect:iron_advance_sp"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_iron_advance_and_marathoner"
+  ]
  },
  {
   "family": "perk",
@@ -19137,12 +19175,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:heavy_armor_surcharge_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack"
   ]
  },
  {
@@ -19168,8 +19207,7 @@
    "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
    "test_m81_perk_tranche.py::Maneuvers.test_juggernaut_needs_the_strength_requirement_and_does_not_stack",
    "test_m81_perk_tranche.py::Recovery.test_efficient_exertion_restores_sp_after_five_minutes",
-   "test_m8_perks.py::Coverage.test_a_changed_catalogue_row_fails_closed",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m8_perks.py::Coverage.test_a_changed_catalogue_row_fails_closed"
   ]
  },
  {
@@ -19188,13 +19226,15 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:sp_rest_seconds",
+   "effect:sprint_sp_reduction"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::Maneuvers.test_stamina_discounts_apply_before_the_armor_surcharge",
-   "test_m81_perk_tranche.py::Recovery.test_efficient_exertion_restores_sp_after_five_minutes",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Recovery.test_efficient_exertion_restores_sp_after_five_minutes"
   ]
  },
  {
@@ -19222,8 +19262,7 @@
    "test_m82_limited_use.py::Consumers.test_indomitable_rerolls_a_failed_injury_check_once_per_encounter",
    "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
    "test_m8_perks.py::Coverage.test_a_changed_catalogue_row_fails_closed",
-   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
   ]
  },
  {
@@ -19242,15 +19281,16 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:hold_the_line_sp"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Scopes.test_second_wind_costs_the_action_caps_and_requires_consciousness",
    "test_m82_limited_use.py::Consumers.test_hold_the_line_reaction_advantage_and_immovable",
    "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records"
   ]
  },
  {
@@ -19269,13 +19309,15 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:hold_the_line_free",
+   "effect:resist_grapple_shove"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Consumers.test_hold_the_line_reaction_advantage_and_immovable",
-   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades"
   ]
  },
  {
@@ -19294,13 +19336,14 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:indomitable"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Consumers.test_indomitable_rerolls_a_failed_injury_check_once_per_encounter",
-   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades"
   ]
  },
  {
@@ -19341,15 +19384,17 @@
   "dependencies": [
    "perk.vit.immovable@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "incoming physical damage reduced by 3 after armor DR": "P-COMBAT"
-  },
+  "covers": [
+   "effect:braced_dr"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_shield_fortress_and_living_fortress_reduce_after_dr"
+  ]
  },
  {
   "family": "perk",
@@ -19365,12 +19410,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:walk_speed_pct"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m81_perk_tranche.py::Travel.test_long_haul_is_solo_walking_only_and_pinned_for_audit",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m81_perk_tranche.py::Travel.test_long_haul_is_solo_walking_only_and_pinned_for_audit"
   ]
  },
  {
@@ -19386,15 +19432,18 @@
   "dependencies": [
    "perk.vit.unflagging@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "first Sprint each turn free; full SP after 1 minute": "P-REST"
-  },
+  "covers": [
+   "effect:free_sprint",
+   "effect:sp_rest_seconds"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_iron_advance_and_marathoner"
+  ]
  },
  {
   "family": "perk",
@@ -19409,15 +19458,17 @@
   "dependencies": [
    "perk.vit.resilient@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "pain penalties from physical injuries reduced by 2": "P-COMBAT"
-  },
+  "covers": [
+   "effect:injury_pain_reduction"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_ghostwalk_and_pain_tolerance_reduce_stated_penalties"
+  ]
  },
  {
   "family": "perk",
@@ -19460,15 +19511,16 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:refuse_death_seconds"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
    "test_m82_limited_use.py::Consumers.test_refuse_death_extends_only_the_initial_window_once_per_encounter",
    "test_m82_limited_use.py::Consumers.test_refuse_death_never_rescues_decisive_or_instant_death",
    "test_m82_limited_use.py::Consumers.test_indomitable_rerolls_a_failed_injury_check_once_per_encounter",
-   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades"
   ]
  },
  {
@@ -19492,8 +19544,7 @@
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m8_perks.py::Respec.test_dependency_cascade_refund_and_tree_projection"
   ]
  },
  {
@@ -19535,7 +19586,9 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:second_wind_sp"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
@@ -19547,8 +19600,7 @@
    "test_m82_limited_use.py::Consumers.test_hold_the_line_reaction_advantage_and_immovable",
    "test_m82_limited_use.py::Acquisition.test_quick_draw_unlocks_its_chain_and_respec_cascades",
    "test_m82_limited_use.py::Acquisition.test_frozen_m81_perk_kit_seed_restores_upgrades_and_continues",
-   "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Persistence.test_audit_rejects_tampered_use_records"
   ]
  },
  {
@@ -19564,17 +19616,18 @@
   "dependencies": [
    "perk.vit.long_haul@1"
   ],
-  "status": "partial",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
   "covers": [
-   "check:extended travel"
+   "check:extended travel",
+   "effect:loaded_march"
   ],
-  "pending": {
-   "ignore the 75-100% load walking penalty": "P-TRAVEL"
-  },
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Movement.test_steady_march_keeps_pace_when_loaded"
+  ]
  },
  {
   "family": "perk",
@@ -19617,12 +19670,13 @@
   "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:unflagging_sp"
+  ],
   "pending": {},
   "blocked": {},
   "tests": [
-   "test_m82_limited_use.py::Consumers.test_unflagging_once_per_turn_after_discounts_minimum_one",
-   "test_m8_perks.py::Entries.test_every_purchasable_entry_and_its_facets"
+   "test_m82_limited_use.py::Consumers.test_unflagging_once_per_turn_after_discounts_minimum_one"
   ]
  },
  {
@@ -19662,15 +19716,17 @@
    "perk.vit.hold_the_line@1",
    "perk.cha.inspiring_presence@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "reaction for an adjacent ally's +2 defense": "P-COMBAT"
-  },
+  "covers": [
+   "effect:guardian_defense"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_guardian_raises_defense_and_last_bastion_takes_the_attack"
+  ]
  },
  {
   "family": "perk",
@@ -19685,17 +19741,16 @@
   "dependencies": [
    "perk.vit_cha.guardian@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "become the target instead": "P-COMBAT"
-  },
+  "covers": [
+   "effect:last_bastion"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": [],
-  "locked_by": [
-   "perk.vit_cha.guardian@1"
+  "tests": [
+   "test_m8_perk_techniques.py::Defense.test_guardian_raises_defense_and_last_bastion_takes_the_attack"
   ]
  },
  {
@@ -19737,15 +19792,17 @@
   "dependencies": [
    "perk.vit_int.master_physician@1"
   ],
-  "status": "pending",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
-  "pending": {
-   "1 SP for advantage on stabilization, once per patient": "P-MEDICINE"
-  },
+  "covers": [
+   "effect:trauma_advantage"
+  ],
+  "pending": {},
   "blocked": {},
-  "tests": []
+  "tests": [
+   "test_m8_perk_techniques.py::Allies.test_trauma_specialist_and_fine_surgery"
+  ]
  },
  {
   "family": "perk",
@@ -19760,15 +19817,17 @@
   "dependencies": [
    "perk.vit_spi.templar@1"
   ],
-  "status": "blocked",
+  "status": "tested",
   "mapping": "catalogue_map v1 perks M8C-1",
   "family_handler": "M8C.perk",
-  "covers": [],
+  "covers": [
+   "effect:sanctified_sp"
+  ],
   "pending": {},
-  "blocked": {
-   "reroll a failed resistance once per encounter": "C-ONGOING"
-  },
-  "tests": []
+  "blocked": {},
+  "tests": [
+   "test_m8_perk_techniques.py::Allies.test_sanctified_endurance_rerolls_a_failed_resistance_once"
+  ]
  },
  {
   "family": "perk",
@@ -29438,6 +29497,7 @@
    "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
    "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
+   "test_m8_perk_techniques.py::Defense.test_shield_fortress_and_living_fortress_reduce_after_dr",
    "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
   ]
  },
@@ -29945,6 +30005,7 @@
   },
   "tests": [
    "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
+   "test_m8_perk_techniques.py::Spells.test_overcast_scales_the_rolled_magnitude_and_the_discounted_cost",
    "test_m8_spells.py::SingleTargetDamage.test_force_lance"
   ]
  },

@@ -149,6 +149,31 @@ All of these are `creature_ability` with `actor`, `ability`, `reason`, `public`.
 - Mist, the moth veil and moth light change nothing by themselves. Apply them through cover, `disadvantage` and `surroundings`.
 - Water damage uses `trauma` with a `water` component; against the salt horror, only for sustained erosion.
 
+### Perk techniques
+
+State a technique in the same action as the thing it modifies. The engine checks that the perk is held, takes the cost and
+refuses a second use. Never add a perk's number by hand.
+
+| Moment | Terms |
+|---|---|
+| `attack` | `peerless`, `spellblade`: true · `driving_charge`: {approach_m, shove, others} · `regrip`: right, left or both · `injury_pain`: the stated penalty |
+| defending an `attack` | `reaction` with `perfect_evasion`: true or `riposte`: {weapon, skill, attribute, modifier, advantage, disadvantage, harm} · `guardian`: {protector, adjacent, willing, take_place, harm} |
+| target of `cast` | `dodge`: true with `dodge_mana`, `perfect_evasion`, `spellstep_m` (physical defense) · `spiritual_ward`: true (magical resistance). In an area, put them on that exposed target |
+| `cast` | `overcast`: enhanced, greater or extreme; with extreme, the DM may add `overcast_control`: {dc, reason} |
+| `move` | `footing`: {kind: loose_debris, mud or other, extra_m} · `iron_advance`: true |
+| `maneuver` | `shield_bash` with `attack` and optional `ram` · `crush` on a held target · `clinch`: {limb} or {move_m} · `warlord`: {allies} on a shove |
+| `stabilize` | `trauma_specialist`: true · `precise`: true |
+| own turn | `vanish`, `command_allies` · DM: `rally` |
+
+DM actions between fights:
+
+- `undertake`: digging, records, rumors, planning, reform, camp, procedure or other. The first call sets `work_seconds`; later
+  calls continue the same `task`.
+- `prepare_perk`: spends the preparation time for a named `subject`. The later check claims the perk with the same `subject`.
+- On a `character_check`: `performance` names a public show, `sanctified` names the ongoing effect being resisted, `aids`
+  lists orders the character is using, and `surroundings` takes `pace` or `injury_pain` with a penalty.
+- `research` with `mundane`: {topic, skill, hours} starts nonmagical research.
+
 ### Surroundings and ancestry
 
 You state the circumstance and its penalty; the engine decides whether the character's ancestry or an active sight salve changes it. Never apply an ancestry trait yourself as well.

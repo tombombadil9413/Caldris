@@ -29,9 +29,6 @@ COHORT = {   # exact executable facets of this tranche, and their authored use s
 }
 NEXUS = ["perk.spi.mana_well", "perk.spi.mana_recovery", "perk.spi.font_of_power", "perk.spi.mana_nexus"]
 UNFLAGGING = ["perk.vit.deep_reserves", "perk.vit.efficient_exertion", "perk.vit.unflagging"]
-BLOCKED = {"perk.cha.second_offer": "C-NEGOTIATION", "perk.cha.legendary_presence": "C-NEGOTIATION",
-           "perk.cha.rally": "C-FEAR", "perk.vit_spi.sanctified_endurance": "C-ONGOING",
-           "perk.agi.acrobatic_recovery": "C-PRONE"}
 
 
 class Base(Tranche):
@@ -93,15 +90,11 @@ class Mapping(Base):
             prog = cm.perk_program(perk(key), c.record(self.db, perk(key), {"perk"}))
             self.assertEqual((prog["effects"], prog["uses"], prog["pending"], prog["blocked"]), (effects, scope, {}, {}), key)
             self.assertEqual(cm.perk_status(prog), "complete", key)
-        for key, code in BLOCKED.items():
-            prog = cm.PERKS[key]
-            self.assertEqual((set(prog["blocked"].values()), prog["pending"], prog["uses"]), ({code}, {}, None), key)
-        self.assertEqual(cm.perk_status(cm.PERKS["perk.agi.acrobatic_recovery"]), "partial")   # +2 vs prone stays live
         self.assertNotIn("P-ONCE", {v for p in cm.PERKS.values() for v in p["pending"].values()})
         counts = {}
         for prog in cm.PERKS.values():
             counts[cm.perk_status(prog)] = counts.get(cm.perk_status(prog), 0) + 1
-        self.assertEqual(counts, {"complete": 81, "partial": 15, "pending": 32, "blocked": 22})   # A10 Well Read; Stream A 81/14/33/22 (M8.3: 77/11/38/24)
+        self.assertEqual(counts, {"complete": 150})   # section 5
         with self.assertRaises(AssertionError):
             cm._p(effects={"second_wind_sp": 4, "quick_draw": 1})                # one authored scope per perk
 
@@ -183,7 +176,7 @@ class Scopes(Base):
         self.spend_sp("pc", 6)
         self.second_wind()
         receipt = portable.export(self.db, self.root / "mid.zip")
-        self.assertEqual(receipt["build"], "6.0-master-M8.4")   # the current runtime; schema 9 use rows carried forward
+        self.assertEqual(receipt["build"], "6.0-master-M8.5")   # the current runtime; schema 9 use rows carried forward
         portable.verified_restore(self.root / "mid.zip", self.root / "slot", receipt["sha256"])
         db = k.connect(self.root / "slot/state.sqlite")
         self.addCleanup(db.close)

@@ -187,6 +187,8 @@ def effects(db, actor):
         if effect["scope"] != "wearer":
             continue
         load += data["wearer_load"]
+        if actor.get("relic") == {"lot": identity(line), "enchantment": ref["id"]} and where(line) in WORN:
+            load -= min(data["wearer_load"], c.perk_effect(db, actor, "relic_load"))   # Living Relic
         if "attribute" not in effect or ref["id"] in line.get("disabled", {}):
             continue
         family = (effect["attribute"], effect["group"])
@@ -257,7 +259,7 @@ def inventory(db,actor):
 
 def validate(db,actor):
     keys=set()
-    hands=set()
+    hands=set();gripped=None
     for g in actor["gear"]:
         fields(g,("count","entry"),("lot","location","quality","condition","enchants","micros","disabled","energy","experiment","unloaded","leather_wax_until","bound_mp","capture","imprint","coat","marks"))
         key=identifier(identity(g))
@@ -303,7 +305,11 @@ def validate(db,actor):
             occupied={"left","right"} if loc=="both" else {loc}
             require(not hands & occupied,"hands occupied")
             required=data.get("profile",{}).get("hands",2 if "two-handed" in data.get("properties",[]) else 1)
-            require(len(occupied)>=required,"two hands required")
+            if len(occupied)<required:   # Titan's Grip: one two-handed heavy melee weapon in one hand
+                props=set(data.get("properties",[]))
+                require({"heavy","two-handed"}<=props and data.get("profile",{}).get("skill")!="archery" and gripped is None
+                        and c.perk_effect(db,actor,"titans_grip"),"two hands required")
+                gripped=g
             hands.update(occupied)
         if loc in WORN:
             kind=c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]
@@ -332,6 +338,10 @@ def validate(db,actor):
             c.record(db, g["entry"], {"focus"})
             reservoir_balance(db, g)
         bindings.validate_state(db, g)
+    if gripped is not None:
+        for g in actor["gear"]:
+            if g is not gripped and where(g) in HAND and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="weapon":
+                require("light" in c.record(db,g["entry"],{"weapon"}).get("properties",[]),"only a light weapon beside a heavy one")
     require(sum(where(g)=="torso" and c.kernel.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="armor" for g in actor["gear"])<=1,"only one primary armor")
     require(mass(db,actor)==actor["carried_g"],"saved inventory mass mismatch")
 
@@ -492,6 +502,8 @@ def physically_demanding(action):
 
 def movement(db,actor,base):
     view=c.derived(db,actor)
+    from .creatures import movement as stride
+    walking=base<=stride(db,actor)
     armor,_=primary_armor(db,actor)
     rank=c.skill_rank(actor["skills"].get("Armor Handling",{"allocated":0,"earned_units":0}))
     if armor.get("dr",0)>=5: base-=0 if rank>=5 else 1 if rank>=3 else 2
@@ -500,7 +512,7 @@ def movement(db,actor,base):
             base-=c.record(db,g["entry"],c.GEAR).get("profile",{}).get("movement_penalty_m",0)
     if armor.get("min_str") is not None and view["effective"]["STR"]<armor["min_str"] or weak_shield(db,actor): base//=2
     band=view["encumbrance"]
-    if band=="loaded": base-=2
+    if band=="loaded" and not (walking and c.perk_effect(db,actor,"loaded_march")): base-=2   # Steady March, never a Sprint
     if band=="burdened": base//=2
     if band=="heavily burdened": base//=4
     if band=="immobile": base=0

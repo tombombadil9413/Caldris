@@ -210,7 +210,7 @@ def main(out):
                 state = "locked"   # executable, but a prerequisite is not purchasable yet
             entry.update(status=("tested" if tests[ident] else "mapped") if state == "complete" else state,
                          mapping=f"catalogue_map v{catalogue_map.MAP_VERSION} perks M8C-1", family_handler="M8C.perk",
-                         covers=[f"maxima:{k}" for k in sorted(prog["maxima"])] + [f"check:{k}" for k in sorted(prog["checks"])],
+                         covers=[f"maxima:{k}" for k in sorted(prog["maxima"])] + [f"check:{k}" for k in sorted(prog["checks"])] + [f"effect:{k}" for k in sorted(prog["effects"])],
                          pending=prog["pending"], blocked=prog["blocked"], tests=tests[ident],
                          **({"locked_by": unreachable} if unreachable else {}))
         elif kind == "ancestry" and ident in ancestry.PINS and version == 1 \

@@ -148,7 +148,7 @@ def trait_checks(db, actor, claims, skill, attribute, context, against=None, cau
     from .catalogue_map import perk_program, PERK_GROUP_CAPS
     found=[]
     for claim in claims:
-        fields(claim,("source","purpose"),("lot",))
+        fields(claim,("source","purpose"),("lot","subject","person"))
         ref=claim["source"];fields(ref,("id","version"))
         if "lot" in claim:
             from .bindings import item_scope
@@ -163,6 +163,8 @@ def trait_checks(db, actor, claims, skill, attribute, context, against=None, cau
             prog=perk_program(ref,record(db,ref,{"perk"}))
             scope=(prog or {}).get("checks",{}).get(claim["purpose"])
         require(scope,"no such trait scope")
+        from .techniques import claim_ready
+        claim_ready(db,actor,claim,scope)
         require(scope["skills"]==("any",) or skill in scope["skills"],"scope does not cover this skill")
         require(scope["attributes"] is None or attribute in scope["attributes"],"scope does not cover this attribute")
         require(context in scope["contexts"] and (scope["against"] is None or against==scope["against"]),
@@ -463,7 +465,7 @@ def spellbook(db,actor):
 
 def check_terms(db, action, dm=False, *, cause=None):
     required=("op","actor","attribute","skill","modifier","dc","stakes","public")
-    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings"))
+    fields(action,required,("advantage","disadvantage","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings","aids"))
     if "strenuous" in action: boolean(action["strenuous"])
     actor=load(db,action["actor"])
     from .encounter import living
@@ -493,9 +495,11 @@ def check_terms(db, action, dm=False, *, cause=None):
     trait_bonus, trait_advantage = 0, False
     if "trait_scopes" in action:
         require(dm, "DM adjudication required")
-        trait_bonus, trait_advantage, _ = trait_checks(
+        trait_bonus, trait_advantage, applied = trait_checks(
             db, actor, action["trait_scopes"], action["skill"], action["attribute"], context,
             action.get("against"), cause, enhancements=enhancements)
+        from .techniques import spend_claims
+        spend_claims(db, action["actor"], actor, applied)
     spell_bonus, advantage = spell_modifiers(db, action, context, cause=cause, enhancements=enhancements)
     spell_bonus += trait_bonus + sum(enhancements.values())
     if "linked" in action or "subject" in action:
@@ -533,7 +537,14 @@ def check_terms(db, action, dm=False, *, cause=None):
     if "surroundings" in action:
         require(dm, "DM adjudication required")
         from .ancestry import surroundings
-        spell_bonus += surroundings(db, action["actor"], actor, action["surroundings"], "sight" in action)
+        from .techniques import scene_penalties
+        change, rest = scene_penalties(db, actor, action)
+        spell_bonus += change
+        if rest or not action["surroundings"]:
+            spell_bonus += surroundings(db, action["actor"], actor, rest, "sight" in action)
+    if "aids" in action:
+        from .techniques import check_aids
+        spell_bonus += check_aids(db, action)
     if "against" in action:
         require(action["against"] in ("intimidation", "fear"), "unknown resisted influence")
         if context == "resistance" and action["against"] == "intimidation":
@@ -556,7 +567,7 @@ def check_terms(db, action, dm=False, *, cause=None):
         require(dm, "DM adjudication required")
         from .features import opening_dc
         dc = opening_dc(db, action["actor"], action["opening"], integer(dc, 1))
-    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings")},**({"lucky":True} if lucky(actor) else {}),"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
+    return {**{k:v for k,v in action.items() if k not in ("actor","op","strenuous","context","circumstances","effects","against","sight","concealing","creature_scope","trait_scopes","opening","senses","linked","subject","surroundings","aids")},**({"lucky":True} if lucky(actor) else {}),"dc":dc,"modifier":action["modifier"]+armor_bonus+spell_bonus,"advantage":action.get("advantage",False) or advantage or concealing,"disadvantage":action.get("disadvantage",False) or dis or dreaded,"op":"check","kind":"skill",
             "attribute_modifier":derived(db,actor)["effective"][action["attribute"]],"proficiency":max(skill_rank(progress),floor)}
 
 
@@ -769,7 +780,8 @@ def dispatch(db,a,rev,rng,aid,slot):
             else:
                 from .encounter import hold
                 result=hold(db,[(ident,actor)],seconds)
-            units=(result["seconds"]-start)*TRAINING[a["method"]]
+            from .techniques import study_units
+            units=study_units(db,actor,a["method"],name,(result["seconds"]-start)*TRAINING[a["method"]])
             actor["rest_until"]=None
         else: units=3600*AWARDS[a["difficulty"]]
         progress=actor["skills"].setdefault(name,{"allocated":0,"earned_units":0})
@@ -1070,7 +1082,12 @@ def validate_actor(db,ident,actor):
             fields(b,("id","spell","channel","power"));label(b["id"]);label(b["spell"]);integer(b["power"],-99,99)
             require(b["channel"].startswith("recovery:"),"invalid reserved rest benefit")
     for project,item in actor.get("research",{}).items():
-        identifier(project);integer(item["next"],0,5);integer(item["elapsed"]);record(db,item["spell"],{"spell"})
+        identifier(project);integer(item["next"],0,5);integer(item["elapsed"]);integer(item.get("extra",0))
+        require(("mundane" in item)!=("spell" in item),"invalid research subject")
+        if "spell" in item: record(db,item["spell"],{"spell"})
+        else: fields(item["mundane"],("topic","skill","hours"));integer(item["mundane"]["hours"],1,1000)
+    from .techniques import validate as validate_techniques
+    validate_techniques(db,actor)
     if "npc" in actor: validate_npc(db,ident,actor)
     elif "creature" not in actor:
         fields(actor["profile"],PROFILE)

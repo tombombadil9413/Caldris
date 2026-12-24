@@ -192,7 +192,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     if a.get("actor") and op!="pause_project":
         row=db.execute("select json_type(document,'$.assigned_work') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"pause assigned production before another action")
-    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op=="use_item"):
+    if isinstance(a.get("actor"),str) and op!="ritual" and (op in encounter.ACTIONS or op in adjudication.DOWNTIME or op in professions.ACTIONS or op in ("use_item","command_allies","vanish","rally")):
         # Round two A1: no overlapping activity while a ritual is in progress (a battle start interrupts it).
         row=db.execute("select json_type(document,'$.ritual') from actor where id=?",(a["actor"],)).fetchone()
         require(not row or row[0] is None,"continue or cancel the ritual in progress first")
@@ -245,6 +245,10 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     from . import limited
     if op in limited.ACTIONS:
         return limited.dispatch(db,a)
+    from . import techniques
+    if op in techniques.ACTIONS | techniques.DM_ACTIONS:
+        require(dm or op in techniques.ACTIONS,"DM adjudication required")
+        return techniques.dispatch(db,a,aid,slot,encounter.Rolls(rng))
     if op in encounter.ACTIONS:
         return encounter.dispatch(db,a,aid,slot,rng)
     if op in characters.ACTIONS:
@@ -252,13 +256,19 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     visibility=None
     if op in ("character_check","check","dice") and "roll_visibility" in a:
         a=dict(a);visibility=a.pop("roll_visibility")
+    followups=None
     if op=="character_check":
+        from .techniques import take_followups
+        a=dict(a);roller=a.get("actor");followups=take_followups(db,a,dm)
         a=characters.check_terms(db,a,dm)
         op="check"
     elif op=="check": require("lucky" not in a,"unexpected check terms")
     if op in ("check","dice"):
         if op=="check":
-            result=check(a,rng)
+            result=record=check(a,rng)
+            if followups:
+                from .techniques import after_check
+                result,record=after_check(db,roller,a,result,followups,rng)
         else:
             fields(a,("op","count","sides","flat","reason","public"))
             count=integer(a["count"],1,100)
@@ -267,7 +277,8 @@ def act(db,a,aid,slot,rev,rng,dm=False):
             label(a["reason"]);boolean(a["public"])
             faces=[rng.randint(1,sides) for _ in range(count)]
             result={"faces":faces,"sides":sides,"flat":flat,"total":sum(faces)+flat}
-        db.execute("insert into dice values(?,?,?,?)",(aid,slot,encode(a),encode(result)))
+            record=result
+        db.execute("insert into dice values(?,?,?,?)",(aid,slot,encode(a),encode(record)))
         if not a["public"]: return {"concealed":True}
         if visibility is not None:
             return {"rolls":adjudication.projection([{"result":result,"flat":a.get("flat",0)}],visibility)}
@@ -310,9 +321,9 @@ def act(db,a,aid,slot,rev,rng,dm=False):
 
 
 def dm_actions():
-    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, timeline, zones
+    from . import accounts, ancestry, commerce, creatures, features, professions, social, stories, techniques, timeline, zones
     return (timeline.ACTIONS | stories.ACTIONS | accounts.DM_ACTIONS | social.DM_ACTIONS | creatures.DM_ACTIONS | features.DM_ACTIONS | zones.DM_ACTIONS | professions.FACILITY_DM_ACTIONS
-            | commerce.DM_NPC_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
+            | commerce.DM_NPC_ACTIONS | techniques.DM_ACTIONS | ancestry.DM_ACTIONS | {"open_offer", "close_offer", "dm_condition", "damage_item", "activate_campaign"})
 
 
 def item_scope_adjudication(action):
@@ -339,7 +350,8 @@ def transact(db,q,rng=None,*,dm=False):
     actions=q["actions"]
     require(isinstance(actions,list) and 0<len(actions)<=64,"invalid batch")
     require(dm or all(a.get("op") not in dm_actions() and not item_scope_adjudication(a)
-                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a or "surroundings" in a))
+                      and not (a.get("op")=="character_check" and ("context" in a or "trait_scopes" in a or "opening" in a or "surroundings" in a or "performance" in a or "sanctified" in a))
+                      and not (a.get("op")=="research" and "mundane" in a)   # section 5: the DM sizes nonmagical research
                       and not relentless_claim(a)
                       and not (a.get("op")=="use_item" and ("area" in a or "scene" in a))   # B1: thrown area exposure; an item's scene
                       and not (a.get("op")=="maneuver" and "footing" in a)       # B2: typed footing circumstance
@@ -373,7 +385,7 @@ def transact(db,q,rng=None,*,dm=False):
                 # M7: a migration review precedes any legacy player decision that may depend on it.
                 review=bool(db.execute("SELECT 1 FROM pending WHERE id=? AND kind='migration'",(str(actions[0].get("id")),)).fetchone())
             require(not s["waiting"] or actions[0]["op"]=="answer" or review,"answer the pending decision first")
-            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate","hold_breath") for a in actions[:-1]),"advance is terminal; resume after any interruption")
+            require(all(a["op"] not in ("travel","advance","rest","train","activity","study_spell","end_turn","practice_spell","research","charge_reservoir","charge_bound_reservoir","ritual","work_project","harvest","meditate","hold_breath","undertake","prepare_perk") for a in actions[:-1]),"advance is terminal; resume after any interruption")
             rev=expected+1
             rng=rng or secrets.SystemRandom()
             from . import overload

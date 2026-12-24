@@ -607,6 +607,34 @@ def debit(db,actor,data,batch,station_id,vessel,reservoirs=()):
     return mp + sum(draws.values())
 
 
+def methodical(required):
+    """25% less work, rounded up to whole minutes, never more than before."""
+    return min(required, -(-required * 3 // 240) * 60)
+
+
+def device(db, data):
+    """A nonmagical mechanical device: a mundane object made with Artifice."""
+    return data["skill"] == "Artifice" and mundane_object(db, data)
+
+
+def craft_rate(db, actor, data):
+    """The maker's personal progress per second of work: Efficient Craftsman, and Master Artificer on a device."""
+    from fractions import Fraction
+    fx = c.perk_effects(db, actor)
+    rate = Fraction(max([100] + fx.get("mundane_craft_pct", [])), 100) if mundane_object(db, data) else Fraction(1)
+    return rate * Fraction(max([100] + fx.get("device_craft_pct", [])), 100) if device(db, data) else rate
+
+
+def work_time(project, rate):
+    """Seconds of real work left at this rate."""
+    left = project["required"] - project["worked"]
+    return -(-left * rate.denominator // rate.numerator)
+
+
+def credit(project, seconds, rate):
+    project["worked"] = min(project["required"], project["worked"] + int(seconds * rate))
+
+
 def start(db,actor,a):
     key=identifier(a["project"])
     projects=actor.setdefault("projects",{})
@@ -653,6 +681,9 @@ def start(db,actor,a):
         inputs = [line for line in data["inputs"] if line != spec["replaces"]] + spec["components"]
         data = dict(data, inputs=inputs)
     required = duration(data, batch)
+    if "method" in a:   # Master of Methods, chosen once as the project starts
+        require(a["method"] in ("check", "time") and mundane_object(db, data) and c.perk_effect(db, actor, "method_check"), "no such project method")
+        if a["method"] == "time": required = methodical(required)
     resin = None
     if "resin" in a:
         resin = eq.lot(actor, identifier(a["resin"]))
@@ -678,6 +709,8 @@ def start(db,actor,a):
         project["composite"] = True
     if imprint is not None:
         project["imprint"] = imprint
+    if "method" in a:
+        project["method"] = a["method"]
     if "risk" in p:
         project["risk_consent"] = True
     projects[key]=project
@@ -722,7 +755,8 @@ def project_action(db,actor,a,rolls):
         require(project["status"]=="working" and project["worked"]<project["required"],"project has no work due")
         requested=integer(a["seconds"],1)
         start=kernel.state(db)["seconds"]
-        limit = min(requested, project["required"] - project["worked"])
+        rate = craft_rate(db, actor, data)
+        limit = min(requested, work_time(project, rate))
         if w.get("ends") is not None:
             limit = min(limit, w["ends"] - start)
         def lost():
@@ -741,7 +775,7 @@ def project_action(db,actor,a,rolls):
         result=combat.hold(db,[(a["actor"],actor)],limit,until=lost)
         elapsed=result["seconds"]-start
         project=actor["projects"][key]
-        project["worked"]+=elapsed
+        credit(project, elapsed, rate)
         actor["rest_until"]=None
         return {**result,"worked":project["worked"],"required":project["required"]}
     if a["op"]=="resolve_project":
@@ -770,8 +804,12 @@ def project_action(db,actor,a,rolls):
             # M8.1 perks: Methodical Craftsman (+2; the known recipe and validated station are the design and tools),
             # Master Artisan (superior and masterwork modifiers only).
             aid+=c.perk_effect(db,actor,"mundane_craft_check")
-            if eq.QUALITIES[q] in ("superior","masterwork"):
-                quality_dc-=c.perk_effect(db,actor,"mundane_craft_quality_dc_reduction")
+            ease=c.perk_effect(db,actor,"mundane_craft_quality_dc_reduction") if eq.QUALITIES[q] in ("superior","masterwork") else 0
+            if device(db,data):   # Master Artificer's check; Enginewright from fine upward, never with Master Artisan
+                aid+=c.perk_effect(db,actor,"device_craft_check")
+                if q>=eq.QUALITIES.index("fine"): ease=max(ease,c.perk_effect(db,actor,"device_quality_dc_reduction"))
+            quality_dc-=ease
+            if project.get("method")=="check" and "last_degree" not in project: aid+=c.perk_effect(db,actor,"method_check")
         from .ancestry import skill_bonus
         check=rolls.check("Complete production",attr,c.derived(db,actor)["effective"][attr],combat.rank(actor,data["skill"]),
                           WORKSHOP[w["grade"]]+aid+skill_bonus(actor,data["skill"]),p["base_dc"]+quality_dc,who=actor)  # R-M8-07(b)
@@ -828,7 +866,7 @@ def validate_projects(db,actor,ident=None):
         integer(assignment["due"], max(since + 1, kernel.state(db)["seconds"]), since+proj["required"]-proj["worked"])
     for key,proj in actor.get("projects",{}).items():
         identifier(key)
-        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint"))
+        fields(proj,("recipe","station","batch","quality","vessel","worked","required","status"),("last_degree","extension_percent","risk_consent","risk_result","composite","resin","capture_reserved","capture_paid","imprint","method"))
         require(proj["recipe"] in recipes and proj["quality"] in eq.QUALITIES,"invalid project terms")
         data=recipe(db,proj["recipe"])
         if "imprint" in proj:
@@ -852,6 +890,9 @@ def validate_projects(db,actor,ident=None):
         if proj["vessel"] is not None: identifier(proj["vessel"])
         require((proj["vessel"] is not None)==(data["production"]["type"] in ("repair","enchant")),"vessel mismatch")
         base_required = duration(data, batch)
+        if "method" in proj:
+            require(proj["method"] in ("check", "time") and mundane_object(db, data), "invalid project method")
+            if proj["method"] == "time": base_required = methodical(base_required)
         if "resin" in proj:
             require(batch == 1, "resin treats one repair")
             base_required = repair_duration(db, data, proj["resin"])
@@ -964,7 +1005,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene")}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene")}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     if "area" in a:
         require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")
@@ -1172,7 +1213,7 @@ def queue_work(db,actor,ident,a):
         require("assigned_work" not in actor and p["status"]=="working","worker or project unavailable")
         data = recipe(db, p["recipe"])
         workshop = resources_for_work(db, actor, p, data, ident=ident)
-        seconds = integer(a["seconds"], 1, p["required"] - p["worked"])
+        seconds = integer(a["seconds"], 1, work_time(p, craft_rate(db, actor, data)))
         if workshop.get("ends") is not None:
             seconds = min(seconds, workshop["ends"] - clock)
         due = integer(clock + seconds)
@@ -1185,7 +1226,7 @@ def queue_work(db,actor,ident,a):
     else:
         assignment=actor.get("assigned_work",{})
         require(assignment.get("project")==key,"worker is not assigned to this project")
-        p["worked"]+=min(clock, assignment["due"])-assignment["since"]
+        credit(p, min(clock, assignment["due"])-assignment["since"], craft_rate(db, actor, recipe(db, p["recipe"])))
         if fixed_station(p["station"]):
             release_facility(db, ident, key)
         del actor["assigned_work"]
@@ -1209,7 +1250,7 @@ def settle_due(db,event):
     if fixed_station(project["station"]):
         validate_facility_claim(db, ident, assignment, project["station"])
         release_facility(db, ident, key)
-    actor["projects"][key]["worked"]+=assignment["due"]-assignment["since"]
+    credit(actor["projects"][key], assignment["due"]-assignment["since"], craft_rate(db, actor, recipe(db, project["recipe"])))
     combat.save(db,ident,actor)
 
 

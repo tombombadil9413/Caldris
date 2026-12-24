@@ -99,6 +99,8 @@ def on_due(db,event):
     held=[r[0] for r in db.execute("select target from condition_instance where expiry=? or cause='spell' and id in "
                                     "(select id from effect where expiry=?)",(event,event))]
     db.execute("delete from condition_instance where expiry=?",(event,))
+    from .techniques import drop_limbs
+    drop_limbs(db)
     db.execute("delete from condition_instance where cause='spell' and id in (select id from effect where expiry=?)",(event,))
     vit=endurance_targets(db,"expiry=?",(event,))
     db.execute("delete from effect where expiry=?",(event,))
@@ -253,7 +255,7 @@ def absorb(db,ident,parts,raw,pools,magical=None):
     return parts
 
 
-def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False,natural=None):
+def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False,natural=None,braced=0):
     harm_terms(terms)
     living(actor)
     indomitable=None
@@ -280,7 +282,9 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
            if "resistant" not in r["traits"] and (r["type"] in armor_resistance or r["type"]==heritage.held(actor).get("resist")
                                                or protection(db, ident, "resist:"+r["type"]))
            else r for r in raw]
-    parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"])
+    parts=adj.mitigation(raw,(0 if terms.get("bypass_armor") else terms["dr"])+terms.get("situational_dr",0)+shield,terms["penetration"],
+                         braced+(c.perk_effect(db,actor,"braced_dr") if actor.get("life","alive")=="alive" and actor["resources"]["hp"]>0
+                                 and not db.execute("select 1 from condition_instance where target=? and kind='restrained'",(ident,)).fetchone() else 0))
     parts=absorb(db,ident,parts,raw,pools,flags)
     amount=int(sum(parts))
     if amount and "creature" in actor and any(v>0 and r["type"]=="fire" for v,r in zip(parts,raw)):
@@ -318,7 +322,8 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
             row=db.execute("select spell,version from effect where id=?",(key,)).fetchone()
             # a current focus needs the spell's currents; a creature's innate hold has no spell, so no focus applies
             currents=[] if row[0].startswith("creature.") else c.record(db,{"id":row[0],"version":row[1]},{"spell"})["currents"]
-            steady=c.perk_bonuses(db,actor.get("perks",[])).get("concentration",0)
+            from .techniques import use_aid
+            steady=c.perk_bonuses(db,actor.get("perks",[])).get("concentration",0)+use_aid(db,ident,"aid:conduit:round")
             roll=rolls.check("Maintain concentration","SPI",info["effective"]["SPI"],rank(actor,"Concentration"),steady+eq.focus_bonus(db,actor,"concentration",currents)-2*(info["arcane_status"]!="stable"),max(10,amount//2),who=actor)
             if not roll["met_dc"]: stop_effect(db,key)
     return amount
@@ -448,7 +453,21 @@ def spell_plan(db,a,caster,ref,entry,ritual=False):
         mode.update(effect=change["effect"],control_dc=dc,failure_mp=change.get("failure_mp","quoted"),modified=True)
         cost+=extra
     factor=2
-    if "overcast" in a:
+    require("overcast_control" not in a or a.get("overcast")=="extreme","only Extreme Overcast declares its own control check")
+    if "overcast" in a and "overcast" not in p:
+        # Section 5: the general rule for catalogue spells. The one scaled quantity is the rolled magnitude (dice, flat
+        # and SPI) of damage, healing or an absorption pool; D04 multiplies the discounted cost by the same intensity.
+        intensity=a["overcast"]
+        require(intensity in OVERCAST,"unknown Overcast intensity")
+        factor=OVERCAST[intensity]
+        require(factor in c.perk_effects(db,caster).get("overcast_halves",[]),"Overcast perk missing")
+        require(entry["tier"]>0 and scalable(mode),"this spell has no scalable magnitude")
+        mode["scale"]=factor
+        if "overcast_control" in a:
+            fields(a["overcast_control"],("dc","reason"));label(a["overcast_control"]["reason"])
+            require(not mode.get("control_dc"),"combined control needs authored risk")
+            mode.update(control_dc=integer(a["overcast_control"]["dc"],1,100),failure_mp="quoted")
+    elif "overcast" in a:
         intensity=a["overcast"]
         v=p.get("overcast",{}).get(intensity)
         require(v and v["perk"] in caster["perks"],"Overcast perk or reviewed scaling missing")
@@ -470,6 +489,19 @@ def spell_plan(db,a,caster,ref,entry,ritual=False):
         if eligible: discounts[d["group"]]=max(discounts.get(d["group"],0),d["amount"])
     mode["cost"]=(max(1,cost-int(affinity)-sum(discounts.values()))*factor+1)//2 if cost else 0
     return mode
+
+
+OVERCAST={"enhanced":3,"greater":4,"extreme":6}   # halves: x1.5, x2, x3
+
+
+def scalable(mode):
+    e=mode["effect"]
+    return e["op"] in ("damage","heal","mend","absorb") and bool(e["count"] or e["spi"]) and not any(key in mode for key in ("zone","ritual","reaction","antimagic"))
+
+
+def scaled(raw,plan):
+    """Overcast on the whole rolled magnitude, rounded down once."""
+    return raw*plan["scale"]//2 if "scale" in plan else raw
 
 
 def impaired(db,ident,sight):
@@ -613,7 +645,7 @@ def cast_group(db,a,rolls):
     """A reviewed restoration on several distinct, declared, willing creatures, each in range; one payment, a
     separate roll and SPI per creature. No area inference: every recipient is named."""
     from .spells import spi_term
-    fields(a,("op","actor","targets","spell","requirements","vitality","public"),("reservoirs",))
+    fields(a,("op","actor","targets","spell","requirements","vitality","public"),("reservoirs","overcast"))
     ident=a["actor"];caster=c.load(db,ident);living(caster,True)
     ref=a["spell"];entry=c.record(db,ref,{"spell"})
     group=a["targets"]
@@ -634,7 +666,7 @@ def cast_group(db,a,rolls):
     healed={}
     for t,other in people.items():
         spi=spi_term(e,plan["stat"]["SPI"])
-        raw=max(0,rolls.dice("Spell magnitude",e["count"],e["sides"],e["flat"]+spi))
+        raw=scaled(max(0,rolls.dice("Spell magnitude",e["count"],e["sides"],e["flat"]+spi)),plan)
         healed[t]=restore(db,t,other,e,raw,t==ident and payment["hp"])
     caster["rest_until"]=None
     for t,other in people.items():
@@ -652,8 +684,9 @@ def cast_area(db,a,rolls):
     declared order, its own attack roll, its own base dice (crits double them, never SPI), SPI once and its own
     D08 mitigation. Excluded creatures are recorded with their reason."""
     from .spells import spi_term
+    from . import techniques as tq
     fields(a,("op","actor","spell","distance_m","requirements","vitality","public","shape","exposed"),
-           ("reservoirs","excluded","sight_dependent"))
+           ("reservoirs","excluded","sight_dependent","overcast"))
     ident=a["actor"];caster=c.load(db,ident);living(caster,True)
     ref=a["spell"];entry=c.record(db,ref,{"spell"})
     plan=spell_plan(db,a,caster,ref,entry)
@@ -663,7 +696,7 @@ def cast_area(db,a,rolls):
     exposed=a["exposed"]
     require(isinstance(exposed,list) and (0 if plan.get("zone") else 1)<=len(exposed)<=area.get("max",64),"exposure exceeds the authored target limit")
     for t in exposed:
-        fields(t,("target","basis","harm"),("cover","separation_m"))
+        fields(t,("target","basis","harm"),("cover","separation_m")+tq.SPELL_DEFENSE)
         label(t["basis"]);harm_terms(t["harm"])
         require(t.get("cover","none") in COVER,"a totally covered creature cannot be exposed")
         if "separation_m" in area: require(integer(t.get("separation_m",0))<=area["separation_m"],"chain separation exceeds the authored limit")
@@ -689,6 +722,7 @@ def cast_area(db,a,rolls):
         require(len(active)<min(3,capacity),"concentration capacity is full: dismiss an effect first")
     consume_turn(db,ident)
     payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
+    defended={t["target"]:tq.spell_defense(db,t["target"],people[t["target"]],t,plan["resolve"]) for t in exposed}
     e=plan["effect"];spi=spi_term(e,plan["stat"]["SPI"])
     pain,dreaded=afflictions(db,ident) if plan["resolve"]!="automatic" else (0,False)
     outcome={}
@@ -710,21 +744,23 @@ def cast_area(db,a,rolls):
         if plan["resolve"]!="automatic":
             physical=plan["resolve"]=="physical"
             view=c.derived(db,other)
-            dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,who,"defense" if physical else "resistance")+COVER[t.get("cover","none")]
-            dis=dreaded or impaired(db,ident,a.get("sight_dependent") is True);dreaded=False
+            dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,who,"defense" if physical else "resistance")+COVER[t.get("cover","none")]+(defended[who] or {}).get("resistance",0)
+            dis=bool((defended[who] or {}).get("disadvantage")) or dreaded or impaired(db,ident,a.get("sight_dependent") is True);dreaded=False
             if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,who,other)
             roll=rolls.check("Area spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis,who=caster)
+            told={"defense":tq.spell_defended(db,who,other,defended[who],roll)} if defended[who] else {}
             hit=roll["hit"];crit=roll["double_base_dice"]
+        else: told={}
         if not hit:
             if zone: zones.record(db,key,who,now,False)
-            outcome[who]={"hit":False};continue
+            outcome[who]={"hit":False,**told};continue
         if zone:
             count,sides,extra=zones.dice_for(db,key,who,zterms)
             raw=max(0,rolls.dice("Area spell damage",count*(1+crit),sides,e["flat"]+extra))
             zones.record(db,key,who,now,True)
-        else: raw=max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi))
+        else: raw=scaled(max(0,rolls.dice("Area spell damage",e["count"]*(1+crit),e["sides"],e["flat"]+spi)),plan)
         terms=dict(t["harm"],penetration=t["harm"]["penetration"]+plan["penetration"])
-        outcome[who]={"hit":True,"damage":damage(db,who,other,raw,e["channel"],terms,rolls,supernatural=True)}
+        outcome[who]={"hit":True,**told,"damage":damage(db,who,other,raw,e["channel"],terms,rolls,supernatural=True)}
         if plan.get("penalty") and other.get("life","alive")=="alive":
             outcome[who]["penalty"]=sense_penalty(db,ident,who,ref,plan["penalty"])
     caster["rest_until"]=None
@@ -737,6 +773,7 @@ def cast_area(db,a,rolls):
 
 
 def cast(db,a,rolls,ritual=False):
+    from . import techniques as tq
     if "feature" in a:
         from .features import cast_on
         return cast_on(db,a,rolls)
@@ -746,7 +783,7 @@ def cast(db,a,rolls,ritual=False):
         from .antimagic import dispel
         return dispel(db,a,rolls)
     fields(a,("op","actor","target","spell","distance_m","requirements","vitality","public"),
-           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible","counter","willing"))
+           ("harm","dismiss","modification","proposal","overcast","binary","sacrificial_outcome","reservoirs","condition_id","backlash","target_reaction","reaction_item","injury_id","alternative","displacement_feasible","sight_dependent","amount","displacement_m","reconstructible","counter","willing","overcast_control")+tq.SPELL_DEFENSE)
     ident=a["actor"]; target=a["target"]
     caster=c.load(db,ident)
     other=caster if ident==target else c.load(db,target)
@@ -805,6 +842,7 @@ def cast(db,a,rolls,ritual=False):
         triggers = ({"physical_attack"} if e["op"] == "damage" and plan["resolve"] == "physical" else set()) \
             | ({"sight_attack"} if a.get("sight_dependent") is True and plan["resolve"] != "automatic" else set())   # A-I4
         item_reaction = prepare_item_reaction(db, target, other, a["reaction_item"], triggers)
+    require(not set(tq.SPELL_DEFENSE)&a.keys() or (target!=ident and not {"reaction_item","target_reaction"}&a.keys()),"declare only one target reaction")
     countering=None
     if "counter" in a:   # A3 / R-M8-06 (a): a declared counterspell, both sides validated before any RNG
         from .antimagic import prepare_counter
@@ -859,20 +897,23 @@ def cast(db,a,rolls,ritual=False):
     elif item_reaction and succeeds:
         guard = spend_item_reaction(db, target, other, item_reaction)
     crit=False
+    defended=tq.spell_defense(db,target,other,a,plan["resolve"]) if succeeds else None
     if succeeds and plan["resolve"]!="automatic":
         view=c.derived(db,other)
         physical=plan["resolve"]=="physical"
         channel="defense" if physical else "resistance"
-        dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)+(guard or {}).get("defense",0)
+        dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)+(guard or {}).get("defense",0)+(defended or {}).get("resistance",0)
         if not physical and e["channel"]=="dread":
             from .creatures import fear_guard
             dc+=fear_guard(other)
         pain,dreaded=afflictions(db,ident)
-        dis=dreaded or bool((guard or {}).get("disadvantage")) or impaired(db,ident,a.get("sight_dependent") is True)
+        dis=dreaded or bool((guard or {}).get("disadvantage")) or bool((defended or {}).get("disadvantage")) or impaired(db,ident,a.get("sight_dependent") is True)
         if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,target,other)
         roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",dis=dis,who=caster)
+        told=tq.spell_defended(db,target,other,defended,roll) if defended else None
         succeeds=roll["hit"];crit=roll["double_base_dice"]
     result={"applied":succeeds,"payment":payment}
+    if defended: result["defense"]=told
     if target!=ident and plan["resolve"]!="automatic": reveal(db,ident)
     if guard: result["reaction"]=guard
     if backlash and not test["met_dc"]:
@@ -882,7 +923,7 @@ def cast(db,a,rolls,ritual=False):
         from .spells import spi_term
         spi=spi_term(e,plan["stat"]["SPI"])
         if e["op"]=="recovery": raw=spi   # A8: the dice resolve once, when the next qualifying rest block completes
-        else: raw=max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+spi)) if e["count"] else max(0,e["flat"]+spi)
+        else: raw=scaled(max(0,rolls.dice("Spell magnitude",e["count"]*(1+crit),e["sides"],e["flat"]+spi)) if e["count"] else max(0,e["flat"]+spi),plan)
         if e["op"]=="damage":
             terms=dict(a["harm"],penetration=a["harm"]["penetration"]+plan["penetration"])  # Spell penetration adds once.
             pools=[guard["pool"]] if guard and "pool" in guard else []
@@ -1030,9 +1071,11 @@ def ritual(db,a,rolls):
             pass
         finally:
             db.execute("rollback to ritual_probe");db.execute("release ritual_probe")
-        actor["ritual"]=dict(spell=action["spell"],cast=spec,attested=attested,cost=plan["cost"],started=now,at=now,due=now+plan["ritual"]["seconds"])
+        # Ritual Architect: the caster's own preparation and execution work, at this percentage.
+        due_in=-(-plan["ritual"]["seconds"]*100//max([100]+c.perk_effects(db,actor).get("ritual_work_pct",[])))
+        actor["ritual"]=dict(spell=action["spell"],cast=spec,attested=attested,cost=plan["cost"],started=now,at=now,due=now+due_in)
         actor["rest_until"]=None
-        result={"ritual":"begun","due_in":plan["ritual"]["seconds"],"reserved_mp":plan["cost"]}
+        result={"ritual":"begun","due_in":due_in,"reserved_mp":plan["cost"]}
         seconds=a.get("seconds",0)
     elif step in ("continue","cancel"):
         fields(a,("op","actor","step","public"),("seconds",) if step=="continue" else ("reason",))
@@ -1124,7 +1167,7 @@ def dispatch(db,a,aid,slot,rng):
         db.execute("update encounter_guard set active=1")
         result={"order":ids,"round":1,**({"interrupted_rituals":interrupted} if interrupted else {})}
     elif op in ("end_turn","end_battle","move"):
-        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium","ground","passage","carrying","roots"))
+        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium","ground","passage","carrying","roots","footing","iron_advance"))
         else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"),("encounter_continues",) if op=="end_battle" else ())
         b=db.execute("select turn,round,remaining from battle").fetchone()
         require(b,"no active battle")
@@ -1179,12 +1222,25 @@ def dispatch(db,a,aid,slot,rng):
             from .creatures import move_scene
             passed,beyond=move_scene(db,row[0],mover,a,meters)   # passage, a carried hold, the thorn maw's roots
             tangled+=passed
+            if "footing" in a:   # difficult ground the DM prices in extra metres; Iron Advance ignores debris and mud
+                fields(a["footing"],("kind","extra_m"));extra=integer(a["footing"]["extra_m"],1,meters)
+                require(a["footing"]["kind"] in ("loose_debris","mud","other"),"unknown footing")
+                tangled+=0 if a.get("iron_advance") and a["footing"]["kind"]!="other" else extra
+            if "iron_advance" in a:
+                from . import limited
+                from .techniques import aid,pay_sp
+                require(a["iron_advance"] is True,"Iron Advance is declared as true or omitted")
+                use=limited.require_available(db,row[0],mover,"iron_advance_sp","Iron Advance")
+                pay_sp(mover,use[1]);save(db,row[0],mover);beyond={**beyond,**limited.spend(db,row[0],use)}
+                aid(db,row[0],row[0],use[0],"aid:footing",2)
             integer(meters+tangled,0,allowance)
             db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters+tangled,limit,row[0]))
             result={"moved_m":meters,**({"spent_m":meters+tangled} if tangled else {}),**({"mode":"flight"} if flying else {}),**beyond}
             if change:
                 save(db,row[0],mover);result["mode"]=change
         else:
+            from .techniques import end_turn as end_aids
+            end_aids(db,a["actor"])
             total=db.execute("select count(*) from combatant").fetchone()[0]
             pos=(b[0]+1)%total
             result={}
@@ -1316,12 +1372,13 @@ def hold_the_line(db,a):
     return {"reaction":"hold_the_line","sp":cost}
 
 
-def physical(db,a,rolls,consume=True):
+def physical(db,a,rolls,consume=True,bash=False):
     op=a["op"]
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless","retaliation_harm","charge","pack_ally","exposed"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless","retaliation_harm","charge","pack_ally","exposed",
+                "guardian","peerless","spellblade","driving_charge","regrip","riposte","perfect_evasion","injury_pain"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -1334,6 +1391,15 @@ def physical(db,a,rolls,consume=True):
     require(not ({"rider_harm","rider_resistance","profile"}&a.keys()) or (a["weapon"] is None and "creature" in actor),"rider terms belong to a natural attack")
     living(actor,True);living(other)
     label(a["reason"],2000)
+    from . import limited,techniques as tq
+    guarded=0
+    if "guardian" in a:   # Guardian and Last Bastion, declared before every roll
+        stand,guarded=tq.guard_ally(db,a,ident,target)
+        spec=a["guardian"];a={key:v for key,v in a.items() if key!="guardian"}
+        if stand:
+            mine=("reaction","reaction_spell","reaction_item","defending_item","interceptable","perfect_evasion","riposte","exposed","category")
+            a={**{key:v for key,v in a.items() if key not in mine},"target":stand,"harm":spec["harm"]}
+            return {**physical(db,a,rolls,consume,bash),"protector":stand}
     if op in ("attack","trauma"):
         harm_for(db,other,a["harm"])
         if "rider_harm" in a: harm_for(db,other,a["rider_harm"])
@@ -1391,7 +1457,7 @@ def physical(db,a,rolls,consume=True):
                 from .creatures import natural_attack
                 weapon=natural_attack(db,actor,a["skill"],a["attribute"],a,ident)
                 if "distance_m" in a: require(integer(a["distance_m"])<=weapon["reach_m"],"beyond natural reach")
-            elif a["weapon"] is None and heritage.held(actor).get("claws"):   # Beastkin
+            elif a["weapon"] is None and not bash and heritage.held(actor).get("claws"):   # Beastkin
                 weapon=dict(weapon,damage={"count":1,"sides":heritage.held(actor)["claws"]},damage_type="slashing")
             if a["weapon"] is not None:
                 require(not db.execute("select 1 from condition_instance where target=? and kind='disarmed'",(ident,)).fetchone(),"recover weapon before use")
@@ -1428,6 +1494,36 @@ def physical(db,a,rolls,consume=True):
             else:
                 require("retaliation_harm" not in a,"no retaliation applies to this attack")
             heavy_melee=melee_weapon and "heavy" in weapon["properties"]
+            versatile=melee_weapon and "versatile" in weapon["properties"]
+            deft=a["weapon"] is not None and (ranged or "finesse" in weapon["properties"])
+            if a["weapon"] is not None: tq.limb_free(db,ident,equipped)
+            uses=[];tech_sp=tech_hit=tech_damage=0;charging=None
+            if "peerless" in a:
+                require(a["peerless"] is True and a.get("maneuver")=="called" and deft,"Peerless Precision needs a finesse or ranged Called Strike")
+                uses.append(limited.require_available(db,ident,actor,"peerless_dr","Peerless Precision"))
+                tech_sp+=2;tech_hit+=2
+                terms=dict(terms,dr=max(0,terms["dr"]-uses[-1][1]))
+            if "spellblade" in a:
+                require(a["spellblade"] is True and melee_weapon,"Spellblade empowers a melee weapon attack")
+                require("Arcane" in actor["affinities"] or any(d["tier"]>0 and "Arcane" in d["currents"] for d in (c.record(db,x,{"spell"}) for x in actor["spells"])),
+                        "Spellblade needs Arcane affinity or a known Arcane spell")
+                uses.append(limited.require_available(db,ident,actor,"spellblade_dice","Spellblade"))
+                require((c.spendable_mp(actor) or 0)>=2,"insufficient personal mana")
+                binding_components=[*binding_components,{"component":"force","dice":(uses[-1][1],6)}]
+            if "driving_charge" in a:
+                charging=a["driving_charge"]
+                fields(charging,("approach_m",),("shove","others"))
+                run=db.execute("select moved from combatant where actor=?",(ident,)).fetchone()
+                require(consume and not ranged and a.get("maneuver","standard")=="standard" and run and 5<=integer(charging["approach_m"])<=run["moved"],
+                        "Driving Charge needs 5 m of straight movement this turn and one melee attack")
+                uses.append(limited.require_available(db,ident,actor,"driving_charge_damage","Driving Charge"))
+                tech_sp+=2;tech_damage+=uses[-1][1]
+                charging=charge_plan(db,ident,actor,target,charging)
+            if "regrip" in a:
+                require(versatile and a["regrip"] in eq.HAND and a["regrip"]!=eq.where(equipped),"change the grip of a versatile weapon")
+                hands={"left","right"} if a["regrip"]=="both" else {a["regrip"]}
+                require(not any(g is not equipped and (eq.where(g) in hands or eq.where(g)=="both") for g in actor["gear"]),"the other hand is not free")
+                regrip=limited.require_available(db,ident,actor,"regrip_parry","Adaptive Blade")
             # QA-006 (master VI): bows and crossbows use AGI with no attribute damage; a thrown melee weapon keeps
             # its melee attribute choice (STR, or AGI with finesse) and its applicable melee damage.
             archery=skill=="Archery"
@@ -1452,8 +1548,11 @@ def physical(db,a,rolls,consume=True):
             if pen or binding_penetration:
                 terms = dict(terms, penetration=(pen or terms["penetration"]) + binding_penetration)
             bonus=c.derived(db,actor)["effective"][stat]
-            dc=c.derived(db,other)["physical_defense"]+protection(db,target,"defense")
+            dc=c.derived(db,other)["physical_defense"]+protection(db,target,"defense")+guarded
             defense=a.get("reaction")
+            parried=0;evasion=None
+            require("perfect_evasion" not in a or defense=="dodge","Perfect Evasion follows a Dodge")
+            require("riposte" not in a or defense=="parry","Riposte follows a Parry")
             shields=[g for g in other["gear"] if eq.where(g) in eq.HAND and eq.active(g) and k.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="shield"]
             shield_bonus=0
             if shields:
@@ -1494,7 +1593,10 @@ def physical(db,a,rolls,consume=True):
                 dis=dis or bool(guard.get("disadvantage"))
             elif defense:
                 require(defense in ("dodge","parry","shield_block") and (defense!="parry" or not ranged),"invalid defense reaction")
-                living(other,True);consume_turn(db,target,True)
+                living(other,True)
+                evasion=tq.evasion_terms(db,target,other,a,2)
+                if defense=="shield_block": consume_turn(db,target,True)
+                else: tq.take_reaction(db,target,other)
                 reaction_cost=2
                 from .creatures import builtin_shield
                 built=builtin_shield(db,other) if defense=="shield_block" else 0
@@ -1503,21 +1605,28 @@ def physical(db,a,rolls,consume=True):
                     dc+=built
                 elif defense=="shield_block" or "defending_item" in a:
                     item=a["defending_item"]
-                    eq.held(other,item)
+                    shielding=eq.held(other,item);tq.limb_free(db,target,shielding)
                     if defense=="shield_block":
                         require(shield_bonus and a.get("interceptable",True),"shield cannot intercept")
                         dc+=c.record(db,item,{"shield"})["defense"]
                     elif defense=="parry" and "defensive" in c.record(db,item,{"weapon"})["properties"]: reaction_cost=1
+                if defense=="parry":
+                    parried=3
+                    if "defending_item" in a and "versatile" in c.record(db,a["defending_item"],{"weapon"})["properties"] and eq.where(shielding)!="both":
+                        parried+=c.perk_effect(db,other,"weaponmaster")
+                    reaction_cost=max(0,reaction_cost-tq.use_aid(db,target,"aid:regrip:round"))
+                if "riposte" in a: riposte_ready(db,a,ident,target,other,reaction_cost)
                 require(other["resources"]["sp"]>=reaction_cost,"insufficient reaction stamina")
                 other["rest_until"]=None
                 other["resources"]["sp"]-=reaction_cost
                 if defense=="dodge": dis=True
-                elif defense=="parry": dc+=3
+                dc+=parried
             maneuver=a.get("maneuver","standard")
             require(maneuver in ("standard","heavy","called") or (not consume and maneuver=="offhand"),"unsupported maneuver")
             cost={"standard":0,"heavy":2,"called":3,"offhand":0}[maneuver]+weapon.get("sp",0)   # C3 volley: 3 SP
             if boolean(a.get("strenuous",maneuver=="heavy")): cost+=eq.strenuous_cost(db,actor)
             unflagged=None
+            cost+=tech_sp
             if maneuver in ("heavy","called"): cost,unflagged=unflagging(db,ident,actor,cost)
             require(actor["resources"]["sp"]>=cost,"insufficient stamina")
             actor["rest_until"]=None
@@ -1525,19 +1634,24 @@ def physical(db,a,rolls,consume=True):
             if unflagged:
                 from . import limited
                 limited.spend(db,ident,unflagged)
+            for use in uses: limited.spend(db,ident,use)
+            if "spellblade" in a: actor["resources"]["mp"]-=2
             pain,dreaded=afflictions(db,ident)
+            if "injury_pain" in a: pain+=tq.injury_pain(db,actor,a["injury_pain"])
             dis=dis or dreaded or impaired(db,ident,a.get("sight_dependent") is True)
             if boolean(a.get("sight_dependent",False)) and not (guard or {}).get("disadvantage"): dis=sight_guard(db,target,other) or dis
             stationary=0
             if ranged and a["weapon"] is not None and "distance_m" in a and integer(a["distance_m"])>2:
                 moved=db.execute("select moved from combatant where actor=?",(ident,)).fetchone()
                 if moved is not None and moved[0]==0: stationary=perk("stationary_ranged_accuracy")   # Marksman's Eye
-            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain+stationary+scene.get("accuracy",0)
+            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain+stationary+scene.get("accuracy",0)+tech_hit+tq.attack_aid(db,ident,target,a["weapon"] is not None,not ranged)
+            if versatile and eq.where(equipped)=="both": mod+=perk("weaponmaster")
             called=5
             if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]):
                 called-=perk("called_strike_dc_reduction")   # Precision Strike: finesse melee or ranged weapon
             dice=weapon["damage"]; channel=weapon["damage_type"]
-            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+called*(maneuver=="called"),"attack",adv,dis,who=actor)
+            hit=rolls.check("Standard attack",stat,bonus,weapon["rank"] if a["weapon"] is None and "rank" in weapon else max(rank(actor,skill),rank(actor,"Blunt Weapons")) if bash else rank(actor,skill),mod-2*(maneuver=="heavy"),dc+called*(maneuver=="called"),"attack",adv,dis,who=actor)
+            if evasion and hit["hit"]: tq.evade(db,target,other,evasion,hit)
             if a["weapon"] is not None and "versatile" in weapon["properties"] and eq.where(equipped)=="both":
                 step={4:6,6:8,8:10,10:12}
                 require(dice["sides"] in step,"versatile die needs authored step")
@@ -1547,14 +1661,16 @@ def physical(db,a,rolls,consume=True):
             save(db,ident,actor)
             if not hit["hit"]:
                 save(db,target,other)
-                return {"hit":False,**({"reaction":guard} if guard else {})}
+                out={"hit":False,**({"reaction":guard} if guard else {})}
+                if "riposte" in a and hit["total"]>=hit["dc"]-parried: out["riposte"]=riposte(db,a,ident,target,rolls)
+                return out
             damage_bonus=0 if archery else bonus
             if not consume and a["op"]=="attack" and a.get("maneuver")=="offhand":
                 damage_bonus=min(0,damage_bonus)
             # Brutal Critical: one extra base die after natural-20 doubling (STR melee weapon). Heavy Hitter: +2 once.
             brutal=perk("brutal_critical_dice")+heritage.held(actor).get("savage_dice",0) if hit["double_base_dice"] and stat=="STR" and melee_weapon else 0
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"])+brutal,dice["sides"],
-                           damage_bonus+intrinsic+scene.get("damage",0)+(perk("heavy_melee_damage") if heavy_melee else 0))
+                           damage_bonus+intrinsic+scene.get("damage",0)+tech_damage+(perk("heavy_melee_damage") if heavy_melee else 0))
             opportunist=None
             if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]) and adv and not dis:
                 # Opportunist: once per round, 1d6 precision damage on a hit with a finesse or ranged weapon made
@@ -1583,7 +1699,8 @@ def physical(db,a,rolls,consume=True):
         pools=[guard["pool"]] if guard and "pool" in guard else []
         unspent=other.get("ancestry_used")
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
-                  supernatural=supernatural,natural=scene.get("natural"))
+                  supernatural=supernatural,natural=scene.get("natural"),
+                  braced=c.perk_effect(db,other,"block_dr") if op=="attack" and a.get("reaction")=="shield_block" else 0)
         out={"damage":harm,"hit":True}
         if softened is not None: out["fall_reduced"]=softened
         if other.get("ancestry_used")!=unspent: out["relentless_endurance"]=True
@@ -1604,12 +1721,96 @@ def physical(db,a,rolls,consume=True):
         if guard:
             if pools: guard["absorbed"]=pools[0].get("absorbed",0)
             out["reaction"]=guard
+        if op=="attack" and "spellblade" in a:
+            use=limited.available(db,ident,c.load(db,ident),"conduit_concentration")
+            if use:
+                limited.spend(db,ident,use);tq.aid(db,ident,ident,use[0],"aid:conduit:round",use[1]);out["conduit"]=use[1]
+        if op=="attack" and "regrip" in a:
+            limited.spend(db,ident,regrip)
+            holder=c.load(db,ident);eq.lot(holder,eq.identity(equipped))["location"]=a["regrip"];save(db,ident,holder)
+            tq.aid(db,ident,ident,regrip[0],"aid:regrip:round",regrip[1]);out["grip"]=a["regrip"]
+        if op=="attack" and charging:
+            save(db,target,other)
+            out["driving_charge"]=charge_through(db,ident,target,charging,rolls)
         if op=="attack" and retaliation:
             save(db,target,other)
             out["retaliation"]=retaliate(db,ident,retaliation,a["retaliation_harm"],rolls)
             return out
     save(db,target,other)
     return out
+
+
+def follow_shove(db,ident,actor,target,spec):
+    """A shove that follows a hit at no action or SP cost: every term is checked before the attack's dice."""
+    fields(spec,("outcome","opposition"),("warlord",))
+    living(c.load(db,target))
+    order=dict(op="maneuver",name="shove",actor=ident,target=target,public=True,**{key:spec[key] for key in ("outcome","opposition")})
+    from .techniques import warlord_terms
+    return dict(target=target,order=order,warlord=(spec["warlord"],warlord_terms(db,ident,actor,spec["warlord"],0)) if "warlord" in spec else None,
+                terms=contest_terms(db,"shove",ident,actor,order))
+
+
+def shove_through(db,ident,plan,rolls):
+    if c.load(db,plan["target"]).get("life","alive")=="dead": return {"applied":False}
+    out=contest(db,"shove",ident,plan["order"],plan["terms"],rolls)
+    if out["applied"] and plan["warlord"]:
+        from .techniques import warlord
+        out["warlord"]=warlord(db,ident,*plan["warlord"],plan["target"])
+    return out
+
+
+def charge_plan(db,ident,actor,target,spec):
+    """Driving Charge's shove, and Unstoppable Force's one or two more against creatures beside the first target."""
+    others=spec.get("others",[])
+    require(isinstance(others,list) and len(others)<=c.perk_effect(db,actor,"charge_targets"),"too many charge targets")
+    ids=[x.get("target") for x in others]
+    require(len(set(ids))==len(ids) and not {ident,target}&set(ids),"name distinct further targets")
+    from .techniques import together
+    if ids: together(db,ident,ids)
+    warlords=[x for x in ([spec["shove"]] if "shove" in spec else [])+others if "warlord" in x]
+    require(len(warlords)<=1,"Warlord answers one shove a round")
+    return dict(shove=follow_shove(db,ident,actor,target,spec["shove"]) if "shove" in spec else None,
+                others=[follow_shove(db,ident,actor,x["target"],{key:v for key,v in x.items() if key!="target"}) for x in others],
+                follow=c.perk_effect(db,actor,"charge_follow_m"))
+
+
+def charge_through(db,ident,target,plan,rolls):
+    out={}
+    if plan["shove"]:
+        out=shove_through(db,ident,plan["shove"],rolls)
+        if out["applied"] and plan["shove"]["order"]["outcome"]=="displaced" and plan["follow"]: out["may_follow_m"]=plan["follow"]   # Linebreaker
+    if plan["others"]: out["others"]={x["target"]:shove_through(db,ident,x,rolls) for x in plan["others"]}
+    return out
+
+
+RIPOSTE=("harm","weapon","skill","attribute","modifier","advantage","disadvantage")
+
+
+def riposte_ready(db,a,attacker,ident,actor,spent):
+    """Riposte, declared with the Parry: the whole counterattack is proved legal before the attack's die."""
+    from . import limited
+    spec=a["riposte"]
+    fields(spec,RIPOSTE,("weapon_lot",))
+    limited.require_available(db,ident,actor,"riposte_sp","Riposte")
+    require(actor["resources"]["sp"]>=spent+2,"insufficient reaction stamina")
+    require(spec["weapon"] is not None and spec["skill"]!="Archery","Riposte uses a wielded melee weapon")
+    db.execute("savepoint riposte_probe")
+    try: physical(db,riposte_attack(a,attacker,ident),_ProbeRolls(None),consume=False)
+    except _Probe: pass
+    finally: db.execute("rollback to riposte_probe");db.execute("release riposte_probe")
+
+
+def riposte_attack(a,attacker,ident):
+    return dict(a["riposte"],op="attack",actor=ident,target=attacker,public=a["public"],reason="Riposte")
+
+
+def riposte(db,a,attacker,ident,rolls):
+    from . import limited
+    from .techniques import pay_sp
+    actor=c.load(db,ident)
+    use=limited.require_available(db,ident,actor,"riposte_sp","Riposte")
+    pay_sp(actor,use[1]);save(db,ident,actor);limited.spend(db,ident,use)
+    return physical(db,riposte_attack(a,attacker,ident),rolls,consume=False)
 
 
 def sense_penalty(db,caster,target,ref,p):
@@ -1671,12 +1872,22 @@ def work(db,a,rolls):
         stop_effect(db,a["effect"])
         return {"dismissed":True}
     if op=="stabilize":
-        fields(a,("op","actor","target","dc","binary","public"))
+        fields(a,("op","actor","target","dc","binary","public"),("trauma_specialist","precise"))
         target=c.load(db,a["target"]);require(target.get("life")=="dying","target is not dying")
         from .creatures import biological
         biological(db,target,"medical stabilization")
         consume_turn(db,ident)
-        check=rolls.check("Stabilization","INT",c.derived(db,actor)["effective"]["INT"],rank(actor,"Medicine"),heritage.skill_bonus(actor,"Medicine"),integer(a["dc"],1),who=actor)
+        # Fine Surgery: +1 on a procedure of precise instruments with an immediate outcome. Trauma Specialist: 1 SP for
+        # advantage, once for each dying episode (the patient's survival deadline).
+        fine=c.perk_effect(db,actor,"precise_binary") if boolean(a.get("precise",False)) else 0
+        expert=boolean(a.get("trauma_specialist",False))
+        if expert:
+            from .techniques import mark,pay_sp,ref_of
+            key=ref_of(db,actor,"trauma_advantage")["id"]
+            episode=db.execute("select deadline from survival where actor=?",(a["target"],)).fetchone()[0]
+            require(episode not in actor.get("perk_marks",{}).get(key,{}),"already used for this injury")
+            pay_sp(actor,1);mark(db,actor,key,episode,k.state(db)["seconds"]+86400);save(db,ident,actor)
+        check=rolls.check("Stabilization","INT",c.derived(db,actor)["effective"]["INT"],rank(actor,"Medicine"),heritage.skill_bonus(actor,"Medicine")+fine,integer(a["dc"],1),adv=expert,who=actor)
         # Steady Hands needs no change: stabilization already takes one combat action, the authored minimum.
         # Clinical Authority: a near success on this nonmagical treatment counts as an ordinary success.
         passed=binary(check,a["binary"]) or (check["degree"]=="near success" and c.perk_effect(db,actor,"treatment_near_success")>0)
@@ -1780,20 +1991,28 @@ def work(db,a,rolls):
                 progress["required"]+=extra*20
             out["degree"]=degree
     elif op=="research":
-        fields(a,("op","actor","project","stage","seconds","reason","public"),("spell","dc","binary","currents"))
+        fields(a,("op","actor","project","stage","seconds","reason","public"),("spell","dc","binary","currents","mundane","revolutionary"))
         label(a["project"]);label(a["reason"])
-        require(actor["aptitude"]=="Kindled","research requires channeling")
+        mundane="mundane" in a or "mundane" in actor.get("research",{}).get(a["project"],{})
+        require(mundane or actor["aptitude"]=="Kindled","research requires channeling")
         stages=("concept","theory","experiment","refinement","register")
         projects=actor.setdefault("research",{})
         item=projects.setdefault(a["project"],{"next":0,"elapsed":0})
         index=item["next"]
         require(index<len(stages) and stages[index]==a["stage"],"research stage out of order")
-        if index==0:
+        if index==0 and "mundane" in a:   # original nonmagical research: the DM names its topic, skill and one-stage hours
+            fields(a["mundane"],("topic","skill","hours"));label(a["mundane"]["topic"]);integer(a["mundane"]["hours"],1,1000)
+            require("spell" not in a and a["mundane"]["skill"] in c.SKILLS and a["mundane"]["skill"] not in ("Spellcraft","Enchanting"),"invalid mundane research")
+            item.update(mundane=a["mundane"])
+        elif index==0:
             ref=a["spell"]; d=c.record(db,ref,{"spell"})
             require(ref not in actor["spells"] and actor["stats"]["INT"]>=d["int_gate"],"invalid proposed technique")
             item.update(spell=ref)
-        entry=c.record(db,item["spell"],{"spell"})
+        entry=None if mundane else c.record(db,item["spell"],{"spell"})
+        hours=item["mundane"]["hours"] if mundane else (1,2,6,16,40,100)[entry["tier"]]
         seconds=integer(a["seconds"],0)
+        bold=boolean(a.get("revolutionary",False))
+        if bold: require(index==1 and not item.get("revolutionary") and c.perk_effect(db,actor,"research_retry_pct"),"Revolutionary Mind answers one failed theory check in a project")
         out={"decision_required":False}
         fx=c.perk_effects(db,actor)
         if seconds:
@@ -1804,13 +2023,22 @@ def work(db,a,rolls):
         if not out.get("stop"):   # QA-P2-13: the stage advances only after an uninterrupted interval
             passed=True
             if index in (1,2):
-                prof=rank(actor,"Spellcraft") if index==1 else min(rank(actor,x) for x in entry["currents"])
+                prof=rank(actor,item["mundane"]["skill"]) if mundane else rank(actor,"Spellcraft") if index==1 else min(rank(actor,x) for x in entry["currents"])
                 perks=sum(fx.get("research_theory_check",[])) if index==1 else \
-                    sum(fx.get("hybrid_learning_check",[])) if len(entry["currents"])>1 else 0   # Experimental Mind / Archmage
-                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,eq.focus_bonus(db,actor,"spell_research",entry["currents"])+perks,integer(a["dc"],1),who=actor)
+                    sum(fx.get("hybrid_learning_check",[])) if not mundane and len(entry["currents"])>1 else 0   # Experimental Mind / Archmage
+                aid=heritage.skill_bonus(actor,item["mundane"]["skill"]) if mundane else eq.focus_bonus(db,actor,"spell_research",entry["currents"])
+                test=rolls.check("Research stage","INT",c.derived(db,actor)["effective"]["INT"],prof,aid+perks,integer(a["dc"],1),who=actor)
                 passed=binary(test,a["binary"])
+                if not passed:   # a failed stage costs the learning schedule's share of one stage's work before registration
+                    from .techniques import EXTRA_WORK
+                    share=EXTRA_WORK.get(test["degree"],0)
+                    if bold and share: share=min(share,c.perk_effect(db,actor,"research_retry_pct"));item["revolutionary"]=True
+                    item["extra"]=item.get("extra",0)+hours*3600*share//100
+                    out["extra_seconds"]=hours*3600*share//100
             if index==4:
-                require(item["elapsed"]>=3*(1,2,6,16,40,100)[entry["tier"]]*3600,"insufficient baseline research time")
+                require(item["elapsed"]>=3*hours*3600+item.get("extra",0),"insufficient baseline research time")
+            if index==4 and mundane: out["established"]=item["mundane"]["topic"]
+            elif index==4:
                 require(item["spell"] not in actor["spells"],"already registered")
                 actor["spells"].append(item["spell"])
             if passed: item["next"]+=1
@@ -1834,6 +2062,9 @@ def audit_world(db):
         from .creatures import ENCOUNTER_BOUND, TURN_BOUND, UNLIT, scene_active
         if row["expiry"] is None and row["channel"]=="dr:shell":   # C3: held until released or the battle ends
             require(db.execute("select 1 from combatant where actor=?",(row["target"],)).fetchone() and row["caster"]==row["target"],"orphan shell")
+        elif row["expiry"] is None and row["channel"].startswith("limb:"):   # Master of the Clinch: as long as the grapple
+            from .techniques import audit_effect
+            audit_effect(db,row)
         elif row["expiry"] is None and row["channel"]==UNLIT:   # a lantern moth's dismissed light, until it relights
             require(row["caster"]==row["target"] and row["spell"]=="creature.lantern_moth","orphan dismissed light")
         elif row["expiry"] is None and row["channel"] in ENCOUNTER_BOUND:   # R-M8-09(b): ended with the encounter
@@ -1842,7 +2073,7 @@ def audit_world(db):
             turn_label(db,row["expiry"],row[TURN_BOUND.get(row["channel"],"caster")] if row["channel"] in TURN_BOUND else None)
         else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
-        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature"})
+        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else set()))
     for row in db.execute("select a.id,a.document,s.deadline,q.due,q.resolved,q.decision from actor a left join survival s on a.id=s.actor left join scheduled q on s.deadline=q.id"):
         dying=json.loads(row["document"]).get("life")=="dying"
         require(dying==(row["deadline"] is not None),"survival/life mismatch")
@@ -1872,19 +2103,100 @@ def audit_world(db):
             integer(row["moved"],0,row["movement_limit"])
 
 
+def contest_terms(db,name,ident,actor,a,braced=None):
+    """Both sides of one opposed maneuver, validated before either roll."""
+    target=c.load(db,a["target"]);living(target)
+    require(a["target"]!=ident,"invalid opposed target")
+    if name!="crush": require(a["outcome"] in {"disarm":("disarmed",),"grapple":("restrained",),"shove":("displaced","prone")}[name],"invalid maneuver outcome")
+    require(a["opposition"].get("binary")=="threshold","D01: declare raw-total opposed adjudication")
+    from .creatures import grapple_terms
+    authored=grapple_terms(db,actor,a) if name=="grapple" else None   # C3: the creature's authored grapple
+    terms=[]
+    if "footing" in a: require(a["footing"]=="solid_ground","unknown typed footing")   # DM-declared (kernel)
+    for who,participant in (("attacker",actor),("defender",target)):
+        t=a["opposition"][who];fields(t,("attribute","skill","modifier"),("creature_scope","ancestry_scope") if who=="defender" and name=="shove" else ())
+        c.known_skill(db,t["skill"],participant["aptitude"])
+        level=authored if who=="attacker" and authored is not None else rank(participant,t["skill"])
+        extra=0
+        if "creature_scope" in t:   # C3c: resisting forced movement (giant elk, stone golem)
+            from .creatures import scoped
+            floor,extra,_=scoped(db,participant,t["creature_scope"],t["skill"],"forced")
+            level=max(level,floor)
+        mine=c.perk_effects(db,participant)
+        keys=({"grapple":("grapple_initiate",),"crush":("maintain_grapple",),"shove":("shove_attack",)} if who=="attacker" else
+              {"disarm":("resist_disarm",),"grapple":("resist_grapple_shove",),"crush":("resist_grapple_shove",),
+               "shove":("resist_grapple_shove",)+(("resist_prone",) if a.get("outcome")=="prone" else ())}).get(name,())
+        extra+=sum(sum(mine.get(key,[])) for key in keys)
+        if name=="shove" and who=="defender" and a["outcome"]=="displaced":
+            # Shield Arm braces a wielded shield against displacement; Iron Advance holds its footing for the turn.
+            if any(eq.where(g) in eq.HAND and eq.active(g) and k.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="shield" for g in participant["gear"]):
+                extra+=sum(mine.get("brace_shield",[]))
+            extra+=protection(db,a["target"],"aid:footing")
+        lineage=None
+        if "ancestry_scope" in t:   # Stream A/B2: a defender-only ancestry scope with a native typed cause
+            fields(t["ancestry_scope"],("claim",))
+            require(a["outcome"]=="displaced" and a.get("footing")=="solid_ground","no native cause for this ancestry scope")
+            from . import ancestry
+            require(hasattr(ancestry,"opposition"),"ancestry opposition scope awaits integration")
+            gain,favored,lineage=ancestry.opposition(db,participant,label(t["ancestry_scope"]["claim"]),t["skill"],t["attribute"],
+                                                     cause="solid_ground_displacement")
+            extra+=integer(gain,0,10);require(type(favored) is bool,"invalid ancestry scope result")
+            lineage=dict(applied=lineage,advantage=favored)
+        bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+heritage.skill_bonus(participant,t["skill"])+integer(t["modifier"],-100,100)
+        terms.append((who,bonus,who=="defender" and (bool(braced) or bool(lineage and lineage["advantage"])),lineage))
+    return terms,braced
+
+
+def contest(db,name,ident,a,plan,rolls):
+    terms,braced=plan
+    actor=c.load(db,ident);scores=[]
+    # Every scope on both sides is validated above, before either opposed roll.
+    lineage=None
+    for who,bonus,advantage,scope in terms:
+        score=rolls.dice("Opposed maneuver "+who,1,20,bonus)
+        if advantage:   # Hold the Line or an ancestry scope: one advantage on the defender's resistance roll
+            score=max(score,rolls.dice("Opposed maneuver defender advantage ("+("Hold the Line" if braced else "ancestry")+")",1,20,bonus))
+        if scope: lineage=scope
+        scores.append(score)
+    # Opposed ties favor the existing situation. Natural adjustments remain D01.
+    won=scores[0]>scores[1]
+    if won and name!="crush":
+        if not db.execute("select 1 from condition_instance where target=? and source=? and kind=?",(a["target"],ident,a["outcome"])).fetchone():
+            adj.condition(db,a["target"],ident,a["outcome"],name,a.get("duration_seconds"))
+        save(db,a["target"],c.load(db,a["target"]))
+    out={"applied":won,**({"hold_the_line":braced} if braced else {}),**({"ancestry_scope":lineage} if lineage else {})}
+    if won and name=="shove" and a["outcome"]=="displaced" and c.perk_effects(db,actor).get("shove_extra_displacement_m"):
+        out["extra_displacement_m"]=c.perk_effect(db,actor,"shove_extra_displacement_m")   # Forceful Blow, if space permits
+    if won and "pull_m" in a: out["pulled_m"]=a["pull_m"]   # the frog's tongue: the declared feasible pull
+    if "clinch" in a and scores[0]-scores[1]>=5:   # Master of the Clinch
+        from .techniques import clinch
+        out["clinch"]=clinch(db,ident,a["target"],actor,a["clinch"])
+    return out
+
+
 def maneuver(db,a,rolls):
+    from .techniques import clinch_terms,limb_free,ref_of,warlord
     name=a["name"];ident=a["actor"]
     actor=c.load(db,ident);living(actor,True)
     row=db.execute("select * from combatant where actor=?",(ident,)).fetchone()
     require(row,"maneuver requires an active battle")
-    cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2}[name]
+    cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2,"crush":2,"shield_bash":2}[name]
     effects=c.perk_effects(db,actor)
     discount={"sprint":"sprint_sp_reduction","grapple":"grapple_sp_reduction","cleave":"cleave_sp_reduction",
               "offhand":"offhand_sp_reduction"}.get(name)
     if discount: cost=max(0,cost-sum(effects.get(discount,[])))   # M8.1 perks, before the armor surcharge
-    if name in ("sprint","grapple","shove","cleave"): cost+=eq.strenuous_cost(db,actor)
+    if name=="sprint":   # Marathoner: the turn's first Sprint is free, a carrying surcharge is not
+        from . import limited
+        free=limited.available(db,ident,actor,"free_sprint")
+        if free: cost=0;limited.spend(db,ident,free)
+    if name=="shield_bash" and "ram" not in a: cost-=sum(effects.get("shield_bash_sp_reduction",[]))   # Shield Ram names its own 2 SP
+    warcry=None
+    if name in ("sprint","grapple","shove","cleave","crush","shield_bash"): cost+=eq.strenuous_cost(db,actor)
     cost,unflagged=unflagging(db,ident,actor,cost)
     require(actor["resources"]["sp"]>=cost,"insufficient maneuver stamina")
+    if "warlord" in a:
+        from .techniques import warlord_terms
+        require(name=="shove","Warlord follows a shove");warcry=warlord_terms(db,ident,actor,a["warlord"],cost)
     braced=hold_the_line(db,a) if name in ("shove","grapple") and "hold_the_line" in a else None
     # A later cleave target's ineligible reaction must not roll an earlier attack.
     if name in ("cleave", "offhand") and isinstance(a.get("attacks"), list):
@@ -1906,58 +2218,34 @@ def maneuver(db,a,rolls):
         db.execute("update combatant set movement_limit=? where actor=?",(allowance,ident))
         return {"movement_allowance_m":allowance}
     if name in ("disarm","grapple","shove"):
-        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m") if name=="grapple" else ())+(("hold_the_line",) if name in ("shove","grapple") else ())+(("footing",) if name=="shove" else ()))
-        target=c.load(db,a["target"]);living(target)
-        require(a["target"]!=ident,"invalid opposed target")
-        require(a["outcome"] in {"disarm":("disarmed",),"grapple":("restrained",),"shove":("displaced","prone")}[name],"invalid maneuver outcome")
-        require(a["opposition"].get("binary")=="threshold","D01: declare raw-total opposed adjudication")
-        from .creatures import grapple_terms
-        authored=grapple_terms(db,actor,a) if name=="grapple" else None   # C3: the creature's authored grapple
-        scores=[];terms=[]
-        if "footing" in a: require(a["footing"]=="solid_ground","unknown typed footing")   # DM-declared (kernel)
-        for who,participant in (("attacker",actor),("defender",target)):
-            t=a["opposition"][who];fields(t,("attribute","skill","modifier"),("creature_scope","ancestry_scope") if who=="defender" and name=="shove" else ())
-            c.known_skill(db,t["skill"],participant["aptitude"])
-            level=authored if who=="attacker" and authored is not None else rank(participant,t["skill"])
-            extra=0
-            if "creature_scope" in t:   # C3c: resisting forced movement (giant elk, stone golem)
-                from .creatures import scoped
-                floor,extra,_=scoped(db,participant,t["creature_scope"],t["skill"],"forced")
-                level=max(level,floor)
-            mine=c.perk_effects(db,participant)
-            keys=({"grapple":("grapple_initiate",),"shove":("shove_attack",)} if who=="attacker" else
-                  {"disarm":("resist_disarm",),"grapple":("resist_grapple_shove",),
-                   "shove":("resist_grapple_shove",)+(("resist_prone",) if a["outcome"]=="prone" else ())}).get(name,())
-            extra+=sum(sum(mine.get(key,[])) for key in keys)
-            lineage=None
-            if "ancestry_scope" in t:   # Stream A/B2: a defender-only ancestry scope with a native typed cause
-                fields(t["ancestry_scope"],("claim",))
-                require(a["outcome"]=="displaced" and a.get("footing")=="solid_ground","no native cause for this ancestry scope")
-                from . import ancestry
-                require(hasattr(ancestry,"opposition"),"ancestry opposition scope awaits integration")
-                gain,favored,lineage=ancestry.opposition(db,participant,label(t["ancestry_scope"]["claim"]),t["skill"],t["attribute"],
-                                                         cause="solid_ground_displacement")
-                extra+=integer(gain,0,10);require(type(favored) is bool,"invalid ancestry scope result")
-                lineage=dict(applied=lineage,advantage=favored)
-            bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+heritage.skill_bonus(participant,t["skill"])+integer(t["modifier"],-100,100)
-            terms.append((who,bonus,who=="defender" and (bool(braced) or bool(lineage and lineage["advantage"])),lineage))
-        # Every scope on both sides is validated above, before either opposed roll.
-        lineage=None
-        for who,bonus,advantage,scope in terms:
-            score=rolls.dice("Opposed maneuver "+who,1,20,bonus)
-            if advantage:   # Hold the Line or an ancestry scope: one advantage on the defender's resistance roll
-                score=max(score,rolls.dice("Opposed maneuver defender advantage ("+("Hold the Line" if braced else "ancestry")+")",1,20,bonus))
-            if scope: lineage=scope
-            scores.append(score)
-        # Opposed ties favor the existing situation. Natural adjustments remain D01.
-        won=scores[0]>scores[1]
-        if won:
-            adj.condition(db,a["target"],ident,a["outcome"],name,a.get("duration_seconds"))
-            save(db,a["target"],target)
-        out={"applied":won,**({"hold_the_line":braced} if braced else {}),**({"ancestry_scope":lineage} if lineage else {})}
-        if won and name=="shove" and a["outcome"]=="displaced" and effects.get("shove_extra_displacement_m"):
-            out["extra_displacement_m"]=sum(effects["shove_extra_displacement_m"])   # Forceful Blow, if space permits
-        if won and "pull_m" in a: out["pulled_m"]=a["pull_m"]   # the frog's tongue: the declared feasible pull
+        fields(a,("op","name","actor","target","opposition","public","outcome"),("duration_seconds",)+(("distance_m","medium","pull_m","clinch") if name=="grapple" else ())+(("hold_the_line",) if name in ("shove","grapple") else ())+(("footing","warlord") if name=="shove" else ()))
+        if "clinch" in a: clinch_terms(db,ident,actor,a["clinch"])
+        out=contest(db,name,ident,a,contest_terms(db,name,ident,actor,a,braced),rolls)
+        if out["applied"] and warcry: out["warlord"]=warlord(db,ident,a["warlord"],warcry,a["target"])
+        return out
+    if name=="crush":   # Crushing Hold: an opposed grapple check against a creature this actor already holds
+        fields(a,("op","name","actor","target","opposition","harm","public"),("clinch",))
+        ref_of(db,actor,"crush_dice")
+        require(db.execute("select 1 from condition_instance where target=? and source=? and cause='grapple'",(a["target"],ident)).fetchone(),"maintain a grapple to crush")
+        if "clinch" in a: clinch_terms(db,ident,actor,a["clinch"])
+        terms=contest_terms(db,name,ident,actor,a);other=c.load(db,a["target"])
+        harm_for(db,other,a["harm"])
+        out=contest(db,name,ident,a,terms,rolls)
+        if out["applied"]:
+            armor,rating=eq.primary_armor(db,other);held=dict(a["harm"],dr=rating) if armor else a["harm"]
+            raw=max(0,rolls.dice("Crushing Hold",c.perk_effect(db,actor,"crush_dice"),6,c.derived(db,actor)["effective"]["STR"]))
+            out["damage"]=damage(db,a["target"],other,raw,"bludgeoning",held,rolls);save(db,a["target"],other)
+        return out
+    if name=="shield_bash":   # master VIII.3: 2 SP, 1d4 + STR, an action with a held shield
+        fields(a,("op","name","actor","attack","public"),("ram",))
+        shields=[g for g in actor["gear"] if eq.where(g) in eq.HAND and eq.active(g) and k.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="shield"]
+        require(shields and "creature" not in actor,"a shield bash needs a held shield");limb_free(db,ident,shields[0])
+        require(isinstance(a["attack"],dict) and not {"op","actor","weapon","weapon_lot","skill","attribute","maneuver","public","profile","thrown","driving_charge"}&set(a["attack"]),"the shield sets the attack")
+        ram=None
+        if "ram" in a:
+            ref_of(db,actor,"shield_ram");ram=follow_shove(db,ident,actor,a["attack"]["target"],a["ram"])
+        out=physical(db,dict(a["attack"],op="attack",actor=ident,weapon=None,skill="Unarmed",attribute="STR",public=a["public"]),rolls,consume=False,bash=True)
+        if ram and out["hit"] and "protector" not in out: out["ram"]=shove_through(db,ident,ram,rolls)
         return out
     fields(a,("op","name","actor","attacks","public"),("adjacent",))
     hits=a["attacks"]
@@ -1980,7 +2268,7 @@ def maneuver(db,a,rolls):
 
 
 def cast_quote(db,q):
-    fields(q,("actor","spell","requirements","distance_m"),("reservoirs","overcast","proposal","modification"))
+    fields(q,("actor","spell","requirements","distance_m"),("reservoirs","overcast","overcast_control","proposal","modification"))
     actor=c.load(db,q["actor"]);living(actor,True)
     plan=spell_plan(db,q,actor,q["spell"],c.record(db,q["spell"],{"spell"}))
     draws,remainder=reservoir_draws(db,actor,q.get("reservoirs",[]),plan["cost"])
@@ -1990,7 +2278,7 @@ def cast_quote(db,q):
     cap=c.derived(db,actor)["maxima"]["hp"]-actor.get("vitality",0)-sacrifice
     available={eq.identity(g):actor["charges"][eq.identity(g)] for g in actor["gear"] if eq.identity(g) in actor.get("charges",{}) and
                eq.where(g) in eq.HAND|{"carried","pouch","neck"} and g.get("condition",1)>0}
-    return {"available_reservoirs":available,"available_mp":actor["resources"]["mp"],"effect":plan["effect"],"control_dc":plan.get("control_dc"),"failure_payment":plan.get("failure_mp","quoted"),"price_mp":plan["cost"],"reservoirs":draws,"personal_mp":personal,"vitality_hp":sacrifice,
+    return {"available_reservoirs":available,"available_mp":actor["resources"]["mp"],"effect":plan["effect"],**({"magnitude_halves":plan["scale"]} if "scale" in plan else {}),"control_dc":plan.get("control_dc"),"failure_payment":plan.get("failure_mp","quoted"),"price_mp":plan["cost"],"reservoirs":draws,"personal_mp":personal,"vitality_hp":sacrifice,
             "recoverable_hp_after":max(0,cap),"affordable":actor["resources"]["hp"]>=sacrifice,
             "incapacitating_payment":bool(sacrifice and sacrifice==actor["resources"]["hp"])}
 
