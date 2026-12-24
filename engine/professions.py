@@ -1032,7 +1032,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             "learn_recipe":("recipe","source"),"renew_project_grant":("project","grant"),"charge_bound_reservoir":("lot","amount"),"start_project":("project","recipe","station","quality","batch"),
             "queue_project":("project","seconds"),"pause_project":("project",),"work_project":("project","seconds"),"finish_project":("project",),"resolve_project":("project","choice"),
             "use_item":("lot",),"unbind_item":("lot","binding"),"set_binding":("lot","binding","enabled"),"activate_binding":("lot","binding")}
-    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene","cast","attested")}
+    optional={"resolve_project":("quality",),"start_project":("vessel","accept_risk","composite","reservoirs","resin","imprint","method"),"move_item":("new_lot","micros"),"transfer_item":("micros",),"use_item":("safe","target_lot","area","scene","cast","attested","patient","injury_id")}
     fields(a,("op","actor","public")+params[op],optional.get(op,()))
     if "area" in a:
         require(dm and "target_lot" not in a and "safe" not in a, "DM area adjudication required")
@@ -1140,13 +1140,26 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
         data=c.record(db,g["entry"],{"consumable"})
         factor=POTENCY_PERCENT[eq.QUALITIES.index(g.get("quality","standard"))]
         spent=True
+        who, other = ident, actor   # the one who receives the dose
+        if "patient" in a or "injury_id" in a:
+            require(dm and not {"area","scene","target_lot","cast"} & a.keys(), "the DM confirms who receives the dose")
+            shape = dedicated(g["entry"],data) or {}
+            require(g["entry"]["id"] == ENDURANCE_KEY or "capture" in g or "use" in shape or "effects" in shape, "this item is not given to a patient")
+        if a.get("patient", ident) != ident:
+            from .atlas import colocated
+            from .creatures import biological
+            who = identifier(a["patient"])
+            require(colocated(db, [ident, who]), "the patient is not present")
+            other = c.load(db, who)
+            require(other.get("life") != "dead" and not combat.in_stasis(db, who), "this patient cannot take a dose")
+            biological(db, other, "this dose")
         if g["entry"]["id"] == ENDURANCE_KEY:
             require(getattr(combat, "ENDURANCE_EXPIRY_V1", False) and "area" not in a and "target_lot" not in a,
                     "endurance elixir awaits shared expiry support")
             power, seconds = endurance_terms(g["entry"], data, factor)
             combat.consume_turn(db, ident)
-            effect = consumable_effect(db, ident, g["entry"], ENDURANCE_CHANNEL, power, seconds)
-            reconcile_endurance(db, ident, actor)
+            effect = consumable_effect(db, ident, g["entry"], ENDURANCE_CHANNEL, power, seconds, target=who)
+            reconcile_endurance(db, who, other)
             result = {"duration_seconds": seconds, "effect": effect}
         elif "scene" in a or "scene" in (dedicated(g["entry"],data) or {}):
             prog=dedicated(g["entry"],data) or {}
@@ -1168,12 +1181,12 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             require(getattr(c, "CAPTURE_ESCROW_V1", False) and "area" not in a and "target_lot" not in a,
                     "captured-energy use awaits shared escrow support")
             dice = capture_terms(g["entry"], data)
-            require(dice and actor["resources"]["mp"] is not None, "Kindled recipient required")
-            ceiling = free_mana_ceiling(db, actor)
+            require(dice and other["resources"]["mp"] is not None, "Kindled recipient required")
+            ceiling = free_mana_ceiling(db, other)
             combat.consume_turn(db, ident)
             raw = rolls.dice("Stored personal mana", dice, 6) * factor // 100
-            gain = min(max(0, ceiling - actor["resources"]["mp"]), g["capture"]["mp"], raw)
-            actor["resources"]["mp"] += gain
+            gain = min(max(0, ceiling - other["resources"]["mp"]), g["capture"]["mp"], raw)
+            other["resources"]["mp"] += gain
             result = {"pool": "mp", "restored": gain}
         elif "area" in a:
             from .catalogue_map import area_dose as dose_terms
@@ -1182,6 +1195,9 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
             prog=consumable(g["entry"],data)
             require(prog,"missing executable consumable")
             treated = None
+            cure = prog.get("cures")
+            if "injury_id" in a:
+                require(cure and any(i["id"] == a["injury_id"] and i["type"] == cure for i in other.get("injuries", [])), "this dose does not suit that injury")
             if "wear_treatment" in prog:
                 treated = eq.lot(actor, identifier(a.get("target_lot")))
                 require(eq.where(treated) in eq.ON_BODY, "treatment target is not accessible")
@@ -1190,7 +1206,7 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 require("target_lot" not in a, "unexpected treatment target")
             if prog.get("application"):
                 # A decision can stop world advancement before the required application time.
-                _, elapsed = combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False))
+                _, elapsed = combat.timed_activity(db,ident,actor,prog["application"],a.get("safe",False),*([[(who,other)]] if who!=ident else []))
                 require(elapsed == prog["application"], "application interrupted before completion")
                 g = eq.lot(actor, a["lot"])   # QA-P2-09: the refreshed document's lots
                 if treated is not None:
@@ -1203,18 +1219,20 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                 result = {"treated": eq.identity(treated), "expires": expires}
             elif "use" in prog:
                 use=prog["use"]
-                pool=use["pool"];maxima=c.derived(db,actor)["maxima"]
+                pool=use["pool"];maxima=c.derived(db,other)["maxima"]
                 require(maxima[pool] is not None,"unavailable resource")
-                cap=maxima[pool]-(actor.get("vitality",0) if pool=="hp" else 0)
-                locked=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(ident,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
+                cap=maxima[pool]-(other.get("vitality",0) if pool=="hp" else 0)
+                locked=prog.get("lockout") and db.execute("select 1 from effect where target=? and spell=? and channel=?",(who,g["entry"]["id"],"lockout:"+g["entry"]["id"])).fetchone()
                 if locked:
                     gain=0  # the authored interval: another dose has no effect, and is still consumed
                 else:
                     magnitude=rolls.dice("Manufactured potency",use["count"],use["sides"],use["flat"])
-                    gain=min(cap-actor["resources"][pool],(magnitude*factor+99*(use["rounding"]=="up"))//100)
-                    if prog.get("lockout"): consumable_effect(db,ident,g["entry"],"lockout:"+g["entry"]["id"],0,prog["lockout"])
-                actor["resources"][pool]+=gain
-                result={"pool":pool,"restored":gain}
+                    gain=min(max(0,cap-other["resources"][pool]),(magnitude*factor+99*(use["rounding"]=="up"))//100)
+                    if prog.get("lockout"): consumable_effect(db,ident,g["entry"],"lockout:"+g["entry"]["id"],0,prog["lockout"],target=who)
+                if "injury_id" in a: mended(other,a["injury_id"])
+                if pool=="hp" and (who!=ident or prog.get("stabilizes")): gain=combat.restore(db,who,other,{"op":"mend" if prog.get("stabilizes") else "heal"},gain,False)
+                else: other["resources"][pool]+=gain
+                result={"pool":pool,"restored":gain,**({"treated":a["injury_id"]} if "injury_id" in a else {})}
             else:
                 effects={}
                 note={}
@@ -1225,10 +1243,13 @@ def dispatch(db,a,aid,slot,rng,*,dm=False):
                     if "variants" in prog and prog["variants"][g["imprint"]]!=e["channel"]: continue
                     seconds=e["seconds"]*factor//100 if prog["scaled"] else e["seconds"]
                     channel=e["op"]+":"+e["channel"]
-                    effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds,**note),seconds=seconds)
+                    effects[channel]=dict(effect_id=consumable_effect(db,ident,g["entry"],channel,e["flat"],seconds,target=who,**note),seconds=seconds)
                 result={"effects":effects}
             if prog["blocked"]: result["not_modelled"]=sorted(prog["blocked"])
         if spent: eq.take(actor,g,1)
+        if who!=ident:
+            result["patient"]=who
+            c.clamp(db,other,who);combat.save(db,who,other)
     actor["carried_g"]=eq.mass(db,actor);c.clamp(db,actor,ident);combat.save(db,ident,actor)
     if rolls.records: db.execute("insert into dice values(?,?,?,?)",(aid,slot,kernel.encode(a),kernel.encode(rolls.records)))
     if public and rolls.records: result["rolls"]=projection(rolls.records,visibility)

@@ -1006,9 +1006,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.antivenom_basic)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1029,10 +1027,10 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.arcane_lens)",
-  "blocked": {
-   "expose residue on an object": "R-M8-03",
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "expose residue on an object"
+  ]
  },
  {
   "family": "consumable",
@@ -1053,9 +1051,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.arcane_step)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1076,9 +1072,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.beast_speech)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1099,9 +1093,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.cleanser)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1122,9 +1114,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.cleansing_draught)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1145,9 +1135,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.clear_ink)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1168,9 +1156,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.cold_resist)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1191,9 +1177,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.cooling_salve)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1214,9 +1198,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.dusk_eye)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1244,9 +1226,7 @@
    "test_qa_p2_beta.py::RestReceiptAtExpiry.test_receipt_sheet_and_retry_agree_when_a_temporary_maximum_expires",
    "test_qa_p2_consolidated.py::LedgerDispatch.test_installed_paths_are_not_listed_as_staged"
   ],
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1267,9 +1247,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.farstep)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1291,9 +1269,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.field_clot)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1342,9 +1318,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.fire_ward)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1365,9 +1339,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.firebreak)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1388,9 +1360,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.flash_bead)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1412,9 +1382,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.force_cell)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1460,9 +1428,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.frost_patch)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1483,9 +1449,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.frost_ward)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1502,14 +1466,12 @@
   "mapping": "catalogue_map v1",
   "family_handler": "P3.restore",
   "tests": [
+   "test_m8_facets.py::Doses.test_potions_that_also_treat_an_injury",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.healing_elixir)",
-  "blocked": {
-   "stabilize and treat acute injuries": "B-INJURY",
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1526,14 +1488,14 @@
   "mapping": "catalogue_map v1",
   "family_handler": "P3.restore",
   "tests": [
+   "test_m8_facets.py::Doses.test_a_dose_given_to_someone_else",
+   "test_m8_facets.py::Doses.test_potions_that_also_treat_an_injury",
+   "test_m8_facets.py::Doses.test_a_dying_friend_is_brought_back",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.healing_major)",
-  "blocked": {
-   "acute minor bleeding treatment": "B-INJURY",
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1555,9 +1517,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.heat_resist)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1578,9 +1538,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.heat_stone)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1601,9 +1559,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.herbal_poultice)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1624,9 +1580,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.ice_bridge)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1647,9 +1601,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.insect_balm)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1675,9 +1627,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.leather_wax)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1698,10 +1648,10 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.lock_trace)",
-  "blocked": {
-   "reveal internal lock shape": "R-M8-03",
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "reveal internal lock shape"
+  ]
  },
  {
   "family": "consumable",
@@ -1722,9 +1672,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.lung_tonic)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1751,9 +1699,7 @@
    "test_m8_round2_b.py::Round2.test_capture_reserves_personal_mana_and_conserves_exact_final_output",
    "test_m8_workshops.py::RealModeShops.test_stock_is_dm_only_finite_catalogue_goods_for_an_npc"
   ],
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1778,9 +1724,7 @@
    "test_integration.py::CapturedDoseCheckpoint.test_over_supply_spread_across_owners_and_mislabelled_doses_are_refused",
    "test_m8_workshops.py::Workshops.test_mana_elixir_is_paid_captured_and_restores_only_what_was_paid"
   ],
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1801,9 +1745,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.mirror_skin)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1824,9 +1766,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.monolith_seal)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1847,9 +1787,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.night_salve)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1871,9 +1809,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.quiet_mind)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1894,9 +1830,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.regrowth_elixir)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1917,9 +1851,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.renewal_salve)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1965,9 +1897,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.resin_patch)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -1984,14 +1914,12 @@
   "mapping": "catalogue_map v1",
   "family_handler": "P3.restore",
   "tests": [
+   "test_m8_facets.py::Doses.test_potions_that_also_treat_an_injury",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program"
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.restoration_elixir)",
-  "blocked": {
-   "repair one diagnosed organ dysfunction": "B-INJURY",
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2013,9 +1941,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.restorative)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2036,9 +1962,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.river_breath)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2059,9 +1983,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.root_tangle)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2082,9 +2004,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.sanctuary_incense)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2107,9 +2027,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.scroll_alarm)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2133,9 +2051,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.scroll_gust)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2161,9 +2077,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.scroll_light)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2184,9 +2098,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.seed_surge)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2207,9 +2119,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.settling_tea)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2230,9 +2140,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.shadow_body)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2253,9 +2161,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.shadow_pass)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2276,9 +2182,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.sky_current)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2301,9 +2205,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.smoke_veil)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2324,9 +2226,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.soft_step)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2347,9 +2247,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.sound_bead)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2371,9 +2269,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.stamina_tonic)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2418,9 +2314,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.steadfast)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2441,9 +2335,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.steady_hand)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2465,9 +2357,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.still_dust)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2488,9 +2378,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.stone_grip)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2513,9 +2401,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.stone_guard)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2539,9 +2425,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.stone_skin)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2562,9 +2446,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.storm_beacon)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2581,6 +2463,7 @@
   "mapping": "catalogue_map v1",
   "family_handler": "P3.effect",
   "tests": [
+   "test_m8_facets.py::Doses.test_a_dose_given_to_someone_else",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
    "test_m8_production.py::Consumables.test_resistance_ward_stride_and_no_stacking",
    "test_m8_qa.py::QA.test_qa007_a_weaker_dose_never_displaces_a_stronger_active_one",
@@ -2588,10 +2471,10 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.storm_dash)",
-  "blocked": {
-   "ignore wind movement penalties": "B-WEATHER",
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "ignore wind movement penalties"
+  ]
  },
  {
   "family": "consumable",
@@ -2612,9 +2495,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.track_chalk)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2638,9 +2519,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.trail_eyes)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2661,9 +2540,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.venom_veil)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2684,9 +2561,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.verdant_adapt)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2707,9 +2582,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.verdant_refuge)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2731,9 +2604,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.ward_break)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2754,9 +2625,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.warming_balm)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2777,9 +2646,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.water_clear)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2800,9 +2667,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.willow_draught)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2823,9 +2688,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.windlift)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2850,9 +2713,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.windstride)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2873,9 +2734,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.winter_seed)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "consumable",
@@ -2896,9 +2755,7 @@
   ],
   "executable": true,
   "acquisition": "manufacture (alchemy.worldshade)",
-  "blocked": {
-   "administer to another creature": "P3-OTHER"
-  }
+  "blocked": {}
  },
  {
   "family": "creature",
@@ -9237,11 +9094,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9265,11 +9123,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9293,13 +9152,14 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_weapon_properties",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
    "test_m8_qa.py::QA.test_qa006_thrown_melee_weapons_keep_melee_damage"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9323,11 +9183,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9351,11 +9212,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9379,11 +9241,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9407,11 +9270,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9435,11 +9299,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9463,11 +9328,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9491,13 +9357,14 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
    "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9521,11 +9388,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9549,11 +9417,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9577,11 +9446,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9605,11 +9475,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9633,11 +9504,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9659,11 +9531,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9687,11 +9560,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9715,11 +9589,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9743,11 +9618,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9771,11 +9647,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9799,11 +9676,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9827,11 +9705,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9855,11 +9734,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9881,11 +9761,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9909,11 +9790,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9937,11 +9819,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9965,11 +9848,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -9993,11 +9877,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10021,11 +9906,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10049,11 +9935,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10077,11 +9964,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10103,11 +9991,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10131,12 +10020,13 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_reload_spends_the_movement_opportunity",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10160,11 +10050,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10188,11 +10079,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10216,11 +10108,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10242,11 +10135,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10268,11 +10162,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10296,11 +10191,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10324,11 +10220,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10352,11 +10249,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10380,11 +10278,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10406,11 +10305,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10434,11 +10334,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10462,11 +10363,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10488,11 +10390,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10516,11 +10419,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10544,11 +10448,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10572,11 +10477,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10600,11 +10506,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10628,11 +10535,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10656,11 +10564,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10682,11 +10591,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10710,11 +10620,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10738,11 +10649,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10766,11 +10678,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10794,11 +10707,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10822,11 +10736,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10850,11 +10765,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10878,11 +10794,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10904,11 +10821,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10932,11 +10850,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10960,11 +10879,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -10988,11 +10908,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11016,11 +10937,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11042,11 +10964,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11070,11 +10993,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11098,11 +11022,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11126,11 +11051,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11154,11 +11080,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11182,11 +11109,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11210,11 +11138,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11238,9 +11167,7 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
    "test_m8_production.py::Consumables.test_every_mapped_consumable_applies_its_program",
@@ -11251,6 +11178,9 @@
    "test_qa_p2_consolidated.py::TransitTransfer.test_items_are_handed_only_to_a_creature_sharing_effective_presence",
    "test_qa_p2_final.py::ArrivalDuringTimedActions.test_wax_completing_at_the_arrival_second",
    "test_qa_p2_final.py::ArrivalDuringTimedActions.test_an_interruption_before_arrival_still_rolls_the_application_back"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11274,11 +11204,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11302,11 +11233,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11330,11 +11262,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11358,11 +11291,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11386,11 +11320,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11414,11 +11349,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11442,11 +11378,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11470,11 +11407,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11498,11 +11436,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11526,11 +11465,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11554,11 +11494,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11582,11 +11523,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11610,11 +11552,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11638,11 +11581,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11666,11 +11610,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11694,11 +11639,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11722,11 +11668,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11750,11 +11697,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11778,11 +11726,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11806,11 +11755,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11834,11 +11784,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11862,11 +11813,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11890,11 +11842,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11918,11 +11871,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11946,11 +11900,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -11974,11 +11929,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12002,11 +11958,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12028,11 +11985,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12056,11 +12014,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12084,11 +12043,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12112,11 +12072,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12140,11 +12101,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12168,11 +12130,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12196,11 +12159,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12224,11 +12188,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12252,11 +12217,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12280,11 +12246,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12308,11 +12275,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12336,11 +12304,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12364,11 +12333,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12392,11 +12362,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12420,11 +12391,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12448,13 +12420,14 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
    "test_m8_stream_b.py::StreamB.test_forged_memory_exact_vessel_wear_capacity_and_source",
    "test_m8_stream_b.py::StreamB.test_repair_resin_atomic_and_single_check"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12478,11 +12451,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12506,11 +12480,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12534,11 +12509,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12562,11 +12538,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12590,11 +12567,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12618,11 +12596,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12646,11 +12625,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12672,11 +12652,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12700,11 +12681,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12728,11 +12710,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12756,11 +12739,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12784,11 +12768,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12812,11 +12797,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12840,12 +12826,13 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12869,11 +12856,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12895,11 +12883,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12923,11 +12912,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12951,12 +12941,13 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_enchanting.py::Gate.test_threshold_gate_joins_two_charged_fixtures",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -12980,11 +12971,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13008,11 +13000,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13034,11 +13027,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13062,11 +13056,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13090,11 +13085,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13118,11 +13114,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13146,11 +13143,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13174,11 +13172,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13202,11 +13201,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13230,11 +13230,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13258,11 +13259,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13286,11 +13288,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13314,11 +13317,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13342,11 +13346,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13370,12 +13375,13 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m81_item_consumers.py::Consumers.test_legal_repair_preserves_partial_recharge",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13399,11 +13405,12 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13427,14 +13434,15 @@
    "price",
    "inventory unit"
   ],
-  "blocked": {
-   "contextual use": "DM-CONTEXT"
-  },
+  "blocked": {},
   "tests": [
    "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
    "test_m8_enchantments.py::Enchantments.test_shared_steady_heart_hook_uses_exact_worn_lot_and_cause",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
    "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
+  ],
+  "dm_frames": [
+   "contextual use"
   ]
  },
  {
@@ -13455,11 +13463,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -13482,11 +13489,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -13509,11 +13515,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment",
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
@@ -13537,11 +13542,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_integration.py::AntiMagicPresence.test_a_colocated_counterspell_still_works_and_pays_from_a_bound_compartment",
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
@@ -13697,11 +13701,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:ritual_control"
   ],
-  "blocked": {
-   "focus:ritual_control": "S-RITUAL"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -13724,13 +13727,13 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
+   "test_m8_facets.py::Magic.test_detection_and_ritual_foci_help_the_matching_check"
   ]
  },
  {
@@ -13751,11 +13754,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:ritual_control"
   ],
-  "blocked": {
-   "focus:ritual_control": "S-RITUAL"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -14121,11 +14123,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -14148,11 +14149,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -14227,11 +14227,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -14254,11 +14253,10 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:magical_detection"
   ],
-  "blocked": {
-   "focus:magical_detection": "B-DETECT"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
   ]
@@ -14359,13 +14357,13 @@
   "family_handler": "E1.focus",
   "covers": [
    "mass",
-   "price"
+   "price",
+   "focus:ritual_control"
   ],
-  "blocked": {
-   "focus:ritual_control": "S-RITUAL"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use"
+   "test_m8_equipment.py::Equipment.test_every_focus_aids_only_its_function_current_and_active_use",
+   "test_m8_facets.py::Magic.test_detection_and_ritual_foci_help_the_matching_check"
   ]
  },
  {
@@ -14388,7 +14386,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14438,7 +14436,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14464,7 +14462,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14490,7 +14488,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14540,7 +14538,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14590,7 +14588,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14616,7 +14614,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14642,7 +14640,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14764,7 +14762,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14814,7 +14812,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14840,7 +14838,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -14938,7 +14936,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15012,7 +15010,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15038,7 +15036,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15088,7 +15086,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15210,7 +15208,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15288,7 +15286,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15314,7 +15312,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15340,7 +15338,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15414,7 +15412,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15464,7 +15462,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15514,7 +15512,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15540,7 +15538,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15590,7 +15588,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15664,7 +15662,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15738,7 +15736,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_integration.py::Facilities.test_place_closure_departure_and_revocation_settle_earned_work_without_rent",
@@ -15769,7 +15767,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15819,7 +15817,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15917,7 +15915,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15943,7 +15941,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -15969,7 +15967,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -16043,7 +16041,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -16069,7 +16067,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -16119,7 +16117,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -16169,7 +16167,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -16267,7 +16265,7 @@
    "sale unit"
   ],
   "blocked": {
-   "material vessel and durability adjustments (draft)": "B-COMPOSITE"
+   "making other items of this material": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit"
@@ -30102,10 +30100,12 @@
    "defense",
    "shield block",
    "interception",
-   "min_str"
+   "min_str",
+   "bash",
+   "brace"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
@@ -30133,10 +30133,12 @@
    "defense",
    "shield block",
    "interception",
-   "min_str"
+   "min_str",
+   "bash",
+   "brace"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
@@ -30164,10 +30166,12 @@
    "defense",
    "shield block",
    "interception",
-   "min_str"
+   "min_str",
+   "bash",
+   "brace"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
@@ -30195,10 +30199,12 @@
    "defense",
    "shield block",
    "interception",
-   "min_str"
+   "min_str",
+   "bash",
+   "brace"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
@@ -30227,13 +30233,17 @@
    "shield block",
    "interception",
    "min_str",
-   "movement penalty"
+   "movement penalty",
+   "bash",
+   "brace",
+   "take cover"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
+   "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
+   "test_m8_facets.py::Shields.test_take_cover_adds_substantial_cover_on_the_side_it_faces"
   ]
  },
  {
@@ -30258,15 +30268,18 @@
    "defense",
    "shield block",
    "interception",
-   "min_str"
+   "min_str",
+   "bash",
+   "brace"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
    "test_integration.py::Reactions.test_mirror_guard_imposes_disadvantage_on_a_sight_dependent_weapon_attack_and_spends_one_charge",
    "test_integration.py::MirrorGuardSpell.test_mirror_guard_disadvantage_on_the_rolled_spell_path",
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
+   "test_m8_facets.py::Shields.test_brace_steadies_against_a_shove_until_the_next_turn",
    "test_m8_perk_techniques.py::Defense.test_shield_fortress_and_living_fortress_reduce_after_dr",
    "test_m8_round2_b.py::Round2.test_charged_reaction_candidates_have_exact_conditions_and_lot_costs"
   ]
@@ -30294,13 +30307,17 @@
    "shield block",
    "interception",
    "min_str",
-   "movement penalty"
+   "movement penalty",
+   "bash",
+   "brace",
+   "take cover"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
+   "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
+   "test_m8_facets.py::Shields.test_take_cover_adds_substantial_cover_on_the_side_it_faces"
   ]
  },
  {
@@ -30325,10 +30342,12 @@
    "defense",
    "shield block",
    "interception",
-   "min_str"
+   "min_str",
+   "bash",
+   "brace"
   ],
   "blocked": {
-   "bash, brace, shield wall, take cover": "B-SHIELD-ACTIONS"
+   "shield wall": "PLAYER-RULING"
   },
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept"
@@ -30451,7 +30470,7 @@
   "family_handler": "F1.container-seal",
   "rules": [
    "D01",
-   "R-M8-03",
+   "DM",
    "R-M8-07"
   ],
   "covers": "one closed container feature touched (R-M8-03 DM object): +3 DC to open it by force or lockpicking, 8 h; refined 24 h; mastered +5; ends with expiry, dispelling or the container; strongest seal only; never makes it indestructible",
@@ -30582,10 +30601,9 @@
    "R-M8-06"
   ],
   "covers": "reaction to one observed live cast within 20 m (refined 30 m): both sides spend; INT+Arcane+affinity against the caster's live terms; success leaves the cast without effect or rolls; mastered +1",
-  "blocked": {
-   "group and area casts": "single-target cast path only (A3)"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_counterspell_stops_an_area_and_a_group_cast",
    "test_stream_a_antimagic.py::AntiMagic.test_greater_dispel_reaches_tier_five"
   ]
  },
@@ -30770,11 +30788,12 @@
    "R-M8-01"
   ],
   "covers": "60 m, 10 m radius: 8d6+SPI force per exposed creature; refined 13 m; mastered 9d6",
-  "blocked": {
-   "structural consequences": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "structural consequences"
   ]
  },
  {
@@ -30809,9 +30828,10 @@
    "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
+  ]
  },
  {
   "family": "spell",
@@ -30869,13 +30889,14 @@
    "D08"
   ],
   "covers": "creature targets: 2d6+SPI force; refined range 50 m; mastered 3d6+SPI; M8.3: strikes on a feature with authored HP (strike_feature)",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
    "test_m8_perk_techniques.py::Spells.test_overcast_scales_the_rolled_magnitude_and_the_discounted_cost",
    "test_m8_spells.py::SingleTargetDamage.test_force_lance"
+  ],
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
   ]
  },
  {
@@ -30903,12 +30924,13 @@
    "R-M8-05"
   ],
   "covers": "10 m against magical resistance: push a feasible creature exactly max(1,2+SPI) m, no damage; refined 20 m",
-  "blocked": {
-   "mastered: moving two loose objects": "R-M8-03",
-   "objects as targets (willing objects automatic)": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement"
+  ],
+  "dm_frames": [
+   "mastered: moving two loose objects",
+   "objects as targets (willing objects automatic)"
   ]
  },
  {
@@ -31092,9 +31114,7 @@
    "D08"
   ],
   "covers": "touch: move a chosen 1..max(1,4+SPI) personal MP, beyond the casting cost, to another willing Kindled creature without exceeding its maximum; refined 5 m; mastered limit +4",
-  "blocked": {
-   "reservoir recipients": "B-NONLIVING"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::GroupAndTransfer.test_mana_transfer_personal_mana_within_capacity"
   ]
@@ -31370,11 +31390,12 @@
    "R-M8-01"
   ],
   "covers": "20 m, 3 m radius, not through walls: 3d6+SPI fire per exposed creature; refined 30 m; mastered narrower cone",
-  "blocked": {
-   "ignition of unattended material": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "ignition of unattended material"
   ]
  },
  {
@@ -31466,14 +31487,15 @@
    "D08"
   ],
   "covers": "self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking; round two A5: the first adjacent melee hit each battle round takes 1d4 fire automatically (refined 1d6), the attacker's harm terms declared before the attack's RNG",
-  "blocked": {
-   "reach-weapon contact (adjacency needs DM geometry) and retaliation outside battle rounds": "A5"
-  },
+  "blocked": {},
   "tests": [
    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_fire_ward_self_only",
    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_retaliates_once_per_round_against_an_adjacent_melee_hit",
    "test_stream_a_spells.py::WardsAndBurdens.test_fire_shield_retaliation_is_gated_outside_battle_rounds",
    "test_stream_a_spells.py::WardsAndBurdens.test_refined_fire_shield_retaliates_with_a_d6_and_ends_with_the_ward"
+  ],
+  "dm_frames": [
+   "retaliation outside battle rounds"
   ]
  },
  {
@@ -31535,16 +31557,18 @@
    "R-M8-01"
   ],
   "covers": "40 m, 5 m radius: each exposed creature, own attack and 3d6+SPI fire; cover and friendly fire apply; refined 7 m; mastered 4d6",
-  "blocked": {
-   "object targets and material consequences": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path",
+   "test_m8_facets.py::Magic.test_counterspell_stops_an_area_and_a_group_cast",
    "test_m8_qa.py::QA.test_qa003_fireball_refuses_a_departed_traveller_before_payment",
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered",
    "test_m8_spells.py::AreaDamage.test_fireball_independent_rolls_per_target",
    "test_m8_spells.py::AreaDamage.test_fireball_retry_and_restore_never_reroll_or_recharge",
    "test_m8_spells.py::AreaDamage.test_exposure_is_validated_before_any_payment"
+  ],
+  "dm_frames": [
+   "object targets and material consequences"
   ]
  },
  {
@@ -31576,9 +31600,10 @@
    "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
+  ]
  },
  {
   "family": "spell",
@@ -31637,11 +31662,12 @@
    "R-M8-01"
   ],
   "covers": "40 m, 10 m radius zone, 1 min (concentration): 3d6 fire per round exposure, SPI only on each target's first hit; once per round per target; refined 12 m",
-  "blocked": {
-   "mastered exclusion of two stationary 2 m zones": "A2 geometry"
-  },
+  "blocked": {},
   "tests": [
    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ],
+  "dm_frames": [
+   "mastered exclusion of two stationary 2 m zones"
   ]
  },
  {
@@ -31883,11 +31909,12 @@
    "R-M8-01"
   ],
   "covers": "50 m, 8 m radius: 5d6+SPI fire per exposed creature; refined 10 m; mastered 6d6",
-  "blocked": {
-   "ordinary ignition": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "ordinary ignition"
   ]
  },
  {
@@ -32038,13 +32065,14 @@
    "R-M8-01"
   ],
   "covers": "60 m, 4 m radius zone, 1 min (concentration): 5d6+SPI fire on a target's first hit, 3d6 on its later round exposures; refined range 90 m",
-  "blocked": {
-   "mastered moving the point 5 m per action": "A2 geometry",
-   "collateral ignition": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_a_master_moves_a_zone",
    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms",
    "test_stream_a_zones.py::Zones.test_solar_furnace_pins_first_and_later_dice"
+  ],
+  "dm_frames": [
+   "collateral ignition"
   ]
  },
  {
@@ -32224,11 +32252,12 @@
    "D07"
   ],
   "covers": "willing creature within 5 m: +2 to checks against ordinary cold exposure, 1 h; refined 10 m; mastered 8 h",
-  "blocked": {
-   "objects as targets": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m83_features.py::Modifiers.test_warmth_scopes_cold_exposure"
+  ],
+  "dm_frames": [
+   "objects as targets"
   ]
  },
  {
@@ -32591,11 +32620,12 @@
    "R-M8-01"
   ],
   "covers": "60 m, 12 m radius: 8d6+SPI cold per exposed creature; refined 15 m; mastered 9d6",
-  "blocked": {
-   "freezing exposed water": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "freezing exposed water"
   ]
  },
  {
@@ -32626,12 +32656,13 @@
    "R-M8-02"
   ],
   "covers": "creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m; M8.3: strikes on a feature with authored HP (strike_feature), still without the conditional penetration",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
    "test_m8_spells.py::Riders.test_glacial_spear"
+  ],
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
   ]
  },
  {
@@ -32817,9 +32848,10 @@
    "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
+  ]
  },
  {
   "family": "spell",
@@ -33060,12 +33092,13 @@
    "D08"
   ],
   "covers": "creature targets: 2d4+SPI bludgeoning from at least 5 L of nearby water; on hit push 2 m when declared feasible; refined range 25 m; mastered push 3 m",
-  "blocked": {
-   "object targets": "B-NONLIVING"
-  },
+  "blocked": {},
   "tests": [
    "test_m83_features.py::Objects.test_damage_spells_with_object_targets_strike_features",
    "test_m8_spells.py::Riders.test_water_jet_declared_push"
+  ],
+  "dm_frames": [
+   "object targets"
   ]
  },
  {
@@ -33345,12 +33378,13 @@
    "A2"
   ],
   "covers": "60 m, 10 m radius, 1 min (concentration): first hit per creature per round 4d6 split evenly between fire and lightning, SPI once per cast; allies affected; refined 13 m",
-  "blocked": {
-   "mastered: two clear 2 m zones": "the DM leaves those creatures out of the exposure"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_workings.py::Damage.test_zones_and_the_tremor",
    "test_m8_workings.py::Damage.test_later_rounds_of_a_zone"
+  ],
+  "dm_frames": [
+   "mastered: two clear 2 m zones"
   ]
  },
  {
@@ -33412,12 +33446,13 @@
    "R-M8-01"
   ],
   "covers": "25 m, 4 m radius zone, 1 min (concentration): first hit per target per round 2d6 fire, SPI once on the cast's first hit; allies affected; refined 6 m",
-  "blocked": {
-   "mastered shifting the centre 3 m per action": "A2 geometry",
-   "displacing weak loose debris": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_a_master_moves_a_zone",
    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ],
+  "dm_frames": [
+   "displacing weak loose debris"
   ]
  },
  {
@@ -33794,12 +33829,13 @@
    "R-M8-01"
   ],
   "covers": "40 m, 8 m radius zone with moisture, 1 min (concentration): 3d6 cold per hit per round, SPI once on the cast's first hit; allies affected; refined 10 m",
-  "blocked": {
-   "difficult movement": "no zone movement consumer",
-   "mastered shifting the centre 5 m per action": "A2 geometry"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_a_master_moves_a_zone",
    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ],
+  "dm_frames": [
+   "difficult movement (priced in the move's footing)"
   ]
  },
  {
@@ -33990,12 +34026,13 @@
    "R-M8-01"
   ],
   "covers": "25 m, 5 m radius zone with loose grit, 1 min (concentration): first hit per target per round 2d6 bludgeoning, SPI once on the cast's first hit; allies affected; refined 7 m",
-  "blocked": {
-   "obscured sight": "no zone sight consumer",
-   "mastered fixed 2 m clear zone": "A2 geometry"
-  },
+  "blocked": {},
   "tests": [
    "test_stream_a_zones.py::Zones.test_every_zone_row_opens_its_pinned_zone_with_its_authored_terms"
+  ],
+  "dm_frames": [
+   "mastered fixed 2 m clear zone",
+   "obscured sight"
   ]
  },
  {
@@ -35838,11 +35875,10 @@
    "D01",
    "D07"
   ],
-  "covers": "willing creature within 10 m: advantage on resistance checks against ordinary fear effects, 10 min; refined 20 m",
-  "blocked": {
-   "mastered additional willing creature": "R-M8-01"
-  },
+  "covers": "willing creature within 10 m: advantage on resistance checks against ordinary fear effects, 10 min; refined 20 m; mastered one additional willing creature",
+  "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_courage_for_two",
    "test_m8_spells.py::CheckModifiers.test_clear_mind_and_courage"
   ]
  },
@@ -36343,11 +36379,12 @@
    "A9"
   ],
   "covers": "1 h ritual (refined 30 min), willing living creature touched: heal max(0,5d6+SPI) within the recoverable ceiling and repair one identified structural or catastrophic injury the DM attests reconstructible; never regrows absent anatomy",
-  "blocked": {
-   "mastered: a second related functional impairment of the same injury": "no functional-impairment record (A9)"
-  },
+  "blocked": {},
   "tests": [
    "test_stream_a_rituals.py::Rituals.test_programs_pin_the_exact_authored_ritual_durations"
+  ],
+  "dm_frames": [
+   "mastered: a second related functional impairment of the same injury"
   ]
  },
  {
@@ -36556,13 +36593,14 @@
    "D08"
   ],
   "covers": "willing creature within 15 m: 3 DR against physical damage for 10 min with -2 m movement while it lasts; refined 1 h; mastered movement penalty 1 m; the same shell does not stack",
-  "blocked": {
-   "objects as targets": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_stream_a_spells.py::WardsAndBurdens.test_bulwark_ward_burden_lifecycle",
    "test_stream_a_spells.py::WardsAndBurdens.test_burden_validation_and_restore",
    "test_stream_a_spells.py::WardsAndBurdens.test_burden_reduces_battle_movement"
+  ],
+  "dm_frames": [
+   "objects as targets"
   ]
  },
  {
@@ -36743,11 +36781,12 @@
    "R-M8-01"
   ],
   "covers": "60 m, 12 m radius of ground: 8d6+SPI bludgeoning per exposed ground-connected creature; refined 15 m; mastered 9d6",
-  "blocked": {
-   "structural consequences": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "structural consequences"
   ]
  },
  {
@@ -36777,11 +36816,12 @@
    "R-M8-01"
   ],
   "covers": "30 m, line 15 m along ground: 5d6+SPI bludgeoning per exposed ground-connected creature; refined 20 m; mastered 6d6",
-  "blocked": {
-   "collateral structural hazards": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "collateral structural hazards"
   ]
  },
  {
@@ -37207,9 +37247,10 @@
    "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
+  ]
  },
  {
   "family": "spell",
@@ -37545,6 +37586,7 @@
   "covers": "25 m, 5 m radius, 1 min (concentration): each creature's first hit in a round pushes it 3 m and knocks it prone; 2d6+SPI thunder on the cast's first hit only; allies affected; refined 7 m; mastered the DM may shift the centre 3 m per action",
   "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_a_master_moves_a_zone",
    "test_m8_workings.py::Damage.test_zones_and_the_tremor",
    "test_m8_workings.py::Damage.test_later_rounds_of_a_zone"
   ]
@@ -37725,15 +37767,16 @@
    "R-M8-05"
   ],
   "covers": "10 m against magical resistance: push a feasible creature up to max(1,3+SPI) m, no damage; refined 20 m",
-  "blocked": {
-   "mastered: moving two lightweight objects": "R-M8-03",
-   "objects as targets (willing objects automatic)": "R-M8-03",
-   "environmental damage from the displacement": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
    "test_m8_spells.py::SightHolds.test_force_push_and_gust_displacement",
    "test_m8_workings.py::Craft.test_scrolls_are_written_once_and_read_once"
+  ],
+  "dm_frames": [
+   "environmental damage from the displacement",
+   "mastered: moving two lightweight objects",
+   "objects as targets (willing objects automatic)"
   ]
  },
  {
@@ -37888,11 +37931,12 @@
    "R-M8-01"
   ],
   "covers": "80 m, 12 m radius: 8d6+SPI lightning per exposed creature; refined 15 m; mastered 9d6",
-  "blocked": {
-   "ordinary ignition": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "ordinary ignition"
   ]
  },
  {
@@ -37984,9 +38028,10 @@
    "test_m8_workings.py::Damage.test_the_eight_first_bolts"
   ],
   "covers": "M8.3: strikes on a feature with authored HP (strike_feature)",
-  "blocked": {
-   "objects without authored durability, and material consequences": "R-M8-03"
-  }
+  "blocked": {},
+  "dm_frames": [
+   "objects without authored durability, and material consequences"
+  ]
  },
  {
   "family": "spell",
@@ -38045,11 +38090,12 @@
    "R-M8-01"
   ],
   "covers": "50 m, 8 m radius: 5d6+SPI lightning per exposed creature; refined 10 m; mastered 6d6",
-  "blocked": {
-   "debris displacement": "R-M8-03"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_spells.py::AreaDamage.test_every_area_entry_learned_and_mastered"
+  ],
+  "dm_frames": [
+   "debris displacement"
   ]
  },
  {
@@ -38110,12 +38156,13 @@
    "R-M8-01"
   ],
   "covers": "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI; round two A5: each hit target takes -2 on checks relying on hearing for one battle round (until the caster's next turn)",
-  "blocked": {
-   "the hearing penalty outside a managed battle (no round identity)": "A5"
-  },
+  "blocked": {},
   "tests": [
    "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_area_damage",
    "test_stream_a_spells.py::WardsAndBurdens.test_thunderclap_hearing_penalty_for_one_battle_round"
+  ],
+  "dm_frames": [
+   "the hearing penalty outside a managed battle"
   ]
  },
  {
@@ -38912,10 +38959,9 @@
    "R-M8-05"
   ],
   "covers": "concentration, 30 m against magical resistance: disadvantage on sight-dependent attacks, navigation and locating creatures, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 60 m",
-  "blocked": {
-   "mastered: a second creature resolved separately": "ENG-MULTIHOLD"
-  },
+  "blocked": {},
   "tests": [
+   "test_m8_facets.py::Magic.test_misdirection_of_two_is_resolved_apart",
    "test_m8_spells.py::SightHolds.test_misdirection_sight_attacks_navigation_and_spirit_escape"
   ]
  },
@@ -40313,13 +40359,13 @@
    "price",
    "damage",
    "proficiency",
-   "defensive"
+   "defensive",
+   "reach"
   ],
-  "blocked": {
-   "reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
+   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
+   "test_m8_facets.py::Shields.test_reach_limits_a_melee_attack"
   ]
  },
  {
@@ -40561,11 +40607,10 @@
    "damage",
    "proficiency",
    "cleaving",
+   "reach",
    "two-handed"
   ],
-  "blocked": {
-   "reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
   ]
@@ -40654,11 +40699,10 @@
    "proficiency",
    "cleaving",
    "heavy",
+   "reach",
    "two-handed"
   ],
-  "blocked": {
-   "reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
   ]
@@ -40943,6 +40987,7 @@
    "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule",
    "test_m8_equipment.py::Equipment.test_every_shield_adds_defense_when_it_can_intercept",
    "test_m8_equipment.py::Equipment.test_concentration_focus_uses_the_maintained_spells_currents",
+   "test_m8_facets.py::Shields.test_reach_limits_a_melee_attack",
    "test_m8_qa.py::QA.test_qa004_the_held_weapon_decides_proficiency_and_delivery",
    "test_m8_workings.py::Specials.test_sharpen_adds_one_to_a_slash"
   ]
@@ -41029,11 +41074,10 @@
    "price",
    "damage",
    "proficiency",
+   "reach",
    "two-handed"
   ],
-  "blocked": {
-   "reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
   ]
@@ -41145,14 +41189,14 @@
    "price",
    "damage",
    "proficiency",
+   "extended-reach",
    "heavy",
    "two-handed"
   ],
-  "blocked": {
-   "extended-reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
+   "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency",
+   "test_m8_facets.py::Shields.test_reach_limits_a_melee_attack"
   ]
  },
  {
@@ -41361,12 +41405,11 @@
    "price",
    "damage",
    "proficiency",
+   "reach",
    "thrown",
    "range"
   ],
-  "blocked": {
-   "reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
   ]
@@ -41423,12 +41466,11 @@
    "price",
    "damage",
    "proficiency",
+   "reach",
    "thrown",
    "range"
   ],
-  "blocked": {
-   "reach (3 m / 5 m)": "B-GEOMETRY"
-  },
+  "blocked": {},
   "tests": [
    "test_m8_equipment.py::Equipment.test_every_weapon_hits_with_its_authored_dice_and_proficiency"
   ]

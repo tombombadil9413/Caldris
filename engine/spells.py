@@ -185,7 +185,8 @@ def validate_effect(e,reaction=False):
 
 
 def validate_program(p,tier,concentration=False):
-    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone","topple"))
+    fields(p,("resolve","range_m","requirements","effect"),("stages","overcast","modifications","discounts","penetration","reaction","targets","rider","scopes","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone","topple","second"))
+    if "second" in p: require(p["second"] is True and p["effect"]["op"] in ("check","condition") and not p["effect"].get("rounds"),"a second creature joins a lasting effect")
     if "topple" in p: require(p["topple"] is True and "area" in p and p["effect"]["op"]=="damage","falling prone rides an area damage spell's hits")
     require(("sense" in p)==(p["effect"]["op"]=="sense"),"a sense effect needs its authored sense")
     if "sense" in p: validate_sense(p["sense"],p["effect"])
@@ -242,7 +243,7 @@ def validate_program(p,tier,concentration=False):
     effects=[p["effect"]]
     for stage,delta in p.get("stages",{}).items():
         require(stage in STAGES,"invalid mastery stage")
-        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone"))
+        fields(delta,(),("range_m","accuracy","effect","requirements","penetration","targets","rider","alternatives","group","area","restraint","burden","sense","ritual","recovery","antimagic","retaliation","penalty","zone","second"))
         if "sense" in delta:
             require("sense" in p,"a stage adjusts only an authored sense");validate_sense(delta["sense"],delta.get("effect",p["effect"]))
         if "burden" in delta:

@@ -11,7 +11,8 @@ import json
 from . import characters as c, equipment as eq, kernel as k
 from .resolution import fields, integer, label, require
 
-DM_ACTIONS = {"zone_exposure"}
+DM_ACTIONS = {"zone_exposure", "zone_shift"}
+SHIFTS = {"flame.solar_furnace": 5, "hybrid.fire_vortex": 3, "hybrid.northern_gale": 5, "storm.cyclone": 3}   # mastered: metres per action
 
 
 def open_zone(db, ident, ref, entry, plan, caster, shape, key):
@@ -117,6 +118,22 @@ def exposure(db, a, rolls):
         thrown_down(db, caster, who, other, terms, outcome[who])
         save(db, who, other)
     return {"zone": row["effect"], "spell": row["spell"], "round": now, "targets": outcome}
+
+
+def shift(db, a, rolls):
+    """A mastered caster moves the centre of the zone, for an action. The DM keeps the position; later exposures follow it."""
+    from .encounter import consume_turn, living, save
+    fields(a, ("op", "zone", "meters", "to", "public"))
+    row = db.execute("select e.caster, e.spell, e.version from zone z join effect e on e.id=z.effect where z.effect=?", (label(a["zone"]),)).fetchone()
+    require(row and row["spell"] in SHIFTS, "this zone does not move")
+    caster = c.load(db, row["caster"])
+    living(caster, True)
+    require(c.mastery_stage(caster, dict(id=row["spell"], version=row["version"])) == "Mastered", "only a master moves this zone")
+    integer(a["meters"], 1, SHIFTS[row["spell"]])
+    consume_turn(db, row["caster"])
+    caster["rest_until"] = None
+    save(db, row["caster"], caster)
+    return {"zone": a["zone"], "moved_m": a["meters"], "to": label(a["to"], 200)}
 
 
 def audit(db):

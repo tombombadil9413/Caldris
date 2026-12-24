@@ -133,6 +133,18 @@ FEAR_CAPABILITY = ("bonus", "resist_supernatural_fear", ("resistance",), "fear",
 def item_scope(db, actor, lot_id, ref, purpose):
     """Return one vetted item scope for the shared check resolver."""
     fields(ref, ("id", "version"))
+    if ref["id"].startswith("focus."):
+        # Orbs aid magical detection and ritual instruments aid ritual control, on a check of that kind (master VIII.4).
+        line = eq.lot(actor, identifier(lot_id))
+        require(line["entry"] == ref and eq.where(line) in eq.HAND and eq.active(line), "hold that focus")
+        profile = c.record(db, ref, {"focus"})["profile"]
+        require(purpose == profile["quality_check_function"] and purpose in ("magical_detection", "ritual_control"), "no such focus purpose")
+        require(actor["aptitude"] == "Kindled", "Kindled scope")
+        info = eq.item_info(db, line)
+        amount = eq.QUALITIES.index(info["quality"]) - 2 + info["penalty"]
+        require(amount > 0, "a focus of this quality and condition gives no bonus")
+        return dict(purpose=purpose, skills=("any",), contexts=("active",), attributes=None, grant="bonus", amount=amount, against=None,
+                    excludes=(), group=None, cause=None, capability=("bonus", purpose))
     if ref["id"] != "enchant.steady_heart":
         from .enchanting import item_scope as enchanted_scope
         return enchanted_scope(db, actor, lot_id, ref, purpose)

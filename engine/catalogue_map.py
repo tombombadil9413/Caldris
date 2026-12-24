@@ -26,7 +26,7 @@ SPELLS = {
         digest="4b26e6c491bef55763d3442bccd7ec1a1c762e5fba7951fbbb6516293c71c1ca",
         family="S1.single-target-damage", rules=("VII.3", "VII.5", "D01", "D08"),
         covers="creature targets: 2d6+SPI force; refined range 50 m; mastered 3d6+SPI; M8.3: strikes on a feature with authored HP (strike_feature)",
-        blocked={"objects without authored durability, and material consequences": "R-M8-03"},
+        blocked={"objects without authored durability, and material consequences": "DM"},
         program=dict(resolve="physical", range_m=35, requirements=BASE, effect=_dmg(2, 6, "force"),
                      stages={"refined": {"range_m": 50}, "mastered": {"effect": _dmg(3, 6, "force")}})),
     "flame.fire_lash": dict(
@@ -137,7 +137,7 @@ SPELLS.update({
     "frost.water_jet": dict(
         digest="ec183a78d029f8bde28369f331182c389c273919d30ad18dc7ef352901af7a9a", family="S1.single-target-damage", rules=S1,
         covers="creature targets: 2d4+SPI bludgeoning from at least 5 L of nearby water; on hit push 2 m when declared feasible; refined range 25 m; mastered push 3 m",
-        blocked={"object targets": "B-NONLIVING"},
+        blocked={"object targets": "DM"},
         program=dict(resolve="physical", range_m=15, requirements=BASE + ["at least 5 L of water nearby"],
                      effect=_dmg(2, 4, "bludgeoning"), rider={"kind": "push", "meters": 2},
                      stages={"refined": {"range_m": 25}, "mastered": {"rider": {"kind": "push", "meters": 3}}})),
@@ -153,7 +153,7 @@ SPELLS.update({
     "frost.glacial_spear": dict(
         digest="ccd1ff8daf4e3933c436e41411d8efe911e86474293bb7467daaefd325cb8724", family="S1.single-target-damage", rules=S1G,
         covers="creature targets: 3d6+SPI cold only; the conditional penetration has no defined physical component, so it never applies (R-M8-02); refined +1 accuracy; mastered range 60 m; M8.3: strikes on a feature with authored HP (strike_feature), still without the conditional penetration",
-        blocked={"objects without authored durability, and material consequences": "R-M8-03"},
+        blocked={"objects without authored durability, and material consequences": "DM"},
         program=dict(resolve="physical", range_m=40, requirements=BASE, effect=_dmg(3, 6, "cold"),
                      stages={"refined": {"accuracy": 1}, "mastered": {"range_m": 60}})),
 })
@@ -237,10 +237,10 @@ SPELLS.update({
         {"mastered": {"effect": _eff("check", flat=2, seconds=3600, channel="concealment")}}),
     "radiance.courage": _buff(
         "6a1757816f4717b7ddcbad1dce0d5038b39be5646dc8453a05258ee3628e56ce",
-        "willing creature within 10 m: advantage on resistance checks against ordinary fear effects, 10 min; refined 20 m",
+        "willing creature within 10 m: advantage on resistance checks against ordinary fear effects, 10 min; refined 20 m; mastered one additional willing creature",
         ["verbal", "mental"], 10, _eff("check", seconds=600, channel="fear"),
         {"fear": _scope(["any"], "resisting an ordinary fear effect", contexts=("resistance",), grant="advantage")},
-        {"refined": {"range_m": 20}}, blocked={"mastered additional willing creature": "R-M8-01"}),
+        {"refined": {"range_m": 20}, "mastered": {"second": True}}),
     "storm.wind_step": _buff(
         "e940ef4c093c2e80587e118caa58dee744a4dad45117919beaa901b1d19f33e8",
         "self: movement +3 m for 10 min, not stacking; refined willing touched creature; mastered 1 h",
@@ -323,7 +323,7 @@ SPELLS.update({
     "arcane.mana_transfer": dict(
         digest="7a3d305be3732875b53ed31b1ad1660b496bec27beb2f514e9fd6fca2781a59e", family="S5.mana-transfer", rules=S5,
         covers="touch: move a chosen 1..max(1,4+SPI) personal MP, beyond the casting cost, to another willing Kindled creature without exceeding its maximum; refined 5 m; mastered limit +4",
-        blocked={"reservoir recipients": "B-NONLIVING"},
+        blocked={},
         program=dict(resolve="automatic", range_m=0, requirements=BASE, effect=_eff("transfer", flat=4, spi=True),
                      stages={"refined": {"range_m": 5}, "mastered": {"effect": _eff("transfer", flat=8, spi=True)}})),
 })
@@ -346,7 +346,7 @@ def _radius(n):
     return {"area": {"shapes": ["radius"], "size_m": n}}
 
 
-OBJECTS = {"object targets and material consequences": "R-M8-03"}
+OBJECTS = {"object targets and material consequences": "DM"}
 SPELLS.update({
     "flame.fireball": _area("c5e4fcf13d8593814a4be5538246d8b640feb3f1efd5b4135b99c29eca8284ca",
         "40 m, 5 m radius: each exposed creature, own attack and 3d6+SPI fire; cover and friendly fire apply; refined 7 m; mastered 4d6",
@@ -354,15 +354,15 @@ SPELLS.update({
     "flame.inferno": _area("50f0bc72c62f2652ec1317288983ac65f3cbbb3879f9a164cbd2dbd1f34c88e4",
         "50 m, 8 m radius: 5d6+SPI fire per exposed creature; refined 10 m; mastered 6d6",
         50, (5, 6), "fire", ["radius"], 8, {"refined": _radius(10), "mastered": {"effect": _dmg(6, 6, "fire")}},
-        blocked={"ordinary ignition": "R-M8-03"}),
+        blocked={"ordinary ignition": "DM"}),
     "arcane.force_cataclysm": _area("03480f6d072afed0788b7a3d486a92650348aa11a2600449731aa7edbe309419",
         "60 m, 10 m radius: 8d6+SPI force per exposed creature; refined 13 m; mastered 9d6",
         60, (8, 6), "force", ["radius"], 10, {"refined": _radius(13), "mastered": {"effect": _dmg(9, 6, "force")}},
-        blocked={"structural consequences": "R-M8-03"}),
+        blocked={"structural consequences": "DM"}),
     "frost.glacial_silence": _area("6a532c124304220a2e4ef88d4f06abd153520009eaf7aad4d50fd57aa03a4ee2",
         "60 m, 12 m radius: 8d6+SPI cold per exposed creature; refined 15 m; mastered 9d6",
         60, (8, 6), "cold", ["radius"], 12, {"refined": _radius(15), "mastered": {"effect": _dmg(9, 6, "cold")}},
-        blocked={"freezing exposed water": "R-M8-03"}),
+        blocked={"freezing exposed water": "DM"}),
     "hybrid.hail_squall": _area("7bf1d86d4cbd258ccec4e58cb0b5be47a1a1ebb53ffaa71a918a9c7d72763996",
         "30 m, 5 m radius with moisture: 3d6+SPI cold per exposed creature; refined 7 m; mastered cone or circle",
         30, (3, 6), "cold", ["radius"], 5, {"refined": _radius(7), "mastered": {"area": {"shapes": ["radius", "cone"], "size_m": 7}}},
@@ -374,11 +374,11 @@ SPELLS.update({
     "storm.skybreaker": _area("069c602fd1175a73f96c12ac72fa3286047e906620cd5da7eb1ac9d647050d54",
         "80 m, 12 m radius: 8d6+SPI lightning per exposed creature; refined 15 m; mastered 9d6",
         80, (8, 6), "lightning", ["radius"], 12, {"refined": _radius(15), "mastered": {"effect": _dmg(9, 6, "lightning")}},
-        blocked={"ordinary ignition": "R-M8-03"}),
+        blocked={"ordinary ignition": "DM"}),
     "storm.tempest": _area("31441265ab4b40ea3ecc0853f53a5059a94a7eb82d99069da24e5dc203d73bd9",
         "50 m, 8 m radius: 5d6+SPI lightning per exposed creature; refined 10 m; mastered 6d6",
         50, (5, 6), "lightning", ["radius"], 8, {"refined": _radius(10), "mastered": {"effect": _dmg(6, 6, "lightning")}},
-        blocked={"debris displacement": "R-M8-03"}),
+        blocked={"debris displacement": "DM"}),
     "storm.lightning_bolt": _area("29c5be465232a209f9c1a04c61cddaaf3f682bfac282ccf0bcbb3bfc07ecc76a",
         "40 m, line 20 m with line of effect: 3d6+SPI lightning per exposed creature, never twice; refined 30 m line; mastered 4d6",
         40, (3, 6), "lightning", ["line"], 20, {"refined": {"area": {"shapes": ["line"], "size_m": 30}}, "mastered": {"effect": _dmg(4, 6, "lightning")}},
@@ -386,11 +386,11 @@ SPELLS.update({
     "stone.fault_strike": _area("847dbb425d0c52eef18b4bef78f19b3f6d1fdc4d9ff6cf9a50e536d2c8ff6e18",
         "30 m, line 15 m along ground: 5d6+SPI bludgeoning per exposed ground-connected creature; refined 20 m; mastered 6d6",
         30, (5, 6), "bludgeoning", ["line"], 15, {"refined": {"area": {"shapes": ["line"], "size_m": 20}}, "mastered": {"effect": _dmg(6, 6, "bludgeoning")}},
-        req=["exposed creatures are ground-connected"], blocked={"collateral structural hazards": "R-M8-03"}),
+        req=["exposed creatures are ground-connected"], blocked={"collateral structural hazards": "DM"}),
     "stone.earthshatter": _area("6f9b451e5fb7d88eec9af24380ab66085924655d09b6a049a516b5dccadf454e",
         "60 m, 12 m radius of ground: 8d6+SPI bludgeoning per exposed ground-connected creature; refined 15 m; mastered 9d6",
         60, (8, 6), "bludgeoning", ["radius"], 12, {"refined": _radius(15), "mastered": {"effect": _dmg(9, 6, "bludgeoning")}},
-        req=["exposed creatures are ground-connected"], blocked={"structural consequences": "R-M8-03"}),
+        req=["exposed creatures are ground-connected"], blocked={"structural consequences": "DM"}),
     "storm.lightning_chain": _area("b6c337a56f60fef94d4818284efc82d83ff81e451184a7d82d6d215d8c347de9",
         "25 m: up to two creatures within 5 m of each other, separate attacks, 2d4+SPI lightning each, never the same target twice; refined 35 m; mastered separation 10 m",
         25, (2, 4), "lightning", ["chain"], 5, {"refined": {"range_m": 35}, "mastered": {"area": {"shapes": ["chain"], "size_m": 10, "max": 2, "separation_m": 10}}},
@@ -398,7 +398,7 @@ SPELLS.update({
     "flame.combustion_pulse": _area("3162d7d2a30c428ce3bd08105ae61d62b0138bb7cded293cac56f1e31c6fd325",
         "20 m, 3 m radius, not through walls: 3d6+SPI fire per exposed creature; refined 30 m; mastered narrower cone",
         20, (3, 6), "fire", ["radius"], 3, {"refined": {"range_m": 30}, "mastered": {"area": {"shapes": ["radius", "cone"], "size_m": 3}}},
-        blocked={"ignition of unattended material": "R-M8-03"}),
+        blocked={"ignition of unattended material": "DM"}),
 })
 
 # M8.3 shared primitives · S3 check modifiers on new consumers and the R-M8-03 container seal.
@@ -410,7 +410,7 @@ SPELLS.update({
         {"cold": _scope(["any"], "a check against ordinary cold exposure (never frost damage or extreme environments)",
                         contexts=("active", "resistance"))},
         {"refined": {"range_m": 10}, "mastered": {"effect": _eff("check", flat=2, seconds=28800, channel="cold")}},
-        blocked={"objects as targets": "R-M8-03"}),
+        blocked={"objects as targets": "DM"}),
     "verdance.animal_vigor": _buff(   # round two A6: reviewed pinned animal eligibility (creatures.ANIMAL_ELIGIBILITY)
         "91eaf0143af74b7989b6f72829aefd3bb944bc593178ec8aff86b91e920c19fa",
         "one willing touched animal (a reviewed animal creature sheet, its willingness declared): +2 on ordinary Endurance checks, 1 h; refined 5 m; mastered 8 h",
@@ -446,7 +446,7 @@ SPELLS.update({
                      stages={"refined": {"range_m": 10}, "mastered": {"effect": _eff("mend", 1, 8, spi=True, channel="acute")}})),
     "arcane.arcane_seal": dict(
         digest="657b7534e1a2d912dc56d7206d4ad22b0547ce903e1fc8c634f6551efaf853c1", family="F1.container-seal",
-        rules=("D01", "R-M8-03", "R-M8-07"),
+        rules=("D01", "DM", "R-M8-07"),
         covers="one closed container feature touched (R-M8-03 DM object): +3 DC to open it by force or lockpicking, 8 h; refined 24 h; mastered +5; ends with expiry, dispelling or the container; strongest seal only; never makes it indestructible",
         blocked={},
         program=dict(resolve="automatic", range_m=0, requirements=BASE, targets="feature",
@@ -516,15 +516,14 @@ def _displace(digest, covers, channel, flat, blocked):
                              effect=_eff("displace", flat=flat, spi=True, channel=channel), stages={"refined": {"range_m": 20}}))
 
 
-OBJECT_PAIR = {"mastered: moving two loose objects": "R-M8-03", "objects as targets (willing objects automatic)": "R-M8-03"}
+OBJECT_PAIR = {"mastered: moving two loose objects": "DM", "objects as targets (willing objects automatic)": "DM"}
 SPELLS.update({
     "umbra.blindfold": _hold("6b5e324be90f7fdbd62af343f3aa53709e7cb373eb7c226bfad80ccee6e279d8",
         "15 m against magical resistance: the sighted target cannot see for 1 round (its sight-dependent attacks at disadvantage, sight-reliant checks impossible); no escape authored; refined 30 m; mastered 2 rounds",
         15, 30, BASE + ["target is a sighted creature"], "unseeing", [], _rounds(1), {"effect": _rounds(2)}, {}),
     "umbra.misdirection": _hold("db318052d72c15f2ef8f543de22e9321978805fe54ed61afcc80af0c90d8fccd",
         "concentration, 30 m against magical resistance: disadvantage on sight-dependent attacks, navigation and locating creatures, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 60 m",
-        30, 60, MENTAL, "misdirected", [WILL], _cond("restraint"), {},
-        {"mastered: a second creature resolved separately": "ENG-MULTIHOLD"}),
+        30, 60, MENTAL, "misdirected", [WILL], _cond("restraint"), {"second": True}, {}),
     "umbra.nightmare_prison": _hold("904eb8fbe88870b92a83a1a2ee4303c1285d26c006bb3f1abacf5fcb20cdd0fa",
         "concentration, 15 m against magical resistance, not fear-immune: cannot see real surroundings, disadvantage on all attacks, 1 min; escape (action) SPI+Spiritual Attunement against INT+Umbra+affinity; refined 30 m; mastered alternative 'visual_prison' ignores fear immunity and only blinds",
         15, 30, BASE + ["target is not immune to fear"], "nightmare", [WILL], _cond("restraint"),
@@ -535,8 +534,8 @@ SPELLS.update({
         "exact", 2, OBJECT_PAIR),
     "storm.gust": _displace("cdc4f0b53f7b562f760138fe1908fa23ee678a5203039c952bb9131482c968a2",
         "10 m against magical resistance: push a feasible creature up to max(1,3+SPI) m, no damage; refined 20 m",
-        "up_to", 3, {"mastered: moving two lightweight objects": "R-M8-03", "objects as targets (willing objects automatic)": "R-M8-03",
-                     "environmental damage from the displacement": "R-M8-03"}),
+        "up_to", 3, {"mastered: moving two lightweight objects": "DM", "objects as targets (willing objects automatic)": "DM",
+                     "environmental damage from the displacement": "DM"}),
 })
 
 
@@ -895,14 +894,13 @@ def production_plan(ref, data, formula=None):
 # (dice + flat, times the quality multiplier, rounded down, within the recoverable maximum) or places the spell
 # effect machinery's typed effects on the user: DR wards, movement, damage-type resistance and scoped check modifiers.
 # Duration scales by quality only where the source declares it. Identical enhancements do not stack: a consumable
-# effect replaces an earlier consumable effect in the same channel on the same creature. Self only: administering
-# to another creature is not mapped yet. Facets the engine has no state for are listed as blocked, never implied.
+# effect replaces an earlier consumable effect in the same channel on the same creature. The DM may name a patient. Facets the engine has no state for are listed as blocked, never implied.
 RESTORE_POOLS = {"healing": "hp", "stamina": "sp"}
 _ANY_CHECK = ("active", "resistance")
 
 
-def _restore(pool, count, sides, flat, blocked=None, lockout=0):
-    return dict(use=dict(pool=pool, count=count, sides=sides, flat=flat, rounding="down"), lockout=lockout, blocked=blocked or {})
+def _restore(pool, count, sides, flat, blocked=None, lockout=0, **treats):
+    return dict(treats, use=dict(pool=pool, count=count, sides=sides, flat=flat, rounding="down"), lockout=lockout, blocked=blocked or {})
 
 
 def _apply(effects, scopes=None, blocked=None, application=0):
@@ -932,14 +930,14 @@ def _scene(kind, seconds, scaled, needs, application=0, **terms):
 CONSUMABLE_PROGRAMS = {
     "consumable.leather_wax": dict(wear_treatment="leather_wax", application=600, blocked={}),
     "consumable.restorative": _restore("hp", 1, 6, 2),
-    "consumable.healing_major": _restore("hp", 2, 6, 3, {"acute minor bleeding treatment": "B-INJURY"}),
-    "consumable.healing_elixir": _restore("hp", 3, 6, 4, {"stabilize and treat acute injuries": "B-INJURY"}),
-    "consumable.restoration_elixir": _restore("hp", 5, 6, 5, {"repair one diagnosed organ dysfunction": "B-INJURY"}),
+    "consumable.healing_major": _restore("hp", 2, 6, 3, cures="hemorrhage"),
+    "consumable.healing_elixir": _restore("hp", 3, 6, 4, stabilizes=True),
+    "consumable.restoration_elixir": _restore("hp", 5, 6, 5, cures="structural"),
     "consumable.stamina_tonic": _restore("sp", 2, 4, 0, lockout=600),
     "consumable.stone_skin": _apply([_eff("ward", flat=1, seconds=60, channel="physical")], application=60),
     "consumable.stone_guard": _apply([_eff("ward", flat=2, seconds=600, channel="physical")], application=60),
     "consumable.windstride": _apply([_eff("stride", flat=2, seconds=60)]),
-    "consumable.storm_dash": _apply([_eff("stride", flat=5, seconds=60)], blocked={"ignore wind movement penalties": "B-WEATHER"}),
+    "consumable.storm_dash": _apply([_eff("stride", flat=5, seconds=60)], blocked={"ignore wind movement penalties": "DM"}),
     "consumable.heat_resist": _apply([_eff("resist", flat=1, seconds=60, channel="fire")]),
     "consumable.cold_resist": _apply([_eff("resist", flat=1, seconds=60, channel="cold")]),
     "consumable.fire_ward": _checks(_bonus("extreme_heat", ["any"], "ordinary extreme heat exposure", 2, 600, contexts=_ANY_CHECK),
@@ -950,9 +948,9 @@ CONSUMABLE_PROGRAMS = {
     "consumable.stone_grip": _checks(_bonus("mineral_grip", ["Athletics"], "hold a rough mineral surface", 2, 3600)),
     "consumable.herbal_poultice": _checks(_bonus("soft_tissue", ["Medicine"], "accessible soft-tissue care", 2, 3600), application=600),
     "consumable.arcane_lens": _checks(_bonus("residue_exam", ["Spellcraft"], "examine exposed magical residue", 2, 600),
-                                      blocked={"expose residue on an object": "R-M8-03"}),
+                                      blocked={"expose residue on an object": "DM"}),
     "consumable.lock_trace": _checks(_bonus("traced_lock", ["Lockpicking"], "accessible traced metal lock", 2, 600),
-                                     blocked={"reveal internal lock shape": "R-M8-03"}),
+                                     blocked={"reveal internal lock shape": "DM"}),
     "consumable.soft_step": _checks(_bonus("treated_footwear", ["Stealth"], "visual concealment of treated footwear", 2, 1800, use="duration")),
     "consumable.quiet_mind": _checks(_bonus("magical_fear", ["any"], "resisting magical fear", 2, 600, use="duration", contexts=("resistance",))),
     "consumable.steadfast": _checks(_bonus("hold_ground", ["any"], "resisting forced displacement with feet on solid ground", 0, 600,
@@ -1182,7 +1180,7 @@ def area_dose(ref, data):
 # this classifies, per entry, which facets the engine executes and which have no engine state yet (never implied).
 WEAPON_PROPERTIES = {"finesse", "light", "heavy", "two-handed", "versatile", "cleaving", "penetration-1", "penetration-2",
                      "defensive", "thrown", "concealable", "reload", "reach", "extended-reach"}
-FOCUS_FUNCTIONS = {"spell_attack", "concentration", "spell_learning", "spell_research", "spell_modification", "enchanting"}
+FOCUS_FUNCTIONS = {"spell_attack", "concentration", "spell_learning", "spell_research", "spell_modification", "enchanting", "magical_detection", "ritual_control"}
 
 
 def equipment_facets(kind, data):
@@ -1193,34 +1191,31 @@ def equipment_facets(kind, data):
     if kind == "weapon":
         props = set(data["properties"])
         require(props <= WEAPON_PROPERTIES, "unreviewed weapon property")
-        covers += ["damage", "proficiency"] + sorted(props - {"reach", "extended-reach"})
+        covers += ["damage", "proficiency"] + sorted(props)
         if p.get("effective_range_m"):
             covers.append("range")
         if p.get("ammunition_id"):
             covers.append("ammunition")
-        for prop in props & {"reach", "extended-reach"}:
-            blocked[prop + " (3 m / 5 m)"] = "B-GEOMETRY"
     elif kind == "armor":
         covers += ["dr", "armor class", "min_str"]
     elif kind == "shield":
         covers += ["defense", "shield block", "interception", "min_str"] + (["movement penalty"] if p.get("movement_penalty_m") else [])
-        blocked["bash, brace, shield wall, take cover"] = "B-SHIELD-ACTIONS"
+        covers += ["bash", "brace"] + (["take cover"] if p.get("profile") == "tower" else [])
+        blocked["shield wall"] = "PLAYER-RULING"
     elif kind == "focus":
         fn = p["quality_check_function"]
         require(not p["innate_enchantment_ids"] and not p["contains_spell_knowledge"] and p["reservoir_capacity"] == 0,
                 "unreviewed focus terms")
-        if fn in FOCUS_FUNCTIONS:
-            covers.append("focus:" + fn)
-        else:
-            blocked["focus:" + fn] = {"magical_detection": "B-DETECT", "ritual_control": "S-RITUAL"}[fn]
+        require(fn in FOCUS_FUNCTIONS, "unreviewed focus function")
+        covers.append("focus:" + fn)
     elif kind == "equipment":
         require(p["effects"] == [] and p["requires_contextual_adjudication"] is True, "unreviewed item effects")
         covers.append("inventory unit")
-        blocked["contextual use"] = "DM-CONTEXT"
+        blocked["contextual use"] = "DM"
     elif kind == "material":
         covers.append("sale unit")
         if p.get("item_capacity_adjustment") or p.get("relative_durability_multiplier") not in (None, 1):
-            blocked["material vessel and durability adjustments (draft)"] = "B-COMPOSITE"
+            blocked["making other items of this material"] = "PLAYER-RULING"
     return covers, blocked
 
 
@@ -1232,7 +1227,7 @@ SPELLS.update({
     "stone.bulwark": dict(
         digest="112841f8ad8be75e07ecb55e0c0acd6098bef20a565f7153bf35d9b385f03906", family="W1.ward-burden", rules=W1,
         covers="willing creature within 15 m: 3 DR against physical damage for 10 min with -2 m movement while it lasts; refined 1 h; mastered movement penalty 1 m; the same shell does not stack",
-        blocked={"objects as targets": "R-M8-03"},
+        blocked={"objects as targets": "DM"},
         program=dict(resolve="automatic", range_m=15, requirements=BASE, effect=_eff("ward", flat=3, seconds=600, channel="physical"),
                      burden={"meters": 2},
                      stages={"refined": {"effect": _eff("ward", flat=3, seconds=3600, channel="physical")},
@@ -1240,7 +1235,7 @@ SPELLS.update({
     "flame.fire_shield": dict(
         digest="1c990068d009ffe1babf5cb71fe0cabce68e0bc6eef674eddfeb6f1610ad109a", family="W1.ward", rules=W1,
         covers="self: 3 DR against fire damage for 10 min; mastered 30 min; no duplicate stacking; round two A5: the first adjacent melee hit each battle round takes 1d4 fire automatically (refined 1d6), the attacker's harm terms declared before the attack's RNG",
-        blocked={"reach-weapon contact (adjacency needs DM geometry) and retaliation outside battle rounds": "A5"},
+        blocked={"retaliation outside battle rounds": "DM"},
         program=dict(resolve="automatic", range_m=0, requirements=BASE, targets="self",
                      effect=_eff("ward", flat=3, seconds=600, channel="fire"),
                      retaliation={"count": 1, "sides": 4, "channel": "fire"},
@@ -1256,7 +1251,7 @@ SPELLS.update({
     "storm.thunderclap": _area("fe15e3dce3b65994d92c73bc18bb46749fc9c01a080432922f06c0ca85c7ec89",
         "15 m, 3 m radius: 2d6+SPI thunder per exposed creature; refined 4 m radius; mastered 3d6+SPI; round two A5: each hit target takes -2 on checks relying on hearing for one battle round (until the caster's next turn)",
         15, (2, 6), "thunder", ["radius"], 3, {"refined": _radius(4), "mastered": {"effect": _dmg(3, 6, "thunder")}},
-        blocked={"the hearing penalty outside a managed battle (no round identity)": "A5"},
+        blocked={"the hearing penalty outside a managed battle": "DM"},
         area_extra=None, penalty={"sense": "hearing", "power": 2, "duration": "round"}),
 })
 
@@ -1277,23 +1272,23 @@ SPELLS.update({
     "flame.firestorm": _zone("249affca21796543ac65ecc7d6c34f8833b1539c7278b25f2fe6eda956cb1bfc",
         "40 m, 10 m radius zone, 1 min (concentration): 3d6 fire per round exposure, SPI only on each target's first hit; once per round per target; refined 12 m",
         40, (3, 6), "fire", 10, "target", {"refined": _radius(12)},
-        blocked={"mastered exclusion of two stationary 2 m zones": "A2 geometry"}),
+        blocked={"mastered exclusion of two stationary 2 m zones": "DM"}),
     "flame.solar_furnace": _zone("76939ec30bf47324a87c4bb4880b890f432898f39dec24dddb46e2e293c94649",
         "60 m, 4 m radius zone, 1 min (concentration): 5d6+SPI fire on a target's first hit, 3d6 on its later round exposures; refined range 90 m",
         60, (5, 6), "fire", 4, "target", {"refined": {"range_m": 90}}, later={"count": 3, "sides": 6},
-        blocked={"mastered moving the point 5 m per action": "A2 geometry", "collateral ignition": "R-M8-03"}),
+        blocked={"collateral ignition": "DM"}),
     "hybrid.fire_vortex": _zone("09c722318f53336f317147917b78286fe6ffeda410bd7fabfb1aa61c7ba1a81e",
         "25 m, 4 m radius zone, 1 min (concentration): first hit per target per round 2d6 fire, SPI once on the cast's first hit; allies affected; refined 6 m",
         25, (2, 6), "fire", 4, "cast", {"refined": _radius(6)},
-        blocked={"mastered shifting the centre 3 m per action": "A2 geometry", "displacing weak loose debris": "R-M8-03"}),
+        blocked={"displacing weak loose debris": "DM"}),
     "hybrid.sandstorm": _zone("a08e62a7b21f06680841124808db9e48ee587fd713eb937dd99d0c10d23c7c1d",
         "25 m, 5 m radius zone with loose grit, 1 min (concentration): first hit per target per round 2d6 bludgeoning, SPI once on the cast's first hit; allies affected; refined 7 m",
         25, (2, 6), "bludgeoning", 5, "cast", {"refined": _radius(7)}, req=["loose grit present"],
-        blocked={"obscured sight": "no zone sight consumer", "mastered fixed 2 m clear zone": "A2 geometry"}),
+        blocked={"obscured sight": "DM", "mastered fixed 2 m clear zone": "DM"}),
     "hybrid.northern_gale": _zone("50b485d23a5ca4c0b09817946d81a8a8abe967240eaf3d1f2fc977a7cd605285",
         "40 m, 8 m radius zone with moisture, 1 min (concentration): 3d6 cold per hit per round, SPI once on the cast's first hit; allies affected; refined 10 m",
         40, (3, 6), "cold", 8, "cast", {"refined": _radius(10)}, req=["available moisture"],
-        blocked={"difficult movement": "no zone movement consumer", "mastered shifting the centre 5 m per action": "A2 geometry"}),
+        blocked={"difficult movement (priced in the move's footing)": "DM"}),
 })
 
 # Batch S7 · active senses (Stream A). The engine records that a sense is active: its authored kind, range,
@@ -1525,7 +1520,7 @@ SPELLS.update({
     "radiance.restoration": dict(
         digest="5bf2d3879274b13d52cbabc44668d2338a6da0c653270e238feafb3708f956cd", family="R1.reconstruction", rules=R1,
         covers="1 h ritual (refined 30 min), willing living creature touched: heal max(0,5d6+SPI) within the recoverable ceiling and repair one identified structural or catastrophic injury the DM attests reconstructible; never regrows absent anatomy",
-        blocked={"mastered: a second related functional impairment of the same injury": "no functional-impairment record (A9)"},
+        blocked={"mastered: a second related functional impairment of the same injury": "DM"},
         program=dict(RITE_TARGET, requirements=["verbal", "somatic", "authored target and limitations satisfied"],
                      ritual=_ritual(3600, ["appropriate restorative focus"]),
                      effect=_eff("heal", 5, 6, spi=True, channel="reconstruct"),
@@ -1544,7 +1539,7 @@ SPELLS.update({
     "arcane.counterspell": dict(
         digest="0c458074b5254765399c3980268058c5fb8434b46c46b7350536cd08ae7bd030", family="X1.counterspell", rules=X1,
         covers="reaction to one observed live cast within 20 m (refined 30 m): both sides spend; INT+Arcane+affinity against the caster's live terms; success leaves the cast without effect or rolls; mastered +1",
-        blocked={"group and area casts": "single-target cast path only (A3)"},
+        blocked={},
         program=dict(resolve="automatic", range_m=20, requirements=MENTAL, effect=_eff("counter", channel="antimagic"),
                      antimagic={"mode": "counter", "modifier": 0},
                      stages={"refined": {"range_m": 30}, "mastered": {"antimagic": {"mode": "counter", "modifier": 1}}})),
@@ -1594,7 +1589,7 @@ SPELLS.update({
     "hybrid.crown_of_tempests": _ground("cf1b3ad70df65cba5556a2a92e975ea59969d97814143803f26fdd7da956f60e",
         "60 m, 10 m radius, 1 min (concentration): first hit per creature per round 4d6 split evenly between fire and lightning, SPI once per cast; allies affected; refined 13 m",
         60, (4, 6), "fire", "radius", 10, {"refined": _radius(13), "mastered": {}}, zone={"split": ["fire", "lightning"]},
-        blocked={"mastered: two clear 2 m zones": "the DM leaves those creatures out of the exposure"}),
+        blocked={"mastered: two clear 2 m zones": "DM"}),
     "stone.earth_tremor": _ground("fa45e52d3d217ddb62bff55986963921d02087ad4c8f5a66c3b46043631106dd",
         "20 m, 5 m radius: 2d6+SPI bludgeoning and prone for each creature hit; refined 7 m; mastered 3d6; flying creatures are not exposed",
         20, (2, 6), "bludgeoning", "radius", 5, {"refined": _radius(7), "mastered": {"effect": _dmg(3, 6, "bludgeoning")}}, topple=True),

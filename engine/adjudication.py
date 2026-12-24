@@ -116,7 +116,11 @@ def spell_escape(db,a,row,actor,rolls):
     mine=rolls.dice("Escape",1,20,c.derived(db,actor)["effective"][ability["attribute"]]+e.rank(actor,ability["skill"]))
     theirs=rolls.dice("Restraint hold",1,20,stats["INT"]+min(e.rank(caster,x) for x in entry["currents"])+2*affinity)
     if mine<=theirs: return {"released":False,"escape":mine,"hold":theirs}
-    e.stop_effect(db,row["id"])
+    rest=row["id"].rpartition(":")
+    other=db.execute("select 1 from condition_instance where id=? and cause='spell'",(rest[0] if rest[2]=="2" else row["id"]+":2",)).fetchone()
+    if rest[2]=="2" and not other: e.stop_effect(db,rest[0])   # the last creature held: the whole working ends
+    elif other and rest[2]!="2": remove_condition(db,row)      # the second creature stays held by the same concentration
+    else: e.stop_effect(db,row["id"])
     return {"released":True,"escape":mine,"hold":theirs}
 
 

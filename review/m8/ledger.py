@@ -149,7 +149,7 @@ def main(out):
                              # M8.3: a strike on a feature with authored HP is executable (strike_feature); ordinary
                              # objects without authored durability and material consequences stay on R-M8-03.
                              **({"covers": "M8.3: strikes on a feature with authored HP (strike_feature)"} if "object" in a["target"] else {}),
-                             blocked={"objects without authored durability, and material consequences": "R-M8-03"} if "object" in a["target"] else {})
+                             blocked={"objects without authored durability, and material consequences": "DM"} if "object" in a["target"] else {})
             elif m:
                 entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                              family_handler=m["family"], rules=list(m["rules"]), covers=m["covers"],
@@ -179,13 +179,12 @@ def main(out):
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P4.scene" if "scene" in prog else "S7.scroll" if "scroll" in prog else "P3.restore" if "use" in prog else "P3.effect", tests=tests[ident],
                          executable=True, acquisition=made_by(ident),
-                         blocked={**prog["blocked"], "administer to another creature": "P3-OTHER"})
+                         blocked=prog["blocked"])
         elif kind == "consumable" and dispatch_consumable(ident):
             handler, restrictions = dispatch_consumable(ident)
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler=handler, executable=True, acquisition=made_by(ident), restrictions=restrictions,
-                         tests=tests[ident], blocked={} if handler in ("B1.area-dose", "P1.repair-catalyst")
-                         else {"administer to another creature": "P3-OTHER"})
+                         tests=tests[ident], blocked={})
         elif kind == "creature" and ident.removeprefix("creature.") in creatures.PROGRAMS:
             # C1: the pinned row's numbers and natural attack execute; every unmapped prose ability stays blocked.
             # A reviewed amendment (A1, A3, A5) is the row every new spawn uses, so the ledger reports that revision.
@@ -247,6 +246,9 @@ def main(out):
             entry.update(status="staged", work_group=f"{fam}: family triage pending", tests=[])
             if fam in ("enchantment", "binding-technique", "ancestry"):
                 entry.update(executable=False, acquisition="none")
+        narrated = sorted(k for k, v in (entry.get("blocked") or {}).items() if v == "DM")
+        if narrated:   # facets with no number of their own: the DM describes them, by design
+            entry.update(dm_frames=narrated, blocked={k: v for k, v in entry["blocked"].items() if v != "DM"})
         ledger.append(entry)
     authored = [e for e in ledger if e["origin"] == "authored"]
     summary = dict(

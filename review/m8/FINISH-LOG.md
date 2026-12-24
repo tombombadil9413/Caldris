@@ -191,3 +191,20 @@ working left behind. A refusal now lists the exact `scene` terms and conditions 
 [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
 
 Full regression: 923 tests pass on Python 3.12 and 3.13.
+
+## Section 8 · the last partial rules
+
+Every catalogue row was already usable; this section closed the parts of rows that were not. Evidence: `tests/test_m8_facets.py`.
+
+- **Now in the engine:** giving a dose to someone else (76 consumables), three potions that also treat injuries, Brace and Take
+  Cover, melee reach, detection and ritual foci, a second target for Courage and Misdirection, moving four mastered zones, and
+  counterspells against area and group casts.
+- **Left to the DM by design:** what a spell does to scenery, and what an ordinary tool is good for. The ledger lists these as
+  `dm_frames`, apart from `blocked`.
+- **Waiting for your decision:** the shade's incorporeal state, Shield Wall, and gear made from other materials.
+- **Limits written in the rules, not gaps:** dispels do not undo permanent changes, Greater Mend does not cure a catastrophic
+  injury, and Animal Vigor works on ordinary animals only.
+
+Judgements are S8-02 to S8-10 in [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
+
+Full regression: 934 tests pass on Python 3.12 and 3.13.

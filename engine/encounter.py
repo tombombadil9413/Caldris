@@ -664,11 +664,27 @@ def restore(db,target,other,e,raw,self_sacrifice):
     return other["resources"]["hp"]-old
 
 
+def counter_ready(db,a,entry,plan):
+    if "counter" not in a: return None
+    from .antimagic import prepare_counter
+    return prepare_counter(db,a["counter"],a["actor"],entry,plan)
+
+
+def countered(db,ident,caster,countering,plan,payment,rolls):
+    """The interrupted spell has no effect and no hit or target rolls; both sides have paid."""
+    from .antimagic import resolve_counter
+    out=resolve_counter(db,countering,plan,rolls)
+    if not out["succeeded"]: return None
+    caster["rest_until"]=None
+    save(db,ident,caster)
+    return {"applied":False,"payment":payment,"countered":out}
+
+
 def cast_group(db,a,rolls):
     """A reviewed restoration on several distinct, declared, willing creatures, each in range; one payment, a
     separate roll and SPI per creature. No area inference: every recipient is named."""
     from .spells import spi_term
-    fields(a,("op","actor","targets","spell","requirements","vitality","public"),("reservoirs","overcast"))
+    fields(a,("op","actor","targets","spell","requirements","vitality","public"),("reservoirs","overcast","counter"))
     ident=a["actor"];caster=c.load(db,ident);living(caster,True)
     ref=a["spell"];entry=c.record(db,ref,{"spell"})
     group=a["targets"]
@@ -684,8 +700,12 @@ def cast_group(db,a,rolls):
     people={t:(caster if t==ident else c.load(db,t)) for t in ids}
     from .creatures import biological
     for other in people.values(): living(other);biological(db,other,"ordinary healing")
+    countering=counter_ready(db,a,entry,plan)
     consume_turn(db,ident)
     payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
+    if countering:
+        stopped=countered(db,ident,caster,countering,plan,payment,rolls)
+        if stopped: return stopped
     healed={}
     for t,other in people.items():
         spi=spi_term(e,plan["stat"]["SPI"])
@@ -709,7 +729,7 @@ def cast_area(db,a,rolls):
     from .spells import spi_term
     from . import techniques as tq
     fields(a,("op","actor","spell","distance_m","requirements","vitality","public","shape","exposed"),
-           ("reservoirs","excluded","sight_dependent","overcast"))
+           ("reservoirs","excluded","sight_dependent","overcast","counter"))
     ident=a["actor"];caster=c.load(db,ident);living(caster,True)
     ref=a["spell"];entry=c.record(db,ref,{"spell"})
     plan=spell_plan(db,a,caster,ref,entry)
@@ -743,8 +763,12 @@ def cast_area(db,a,rolls):
         active=maintained(db,ident)
         capacity=1+c.perk_bonuses(db,caster["perks"]).get("extra_concentration",0)
         require(len(active)<min(3,capacity),"concentration capacity is full: dismiss an effect first")
+    countering=counter_ready(db,a,entry,plan)
     consume_turn(db,ident)
     payment=pay(db,ident,caster,plan["cost"],boolean(a["vitality"]),a.get("reservoirs",[]))
+    if countering:
+        stopped=countered(db,ident,caster,countering,plan,payment,rolls)
+        if stopped: return stopped
     defended={t["target"]:tq.spell_defense(db,t["target"],people[t["target"]],t,plan["resolve"]) for t in exposed}
     e=plan["effect"];spi=spi_term(e,plan["stat"]["SPI"])
     pain,dreaded=afflictions(db,ident) if plan["resolve"]!="automatic" else (0,False)
@@ -799,6 +823,44 @@ def cast_area(db,a,rolls):
             **({"excluded":a["excluded"]} if a.get("excluded") else {})}
 
 
+def cast_second(db,a,rolls):
+    """A mastered spell that may include a second creature: one payment and one action, each creature resolved on its
+    own. For a hostile spell both stay under the one concentration, and one creature's escape leaves the other held."""
+    a=dict(a);extra=a.pop("also")
+    fields(extra,("target","distance_m"))
+    require(not {"modification","proposal","overcast","backlash","alternative"}&a.keys(),"a second creature is included only in the ordinary casting")
+    ident=a["actor"];ref=a["spell"];entry=c.record(db,ref,{"spell"})
+    plan=spell_plan(db,{**a,"distance_m":extra["distance_m"]},c.load(db,ident),ref,entry)
+    require(plan.get("second"),"this mastery includes no second creature")
+    who=extra["target"]
+    require(who!=a["target"],"name two different creatures")
+    e=plan["effect"];hostile=plan["resolve"]!="automatic"
+    require(not hostile or who!=ident,"a caster cannot restrain themselves")
+    from .atlas import colocated
+    require(colocated(db,[ident,who]),"the second creature is not present");living(c.load(db,who))
+    held=plan.get("restraint")
+    require(not held or not db.execute("select 1 from condition_instance where target=? and source=? and kind=?",(who,ident,held["condition"])).fetchone(),"condition already applied by source")
+    out=cast(db,a,rolls)
+    if "countered" in out: return out
+    first=out.get("effect_id")
+    if hostile:
+        caster=c.load(db,ident);other=c.load(db,who)
+        dc=c.derived(db,other)["magical_resistance"]+protection(db,who,"resistance")
+        pain,dreaded=afflictions(db,ident)
+        roll=rolls.check("Spell attack","INT",plan["stat"]["INT"],plan["prof"],plan["accuracy"]+2*plan["affinity"]+eq.focus_bonus(db,caster,"spell_attack",entry["currents"])-pain,dc,"attack",
+                         dis=dreaded or impaired(db,ident,a.get("sight_dependent") is True),who=caster)
+        if not roll["hit"] or caster["resources"]["hp"]<=0 or other.get("life")=="dead": return {**out,"second":{"target":who,"applied":False}}
+    key=first+":2" if first else uuid.uuid4().hex
+    if e["op"]=="check":
+        for (old,) in db.execute("select id from effect where target=? and spell=? and channel=? and id<>?",(who,ref["id"],"check:"+e["channel"],key)).fetchall(): stop_effect(db,old)
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,?,0,0)",(key,k.state(db)["seconds"]+e["seconds"],"Private effect expires"))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",(key,ident,who,ref["id"],ref["version"],e["op"]+":"+e["channel"],e["flat"],int(entry["concentration"] and not first),key))
+    from .antimagic import pin_basis
+    pin_basis(db,key,entry,plan)
+    if held: db.execute("insert into condition_instance values(?,?,?,?,?,null)",(key,who,ident,held["condition"],"spell"))
+    return {**out,"second":{"target":who,"applied":True,"effect_id":key}}
+
+
 def cast(db,a,rolls,ritual=False):
     from . import techniques as tq
     if "feature" in a:
@@ -807,6 +869,7 @@ def cast(db,a,rolls,ritual=False):
     if "scene" in a:   # section 7: a working the DM frames
         from .workings import cast as working
         return working(db,a,rolls,ritual)
+    if "also" in a: return cast_second(db,a,rolls)
     if "targets" in a: return cast_group(db,a,rolls)
     if "exposed" in a: return cast_area(db,a,rolls)
     if "effect_id" in a:   # A3: Dispel / Greater Dispel against one observed ongoing effect
@@ -1300,6 +1363,7 @@ def dispatch(db,a,aid,slot,rng):
             db.execute("update battle set turn=?,round=round+?",(pos,int(pos==0)))
             result["active"]=db.execute("select actor from combatant where position=?",(pos,)).fetchone()[0]
             from .creatures import turn_start
+            for (key,) in db.execute("select id from effect where target=? and channel like 'guard:%'",(result["active"],)).fetchall(): stop_effect(db,key)
             dealt=turn_start(db,result["active"],rolls)
             if dealt: result["venom"]=dealt
             now=k.state(db)["seconds"]
@@ -1607,9 +1671,13 @@ def physical(db,a,rolls,consume=True,bash=False):
             cover=a.get("cover","none")
             require(cover in ("none","partial","substantial"),"direct attack blocked by cover")
             cover_bonus={"none":0,"partial":2,"substantial":5}[cover]
+            if a.get("interceptable") is True and on_guard(db,target,other,"take_cover"): cover_bonus=5   # only from the side it faces
             if ranged and a["weapon"] is not None:   # Deadeye: partial or substantial cover only, minimum 0
                 cover_bonus=max(0,cover_bonus-perk("ranged_cover_reduction"))
             dc+=cover_bonus
+            if not ranged and a["weapon"] is not None and "distance_m" in a:   # master VI: reach 3 m, extended reach 5 m
+                properties=set(weapon.get("properties",()))
+                require(integer(a["distance_m"])<=(5 if "extended-reach" in properties else 3 if "reach" in properties else 2),"beyond this weapon's reach")
             if ranged and ("effective_range_m" in a or "distance_m" in a):
                 reach=integer(profile.get("effective_range_m") or a["effective_range_m"],1);distance=integer(a["distance_m"])
                 if a["weapon"] is not None and a["weapon"]["id"] in BOWS and effects.get("bow_effective_range_pct"):
@@ -2120,7 +2188,7 @@ def audit_world(db):
             turn_label(db,row["expiry"],row[TURN_BOUND.get(row["channel"],"caster")] if row["channel"] in TURN_BOUND else None)
         else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
         integer(row["power"]); label(row["channel"])
-        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature","enchantment"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else set()))
+        c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature","enchantment"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else {"shield"} if row["channel"] in ("guard:brace","guard:take_cover") else set()))
         if row["spell"].startswith("enchant."):
             from .enchanting import audit_effect as audit_binding
             audit_binding(db,row)
@@ -2199,7 +2267,7 @@ def contest_terms(db,name,ident,actor,a,braced=None):
             extra+=integer(gain,0,10);require(type(favored) is bool,"invalid ancestry scope result")
             lineage=dict(applied=lineage,advantage=favored)
         bonus=c.derived(db,participant)["effective"][t["attribute"]]+level+extra+heritage.skill_bonus(participant,t["skill"])+integer(t["modifier"],-100,100)
-        terms.append((who,bonus,who=="defender" and (bool(braced) or bool(lineage and lineage["advantage"])),lineage))
+        terms.append((who,bonus,who=="defender" and (bool(braced) or name=="shove" and on_guard(db,a["target"],participant,"brace") or bool(lineage and lineage["advantage"])),lineage))
     return terms,braced
 
 
@@ -2211,7 +2279,7 @@ def contest(db,name,ident,a,plan,rolls):
     for who,bonus,advantage,scope in terms:
         score=rolls.dice("Opposed maneuver "+who,1,20,bonus)
         if advantage:   # Hold the Line or an ancestry scope: one advantage on the defender's resistance roll
-            score=max(score,rolls.dice("Opposed maneuver defender advantage ("+("Hold the Line" if braced else "ancestry")+")",1,20,bonus))
+            score=max(score,rolls.dice("Opposed maneuver defender advantage ("+("Hold the Line" if braced else "ancestry" if scope else "Brace")+")",1,20,bonus))
         if scope: lineage=scope
         scores.append(score)
     # Opposed ties favor the existing situation. Natural adjustments remain D01.
@@ -2230,13 +2298,26 @@ def contest(db,name,ident,a,plan,rolls):
     return out
 
 
+TOWERS=("shield.tower","shield.pavise")
+
+
+def shields_held(db,actor):
+    return [g for g in actor["gear"] if eq.where(g) in eq.HAND and eq.active(g) and k.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="shield"]
+
+
+def on_guard(db,ident,actor,name):
+    """Brace or Take Cover, while the shield it was taken with is still held."""
+    row=db.execute("select spell from effect where target=? and channel=?",(ident,"guard:"+name)).fetchone()
+    return bool(row and actor.get("life","alive")=="alive" and any(g["entry"]["id"]==row[0] for g in shields_held(db,actor)))
+
+
 def maneuver(db,a,rolls):
     from .techniques import clinch_terms,limb_free,ref_of,warlord
     name=a["name"];ident=a["actor"]
     actor=c.load(db,ident);living(actor,True)
     row=db.execute("select * from combatant where actor=?",(ident,)).fetchone()
     require(row,"maneuver requires an active battle")
-    cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2,"crush":2,"shield_bash":2}[name]
+    cost={"sprint":2,"disarm":3,"grapple":2,"shove":1,"cleave":4,"offhand":2,"crush":2,"shield_bash":2,"brace":2,"take_cover":2}[name]
     effects=c.perk_effects(db,actor)
     discount={"sprint":"sprint_sp_reduction","grapple":"grapple_sp_reduction","cleave":"cleave_sp_reduction",
               "offhand":"offhand_sp_reduction"}.get(name)
@@ -2265,8 +2346,17 @@ def maneuver(db,a,rolls):
     if unflagged:
         from . import limited
         limited.spend(db,ident,unflagged)
+    if name in ("brace","take_cover"):   # master VIII.3: 2 SP; an action, until the start of the bearer's next turn
+        fields(a,("op","name","actor","public"))
+        shield=next((g for g in shields_held(db,actor) if name=="brace" or g["entry"]["id"] in TOWERS),None)
+        require(shield and "creature" not in actor,"bracing needs a held shield" if name=="brace" else "only a held tower shield gives that cover")
+        limb_free(db,ident,shield)
     if name!="offhand": consume_turn(db,ident)
     save(db,ident,actor)
+    if name in ("brace","take_cover"):
+        from .techniques import aid
+        aid(db,ident,ident,shield["entry"],"guard:"+name,1)
+        return {"until":"the start of your next turn"}
     if name=="sprint":
         fields(a,("op","name","actor","public"))
         from .creatures import movement as base_move

@@ -269,7 +269,7 @@ class LedgerDispatch(unittest.TestCase):
                     self.assertTrue(row["restrictions"]["use"])
                     self.assertTrue(row["acquisition"].startswith("manufacture (alchemy."))
         self.assertIn("DM adjudication", rows["consumable.fire_burst"]["restrictions"]["use"])
-        self.assertIn("P3-OTHER", rows["consumable.endurance_elixir"]["blocked"].values())
+        self.assertEqual(rows["consumable.endurance_elixir"]["blocked"], {})   # M8 section 8: the DM may name a patient
 
     def test_classification_follows_the_engine_dispatch_tables(self):
         import importlib.util

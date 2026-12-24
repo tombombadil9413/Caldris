@@ -11,6 +11,22 @@ repeated here; they are in [DECISIONS](../../DECISIONS.md).
 | # | Question | What happens until you decide |
 |---|---|---|
 | S4-00 | The shade elemental resists physical damage "while incorporeal", but nothing says when that is. You approved leaving this out until someone defines it (A4). **Suggestion:** it is incorporeal except in bright light, or for one round after radiant damage hits it. | It never gets the resistance. Everything else about it works. |
+| S8-00 | **Shield Wall** (3 stamina, "coordinate adjacent allies") has no effect written. **Suggestion:** an action; until your next turn, you and each adjacent ally holding a shield get +1 physical defense. | It cannot be used. Bash, Block, Brace and Take Cover work. |
+| S8-01 | **Gear in another material**, such as a mithril sword. The catalogue has draft durability and enchantment-capacity numbers for 36 materials, but not which items may be made of which. **Suggestion:** metal for metal, wood for wood, cloth for cloth, chosen when the item is made; its numbers replace the usual material's. | Items are made only of the material their recipe names. |
+
+## Section 8 · the last partial rules
+
+| # | Text | Ruling | Alternative |
+|---|---|---|---|
+| S8-02 | Brace, 2 stamina, timing "to finalize" | An action. Until your next turn starts you have advantage against being pushed or knocked down, while you hold the shield | A reaction, but that would make the Hold the Line perk pointless |
+| S8-03 | Take Cover, 2 stamina, tower shield | An action. Until your next turn starts, attacks from the side the shield faces meet substantial cover (+5), on top of the shield's own bonus. A pavise counts as a tower shield | Replace the shield's bonus instead of adding to it |
+| S8-04 | Melee reach | 2 m, 3 m with reach, 5 m with extended reach. Checked whenever the DM states a distance | |
+| S8-05 | Giving a dose to someone else | An action beside a willing or helpless creature, confirmed by the DM. The dose works as if they had taken it | |
+| S8-06 | Major Healing "minor bleeding", Healing Elixir "acute injuries", Restoration Elixir "organ dysfunction" | One named hemorrhage; every acute injury and hemorrhage, and stabilizes; one named structural injury | |
+| S8-07 | Detection spheres and ritual instruments | Their quality bonus is claimed on a check to sense magic or control a ritual. A standard one gives nothing, like any standard focus | |
+| S8-08 | Courage and Misdirection, mastered, "a second creature" | One casting and one payment. Misdirection attacks each separately, under one concentration; one creature breaking free leaves the other held | |
+| S8-09 | Zones a master can move | An action, up to the written distance. The DM keeps the position | |
+| S8-10 | What a spell does to scenery (fires, broken walls, frozen water) and what a tool is good for | The DM describes it. Objects given HP can be struck and destroyed | |
 
 ## Section 7 · spells and scrolls
 

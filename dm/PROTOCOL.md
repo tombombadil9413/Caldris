@@ -223,6 +223,18 @@ ritual time and the mana, and returns the numbers and the authored effect. Narra
 - A bonus from a working is claimed in `effects` on the check. A stored ward is released in `target_reaction` with `relay`.
 - Reading a scroll: `use_item` with `cast` holding the spell's own terms. Alarm also needs `attested` and `safe`.
 
+### Doses, shields, second targets and moving zones
+
+- **Dose for someone else:** `use_item` with `patient`: ID. A potion that treats an injury also takes `injury_id`.
+- **Shields:** `maneuver` with `name`: `brace` (held against shoves and falls) or `take_cover` (tower shield or pavise). Each is an
+  action, costs 2 stamina and lasts until that creature's next turn starts. Cover counts only on attacks marked `interceptable`: true.
+- **Melee reach:** `distance_m` on a melee attack is refused beyond 2 m, 3 m with reach, 5 m with extended reach.
+- **Detection spheres and ritual instruments:** claim them on the check with `trait_scopes`: [{source, purpose, lot}]; the purpose
+  is `magical_detection` or `ritual_control`.
+- **Second creature** (mastered Courage or Misdirection): add `also`: {target, distance_m} to the cast.
+- **Moving a zone** (mastered Solar Furnace, Fire Vortex, Northern Gale, Cyclone): `zone_shift` {zone, meters, to, public}.
+- **Counterspell** also stops area and group casts: put the same `counter` terms on them.
+
 ### Surroundings and ancestry
 
 You state the circumstance and its penalty; the engine decides whether the character's ancestry or an active sight salve changes it. Never apply an ancestry trait yourself as well.
