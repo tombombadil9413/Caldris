@@ -164,7 +164,8 @@ def main(out):
             plan = catalogue_map.production_plan(dict(id=ident, version=version), doc["data"], formula)
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",
                          family_handler="P2.alchemy" if source else "P1.manufacture", plan=plan, tests=tests[ident],
-                         blocked={"facility record": "AUTH-FACILITY"})
+                         blocked={}, restrictions={"station": "a workshop the DM introduces and permits (introduce_facility, "
+                                                   "grant_facility); every type is exercised in test_m8_workshops.py"})
         elif fam == "equipment-materials" and origin == "authored":
             covers, blocked = catalogue_map.equipment_facets(kind, doc["data"])
             entry.update(status="tested" if tests[ident] else "mapped", mapping=f"catalogue_map v{catalogue_map.MAP_VERSION}",

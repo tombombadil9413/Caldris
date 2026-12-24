@@ -1293,7 +1293,7 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "8d52e915e6936b68dca37fb5b5090eba352f22903ff78e01db380141aa468d88",
   "dependencies": [],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "B1.area-dose",
   "executable": true,
@@ -1301,7 +1301,9 @@
   "restrictions": {
    "use": "thrown area exposure; DM adjudication required (use_item area)"
   },
-  "tests": [],
+  "tests": [
+   "test_m8_workshops.py::Workshops.test_freeze_burst_uses_its_own_range_radius_and_dice"
+  ],
   "blocked": {}
  },
  {
@@ -1597,7 +1599,8 @@
    "use": "self only; the lot must carry a paid capture record (checkpoint audit)"
   },
   "tests": [
-   "test_integration.py::CapturedDoseCheckpoint.test_over_supply_spread_across_owners_and_mislabelled_doses_are_refused"
+   "test_integration.py::CapturedDoseCheckpoint.test_over_supply_spread_across_owners_and_mislabelled_doses_are_refused",
+   "test_m8_workshops.py::Workshops.test_mana_elixir_is_paid_captured_and_restores_only_what_was_paid"
   ],
   "blocked": {
    "administer to another creature": "P3-OTHER"
@@ -2056,7 +2059,7 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "6b2ce3314038be856916b1f921fca5e0fc9cea99e8d634a78406fb66c24d933b",
   "dependencies": [],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "B1.area-dose",
   "executable": true,
@@ -2064,7 +2067,9 @@
   "restrictions": {
    "use": "thrown area exposure; DM adjudication required (use_item area)"
   },
-  "tests": [],
+  "tests": [
+   "test_m8_workshops.py::Workshops.test_starfire_ampoule_uses_its_own_range_radius_and_dice"
+  ],
   "blocked": {}
  },
  {
@@ -19220,8 +19225,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19252,8 +19258,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19284,8 +19291,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19316,8 +19324,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19348,8 +19357,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19380,8 +19390,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19412,8 +19423,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19444,8 +19456,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19476,8 +19489,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19508,8 +19522,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19540,8 +19555,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19572,8 +19588,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19606,8 +19623,9 @@
    "test_m8_production.py::Alchemy.test_batch_time_mana_and_qualified_source",
    "test_m8_production.py::Alchemy.test_unpinned_and_changed_formulas_fail_closed"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19638,8 +19656,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19670,8 +19689,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19702,8 +19722,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19734,8 +19755,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19766,8 +19788,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19798,8 +19821,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19830,8 +19854,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19862,8 +19887,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19894,8 +19920,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19926,8 +19953,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19958,8 +19986,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -19990,8 +20019,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20022,8 +20052,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20054,8 +20085,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20086,8 +20118,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20118,8 +20151,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20150,8 +20184,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20182,8 +20217,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20215,8 +20251,9 @@
   "tests": [
    "test_m8_round2_b.py::Round2.test_capture_reserves_personal_mana_and_conserves_exact_final_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20230,7 +20267,7 @@
   "source_sha256": "d504bbcd47d019febaba19346d43f3d18aec042339d048d7c7c845821e4d4bf7",
   "row_sha256": "77b046e91325baa7bd2c0cfa2129dc197693f21fd779a7e229bfe3358b939cf0",
   "dependencies": [],
-  "status": "mapped",
+  "status": "tested",
   "mapping": "catalogue_map v1",
   "family_handler": "P2.alchemy",
   "plan": {
@@ -20245,9 +20282,12 @@
    "extraordinary": "improve",
    "capture": 4
   },
-  "tests": [],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "tests": [
+   "test_m8_workshops.py::Workshops.test_mana_elixir_is_paid_captured_and_restores_only_what_was_paid"
+  ],
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20278,8 +20318,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20310,8 +20351,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20342,8 +20384,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20374,8 +20417,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20406,8 +20450,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20438,8 +20483,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20470,8 +20516,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20502,8 +20549,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20534,8 +20582,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20567,8 +20616,9 @@
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable",
    "test_m8_production.py::Alchemy.test_batch_time_mana_and_qualified_source"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20599,8 +20649,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20631,8 +20682,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20663,8 +20715,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20740,8 +20793,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20772,8 +20826,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20804,8 +20859,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20836,8 +20892,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20868,8 +20925,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20900,8 +20958,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20932,8 +20991,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20964,8 +21024,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -20996,8 +21057,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21028,8 +21090,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21060,8 +21123,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21092,8 +21156,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21124,8 +21189,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21156,8 +21222,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21188,8 +21255,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21220,8 +21288,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21252,8 +21321,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21284,8 +21354,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21316,8 +21387,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21348,8 +21420,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21380,8 +21453,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21412,8 +21486,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21444,8 +21519,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21476,8 +21552,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21508,8 +21585,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21540,8 +21618,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21572,8 +21651,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21604,8 +21684,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21636,8 +21717,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21668,8 +21750,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -21700,8 +21783,9 @@
   "tests": [
    "test_m8_production.py::Alchemy.test_every_pinned_formula_brews_its_consumable"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23639,8 +23723,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23671,8 +23756,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23703,8 +23789,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23735,8 +23822,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23767,8 +23855,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23799,8 +23888,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23831,8 +23921,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23863,8 +23954,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23895,8 +23987,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23927,8 +24020,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23959,8 +24053,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -23991,8 +24086,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24023,8 +24119,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24055,8 +24152,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24087,8 +24185,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24119,8 +24218,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24151,8 +24251,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24183,8 +24284,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24215,8 +24317,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24247,8 +24350,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24279,8 +24383,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24311,8 +24416,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24343,8 +24449,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24375,8 +24482,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24407,8 +24515,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24439,8 +24548,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24471,8 +24581,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24503,8 +24614,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24535,8 +24647,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24567,8 +24680,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24599,8 +24713,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24631,8 +24746,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24663,8 +24779,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24695,8 +24812,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24727,8 +24845,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24759,8 +24878,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24791,8 +24911,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24823,8 +24944,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24855,8 +24977,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24887,8 +25010,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24919,8 +25043,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24951,8 +25076,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -24983,8 +25109,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25015,8 +25142,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25047,8 +25175,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25079,8 +25208,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25111,8 +25241,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25143,8 +25274,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25175,8 +25307,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25207,8 +25340,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25239,8 +25373,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25271,8 +25406,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25303,8 +25439,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25335,8 +25472,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25367,8 +25505,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25399,8 +25538,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25431,8 +25571,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25463,8 +25604,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25495,8 +25637,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25527,8 +25670,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25559,8 +25703,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25591,8 +25736,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25623,8 +25769,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25655,8 +25802,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25687,8 +25835,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25719,8 +25868,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25751,8 +25901,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25783,8 +25934,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25815,8 +25967,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25847,8 +26000,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25879,8 +26033,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25911,8 +26066,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25943,8 +26099,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -25975,8 +26132,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26007,8 +26165,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26039,8 +26198,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26071,8 +26231,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26103,8 +26264,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26135,8 +26297,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26167,8 +26330,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26199,8 +26363,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26231,8 +26396,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26263,8 +26429,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26295,8 +26462,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26327,8 +26495,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26359,8 +26528,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26391,8 +26561,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26423,8 +26594,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26455,8 +26627,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26487,8 +26660,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26519,8 +26693,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26551,8 +26726,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26583,8 +26759,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26615,8 +26792,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26647,8 +26825,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26679,8 +26858,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26711,8 +26891,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26743,8 +26924,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26775,8 +26957,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26807,8 +26990,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26839,8 +27023,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26871,8 +27056,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26903,8 +27089,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26935,8 +27122,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26967,8 +27155,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -26999,8 +27188,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27031,8 +27221,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27063,8 +27254,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27095,8 +27287,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27127,8 +27320,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27159,8 +27353,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27191,8 +27386,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27223,8 +27419,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27255,8 +27452,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27287,8 +27485,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27319,8 +27518,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27351,8 +27551,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27384,10 +27585,12 @@
    "test_catalogue_integration.py::Catalogue.test_real_bills_and_original_scrolls",
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output",
    "test_m8_production.py::Manufacturing.test_changed_source_row_and_unmapped_recipe_fail_closed",
-   "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use"
+   "test_m8_stream_b.py::StreamB.test_pinned_projections_cannot_change_material_bills_or_supply_a_legacy_use",
+   "test_m8_workshops.py::RealModeWorkshop.test_a_workshop_opens_and_only_the_ingredients_are_missing"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27418,8 +27621,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27450,8 +27654,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27482,8 +27687,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27514,8 +27720,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27546,8 +27753,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27578,8 +27786,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27610,8 +27819,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27642,8 +27852,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27674,8 +27885,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27706,8 +27918,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27738,8 +27951,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27770,8 +27984,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27802,8 +28017,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27834,8 +28050,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27866,8 +28083,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27898,8 +28116,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27930,8 +28149,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27962,8 +28182,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -27994,8 +28215,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28026,8 +28248,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28058,8 +28281,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28090,8 +28314,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28122,8 +28347,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28154,8 +28380,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28186,8 +28413,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28218,8 +28446,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28250,8 +28479,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28282,8 +28512,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28314,8 +28545,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28346,8 +28578,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28378,8 +28611,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {
@@ -28410,8 +28644,9 @@
   "tests": [
    "test_m8_production.py::Manufacturing.test_every_pinned_recipe_produces_its_output"
   ],
-  "blocked": {
-   "facility record": "AUTH-FACILITY"
+  "blocked": {},
+  "restrictions": {
+   "station": "a workshop the DM introduces and permits (introduce_facility, grant_facility); every type is exercised in test_m8_workshops.py"
   }
  },
  {

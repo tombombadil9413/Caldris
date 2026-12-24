@@ -92,4 +92,4 @@ Give the player both the archive and its receipt, and the receipt's SHA-256 in c
 
 ## 6. Do not
 
-Invent dice, results, prices, consent, or saved state. Edit the database or files directly. Use legacy bare-revision calls for production play. Reveal DM scope, private tasks, audit output, source records or secrets to the player. Activate a campaign: there is no activation command, and staging refuses play.
+Invent dice, results, prices, consent, or saved state. Edit the database or files directly. Use legacy bare-revision calls for production play. Reveal DM scope, private tasks, audit output, source records or secrets to the player. Activate a campaign yourself: activation is one guarded transaction carrying the exact statement the player authored (BETA-LAUNCH.md), and staging refuses play until then.

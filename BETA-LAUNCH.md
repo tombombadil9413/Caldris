@@ -108,7 +108,7 @@ prints raw JSON that the host shows the player unedited.
    player the `statement` text **verbatim**. Ask for explicit confirmation of that text; without it, stop. With it,
    write the exact text to a file and run `activate --statement-file <file>`. Activation checkpoints at once: give the
    player both files and the SHA-256.
-4. Play through `python3 -I -B /mnt/data/host_session.py cli <command> <args>`, for example `cli creator-choices '{}'`,
+4. Play through `python3 -I -B /mnt/data/host_session.py cli <command> <args>`, for example `cli creator-choices pc`,
    `cli transact @request.json`, `cli draft-view pc`, `cli look ...`, `cli turn ...`, following `dm/PROTOCOL.md`.
    Each `cli` call prints the engine's output unchanged, then a `session` line with the current revision. When a
    private settlement is due (`next.required = settle_pending`), settle it before any further play.
