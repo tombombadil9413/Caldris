@@ -31,6 +31,13 @@ def person(db, key):
     return row
 
 
+def known(db, key):
+    """The subject of a social record. A player character has one only after the DM's persona action."""
+    require(db.execute("SELECT 1 FROM persona WHERE id=?", (identifier(key),)).fetchone(),
+            "no social record for this person: introduce the NPC, or give the character one with persona (id, sheet, profile)")
+    return key
+
+
 def validate_profile(profile):
     fields(profile, ("name",), PROFILE)
     for key, value in profile.items():
@@ -133,6 +140,7 @@ def apply_change(db, a):
     fields(a, ("op", "observer", "subject", "event", "change"))
     pair = (identifier(a["observer"]), identifier(a["subject"]))
     require(pair[0] != pair[1], "directed pair required")
+    known(db, pair[1])
     memory = db.execute("SELECT body FROM memory WHERE observer=? AND event=?", (pair[0], a["event"])).fetchone()
     require(memory and pair[1] in json.loads(memory[0])["participants"]
             and json.loads(memory[0])["certainty"] != "unknown", "missing relevant memory")
@@ -237,7 +245,7 @@ def dispatch(db, a, aid, slot, rev, rng):
     elif op == "social_request":
         return request(db, a, aid, slot, rev, rng)
     elif op in ("remember", "relate"):
-        observer = identifier(a["observer"])
+        observer = known(db, a["observer"])
         if op == "remember":
             fields(a, ("op", "observer", "event", "memory"))
             validate_memory(db, observer, a["memory"])
@@ -253,7 +261,7 @@ def dispatch(db, a, aid, slot, rev, rng):
                    (identifier(a["id"]), kernel.encode(a["profile"])))
     elif op == "membership":
         fields(a, ("op", "faction", "member", "rank", "title", "basis", "voluntary"), ("transition", "authority"))
-        faction, member = identifier(a["faction"]), identifier(a["member"])
+        faction, member = identifier(a["faction"]), known(db, a["member"])
         if not db.execute("SELECT 1 FROM faction_state WHERE id=?",(faction,)).fetchone():
             source=faction_base(db,faction)
             db.execute("INSERT INTO faction_state VALUES(?,?)",(faction,kernel.encode(dict(canon=source["version"]))))
@@ -280,13 +288,13 @@ def dispatch(db, a, aid, slot, rev, rng):
         validate_reputation(db, a["kind"], a["scope"], a["standing"], a["fame"], a["basis"])
         db.execute("INSERT INTO reputation VALUES(?,?,?,?,?,?) ON CONFLICT(subject,kind,scope) DO UPDATE SET "
                    "standing=excluded.standing,fame=excluded.fame,basis=excluded.basis",
-                   (identifier(a["subject"]), a["kind"], a["scope"], kernel.encode(a["standing"]), a["fame"], a["basis"]))
+                   (known(db, a["subject"]), a["kind"], a["scope"], kernel.encode(a["standing"]), a["fame"], a["basis"]))
     elif op == "local_case":
         fields(a, ("op", "jurisdiction", "id", "subject", "details"))
         validate_case(db, a["details"])
         changed = db.execute("INSERT INTO local_case VALUES(?,?,?,?) ON CONFLICT(jurisdiction,id) DO UPDATE SET "
                              "details=excluded.details WHERE subject=excluded.subject",
-                             (identifier(a["jurisdiction"]), identifier(a["id"]), identifier(a["subject"]), kernel.encode(a["details"])))
+                             (identifier(a["jurisdiction"]), identifier(a["id"]), known(db, a["subject"]), kernel.encode(a["details"])))
         require(changed.rowcount, "case subject changed")
     elif op == "social_observation":
         fields(a, ("op", "viewer", "id", "kind", "display", "observed"))

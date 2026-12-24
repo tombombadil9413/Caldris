@@ -1303,7 +1303,7 @@ def harvest(db, a, rolls):
     done += elapsed
     result = {"elapsed_seconds": elapsed, "tools": a["tools"]}
     if done < seconds or out.get("stop"):   # QA-P2-13: settle any interruption before the harvest roll
-        pin["work"][material] = dict(harvester=a["actor"], done=done, seconds=seconds, terms=declared)
+        if done: pin["work"][material] = dict(harvester=a["actor"], done=done, seconds=seconds, terms=declared)   # BB-09: no work, no record
         save(db, a["actor"], hero); save(db, a["creature"], beast)
         return {**result, "harvested": None, "remaining_seconds": seconds - done, **out}
     pin["work"].pop(material, None)

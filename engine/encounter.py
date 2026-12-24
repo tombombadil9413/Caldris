@@ -2187,7 +2187,7 @@ def audit_world(db):
         elif (row["expiry"] or "").startswith("turn:") and row["resolved"]==1:   # R-M8-09(d): ended at a combatant's turn boundary
             turn_label(db,row["expiry"],row[TURN_BOUND.get(row["channel"],"caster")] if row["channel"] in TURN_BOUND else None)
         else: require(row["expiry"] and row["resolved"]==0 and row["due"]>=now,"orphan effect expiry")
-        integer(row["power"]); label(row["channel"])
+        integer(row["power"],-99 if row["channel"].startswith("recovery:") else 0); label(row["channel"])   # a weak spirit lowers a rest benefit; the rest itself floors at 0
         c.record(db,{"id":row["spell"],"version":row["version"]},{"spell","consumable","creature","enchantment"}|({"perk"} if row["channel"].startswith(("aid:","limb:")) else {"shield"} if row["channel"] in ("guard:brace","guard:take_cover") else set()))
         if row["spell"].startswith("enchant."):
             from .enchanting import audit_effect as audit_binding

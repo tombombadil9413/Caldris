@@ -1,0 +1,463 @@
+{
+ "note": "review/m9/scale.py --n 100, both worlds at the same time on the four-CPU development container; engine time only",
+ "runs": [
+  {
+   "findings": {},
+   "python": "3.12.3",
+   "sizes": [
+    {
+     "bag": 2,
+     "database_bytes": 4358144,
+     "ms": {
+      "check turn": {
+       "max": 7.65,
+       "median": 4.97,
+       "n": 100,
+       "p95": 5.91
+      },
+      "look": {
+       "max": 0.82,
+       "median": 0.63,
+       "n": 100,
+       "p95": 0.79
+      },
+      "one-second activity": {
+       "max": 10.36,
+       "median": 6.9,
+       "n": 100,
+       "p95": 7.79
+      },
+      "one-second activity with an event": {
+       "max": 17.8,
+       "median": 11.19,
+       "n": 100,
+       "p95": 16.48
+      },
+      "validate": {
+       "max": 231.23,
+       "median": 225.66,
+       "n": 5,
+       "p95": 231.23
+      },
+      "view inventory": {
+       "max": 1.86,
+       "median": 1.4,
+       "n": 100,
+       "p95": 1.65
+      },
+      "view journal": {
+       "max": 0.1,
+       "median": 0.05,
+       "n": 100,
+       "p95": 0.08
+      },
+      "view sheet": {
+       "max": 7.24,
+       "median": 4.64,
+       "n": 100,
+       "p95": 5.27
+      },
+      "view spellbook": {
+       "max": 7.49,
+       "median": 4.29,
+       "n": 100,
+       "p95": 7.17
+      }
+     },
+     "rows": {
+      "dice": 50,
+      "memory": 50,
+      "offer": 2,
+      "scheduled": 2,
+      "transaction_log": 250
+     },
+     "transfer": {
+      "bytes": 957975,
+      "export_ms": 632,
+      "restore_ms": 254,
+      "turn": 424
+     },
+     "turns": 250
+    },
+    {
+     "bag": 82,
+     "database_bytes": 7041024,
+     "ms": {
+      "check turn": {
+       "max": 7.86,
+       "median": 6.19,
+       "n": 100,
+       "p95": 7.25
+      },
+      "look": {
+       "max": 1.05,
+       "median": 0.91,
+       "n": 100,
+       "p95": 0.99
+      },
+      "one-second activity": {
+       "max": 24.23,
+       "median": 13.69,
+       "n": 100,
+       "p95": 20.56
+      },
+      "one-second activity with an event": {
+       "max": 52.04,
+       "median": 22.78,
+       "n": 100,
+       "p95": 33.39
+      },
+      "validate": {
+       "max": 263.25,
+       "median": 257.84,
+       "n": 5,
+       "p95": 263.25
+      },
+      "view inventory": {
+       "max": 6.44,
+       "median": 5.76,
+       "n": 100,
+       "p95": 6.06
+      },
+      "view journal": {
+       "max": 0.17,
+       "median": 0.12,
+       "n": 100,
+       "p95": 0.15
+      },
+      "view sheet": {
+       "max": 5.52,
+       "median": 5.0,
+       "n": 100,
+       "p95": 5.31
+      },
+      "view spellbook": {
+       "max": 5.99,
+       "median": 4.46,
+       "n": 100,
+       "p95": 4.78
+      }
+     },
+     "rows": {
+      "dice": 1350,
+      "memory": 1250,
+      "offer": 82,
+      "scheduled": 102,
+      "transaction_log": 5362
+     },
+     "transfer": {
+      "bytes": 1299794,
+      "export_ms": 728,
+      "restore_ms": 300,
+      "turn": 736
+     },
+     "turns": 5362
+    },
+    {
+     "bag": 402,
+     "database_bytes": 15167488,
+     "ms": {
+      "check turn": {
+       "max": 14.32,
+       "median": 7.87,
+       "n": 100,
+       "p95": 11.6
+      },
+      "look": {
+       "max": 8.45,
+       "median": 2.09,
+       "n": 100,
+       "p95": 2.4
+      },
+      "one-second activity": {
+       "max": 65.45,
+       "median": 37.69,
+       "n": 100,
+       "p95": 44.67
+      },
+      "one-second activity with an event": {
+       "max": 94.5,
+       "median": 67.84,
+       "n": 100,
+       "p95": 71.7
+      },
+      "validate": {
+       "max": 374.66,
+       "median": 365.79,
+       "n": 5,
+       "p95": 374.66
+      },
+      "view inventory": {
+       "max": 47.54,
+       "median": 23.63,
+       "n": 100,
+       "p95": 41.48
+      },
+      "view journal": {
+       "max": 8.5,
+       "median": 0.66,
+       "n": 100,
+       "p95": 0.88
+      },
+      "view sheet": {
+       "max": 12.5,
+       "median": 6.57,
+       "n": 100,
+       "p95": 9.64
+      },
+      "view spellbook": {
+       "max": 11.83,
+       "median": 5.91,
+       "n": 100,
+       "p95": 11.33
+      }
+     },
+     "rows": {
+      "dice": 5200,
+      "memory": 5000,
+      "offer": 402,
+      "scheduled": 202,
+      "transaction_log": 20710
+     },
+     "transfer": {
+      "bytes": 2333108,
+      "export_ms": 1088,
+      "restore_ms": 437,
+      "turn": 1084
+     },
+     "turns": 20710
+    }
+   ],
+   "world": "synthetic"
+  },
+  {
+   "findings": {},
+   "python": "3.12.3",
+   "sizes": [
+    {
+     "bag": 2,
+     "database_bytes": 5681152,
+     "ms": {
+      "check turn": {
+       "max": 7.92,
+       "median": 3.64,
+       "n": 100,
+       "p95": 5.46
+      },
+      "look": {
+       "max": 1.26,
+       "median": 0.7,
+       "n": 100,
+       "p95": 1.12
+      },
+      "one-second activity": {
+       "max": 6.66,
+       "median": 3.92,
+       "n": 100,
+       "p95": 6.09
+      },
+      "one-second activity with an event": {
+       "max": 10.37,
+       "median": 6.21,
+       "n": 100,
+       "p95": 9.0
+      },
+      "validate": {
+       "max": 393.39,
+       "median": 297.88,
+       "n": 5,
+       "p95": 393.39
+      },
+      "view inventory": {
+       "max": 1.25,
+       "median": 0.78,
+       "n": 100,
+       "p95": 1.18
+      },
+      "view journal": {
+       "max": 0.07,
+       "median": 0.04,
+       "n": 100,
+       "p95": 0.06
+      },
+      "view sheet": {
+       "max": 3.27,
+       "median": 1.8,
+       "n": 100,
+       "p95": 2.38
+      },
+      "view spellbook": {
+       "max": 1.76,
+       "median": 1.4,
+       "n": 100,
+       "p95": 1.62
+      }
+     },
+     "rows": {
+      "dice": 50,
+      "memory": 50,
+      "offer": 2,
+      "scheduled": 16,
+      "transaction_log": 227
+     },
+     "transfer": {
+      "bytes": 1255117,
+      "export_ms": 797,
+      "restore_ms": 405,
+      "turn": 353
+     },
+     "turns": 227
+    },
+    {
+     "bag": 82,
+     "database_bytes": 8396800,
+     "ms": {
+      "check turn": {
+       "max": 5.85,
+       "median": 4.02,
+       "n": 100,
+       "p95": 4.9
+      },
+      "look": {
+       "max": 1.16,
+       "median": 0.98,
+       "n": 100,
+       "p95": 1.12
+      },
+      "one-second activity": {
+       "max": 13.73,
+       "median": 9.87,
+       "n": 100,
+       "p95": 10.95
+      },
+      "one-second activity with an event": {
+       "max": 29.04,
+       "median": 17.78,
+       "n": 100,
+       "p95": 27.88
+      },
+      "validate": {
+       "max": 349.24,
+       "median": 332.9,
+       "n": 5,
+       "p95": 349.24
+      },
+      "view inventory": {
+       "max": 5.64,
+       "median": 5.1,
+       "n": 100,
+       "p95": 5.45
+      },
+      "view journal": {
+       "max": 0.16,
+       "median": 0.1,
+       "n": 100,
+       "p95": 0.13
+      },
+      "view sheet": {
+       "max": 2.58,
+       "median": 2.18,
+       "n": 100,
+       "p95": 2.41
+      },
+      "view spellbook": {
+       "max": 2.05,
+       "median": 1.75,
+       "n": 100,
+       "p95": 1.89
+      }
+     },
+     "rows": {
+      "dice": 1350,
+      "memory": 1250,
+      "offer": 82,
+      "scheduled": 116,
+      "transaction_log": 5339
+     },
+     "transfer": {
+      "bytes": 1601656,
+      "export_ms": 909,
+      "restore_ms": 381,
+      "turn": 665
+     },
+     "turns": 5339
+    },
+    {
+     "bag": 402,
+     "database_bytes": 16650240,
+     "ms": {
+      "check turn": {
+       "max": 10.71,
+       "median": 5.99,
+       "n": 100,
+       "p95": 9.18
+      },
+      "look": {
+       "max": 7.2,
+       "median": 2.21,
+       "n": 100,
+       "p95": 4.09
+      },
+      "one-second activity": {
+       "max": 60.39,
+       "median": 34.55,
+       "n": 100,
+       "p95": 42.33
+      },
+      "one-second activity with an event": {
+       "max": 118.96,
+       "median": 64.84,
+       "n": 100,
+       "p95": 102.43
+      },
+      "validate": {
+       "max": 470.75,
+       "median": 455.77,
+       "n": 5,
+       "p95": 470.75
+      },
+      "view inventory": {
+       "max": 41.67,
+       "median": 25.32,
+       "n": 100,
+       "p95": 37.94
+      },
+      "view journal": {
+       "max": 0.81,
+       "median": 0.71,
+       "n": 100,
+       "p95": 0.77
+      },
+      "view sheet": {
+       "max": 8.64,
+       "median": 3.8,
+       "n": 100,
+       "p95": 5.12
+      },
+      "view spellbook": {
+       "max": 11.42,
+       "median": 5.63,
+       "n": 100,
+       "p95": 6.07
+      }
+     },
+     "rows": {
+      "dice": 5200,
+      "memory": 5000,
+      "offer": 402,
+      "scheduled": 216,
+      "transaction_log": 20687
+     },
+     "transfer": {
+      "bytes": 2645552,
+      "export_ms": 1366,
+      "restore_ms": 547,
+      "turn": 1015
+     },
+     "turns": 20687
+    }
+   ],
+   "world": "staged"
+  }
+ ]
+}

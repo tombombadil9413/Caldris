@@ -104,6 +104,8 @@ def offer(db, a):
                conditions=a["conditions"], modifier=a["modifier"], remaining=str(qty.amount(a["limit"])),
                reason=a["reason"], appraisal=extra, fee_account=a.get("fee_account"), fee=a.get("fee", 0))
     validate_offer(db, row)
+    require(not db.execute("SELECT 1 FROM offer WHERE id=?", (row["id"],)).fetchone(),
+            "this offer name was used before: choose a new one (for npc_stock, a new lot name)")
     db.execute("INSERT INTO offer VALUES(:id,:merchant,:account,:place,:version,:item,:revision,"
                ":price_version,:quality,:side,:channel,:availability,:conditions,:modifier,:remaining,:reason,:appraisal,:fee_account,:fee)", row)
     return {"concealed": True}

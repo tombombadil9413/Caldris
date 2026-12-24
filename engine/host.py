@@ -4,10 +4,14 @@ This is a trusted DM interface over the existing transaction and projection code
 validation, dice, costs, time, scheduling and persistence remain in kernel.transact. Lower-level commands
 stay available for unusual adjudication and debugging.
 """
+import sqlite3
+
 from . import kernel, scope, characters
 from .resolution import fields, identifier, label, require
 
 CONTRACT = 2
+MALFORMED = (ValueError, LookupError, TypeError, AttributeError, ArithmeticError,
+             sqlite3.IntegrityError, sqlite3.ProgrammingError, sqlite3.InterfaceError)
 STALE = ("stale context", "stale revision", "stale private choice")
 MIGRATION_NOTE = ("Remediation applies local features only. A still-owed consequence of another kind keeps this "
                   "save blocked; do not substitute a feature effect.")
@@ -80,9 +84,13 @@ def turn(db, q, rng=None):
     prior = db.execute("SELECT revision FROM transaction_log WHERE id=?", (key,)).fetchone()
     try:
         result = kernel.transact(db, request, rng, dm=adjudicate)
-    except (ValueError, KeyError, TypeError, IndexError) as exc:
+    except MALFORMED as exc:   # rolled back in transact; a busy or damaged database is not the request's fault and still raises
         stale = str(exc) in STALE
-        out = dict(contract=CONTRACT, committed=False, rejected="stale" if stale else "invalid", error=str(exc),
+        error = str(exc)
+        if type(exc) is KeyError: error = f"missing field or unknown name: {exc.args[0]}"
+        elif isinstance(exc, sqlite3.IntegrityError): error = f"an identifier is unknown or already used ({exc})"
+        elif not isinstance(exc, ValueError): error = f"a value has the wrong type or form ({type(exc).__name__}: {exc})"
+        out = dict(contract=CONTRACT, committed=False, rejected="stale" if stale else "invalid", error=error,
                    session=kernel.state(db), guard=scope.guard(db), next=next_step(db))
         if stale:
             out["readjudicate"] = True

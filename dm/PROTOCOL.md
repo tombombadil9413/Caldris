@@ -27,7 +27,7 @@ python caldris.py turn '{"id":"t0042","guard":GUARD,"viewer":"pc","actions":[...
 * A committed result contains `receipt`, `session`, `context` (the new scoped scene and guard; `unchanged` when the cache token you passed still matches) and `next`. Use the returned guard for the next turn. A normal turn needs no separate read before or after.
 * If `committed` is true but `context` is null, the action **did happen**: the receipt is final and `reconstruct` says to call `look` for the scene. Never narrate it as failed and never send a new request for it.
 * `rejected: "stale"` (exit code 1) means the world changed after your guard: another action, an arrival, a deadline. Nothing was committed. The response carries fresh `context`. Re-adjudicate the player's intent against that context (presence, consent, availability, DCs and positions may all have changed), then send a **new** request id with the new guard. Do not resend the old terms unexamined; a fresh guard is not fresh evidence.
-* `rejected: "invalid"` means the request itself was refused. Nothing changed. Correct it; do not reuse the id with different content.
+* `rejected: "invalid"` means the request itself was refused. Nothing changed. Correct it; do not reuse the id with different content. `missing or unexpected fields` names each field. When it ends with `inside the object holding …`, the fault is in that nested object (for example one entry of `exposed`), not at the top level.
 * The `viewer` is checked before anything is committed. An unknown viewer is refused with no change.
 * Actions use the existing typed operations. Predeclare DCs, modifiers, stakes, feasibility, consent and harm terms before the call. Batch related actions in one turn; time-advancing actions must be last.
 * DM adjudication actions (milestones, settlement, social and world operations) require `"adjudicate": true`. Use it only for genuine DM rulings, never to bypass a player-side check.
@@ -87,6 +87,7 @@ An NPC is only a description until you give that person a sheet. All of these ne
 | Step | Action |
 |---|---|
 | Give a named NPC a simple sheet (no abilities) with opening coin | `{"op":"npc_sheet","npc":{"id":"npc.x","version":1},"place":{"id":"place.y","version":1},"copper":500,"basis":"..."}` |
+| Give the player character a social record, once, before any `reputation`, `membership`, `local_case`, `remember` or `relate` that concerns them. NPCs get theirs from `introduce` | `{"op":"persona","id":"hero","sheet":"pc","profile":{"name":"…"}}` |
 | Stock finite catalogue goods; `retail` (100 to 120) also puts them on sale at that percentage of catalogue price | `{"op":"npc_stock","actor":"npc.x","lines":[{"entry":{"id":"weapon.dagger","version":1},"lot":"daggers","count":3}],"retail":110,"basis":"..."}` |
 | Buy used goods from the player | `open_offer` with `side` `bid`, `channel` `merchant`, `modifier` 50 to 75 |
 | Open a workshop run by that NPC, then permit the player | `introduce_facility`, then `grant_facility` |

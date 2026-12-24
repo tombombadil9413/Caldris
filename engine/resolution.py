@@ -29,7 +29,12 @@ def identifier(value):
 
 
 def fields(obj, required, optional=()):
-    require(isinstance(obj,dict) and set(required) <= obj.keys() <= set(required)|set(optional), "missing or unexpected fields")
+    require(isinstance(obj,dict), "missing or unexpected fields: an object is required")
+    missing, extra = set(required)-obj.keys(), obj.keys()-set(required)-set(optional)
+    if missing or extra:   # names only, never values, so that a refused request can be corrected
+        parts = [f"{word} {', '.join(sorted(map(str,names))[:12])}"[:200] for word, names in (("missing", missing), ("unexpected", extra)) if names]
+        inside = "" if "op" in obj else " (inside the object holding %s)" % (", ".join(sorted(map(str, obj)))[:200] or "nothing")
+        raise ValueError("missing or unexpected fields: " + "; ".join(parts) + inside)
 
 
 def boolean(value):

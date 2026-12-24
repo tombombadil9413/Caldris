@@ -232,6 +232,6 @@ if __name__=="__main__":
             print(text_view(result))
         else:
             print(kernel.encode(result))
-    except (ValueError,KeyError,IndexError,TypeError,sqlite3.Error,OSError,BadZipFile) as exc:
+    except (ValueError,KeyError,IndexError,TypeError,AttributeError,ArithmeticError,sqlite3.Error,OSError,BadZipFile) as exc:
         print(kernel.encode({"error":str(exc)}),file=sys.stderr)
         sys.exit(1)

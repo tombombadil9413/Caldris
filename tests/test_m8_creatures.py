@@ -385,6 +385,20 @@ class Creatures(sp.M3):
         self.assertEqual((done["harvested"], k.state(self.db)["seconds"] - start), (True, 1200))
         self.assertEqual(c.load(self.db, "bear")["creature"]["harvested"][cand["material_id"]], whole * 1_000_000)
 
+    def test_a_decision_already_due_stops_a_fresh_harvest_before_any_work(self):
+        """BB-09: no time passed, so there is no work to record; the harvest then starts afresh."""
+        cand, material, whole, harvest = self.harvest_world()
+        self.kill("bear")
+        now = k.state(self.db)["seconds"]
+        self.db.execute("INSERT INTO scheduled VALUES('alarm',?, 'Synthetic alarm',1,1,0)", (now,))
+        stopped = harvest([], 1)
+        self.assertEqual((stopped["harvested"], stopped["remaining_seconds"], k.state(self.db)["waiting"]), (None, 1800, "alarm"))
+        self.assertEqual(c.load(self.db, "bear")["creature"]["work"], {})
+        portable.validate(self.db)
+        self.op(dict(op="answer", id="alarm", choice="Synthetic: carry on"))
+        self.assertTrue(harvest([20], 1)["harvested"])
+        self.assertEqual(k.state(self.db)["seconds"], now + 1800)
+
     def test_nonliving_bodies_take_no_biological_recovery(self):
         self.make("pc")
         self.spawn("sk", "creature.skeleton")

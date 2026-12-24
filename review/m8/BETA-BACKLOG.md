@@ -39,3 +39,12 @@ The delivery carried these items into Beta 0.1 planning. The second table record
 BB-01, BB-02, BB-04, BB-06 and BB-07 remain carried. BB-08 retains its native travel coverage. AW-01 is a separate authored-world handoff blocker. [Gate report](parallel/INTEGRATION-INDEPENDENT-QA-AUTHORED-WORLD.md) · [BB-09 evidence](parallel/independent-evidence-authored-world/harvest-zero-py312.json)
 
 AW-01 (launch readiness rejected a playable authored ancestry) is corrected on `m8-parallel-integrated`, pending independent retest: [INTEGRATION-REPORT section 13](parallel/INTEGRATION-REPORT.md). BB-09 is unchanged.
+
+## After M9
+
+| ID | State |
+|---|---|
+| BB-06 | Closed. Measured in [scale.json](../m9/scale.json): with 402 item lots, a one-second activity with an event due takes 65–68 ms median, 102 ms at worst at the 95th percentile. The target is under 1 s |
+| BB-09 | Closed. A harvest stopped before any time passed records no work and starts afresh (`test_a_decision_already_due_stops_a_fresh_harvest_before_any_work`) |
+| BB-01, BB-02, BB-04 | Still player rulings |
+| BB-07 | Unchanged |
