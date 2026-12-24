@@ -11,7 +11,7 @@ from engine import author,kernel,portable,resolution,geography,characters,encoun
 HOST = ("look","turn","view","views")
 BUG_REPORTS = ("report-bug","report-bug-file","report-bug-clarify","report-bug-index","report-bug-mark","report-bug-export","beta-host-check")
 WORLD_QUERIES = ("dm-pending","dm-manifest","dm-scope","dm-guard","world-ready","world-check","world-import","dm-routes","routes","dm-map","map","dm-travel-quote",
-                 "journal","books","dm-settlement","dm-world","calendar","campaign-status","activation-statement")
+                 "journal","books","dm-settlement","dm-world","calendar","campaign-status","activation-statement","dm-creature")
 
 
 def unique_keys(pairs):
@@ -145,6 +145,9 @@ def main():
                 return dict(mode=s["mode"],campaign_active=kernel.active(db),play_allowed=s["mode"]=="synthetic" or kernel.active(db),
                             activation=None if act is None else dict(receipt=kernel.ACTIVATION,revision=act["revision"],
                                 edition=act["edition"],manifest=act["launch"]["manifest"],origins=act["launch"]["origins"]))
+            if cmd=="dm-creature":
+                from engine import creatures
+                return creatures.dm_view(db,**q)
             if cmd in ("routes","map"):
                 resolution.identifier(q["viewer"])
             return {"routes":atlas.route_page,"dm-routes":atlas.route_page,"dm-map":atlas.render,"map":atlas.render,

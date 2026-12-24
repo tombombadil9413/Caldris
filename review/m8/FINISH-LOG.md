@@ -100,3 +100,34 @@ the three scrolls and the two stored-mana doses, which must be made.
 - These doses are taken by the user, except the three treatments. Giving a drink to someone else is still not supported.
 
 Full regression: 801 tests pass on Python 3.12 and 3.13.
+
+## Section 4 · creatures
+
+47 of the 48 creatures with unfinished abilities now have every authored clause accounted for. The shade elemental's
+"while incorporeal" stays out under approved decision A4. Evidence: `tests/test_m8_creature_scenes.py`. No schema change
+and no new engine file. Every judgement is in [RULINGS-TO-REVIEW](RULINGS-TO-REVIEW.md).
+
+| Group | Creatures | How it works |
+|---|---|---|
+| Breath and pressure areas | 3 dragons, abyssal leviathan | the DM declares who is exposed; own resistance roll, own dice, half on a success |
+| Teleports | arcane elemental, astral colossus, folding hound, prism gecko | range, mana and the action are enforced |
+| Charges and pack | boar, bison, stone ram, giant boar, wolf | terms on the ordinary attack; the run is checked against real battle movement |
+| Concealment | shade fox, night court stag | the existing invisibility, ended by a hostile act |
+| Effects in the scene | mist stag, moth swarm, mirror beast, mirror sphinx, frost hare | records fixed to the place with their own lifetime; illusions are never listed to the player |
+| Senses | bat, wyrm, ray, shark, clockwork hound, owl, eagle, fox | locate a target inside the authored range, or help a check |
+| Passage and carrying | rat, wraith, stone and frost elementals, thorn maw, mule, giant eagle | terms on battle movement; an authored pack capacity |
+| Other | giant elk, world turtle, mercy serpent, lantern moth, flame elemental, paper familiar, salt horror | reach, exposed parts, held-back poison, light, fire, water |
+| Already resolved | ember hound, thunderhawk | revision 2 (A5); the ledger now reports the revision that new spawns use |
+| Left to the DM | horse, giant lizard | their text carries no number; `dm-creature` shows it |
+
+`dm-creature` is a new DM query: one creature's authored text and every term the engine applies.
+Declared targets of creature abilities must now be present, as spell targets already had to be.
+
+### Limits
+
+- The engine has no map, so the DM states distances, who is caught in a breath, adjacency and landing points.
+- Mist, the moth veil and illusions are recorded and timed. They change no roll by themselves.
+- Outside battle nothing counts metres, so passage costs and carrying apply only to battle movement.
+
+Full regression: 826 tests pass on Python 3.12 and 3.13. On a disposable activated copy of the private world, all 100
+creatures spawn and can be read with `dm-creature`, and the save validates.

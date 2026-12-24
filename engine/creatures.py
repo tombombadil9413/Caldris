@@ -6,6 +6,10 @@ below adds only what the row states in prose, clause by clause: each ';'-separat
 belongs to exactly one ability, and each ability carries one family code. A changed row changes the clause count
 or the digest and fails closed.
 
+M8 finish, section 4, adds what the prose leaves to the scene: breath areas, teleports, charges, pack attacks, senses,
+passage, concealment and placed effects. The DM states the circumstance; the engine owns every authored number. FACT marks
+a clause that carries no number and changes nothing by itself: the DM reads it in dm-creature and adjudicates it.
+
 Mapped families in C1: TRAIT (typed susceptibility, condition immunity, type-specific DR), LIFE (nonliving, plant,
 no bleeding, no breathing), RANK (an unscoped skill rank), NOTE (a restatement of an ordinary rule or a purely
 narrative fact that changes no mechanic). Every other family is blocked with its code and stays visible in the
@@ -19,32 +23,11 @@ from . import characters as c, kernel as k
 from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer, label, require
 
 PHYSICAL = ("bludgeoning", "piercing", "slashing")
-DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest"}
-MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL", "CHECK"}
-BLOCKED = {
-    "C-MAGIC": "innate magical attack or effect: needs a typed creature ability program (C2)",
-    "C-MOVE": "movement mode or medium (flight, swim, climb, burrow, passage): no scene geometry",
-    "C-CHECK": "scoped skill or resistance modifier: check-scope bridge (C3)",
-    "C-SENSE": "special sense: bounded senses batch",
-    "C-RIDER": "on-hit rider (poison, chill, numbing): C3",
-    "C-GRAPPLE": "grapple at an authored rank, reach or medium: C3",
-    "C-RESTRAIN": "restraining ability with its own escape terms: C3",
-    "C-CHARGE": "straight-approach charge bonus: no scene geometry",
-    "C-PACK": "adjacent-ally bonus: no scene geometry",
-    "C-REACH": "authored reach beyond 1 m for engagement: no scene geometry",
-    "C-DEFEND": "defensive action or reaction (shell, DR surge, built-in shield): C3",
-    "C-MULTI": "multi-target attack action: C3",
-    "C-ATTACK": "secondary physical attack profile: C3",
-    "C-AREA": "breath or pressure-wave area: R-M8-01 area adapter for creature abilities",
-    "C-HEAL": "healing or suppression touch: C3",
-    "C-TELEPORT": "teleport: no scene geometry",
-    "C-CONCEAL": "concealment, mimicry or illusion: C3 with sight holds",
-    "C-OBJECT": "light, ice or ignition affecting objects or terrain: R-M8-03 object state",
-    "C-REGEN": "natural recovery or its absence: C3",
-    "C-CARRY": "transport or pack capacity: transport rules",
-    "C-LOCATION": "location-dependent protection on a called strike: DM context",
-    "C-STATE": "trait depending on a state the engine does not record (incorporeal)",
-    "C-DM": "adjudicated environmental vulnerability",
+DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest", "creature_sense", "see_through"}
+MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL", "CHECK",
+          "AREA", "TELEPORT", "CONCEAL", "PLACE", "SOOTHE", "SENSE", "PASS", "CHARGE", "PACK", "REACH", "CARRY", "LOCATION", "FACT"}
+BLOCKED = {   # the only two left: A4 (DECISIONS.md) keeps the first; revision 2 of each row resolves the second
+    "C-STATE": "trait depending on a state the source does not define (incorporeal): ruling A4",
     "AUTH-CONFLICT": "the authored attack block contradicts its own prose: needs an authoring revision",
 }
 
@@ -61,62 +44,62 @@ POISON = ("poison", "immune")
 
 # id (without "creature."): (ability codes in clause order, a code followed by *n spanning n clauses), extras.
 PROGRAMS = {
-    "rat": ("RANK C-MOVE", dict(ranks={"Stealth": 2})),
-    "fox": ("CHECK C-SENSE", {}),
-    "wolf": ("C-PACK", {}),
+    "rat": ("RANK PASS", dict(ranks={"Stealth": 2})),
+    "fox": ("CHECK*2", {}),
+    "wolf": ("PACK", {}),
     "bear": ("GRAPPLE*2", {}),
-    "boar": ("C-CHARGE", {}),
+    "boar": ("CHARGE", {}),
     "stag": ("CHECK", {}),
     "lynx": ("RANK MODE", dict(ranks={"Stealth": 3})),
-    "eagle": ("MODE*2 C-SENSE", {}),
+    "eagle": ("MODE*2 CHECK", {}),
     "crocodile": ("MODE GRAPPLE", {}),
     "snake": ("RIDER", {}),
-    "shark": ("MODE C-SENSE", {}),
-    "horse": ("C-CARRY*2", {}),
+    "shark": ("MODE SENSE", {}),
+    "horse": ("FACT*2", {}),
     "hound": ("CHECK NOTE", {}),
     "raven": ("MODE*2 NOTE", {}),
     "otter": ("MODE NOTE", {}),
     "badger": ("MODE", {}),
     "elk": ("CHECK", {}),
     "panther": ("RANK MODE NOTE", dict(ranks={"Stealth": 3})),
-    "mule": ("C-CARRY CHECK", {}),
-    "bison": ("C-CHARGE", {}),
+    "mule": ("CARRY CHECK", {}),
+    "bison": ("CHARGE", {}),
     "giant_rat": ("RANK MODE", dict(ranks={"Stealth": 2})),
     "giant_spider": ("RESTRAIN*4", {}),   # M8.3: "web HP4 DR0" is the hold's persistent feature
-    "giant_boar": ("C-CHARGE", {}),
-    "giant_eagle": ("MODE*2 GRAPPLE", T(partial={"movement while carrying a grappled subject": "C-CARRY"})),
+    "giant_boar": ("CHARGE", {}),
+    "giant_eagle": ("MODE*2 GRAPPLE", {}),
     "giant_crab": ("MODE GRAPPLE", {}),
     "giant_centipede": ("RIDER", {}),
     "giant_frog": ("GRAPPLE*2", {}),
-    "giant_lizard": ("MODE C-DM", {}),
-    "giant_bat": ("MODE C-SENSE", {}),
-    "giant_elk": ("C-REACH CHECK", {}),
-    "shade_fox": ("C-CONCEAL*3", {}),
-    "lantern_moth": ("C-OBJECT*3", {}),
+    "giant_lizard": ("MODE FACT", {}),
+    "giant_bat": ("MODE SENSE", {}),
+    "giant_elk": ("REACH CHECK", {}),
+    "shade_fox": ("CONCEAL*3", {}),
+    "lantern_moth": ("PLACE*3", {}),
     "ember_hound": ("TRAIT MAGIC*2", T(("fire", "resistant"))),
     "rime_wolf": ("TRAIT RIDER", T(("cold", "resistant"))),
     "ironback_boar": ("DEFEND", {}),
     "thunderhawk": ("MODE MAGIC", {}),
     "vinecat": ("RESTRAIN", {}),
-    "prism_gecko": ("C-TELEPORT*2", {}),
-    "mist_stag": ("C-CONCEAL*2", {}),
+    "prism_gecko": ("TELEPORT*2", {}),
+    "mist_stag": ("PLACE*2", {}),
     "sunwing": ("MODE HEAL*2", {}),
     "glass_serpent": ("TRAIT TRAIT", T(("bludgeoning", "vulnerable"), type_dr={"slashing": 2})),
-    "night_owl": ("C-SENSE CHECK", {}),
+    "night_owl": ("SENSE CHECK", {}),
     "cinder_tortoise": ("TRAIT DEFEND", T(("fire", "resistant"))),
-    "frost_hare": ("TRAIT C-OBJECT*2", T(("cold", "resistant"))),
-    "stone_ram": ("RANK C-CHARGE*2", dict(ranks={"Athletics": 3})),
-    "whisper_ray": ("MODE C-SENSE", {}),
+    "frost_hare": ("TRAIT PLACE*2", T(("cold", "resistant"))),
+    "stone_ram": ("RANK CHARGE*2", dict(ranks={"Athletics": 3})),
+    "whisper_ray": ("MODE SENSE", {}),
     "orchid_mantis": ("CHECK", {}),
-    "folding_hound": ("C-TELEPORT*2", {}),
-    "sable_moth_swarm": ("MODE C-CONCEAL NOTE", {}),
-    "mercy_serpent": ("C-HEAL*2", {}),
+    "folding_hound": ("TELEPORT*2", {}),
+    "sable_moth_swarm": ("MODE PLACE NOTE", {}),
+    "mercy_serpent": ("SOOTHE*2", {}),
     "skeleton": ("TRAIT LIFE TRAIT", T(POISON, ("bludgeoning", "vulnerable"), no_bleeding=True, **PD)),
     "armored_skeleton": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
     "zombie": ("TRAIT LIFE NOTE", T(POISON, no_bleeding=True, **PD)),
     "ghoul": ("RIDER*2", {}),
     "wight": ("TRAIT MAGIC", T(POISON, **PD)),
-    "wraith": ("LIFE MODE TRAIT C-MOVE", T(mundane=PHYSICAL)),
+    "wraith": ("LIFE MODE TRAIT PASS", T(mundane=PHYSICAL)),
     "revenant": ("LIFE TRAIT CHECK NOTE", T(POISON, **PD)),
     "bone_colossus": ("TRAIT TRAIT NOTE", T(POISON, ("bludgeoning", "vulnerable"), **PD)),
     "drowned_dead": ("MODE LIFE GRAPPLE", T(no_bleeding=True, no_breathing=True)),
@@ -126,41 +109,41 @@ PROGRAMS = {
     "stone_golem": ("LIFE TRAIT CHECK", T(POISON, **PD)),
     "iron_golem": ("LIFE TRAIT TRAIT TRAIT", T(POISON, ("slashing", "resistant"), ("lightning", "vulnerable"), **PD)),
     "wood_sentinel": ("LIFE TRAIT NOTE", T(("fire", "vulnerable"))),
-    "clockwork_hound": ("LIFE C-SENSE TRAIT", T(("lightning", "vulnerable"))),
+    "clockwork_hound": ("LIFE SENSE TRAIT", T(("lightning", "vulnerable"))),
     "crystal_sentinel": ("LIFE TRAIT MAGIC", T(("bludgeoning", "vulnerable"))),
-    "paper_familiar": ("LIFE MODE TRAIT NOTE", T(("fire", "vulnerable"), partial={"water damage": "C-DM"})),
+    "paper_familiar": ("LIFE MODE TRAIT NOTE", T(("fire", "vulnerable"), ("water", "vulnerable"))),
     "obsidian_sentinel": ("LIFE TRAIT TRAIT LIFE", T(("fire", "resistant"), ("bludgeoning", "vulnerable"), no_bleeding=True)),
     "weaver_automaton": ("LIFE CHECK GRAPPLE", {}),
     "shade_elemental": ("MAGIC*3 C-STATE", {}),
     "radiant_elemental": ("LIFE MAGIC HEAL", {}),
-    "flame_elemental": ("LIFE TRAIT MAGIC C-OBJECT", T(("fire", "immune"), ("cold", "vulnerable"))),
-    "frost_elemental": ("LIFE TRAIT C-MOVE MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
-    "stone_elemental": ("LIFE TRAIT C-MOVE*2", T(POISON, **PD)),
+    "flame_elemental": ("LIFE TRAIT MAGIC PLACE", T(("fire", "immune"), ("cold", "vulnerable"))),
+    "frost_elemental": ("LIFE TRAIT PASS MAGIC", T(("cold", "immune"), ("fire", "vulnerable"))),
+    "stone_elemental": ("LIFE TRAIT PASS*2", T(POISON, **PD)),
     "storm_elemental": ("LIFE MODE TRAIT MAGIC", T(("lightning", "immune"))),
     "verdant_elemental": ("LIFE TRAIT RESTRAIN", T(("fire", "vulnerable"))),
-    "arcane_elemental": ("LIFE MAGIC C-TELEPORT*2", {}),
+    "arcane_elemental": ("LIFE MAGIC TELEPORT*2", {}),
     "cave_troll": ("REGEN*2", T(regen=2)),
     "marsh_hydra": ("MULTI*2", {}),
     "basilisk": ("RESTRAIN NOTE", {}),
     "manticore": ("MODE VOLLEY*2", T(volley=dict(range_m=20, rank=4, dice=(2, 6), type="piercing", sp=3))),
     "mire_lurker": ("MODE GRAPPLE*2", {}),
     "carrion_crawler": ("RIDER*2", {}),
-    "mimic": ("C-CONCEAL*2 GRAPPLE", {}),
-    "burrow_wyrm": ("MODE C-SENSE", {}),
-    "thorn_maw": ("LIFE TRAIT GRAPPLE C-MOVE", T(("fire", "vulnerable"))),
-    "mirror_beast": ("C-CONCEAL*2", {}),
-    "salt_horror": ("LIFE TRAIT C-DM", T(POISON, partial={"water erosion": "C-DM"}, **PD)),
+    "mimic": ("CONCEAL*2 GRAPPLE", {}),
+    "burrow_wyrm": ("MODE SENSE", {}),
+    "thorn_maw": ("LIFE TRAIT GRAPPLE PASS", T(("fire", "vulnerable"))),
+    "mirror_beast": ("PLACE*2", {}),
+    "salt_horror": ("LIFE TRAIT FACT", T(POISON, ("water", "vulnerable"), **PD)),
     "reef_kraken": ("MODE MULTI GRAPPLE NOTE", {}),
-    "ash_dragon": ("MODE TRAIT C-AREA*2", T(("fire", "immune"), ("cold", "vulnerable"))),
-    "white_dragon": ("MODE TRAIT C-AREA", T(("cold", "immune"), ("fire", "vulnerable"))),
-    "storm_dragon": ("MODE TRAIT C-AREA*2", T(("lightning", "immune"))),
+    "ash_dragon": ("MODE TRAIT AREA*2", T(("fire", "immune"), ("cold", "vulnerable"))),
+    "white_dragon": ("MODE TRAIT AREA", T(("cold", "immune"), ("fire", "vulnerable"))),
+    "storm_dragon": ("MODE TRAIT AREA*2", T(("lightning", "immune"))),
     "elder_treant": ("LIFE TRAIT RESTRAIN", T(("fire", "vulnerable"))),
     "phoenix": ("MODE TRAIT HEAL*2", T(("fire", "resistant"))),
-    "world_turtle": ("MODE C-LOCATION*3", {}),
-    "mirror_sphinx": ("MODE C-CONCEAL*2", {}),
-    "astral_colossus": ("LIFE MAGIC C-TELEPORT", {}),
-    "abyssal_leviathan": ("MODE C-AREA", {}),
-    "night_court_stag": ("C-CONCEAL*2 C-CHECK", {}),
+    "world_turtle": ("MODE LOCATION*3", {}),
+    "mirror_sphinx": ("MODE PLACE*2", {}),
+    "astral_colossus": ("LIFE MAGIC TELEPORT", {}),
+    "abyssal_leviathan": ("MODE AREA", {}),
+    "night_court_stag": ("CONCEAL*2 CHECK", {}),
 }
 # R-M8-08 (d) · authored movement modes: mode -> (metres per round, the media the row restricts it to, or None).
 # The first mode is the authored movement_m. A row naming flight or aquatic life without a ground figure has no
@@ -205,7 +188,7 @@ _PHYSICAL = dict(attribute="STR", damage_attribute="STR", mp_cost=0, resolution=
                  skill_rank=3)   # A5: 1d8 piercing, 2 m reach kept from the block; the magical ability is unchanged
 AMENDMENTS = {
     "creature.night_owl": dict(authority="A1", text="Flight 18 m; Umbra: sees ordinary darkness 30 m; Stealth rank 4 in flight.",
-                               codes="MODE C-SENSE CHECK", modes={F: (18, None)}),
+                               codes="MODE SENSE CHECK", modes={F: (18, None)}),
     "creature.world_turtle": dict(authority="A3", text="Amphibious: swim 12 m, ground 4 m; shell DR8 only where shell "
                                   "protects; exposed head and limbs DR2 on justified called strike; no invulnerability.",
                                   modes={S: (12, None), G: (4, None)}),
@@ -312,12 +295,16 @@ ACTIONS = {
 # C3c · scoped check modifiers. The DM claims a scope for a check whose circumstance it covers (before RNG); the
 # engine verifies the creature, skill and kind of check. rank: the stated rank stands in for a lower sheet rank;
 # bonus: added. "forced" is the defender's side of a shove (forced movement). mode: the scope needs that mode.
-def _scope(skills, contexts, rank=None, bonus=None, mode=None, against=None):
-    return dict(skills=skills, contexts=contexts, rank=rank, bonus=bonus, mode=mode, against=against)
+# advantage: a sense the row calls sharp or excellent without a number (S4-01), on a search or tracking check that uses it.
+def _scope(skills, contexts, rank=None, bonus=None, mode=None, against=None, advantage=False):
+    return dict(skills=skills, contexts=contexts, rank=rank, bonus=bonus, mode=mode, against=against, advantage=advantage)
 
 
 SCOPES = {
-    "fox": {"scent tracking": _scope(("Survival",), ("active",), rank=2)},
+    "fox": {"scent tracking": _scope(("Survival",), ("active",), rank=2),
+            "excellent hearing": _scope(("Investigation", "Survival"), ("active",), advantage=True)},
+    "eagle": {"distance vision": _scope(("Investigation", "Survival"), ("active",), advantage=True)},
+    "night_court_stag": {"vs fear": _scope(("any",), ("resistance",), bonus=2, against="fear")},
     "stag": {"leaping obstacles": _scope(("Athletics",), ("active",), rank=2)},
     "elk": {"sustained travel": _scope(("Endurance",), ("active", "resistance"), rank=3)},
     "hound": {"scent tracking": _scope(("Survival",), ("active",), rank=3)},
@@ -332,20 +319,102 @@ SCOPES = {
 
 
 def scoped(db, actor, name, skill, context, against=None):
-    """The claimed creature scope's (rank floor, bonus) for this check; refused unless it covers it."""
+    """The claimed creature scope's (rank floor, bonus, advantage) for this check; refused unless it covers it."""
     spec = ((terms(db, actor) or {}).get("scopes") or {}).get(name)
     require(spec, "no such creature scope")
     require(spec["skills"] == ("any",) or skill in spec["skills"], "scope does not cover this skill")
     require(context in spec["contexts"] and (spec["against"] is None or against == spec["against"]),
             "scope does not cover this kind of check")
     require(spec["mode"] is None or actor["creature"]["mode"] == spec["mode"], "scope needs the creature's " + str(spec["mode"]))
-    return spec["rank"] or 0, spec["bonus"] or 0
+    return spec["rank"] or 0, spec["bonus"] or 0, spec["advantage"]
+
+
+def fear_guard(actor):
+    """The night court stag's "magical resistance +2 vs fear", against a fear spell that rolls against that defense."""
+    return 2 if (actor.get("creature") or {}).get("entry", {}).get("id") == "creature.night_court_stag" else 0
+
+
+# --- M8 finish, section 4: what depends on the scene -------------------------------------------------------------
+# Every program names fragments (states) that the pinned row must contain, so a changed row fails closed. `needs` are the
+# authored conditions, which the DM confirms word for word.
+WARD = "no anti-teleport ward bars it"
+
+
+def _use(form, current, mp, states, needs=(), **terms):
+    return dict(form=form, current=current, mp=mp, states=states, needs=list(needs), **terms)
+
+
+def _breath(current, shape, size_m, dice, kind, attribute, dc, states, spi=True, push=0):
+    return _use("area", current, 11, states + ("11 MP", "%s DC%d" % (attribute, dc), "%dd%d" % dice), shape=shape, size_m=size_m,
+                dice=dice, type=kind, spi=spi, attribute=attribute, dc=dc, push=push)
+
+
+def _teleport(range_m, mp, states, where="the landing point is visible and empty"):
+    return _use("teleport", "Arcane", mp, states + ("%d m" % range_m, "%d MP" % mp), (where, WARD), range_m=range_m)
+
+
+SCENE_ABILITIES = {
+    "ash_dragon": {"breath": _breath("Flame", "cone", 15, (5, 6), "fire", "AGI", 22, ("15 m cone 5d6+SPI fire",))},
+    "white_dragon": {"breath": _breath("Frost", "cone", 15, (5, 6), "cold", "VIT", 22, ("15 m cone 5d6+SPI cold",))},
+    "storm_dragon": {"breath": _breath("Storm", "line", 20, (5, 6), "lightning", "AGI", 22, ("20 m line 5d6+SPI lightning",))},
+    "abyssal_leviathan": {"pressure_wave": _breath("Storm", "radius", 8, (3, 6), "bludgeoning", "VIT", 22,
+                                                   ("within 8 m", "displaced 5 m", "3d6 blunt", "no displacement"), spi=False, push=5)},
+    "arcane_elemental": {"teleport": _teleport(10, 4, ("teleport visible",))},
+    "astral_colossus": {"teleport": _teleport(10, 7, ("may teleport",))},
+    "folding_hound": {"teleport": _teleport(10, 4, ("visible empty space",))},
+    "prism_gecko": {"teleport": _teleport(5, 4, ("visible clear surface",), "the landing surface is visible and clear")},
+    "shade_fox": {"conceal": _use("conceal", "Umbra", 2, ("in dim light for 1 min", "until attack"), ("the light is dim",),
+                                  seconds=60, companions=0, concentration=False)},
+    "night_court_stag": {"conceal": _use("conceal", "Umbra", 11, ("two willing nearby", "1 min, 11 MP concentration", "ends on hostile action"),
+                                         seconds=60, companions=2, concentration=True)},
+    "mist_stag": {"mist": _use("place", "Frost", 4, ("3 m mist sphere", "1 min concentration"), ("ambient moisture is present",),
+                               seconds=60, concentration=True, place=dict(radius_m=3, obscures=True))},
+    "sable_moth_swarm": {"veil": _use("place", "Umbra", 2, ("adjacent area visually obscured", "2 MP per round"),
+                                      seconds=None, concentration=False, place=dict(adjacent=True, obscures=True))},
+    "mirror_beast": {"duplicate": _use("place", "Umbra", 4, ("one visual duplicate for 1 min", "interaction exposes"),
+                                       seconds=60, concentration=False, place=dict(illusion=True))},
+    "mirror_sphinx": {"illusion": _use("place", "Umbra", 11, ("complex illusion 10 m radius", "up to 1 min", "INT+Umbra rank5"),
+                                       seconds=60, concentration=True, place=dict(illusion=True, radius_m=10))},
+    "frost_hare": {"freeze": _use("place", "Frost", 2, ("freeze existing puddle behind it", "1 min", "AGI+Acrobatics DC12"),
+                                  ("an existing puddle lies behind it",), seconds=60, concentration=False, place=dict(dc=12))},
+    "flame_elemental": {"ignite": _use("ignite", "Flame", 0, ("ignite suitable matter",), ("the matter is flammable and within reach",))},
+    "lantern_moth": {"light": _use("light", "Radiance", 0, ("gentle light within 3 m", "voluntary dismissal"), radius_m=3)},
+    "mercy_serpent": {"soothe": _use("soothe", "Radiance", 4, ("suppress one identified mundane poison for 1 min",),
+                                     ("the poison is identified and mundane",), seconds=60)},
+}
+UNLIT = "state:unlit"   # the lantern moth's light while it is voluntarily dismissed: no expiry, ended by relighting
+# A sense finds a creature that sight cannot, inside its authored range and conditions. It never costs an action.
+SENSES = {
+    "giant_bat": dict(sense="echolocation", range_m=20, needs=["no sound suppression lies between them"], states="echolocation within 20 m"),
+    "burrow_wyrm": dict(sense="ground vibration", range_m=15, needs=["the wyrm and the target touch the same ground"], states="ground vibrations 15 m"),
+    "whisper_ray": dict(sense="water vibration", range_m=10, needs=["the target moves in the same water", "no barrier lies between them"],
+                        states="water vibrations within 10 m"),
+    "shark": dict(sense="blood in water", range_m=None, needs=["blood is in nearby water", "the current carries it here"], states="detects blood"),
+    "clockwork_hound": dict(sense="signal tracking", range_m=None, needs=["the target gives a distinctive sound or visible signal"],
+                            states="distinctive audible/visual signals"),
+    "night_owl": dict(sense="dark sight", range_m=30, needs=["the darkness is ordinary"], states="ordinary darkness 30 m"),
+}
+# Passage: what a body may move through. cost 2: half movement. action: it also takes the creature's action.
+PASSAGES = {
+    "rat": dict(through="a rat-sized opening", cost=1, states="rat-sized openings"),
+    "wraith": dict(through="a thin nonwarded wall", cost=2, clear=True, states="thin nonwarded walls at half move, cannot end inside"),
+    "stone_elemental": dict(through="loose gravel", cost=2, action=True, states="action shift through loose gravel at half movement"),
+    "frost_elemental": dict(ice=True, states="ordinary movement on ice unimpeded"),
+    "thorn_maw": dict(roots=True, states="beyond root range unless uprooted"),
+}
+CHARGES = {"boar": dict(damage=2), "bison": dict(damage=2), "stone_ram": dict(damage=2), "giant_boar": dict(damage=0, shove=True)}
+CHARGE_M = 6
+PACK = {"wolf": 1}
+PACK_KG = {"mule": 100}          # an authored capacity; every other body carries by the ordinary STR formula
+CARRIES = ("giant_eagle",)       # may move with the creature it holds, within its carrying capacity
+EXPOSED = {"world_turtle": 2}    # natural DR on a justified called strike at the exposed head or limbs
 
 
 # R-M8-09(b): "next action/attack/check" riders are spent by the next qualifying act and end with the encounter.
 ENCOUNTER_BOUND = ("condition:dread", "condition:hindered", "condition:numbed")
 # R-M8-09(d): turn-bound riders end at the declared boundary of the named combatant ("caster" or "target").
-TURN_BOUND = {"slow": "caster", "slow:through": "target", "dr:turn": "caster"}
+VEIL = "place:sable_moth_swarm.veil"   # kept up one round at a time
+TURN_BOUND = {"slow": "caster", "slow:through": "target", "dr:turn": "caster", VEIL: "caster"}
 TURN_SECONDS = 6   # the six-second turn-equivalent of R-M8-09(f), used where no turn order exists
 
 
@@ -369,6 +438,9 @@ def abilities_of(key, src):
                 and (not spec["seconds"] or "1min" in prose) and (spec["targets"] == 1 or "uptothree" in prose and spec["targets"] == 3)
                 and (spec["hp"] is None or "HP%d" % spec["hp"] in prose), "creature source changed: " + name)
         out[name] = dict(spec)
+    for name, spec in SCENE_ABILITIES.get(key, {}).items():
+        require(all(x in src["special_abilities_text"] for x in spec["states"]), "creature source changed: " + name)
+        out[name] = {x: v for x, v in spec.items() if x != "states"}
     if key in NATURAL:
         a = src["attack"]
         require(a["resolution"] == "magical_attack" and a["attribute"] == "INT" and a["skill"].startswith("current:")
@@ -442,7 +514,7 @@ def program(ref, src):
     for skill, r in extra.get("ranks", {}).items():
         require(skill not in ranks or ranks[skill] <= r, "a stated rank cannot lower the authored rank")
         ranks[skill] = r
-    text = clauses(src)
+    text = text_ = clauses(src)
     blocked, i = {}, 0
     for code, n in parts:
         if code in BLOCKED:
@@ -454,7 +526,7 @@ def program(ref, src):
     require(bool(scopes) == any(c_ == "CHECK" for c_, _ in parts), "creature scope unmapped")
     for name, spec in scopes.items():
         text = src["special_abilities_text"].replace(" ", "")
-        require(name.replace(" ", "") in text.lower() and ("rank%d" % spec["rank"] in text if spec["rank"] else "+%d" % spec["bonus"] in text),
+        require(name.replace(" ", "") in text.lower() and (spec["advantage"] or ("rank%d" % spec["rank"] in text if spec["rank"] else "+%d" % spec["bonus"] in text)),
                 "creature source changed: " + name)
     for code, family in (("DEFEND", ("surge", "shell")), ("MULTI", ("multi",)), ("HEAL", ("heal",))):
         has = any(s["form"] in family for s in ACTIONS.get(key, {}).values()) or (code == "DEFEND" and "builtin_shield" in extra)
@@ -468,6 +540,25 @@ def program(ref, src):
         v = extra["volley"]
         require("%dm" % v["range_m"] in prose and "AGI+rank%d" % v["rank"] in prose and "%dd%dpierce" % v["dice"] in prose
                 and "%dSP" % v["sp"] in prose, "creature source changed: volley")
+    raw = src["special_abilities_text"]
+    forms = {s["form"] for s in SCENE_ABILITIES.get(key, {}).values()}
+    for code, held in (("AREA", "area" in forms), ("TELEPORT", "teleport" in forms), ("SOOTHE", "soothe" in forms),
+                       ("CONCEAL", "conceal" in forms or key == "mimic"), ("PLACE", bool(forms & {"place", "ignite", "light"})),
+                       ("SENSE", key in SENSES), ("PASS", key in PASSAGES), ("CHARGE", key in CHARGES), ("PACK", key in PACK),
+                       ("REACH", key == "giant_elk"), ("CARRY", key in PACK_KG), ("LOCATION", key in EXPOSED)):
+        require(held == any(c_ == code for c_, _ in parts), "creature program unmapped: " + code)
+    for table in (SENSES, PASSAGES):
+        require(key not in table or table[key]["states"] in raw, "creature source changed")
+    if key in CHARGES: require("6 m" in raw and ("resists shove STR+Athletics" if CHARGES[key].get("shove") else "+2 damage") in raw, "creature source changed: charge")
+    if key in PACK: require("ally is adjacent to target, +%d attack" % PACK[key] in raw, "creature source changed: pack")
+    if key == "giant_elk": require("Reach %d m" % attack["reach_or_range_m"] in raw, "creature source changed: reach")
+    if key in PACK_KG: require("Pack capacity %d kg" % PACK_KG[key] in raw, "creature source changed: pack capacity")
+    if key in CARRIES: require("movement while carrying subject to weight" in raw, "creature source changed: carrying")
+    if key in EXPOSED: require("exposed head and limbs DR%d on justified called strike" % EXPOSED[key] in raw, "creature source changed: exposed parts")
+    facts, i = [], 0
+    for code, n in parts:
+        if code == "FACT": facts.append("; ".join(text_[i:i + n]))
+        i += n
     if key in CONFLICTED and ref["version"] == 1:
         blocked["natural attack: " + attack["name"]] = "AUTH-CONFLICT"
     else:
@@ -502,11 +593,12 @@ def program(ref, src):
     require(next(iter(modes.values()))[0] == base and all(
         speed == base or "%d m" % speed in src["special_abilities_text"] for speed, _ in modes.values()),
         "creature source changed: movement modes")
-    return dict(scopes={n: dict(v) for n, v in scopes.items()}, builtin_shield=extra.get("builtin_shield", 0), regen=extra.get("regen", 0),
+    return dict(facts=facts, charge=CHARGES.get(key), pack=PACK.get(key, 0), sense=SENSES.get(key), passage=PASSAGES.get(key),
+                exposed_dr=EXPOSED.get(key), scopes={n: dict(v) for n, v in scopes.items()}, builtin_shield=extra.get("builtin_shield", 0), regen=extra.get("regen", 0),
                 volley=dict(extra["volley"]) if "volley" in extra else None, grapple=dict(grapple) if grapple else None, rider=dict(rider) if rider else None, modes={m: dict(speed=v, media=list(media) if media else None) for m, (v, media) in modes.items()},
-ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
-                  # R-M8-10: the typed terminal state of a nonliving body at 0 HP (None for a living one)
-                  remains=None if src["living"] is True else ("wreck" if src["category"] == "construct" else "destroyed"),
+                ranks=ranks, blocked=blocked, attack=attack, abilities=abilities_of(key, src), living=src["living"] is True,
+                # R-M8-10: the typed terminal state of a nonliving body at 0 HP (None for a living one)
+                remains=None if src["living"] is True else ("wreck" if src["category"] == "construct" else "destroyed"),
                 affinities=named if src["resources"]["mp_max"] else [],
                 traits=dict(extra.get("traits", {})), type_dr=dict(extra.get("type_dr", {})),
                 mundane=tuple(extra.get("mundane", ())), immune_conditions=tuple(extra.get("immune_conditions", ())),
@@ -881,7 +973,7 @@ def turn_start(db, ident, rolls):
     dealt = [_venom(db, ident, actor, item, rolls) for item in pending]
     changed = bool(pending)
     if "creature" in actor:
-        for (key,) in db.execute("select id from effect where caster=? and channel='dr:turn'", (ident,)).fetchall():
+        for (key,) in db.execute("select id from effect where caster=? and channel in ('dr:turn',?)", (ident, VEIL)).fetchall():
             stop_effect(db, key)
         prog = terms(db, actor)
         if prog["regen"]:
@@ -928,7 +1020,7 @@ def injury_eligible(db, actor, terms_):
     require(prog["living"] or terms_["wound"] in NONLIVING_WOUNDS, "no biological injury for a nonliving creature")
 
 
-def protect(db, actor, raw, terms_, flags, ident=None):
+def protect(db, actor, raw, terms_, flags, ident=None, natural=None):
     """Natural DR and authored type traits for a creature target; applied in encounter.damage for every source."""
     prog = terms(db, actor)
     if not prog:
@@ -948,7 +1040,7 @@ def protect(db, actor, raw, terms_, flags, ident=None):
         typed = min((prog["type_dr"].get(t, 0) for t in eligible), default=0)
         from .encounter import protection
         surge = protection(db, ident, "dr:turn") + protection(db, ident, "dr:shell") if ident else 0
-        terms_ = {**terms_, "dr": max(terms_["dr"], prog["natural_dr"]),
+        terms_ = {**terms_, "dr": max(terms_["dr"], prog["natural_dr"] if natural is None else natural),
                   "situational_dr": terms_.get("situational_dr", 0) + typed + surge}
     return out, terms_
 
@@ -1002,7 +1094,9 @@ def ability(db, a, rolls):
     if peek:
         require(form == "shell" or not shelled(db, a["actor"]), "withdrawn into its shell: release it first")
     if form in FORMS:
-        return FORMS[form](db, a, rolls)
+        result = FORMS[form](db, a, rolls)
+        if form in ("restrain", "multi", "area"): e.reveal(db, a["actor"])
+        return result
     fields(a, ("op", "actor", "target", "ability", "distance_m", "reason", "public"),
            ("harm", "target_reaction", "reaction_item", "sight_dependent", "visible", "resistance", "resistance_reaction"))
     label(a["reason"], 2000)
@@ -1061,6 +1155,7 @@ def ability(db, a, rolls):
                       spec.get("against"), terms=resistance)
         landed, crit = not test["met_dc"], False
     e.save(db, ident, beast)
+    e.reveal(db, ident)
     result["applied"] = landed
     if prepared:
         result["resistance_reaction"] = e.spend_item_reaction(db, target, other, prepared)
@@ -1140,6 +1235,10 @@ def dispatch(db, a, rolls):
                 "remaining_ceiling": prog["reward_xp"] - beast["creature"]["rewarded"]}
     if op == "harvest":
         return harvest(db, a, rolls)
+    if op == "creature_sense":
+        return sense(db, a)
+    if op == "see_through":
+        return see_through(db, a, rolls)
     raise ValueError("unknown creature action")
 
 
@@ -1433,7 +1532,343 @@ def builtin_shield(db, actor):
     return prog["builtin_shield"] if prog else 0
 
 
-FORMS = {"restrain": restrain, "surge": surge, "shell": shell, "multi": multi, "heal": heal}
+def _begin(db, a):
+    """The creature, its program and the authored conditions of one scene ability, checked before payment or dice."""
+    from . import encounter as e
+    label(a["reason"], 2000)
+    beast = c.load(db, a["actor"])
+    e.living(beast, True)
+    spec = terms(db, beast)["abilities"][a["ability"]]
+    require(a.get("confirmed", []) == spec["needs"], "the DM confirms exactly: " + ("; ".join(spec["needs"]) or "nothing"))
+    return beast, spec
+
+
+def _timed(db, ident, target, entry, channel, seconds, concentration=False):
+    key = __import__("uuid").uuid4().hex
+    db.execute("insert into scheduled(id,due,prompt,decision,visible) values(?,?,'Private effect expires',0,0)",
+               (key, k.state(db)["seconds"] + seconds))
+    db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",
+               (key, ident, target, entry["id"], entry["version"], channel, 0 if channel.startswith("place:") else 1, int(concentration), key))
+    return key
+
+
+def area(db, a, rolls):
+    """A breath or pressure wave under R-M8-01: the DM declares who is exposed; each resists and takes its own dice."""
+    from . import encounter as e
+    from .atlas import colocated
+    fields(a, ("op", "actor", "ability", "exposed", "reason", "public"), ("excluded", "confirmed"))
+    ident = a["actor"]
+    beast, spec = _begin(db, a)
+    exposed = a["exposed"]
+    require(isinstance(exposed, list) and 1 <= len(exposed) <= 64, "declare the exposed creatures")
+    triggers = {"supernatural_damage", "damage"}
+    for t in exposed:
+        fields(t, ("target", "basis", "distance_m", "harm"), ("resistance", "target_reaction") + (("displacement_feasible",) if spec["push"] else ()))
+        label(t["basis"])
+        require(t["target"] != ident, "the area cannot include its source")
+        require(integer(t["distance_m"], 0) <= spec["size_m"], "beyond the authored area")
+        require(not spec["push"] or type(t.get("displacement_feasible")) is bool, "declare displacement feasibility before rolling")
+        if "resistance" in t: claim(t["resistance"])
+        other = c.load(db, t["target"])
+        e.living(other)
+        e.harm_for(db, other, t["harm"])
+        require(t["harm"]["penetration"] == 0, "this ability does not penetrate armor")
+    ids = [t["target"] for t in exposed]
+    require(len(set(ids)) == len(ids), "a creature is exposed only once")
+    for x in a.get("excluded", []):
+        fields(x, ("target", "reason")); label(x["reason"])
+        require(x["target"] not in ids, "a creature cannot be both exposed and excluded")
+    require(colocated(db, [ident] + ids), "exposed creature is not present")
+    payment = _pay_action(db, ident, beast, spec)
+    spi = c.derived(db, beast)["effective"]["SPI"] if spec["spi"] else 0
+    results = {}
+    for t in exposed:
+        who = t["target"]
+        other = c.load(db, who)   # fresh: an earlier target's reaction may have spent this one's mana
+        if other.get("life") == "dead":
+            results[who] = {"dead": True}
+            continue
+        guard = e.reaction_spell(db, t["target_reaction"], who, other, triggers, {spec["type"]}, rolls, ident) if "target_reaction" in t else None
+        test = resist(db, who, spec["attribute"], spec["dc"], t.get("resistance"), "Resist " + a["ability"], rolls)
+        raw = max(0, rolls.dice("Area ability damage", *spec["dice"], spi))
+        pools = [guard["pool"]] if guard and "pool" in guard else []
+        dealt = e.damage(db, who, other, raw // (2 if test["met_dc"] else 1), spec["type"], t["harm"], rolls, pools=pools, supernatural=True)
+        if pools: guard["absorbed"] = pools[0].get("absorbed", 0)
+        e.save(db, who, other)
+        results[who] = {"resisted": test["met_dc"], "damage": dealt, **({"reaction": guard} if guard else {})}
+        if spec["push"]:
+            results[who]["displaced_m"] = spec["push"] if t["displacement_feasible"] and not test["met_dc"] else 0
+    return {"ability": a["ability"], "payment": payment, "area": {"shape": spec["shape"], "size_m": spec["size_m"]}, "targets": results}
+
+
+def teleport(db, a, rolls):
+    """A short step to a point the DM confirms. A creature that is held cannot teleport out of the hold (S4-03)."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "ability", "distance_m", "at", "confirmed", "reason", "public"))
+    beast, spec = _begin(db, a)
+    label(a["at"], 120)
+    require(integer(a["distance_m"], 1) <= spec["range_m"], "beyond ability range")
+    require("restrained" not in e.movement_held(db, a["actor"]), "release the hold first")
+    payment = _pay_action(db, a["actor"], beast, spec)
+    return {"ability": a["ability"], "payment": payment, "teleported_m": a["distance_m"], "at": a["at"]}
+
+
+def conceal(db, a, rolls):
+    """Visual concealment, on the invisibility every sight-dependent attack already reads; a hostile act ends the actor's own."""
+    from . import encounter as e
+    from .atlas import colocated
+    fields(a, ("op", "actor", "ability", "reason", "public"), ("companions", "confirmed"))
+    ident = a["actor"]
+    beast, spec = _begin(db, a)
+    group = a.get("companions", [])
+    require(isinstance(group, list) and len(group) <= spec["companions"], "too many companions")
+    for t in group:
+        fields(t, ("target", "willing"))
+        require(t["willing"] is True and t["target"] != ident, "each companion must be another, willing creature")
+        e.living(c.load(db, t["target"]))
+    everyone = [ident] + [t["target"] for t in group]
+    require(len(set(everyone)) == len(everyone), "companions must be distinct")
+    require(colocated(db, everyone), "companion is not present")
+    require(not db.execute("select 1 from effect where caster=? and channel='state:invisible'", (ident,)).fetchone(), "already concealed")
+    require(not spec["concentration"] or not e.maintained(db, ident), "already concentrating")
+    payment = _pay_action(db, ident, beast, spec)
+    made = {who: _timed(db, ident, who, beast["creature"]["entry"], "state:invisible", spec["seconds"], spec["concentration"]) for who in everyone}
+    return {"ability": a["ability"], "payment": payment, "concealed": made, "seconds": spec["seconds"]}
+
+
+def place(db, a, rolls):
+    """An effect fixed in the scene (mist, ice, a duplicate, an illusion), recorded like a placed dose with its own lifetime."""
+    from . import encounter as e, features
+    fields(a, ("op", "actor", "ability", "at", "reason", "public"), ("confirmed",))
+    ident = a["actor"]
+    beast, spec = _begin(db, a)
+    label(a["at"], 120)
+    entry = beast["creature"]["entry"]
+    channel = "place:%s.%s" % (entry["id"][9:], a["ability"])
+    require(not db.execute("select 1 from effect where caster=? and channel=?", (ident, channel)).fetchone(), "that effect is still active")
+    require(not spec["concentration"] or not e.maintained(db, ident), "already concentrating")
+    payment = _pay_action(db, ident, beast, spec)
+    if spec["seconds"]:
+        key = _timed(db, ident, ident, entry, channel, spec["seconds"], spec["concentration"])
+    else:   # the moth swarm pays for its veil each round
+        key = _effect(db, ident, ident, entry, channel, 0)
+    features.create_dose(db, key, entry, ident, a["at"], None, spec["place"], None, origin="creature")
+    return {"ability": a["ability"], "payment": payment, "feature": key, "effect_id": key, **spec["place"],
+            **({"seconds": spec["seconds"]} if spec["seconds"] else {"until": "its next turn"})}
+
+
+def ignite(db, a, rolls):
+    """The flame elemental sets suitable matter alight. The row gives no damage, so the fire's consequences are the DM's."""
+    fields(a, ("op", "actor", "ability", "at", "confirmed", "reason", "public"))
+    beast, spec = _begin(db, a)
+    label(a["at"], 120)
+    return {"ability": a["ability"], "payment": _pay_action(db, a["actor"], beast, spec), "ignited": a["at"]}
+
+
+def light(db, a, rolls):
+    """The lantern moth dismisses or renews its light at will: no action, mana or damage."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "ability", "lit", "reason", "public"))
+    ident = a["actor"]
+    beast, spec = _begin(db, a)
+    row = db.execute("select id from effect where target=? and channel=?", (ident, UNLIT)).fetchone()
+    require(type(a["lit"]) is bool and a["lit"] == bool(row), "the light is already in that state")
+    if row:
+        e.stop_effect(db, row[0])
+    else:
+        entry = beast["creature"]["entry"]
+        db.execute("insert into effect values(?,?,?,?,?,?,?,?,?)",
+                   (__import__("uuid").uuid4().hex, ident, ident, entry["id"], entry["version"], UNLIT, 0, 0, None))
+    return {"ability": a["ability"], "lit": a["lit"], "radius_m": spec["radius_m"] if a["lit"] else 0}
+
+
+def soothe(db, a, rolls):
+    """The mercy serpent holds one identified mundane poison back for a minute. Recorded venom waits; it is not cured."""
+    from . import encounter as e
+    fields(a, ("op", "actor", "target", "ability", "distance_m", "toxin", "confirmed", "reason", "public"), ("venom",))
+    ident, target = a["actor"], a["target"]
+    beast, spec = _begin(db, a)
+    label(a["toxin"], 120)
+    require(integer(a["distance_m"], 0) == 0, "a touch: out of range")
+    other = c.load(db, target)
+    e.living(other)
+    biological(db, other, "soothing a poison")
+    item = next((x for x in other.get("delayed", []) if x["id"] == a.get("venom")), None)
+    require("venom" not in a or item, "that venom is not in this body")
+    require(not db.execute("select 1 from effect where target=? and channel='state:poison_held'", (target,)).fetchone(), "a poison is already held back")
+    payment = _pay_action(db, ident, beast, spec)
+    other = c.load(db, target)
+    now = k.state(db)["seconds"]
+    if item:
+        item = next(x for x in other["delayed"] if x["id"] == a["venom"])
+        if "due" in item:
+            item["due"] += spec["seconds"]
+            db.execute("update scheduled set due=? where id=?", (item["due"], VENOM_PREFIX + item["id"]))
+        else:
+            item.setdefault("applied", now)
+            world_venom(db, item, now + spec["seconds"])
+        e.save(db, target, other)
+        return {"ability": a["ability"], "payment": payment, "held": a["toxin"], "venom_due": item["due"]}
+    key = _timed(db, ident, target, beast["creature"]["entry"], "state:poison_held", spec["seconds"])
+    return {"ability": a["ability"], "payment": payment, "held": a["toxin"], "effect_id": key, "seconds": spec["seconds"]}
+
+
+def sees_dark(actor, light_, distance_m):
+    """The night owl's sight in ordinary dim light and ordinary darkness."""
+    entry = (actor.get("creature") or {}).get("entry", {}).get("id", "")
+    return entry == "creature.night_owl" and light_ in ("ordinary_dim", "ordinary_darkness") and distance_m <= SENSES["night_owl"]["range_m"]
+
+
+def sense(db, a):
+    """Whether an authored sense finds a creature: no roll, no action. An attack guided by it is not sight-dependent."""
+    from . import encounter as e
+    from .atlas import colocated
+    fields(a, ("op", "actor", "target", "confirmed", "reason", "public"), ("distance_m",))
+    label(a["reason"], 2000)
+    beast = c.load(db, a["actor"])
+    e.living(beast, True)
+    spec = (terms(db, beast) or {}).get("sense")
+    require(spec, "no authored special sense")
+    require(a["target"] != a["actor"] and colocated(db, [a["actor"], a["target"]]), "the target is not present")
+    c.load(db, a["target"])
+    require(("distance_m" in a) == bool(spec["range_m"]), "declare the distance exactly for a ranged sense")
+    require(not spec["range_m"] or integer(a["distance_m"], 0) <= spec["range_m"], "beyond the authored sense")
+    require(a["confirmed"] == spec["needs"], "the DM confirms exactly: " + "; ".join(spec["needs"]))
+    return {"sense": spec["sense"], "located": a["target"]}
+
+
+def see_through(db, a, rolls):
+    """Investigation against a mirror sphinx's illusion or a still mimic, each side rolling. A tie keeps the deception (D01)."""
+    from . import adjudication as adj, encounter as e, features
+    from .ancestry import skill_bonus
+    from .atlas import together
+    fields(a, ("op", "actor", "reason", "public"), ("feature", "target", "stationary"))
+    label(a["reason"], 2000)
+    who = a["actor"]
+    actor = c.load(db, who)
+    e.living(actor, True)
+    require(("feature" in a) != ("target" in a) and ("stationary" in a) == ("target" in a), "name one illusion or one still creature")
+    if "feature" in a:
+        f = features.row(db, a["feature"])
+        require(json.loads(f["terms"]).get("illusion") and f["source"] == "creature.mirror_sphinx", "nothing here is revealed by investigation")
+        require(features.where(db, who) == f["place"], "the feature is not here")
+        owner = c.load(db, f["owner"])
+        attribute, standing = "INT", 5
+    else:
+        owner = c.load(db, a["target"])
+        together(db, [who, a["target"]])
+        require((owner.get("creature") or {}).get("entry", {}).get("id") == "creature.mimic" and owner["resources"]["hp"] > 0, "that creature does not mimic objects")
+        require(a["stationary"] is True, "a moving mimic is not disguised")
+        attribute, standing = "AGI", e.rank(owner, "Stealth")
+    e.consume_turn(db, who)
+    mine = rolls.dice("See through: Investigation", 1, 20, c.derived(db, actor)["effective"]["INT"] + e.rank(actor, "Investigation") + skill_bonus(actor, "Investigation"))
+    theirs = rolls.dice("See through: deception", 1, 20, c.derived(db, owner)["effective"][attribute] + standing)
+    return {"revealed": mine > theirs, **({"rolls": adj.projection(rolls.records, {"1": "concealed"})} if a["public"] else {})}
+
+
+def attack_scene(db, a, ident, actor, target, other):
+    """The scene terms of one physical attack: a charge, a pack ally, or exposed parts. Checked before payment and dice."""
+    from . import encounter as e
+    from .atlas import colocated
+    claimed = {"charge", "pack_ally", "exposed"} & a.keys()
+    if not claimed:
+        return {}
+    out = {}
+    prog = terms(db, actor) if claimed & {"charge", "pack_ally"} else None
+    require(prog or claimed == {"exposed"}, "only a creature's natural attack has these terms")
+    require(claimed == {"exposed"} or a.get("weapon") is None and a.get("profile") is None, "only a creature's natural attack has these terms")
+    if "charge" in a:
+        spec = prog["charge"]
+        require(spec, "this creature has no charge")
+        fields(a["charge"], ("approach_m",), ("outcome", "creature_scope") if spec.get("shove") else ())
+        require(not spec.get("shove") or a["charge"].get("outcome") in ("displaced", "prone"), "declare what the shove would do")
+        row = db.execute("select moved from combatant where actor=?", (ident,)).fetchone()
+        run = integer(a["charge"]["approach_m"], 0)
+        require(row and CHARGE_M <= run <= row["moved"], "a charge needs 6 m of straight movement this turn, in battle")
+        out["damage"] = spec["damage"]
+        if spec.get("shove"):
+            level, extra = e.rank(other, "Athletics"), 0
+            if "creature_scope" in a["charge"]:
+                floor, extra, _ = scoped(db, other, a["charge"]["creature_scope"], "Athletics", "forced")
+                level = max(level, floor)
+            out["shove"] = dict(outcome=a["charge"]["outcome"], rank=level, extra=extra)
+    if "pack_ally" in a:
+        require(prog["pack"], "this creature has no pack attack")
+        ally = a["pack_ally"]
+        require(ally not in (ident, target), "the ally is a third creature")
+        e.living(c.load(db, ally), True)
+        require(colocated(db, [ident, ally]), "the ally is not present")
+        out["accuracy"] = prog["pack"]
+    if "exposed" in a:
+        spec = terms(db, other)
+        require(a["exposed"] is True and spec and spec["exposed_dr"] is not None and a.get("maneuver") == "called",
+                "a called strike at a creature's authored exposed parts")
+        out["natural"] = spec["exposed_dr"]
+    return out
+
+
+def charge_shove(db, ident, target, other, spec, total, rolls):
+    """The giant boar's hit: the target resists with STR + Athletics against the attack total, or is moved or felled."""
+    from . import adjudication as adj
+    from .ancestry import skill_bonus
+    if other.get("life", "alive") == "dead":
+        return {"applied": False}
+    mine = c.perk_effects(db, other)
+    keys = ("resist_grapple_shove",) + (("resist_prone",) if spec["outcome"] == "prone" else ())
+    extra = spec["extra"] + skill_bonus(other, "Athletics") + sum(sum(mine.get(x, [])) for x in keys)
+    test = rolls.check("Resist the charge", "STR", c.derived(db, other)["effective"]["STR"], spec["rank"], extra, total, who=other)
+    if test["met_dc"]:
+        return {"applied": False}
+    if not db.execute("select 1 from condition_instance where target=? and source=? and kind=?", (target, ident, spec["outcome"])).fetchone():
+        adj.condition(db, target, ident, spec["outcome"], "shove")
+    return {"applied": True, "outcome": spec["outcome"]}
+
+
+def move_scene(db, ident, mover, a, meters):
+    """The scene terms of one battle move. Returns the extra metres spent and what to report."""
+    from . import encounter as e
+    prog = terms(db, mover) or {}
+    spec, out, extra = prog.get("passage") or {}, {}, 0
+    require(("roots" in a) == bool(spec.get("roots")), "declare whether the thorn maw stays in root range" if spec.get("roots") else "no root range applies")
+    if "roots" in a:
+        require(a["roots"] in ("within_range", "uprooted"), "it cannot pursue beyond root range unless uprooted")
+    if "passage" in a:
+        p = a["passage"]
+        require("through" in spec, "no authored passage for this creature")
+        fields(p, ("through", "meters") + (("clear_end",) if spec.get("clear") else ()))
+        require(p["through"] == spec["through"], "this creature passes only through " + spec["through"])
+        require(not spec.get("clear") or p["clear_end"] is True, "it cannot end inside")
+        extra = integer(p["meters"], 0, meters) * (spec["cost"] - 1)
+        if spec.get("action"): e.consume_turn(db, ident)
+        out["passed"] = spec["through"]
+    if "carrying" in a:
+        held = a["carrying"]
+        fields(held, ("target", "weight_kg"))
+        require(prog and mover["creature"]["entry"]["id"][9:] in CARRIES, "this creature does not carry what it holds")
+        require(db.execute("select 1 from condition_instance where target=? and source=? and kind='restrained'", (held["target"], ident)).fetchone(),
+                "it carries only a creature it is grappling")
+        load = integer(held["weight_kg"], 1) * 1000 + c.load(db, held["target"])["carried_g"] + mover["carried_g"]
+        require(load <= c.derived(db, mover)["carry_kg"] * 1000, "too heavy to carry")
+        out["carried"] = held["target"]
+    return extra, out
+
+
+def dm_view(db, actor):
+    """DM scope: a creature's authored prose and every term the engine applies for it, with what is left to the DM."""
+    beast = c.load(db, actor)
+    prog = terms(db, beast)
+    require(prog, "not a creature")
+    src = source(db, beast["creature"]["entry"])
+    view = {x: prog[x] for x in ("modes", "abilities", "scopes", "rider", "grapple", "volley", "charge", "pack", "sense", "passage", "exposed_dr",
+                                 "traits", "type_dr", "facts", "blocked")}
+    attack = {x: str(v) if isinstance(v, Decimal) else v for x, v in prog["attack"].items()}
+    return dict(actor=actor, name=beast["profile"]["name"], entry=beast["creature"]["entry"], authored=src["special_abilities_text"],
+                behavior=src["behavior"], resources=beast["resources"], mode=beast["creature"]["mode"], attack=attack,
+                natural_dr=prog["natural_dr"], **{x: v for x, v in view.items() if v})
+
+
+FORMS = {"restrain": restrain, "surge": surge, "shell": shell, "multi": multi, "heal": heal, "area": area, "teleport": teleport,
+         "conceal": conceal, "place": place, "ignite": ignite, "light": light, "soothe": soothe}
 
 
 # BEGIN GENERATED ANIMAL ELIGIBILITY

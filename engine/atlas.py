@@ -327,8 +327,8 @@ def check_action(db,a):
         together(db,[actor,a["target"]])
     # QA-001/QA-003: every group recipient and every exposed creature must actually be present with the caster
     # (effective presence, including travel), before any payment or roll; a claimed distance is not presence.
-    if op=="cast":
-        for key in ("targets","exposed"):
+    if op in ("cast","creature_ability"):
+        for key in ("targets","exposed","companions","attacks"):
             if isinstance(a.get(key),list):
                 together(db,[actor]+[t.get("target") for t in a[key] if isinstance(t,dict)])
     # A third party casting a reaction for the defender must be with them.

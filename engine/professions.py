@@ -208,7 +208,7 @@ def item_states(db, viewer):
         "select e.*,s.due,s.prompt from effect e join scheduled s on s.id=e.expiry where e.target=? and e.spell like 'consumable.%' "
         "and e.id not in (select effect from feature where effect is not null) order by s.due,e.id", (viewer,))]
     for f in db.execute("select f.*,s.due from feature f left join effect e on e.id=f.effect left join scheduled s on s.id=e.expiry "
-                        "where f.place=? and f.kind='enclosure' order by f.id", (where(db, viewer),)):
+                        "where f.place=? and f.kind='enclosure' and f.origin='dm' order by f.id", (where(db, viewer),)):
         t = json.loads(f["terms"])
         out.append(dict(item=f["source"], effect_on="this place", feature=f["id"], at=f["label"], **t,
                         **({"effect": f["effect"], "ends": f["due"]} if f["effect"] else {})))

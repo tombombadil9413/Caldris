@@ -184,14 +184,19 @@ def main(out):
                          else {"administer to another creature": "P3-OTHER"})
         elif kind == "creature" and ident.removeprefix("creature.") in creatures.PROGRAMS:
             # C1: the pinned row's numbers and natural attack execute; every unmapped prose ability stays blocked.
-            prog = creatures.program(dict(id=ident, version=version), json.loads(doc["data"]["m6_source"], parse_float=Decimal))
-            entry.update(status="tested" if tests[ident] else "mapped", mapping="creatures C1-C3", family_handler="C1.sheet" + ("+C2.ability" if prog["abilities"] else "") + ("+C3.rider" if prog["rider"] else ""),
+            # A reviewed amendment (A1, A3, A5) is the row every new spawn uses, so the ledger reports that revision.
+            raw, revision = doc["data"]["m6_source"], version
+            if version == 1 and ident in creatures.AMENDMENTS:
+                raw, revision = creatures.amended_row(raw, ident), 2
+            prog = creatures.program(dict(id=ident, version=revision), json.loads(raw, parse_float=Decimal))
+            entry.update(status="tested" if tests[ident] else "mapped", mapping="creatures C1-C3, S4", executed_revision=revision, family_handler="C1.sheet" + ("+C2.ability" if prog["abilities"] else "") + ("+C3.rider" if prog["rider"] else ""),
                          covers=["attributes", "skill ranks", "resources", "defenses", "natural DR", "movement", "life",
                                  "typed traits", "reward ceiling", "harvest ceiling"]
                          + (["natural attack"] if prog["attack"]["resolution"] == "physical_attack" else [])
                          + [f"ability:{name}" for name in sorted(prog["abilities"])]
-                         + [f"mode:{m}" for m in prog["modes"]] + (["rider:" + "+".join(sorted(set(prog["rider"]) - {"resist"}))] if prog["rider"] else []),
-                         blocked=prog["blocked"], tests=tests[ident])
+                         + [f"mode:{m}" for m in prog["modes"]] + (["rider:" + "+".join(sorted(set(prog["rider"]) - {"resist"}))] if prog["rider"] else [])
+                         + [x for x in ("charge", "pack", "sense", "passage", "exposed_dr") if prog[x]],
+                         adjudicated=prog["facts"], blocked=prog["blocked"], tests=tests[ident])
         elif kind == "perk" and ident in catalogue_map.PERKS:
             # M8C: credited only as a whole. A perk with any pending or blocked facet is not purchasable.
             prog = catalogue_map.perk_program(dict(id=ident, version=version), doc["data"])

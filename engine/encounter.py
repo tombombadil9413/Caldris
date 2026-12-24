@@ -253,7 +253,7 @@ def absorb(db,ident,parts,raw,pools,magical=None):
     return parts
 
 
-def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False):
+def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),supernatural=False,natural=None):
     harm_terms(terms)
     living(actor)
     indomitable=None
@@ -271,7 +271,7 @@ def damage(db,ident,actor,raw,channel,terms,rolls,traumatic=False,pools=(),super
     require(len(flags)==len(raw) and all(type(f) is bool for f in flags),"one supernatural flag per component")
     if "creature" in actor:  # M8E: natural DR and authored type traits, for every source of harm
         from .creatures import protect
-        raw,terms=protect(db,actor,raw,terms,flags,ident)
+        raw,terms=protect(db,actor,raw,terms,flags,ident,natural)
     shield=protection(db,ident,"ward:"+channel)+(protection(db,ident,"ward:physical") if channel in PHYSICAL else 0)
     # P3: an active resistance effect adds D08's "resistant" trait to that damage type (once: traits do not stack).
     armor, _ = eq.primary_armor(db, actor)
@@ -864,6 +864,9 @@ def cast(db,a,rolls,ritual=False):
         physical=plan["resolve"]=="physical"
         channel="defense" if physical else "resistance"
         dc=view["physical_defense" if physical else "magical_resistance"]+protection(db,target,channel)+(guard or {}).get("defense",0)
+        if not physical and e["channel"]=="dread":
+            from .creatures import fear_guard
+            dc+=fear_guard(other)
         pain,dreaded=afflictions(db,ident)
         dis=dreaded or bool((guard or {}).get("disadvantage")) or impaired(db,ident,a.get("sight_dependent") is True)
         if boolean(a.get("sight_dependent",False)) and not dis: dis=sight_guard(db,target,other)
@@ -1121,7 +1124,7 @@ def dispatch(db,a,aid,slot,rng):
         db.execute("update encounter_guard set active=1")
         result={"order":ids,"round":1,**({"interrupted_rituals":interrupted} if interrupted else {})}
     elif op in ("end_turn","end_battle","move"):
-        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium","ground"))
+        if op=="move": fields(a,("op","actor","public","meters"),("mode","medium","ground","passage","carrying","roots"))
         else: fields(a,("op","actor","public","resolution","reason") if op=="end_battle" else ("op","actor","public"),("encounter_continues",) if op=="end_battle" else ())
         b=db.execute("select turn,round,remaining from battle").fetchone()
         require(b,"no active battle")
@@ -1173,8 +1176,12 @@ def dispatch(db,a,aid,slot,rng):
                 from .features import tangled_metres
                 tangled=tangled_metres(db,row[0],a["ground"],meters)
                 integer(meters+tangled,0,allowance)
+            from .creatures import move_scene
+            passed,beyond=move_scene(db,row[0],mover,a,meters)   # passage, a carried hold, the thorn maw's roots
+            tangled+=passed
+            integer(meters+tangled,0,allowance)
             db.execute("update combatant set moved=?,movement_limit=? where actor=?",(moved+meters+tangled,limit,row[0]))
-            result={"moved_m":meters,**({"spent_m":meters+tangled} if tangled else {}),**({"mode":"flight"} if flying else {})}
+            result={"moved_m":meters,**({"spent_m":meters+tangled} if tangled else {}),**({"mode":"flight"} if flying else {}),**beyond}
             if change:
                 save(db,row[0],mover);result["mode"]=change
         else:
@@ -1314,7 +1321,7 @@ def physical(db,a,rolls,consume=True):
     common=("op","actor","target","public","reason")
     if op=="attack":
         fields(a,common+("harm","weapon","skill","attribute","modifier","advantage","disadvantage"),
-               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless","retaliation_harm"))
+               ("reaction","maneuver","category","defending_item","cover","distance_m","effective_range_m","interceptable","weapon_lot","strenuous","reaction_spell","reaction_item","sight_dependent","supernatural","thrown","rider_harm","rider_resistance","profile","relentless","retaliation_harm","charge","pack_ally","exposed"))
     elif op=="trauma":
         fields(a,common+("harm","category"),("count","sides","flat","components","reaction_spell","cause"))
         require(a.get("cause","other") in ("fall","other"),"unknown trauma cause")
@@ -1333,6 +1340,8 @@ def physical(db,a,rolls,consume=True):
         if "creature" in actor and a.get("weapon") is None:
             from .creatures import rider_scene, terms
             rider_scene(db,bool(((terms(db,actor) or {}).get("rider") or {}).get("numbed")))
+    from .creatures import attack_scene
+    scene=attack_scene(db,a,ident,actor,target,other) if op=="attack" else {}   # charge, pack, exposed parts
     relentless=relentless_terms(db,a,ident,actor,target,other) if "relentless" in a else None
     item_reaction = prepare_physical_item(db, a, other)
     if consume: consume_turn(db,ident)
@@ -1523,7 +1532,7 @@ def physical(db,a,rolls,consume=True):
             if ranged and a["weapon"] is not None and "distance_m" in a and integer(a["distance_m"])>2:
                 moved=db.execute("select moved from combatant where actor=?",(ident,)).fetchone()
                 if moved is not None and moved[0]==0: stationary=perk("stationary_ranged_accuracy")   # Marksman's Eye
-            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain+stationary
+            mod=integer(a["modifier"],-100,100)+accuracy+armor_mod-pain+stationary+scene.get("accuracy",0)
             called=5
             if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]):
                 called-=perk("called_strike_dc_reduction")   # Precision Strike: finesse melee or ranged weapon
@@ -1545,7 +1554,7 @@ def physical(db,a,rolls,consume=True):
             # Brutal Critical: one extra base die after natural-20 doubling (STR melee weapon). Heavy Hitter: +2 once.
             brutal=perk("brutal_critical_dice")+heritage.held(actor).get("savage_dice",0) if hit["double_base_dice"] and stat=="STR" and melee_weapon else 0
             raw=rolls.dice("Base damage",(dice["count"]+(maneuver=="heavy"))*(1+hit["double_base_dice"])+brutal,dice["sides"],
-                           damage_bonus+intrinsic+(perk("heavy_melee_damage") if heavy_melee else 0))
+                           damage_bonus+intrinsic+scene.get("damage",0)+(perk("heavy_melee_damage") if heavy_melee else 0))
             opportunist=None
             if a["weapon"] is not None and (ranged or "finesse" in weapon["properties"]) and adv and not dis:
                 # Opportunist: once per round, 1d6 precision damage on a hit with a finesse or ranged weapon made
@@ -1574,7 +1583,7 @@ def physical(db,a,rolls,consume=True):
         pools=[guard["pool"]] if guard and "pool" in guard else []
         unspent=other.get("ancestry_used")
         harm=damage(db,target,other,raw if isinstance(raw,list) else max(0,raw),channel,terms,rolls,op=="trauma" or a.get("maneuver")=="called",pools,
-                  supernatural=supernatural)
+                  supernatural=supernatural,natural=scene.get("natural"))
         out={"damage":harm,"hit":True}
         if softened is not None: out["fall_reduced"]=softened
         if other.get("ancestry_used")!=unspent: out["relentless_endurance"]=True
@@ -1585,6 +1594,9 @@ def physical(db,a,rolls,consume=True):
             from .creatures import on_hit
             rider=on_hit(db,ident,actor,target,other,a,harm,rolls)
             if rider: out["rider"]=rider
+        if scene.get("shove"):
+            from .creatures import charge_shove
+            out["charge"]=charge_shove(db,ident,target,other,scene["shove"],hit["total"],rolls)
         if op=="attack" and a["weapon"] is not None and "coat" in equipped:
             from .professions import coated_hit
             coat=coated_hit(db,ident,eq.identity(equipped),target,other,harm,rolls)
@@ -1819,9 +1831,11 @@ def audit_world(db):
     now=k.state(db)["seconds"]
     require(not db.execute("select 1 from scheduled where resolved=0 and due<?",(now,)).fetchone(),"overdue unresolved event")
     for row in db.execute("select e.*,s.due,s.resolved from effect e left join scheduled s on e.expiry=s.id"):
-        from .creatures import ENCOUNTER_BOUND, TURN_BOUND, scene_active
+        from .creatures import ENCOUNTER_BOUND, TURN_BOUND, UNLIT, scene_active
         if row["expiry"] is None and row["channel"]=="dr:shell":   # C3: held until released or the battle ends
             require(db.execute("select 1 from combatant where actor=?",(row["target"],)).fetchone() and row["caster"]==row["target"],"orphan shell")
+        elif row["expiry"] is None and row["channel"]==UNLIT:   # a lantern moth's dismissed light, until it relights
+            require(row["caster"]==row["target"] and row["spell"]=="creature.lantern_moth","orphan dismissed light")
         elif row["expiry"] is None and row["channel"] in ENCOUNTER_BOUND:   # R-M8-09(b): ended with the encounter
             require(scene_active(db) and row["caster"]!=row["target"],"orphan encounter rider")
         elif (row["expiry"] or "").startswith("turn:") and row["resolved"]==1:   # R-M8-09(d): ended at a combatant's turn boundary
@@ -1908,7 +1922,7 @@ def maneuver(db,a,rolls):
             extra=0
             if "creature_scope" in t:   # C3c: resisting forced movement (giant elk, stone golem)
                 from .creatures import scoped
-                floor,extra=scoped(db,participant,t["creature_scope"],t["skill"],"forced")
+                floor,extra,_=scoped(db,participant,t["creature_scope"],t["skill"],"forced")
                 level=max(level,floor)
             mine=c.perk_effects(db,participant)
             keys=({"grapple":("grapple_initiate",),"shove":("shove_attack",)} if who=="attacker" else

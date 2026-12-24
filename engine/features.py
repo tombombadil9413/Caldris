@@ -122,12 +122,12 @@ def structure(db, actor, feature):
     return f
 
 
-def create_dose(db, effect, ref, owner, at, hp, terms, subject):
+def create_dose(db, effect, ref, owner, at, hp, terms, subject, origin="dm"):
     place = where(db, owner)
     require(db.execute("SELECT count(*) FROM feature WHERE place=? AND kind='enclosure'", (place,)).fetchone()[0] < PER_PLACE,
             "too many item effects at this place")
     ident = effect or uuid.uuid4().hex
-    _insert(db, ident, "enclosure", "dm", ref, owner, place, at, hp, 0, terms, subject_feature=subject["id"] if subject else None, effect=effect)
+    _insert(db, ident, "enclosure", origin, ref, owner, place, at, hp, 0, terms, subject_feature=subject["id"] if subject else None, effect=effect)
     return ident
 
 
@@ -150,7 +150,8 @@ def end_item_effect(db, a):
     fields(a, ("op", "effect", "reason", "public"))
     label(a["reason"], 2000)
     found = db.execute("SELECT spell,channel FROM effect WHERE id=?", (label(a["effect"]),)).fetchone()
-    require(found and found["spell"].startswith("consumable."), "unknown item effect")
+    require(found and (found["spell"].startswith("consumable.") or found["spell"].startswith("creature.")   # a duplicate touched, dim light lost
+                       and (found["channel"].startswith("place:") or found["channel"] == "state:invisible")), "unknown item effect")
     require(not found["channel"].startswith("lockout:"), "a waiting interval does not end early")
     stop_effect(db, a["effect"])
     return {"ended": a["effect"]}
@@ -168,6 +169,9 @@ def cross_ground(db, a, rolls):
     f = row(db, a["feature"])
     dc = json.loads(f["terms"]).get("dc")
     require(f["kind"] == "enclosure" and dc and f["place"] == where(db, who), "no slippery ground here")
+    from .creatures import terms as creature_terms
+    if ((creature_terms(db, actor) or {}).get("passage") or {}).get("ice"):   # a frost elemental walks on ice unimpeded
+        return {"crossed": True, "prone": False}
     armor, hindered = e.eq.impaired_check(db, actor, {"skill": "Acrobatics", "strenuous": True})
     kept = rolls.check("Cross the ice", "AGI", c.derived(db, actor)["effective"]["AGI"], e.rank(actor, "Acrobatics"),
                        skill_bonus(actor, "Acrobatics") + armor, dc, dis=hindered, who=actor)["met_dc"]
@@ -355,6 +359,8 @@ def player_view(db, place):
     out = []
     for f in db.execute("SELECT id,kind,label,terms,subject_actor,subject_feature FROM feature WHERE place=? ORDER BY id", (place,)):
         t = json.loads(f["terms"])
+        if t.get("illusion"):   # a player learns of an illusion from the fiction or see_through, never from the engine
+            continue
         item = {"feature": f["id"], "kind": f["kind"], "label": f["label"]}
         if f["kind"] == "object":
             item["object"] = t["object"]
@@ -446,6 +452,17 @@ def audit(db):
                     and prog["effect"]["op"] == "seal" and t == {"bonus": eff["power"], "against": ["force", "lockpicking"]}
                     and eff["power"] in {x["effect"]["flat"] for x in [prog, *prog.get("stages", {}).values()] if "effect" in x}
                     and f["hp"] is None and f["dr"] == 0 and f["hold"] is None and f["subject_actor"] is None, "invalid seal feature")
+        elif f["origin"] == "creature":   # what a creature's ability placed: the reviewed ability's own numbers
+            eff = db.execute("SELECT * FROM effect WHERE id=?", (f["effect"],)).fetchone() if f["effect"] else None
+            from .creatures import terms as creature_terms
+            beast = c.load(db, f["owner"])
+            pin = (beast.get("creature") or {}).get("entry")
+            spec = next((s for n, s in creature_terms(db, beast)["abilities"].items()
+                         if eff and s["form"] == "place" and eff["channel"] == "place:%s.%s" % (pin["id"][9:], n)), None) if pin else None
+            require(spec and f["effect"] == f["id"] and (f["source"], f["source_version"]) == (eff["spell"], eff["version"]) == (pin["id"], pin["version"])
+                    and t == spec["place"] and eff["caster"] == eff["target"] == f["owner"] and eff["power"] == 0
+                    and eff["concentration"] == int(spec["concentration"]) and f["hp"] is None and f["dr"] == 0
+                    and f["hold"] is None and f["subject_actor"] is None and f["subject_feature"] is None, "invalid creature effect at a place")
         else:   # what one dose placed: the reviewed program's own numbers, and its effect's owner and strength
             ref = {"id": f["source"], "version": f["source_version"]}
             prog = consumable_program(ref, c.record(db, ref, {"consumable"})) if f["source"] else None

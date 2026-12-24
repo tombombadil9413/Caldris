@@ -125,6 +125,30 @@ The `inventory` view lists `active_items`: every item effect on the player or pl
 - Smoke, dimmed light and suppressed light change nothing by themselves. Apply them through cover and `surroundings`.
 - Windlift applies only to `trauma` with `"cause":"fall"`. When flight expires in the air, adjudicate the fall.
 
+### Creature abilities that depend on the scene
+
+Before running a creature, read `python caldris.py dm-creature '{"actor":"wolf1"}'` (DM scope, never shown to the player). It lists the authored text, every ability name with its `needs`, and `facts` the engine leaves to you. You state circumstances; the engine owns range, mana, dice and duration.
+
+All of these are `creature_ability` with `actor`, `ability`, `reason`, `public`. `confirmed` lists the ability's `needs` word for word; leave it out when there are none.
+
+| Ability | Also needed |
+|---|---|
+| `breath` (dragons), `pressure_wave` (leviathan) | `exposed`: a list of `{"target","basis","distance_m","harm"}`, optional `resistance` and `target_reaction`; the wave also needs `displacement_feasible` |
+| `teleport` | `distance_m`, `at`, `confirmed` |
+| `conceal` | shade fox: `confirmed`; night court stag: `companions` `[{"target","willing":true}]`, up to two |
+| `mist`, `veil`, `duplicate`, `illusion`, `freeze` | `at`; `confirmed` for `mist` and `freeze` |
+| `ignite` | `at`, `confirmed`; you adjudicate what the fire does |
+| `light` (lantern moth) | `lit`: true or false; no action |
+| `soothe` (mercy serpent) | `target`, `distance_m` 0, `toxin`, `confirmed`; `venom` id when recorded |
+
+- On an `attack`: `charge` `{"approach_m":6}` after that much battle movement this turn (giant boar also `outcome`: `prone` or `displaced`); `pack_ally` for a wolf whose ally is beside the target; `exposed: true` on a `called` strike you accept at the world turtle's head or limbs.
+- On a battle `move`: `passage` `{"through","meters"}` with the exact text from `dm-creature` (a wraith also `clear_end: true`); `carrying` `{"target","weight_kg"}` for a giant eagle; `roots` (`within_range` or `uprooted`) on every thorn maw move.
+- `creature_sense` `{"actor","target","confirmed","reason","public"}`, with `distance_m` when the sense has a range: whether echolocation, vibration, blood or a signal finds the target. Do not mark an attack guided by it `sight_dependent`.
+- `see_through` `{"actor","reason","public"}` with `feature` (the sphinx's illusion), or `target` and `stationary: true` (a mimic). Touching the mirror beast's duplicate ends it: use `end_item_effect`.
+- The player's views never list an illusion or duplicate. Do not reveal it, its feature id or a mimic's nature before it is discovered.
+- Mist, the moth veil and moth light change nothing by themselves. Apply them through cover, `disadvantage` and `surroundings`.
+- Water damage uses `trauma` with a `water` component; against the salt horror, only for sustained erosion.
+
 ### Surroundings and ancestry
 
 You state the circumstance and its penalty; the engine decides whether the character's ancestry or an active sight salve changes it. Never apply an ancestry trait yourself as well.

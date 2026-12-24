@@ -481,9 +481,11 @@ def surroundings(db, ident, actor, terms, sighted):
         require(sighted, "lighting affects a sight-reliant check")
         require(p["light"] in LIGHT, "unknown lighting")
         penalty = integer(p["penalty"], 1, 20)
+        from .creatures import sees_dark
         from .professions import sees_by_item
         change -= 0 if (twilight_illumination(db, actor, p["light"], p["distance_m"]) == "ordinary_daylight"
-                        or sees_by_item(db, ident, p["light"], p["distance_m"])) else penalty
+                        or sees_by_item(db, ident, p["light"], p["distance_m"])
+                        or sees_dark(actor, p["light"], p["distance_m"])) else penalty
     if "acclimation" in terms:
         p = terms["acclimation"]
         fields(p, ("environment", "resided_days", "basis"))

@@ -255,8 +255,9 @@ def derived(db, actor):
     bonus["hp"] = bonus.get("hp",0)+heritage.get("hp_per_level",0)*base["level"]
     bonus["magic_resistance"] = bonus.get("magic_resistance",0)+heritage.get("magic_resistance",0)
     if "creature" in actor:  # M8E: the archetype's exact HP where it overrides the formula
-        from .creatures import derived_hp
+        from .creatures import PACK_KG, derived_hp
         base["hp_max"]=derived_hp(db,actor,base["hp_max"])
+        base["capacity_kg"]=PACK_KG.get(actor["creature"]["entry"]["id"][9:],base["capacity_kg"])
     maxima = {"hp":base["hp_max"]+bonus.get("hp",0),"sp":base["sp_max"]+bonus.get("sp",0),
               "mp":base["kindled_mp_max"]+bonus.get("mp",0) if actor["aptitude"]=="Kindled" else None}
     capacity=base["base_arcane_capacity"]+bonus.get("capacity",0)
@@ -545,8 +546,9 @@ def check_terms(db, action, dm=False, *, cause=None):
     floor = 0
     if "creature_scope" in action:   # C3c: an authored creature scope the DM claims covers this check
         from .creatures import scoped
-        floor, extra = scoped(db, actor, action["creature_scope"], action["skill"], context, action.get("against"))
+        floor, extra, keen = scoped(db, actor, action["creature_scope"], action["skill"], context, action.get("against"))
         spell_bonus += extra
+        advantage = advantage or keen
     dc = action["dc"]
     if "opening" in action:
         # M8.3 Arcane Seal: the DM declares that this check opens a present closed container feature by force or

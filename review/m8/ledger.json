@@ -2888,8 +2888,9 @@
    "material.aquamarine@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -2902,12 +2903,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:pressure_wave",
    "mode:swim"
   ],
-  "blocked": {
-   "Storm action pressure wave within 8 m VIT DC22 or displaced 5 m and take 3d6 blunt, success half damage no displacement, 11 MP.": "C-AREA"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_breaths_and_the_pressure_wave",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -2925,7 +2927,8 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -2939,12 +2942,13 @@
    "reward ceiling",
    "harvest ceiling",
    "ability:natural",
+   "ability:teleport",
    "mode:ground"
   ],
-  "blocked": {
-   "action teleport visible 10 m, 4 MP; no ward bypass.": "C-TELEPORT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_teleports_spend_mana_and_the_action",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
   ]
@@ -2964,7 +2968,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -2980,6 +2985,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -3000,8 +3006,9 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3014,13 +3021,15 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:breath",
    "mode:ground",
    "mode:flight"
   ],
-  "blocked": {
-   "Flame breath action 15 m cone 5d6+SPI fire AGI DC22 half, 11 MP; cannot use breath and claw same action.": "C-AREA"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_breaths_and_the_pressure_wave",
+   "test_m8_creature_scenes.py::Scenes.test_a_breath_meets_a_warding_reaction",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3039,7 +3048,8 @@
    "material.mithril@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3054,12 +3064,13 @@
    "harvest ceiling",
    "natural attack",
    "ability:force_blast",
+   "ability:teleport",
    "mode:ground"
   ],
-  "blocked": {
-   "may teleport 10 m as separate action 7 MP.": "C-TELEPORT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_teleports_spend_mana_and_the_action",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
    "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
@@ -3079,7 +3090,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3096,6 +3108,7 @@
    "mode:ground",
    "mode:burrow"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3117,7 +3130,8 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3134,6 +3148,7 @@
    "ability:glare",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3156,7 +3171,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3172,8 +3188,10 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_a_held_creature_cannot_teleport_away",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Grapples.test_grapples_use_the_authored_rank_reach_medium_and_pull"
   ]
@@ -3193,7 +3211,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3207,12 +3226,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "charge"
   ],
-  "blocked": {
-   "After 6 m straight approach +2 damage once per round.": "C-CHARGE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_charges_need_the_run_and_happen_in_battle",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3231,7 +3251,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3245,12 +3266,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "charge"
   ],
-  "blocked": {
-   "After straight 6 m approach, +2 damage on successful tusk attack, once per round.": "C-CHARGE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_charges_need_the_run_and_happen_in_battle",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3268,7 +3290,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3284,6 +3307,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -3303,7 +3327,8 @@
    "material.bronze@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3319,6 +3344,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3341,7 +3367,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3356,12 +3383,13 @@
    "harvest ceiling",
    "natural attack",
    "mode:ground",
-   "mode:burrow"
+   "mode:burrow",
+   "sense"
   ],
-  "blocked": {
-   "detects ground vibrations 15 m only while grounded.": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_senses_find_what_sight_cannot",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3380,7 +3408,8 @@
    "material.shell@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
@@ -3397,6 +3426,7 @@
    "mode:ground",
    "rider:numbed"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3418,7 +3448,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3434,6 +3465,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3455,7 +3487,8 @@
    "material.emberroot@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3472,6 +3505,7 @@
    "ability:shell",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3492,7 +3526,8 @@
    "material.clay@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3508,6 +3543,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m83_features.py::Modifiers.test_comfort_reduces_pain_on_checks_only",
@@ -3529,7 +3565,8 @@
    "material.copper@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3543,12 +3580,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "sense"
   ],
-  "blocked": {
-   "tracks distinctive audible/visual signals, no scent": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_senses_find_what_sight_cannot",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3567,7 +3605,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3584,6 +3623,7 @@
    "mode:ground",
    "mode:swim"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3604,7 +3644,8 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3621,6 +3662,7 @@
    "ability:force",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3642,7 +3684,8 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3659,6 +3702,7 @@
    "ability:force",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3677,7 +3721,8 @@
   "row_sha256": "b3aee1106abf84532e0c3e57d736cec1c95fa2f5728825232df8b79f5f65a258",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3694,6 +3739,7 @@
    "mode:ground",
    "mode:swim"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -3713,7 +3759,8 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3730,10 +3777,10 @@
    "mode:flight",
    "mode:ground"
   ],
-  "blocked": {
-   "sharp distance vision.": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_keen_senses_and_dark_sight_on_checks",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_battle_movement_uses_the_authored_speed",
    "test_m8_creatures.py::Creatures.test_repeated_mode_switches_conserve_the_exact_round_share"
@@ -3754,7 +3801,8 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3771,6 +3819,7 @@
    "ability:roots",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
@@ -3793,7 +3842,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3809,6 +3859,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -3829,7 +3880,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 2,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3842,12 +3894,12 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
+   "natural attack",
    "ability:flame",
    "mode:ground"
   ],
-  "blocked": {
-   "natural attack: Bite": "AUTH-CONFLICT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
    "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -3870,7 +3922,8 @@
    "material.emberglass@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -3883,13 +3936,14 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
+   "ability:ignite",
    "ability:natural",
    "mode:ground"
   ],
-  "blocked": {
-   "can ignite suitable matter.": "C-OBJECT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_moth_light_and_the_elemental_fire",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
@@ -3913,8 +3967,9 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -3927,12 +3982,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:teleport",
    "mode:ground"
   ],
-  "blocked": {
-   "Arcane: teleport up to 10 m to visible empty space, action, 4 MP; no attack in same action.": "C-TELEPORT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_teleports_spend_mana_and_the_action",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -3950,7 +4006,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -3966,10 +4023,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "excellent hearing.": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_keen_senses_and_dark_sight_on_checks",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
@@ -3988,7 +4045,8 @@
    "material.ice_quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -4002,12 +4060,13 @@
    "reward ceiling",
    "harvest ceiling",
    "ability:natural",
-   "mode:ground"
+   "mode:ground",
+   "passage"
   ],
-  "blocked": {
-   "ordinary movement on ice unimpeded": "C-MOVE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_effects_placed_in_the_scene_last_their_written_time",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms"
   ]
@@ -4027,8 +4086,9 @@
    "material.frost_fern@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4041,12 +4101,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:freeze",
    "mode:ground"
   ],
-  "blocked": {
-   "Frost: action freeze existing puddle behind it, 2 MP, 1 min; rapid crossing AGI+Acrobatics DC12.": "C-OBJECT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_effects_placed_in_the_scene_last_their_written_time",
+   "test_m8_creature_scenes.py::Scenes.test_tampered_creature_effects_fail_the_audit",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4064,7 +4126,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
@@ -4081,6 +4144,7 @@
    "mode:ground",
    "rider:chill"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -4102,7 +4166,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4116,12 +4181,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:flight"
+   "mode:flight",
+   "sense"
   ],
-  "blocked": {
-   "acoustic echolocation within 20 m, blocked by sound suppression.": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_senses_find_what_sight_cannot",
+   "test_m8_creature_scenes.py::Scenes.test_a_player_cannot_declare_the_dm_operations",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_battle_movement_uses_the_authored_speed",
    "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
@@ -4142,7 +4209,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4156,12 +4224,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "charge"
   ],
-  "blocked": {
-   "After 6 m straight approach target resists shove STR+Athletics vs attack total on hit.": "C-CHARGE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_giant_boar_shoves_what_it_hits",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4179,7 +4248,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
@@ -4196,6 +4266,7 @@
    "mode:ground",
    "rider:venom"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4215,7 +4286,8 @@
    "material.shell@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4232,6 +4304,7 @@
    "mode:ground",
    "mode:swim"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4251,7 +4324,8 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4268,10 +4342,10 @@
    "mode:flight",
    "mode:ground"
   ],
-  "blocked": {
-   "movement while carrying a grappled subject": "C-CARRY"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_carrying",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4290,7 +4364,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4306,10 +4381,11 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Reach 3 m": "C-REACH"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_giant_boar_shoves_what_it_hits",
+   "test_m8_creature_scenes.py::Scenes.test_a_giant_elk_reaches_three_metres_and_no_further",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Scopes.test_forced_movement_resistance"
   ]
@@ -4328,7 +4404,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4344,6 +4421,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
@@ -4365,7 +4443,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4382,10 +4461,12 @@
    "mode:ground",
    "mode:climb"
   ],
-  "blocked": {
-   "cold exposure affects as ordinary ectotherm.": "C-DM"
-  },
+  "adjudicated": [
+   "cold exposure affects as ordinary ectotherm."
+  ],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_what_is_left_to_the_dm_is_stated_and_only_a4_stays_blocked",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4404,7 +4485,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4421,6 +4503,7 @@
    "mode:ground",
    "mode:climb"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4441,7 +4524,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -4458,6 +4542,7 @@
    "ability:web",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
@@ -4481,7 +4566,8 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4497,6 +4583,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -4518,7 +4605,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4534,10 +4622,13 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Carry capacity per transport rules if trained; not a free mount.": "C-CARRY"
-  },
+  "adjudicated": [
+   "Carry capacity per transport rules if trained; not a free mount."
+  ],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_carrying",
+   "test_m8_creature_scenes.py::Scenes.test_what_is_left_to_the_dm_is_stated_and_only_a4_stays_blocked",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4553,7 +4644,8 @@
   "row_sha256": "d22742e0d5a060bb81dee78fcf5b27809cb0d3a0a3f2254961fff207c92f7f5a",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4569,6 +4661,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4589,7 +4682,8 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4605,6 +4699,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -4626,7 +4721,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -4643,6 +4739,7 @@
    "ability:stone_hide",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -4664,8 +4761,9 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4678,12 +4776,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:light",
    "mode:ground"
   ],
-  "blocked": {
-   "Radiance: emits gentle light within 3 m; voluntary dismissal; no damage from light.": "C-OBJECT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_moth_light_and_the_elemental_fire",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4701,7 +4800,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4718,6 +4818,7 @@
    "mode:ground",
    "mode:climb"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4738,7 +4839,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4755,6 +4857,7 @@
    "mode:ground",
    "mode:flight"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -4776,7 +4879,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -4793,6 +4897,7 @@
    "ability:sweep",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -4814,8 +4919,9 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4828,12 +4934,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:soothe",
    "mode:ground"
   ],
-  "blocked": {
-   "Radiance: action touch suppress one identified mundane poison for 1 min, 4 MP; not permanent cure.": "C-HEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_mercy_serpent_holds_venom_back_for_a_minute",
+   "test_m8_creature_scenes.py::Scenes.test_venom_held_back_in_battle_leaves_the_turn_order",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4851,7 +4959,8 @@
    "material.resin@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4867,10 +4976,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Verdance: biological shape mimics one roughly equal-sized inert object while stationary; opposed disguise vs investigation": "C-CONCEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_deceptions_are_contested_by_investigation",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4888,7 +4997,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -4905,6 +5015,7 @@
    "mode:ground",
    "mode:swim"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -4925,8 +5036,9 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4939,12 +5051,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:duplicate",
    "mode:ground"
   ],
-  "blocked": {
-   "Umbra: action create one visual duplicate for 1 min, 4 MP; interaction exposes duplicate, no forced miss.": "C-CONCEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_effects_placed_in_the_scene_last_their_written_time",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -4963,8 +5076,9 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -4977,13 +5091,15 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:illusion",
    "mode:ground",
    "mode:flight"
   ],
-  "blocked": {
-   "Umbra action complex illusion 10 m radius, 11 MP concentration up to 1 min; investigation vs INT+Umbra rank5 reveals, no mind control.": "C-CONCEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_effects_placed_in_the_scene_last_their_written_time",
+   "test_m8_creature_scenes.py::Scenes.test_deceptions_are_contested_by_investigation",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5002,8 +5118,9 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5016,12 +5133,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:mist",
    "mode:ground"
   ],
-  "blocked": {
-   "Frost: action create 3 m mist sphere from ambient moisture for 1 min concentration, 4 MP; visual obscure only.": "C-CONCEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_effects_placed_in_the_scene_last_their_written_time",
+   "test_m8_creature_scenes.py::Scenes.test_tampered_creature_effects_fail_the_audit",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5040,7 +5159,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5056,10 +5176,10 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "Pack capacity 100 kg": "C-CARRY"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_carrying",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
   ]
@@ -5079,8 +5199,9 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5093,13 +5214,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:conceal",
    "mode:ground"
   ],
-  "blocked": {
-   "Umbra action conceal visual presence of itself and two willing nearby creatures 1 min, 11 MP concentration; ends on hostile action per recipient": "C-CONCEAL",
-   "magical resistance +2 vs fear.": "C-CHECK"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_night_court_hides_two_companions_and_resists_fear",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5118,7 +5239,8 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 2,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5132,12 +5254,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:flight",
+   "sense"
   ],
-  "blocked": {
-   "Umbra: sees ordinary darkness 30 m": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_keen_senses_and_dark_sight_on_checks",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields",
    "test_m8_creatures.py::Scopes.test_scoped_checks_apply_only_where_authored"
@@ -5158,7 +5281,8 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5174,6 +5298,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5194,7 +5319,8 @@
    "material.rawhide@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5210,6 +5336,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5229,7 +5356,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5246,6 +5374,7 @@
    "mode:ground",
    "mode:swim"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5265,7 +5394,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5282,6 +5412,7 @@
    "mode:ground",
    "mode:climb"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5301,7 +5432,8 @@
    "material.paper@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5317,10 +5449,10 @@
    "natural attack",
    "mode:flight"
   ],
-  "blocked": {
-   "water damage": "C-DM"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_water_wears_paper_and_salt",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
   ]
@@ -5340,7 +5472,8 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5358,6 +5491,7 @@
    "mode:ground",
    "mode:flight"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -5378,8 +5512,9 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5392,12 +5527,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:teleport",
    "mode:ground"
   ],
-  "blocked": {
-   "Arcane: teleport to visible clear surface within 5 m, action, 4 MP; no ward bypass.": "C-TELEPORT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_teleports_spend_mana_and_the_action",
+   "test_m8_creature_scenes.py::Scenes.test_a_held_creature_cannot_teleport_away",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5416,7 +5553,8 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5433,6 +5571,7 @@
    "ability:natural",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -5451,7 +5590,8 @@
   "row_sha256": "aa4ae761b95a1fb3862ff9962b59e8261d2f6fff8e1b1351b7372c172773c5cc",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5465,12 +5605,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "passage"
   ],
-  "blocked": {
-   "can pass through rat-sized openings.": "C-MOVE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_passage_costs_and_roots",
    "test_m8_creatures.py::Creatures.test_creature_dm_operations_are_classified_as_dm_adjudication",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_rewards_are_a_bounded_once_only_ceiling"
@@ -5490,7 +5631,8 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5507,6 +5649,7 @@
    "mode:flight",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5527,7 +5670,8 @@
    "material.ink@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5544,6 +5688,7 @@
    "ability:sweep",
    "mode:swim"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5561,7 +5706,8 @@
   "row_sha256": "a9f0cd744e8566f94fc7fc91a587815258ab4d4373bdf268b8c7b34c4c76bb43",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5577,6 +5723,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -5598,7 +5745,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
@@ -5615,6 +5763,7 @@
    "mode:ground",
    "rider:slow"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -5638,8 +5787,9 @@
    "material.veilcap@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5652,12 +5802,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:veil",
    "mode:flight"
   ],
-  "blocked": {
-   "Umbra: adjacent area visually obscured while swarm spends action, 2 MP per round": "C-CONCEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_moth_veil_is_paid_for_each_round",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5676,7 +5827,8 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5692,11 +5844,12 @@
    "natural attack",
    "mode:ground"
   ],
-  "blocked": {
-   "no automatic death from a splash.": "C-DM",
-   "water erosion": "C-DM"
-  },
+  "adjudicated": [
+   "no automatic death from a splash."
+  ],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_water_wears_paper_and_salt",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::ZeroHP.test_every_damage_path_reaches_the_category_state"
   ]
@@ -5715,7 +5868,8 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -5731,6 +5885,7 @@
    "ability:natural",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {
    "physical resistance while incorporeal.": "C-STATE"
   },
@@ -5756,8 +5911,9 @@
    "material.veilcap@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -5770,12 +5926,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:conceal",
    "mode:ground"
   ],
-  "blocked": {
-   "Umbra: action, become visually concealed in dim light for 1 min or until attack; 2 MP; no physical invisibility in full light.": "C-CONCEAL"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_concealment_hides_from_sight_until_a_hostile_act",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5793,7 +5950,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5807,12 +5965,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:swim"
+   "mode:swim",
+   "sense"
   ],
-  "blocked": {
-   "detects blood in nearby water when currents carry it.": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_senses_find_what_sight_cannot",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5830,7 +5989,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5846,6 +6006,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -5872,7 +6033,8 @@
    "material.venom_sample@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C3.rider",
   "covers": [
    "attributes",
@@ -5889,8 +6051,11 @@
    "mode:ground",
    "rider:venom"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_the_mercy_serpent_holds_venom_back_for_a_minute",
+   "test_m8_creature_scenes.py::Scenes.test_venom_held_back_in_battle_leaves_the_turn_order",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Riders.test_venom_waits_for_the_targets_turn_and_is_resisted_where_authored",
    "test_m8_creatures.py::PreRoll.test_ineligible_injury_is_refused_before_rng_on_every_damage_path"
@@ -5911,7 +6076,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5927,6 +6093,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -5947,7 +6114,8 @@
    "material.quartz@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -5961,12 +6129,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "passage"
   ],
-  "blocked": {
-   "Stone action shift through loose gravel at half movement; no passage through intact stone.": "C-MOVE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_passage_costs_and_roots",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -5985,7 +6154,8 @@
    "material.arcane_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6001,6 +6171,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -6023,7 +6194,8 @@
    "material.basalt@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6037,12 +6209,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "charge"
   ],
-  "blocked": {
-   "after 6 m straight run +2 damage; no free extra action.": "C-CHARGE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_charges_need_the_run_and_happen_in_battle",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -6061,8 +6234,9 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -6075,13 +6249,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:breath",
    "mode:ground",
    "mode:flight"
   ],
-  "blocked": {
-   "Storm breath action 20 m line 5d6+SPI lightning AGI DC22 half, 11 MP; no forced movement on successful resistance.": "C-AREA"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_breaths_and_the_pressure_wave",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -6099,7 +6274,8 @@
    "material.resonant_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -6115,6 +6291,7 @@
    "ability:natural",
    "mode:flight"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -6136,7 +6313,8 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -6153,6 +6331,7 @@
    "ability:heal",
    "mode:flight"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -6175,7 +6354,8 @@
    "material.comfrey@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6189,12 +6369,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "passage"
   ],
-  "blocked": {
-   "cannot pursue beyond root range unless uprooted.": "C-MOVE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_passage_costs_and_roots",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -6213,7 +6394,8 @@
    "material.feathers@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 2,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -6226,12 +6408,12 @@
    "typed traits",
    "reward ceiling",
    "harvest ceiling",
+   "natural attack",
    "ability:lightning",
    "mode:flight"
   ],
-  "blocked": {
-   "natural attack: Talon": "AUTH-CONFLICT"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_every_innate_magical_attack_resolves_with_its_authored_terms",
@@ -6253,7 +6435,8 @@
    "material.glowmoss@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -6270,6 +6453,7 @@
    "ability:roots",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -6290,7 +6474,8 @@
    "material.fur@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -6307,6 +6492,7 @@
    "ability:vines",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m81_perk_tranche.py::CreatureHolds.test_escape_artist_applies_to_mundane_creature_holds_only",
@@ -6330,7 +6516,8 @@
    "material.steel@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6346,6 +6533,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
@@ -6366,7 +6554,8 @@
    "material.resonant_crystal@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6380,12 +6569,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:swim"
+   "mode:swim",
+   "sense"
   ],
-  "blocked": {
-   "Storm: detect nearby movement through water vibrations within 10 m, not across barriers.": "C-SENSE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_senses_find_what_sight_cannot",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -6404,8 +6594,9 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
-  "family_handler": "C1.sheet",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
+  "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
    "skill ranks",
@@ -6418,13 +6609,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
+   "ability:breath",
    "mode:ground",
    "mode:flight"
   ],
-  "blocked": {
-   "Frost breath action 15 m cone 5d6+SPI cold VIT DC22 half, 11 MP.": "C-AREA"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_breaths_and_the_pressure_wave",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
   ]
  },
@@ -6442,7 +6634,8 @@
    "material.smokestone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet+C2.ability",
   "covers": [
    "attributes",
@@ -6459,6 +6652,7 @@
    "ability:fear",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_integration.py::Reactions.test_clear_thought_is_one_charged_reaction_before_the_fear_roll",
@@ -6487,7 +6681,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6501,13 +6696,16 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:ground"
+   "mode:ground",
+   "pack"
   ],
-  "blocked": {
-   "When ally is adjacent to target, +1 attack (one bonus only).": "C-PACK"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
    "test_m83_features.py::Modifiers.test_animal_vigor_needs_reviewed_pinned_animal_eligibility",
+   "test_m8_creature_scenes.py::Scenes.test_charges_need_the_run_and_happen_in_battle",
+   "test_m8_creature_scenes.py::Scenes.test_a_wolf_gains_one_for_an_ally_beside_the_target",
+   "test_m8_creature_scenes.py::Scenes.test_a_called_strike_finds_the_turtles_head",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_a_changed_or_unmapped_row_fails_closed",
    "test_m8_creatures.py::Creatures.test_natural_attacks_use_the_authored_profile",
@@ -6533,7 +6731,8 @@
    "material.resin@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6549,6 +6748,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -6569,7 +6769,8 @@
    "material.bone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 2,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6583,12 +6784,14 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:swim"
+   "mode:swim",
+   "mode:ground",
+   "exposed_dr"
   ],
-  "blocked": {
-   "shell DR8 only where shell protects; exposed head and limbs DR2 on justified called strike; no invulnerability.": "C-LOCATION"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_a_called_strike_finds_the_turtles_head",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Magic.test_reviewed_amendments_keep_revision_one_and_change_only_their_fields"
   ]
@@ -6608,7 +6811,8 @@
    "material.moonstone@1"
   ],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6622,12 +6826,13 @@
    "reward ceiling",
    "harvest ceiling",
    "natural attack",
-   "mode:flight"
+   "mode:flight",
+   "passage"
   ],
-  "blocked": {
-   "may pass thin nonwarded walls at half move, cannot end inside.": "C-MOVE"
-  },
+  "adjudicated": [],
+  "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_passage_costs_and_roots",
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers",
    "test_m8_creatures.py::Creatures.test_natural_protection_and_traits_apply_to_every_hit",
    "test_m8_enchantments.py::Enchantments.test_typed_components_preserve_mundane_protection"
@@ -6645,7 +6850,8 @@
   "row_sha256": "fef7f3c00f849ca7c810b2ea6e4d07e21577003bd84c250048b34649a37ba24e",
   "dependencies": [],
   "status": "tested",
-  "mapping": "creatures C1-C3",
+  "mapping": "creatures C1-C3, S4",
+  "executed_revision": 1,
   "family_handler": "C1.sheet",
   "covers": [
    "attributes",
@@ -6661,6 +6867,7 @@
    "natural attack",
    "mode:ground"
   ],
+  "adjudicated": [],
   "blocked": {},
   "tests": [
    "test_m8_creatures.py::Creatures.test_every_archetype_spawns_with_its_exact_authored_numbers"
@@ -34152,6 +34359,7 @@
   "covers": "reaction: absorb max(0,1d4+SPI) of the supernatural damage of one incoming damaging supernatural attack (a spell or a declared supernatural ability; never a mixed hit's mundane part); refined 1d6; mastered may protect a willing creature within 5 m",
   "blocked": {},
   "tests": [
+   "test_m8_creature_scenes.py::Scenes.test_a_breath_meets_a_warding_reaction",
    "test_m8_creatures.py::Magic.test_radiant_ward_reacts_to_a_creature_ability",
    "test_m8_enchantments.py::Enchantments.test_radiant_ward_absorbs_only_the_supernatural_weapon_component",
    "test_m8_qa.py::QA.test_qa003_a_remote_ally_cannot_cast_a_protective_reaction",
