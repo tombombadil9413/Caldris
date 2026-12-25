@@ -63,7 +63,7 @@ def porter(name):
                 perks=[], gear=[])
 
 
-def project(db):
+def project(db, language=False):
     if not kernel.active(db):
         statement = scope.activation_statement(db, launch())["statement"]
         return dict(stage="activate", statement=statement,
@@ -72,9 +72,14 @@ def project(db):
         pc = characters.load(db, "pc")
         place = world.item(db, pc["place"]["id"], "place")
         blocked = host.next_step(db)["required"] is not None or atlas.presence(db, "pc")["kind"] != "place"
-        return dict(stage="play", name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"],
+        roads = ROADS.get(place["id"], {})
+        if language and place["id"] in ("place.varrow.guildhall", "place.varrow.oriel"):
+            from application.language import SQUARE
+            road = "route.varrow.square--" + place["id"].rsplit(".", 1)[1]
+            roads = {SQUARE: road}
+        return dict(stage="play", language=language, name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"],
                     description=place["description"], blocked=blocked,
-                    roads={} if blocked else ROADS.get(place["id"], {}))
+                    roads={} if blocked else roads)
     if db.execute("SELECT 1 FROM creator_draft WHERE id='pc'").fetchone():
         draft = characters.draft_view(db, "pc")
         return dict(stage="review", name=draft["document"]["profile"]["name"],

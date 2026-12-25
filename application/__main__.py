@@ -4,7 +4,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
-from application import opening
+from application import language, opening
 from application.screen import render
 from application.decision import initialize
 
@@ -44,6 +44,8 @@ def serve(game, port, bind="127.0.0.1"):
                 if not 0 < size <= 4096:
                     raise ValueError()
                 form = parse_qs(self.rfile.read(size).decode(), strict_parsing=True)
+                if game.interpreter is not None and set(form) == {"id", "revision", "instruction"}:
+                    form["intent"] = [language.TEXT_PREFIX + value for value in form.pop("instruction")]
                 if game.hollow and set(form) == {"id", "revision", "name"}:
                     form["intent"] = ["name/" + value for value in form.pop("name")]
                 if set(form) != {"id", "revision", "intent"} or any(len(v) != 1 for v in form.values()):
@@ -53,7 +55,7 @@ def serve(game, port, bind="127.0.0.1"):
                 return self.send_error(400)
             except Exception:
                 return self.send_error(503, "Outcome unavailable. Retry the original request.")
-            self.page(result, 200 if result["status"] == "committed" else 409)
+            self.page(result, 409 if result["status"] == "rejected" else 200)
 
     with HTTPServer((bind, port), Handler) as server:
         port = server.server_port
@@ -63,20 +65,27 @@ def serve(game, port, bind="127.0.0.1"):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init-demo", "init-choice-demo", "init-hollow", "state", "serve", "serve-hollow"])
+    parser.add_argument("command", choices=["init-demo", "init-choice-demo", "init-hollow", "state", "serve", "serve-hollow", "serve-language"])
     parser.add_argument("save")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--bind", default="127.0.0.1", choices=["127.0.0.1", "0.0.0.0"])
+    parser.add_argument("--local-model", help="model ID served by a local Chat Completions runtime")
+    parser.add_argument("--model-port", type=int, default=11434)
     args = parser.parse_args()
+    if args.local_model and args.command != "serve-language":
+        parser.error("--local-model requires serve-language")
     if args.command == "init-demo":
         kernel.init(args.save, synthetic=True)
     if args.command == "init-choice-demo":
         initialize(args.save)
     if args.command == "init-hollow":
         opening.initialize(args.save)
-    game = Game(args.save, hollow=args.command == "serve-hollow")
+    interpreter = language.OfflineInterpreter() if args.command == "serve-language" else None
+    if args.local_model:
+        interpreter = language.LocalModelInterpreter(args.local_model, args.model_port)
+    game = Game(args.save, hollow=args.command in ("serve-hollow", "serve-language"), interpreter=interpreter)
     print(json.dumps(game.state()), flush=True)
-    if args.command in ("serve", "serve-hollow"):
+    if args.command in ("serve", "serve-hollow", "serve-language"):
         serve(game, args.port, args.bind)
 
 
