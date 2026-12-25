@@ -68,6 +68,15 @@ class LanguageTravel(unittest.TestCase):
         self.assertEqual(game.submit(key, command, before["revision"]), result)
         self.assertEqual(game.state()["revision"], before["revision"] + 1)
         self.assertEqual(game.screen_state()[0]["opening"]["place"], "Varrow Guild Hall")
-        self.assertEqual(say("back to the square")["status"], "committed")
+        self.assertEqual(say("head back out into the square")["status"], "committed")
+        self.assertEqual(say("head back out into the square")["error"], "You are already in the market square.")
         self.assertEqual(say("I'd like to visit Oriel's scroll shop")["status"], "committed")
         self.assertEqual(game.screen_state()[0]["opening"]["place"], "Oriel’s Scroll Shop")
+
+    def test_return_phrasings_require_an_affirmative_destination(self):
+        interpreter = language.OfflineInterpreter()
+        for text in ["Head back out into the square", "I go back out into the square ", "back to the square"]:
+            self.assertEqual(interpreter.interpret(text, (language.SQUARE,)),
+                             {"kind": "travel", "choice": language.SQUARE})
+        for text in ["Don't head back out into the square", "Head back out into the square and buy a map"]:
+            self.assertEqual(interpreter.interpret(text, (language.SQUARE,)), {"kind": "unsupported"})

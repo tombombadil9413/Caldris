@@ -17,8 +17,8 @@ ALIASES = {
     "Visit Oriel’s Scroll Shop": ("oriel's scroll shop", "oriels scroll shop", "scroll shop", "oriel's", "oriel"),
 }
 TRAVEL_PREFIX = re.compile(
-    r"(?:(?:i(?:'ll| will| want to| would like to|'d like to) |let's )?"
-    r"(?:go|walk|head|return|travel|visit|enter|take me)(?: back)?(?: over)?(?: to| into| inside)? |"
+    r"(?:(?:i(?:'ll| will| want to| would like to|'d like to)? |let's )?"
+    r"(?:go|walk|head|return|travel|visit|enter|take me)(?: back)?(?: out| over)?(?: to| into| inside)? |"
     r"(?:back )?to )?(?:the )?"
 )
 
@@ -57,11 +57,15 @@ class LocalModelInterpreter:
             connection.close()
 
 
+def normalized_travel(instruction):
+    phrase = " ".join(instruction.casefold().replace("’", "'").split())
+    phrase = phrase.rstrip(".!").removeprefix("please ").removesuffix(" please").rstrip(",")
+    return phrase, TRAVEL_PREFIX.sub("", phrase, count=1)
+
+
 class OfflineInterpreter:
     def interpret(self, instruction, options):
-        phrase = " ".join(instruction.casefold().replace("’", "'").split())
-        phrase = phrase.rstrip(".!").removeprefix("please ").removesuffix(" please").rstrip(",")
-        target = TRAVEL_PREFIX.sub("", phrase, count=1)
+        phrase, target = normalized_travel(instruction)
         for option in options:
             if target in ALIASES.get(option, ()):
                 return {"kind": "travel", "choice": option}

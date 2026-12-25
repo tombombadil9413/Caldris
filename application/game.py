@@ -61,6 +61,8 @@ class Game:
         scene = state.get("opening", {})
         if self.interpreter is not None and intent.startswith(language.TEXT_PREFIX):
             text = intent.removeprefix(language.TEXT_PREFIX)
+            if scene.get("place") == "The Square" and language.normalized_travel(text)[1] in language.ALIASES[language.SQUARE]:
+                return [], "You are already in the market square."
             choice, error = language.resolve(self.interpreter, text, scene.get("roads", {}))
             return ([], error) if error else (opening.actions(choice, scene), None)
         actions = player_actions(intent, state)

@@ -15,10 +15,10 @@ from engine import kernel
 def serve(game, port, bind="127.0.0.1"):
     preview_host = os.environ.get("CODEX_PREVIEW_HOST")
     class Handler(BaseHTTPRequestHandler):
-        def page(self, result=None, code=200):
+        def page(self, result=None):
             state, history = game.screen_state()
             body = render(state, history, result).encode()
-            self.send_response(code)
+            self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(body)))
@@ -55,7 +55,7 @@ def serve(game, port, bind="127.0.0.1"):
                 return self.send_error(400)
             except Exception:
                 return self.send_error(503, "Outcome unavailable. Retry the original request.")
-            self.page(result, 409 if result["status"] == "rejected" else 200)
+            self.page(result)
 
     with HTTPServer((bind, port), Handler) as server:
         port = server.server_port
