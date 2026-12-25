@@ -5,7 +5,7 @@ started. This is the review gate, so nothing further happens until the player ha
 
 | | |
 |---|---|
-| Build | `6.0-master-M8.5`, schema 11 |
+| Build | `6.0-master-M8.6`, schema 11 (the M8.5 checkpoint below still opens) |
 | Runtime fingerprint | `a44d2ee590ff7067c6714ed0be3a5f93fc6621b77badc350a5b8bca867cb7b7e` (53 members) |
 | Checkpoint | `checkpoint/Caldris-6.0-master-M8.5-staging.zip`, SHA-256 `2d9443a909aad81952c19a1a373b02805959bd27b6f1ab01ccee4d6b5cd5c7ba`. Inactive, revision 0, no characters, no timers, no private world |
 | Tests | 937 pass on Python 3.12.3 and on 3.13 |

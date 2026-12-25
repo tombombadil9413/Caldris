@@ -4,9 +4,8 @@ Each view is a read-only player projection of the viewer's own character or of f
 viewer. It reuses the existing projection functions, so disclosure rules stay in one place. The engine
 emits data and text; the host decides how to render them. Views are on demand, not per narrative turn.
 """
-import json
 from . import kernel, characters
-from .resolution import fields, identifier, integer, require
+from .resolution import fields, identifier, require
 
 CONTRACT = 1
 

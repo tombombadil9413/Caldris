@@ -2,14 +2,14 @@
 
 **Build 6.0-master-M6.0 · schema 7 · campaign inactive**
 
-The review baseline is M5 commit `d837fcad5cb1390a133fb254648d7d01ae1dcaa4`. The M6 review tag is `m6-review`. The distribution root includes the exact commit in REVIEW-REVISION.txt. The [approved directive](spec/Caldris_6.0_M5_Critique_and_Fix_Directive.md) and [decision register](DECISIONS.md) govern this implementation. M5 remains conditionally accepted and M6 awaits independent review.
+The review baseline is M5 commit `d837fcad5cb1390a133fb254648d7d01ae1dcaa4`. The M6 review tag is `m6-review`. The distribution root includes the exact commit in REVIEW-REVISION.txt. The [approved directive](../../spec/Caldris_6.0_M5_Critique_and_Fix_Directive.md) and [decision register](../../DECISIONS.md) govern this implementation. M5 remains conditionally accepted and M6 awaits independent review.
 
 ## Handoff
 
-* [Authoring guide](authoring/m6/README.md) · [dictionary](authoring/m6/DICTIONARY.md) · [edition schema](authoring/m6/world.schema.json) · [quest schema](authoring/m6/quest.schema.json) · [starter](authoring/m6/template.json) · [example](authoring/m6/synthetic.json) · [map](authoring/m6/synthetic.svg)
-* [Regression output](evidence/m6-tests.txt) records all **181 tests passing in 64.319 seconds** on the development workspace. The suite carries forward 157 tests, adapting outdated assumptions on saturation, provenance, default authorization and schema numbers. The 24 new tests cover the correction ledger and M6 contracts. Examples are synthetic. No campaign creative work was produced.
-* [Transfer evidence](evidence/m6-transfer.json) verifies a fresh restore, source immutability and rejection of gameplay. All 1,316 original stored M5 revisions compare equal, including the six additive retail revisions. The 110 new staged originals bring the totals to 1,240 authored IDs plus 180 derived IDs, 1,420 IDs and 1,426 revisions. The reader found zero actors, drafts, scheduled events, world editions, canon rows, quest instances, journal entries and transactions. Clock and revision remain zero.
-* [Staging receipt](checkpoint/Caldris-6.0-master-M6-staging.receipt.json) covers the compact save. It is distinct from the development ZIP and its independent receipt. The master ZIP contains the full historical checkpoints, original creative archives and reproducible tests.
+* [Authoring guide](../../authoring/m6/README.md) · [dictionary](../../authoring/m6/DICTIONARY.md) · [edition schema](../../authoring/m6/world.schema.json) · [quest schema](../../authoring/m6/quest.schema.json) · [starter](../../authoring/m6/template.json) · [example](../../authoring/m6/synthetic.json) · [map](../../authoring/m6/synthetic.svg)
+* [Regression output](../../evidence/m6-tests.txt) records all **181 tests passing in 64.319 seconds** on the development workspace. The suite carries forward 157 tests, adapting outdated assumptions on saturation, provenance, default authorization and schema numbers. The 24 new tests cover the correction ledger and M6 contracts. Examples are synthetic. No campaign creative work was produced.
+* [Transfer evidence](../../evidence/m6-transfer.json) verifies a fresh restore, source immutability and rejection of gameplay. All 1,316 original stored M5 revisions compare equal, including the six additive retail revisions. The 110 new staged originals bring the totals to 1,240 authored IDs plus 180 derived IDs, 1,420 IDs and 1,426 revisions. The reader found zero actors, drafts, scheduled events, world editions, canon rows, quest instances, journal entries and transactions. Clock and revision remain zero.
+* [Staging receipt](../../checkpoint/Caldris-6.0-master-M6-staging.receipt.json) covers the compact save. It is distinct from the development ZIP and its independent receipt. The master ZIP contains the full historical checkpoints, original creative archives and reproducible tests.
 
 ## Reproduce in a clean directory
 
@@ -44,7 +44,7 @@ python benchmark.py
 | D15 | Immutable editions, stable references, local geometry, directed travel, calendar, staged original ancestry and creature records, baseline and fork. | Machine-readable schema parity, invalid references, weather and speed bounds, one-way links, escaped maps, independent identity, immutable continuation and archive tampering. |
 | D16 | Two editorial passes, 33/16/17 readiness, pinned dependencies, independent stages, indexed deadlines and actor appointments, viewer observations. | All five deadline types, activation consent, offscreen resolution, same-second automatic events ahead of decisions, interrupted travel after restore, journal disclosure and scoped NPC introduction. |
 
-See [corrective tests](tests/test_m5_directive.py), [world tests](tests/test_m6.py), [M4.1 regressions](tests/test_m41_directive.py) and [M5 regressions](tests/test_m5.py).
+See [corrective tests](../../tests/test_m5_directive.py), [world tests](../../tests/test_m6.py), [M4.1 regressions](../../tests/test_m41_directive.py) and [M5 regressions](../../tests/test_m5.py).
 
 ## Operator notes
 
@@ -56,7 +56,7 @@ For DM-only `dm-settlement`, pass customer, kind (actor or account), counterpart
 
 ## Local execution evidence
 
-[World and history](evidence/m6-world.json) includes exact SQLite query plans, sample counts, payload sizes and distributions. Each case has one long-lived NPC and one operating account, plus 1,000 or 10,000 unrelated personas, accounts and open obligations. The large setting has 5,002 places, 5,001 routes, 1,001 NPCs and 1,001 narratives. Technical import took 722.574 ms. The run advanced thirty simulated years while 100,000 unrelated future events remained untouched. Every measured query plan used an indexed search. The benchmark checks for scans and temporary sorts on those queries.
+[World and history](../../evidence/m6-world.json) includes exact SQLite query plans, sample counts, payload sizes and distributions. Each case has one long-lived NPC and one operating account, plus 1,000 or 10,000 unrelated personas, accounts and open obligations. The large setting has 5,002 places, 5,001 routes, 1,001 NPCs and 1,001 narratives. Technical import took 722.574 ms. The run advanced thirty simulated years while 100,000 unrelated future events remained untouched. Every measured query plan used an indexed search. The benchmark checks for scans and temporary sorts on those queries.
 
 | Operation | 10,000 own entries p95 ms | 100,000 own entries p95 ms | Large max bytes |
 |---|---:|---:|---:|
@@ -72,13 +72,13 @@ The first six rows use 200 samples per fixture. The last uses 30. Full checkpoin
 
 | Large fixture operation | Local p95 ms | Budget ms |
 |---|---:|---:|
-| [Dialogue context](evidence/m6-foundation.json) | 0.039 | 100 |
-| [Character check with commit](evidence/m6-characters.json) | 5.150 | 100 |
-| [Attack / Mend / attack spell](evidence/m6-combat.json) | 7.119 / 7.621 / 10.014 | 200 |
-| [Trade with commit](evidence/m6-economy.json) | 9.770 | 200 |
-| [Fractional purchase](evidence/m6-items.json) | 9.537 | 200 |
-| [Thirty wage periods](evidence/m6-economy.json) | 5.033 | 500 |
-| [Six days and three notices](evidence/m6-foundation.json) | 4.753 | 1,000 |
+| [Dialogue context](../../evidence/m6-foundation.json) | 0.039 | 100 |
+| [Character check with commit](../../evidence/m6-characters.json) | 5.150 | 100 |
+| [Attack / Mend / attack spell](../../evidence/m6-combat.json) | 7.119 / 7.621 / 10.014 | 200 |
+| [Trade with commit](../../evidence/m6-economy.json) | 9.770 | 200 |
+| [Fractional purchase](../../evidence/m6-items.json) | 9.537 | 200 |
+| [Thirty wage periods](../../evidence/m6-economy.json) | 5.033 | 500 |
+| [Six days and three notices](../../evidence/m6-foundation.json) | 4.753 | 1,000 |
 
 The large cold CLI p95 was 93.156 ms for context, 94.699 ms for a check, 101.457 ms for finances and 123.369 ms for Mend. Host scheduling and disk writes vary. The JSON reports include maxima. No claim is made about ChatGPT transport, narration or total user latency.
 
@@ -86,4 +86,4 @@ The large cold CLI p95 was 93.156 ms for context, 94.699 ms for a check, 101.457
 
 ChatGPT provides the actual geography, calendar, cultures, history, people, narrative logic and prose. The validator checks data, references and structural constraints. The DM must evaluate political and geographic plausibility, prose conditions, opportunity, visibility, consequence selection and literary quality. The renderer draws a selected scope. Travel uses authored legs, with declared weather fixed for that leg. More complex journeys need explicit legs. Persistent changes and appointments require adjudicated events. The authoring interface accepts full editions. Continuing an existing timeline prohibits replacing established records. A corrected independent baseline can be installed in a fresh database.
 
-M7 retains cross-environment resume, fallback and player interface work. M8 retains all source-specific effect mappings, including the staged population and all deferred M3–M5 families in [the backlog](review/ISSUE-BACKLOG.md), [M5 review](M5-REVIEW.md) and [decision register](DECISIONS.md). Combat binding activation, trigger eligibility, duration, expiration and balance require native mappings. Banking, secured debt, property construction, insolvency, autonomous markets and jurisdiction-specific enforcement remain dependencies. M9 retains integrated campaign simulation and real host acceptance. M10 requires explicit player approval. There is no campaign activation path.
+M7 retains cross-environment resume, fallback and player interface work. M8 retains all source-specific effect mappings, including the staged population and all deferred M3–M5 families in [the backlog](../../review/ISSUE-BACKLOG.md), [M5 review](../../M5-REVIEW.md) and [decision register](../../DECISIONS.md). Combat binding activation, trigger eligibility, duration, expiration and balance require native mappings. Banking, secured debt, property construction, insolvency, autonomous markets and jurisdiction-specific enforcement remain dependencies. M9 retains integrated campaign simulation and real host acceptance. M10 requires explicit player approval. There is no campaign activation path.

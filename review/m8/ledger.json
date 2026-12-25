@@ -533,7 +533,8 @@
   ],
   "blocked": {},
   "tests": [
-   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule"
+   "test_m8_equipment.py::Equipment.test_every_armor_applies_its_dr_and_strength_rule",
+   "test_people.py::Start.test_no_potions_materials_or_overspending"
   ]
  },
  {
@@ -15246,7 +15247,8 @@
    "test_m8_creatures.py::Creatures.test_harvest_needs_remains_a_declared_check_and_respects_the_ceiling",
    "test_m8_enchanting.py::Passive.test_sight_shield_and_compartments",
    "test_m8_equipment.py::Equipment.test_every_item_and_material_is_an_exact_inventory_unit",
-   "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back"
+   "test_m8_workings.py::Specials.test_satchel_and_vault_give_everything_back",
+   "test_people.py::Start.test_no_potions_materials_or_overspending"
   ]
  },
  {

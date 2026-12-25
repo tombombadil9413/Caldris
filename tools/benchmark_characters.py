@@ -8,9 +8,11 @@ import tempfile
 from pathlib import Path
 from benchmark import sample
 from authoring.character_example import content,draft
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import author,characters,kernel
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 
 
 def measure(folder, unrelated):

@@ -3,7 +3,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from zipfile import ZipFile
-from .resolution import ATTRIBUTES, fields, integer, require, label
+from .resolution import ATTRIBUTES, integer, require, label
 from .author import author_import
 
 JSON_NAME="Caldris_6.0_Perk_Catalogue_v0.1.json"

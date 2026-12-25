@@ -8,9 +8,11 @@ import tempfile
 import time
 from pathlib import Path
 from benchmark import sample
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import author,characters as c,kernel as k,spells,perk_review
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
 from test_m3 import fixture_records, draft, MEND, DART, HARM
 

@@ -27,7 +27,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "Caldris-Beta-0.1-Private-Launch"
-DOCS = ("BETA-LAUNCH.md", "BETA-HOST-SETUP.md", "BETA-QUICKSTART.md", "dm/PROTOCOL.md")
+DOCS = ("BETA-LAUNCH.md", "BETA-HOST-SETUP.md", "BETA-QUICKSTART.md", "dm/PROTOCOL.md", "dm/ENCOUNTERS.md")
 TOOL = "host_session.py"
 STAMP = (1980, 1, 1, 0, 0, 0)
 CARRIED = ("world/", "source/", "dm-rulings/")

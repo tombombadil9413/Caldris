@@ -120,7 +120,7 @@ prints raw JSON that the host shows the player unedited.
 
 Player rulings recorded for Beta 0.1: scheduled milestones are settled by the creative author's private DM rulings;
 fixed deadlines expire automatically, subject to the established narrative outcomes; characters start with the
-creation coin only, and equipment comes through play; the calendar is the existing continuous six-day week, and lunar
+creation coin, from which they may buy starting gear (changed on 2026-12-25); the calendar is the existing continuous six-day week, and lunar
 observances stay narrative. Place extensions, workplace hints and the character and adaptive tranches are deferred.
 
 
@@ -129,10 +129,10 @@ observances stay narrative. Place extensions, workplace hints and the character 
   DM rulings for that milestone.
 - **Deadlines.** Absolute fixed deadlines resolve automatically at the authored second. The launch plan's "DM verify
   prerequisites" step has no native counterpart.
-- **Starting kit.** Origins grant a place and the executable ancestries only: no starting gear or innate techniques,
-  because the plan authorizes no inferred possessions or capability. Spells are the engine's own rule (L-01): a new
-  Kindled character may choose tier 1 spells of their own affinities. Characters start with the creation
-  rules' coin.
+- **Starting kit.** Origins grant a place and the executable ancestries only. Gear is the engine's own rule (S10): a new character
+  may buy ordinary weapons, armor and equipment from the creation coin, and `creator-choices` offers nine ready
+  packages under `gear_packages`. Spells are the engine's own rule (L-01): a new
+  Kindled character may choose tier 1 spells of their own affinities. Coin not spent is kept.
 - **Unmapped prose.** Origin context and limitations, workplace hints and place extensions have no native fields, or
   are unconfirmed proposals. They stay with the DM in the private source.
 - **Launch review.** The staged launch carries a conversion self-check as its critical pass. The final package

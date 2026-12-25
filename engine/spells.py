@@ -3,7 +3,6 @@ import copy
 import hashlib
 import json
 import re
-from collections import Counter
 from zipfile import ZipFile
 from .resolution import CURRENTS, fields, integer, require, label, boolean
 

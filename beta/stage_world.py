@@ -9,7 +9,7 @@ The plan (kept in the private workspace, never in Git) names:
               installed baseline and must equal any manifest supplied
   foundation  optional: extra catalogue records the envelope's origins depend on, imported first
 Every step is a native `caldris.py` command on a fresh staging database. The six catalogue imports are pinned to the
-exact source archives below. The campaign stays inactive: staging refuses play, there is no activation command, and the
+exact source archives below; the people come from engine/people.py itself. The campaign stays inactive: staging refuses play, there is no activation command, and the
 workflow confirms zero actors, zero armed timers and a refused gameplay transaction. The receipt holds only counts,
 digests, IDs from readiness errors and command results, never creative text. The first failing step stops the run and
 is named in the receipt; nothing is retried or patched.
@@ -99,6 +99,7 @@ def stage(plan_path):
             actual = sha(ROOT / archive)
             step("pin:" + archive, actual == pin, {"sha256": actual} if actual == pin else {"error": "catalogue archive does not match its pin", "sha256": actual})
             step(command, *cli(db, command, ROOT / archive))
+        step("import-people", *cli(db, "import-people"))   # the rows are the engine's own (engine/people.py)
         pack_path = workspace / f"pack-edition-{edition}.json"   # @file: a whole world exceeds one argument's limit
         pack_path.write_text(json.dumps(envelope["pack"]))
         step("world-check", *cli(db, "world-check", "@" + str(pack_path)))

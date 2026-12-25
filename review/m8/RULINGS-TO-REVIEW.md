@@ -5,8 +5,24 @@ already working as described. To change one, name its number and what you want i
 repeated here; they are in [DECISIONS](../../DECISIONS.md).
 
 **All six open decisions were approved on 2026-12-24** and are built (L-01, S8-00, S8-01, S4-00, B-1, B-4; see
-[DECISIONS](../../DECISIONS.md)). Nothing is waiting for you. Section 9 lists the details I had to settle to build them.
+[DECISIONS](../../DECISIONS.md)). Nothing is waiting for you. **Section 10 is new**: people, rewards and starting gear. Section 9 lists the details I had to settle to build them.
 Of the rest, S4-01, S4-02, S3-01, S3-03 and S2-05 are most worth a look.
+
+## Section 10 · people, rewards and starting gear
+
+You approved these on 2026-12-25 without seeing numbers, so all of the numbers are my choices.
+
+| # | Subject | Ruling | Alternative |
+|---|---|---|---|
+| S10-01 | The nineteen people | Attributes, skills, hit points, gear and spells as in `engine/people.py`. The seven toughest types, from the duelist up, have more hit points than their VIT gives | |
+| S10-02 | Their XP | 15 for a townsperson, 50 for a bandit, 130 for a soldier, 420 for a knight, 650 for an archmage. Set from simulated fights | Any other scale |
+| S10-03 | Difficulty table | Read off simulated fights, 30 per pairing, rounded by hand. It assumes everyone attacks and nobody retreats | |
+| S10-04 | Pay | Errand up to 2 silver, small quest 5–15 silver, dangerous job 20–60 silver, major quest 1–3 gold. Based on the spec's daily wages | Richer or poorer world |
+| S10-05 | Loot | Everything the opponent carries can be taken, at its real condition. Coin and gear leave the body. Not during a battle | Only part of it survives |
+| S10-06 | A named NPC | May take a person's sheet under their own name, if they have no sheet yet | |
+| S10-07 | What a new character may buy | Ordinary weapons, armor, shields, foci and equipment at catalogue price. No potions, materials or enchantments | Packages only |
+| S10-08 | Packages | Burglar, fighter, hunter, mage, scholar, healer, artisan, trader, wanderer; 6 to 22 silver each. The rest of the 50 silver stays as coin | |
+| S10-09 | Worn at the start | The first armor is worn, the first weapon is in hand with a shield, and the rest is carried | |
 
 ## Section 9 · details of the six approved rules
 

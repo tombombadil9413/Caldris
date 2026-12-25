@@ -682,7 +682,7 @@ class Layout(Base):
                 files = {n: z.read(n) for n in z.namelist()}
             manifest = json.loads(files.pop("manifest.json"))
             if dropped:
-                for member in portable.M85_FILES: files.pop(member)
+                for member in portable.M85_FILES | portable.M86_FILES: files.pop(member)
             digests = {n: portable.sha(b) for n, b in files.items()}
             manifest.update(build=build, digests=digests, runtime=portable.fingerprint(digests))
             with ZipFile(self.root / f"{name}.zip", "x") as z:

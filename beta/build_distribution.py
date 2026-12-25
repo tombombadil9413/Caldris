@@ -67,7 +67,7 @@ def build(commit, out, name=NAME):
                           capture_output=True, text=True).stdout.strip()
     files = members(commit)
     for needed in ("caldris.py", "beta/bugreport.py", "beta/stage_world.py", "beta/verify_distribution.py",
-                   "beta/convert_baseline.py", "beta/build_private_package.py", "beta/host_session.py", "dm/PROTOCOL.md", "BETA-LAUNCH.md",
+                   "beta/convert_baseline.py", "beta/build_private_package.py", "beta/host_session.py", "dm/PROTOCOL.md", "dm/ENCOUNTERS.md", "BETA-LAUNCH.md",
                    "BETA-QUICKSTART.md", "BETA-HOST-SETUP.md", "BETA-WORLD-STAGING.md", *KEEP_ARCHIVES):
         if needed not in files:
             raise SystemExit(f"commit {commit[:12]} lacks {needed}")

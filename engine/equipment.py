@@ -6,7 +6,7 @@ from decimal import Decimal
 from zipfile import ZipFile
 from . import quantities as qty
 from . import characters as c
-from .resolution import ATTRIBUTES, fields, identifier, integer, require
+from .resolution import fields, identifier, integer, require
 
 QUALITIES = ("crude", "poor", "standard", "fine", "superior", "masterwork")
 CAPACITY = (1, 3, 6, 10, 16, 24)

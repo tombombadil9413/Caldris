@@ -7,9 +7,11 @@ import sys
 from pathlib import Path
 
 from benchmark import sample
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import accounts, author, commerce, encounter, equipment, kernel, liabilities, social
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from test_m5 import Fixture
 

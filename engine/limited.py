@@ -13,7 +13,7 @@ when the actor completes a further safe eight-hour rest. The audit therefore adm
 import re
 from pathlib import Path
 from . import characters as c, kernel as k
-from .resolution import fields, label, require
+from .resolution import fields, require
 
 SCOPES = ("turn", "round", "encounter", "rest")
 ACTIONS = {"use_perk", "meditate"}

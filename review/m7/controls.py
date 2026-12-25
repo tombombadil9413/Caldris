@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import hashlib, json, platform, sqlite3, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import review_m61  # noqa: E402
 from engine import portable  # noqa: E402
 from engine.kernel import encode  # noqa: E402

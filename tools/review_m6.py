@@ -5,6 +5,8 @@ import hashlib
 import json
 import subprocess
 import sys
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import kernel, characters, portable, catalogue_integration
 
 ROOT = kernel.ROOT

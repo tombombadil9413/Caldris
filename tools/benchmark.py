@@ -10,12 +10,14 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import kernel as k,portable,resolution
 def benchmark_check():
     return {"op":"check","kind":"skill","attribute":"INT","attribute_modifier":2,"proficiency":3,"modifier":0,"dc":15,"stakes":"Classify a synthetic sample","public":True}
 
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 
 def sample(fn,n,prepare=False):
     samples=[];sizes=[]

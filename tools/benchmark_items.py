@@ -5,8 +5,10 @@ import sqlite3
 import sys
 from pathlib import Path
 from benchmark import sample
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import author,encounter,equipment,kernel as k
-sys.path.insert(0,str(Path(__file__).resolve().parent/"tests"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_m4 import M4,ref
 
 

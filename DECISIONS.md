@@ -385,3 +385,17 @@ The attribute bonus counts in every roll and pool. It is not a natural score: it
 | B-4 | Superior work takes twice the recipe's time, masterwork four times. |
 
 How the engine reads the details is in section 9 of RULINGS-TO-REVIEW.
+
+## People, rewards and starting gear
+
+**Player decision, 2026-12-25:** "Do it all", given in answer to the offer to add human enemies, a guide to rewards and
+difficulty, starting gear packages, a simulated party and a file cleanup.
+
+| ID | Approved |
+|---|---|
+| S10-A | Nineteen kinds of people as opponents or allies (`engine/people.py`). They use the character rules, with their own gear, coin and spells. |
+| S10-B | Loot: the DM may hand a character what a beaten or yielding opponent carries. |
+| S10-C | Coin rewards: the DM may pay a character once per source, from a payer's purse or as new coin. |
+| S10-D | Starting gear: a new character may spend the creation coin (5,000 copper) on ordinary catalogue weapons, armor, shields, foci and equipment. Nine packages are offered. This replaces "creation coin only". |
+
+The numbers are mine and are listed in section 10 of RULINGS-TO-REVIEW.

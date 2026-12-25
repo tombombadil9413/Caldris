@@ -24,7 +24,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="plain text response")
     parser.add_argument("--db",default="state.sqlite")
-    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","verify-migrate","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST+BUG_REPORTS)
+    parser.add_argument("command",choices=("init","init-fixture","status","transact","context","audit","import","entry","preview","draft","route","export","restore","contracts","cast-quote","concentration","import-perk-review","import-people","import-dm","migrate-m1","migrate-m2","migrate-m3","draft-view","sheet","respec-quote","creator-contract","creator-choices","inventory","import-equipment","adjudicate","import-enchantments","import-production","material-quote","binding-review","migrate-m4","migrate-m41","market-quote","relationships","finances","dm-social","migrate-m5","migrate-m6","migrate-m61","verify-restore","verify-migrate","branch","baseline","import-population","world-schema","verify")+WORLD_QUERIES+HOST+BUG_REPORTS)
     parser.add_argument("args",nargs="*")
     args=parser.parse_args()
     cmd=args.command
@@ -87,6 +87,9 @@ def main():
         if cmd=="import-population":
             from engine.catalogue_integration import import_population
             return import_population(db,args.args[0])
+        if cmd=="import-people":
+            from engine.people import import_people
+            return import_people(db)
         if cmd=="verify": return portable.validate(db)
         if cmd in ("world-import","branch","baseline"):
             from engine import world

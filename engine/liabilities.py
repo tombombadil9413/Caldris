@@ -1,5 +1,5 @@
 """Indexed exact commercial balances. Receivables never offset other creditors."""
-from . import kernel, quantities
+from . import quantities
 from .resolution import identifier, label, require
 
 FACTOR = 100**4

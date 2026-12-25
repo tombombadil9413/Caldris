@@ -88,3 +88,13 @@ Time grows with what the character carries, hardly with the length of the histor
 - Some scenes depend on the DM's judgement. The engine records those rulings and cannot check them.
 
 No player decision is open: the last six were approved after this review and are built ([DECISIONS](DECISIONS.md)). M10, the private release, needs explicit approval.
+
+## People, rewards and starting gear (added 2026-12-25)
+
+- Nineteen kinds of people fight with the character rules. [people.py](review/m9/people.py) ran 30 fights for each pairing of three
+  heroes, four levels and 27 opponent groups, and of two and three heroes against six groups ([results](review/m9/people.json)). A level 1
+  shield fighter beats one bandit 97% of the time and two 40%. With an archer and a mage beside them, four bandits fall 67% of the time.
+- The first simulated party found no engine fault. It shows that allies matter more than levels early on.
+- The simulator now also uses people, allies, looting, starting packages and coin rewards.
+- The engine had no lawful way to pay a character for a quest. `award_coin` is new.
+- The build is now `6.0-master-M8.6`. M8.5 saves restore under their own layout.

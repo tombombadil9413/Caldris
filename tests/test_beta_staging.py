@@ -62,7 +62,7 @@ class StagingWorkflow(unittest.TestCase):
         self.assertNotIn(SECRET, stored)
         self.assertEqual(json.loads(stored)["archive_sha256"], receipt["archive_sha256"])
         names = [s["step"] for s in receipt["steps"]]
-        for expected in ("init", "import-foundation", "import-population", "world-check", "world-import",
+        for expected in ("init", "import-foundation", "import-population", "import-people", "world-check", "world-import",
                          "dm-manifest", "world-ready", "verify", "play-refused", "inactive", "export"):
             self.assertIn(expected, names)
 

@@ -6,7 +6,7 @@ from zipfile import ZipFile
 from . import author, quantities as qty
 from .kernel import encode, lookup
 from .professions import ENCHANT_SECONDS, ITEM_COST, TIER_DC
-from .resolution import CURRENTS, fields, identifier, integer, label, require
+from .resolution import CURRENTS, identifier, integer, label, require
 
 MODES={"passive":"self_sustaining","activated":"self_sustaining","permanent_utility":"self_sustaining",
        "charged":"charges","triggered_charged":"charges","mana_activated":"personal_mana","reservoir":"reservoir"}
@@ -200,7 +200,6 @@ def binding_review(db,actor_id,lot_id,binding_ref):
     require(definition["kind"]=="enchantment" and "catalogue_source" in definition["data"],"authored enchantment required")
     src=json.loads(definition["data"]["catalogue_source"])
     category=src["vessel_category"]
-    data=vessel["data"]
     form="needs authored compatibility"
     if category in ("weapon","focus","shield","armor"):
         form="matching class" if vessel["kind"]==category else "incompatible class"
@@ -224,7 +223,11 @@ def binding_review(db,actor_id,lot_id,binding_ref):
 
 def population_record(src):
     from .kernel import ROOT
+    from . import people
     raw = source_text(src)
+    if people.key_of(src):   # S10: the engine's own rows
+        require(raw == people.raw(people.key_of(src)), "unreviewed population source")
+        return people.record(people.key_of(src))
     digest = hashlib.sha256(raw.encode()).hexdigest()
     if src["revision"] == 2:   # approved authoring A1/A3/A5: a reviewed creature amendment with its own pin
         from .creatures import AMENDMENT_PINS

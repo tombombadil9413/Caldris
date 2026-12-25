@@ -6,9 +6,11 @@ import sys
 import time
 from pathlib import Path
 from benchmark import sample
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import atlas,kernel,scope,social,stories,world
 
-sys.path.insert(0,str(Path(__file__).resolve().parent/"tests"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_m5 import Fixture
 from test_m6 import pack
 

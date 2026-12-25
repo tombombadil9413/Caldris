@@ -315,14 +315,14 @@ def starting_actor(db, doc):
         label(rel["connection"])
     for skill in doc["skill_ranks"]:
         known_skill(db,skill,doc["aptitude"])
-    from . import quantities as qty
+    from . import people, quantities as qty
     cost_microcopper = mass_micrograms = 0
     require(isinstance(doc["gear"],list),"gear list required")
     distinct([line["entry"] for line in doc["gear"]])
     for line in doc["gear"]:
         fields(line,("entry","count"),("micros",))
         data = record(db,line["entry"],GEAR)
-        require(line["entry"] in origin["gear"] and "price_c" in data,"unpriced or inaccessible starting gear")
+        require("price_c" in data and (line["entry"] in origin["gear"] or people.offered(db,line["entry"])),"unpriced or inaccessible starting gear")
         units=qty.validate(line,kernel.lookup(db,**line["entry"]))
         latest = kernel.lookup(db, line["entry"]["id"])
         # Keep the chosen item revision, while applying the published retail correction to new acquisitions.
@@ -332,6 +332,7 @@ def starting_actor(db, doc):
         mass_micrograms+=data["mass_g"]*units
     spent=(cost_microcopper+qty.SCALE//2)//qty.SCALE
     mass=(mass_micrograms+qty.SCALE-1)//qty.SCALE
+    require(spent<=5000,f"starting gear costs {spent} copper, over the budget of 5000")
     budget = creation_budget(doc["level"],doc["stats"],doc["aptitude"],doc["affinities"],doc["skill_ranks"],spent)
     distinct(doc["spells"])
     spell_refs=list(doc["spells"])
@@ -350,6 +351,7 @@ def starting_actor(db, doc):
         points += 0 if innate else max(1,data["tier"])
     require(points<=budget["spell_points_available"],"starting spell budget exceeded")
     actor = {k:doc[k] for k in ("profile","origin","ancestry","place","relationships","stats","aptitude","affinities","perks","gear","spells")}
+    if any(line["entry"] not in origin["gear"] for line in doc["gear"]): actor["gear"]=people.ready(db,doc["gear"])
     if selection is not None: actor["ancestry_selection"]=selection
     actor.update(spells=spell_refs,xp=budget["lifetime_xp"], bonus_points=0, copper=budget["remaining_copper"],
                  skills={k:{"allocated":r,"earned_units":0} for k,r in doc["skill_ranks"].items() if r},
@@ -393,7 +395,8 @@ def creator_choices(db, ident):
             data=record(db,ref,{"spell"})
             if data["tier"]<=3 and data["int_gate"]<=doc["stats"]["INT"] and not data["requirements"]:
                 pool.append(ref)
-    return {"level":[1,2,3,4],"attributes":ATTRIBUTES,"aptitudes":["Kindled","Unkindled"],
+    from .people import packages
+    return {"gear_packages":packages(db),"level":[1,2,3,4],"attributes":ATTRIBUTES,"aptitudes":["Kindled","Unkindled"],
             "currents":CURRENTS if doc.get("aptitude")=="Kindled" else [],
             "ancestry":origin.get("ancestries",[]),"place":origin.get("places",[]),
             "ancestry_options":heritage_options(db,origin.get("ancestries",[])),
@@ -637,7 +640,7 @@ def linked_modifiers(db, action, actor, context):
     benefits never stack (the strongest applies); a one-use benefit is consumed by this legal roll."""
     ids, subject = action.get("linked"), action.get("subject")
     require(isinstance(ids, list) and 0 < len(ids) <= 8 and len(set(ids)) == len(ids) and subject is not None, "declare the linked benefits and their subject")
-    other = load(db, label(subject))
+    load(db, label(subject))   # refuses an unknown subject
     from .atlas import colocated
     require(subject == action["actor"] or colocated(db, [action["actor"], subject]), "the subject is not present")
     from .catalogue_map import spell_program

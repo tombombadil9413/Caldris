@@ -1,58 +1,43 @@
 # Caldris 6.0
 
-Build **6.0-master-M8.5**, schema 11, Python standard library and SQLite. Start with [the M8 review](M8-REVIEW.md) for what works, [the M9 review](M9-REVIEW.md) for long play, [the launch guide](BETA-LAUNCH.md) for playing, [the DM protocol](dm/PROTOCOL.md) for operation and DECISIONS.md for binding rulings. No campaign is active.
+A text role-playing game with real rules. A program keeps the world, rolls the dice and saves the game; a chat AI plays
+the narrator. It needs only Python 3.12 or newer. Build **6.0-master-M8.6**, schema 11.
 
-Beta 0.1 players and hosts: see [BETA-QUICKSTART.md](BETA-QUICKSTART.md) for the `Report Bug` command.
+**To play**, read [the launch guide](BETA-LAUNCH.md). The world itself is private and is not in this repository.
 
-## Quick start
+## Where things are
 
-```sh
-python caldris.py verify-restore checkpoint/Caldris-6.0-master-M8.5-staging.zip slot @checkpoint/Caldris-6.0-master-M8.5-staging.receipt.json
-python slot/caldris.py --db slot/state.sqlite look '{}'
-python caldris.py views
-```
+| Path | What it holds |
+|---|---|
+| `caldris.py`, `engine/` | The game |
+| `dm/` | How the narrator runs it: [protocol](dm/PROTOCOL.md), [opponents and rewards](dm/ENCOUNTERS.md) |
+| `beta/`, `BETA-*.md` | Building, checking and starting a playable kit |
+| `authoring/`, `catalogues/` | Writing a world; spells and other rule data |
+| `tests/` | The regression suite |
+| `DECISIONS.md` | Binding rulings |
+| `review/m8/RULINGS-TO-REVIEW.md` | Judgement calls the player can still change |
+| `M8-REVIEW.md`, `M9-REVIEW.md` | What works, and how it holds up in long play |
+| `spec/` | The master design |
+| `review/history/` | Reviews of earlier milestones (M2 to M5 stay at the top because saves include them) |
+| `review/`, `checkpoint/`, `evidence/` | Source catalogues, evidence and earlier builds. The tests read some of these |
+| `tools/` | Old timing and review scripts |
 
-Use `verify-restore` with a separately trusted digest for every resume. `look` opens a session, `turn` commits one guarded intention and returns the new context, and `view` returns player projections with plain text. `verify-migrate` turns a trusted M6 or M6.1 archive into a migrated database with its legacy milestone review queue. `migrate-m61` does the same for a database file already restored.
-
-## M6.1 handoff
-
-[Start with the ChatGPT authoring guide](authoring/m6/README.md) and the [field dictionary](authoring/m6/DICTIONARY.md). The synthetic example is isolated from the checkpoint. The reviewed staging database includes 1,420 distinct IDs and 1,430 revisions, including ten ancestry definitions and 100 creature archetypes. No campaign is active.
-
-```sh
-python caldris.py world-check @authoring/m6/synthetic.json
-python caldris.py restore checkpoint/Caldris-6.0-master-M6.1-staging.zip fresh
-python fresh/caldris.py --db fresh/state.sqlite verify
-```
-
-Use `python caldris.py --db old/state.sqlite migrate-m6 copy.sqlite` with a restored M6 source. The old file remains intact. Reproduce the new scaling workload with `python benchmark_m61.py`. The full review kit includes authoring files and reports. The compact save contains the reader, engine and authoritative snapshot.
-
-## Start in staging
+## Everyday commands
 
 ```sh
-python3 caldris.py --db staging.sqlite init
-python3 caldris.py --db staging.sqlite import-dm dm/Caldris-v0.2.zip
-python3 caldris.py --db staging.sqlite status
-python3 caldris.py --db staging.sqlite export saved.zip
-python3 caldris.py restore saved.zip restored
-python3 restored/caldris.py --db restored/state.sqlite status
+python caldris.py --help                                        # every command
+python caldris.py --db save.sqlite look '{}'                    # where the game stands
+python caldris.py --db save.sqlite export saved.zip             # save, with a receipt
+python caldris.py verify-restore saved.zip folder @saved.receipt.json
+python -m unittest discover -s tests                            # all tests, about ten minutes
 ```
 
-The delivered checkpoint already contains the DM-only authored catalogue and all 150 review-only perks plus the 330 draft equipment/material records. The M4.1 checkpoint adds 100 enchantments, 100 independent binding patterns, 150 manufacturing recipes, 80 consumables and 80 alchemy formulas. To stage perks on a fresh database run python3 caldris.py --db staging.sqlite import-perk-review review/Caldris-Perks-v0.1.zip. Staging refuses gameplay and has no protagonist, world or scene. There is no activation command. Use the development kit in an authorized private workspace. The owner can inspect the archive; the runtime limits what goes into player narration. Imports, entry lookups, audit records and catalogue mappings are privileged DM tools. Public scene context and an individual character's discovered spellbook are separate projections.
+Resume only through `verify-restore`, with a receipt you trust. A save opens only with the engine that made it, or a later
+one that lists its build.
 
-To copy an M2 save forward, restore it with its M2 reader first. Then run `python3 caldris.py --db old/state.sqlite migrate-m2 new.sqlite`. For M4.0 use migrate-m4. For M4.1 use migrate-m41. The M5 checkpoint adds six retail revisions and retains the original records. Source and destination must differ. The reader verifies content and character state before publication. An invalid source remains available for repair. M1 sources use migrate-m1. For M3, restore the archived checkpoint into a new directory and run the current kit’s `python3 caldris.py --db restored/state.sqlite migrate-m3 new.sqlite`. The restored M3 runtime continues to read its original database. Check the archive SHA-256 against the independent receipt before executing transferred code.
+## Rules for changes
 
-## Exercise the synthetic entry points
-
-The example pack contains temporary fixtures for a caster, another independent actor, a versioned origin and synthetic magic. Both actors use the same dispatcher. Follow the commands in dm/EXAMPLE.md. Mechanical state changes go through transact with id, expected_revision and an actions list. Replay the exact request after interruption. Use one scene read and one batch for an ordinary turn. A pure dialogue turn can reuse its cached context.
-
-Read-only commands include finances, relationships, market-quote, inventory, sheet, cast-quote, concentration, draft-view, creator-choices, respec-quote, status and context. Prefix a command with --text for the plain text view. DM-only commands include dm-social, entry, audit, adjudicate, import, import-dm, import-equipment and export. A concealed operation returns only a concealed marker from transact. Full structured terms and RNG remain in the private audit. Do not narrate dice or spend resources until the batch commits.
-
-Production catalogue data and narrative prompts never execute as Python or SQL. The mechanical program uses a closed set of typed operations with bounded dice and explicit specialization. An authored record without an executable mapping is a valid staging record. A cast against such an entry fails before payment. M3-REVIEW.md and dm/EFFECT-CONTRACT.md describe the interface and limitations. Source-only tools, tests and the raw archive reside in the development kit. Portable checkpoints store all imported records in state.sqlite and include the runtime.
-
-Run `python3 -m unittest discover -s tests -v`, `python3 benchmark_combat.py` `python3 benchmark_items.py` `python3 benchmark_m5.py` and `python3 benchmark.py` to reproduce the regression and timing workloads.
-
-## Shared development
-
-The milestone tags are m0-audit, m1-foundation, m2-characters, m3-review, m4-review, m4.1-catalogue-review m5-review and m6-review. They reconstruct the milestones from the verified handoff archives. The checkpoint directory includes the corresponding staging saves. The M4 checkpoint incorporates the approved M3 corrections.
-
-Use topic branches and pull requests for proposed engine changes, independent reviews, authored catalogues, and design amendments. Reference the relevant decision IDs and include executable evidence for mechanical changes. The player approves material rule changes and campaign activation. See spec/ for the master design and catalogues/ for editable authoring sources. The development issue backlog is in review/ISSUE-BACKLOG.md.
+- State changes go through `transact` or `turn`. An unclear or unsupported action is refused, never guessed.
+- Catalogue data never runs as code.
+- The player approves rule changes and campaign activation.
+- No private world data, saves or DM rulings in Git.

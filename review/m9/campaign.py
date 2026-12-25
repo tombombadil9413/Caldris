@@ -28,10 +28,10 @@ import traceback
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 from engine import catalogue_map as cm, characters as c, commerce, creatures as cr, enchanting as en, encounter as e, equipment as eq, host, kernel as k  # noqa: E402
-from engine import portable, professions, scope, views, workings as w  # noqa: E402
+from engine import people, portable, professions, scope, views, workings as w  # noqa: E402
 
 HARM = dict(dr=0, penetration=0, susceptibility="ordinary", wound="acute", lethal=True, injury_dc=15, binary="threshold")
-MONEY = {"trade", "respec", "npc_sheet", "npc_stock", "purchase_materials", "deposit", "withdraw", "settle_pending", "confirm_draft"}
+MONEY = {"spawn_creature", "award_coin", "trade", "respec", "npc_sheet", "npc_stock", "purchase_materials", "deposit", "withdraw", "settle_pending", "confirm_draft"}
 VIEWS = ("sheet", "inventory", "journal", "market", "spellbook", "relationships", "finances", "routes")
 VESSELS = {"clothing": "item.travel_cloak", "footwear": "item.leather_boots", "armor": "armor.leather", "shield": "shield.round", "focus": "focus.arcane_lens_sphere", "melee": "weapon.longsword",
            "tool": "item.tongs", "reins": "item.halter", "container": "item.belt_pouch", "object": "item.compass", "fixture": "item.wash_basin"}
@@ -263,6 +263,11 @@ class Campaign:
                     doc["spells"] = self.r.sample(pool, min(len(pool), draft["review"]["spell_points_available"]))
                     rev = k.transact(self.db, dict(id="draft-spells", expected_revision=rev, actions=[dict(op="edit_draft", actor="pc", changes=dict(spells=doc["spells"]))]))["revision"]
                     if not c.draft_view(self.db, "pc")["confirmable"]: raise SystemExit("starting spells refused")
+                packs = people.packages(self.db)   # S10
+                if packs and self.r.random() < .8:
+                    rev = k.transact(self.db, dict(id="draft-gear", expected_revision=rev, actions=[dict(op="edit_draft", actor="pc", changes=dict(gear=packs[self.r.choice(sorted(packs))]["gear"]))]))["revision"]
+                    if not c.draft_view(self.db, "pc")["confirmable"]: raise SystemExit("starting package refused")
+                    self.stats["starting package"] = 1
                 break
         else: raise SystemExit("no confirmable draft: " + draft.get("invalid", ""))
         k.transact(self.db, dict(id="confirm", expected_revision=rev, actions=[dict(op="confirm_draft", actor="pc", draft_revision=rev, confirm=True)]))
@@ -564,6 +569,7 @@ class Campaign:
         if not step:
             step = dict(transition="develop", stage=self.r.choice(x["developments"])["id"]) if x["developments"] and self.r.random() < .7 else dict(transition="resolve", ending=self.r.choice(x["endings"])["id"])
         self.send(dict(op="story", id=x["id"], basis="Simulated", **step), dm=True)
+        self.send(dict(op="award_coin", actor="pc", copper=self.r.randint(50, 6000), source=f"reward.{self.n}", basis="Simulated"), dm=True)
         self.send(dict(op="journal_entry", viewer="pc", id=x["id"], observed="Simulated note", basis="Simulated"), dm=True)
         self.moment()
 
@@ -575,13 +581,21 @@ class Campaign:
         level = c.derived(self.db, self.me())["level"]
         pool = [key for key in self.ids("creature")]
         limit = 10 + 30 * level
+        folk = [x for x in pool if people.key_of(self.ref(x))]
+        if folk and self.r.random() < .5: pool = folk
         pool = [x for x in pool if cr.source(self.db, self.ref(x))["reward_xp_reference"] <= limit] or pool[:3]
         foes = []
         for _ in range(self.r.choice((1, 1, 1, 1, 2, 3))):
             name = f"x{self.n}"
             if self.send(dict(op="spawn_creature", actor=name, creature=self.ref(self.r.choice(pool)), place=self.me()["place"], name="Simulated beast"), dm=True): foes.append(name)
-        if not foes or not self.send(dict(op="start_battle", actors=["pc", *foes], public=True)): return
+        self.friend = None
+        if folk and self.r.random() < .4:   # an ally for this fight
+            name = f"x{self.n}"
+            if self.send(dict(op="spawn_creature", actor=name, creature=self.ref(self.r.choice(folk)), place=self.me()["place"], name="Simulated ally"), dm=True): self.friend = name
+        side = ["pc"] + [self.friend] * bool(self.friend)
+        if not foes or not self.send(dict(op="start_battle", actors=[*side, *foes], public=True)): return
         self.stats["fights"] += 1
+        self.stats["fights beside an ally"] += bool(self.friend)
         for _ in range(60):
             self.moment()
             if not self.db.execute("select 1 from battle").fetchone(): break
@@ -590,7 +604,7 @@ class Campaign:
             if not up or not self.able("pc"): break
             if not self.db.execute("select boundary_pending from battle").fetchone()[0]:
                 if who == "pc": self.my_turn(self.r.choice(up))
-                elif self.able(who): self.beast_turn(who)
+                elif self.able(who): self.beast_turn(who, self.r.choice(up) if who == self.friend else self.r.choice([x for x in side if self.able(x)]))
             if self.send(dict(op="end_turn", actor=who, public=True)) is None: self.wild or self.find("STUCK", "end_turn", scrub(self.error or ""))
         row = self.db.execute("select actor from combatant where position=(select turn from battle)").fetchone()
         if row and self.send(dict(op="end_battle", actor=row[0], public=True, resolution="victory" if self.able("pc") else "withdrawal", reason="Simulated"), dm=True) is None:
@@ -602,6 +616,7 @@ class Campaign:
                 if self.me(x).get("life") != "dead":
                     self.send(dict(op="decisive", actor="pc", target=x, defenseless=True, feasible=True, unprotected=True, uncertainty=False, reason="Simulated", outcome="dead", public=True), dm=True)
                 self.harvest(x, src)
+                self.loot(x)
         self.recover()
 
     def able(self, who):
@@ -622,7 +637,7 @@ class Campaign:
         roll = self.r.random()
         if roll < .1: a["maneuver"] = self.r.choice(("power", "precise", "called", "cleave", "aggressive"))
         elif roll < .2:
-            return self.send(dict(op="maneuver", name="shield_wall", actor="pc", allies=[], adjacent=True, public=True)) if self.r.random() < .2 else self.send(dict(op="maneuver", name=self.r.choice(("shove", "grapple", "disarm")), actor="pc", target=target, public=True, outcome=self.r.choice(("prone", "displaced", "restrained", "disarmed", "2 m")),
+            return self.send(dict(op="maneuver", name="shield_wall", actor="pc", allies=[self.friend] * bool(self.friend and any(k.lookup(self.db, **g["entry"])["kind"] == "shield" for g in self.me(self.friend)["gear"])), adjacent=True, public=True)) if self.r.random() < .2 else self.send(dict(op="maneuver", name=self.r.choice(("shove", "grapple", "disarm")), actor="pc", target=target, public=True, outcome=self.r.choice(("prone", "displaced", "restrained", "disarmed", "2 m")),
                                   opposition=dict(attribute="STR", skill="Athletics")), dm=True)
         self.fit(a, target)
 
@@ -630,18 +645,44 @@ class Campaign:
         row = self.me(target).get("creature")
         return HARM if not row or cr.source(self.db, row["entry"])["living"] else dict(HARM, wound="structural")
 
-    def beast_turn(self, who):
+    def beast_turn(self, who, target="pc"):
         src = cr.source(self.db, self.me(who)["creature"]["entry"])
+        if people.key_of(self.me(who)["creature"]["entry"]):
+            self.stats["turns by people"] += 1
+            if self.me(who)["spells"] and self.r.random() < .7 and self.person_casts(who, target): return
+            arms = [x for x in people.strikes(self.db, self.me(who)) if x["location"] in ("right", "left", "both")]
+            if arms:
+                x = arms[0]
+                self.fit(dict(op="attack", actor=who, target=target, reason="Simulated", weapon=x["weapon"], skill=x["skill"], attribute=x["attribute"], modifier=0, advantage=False,
+                              disadvantage=False, harm=self.harm(target), public=True), target)
+                empty = next((g for g in self.me(who)["gear"] if g.get("unloaded")), None)
+                if empty: self.send(dict(op="reload", actor=who, weapon_lot=eq.identity(empty), public=True))
+                return
         a = src["attack"]
         view = cr.dm_view(self.db, who)
         names = [x.get("ability") or x.get("name") for x in view.get("abilities", [])] if isinstance(view.get("abilities"), list) else list(view.get("abilities", {}))
         if names and self.r.random() < .4:
             name = self.r.choice(names)
-            if self.fit(dict(op="creature_ability", actor=who, ability=name, reason="Simulated", public=True), "pc") is not None:
+            if self.fit(dict(op="creature_ability", actor=who, ability=name, reason="Simulated", public=True), target) is not None:
                 self.stats["creature abilities"] += 1
                 return
             if "use creature_ability" in (self.error or ""): return
-        self.fit(dict(op="attack", actor=who, target="pc", reason="Simulated", weapon=None, skill=a["skill"], attribute=a["attribute"], modifier=0, advantage=False, disadvantage=False, harm=HARM, public=True), "pc")
+        self.fit(dict(op="attack", actor=who, target=target, reason="Simulated", weapon=None, skill=a["skill"], attribute=a["attribute"], modifier=0, advantage=False, disadvantage=False, harm=self.harm(target), public=True), target)
+
+    def person_casts(self, who, target):
+        ref = self.r.choice(self.me(who)["spells"])
+        prog, spec = self.spec(ref)
+        area = dict(shape=prog["area"]["shapes"][0], exposed=[dict(target=target, basis="Simulated", harm=self.harm(target))]) if "area" in prog else None
+        for extra in ([area] if area else [dict(target=target, harm=self.harm(target)), dict(target=target), dict(target=who)]):
+            if self.fit(dict(op="cast", actor=who, public=True, **{**spec, "vitality": False, **extra}), target):
+                self.stats["casts by people"] += 1
+                return True
+
+    def loot(self, x):
+        body = self.me(x)
+        if not people.key_of(body["creature"]["entry"]): return
+        lots = [dict(lot=eq.identity(g), new_lot=f"l{self.n}-{i}", count=g["count"]) for i, g in enumerate(body["gear"]) if self.r.random() < .3]
+        if self.send(dict(op="loot", actor="pc", target=x, lots=lots, copper=body["copper"], basis="Simulated"), dm=True) and lots: self.stats["looted"] += 1
 
     def harvest(self, x, src):
         if not src["harvest_candidates"] or self.r.random() < .4: return

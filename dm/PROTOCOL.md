@@ -137,6 +137,10 @@ The `inventory` view lists `active_items`: every item effect on the player or pl
 - Smoke, dimmed light and suppressed light change nothing by themselves. Apply them through cover and `surroundings`.
 - Windlift applies only to `trauma` with `"cause":"fall"`. When flight expires in the air, adjudicate the fall.
 
+### People, rewards and loot
+
+[ENCOUNTERS.md](ENCOUNTERS.md) has the human opponents, how hard a fight is, and what to pay in XP and coin. The actions are `spawn_creature`, `creature_reward`, `loot` and `award_coin`; all need `adjudicate: true`. Never narrate a payment or a find that was not committed.
+
 ### Creature abilities that depend on the scene
 
 Before running a creature, read `python caldris.py dm-creature '{"actor":"wolf1"}'` (DM scope, never shown to the player). It lists the authored text, every ability name with its `needs`, and `facts` the engine leaves to you. You state circumstances; the engine owns range, mana, dice and duration.

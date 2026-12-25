@@ -221,7 +221,7 @@ def act(db,a,aid,slot,rev,rng,dm=False):
     from . import creatures
     if op in creatures.DM_ACTIONS:
         require(dm,"DM adjudication required")
-        return creatures.dispatch(db,a,encounter.Rolls(rng))
+        return creatures.dispatch(db,a,encounter.Rolls(rng),aid,slot)
     from . import features
     if op in features.DM_ACTIONS:
         require(dm,"DM adjudication required")

@@ -8,7 +8,8 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from .kernel import ROOT,connect,encode,state,require
 
-BUILD="6.0-master-M8.5"
+BUILD="6.0-master-M8.6"
+M85_BUILD="6.0-master-M8.5"
 M84_BUILD="6.0-master-M8.4"
 M83_BUILD="6.0-master-M8.3"
 M82_BUILD="6.0-master-M8.2"
@@ -17,8 +18,8 @@ M80_BUILD="6.0-master-M8.0"
 M72_BUILD="6.0-master-M7.2"
 M71_BUILD="6.0-master-M7.1"
 M70_BUILD="6.0-master-M7.0"
-FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,M80_BUILD,M81_BUILD,M82_BUILD,M83_BUILD,M84_BUILD,BUILD)
-M8_BUILDS=(M80_BUILD,M81_BUILD,M82_BUILD,M83_BUILD,M84_BUILD,BUILD)
+FINGERPRINTED=(M70_BUILD,M71_BUILD,M72_BUILD,M80_BUILD,M81_BUILD,M82_BUILD,M83_BUILD,M84_BUILD,M85_BUILD,BUILD)
+M8_BUILDS=(M80_BUILD,M81_BUILD,M82_BUILD,M83_BUILD,M84_BUILD,M85_BUILD,BUILD)
 M8_FILES={"engine/catalogue_map.py","engine/creatures.py"}
 # M8.1 layout revision: the ancestry runtime. M8.0 archives keep their exact M8.0 layout.
 M81_FILES={"engine/ancestry.py"}
@@ -31,6 +32,8 @@ M83_FILES={"engine/features.py","engine/m83-schema.sql"}
 M84_FILES={"engine/antimagic.py","engine/m84-schema.sql","engine/zones.py"}
 # M8.5 layout revision (schema 11 unchanged): the finished catalogues' runtime. M8.4 archives keep their exact layout.
 M85_FILES={"engine/techniques.py","engine/enchanting.py","engine/workings.py"}
+# M8.6 layout revision (schema 11 unchanged): people and starting packages. M8.5 archives keep their exact layout.
+M86_FILES={"engine/people.py"}
 M61_BUILD="6.0-master-M6.1"
 FINGERPRINT_VERSION=1
 # Files added after M6.1. Older archives keep their original exact layout.
@@ -115,7 +118,7 @@ def restore(src,destination,migrating=False):
             names=z.namelist()
             require(len(names)<100 and len(set(names))==len(names) and sum(i.file_size for i in z.infolist())<=256*1024**2,"invalid inventory")
             manifest=json.loads(z.read("manifest.json"))
-            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(M72_BUILD,8),(M80_BUILD,8),(M81_BUILD,8),(M82_BUILD,9),(M83_BUILD,10),(M84_BUILD,11),(BUILD,11)),"incompatible version")
+            require((manifest["build"],manifest["schema"]) in ((PREVIOUS_BUILD,3),(M4_BUILD,4),(M41_BUILD,5),(M5_BUILD,6),(M6_BUILD,7),(M61_BUILD,8),(M70_BUILD,8),(M71_BUILD,8),(M72_BUILD,8),(M80_BUILD,8),(M81_BUILD,8),(M82_BUILD,9),(M83_BUILD,10),(M84_BUILD,11),(M85_BUILD,11),(BUILD,11)),"incompatible version")
             require(all(not n.startswith(("/","\\")) and ".." not in n.split("/") and "\\" not in n for n in names),"invalid member path")
             require(set(manifest["digests"])==set(names)-{"manifest.json"},"manifest inventory mismatch")
             required={"DECISIONS.md","M3-REVIEW.md","state.sqlite","resume.json","caldris.py","README.md","M2-REVIEW.md","engine/schema.sql","engine/encounter.py","engine/spells.py","engine/catalogue_pins.py","engine/perk_review.py","engine/combat-schema.sql","engine/character-schema.sql","engine/characters.py","engine/kernel.py","engine/portable.py","engine/author.py","engine/resolution.py","engine/geography.py","engine/__init__.py"}
@@ -125,16 +128,18 @@ def restore(src,destination,migrating=False):
                 required.update(M7_FILES)
                 if manifest["build"] in M8_BUILDS:
                     required.update(M8_FILES)
-                if manifest["build"] in (M81_BUILD,M82_BUILD,M83_BUILD,M84_BUILD,BUILD):
+                if manifest["build"] in (M81_BUILD,M82_BUILD,M83_BUILD,M84_BUILD,M85_BUILD,BUILD):
                     required.update(M81_FILES)
-                if manifest["build"] in (M82_BUILD,M83_BUILD,M84_BUILD,BUILD):
+                if manifest["build"] in (M82_BUILD,M83_BUILD,M84_BUILD,M85_BUILD,BUILD):
                     required.update(M82_FILES)
-                if manifest["build"] in (M83_BUILD,M84_BUILD,BUILD):
+                if manifest["build"] in (M83_BUILD,M84_BUILD,M85_BUILD,BUILD):
                     required.update(M83_FILES)
-                if manifest["build"] in (M84_BUILD,BUILD):
+                if manifest["build"] in (M84_BUILD,M85_BUILD,BUILD):
                     required.update(M84_FILES)
-                if manifest["build"]==BUILD:
+                if manifest["build"] in (M85_BUILD,BUILD):
                     required.update(M85_FILES)
+                if manifest["build"]==BUILD:
+                    required.update(M86_FILES)
                 require(manifest.get("runtime")==fingerprint(manifest["digests"]),"runtime fingerprint mismatch")
             else:
                 require("runtime" not in manifest,"unexpected runtime field in legacy manifest")

@@ -452,7 +452,7 @@ def stasis_ready(db, who, other):
 
 def use(db, a, rolls):
     from . import atlas, features
-    from .bindings import definition, energy_at
+    from .bindings import energy_at
     fields(a, ("op", "actor", "lot", "binding", "scene", "reason", "public"))
     label(a["reason"], 2000)
     ident, ref = a["actor"], a["binding"]

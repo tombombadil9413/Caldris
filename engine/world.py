@@ -337,7 +337,7 @@ def branch(db, destination, baseline=None):
     """Fork the selected timeline or rebuild a clean staging database from a specific edition."""
     import os, tempfile, uuid
     from pathlib import Path
-    from . import portable, author
+    from . import portable
     target = Path(destination)
     require(not target.exists(),"fresh destination required")
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:

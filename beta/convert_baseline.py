@@ -123,7 +123,7 @@ def convert(world, plan):
                             data=dict(spells=[], innate_minors=[], gear=[],
                                       places=[dict(id=o["place"], version=places[o["place"]])],
                                       ancestries=[dict(id=k, version=1) for k in EXECUTABLE])))
-    notes.append("origins: place and all ten executable ancestries; no starting spells, techniques or gear, because "
+    notes.append("origins: place and all ten executable ancestries; no origin spells, techniques or gear, because "
                  "the plan authorizes no inferred capability or possessions. Context and limitations stay DM-facing")
     launch = dict(edition=pack["revision"], origins=[dict(id=o["id"], version=1) for o in origins],
                   review=dict(authorship=dict(by="ChatGPT (creative proposals); Claude (native conversion)",

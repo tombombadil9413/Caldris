@@ -199,7 +199,7 @@ class Layout(ts.M3):
         self.assertEqual(db.execute("SELECT count(*) FROM effect_basis").fetchone()[0], 0)   # nothing reconstructed
         portable.validate(db)
         receipt2 = portable.export(db, self.tmp_dir() / "next.zip")
-        self.assertEqual(receipt2["build"], "6.0-master-M8.5")
+        self.assertEqual(receipt2["build"], "6.0-master-M8.6")
         self.db = db
         with self.assertRaisesRegex(ValueError, "no pinned opposition basis"):
             self.mage("arc", [DISPEL])

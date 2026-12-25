@@ -176,7 +176,7 @@ class Scopes(Base):
         self.spend_sp("pc", 6)
         self.second_wind()
         receipt = portable.export(self.db, self.root / "mid.zip")
-        self.assertEqual(receipt["build"], "6.0-master-M8.5")   # the current runtime; schema 9 use rows carried forward
+        self.assertEqual(receipt["build"], "6.0-master-M8.6")   # the current runtime; schema 9 use rows carried forward
         portable.verified_restore(self.root / "mid.zip", self.root / "slot", receipt["sha256"])
         db = k.connect(self.root / "slot/state.sqlite")
         self.addCleanup(db.close)

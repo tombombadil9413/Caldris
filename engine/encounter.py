@@ -4,6 +4,7 @@ import uuid
 from . import ancestry as heritage, characters as c, kernel as k, equipment as eq, adjudication as adj
 from .resolution import boolean, check, fields, identifier, integer, label, require
 from .catalogue_map import BOWS, DRAWN_BOWS
+from .people import beastly
 
 ACTIONS={"cast","attack","trauma","decisive","dismiss","activity","award_mastery","practice_spell",
          "release_condition","award_current","maneuver","charge_reservoir","start_battle","end_turn","end_battle","move","study_spell","research","stabilize","reload","creature_ability","ritual"}
@@ -2364,12 +2365,12 @@ def maneuver(db,a,rolls):
     if name in ("brace","take_cover"):   # master VIII.3: 2 SP; an action, until the start of the bearer's next turn
         fields(a,("op","name","actor","public"))
         shield=next((g for g in shields_held(db,actor) if name=="brace" or g["entry"]["id"] in TOWERS),None)
-        require(shield and "creature" not in actor,"bracing needs a held shield" if name=="brace" else "only a held tower shield gives that cover")
+        require(shield and not beastly(actor),"bracing needs a held shield" if name=="brace" else "only a held tower shield gives that cover")
         limb_free(db,ident,shield)
     if name=="shield_wall":   # S8-00: 3 SP; an action, until the start of the bearer's next turn
         fields(a,("op","name","actor","allies","adjacent","public"))
         shield=next(iter(shields_held(db,actor)),None)
-        require(shield and "creature" not in actor,"a shield wall needs a held shield")
+        require(shield and not beastly(actor),"a shield wall needs a held shield")
         limb_free(db,ident,shield)
         require(isinstance(a["allies"],list) and len(a["allies"])<=8 and a["adjacent"] is True,"name the adjacent allies in the wall")
         wall=[(ident,shield)]
@@ -2417,7 +2418,7 @@ def maneuver(db,a,rolls):
     if name=="shield_bash":   # master VIII.3: 2 SP, 1d4 + STR, an action with a held shield
         fields(a,("op","name","actor","attack","public"),("ram",))
         shields=[g for g in actor["gear"] if eq.where(g) in eq.HAND and eq.active(g) and k.lookup(db,g["entry"]["id"],g["entry"]["version"])["kind"]=="shield"]
-        require(shields and "creature" not in actor,"a shield bash needs a held shield");limb_free(db,ident,shields[0])
+        require(shields and not beastly(actor),"a shield bash needs a held shield");limb_free(db,ident,shields[0])
         require(isinstance(a["attack"],dict) and not {"op","actor","weapon","weapon_lot","skill","attribute","maneuver","public","profile","thrown","driving_charge"}&set(a["attack"]),"the shield sets the attack")
         ram=None
         if "ram" in a:

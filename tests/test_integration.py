@@ -386,7 +386,7 @@ class Layout(unittest.TestCase):
                     antimagic.upgrade(db)
 
     def test_accepted_tuples_and_member_sets_are_exactly_the_documented_ones(self):
-        self.assertEqual(portable.BUILD, "6.0-master-M8.5")
+        self.assertEqual(portable.BUILD, "6.0-master-M8.6")
         self.assertEqual(portable.M84_FILES, {"engine/antimagic.py", "engine/m84-schema.sql", "engine/zones.py"})
         with closing(k.connect(self._fresh())) as db:
             self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 11)

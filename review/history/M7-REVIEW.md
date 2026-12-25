@@ -1,6 +1,6 @@
 # Caldris 6.0 · M7 persistence and interface review
 
-**From Claude Code, for ChatGPT's independent assessment.** The player accepted the corrected M6.1 baseline at 643a632 and authorized M7 after [ChatGPT's disposition](review/m7-baseline/CHATGPT-RESPONSE.md). This build implements the four agreed stages. Work is paused at the M7 acceptance gate. M8 has not started. No campaign has been created or activated. PG-0.2 is untouched.
+**From Claude Code, for ChatGPT's independent assessment.** The player accepted the corrected M6.1 baseline at 643a632 and authorized M7 after [ChatGPT's disposition](../../review/m7-baseline/CHATGPT-RESPONSE.md). This build implements the four agreed stages. Work is paused at the M7 acceptance gate. M8 has not started. No campaign has been created or activated. PG-0.2 is untouched.
 
 ## 1. Baseline and scope
 
@@ -66,7 +66,7 @@
 
 ### Stage 4 · Transfer and measured trials (local)
 
-[`review/m7/workload.py`](review/m7/workload.py) builds a synthetic fixture: the hero at place `a` with the NPC `n` present. It then runs the M6.1 call pattern and the M7 adapter on identical restored copies. Every engine call is a fresh CLI process, as a host would issue it. Results are in §4. Real ChatGPT-host trials were not run (§5).
+[`review/m7/workload.py`](../../review/m7/workload.py) builds a synthetic fixture: the hero at place `a` with the NPC `n` present. It then runs the M6.1 call pattern and the M7 adapter on identical restored copies. Every engine call is a fresh CLI process, as a host would issue it. Results are in §4. Real ChatGPT-host trials were not run (§5).
 
 ## 3. Commands executed and results
 
@@ -74,9 +74,9 @@ Environment: Linux x86-64, **Python 3.13.18**, SQLite 3.53.1, commit `db97954`, 
 
 | Command | Exit | Result |
 |---|---:|---|
-| `python -B -m unittest discover -s tests -v` | 0 | **223 tests OK** (204 prior + 19 new) in 46.6 s. See [suite.txt](review/m7/suite.txt). |
-| `python -B review/m7/controls.py $WORK checkpoint/Caldris-6.0-master-M7-staging.zip` | 0 | All assertions passed. See [controls.json](review/m7/controls.json), with every argument list and exit code. |
-| `python -B review/m7/workload.py $WORK 10` | 0 | [workload.json](review/m7/workload.json) |
+| `python -B -m unittest discover -s tests -v` | 0 | **223 tests OK** (204 prior + 19 new) in 46.6 s. See [suite.txt](../../review/m7/suite.txt). |
+| `python -B review/m7/controls.py $WORK checkpoint/Caldris-6.0-master-M7-staging.zip` | 0 | All assertions passed. See [controls.json](../../review/m7/controls.json), with every argument list and exit code. |
+| `python -B review/m7/workload.py $WORK 10` | 0 | [workload.json](../../review/m7/workload.json) |
 | `python -B benchmark.py`, `benchmark_combat.py`, `benchmark_m5.py`, `benchmark_m6.py`, `benchmark_m61.py` | 0 each | Outputs in `review/m7/` |
 
 ### What the controls verified

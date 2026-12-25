@@ -19,11 +19,11 @@ import hashlib
 import json
 from decimal import Decimal
 
-from . import characters as c, kernel as k
+from . import characters as c, kernel as k, people
 from .resolution import CURRENTS, SKILL_THRESHOLDS, fields, identifier, integer, label, require
 
 PHYSICAL = ("bludgeoning", "piercing", "slashing")
-DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest", "creature_sense", "see_through"}
+DM_ACTIONS = {"spawn_creature", "creature_reward", "harvest", "creature_sense", "see_through", "loot", "award_coin"}
 MAPPED = {"TRAIT", "LIFE", "RANK", "NOTE", "MAGIC", "MODE", "RIDER", "GRAPPLE", "RESTRAIN", "DEFEND", "REGEN", "MULTI", "VOLLEY", "HEAL", "CHECK",
           "AREA", "TELEPORT", "CONCEAL", "PLACE", "SOOTHE", "SENSE", "PASS", "CHARGE", "PACK", "REACH", "CARRY", "LOCATION", "FACT"}
 BLOCKED = {   # revision 2 of each row resolves this
@@ -481,6 +481,9 @@ def source(db, ref):
     data = c.record(db, ref, {"creature"})
     require("m6_source" in data, "authored creature archetype required")
     raw = data["m6_source"]
+    if people.key_of(ref):
+        require(ref["version"] == 1 and raw == people.raw(people.key_of(ref)), "unreviewed creature source")
+        return json.loads(raw)
     digest = hashlib.sha256(raw.encode()).hexdigest()
     if ref["version"] == 1:
         pins = json.loads((k.ROOT / "catalogues/m6-pins.json").read_text())
@@ -494,6 +497,7 @@ def source(db, ref):
 
 def program(ref, src):
     """Fail closed unless every clause of the pinned row is covered, in order, by the reviewed program."""
+    if people.key_of(ref): return people.program(src)
     key = ref["id"].removeprefix("creature.")
     require(ref["id"].startswith("creature.") and key in PROGRAMS, "creature not mapped")
     codes, extra = PROGRAMS[key]
@@ -633,6 +637,10 @@ def sheet(db, ref, place, name):
                  skills={s: progress(r) for s, r in prog["ranks"].items() if r},
                  creature=dict(entry=ref, mode=next(iter(prog["modes"])), rewarded=0, resolution=None, harvested={},
                               attempts=[], work={}, spent=[], burned=False))
+    if people.key_of(ref):
+        from . import equipment as eq
+        actor.update(gear=people.dress(src), spells=[dict(x) for x in src["spells"]], copper=src["copper"])
+        actor["carried_g"] = eq.mass(db, actor)
     actor["resources"] = dict(c.derived(db, actor)["maxima"])
     return actor, src
 
@@ -657,7 +665,7 @@ def validate(db, ident, actor):
         require(pin["remains"] == prog["remains"], "invalid nonliving remains")
     require(actor["skills"] == {s: progress(r) for s, r in prog["ranks"].items() if r}, "creature ranks differ from source")
     require(actor["aptitude"] == ("Kindled" if src["resources"]["mp_max"] else "Unkindled")
-            and actor["affinities"] == prog["affinities"] and not actor["spells"] and not actor["perks"], "creature magic differs from source")
+            and actor["affinities"] == prog["affinities"] and actor["spells"] == src.get("spells", []) and not actor["perks"], "creature magic differs from source")
     require(set(actor["profile"]) == {"name"}, "creature profile is its name")
     label(actor["profile"]["name"], 200)
     require(pin["mode"] in prog["modes"], "unavailable movement mode")
@@ -1210,8 +1218,10 @@ def upgrade_m80(db):
     return len(old)
 
 
-def dispatch(db, a, rolls):
+def dispatch(db, a, rolls, aid=None, slot=0):
     op = a["op"]
+    if op == "loot": return people.loot(db, a)
+    if op == "award_coin": return people.award_coin(db, a)
     if op == "spawn_creature":
         fields(a, ("op", "actor", "creature", "place", "name"), ("public",))
         ident = identifier(a["actor"])
@@ -1219,8 +1229,15 @@ def dispatch(db, a, rolls):
                 and not db.execute("select 1 from creator_draft where id=?", (ident,)).fetchone(), "identifier in use")
         c.record(db, a["place"], {"place"})
         actor, _ = sheet(db, a["creature"], a["place"], a["name"])
+        person = db.execute("select 1 from canon where id=? and kind='npc'", (ident,)).fetchone()
+        if person:   # an authored NPC takes this sheet: one identity, under the authored name
+            from . import world
+            require(people.key_of(a["creature"]) and a["name"] == world.item(db, ident, "npc")["name"], "a named NPC takes a person's sheet under the authored name")
         c.validate_actor(db, ident, actor)
         db.execute("insert into actor values(?,?)", (ident, k.encode(actor)))
+        if person:
+            from . import stories
+            stories.dispatch(db, dict(op="introduce", id=ident, sheet=ident), aid, slot)
         return {"spawned": ident, "resources": actor["resources"]}
     if op == "creature_reward":
         # R-M8-08 (a): the reward ceiling is a total per creature instance, distributed across recipients, each at
@@ -1883,7 +1900,8 @@ def dm_view(db, actor):
     attack = {x: str(v) if isinstance(v, Decimal) else v for x, v in prog["attack"].items()}
     return dict(actor=actor, name=beast["profile"]["name"], entry=beast["creature"]["entry"], authored=src["special_abilities_text"],
                 behavior=src["behavior"], resources=beast["resources"], mode=beast["creature"]["mode"], attack=attack,
-                natural_dr=prog["natural_dr"], **{x: v for x, v in view.items() if v})
+                natural_dr=prog["natural_dr"], **{x: v for x, v in view.items() if v},
+                **(dict(carries=[g["entry"]["id"] for g in beast["gear"]], attacks=people.strikes(db, beast), spells=[x["id"] for x in beast["spells"]], copper=beast["copper"]) if people.key_of(beast["creature"]["entry"]) else {}))
 
 
 FORMS = {"restrain": restrain, "surge": surge, "shell": shell, "multi": multi, "heal": heal, "area": area, "teleport": teleport,
