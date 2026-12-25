@@ -1,0 +1,1294 @@
+{
+ "pools": [
+  {
+   "stats": {
+    "STR": -3,
+    "AGI": -3,
+    "VIT": -3,
+    "INT": 0,
+    "SPI": -3,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 12,
+    "kindled_mp_max": 0,
+    "sp_max": 3,
+    "physical_defense": 7,
+    "magical_resistance": 7,
+    "capacity_kg": 10,
+    "base_arcane_capacity": 2
+   }
+  },
+  {
+   "stats": {
+    "STR": -2,
+    "AGI": -2,
+    "VIT": -2,
+    "INT": 0,
+    "SPI": -2,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 16,
+    "kindled_mp_max": 4,
+    "sp_max": 6,
+    "physical_defense": 8,
+    "magical_resistance": 8,
+    "capacity_kg": 20,
+    "base_arcane_capacity": 4
+   }
+  },
+  {
+   "stats": {
+    "STR": -1,
+    "AGI": -1,
+    "VIT": -1,
+    "INT": 0,
+    "SPI": -1,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 20,
+    "kindled_mp_max": 8,
+    "sp_max": 9,
+    "physical_defense": 9,
+    "magical_resistance": 9,
+    "capacity_kg": 30,
+    "base_arcane_capacity": 7
+   }
+  },
+  {
+   "stats": {
+    "STR": 0,
+    "AGI": 0,
+    "VIT": 0,
+    "INT": 0,
+    "SPI": 0,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 24,
+    "kindled_mp_max": 12,
+    "sp_max": 12,
+    "physical_defense": 10,
+    "magical_resistance": 10,
+    "capacity_kg": 40,
+    "base_arcane_capacity": 10
+   }
+  },
+  {
+   "stats": {
+    "STR": 1,
+    "AGI": 1,
+    "VIT": 1,
+    "INT": 0,
+    "SPI": 1,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 28,
+    "kindled_mp_max": 16,
+    "sp_max": 15,
+    "physical_defense": 11,
+    "magical_resistance": 11,
+    "capacity_kg": 50,
+    "base_arcane_capacity": 13
+   }
+  },
+  {
+   "stats": {
+    "STR": 2,
+    "AGI": 2,
+    "VIT": 2,
+    "INT": 0,
+    "SPI": 2,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 32,
+    "kindled_mp_max": 20,
+    "sp_max": 18,
+    "physical_defense": 12,
+    "magical_resistance": 12,
+    "capacity_kg": 60,
+    "base_arcane_capacity": 16
+   }
+  },
+  {
+   "stats": {
+    "STR": 3,
+    "AGI": 3,
+    "VIT": 3,
+    "INT": 0,
+    "SPI": 3,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 36,
+    "kindled_mp_max": 24,
+    "sp_max": 21,
+    "physical_defense": 13,
+    "magical_resistance": 13,
+    "capacity_kg": 70,
+    "base_arcane_capacity": 19
+   }
+  },
+  {
+   "stats": {
+    "STR": 4,
+    "AGI": 4,
+    "VIT": 4,
+    "INT": 0,
+    "SPI": 4,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 40,
+    "kindled_mp_max": 28,
+    "sp_max": 24,
+    "physical_defense": 14,
+    "magical_resistance": 14,
+    "capacity_kg": 80,
+    "base_arcane_capacity": 22
+   }
+  },
+  {
+   "stats": {
+    "STR": 5,
+    "AGI": 5,
+    "VIT": 5,
+    "INT": 0,
+    "SPI": 5,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 44,
+    "kindled_mp_max": 32,
+    "sp_max": 27,
+    "physical_defense": 15,
+    "magical_resistance": 15,
+    "capacity_kg": 90,
+    "base_arcane_capacity": 25
+   }
+  },
+  {
+   "stats": {
+    "STR": 6,
+    "AGI": 6,
+    "VIT": 6,
+    "INT": 0,
+    "SPI": 6,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 48,
+    "kindled_mp_max": 36,
+    "sp_max": 30,
+    "physical_defense": 16,
+    "magical_resistance": 16,
+    "capacity_kg": 100,
+    "base_arcane_capacity": 28
+   }
+  },
+  {
+   "stats": {
+    "STR": 7,
+    "AGI": 7,
+    "VIT": 7,
+    "INT": 0,
+    "SPI": 7,
+    "CHA": 0
+   },
+   "expect": {
+    "hp_max": 52,
+    "kindled_mp_max": 40,
+    "sp_max": 33,
+    "physical_defense": 17,
+    "magical_resistance": 17,
+    "capacity_kg": 110,
+    "base_arcane_capacity": 31
+   }
+  }
+ ],
+ "xp": [
+  {
+   "lifetime_xp": 0,
+   "level": 1
+  },
+  {
+   "lifetime_xp": 499,
+   "level": 1
+  },
+  {
+   "lifetime_xp": 500,
+   "level": 2
+  },
+  {
+   "lifetime_xp": 1499,
+   "level": 2
+  },
+  {
+   "lifetime_xp": 1500,
+   "level": 3
+  },
+  {
+   "lifetime_xp": 217499,
+   "level": 29
+  },
+  {
+   "lifetime_xp": 217500,
+   "level": 30
+  },
+  {
+   "lifetime_xp": 1000000,
+   "level": 30
+  }
+ ],
+ "outcomes": [
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": -12,
+   "expect": {
+    "margin": -12,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": -10,
+   "expect": {
+    "margin": -10,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": -9,
+   "expect": {
+    "margin": -9,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": -5,
+   "expect": {
+    "margin": -5,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": -4,
+   "expect": {
+    "margin": -4,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": -1,
+   "expect": {
+    "margin": -1,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": 0,
+   "expect": {
+    "margin": 0,
+    "met_dc": true,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": 4,
+   "expect": {
+    "margin": 4,
+    "met_dc": true,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": 5,
+   "expect": {
+    "margin": 5,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": 9,
+   "expect": {
+    "margin": 9,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 1,
+   "margin": 10,
+   "expect": {
+    "margin": 10,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": -12,
+   "expect": {
+    "margin": -12,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": -10,
+   "expect": {
+    "margin": -10,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": -9,
+   "expect": {
+    "margin": -9,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": -5,
+   "expect": {
+    "margin": -5,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": -4,
+   "expect": {
+    "margin": -4,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": -1,
+   "expect": {
+    "margin": -1,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": 0,
+   "expect": {
+    "margin": 0,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": 4,
+   "expect": {
+    "margin": 4,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": 5,
+   "expect": {
+    "margin": 5,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": 9,
+   "expect": {
+    "margin": 9,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 2,
+   "margin": 10,
+   "expect": {
+    "margin": 10,
+    "met_dc": true,
+    "degree": "extraordinary success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": -12,
+   "expect": {
+    "margin": -12,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": -10,
+   "expect": {
+    "margin": -10,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": -9,
+   "expect": {
+    "margin": -9,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": -5,
+   "expect": {
+    "margin": -5,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": -4,
+   "expect": {
+    "margin": -4,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": -1,
+   "expect": {
+    "margin": -1,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": 0,
+   "expect": {
+    "margin": 0,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": 4,
+   "expect": {
+    "margin": 4,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": 5,
+   "expect": {
+    "margin": 5,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": 9,
+   "expect": {
+    "margin": 9,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 10,
+   "margin": 10,
+   "expect": {
+    "margin": 10,
+    "met_dc": true,
+    "degree": "extraordinary success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": -12,
+   "expect": {
+    "margin": -12,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": -10,
+   "expect": {
+    "margin": -10,
+    "met_dc": false,
+    "degree": "severe failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": -9,
+   "expect": {
+    "margin": -9,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": -5,
+   "expect": {
+    "margin": -5,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": -4,
+   "expect": {
+    "margin": -4,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": -1,
+   "expect": {
+    "margin": -1,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": 0,
+   "expect": {
+    "margin": 0,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": 4,
+   "expect": {
+    "margin": 4,
+    "met_dc": true,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": 5,
+   "expect": {
+    "margin": 5,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": 9,
+   "expect": {
+    "margin": 9,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 19,
+   "margin": 10,
+   "expect": {
+    "margin": 10,
+    "met_dc": true,
+    "degree": "extraordinary success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": -12,
+   "expect": {
+    "margin": -12,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": -10,
+   "expect": {
+    "margin": -10,
+    "met_dc": false,
+    "degree": "failure"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": -9,
+   "expect": {
+    "margin": -9,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": -5,
+   "expect": {
+    "margin": -5,
+    "met_dc": false,
+    "degree": "near success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": -4,
+   "expect": {
+    "margin": -4,
+    "met_dc": false,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": -1,
+   "expect": {
+    "margin": -1,
+    "met_dc": false,
+    "degree": "success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": 0,
+   "expect": {
+    "margin": 0,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": 4,
+   "expect": {
+    "margin": 4,
+    "met_dc": true,
+    "degree": "exceptional success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": 5,
+   "expect": {
+    "margin": 5,
+    "met_dc": true,
+    "degree": "extraordinary success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": 9,
+   "expect": {
+    "margin": 9,
+    "met_dc": true,
+    "degree": "extraordinary success"
+   }
+  },
+  {
+   "kind": "skill",
+   "face": 20,
+   "margin": 10,
+   "expect": {
+    "margin": 10,
+    "met_dc": true,
+    "degree": "extraordinary success"
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": -12,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": -10,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": -9,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": -5,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": -4,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": -1,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": 0,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": 4,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": 5,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": 9,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 1,
+   "margin": 10,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": -12,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": -10,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": -9,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": -5,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": -4,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": -1,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": 0,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": 4,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": 5,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": 9,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 2,
+   "margin": 10,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": -12,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": -10,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": -9,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": -5,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": -4,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": -1,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": 0,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": 4,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": 5,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": 9,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 10,
+   "margin": 10,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": -12,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": -10,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": -9,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": -5,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": -4,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": -1,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": 0,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": 4,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": 5,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": 9,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 19,
+   "margin": 10,
+   "expect": {
+    "hit": true,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": -12,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": -10,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": -9,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": -5,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": -4,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": -1,
+   "expect": {
+    "hit": false,
+    "double_base_dice": false
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": 0,
+   "expect": {
+    "hit": true,
+    "double_base_dice": true
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": 4,
+   "expect": {
+    "hit": true,
+    "double_base_dice": true
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": 5,
+   "expect": {
+    "hit": true,
+    "double_base_dice": true
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": 9,
+   "expect": {
+    "hit": true,
+    "double_base_dice": true
+   }
+  },
+  {
+   "kind": "attack",
+   "face": 20,
+   "margin": 10,
+   "expect": {
+    "hit": true,
+    "double_base_dice": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,722 @@
+[
+ {
+  "id": "focus.aquamarine_sphere",
+  "name": "Aquamarine sphere",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 4580,
+   "compatible_currents": [
+    "Frost"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.aquamarine",
+   "form": "orb",
+   "hands": 1,
+   "id": "focus.aquamarine_sphere",
+   "innate_enchantment_ids": [],
+   "name": "Aquamarine sphere",
+   "quality": "standard",
+   "quality_check_function": "magical_detection",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "focus.arcane_lens_sphere",
+  "name": "Arcane lens sphere",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 3560,
+   "compatible_currents": [
+    "Arcane"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.arcane_crystal",
+   "form": "orb",
+   "hands": 1,
+   "id": "focus.arcane_lens_sphere",
+   "innate_enchantment_ids": [],
+   "name": "Arcane lens sphere",
+   "quality": "standard",
+   "quality_check_function": "magical_detection",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "focus.ash_channeling_staff",
+  "name": "Ash channeling staff",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 500,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.ash",
+   "form": "staff",
+   "hands": 1,
+   "id": "focus.ash_channeling_staff",
+   "innate_enchantment_ids": [],
+   "name": "Ash channeling staff",
+   "quality": "standard",
+   "quality_check_function": "concentration",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.3
+  }
+ },
+ {
+  "id": "focus.basalt_rod",
+  "name": "Basalt rod",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 750,
+   "compatible_currents": [
+    "Stone"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.basalt",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.basalt_rod",
+   "innate_enchantment_ids": [],
+   "name": "Basalt rod",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "focus.blackwood_shadow_staff",
+  "name": "Blackwood shadow staff",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1400,
+   "compatible_currents": [
+    "Umbra"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.blackwood",
+   "form": "staff",
+   "hands": 1,
+   "id": "focus.blackwood_shadow_staff",
+   "innate_enchantment_ids": [],
+   "name": "Blackwood shadow staff",
+   "quality": "standard",
+   "quality_check_function": "concentration",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "focus.blank_practitioner_grimoire",
+  "name": "Blank practitioner grimoire",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 600,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.parchment",
+   "form": "grimoire",
+   "hands": 1,
+   "id": "focus.blank_practitioner_grimoire",
+   "innate_enchantment_ids": [],
+   "name": "Blank practitioner grimoire",
+   "quality": "standard",
+   "quality_check_function": "spell_learning",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.9
+  }
+ },
+ {
+  "id": "focus.botanical_folio",
+  "name": "Botanical folio",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1000,
+   "compatible_currents": [
+    "Verdance"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.parchment",
+   "form": "grimoire",
+   "hands": 1,
+   "id": "focus.botanical_folio",
+   "innate_enchantment_ids": [],
+   "name": "Botanical folio",
+   "quality": "standard",
+   "quality_check_function": "spell_research",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.3
+  }
+ },
+ {
+  "id": "focus.bronze_ritual_bell",
+  "name": "Bronze ritual bell",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 550,
+   "compatible_currents": [
+    "Storm"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.bronze",
+   "form": "ritual_instrument",
+   "hands": 1,
+   "id": "focus.bronze_ritual_bell",
+   "innate_enchantment_ids": [],
+   "name": "Bronze ritual bell",
+   "quality": "standard",
+   "quality_check_function": "ritual_control",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "focus.clear_quartz_sphere",
+  "name": "Clear quartz sphere",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 700,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.quartz",
+   "form": "orb",
+   "hands": 1,
+   "id": "focus.clear_quartz_sphere",
+   "innate_enchantment_ids": [],
+   "name": "Clear quartz sphere",
+   "quality": "standard",
+   "quality_check_function": "magical_detection",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "focus.copper_ritual_bowl",
+  "name": "Copper ritual bowl",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 350,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.copper",
+   "form": "ritual_instrument",
+   "hands": 1,
+   "id": "focus.copper_ritual_bowl",
+   "innate_enchantment_ids": [],
+   "name": "Copper ritual bowl",
+   "quality": "standard",
+   "quality_check_function": "ritual_control",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "focus.copper_storm_wand",
+  "name": "Copper storm wand",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 800,
+   "compatible_currents": [
+    "Storm"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.copper",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.copper_storm_wand",
+   "innate_enchantment_ids": [],
+   "name": "Copper storm wand",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "focus.crystal_binding_lattice",
+  "name": "Crystal binding lattice",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 7190,
+   "compatible_currents": [
+    "Arcane"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.arcane_crystal",
+   "form": "ritual_instrument",
+   "hands": 1,
+   "id": "focus.crystal_binding_lattice",
+   "innate_enchantment_ids": [],
+   "name": "Crystal binding lattice",
+   "quality": "standard",
+   "quality_check_function": "enchanting",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "focus.emberglass_rod",
+  "name": "Emberglass rod",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 900,
+   "compatible_currents": [
+    "Flame"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.emberglass",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.emberglass_rod",
+   "innate_enchantment_ids": [],
+   "name": "Emberglass rod",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "focus.ice_quartz_wand",
+  "name": "Ice quartz wand",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 900,
+   "compatible_currents": [
+    "Frost"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.ice_quartz",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.ice_quartz_wand",
+   "innate_enchantment_ids": [],
+   "name": "Ice quartz wand",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "focus.iron_geomantic_scepter",
+  "name": "Iron geomantic scepter",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 850,
+   "compatible_currents": [
+    "Stone"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.iron",
+   "form": "scepter",
+   "hands": 1,
+   "id": "focus.iron_geomantic_scepter",
+   "innate_enchantment_ids": [],
+   "name": "Iron geomantic scepter",
+   "quality": "standard",
+   "quality_check_function": "spell_modification",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.1
+  }
+ },
+ {
+  "id": "focus.ivory_control_scepter",
+  "name": "Ivory control scepter",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1200,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.ivory",
+   "form": "scepter",
+   "hands": 1,
+   "id": "focus.ivory_control_scepter",
+   "innate_enchantment_ids": [],
+   "name": "Ivory control scepter",
+   "quality": "standard",
+   "quality_check_function": "spell_modification",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "focus.livingwood_wand",
+  "name": "Livingwood wand",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1200,
+   "compatible_currents": [
+    "Verdance"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.livingwood",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.livingwood_wand",
+   "innate_enchantment_ids": [],
+   "name": "Livingwood wand",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "focus.obsidian_meditation_talisman",
+  "name": "Obsidian meditation talisman",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 500,
+   "compatible_currents": [
+    "Umbra"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.obsidian",
+   "form": "talisman",
+   "hands": 0,
+   "id": "focus.obsidian_meditation_talisman",
+   "innate_enchantment_ids": [],
+   "name": "Obsidian meditation talisman",
+   "quality": "standard",
+   "quality_check_function": "concentration",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.07
+  }
+ },
+ {
+  "id": "focus.obsidian_scepter",
+  "name": "Obsidian scepter",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1200,
+   "compatible_currents": [
+    "Umbra"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.obsidian",
+   "form": "scepter",
+   "hands": 1,
+   "id": "focus.obsidian_scepter",
+   "innate_enchantment_ids": [],
+   "name": "Obsidian scepter",
+   "quality": "standard",
+   "quality_check_function": "spell_modification",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "focus.prismatic_wand",
+  "name": "Prismatic wand",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1200,
+   "compatible_currents": [
+    "Arcane"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.arcane_crystal",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.prismatic_wand",
+   "innate_enchantment_ids": [],
+   "name": "Prismatic wand",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "focus.quartz_mnemonic_talisman",
+  "name": "Quartz mnemonic talisman",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 650,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.quartz",
+   "form": "talisman",
+   "hands": 0,
+   "id": "focus.quartz_mnemonic_talisman",
+   "innate_enchantment_ids": [],
+   "name": "Quartz mnemonic talisman",
+   "quality": "standard",
+   "quality_check_function": "spell_learning",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.08
+  }
+ },
+ {
+  "id": "focus.research_folio",
+  "name": "Research folio",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 900,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.paper",
+   "form": "grimoire",
+   "hands": 1,
+   "id": "focus.research_folio",
+   "innate_enchantment_ids": [],
+   "name": "Research folio",
+   "quality": "standard",
+   "quality_check_function": "spell_research",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "focus.resonant_sphere",
+  "name": "Resonant sphere",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 3920,
+   "compatible_currents": [
+    "Storm"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.resonant_crystal",
+   "form": "orb",
+   "hands": 1,
+   "id": "focus.resonant_sphere",
+   "innate_enchantment_ids": [],
+   "name": "Resonant sphere",
+   "quality": "standard",
+   "quality_check_function": "magical_detection",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "focus.silver_prayer_talisman",
+  "name": "Silver prayer talisman",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 600,
+   "compatible_currents": [
+    "Radiance"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.silver",
+   "form": "talisman",
+   "hands": 0,
+   "id": "focus.silver_prayer_talisman",
+   "innate_enchantment_ids": [],
+   "name": "Silver prayer talisman",
+   "quality": "standard",
+   "quality_check_function": "concentration",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.08
+  }
+ },
+ {
+  "id": "focus.silver_purification_scepter",
+  "name": "Silver purification scepter",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1600,
+   "compatible_currents": [
+    "Radiance"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.silver",
+   "form": "scepter",
+   "hands": 1,
+   "id": "focus.silver_purification_scepter",
+   "innate_enchantment_ids": [],
+   "name": "Silver purification scepter",
+   "quality": "standard",
+   "quality_check_function": "spell_modification",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "focus.smokestone_sphere",
+  "name": "Smokestone sphere",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 2700,
+   "compatible_currents": [
+    "Umbra"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.smokestone",
+   "form": "orb",
+   "hands": 1,
+   "id": "focus.smokestone_sphere",
+   "innate_enchantment_ids": [],
+   "name": "Smokestone sphere",
+   "quality": "standard",
+   "quality_check_function": "magical_detection",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "focus.stone_binding_tablet",
+  "name": "Stone binding tablet",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 650,
+   "compatible_currents": [
+    "Stone"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.slate",
+   "form": "ritual_instrument",
+   "hands": 1,
+   "id": "focus.stone_binding_tablet",
+   "innate_enchantment_ids": [],
+   "name": "Stone binding tablet",
+   "quality": "standard",
+   "quality_check_function": "enchanting",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.8
+  }
+ },
+ {
+  "id": "focus.sunwood_healing_staff",
+  "name": "Sunwood healing staff",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 1400,
+   "compatible_currents": [
+    "Radiance"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.sunwood",
+   "form": "staff",
+   "hands": 1,
+   "id": "focus.sunwood_healing_staff",
+   "innate_enchantment_ids": [],
+   "name": "Sunwood healing staff",
+   "quality": "standard",
+   "quality_check_function": "concentration",
+   "rarity": "uncommon",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "focus.willow_precision_wand",
+  "name": "Willow precision wand",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 400,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.willow",
+   "form": "wand",
+   "hands": 1,
+   "id": "focus.willow_precision_wand",
+   "innate_enchantment_ids": [],
+   "name": "Willow precision wand",
+   "quality": "standard",
+   "quality_check_function": "spell_attack",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "focus.yew_ritual_staff",
+  "name": "Yew ritual staff",
+  "source": {
+   "base_durability": 60,
+   "base_price_copper": 650,
+   "compatible_currents": [
+    "any"
+   ],
+   "contains_spell_knowledge": false,
+   "default_material_id": "material.yew",
+   "form": "staff",
+   "hands": 1,
+   "id": "focus.yew_ritual_staff",
+   "innate_enchantment_ids": [],
+   "name": "Yew ritual staff",
+   "quality": "standard",
+   "quality_check_function": "ritual_control",
+   "rarity": "common",
+   "requires_active_use": true,
+   "reservoir_capacity": 0,
+   "weight_kg": 1.4
+  }
+ }
+]

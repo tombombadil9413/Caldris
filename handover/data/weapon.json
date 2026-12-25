@@ -1,0 +1,956 @@
+[
+ {
+  "id": "weapon.bardiche",
+  "name": "Bardiche",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1500,
+   "damage_dice": "1d10",
+   "damage_type": "slashing",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.bardiche",
+   "name": "Bardiche",
+   "properties": [
+    "heavy",
+    "two_handed",
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 3.1
+  }
+ },
+ {
+  "id": "weapon.battleaxe",
+  "name": "Battleaxe",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 950,
+   "damage_dice": "1d8",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.battleaxe",
+   "name": "Battleaxe",
+   "properties": [
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "weapon.boar_spear",
+  "name": "Boar spear",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 650,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.boar_spear",
+   "name": "Boar spear",
+   "properties": [
+    "reach",
+    "defensive"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 2.1
+  }
+ },
+ {
+  "id": "weapon.club",
+  "name": "Club",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 60,
+   "base_price_copper": 30,
+   "damage_dice": "1d4",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.oak",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.club",
+   "name": "Club",
+   "properties": [
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "weapon.composite_bow",
+  "name": "Composite bow",
+  "source": {
+   "ammunition_id": "item.arrow",
+   "base_durability": 60,
+   "base_price_copper": 1900,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.horn",
+   "effective_range_m": 70,
+   "hands": 2,
+   "id": "weapon.composite_bow",
+   "name": "Composite bow",
+   "properties": [
+    "two_handed",
+    "heavy"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 0.9
+  }
+ },
+ {
+  "id": "weapon.cudgel",
+  "name": "Cudgel",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 60,
+   "base_price_copper": 60,
+   "damage_dice": "1d6",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.oak",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.cudgel",
+   "name": "Cudgel",
+   "properties": [],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "weapon.cutlass",
+  "name": "Cutlass",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 800,
+   "damage_dice": "1d6",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.cutlass",
+   "name": "Cutlass",
+   "properties": [
+    "finesse",
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.9
+  }
+ },
+ {
+  "id": "weapon.dagger",
+  "name": "Dagger",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 200,
+   "damage_dice": "1d4",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": 10,
+   "hands": 1,
+   "id": "weapon.dagger",
+   "name": "Dagger",
+   "properties": [
+    "finesse",
+    "concealable",
+    "thrown"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.35
+  }
+ },
+ {
+  "id": "weapon.estoc",
+  "name": "Estoc",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1450,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.estoc",
+   "name": "Estoc",
+   "properties": [
+    "versatile"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 1.6
+  }
+ },
+ {
+  "id": "weapon.falchion",
+  "name": "Falchion",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1050,
+   "damage_dice": "1d8",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.falchion",
+   "name": "Falchion",
+   "properties": [
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "weapon.glaive",
+  "name": "Glaive",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1400,
+   "damage_dice": "1d10",
+   "damage_type": "slashing",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.glaive",
+   "name": "Glaive",
+   "properties": [
+    "two_handed",
+    "reach",
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 2.5
+  }
+ },
+ {
+  "id": "weapon.greataxe",
+  "name": "Greataxe",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1800,
+   "damage_dice": "1d12",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.greataxe",
+   "name": "Greataxe",
+   "properties": [
+    "heavy",
+    "two_handed",
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 3.0
+  }
+ },
+ {
+  "id": "weapon.greatsword",
+  "name": "Greatsword",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 2400,
+   "damage_dice": "2d6",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.greatsword",
+   "name": "Greatsword",
+   "properties": [
+    "heavy",
+    "two_handed",
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 2.8
+  }
+ },
+ {
+  "id": "weapon.halberd",
+  "name": "Halberd",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1700,
+   "damage_dice": "1d10",
+   "damage_type": "slashing",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.halberd",
+   "name": "Halberd",
+   "properties": [
+    "heavy",
+    "two_handed",
+    "reach",
+    "cleaving"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 3.2
+  }
+ },
+ {
+  "id": "weapon.hand_crossbow",
+  "name": "Hand crossbow",
+  "source": {
+   "ammunition_id": "item.hand_crossbow_bolt",
+   "base_durability": 100,
+   "base_price_copper": 1500,
+   "damage_dice": "1d6",
+   "damage_type": "piercing",
+   "default_material_id": "material.oak",
+   "effective_range_m": 20,
+   "hands": 1,
+   "id": "weapon.hand_crossbow",
+   "name": "Hand crossbow",
+   "properties": [
+    "reload",
+    "concealable"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "weapon.handaxe",
+  "name": "Handaxe",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 350,
+   "damage_dice": "1d6",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": 15,
+   "hands": 1,
+   "id": "weapon.handaxe",
+   "name": "Handaxe",
+   "properties": [
+    "light",
+    "thrown"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.9
+  }
+ },
+ {
+  "id": "weapon.heavy_crossbow",
+  "name": "Heavy crossbow",
+  "source": {
+   "ammunition_id": "item.crossbow_bolt",
+   "base_durability": 100,
+   "base_price_copper": 2800,
+   "damage_dice": "1d10",
+   "damage_type": "piercing",
+   "default_material_id": "material.oak",
+   "effective_range_m": 100,
+   "hands": 2,
+   "id": "weapon.heavy_crossbow",
+   "name": "Heavy crossbow",
+   "properties": [
+    "reload",
+    "penetration_2",
+    "heavy"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 5.0
+  }
+ },
+ {
+  "id": "weapon.javelin",
+  "name": "Javelin",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 160,
+   "damage_dice": "1d6",
+   "damage_type": "piercing",
+   "default_material_id": "material.ash",
+   "effective_range_m": 30,
+   "hands": 1,
+   "id": "weapon.javelin",
+   "name": "Javelin",
+   "properties": [
+    "thrown"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "weapon.knife",
+  "name": "Knife",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 75,
+   "damage_dice": "1d4",
+   "damage_type": "slashing",
+   "default_material_id": "material.iron",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.knife",
+   "name": "Knife",
+   "properties": [
+    "finesse",
+    "concealable"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "weapon.knuckle_guards",
+  "name": "Knuckle guards",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 180,
+   "damage_dice": "1d4",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.iron",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.knuckle_guards",
+   "name": "Knuckle guards",
+   "properties": [
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "unarmed",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "weapon.light_crossbow",
+  "name": "Light crossbow",
+  "source": {
+   "ammunition_id": "item.crossbow_bolt",
+   "base_durability": 100,
+   "base_price_copper": 1600,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.oak",
+   "effective_range_m": 60,
+   "hands": 2,
+   "id": "weapon.light_crossbow",
+   "name": "Light crossbow",
+   "properties": [
+    "reload",
+    "penetration_1"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 2.5
+  }
+ },
+ {
+  "id": "weapon.longbow",
+  "name": "Longbow",
+  "source": {
+   "ammunition_id": "item.arrow",
+   "base_durability": 60,
+   "base_price_copper": 1200,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.yew",
+   "effective_range_m": 100,
+   "hands": 2,
+   "id": "weapon.longbow",
+   "name": "Longbow",
+   "properties": [
+    "heavy",
+    "two_handed"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "weapon.longsword",
+  "name": "Longsword",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1200,
+   "damage_dice": "1d8",
+   "damage_type": "slashing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.longsword",
+   "name": "Longsword",
+   "properties": [
+    "versatile"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "weapon.mace",
+  "name": "Mace",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 700,
+   "damage_dice": "1d6",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.mace",
+   "name": "Mace",
+   "properties": [
+    "penetration_1"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "weapon.maul",
+  "name": "Maul",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1400,
+   "damage_dice": "2d6",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.maul",
+   "name": "Maul",
+   "properties": [
+    "heavy",
+    "two_handed",
+    "penetration_2"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 4.0
+  }
+ },
+ {
+  "id": "weapon.military_fork",
+  "name": "Military fork",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 700,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.military_fork",
+   "name": "Military fork",
+   "properties": [
+    "two_handed",
+    "reach"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 2.3
+  }
+ },
+ {
+  "id": "weapon.morningstar",
+  "name": "Morningstar",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1100,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.morningstar",
+   "name": "Morningstar",
+   "properties": [
+    "penetration_1"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 1.7
+  }
+ },
+ {
+  "id": "weapon.parrying_dagger",
+  "name": "Parrying dagger",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 450,
+   "damage_dice": "1d4",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.parrying_dagger",
+   "name": "Parrying dagger",
+   "properties": [
+    "finesse",
+    "defensive",
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.45
+  }
+ },
+ {
+  "id": "weapon.pick_hammer",
+  "name": "Pick hammer",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 850,
+   "damage_dice": "1d6",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.pick_hammer",
+   "name": "Pick hammer",
+   "properties": [
+    "penetration_2"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 1.3
+  }
+ },
+ {
+  "id": "weapon.pike",
+  "name": "Pike",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1000,
+   "damage_dice": "1d10",
+   "damage_type": "piercing",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 2,
+   "id": "weapon.pike",
+   "name": "Pike",
+   "properties": [
+    "heavy",
+    "two_handed",
+    "extended_reach"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 4.0
+  }
+ },
+ {
+  "id": "weapon.quarterstaff",
+  "name": "Quarterstaff",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 60,
+   "base_price_copper": 80,
+   "damage_dice": "1d6",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.ash",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.quarterstaff",
+   "name": "Quarterstaff",
+   "properties": [
+    "defensive",
+    "versatile"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "weapon.rapier",
+  "name": "Rapier",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1500,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.rapier",
+   "name": "Rapier",
+   "properties": [
+    "finesse"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "weapon.shortbow",
+  "name": "Shortbow",
+  "source": {
+   "ammunition_id": "item.arrow",
+   "base_durability": 60,
+   "base_price_copper": 600,
+   "damage_dice": "1d6",
+   "damage_type": "piercing",
+   "default_material_id": "material.yew",
+   "effective_range_m": 40,
+   "hands": 2,
+   "id": "weapon.shortbow",
+   "name": "Shortbow",
+   "properties": [
+    "two_handed"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "weapon.shortsword",
+  "name": "Shortsword",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 650,
+   "damage_dice": "1d6",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.shortsword",
+   "name": "Shortsword",
+   "properties": [
+    "finesse",
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "weapon.sickle",
+  "name": "Sickle",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 110,
+   "damage_dice": "1d4",
+   "damage_type": "slashing",
+   "default_material_id": "material.iron",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.sickle",
+   "name": "Sickle",
+   "properties": [
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "weapon.sling",
+  "name": "Sling",
+  "source": {
+   "ammunition_id": "item.sling_stone",
+   "base_durability": 60,
+   "base_price_copper": 25,
+   "damage_dice": "1d4",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.leather",
+   "effective_range_m": 30,
+   "hands": 1,
+   "id": "weapon.sling",
+   "name": "Sling",
+   "properties": [
+    "light"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "archery",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "weapon.spear",
+  "name": "Spear",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 350,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.ash",
+   "effective_range_m": 20,
+   "hands": 1,
+   "id": "weapon.spear",
+   "name": "Spear",
+   "properties": [
+    "reach",
+    "thrown"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "weapon.throwing_knife",
+  "name": "Throwing knife",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 100,
+   "damage_dice": "1d4",
+   "damage_type": "piercing",
+   "default_material_id": "material.steel",
+   "effective_range_m": 10,
+   "hands": 1,
+   "id": "weapon.throwing_knife",
+   "name": "Throwing knife",
+   "properties": [
+    "finesse",
+    "concealable",
+    "thrown"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "bladed",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "weapon.trident",
+  "name": "Trident",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 550,
+   "damage_dice": "1d8",
+   "damage_type": "piercing",
+   "default_material_id": "material.ash",
+   "effective_range_m": 15,
+   "hands": 1,
+   "id": "weapon.trident",
+   "name": "Trident",
+   "properties": [
+    "reach",
+    "thrown"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "polearms",
+   "weight_kg": 2.0
+  }
+ },
+ {
+  "id": "weapon.warhammer",
+  "name": "Warhammer",
+  "source": {
+   "ammunition_id": null,
+   "base_durability": 100,
+   "base_price_copper": 1100,
+   "damage_dice": "1d8",
+   "damage_type": "bludgeoning",
+   "default_material_id": "material.steel",
+   "effective_range_m": null,
+   "hands": 1,
+   "id": "weapon.warhammer",
+   "name": "Warhammer",
+   "properties": [
+    "penetration_2"
+   ],
+   "quality": "standard",
+   "rarity": "common",
+   "skill": "blunt",
+   "weight_kg": 1.6
+  }
+ }
+]

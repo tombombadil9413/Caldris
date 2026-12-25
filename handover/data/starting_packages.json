@@ -1,0 +1,332 @@
+{
+ "burglar": [
+  {
+   "id": "weapon.dagger",
+   "count": 1
+  },
+  {
+   "id": "armor.leather",
+   "count": 1
+  },
+  {
+   "id": "item.hooded_mantle",
+   "count": 1
+  },
+  {
+   "id": "item.belt_pouch",
+   "count": 1
+  },
+  {
+   "id": "item.file_set",
+   "count": 1
+  },
+  {
+   "id": "item.crowbar",
+   "count": 1
+  },
+  {
+   "id": "item.grappling_hook",
+   "count": 1
+  },
+  {
+   "id": "item.hemp_rope_10_m",
+   "count": 1
+  },
+  {
+   "id": "item.candle",
+   "count": 3
+  }
+ ],
+ "fighter": [
+  {
+   "id": "weapon.shortsword",
+   "count": 1
+  },
+  {
+   "id": "shield.round",
+   "count": 1
+  },
+  {
+   "id": "armor.gambeson",
+   "count": 1
+  },
+  {
+   "id": "item.leather_boots",
+   "count": 1
+  },
+  {
+   "id": "item.backpack",
+   "count": 1
+  },
+  {
+   "id": "item.blanket",
+   "count": 1
+  },
+  {
+   "id": "item.whetstone",
+   "count": 1
+  },
+  {
+   "id": "item.waterskin_full",
+   "count": 1
+  },
+  {
+   "id": "item.dried_meat_ration",
+   "count": 3
+  }
+ ],
+ "hunter": [
+  {
+   "id": "weapon.shortbow",
+   "count": 1
+  },
+  {
+   "id": "item.arrow",
+   "count": 20
+  },
+  {
+   "id": "item.quiver",
+   "count": 1
+  },
+  {
+   "id": "weapon.knife",
+   "count": 1
+  },
+  {
+   "id": "armor.quilted_vest",
+   "count": 1
+  },
+  {
+   "id": "item.field_snare_cord",
+   "count": 2
+  },
+  {
+   "id": "item.bedroll",
+   "count": 1
+  },
+  {
+   "id": "item.tinderbox",
+   "count": 1
+  },
+  {
+   "id": "item.waterskin_full",
+   "count": 1
+  }
+ ],
+ "mage": [
+  {
+   "id": "focus.willow_precision_wand",
+   "count": 1
+  },
+  {
+   "id": "weapon.quarterstaff",
+   "count": 1
+  },
+  {
+   "id": "armor.clothing",
+   "count": 1
+  },
+  {
+   "id": "item.travel_cloak",
+   "count": 1
+  },
+  {
+   "id": "item.blank_notebook",
+   "count": 1
+  },
+  {
+   "id": "item.quill",
+   "count": 1
+  },
+  {
+   "id": "item.ink_vial",
+   "count": 1
+  },
+  {
+   "id": "item.belt_pouch",
+   "count": 1
+  }
+ ],
+ "scholar": [
+  {
+   "id": "weapon.knife",
+   "count": 1
+  },
+  {
+   "id": "armor.clothing",
+   "count": 1
+  },
+  {
+   "id": "item.formal_robe",
+   "count": 1
+  },
+  {
+   "id": "item.blank_notebook",
+   "count": 2
+  },
+  {
+   "id": "item.quill",
+   "count": 2
+  },
+  {
+   "id": "item.ink_vial",
+   "count": 2
+  },
+  {
+   "id": "item.map_tube",
+   "count": 1
+  },
+  {
+   "id": "item.oil_lantern",
+   "count": 1
+  },
+  {
+   "id": "item.backpack",
+   "count": 1
+  }
+ ],
+ "healer": [
+  {
+   "id": "weapon.quarterstaff",
+   "count": 1
+  },
+  {
+   "id": "armor.clothing",
+   "count": 1
+  },
+  {
+   "id": "item.physician_bag",
+   "count": 1
+  },
+  {
+   "id": "item.medical_knife",
+   "count": 1
+  },
+  {
+   "id": "item.medical_forceps",
+   "count": 1
+  },
+  {
+   "id": "item.suture_kit",
+   "count": 1
+  },
+  {
+   "id": "item.splint_set",
+   "count": 1
+  },
+  {
+   "id": "item.linen_bandage_roll",
+   "count": 4
+  },
+  {
+   "id": "item.clean_dressing_bundle",
+   "count": 2
+  }
+ ],
+ "artisan": [
+  {
+   "id": "item.smith_hammer",
+   "count": 1
+  },
+  {
+   "id": "item.tongs",
+   "count": 1
+  },
+  {
+   "id": "item.file_set",
+   "count": 1
+  },
+  {
+   "id": "item.chisel_set",
+   "count": 1
+  },
+  {
+   "id": "item.work_gloves",
+   "count": 1
+  },
+  {
+   "id": "item.work_tunic",
+   "count": 1
+  },
+  {
+   "id": "item.backpack",
+   "count": 1
+  },
+  {
+   "id": "weapon.club",
+   "count": 1
+  }
+ ],
+ "trader": [
+  {
+   "id": "weapon.club",
+   "count": 1
+  },
+  {
+   "id": "armor.clothing",
+   "count": 1
+  },
+  {
+   "id": "item.blank_ledger",
+   "count": 1
+  },
+  {
+   "id": "item.balance_scale",
+   "count": 1
+  },
+  {
+   "id": "item.pocket_abacus",
+   "count": 1
+  },
+  {
+   "id": "item.saddlebags",
+   "count": 1
+  },
+  {
+   "id": "item.coin_purse",
+   "count": 1
+  },
+  {
+   "id": "item.travel_cloak",
+   "count": 1
+  }
+ ],
+ "wanderer": [
+  {
+   "id": "weapon.quarterstaff",
+   "count": 1
+  },
+  {
+   "id": "armor.clothing",
+   "count": 1
+  },
+  {
+   "id": "item.travel_cloak",
+   "count": 1
+  },
+  {
+   "id": "item.leather_boots",
+   "count": 1
+  },
+  {
+   "id": "item.backpack",
+   "count": 1
+  },
+  {
+   "id": "item.bedroll",
+   "count": 1
+  },
+  {
+   "id": "item.tinderbox",
+   "count": 1
+  },
+  {
+   "id": "item.waterskin_full",
+   "count": 1
+  },
+  {
+   "id": "item.hardtack_ration",
+   "count": 3
+  }
+ ]
+}

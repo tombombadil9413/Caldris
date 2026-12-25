@@ -1,0 +1,447 @@
+[
+ {
+  "id": "ancestry.beastkin",
+  "name": "Beastkin",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Mammalian traits vary by lineage; ears, tail, fur, eyes or muzzle may be expressed.",
+   "id": "ancestry.beastkin",
+   "limitations": "No free claws, automatic flight, supernatural senses or hybrid lineage stacking.",
+   "name": "Beastkin",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Choose one sensory lineage at creation: scent (+2 scent-based tracking checks) or hearing (+2 hearing-based detection checks).",
+    "Choose one locomotor lineage at creation: climbing (+2 on ordinary climbing checks) or surefooted (+2 checks to maintain footing on uneven natural ground)."
+   ],
+   "typical_lifespan": "65–110"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "AGI",
+    "skill": "Survival",
+    "claws": 6
+   },
+   "signature": [
+    "Claws: unarmed strikes deal 1d6 slashing instead of 1d4 bludgeoning."
+   ],
+   "checks": [
+    {
+     "trait": "scent-lineage",
+     "purpose": "scent_based_tracking",
+     "amount": 2,
+     "skill": null,
+     "choice": [
+      "sense",
+      "scent"
+     ],
+     "context": "active"
+    },
+    {
+     "trait": "hearing-lineage",
+     "purpose": "hearing_based_detection",
+     "amount": 2,
+     "skill": null,
+     "choice": [
+      "sense",
+      "hearing"
+     ],
+     "context": "active"
+    },
+    {
+     "trait": "climbing-lineage",
+     "purpose": "ordinary_climbing",
+     "amount": 2,
+     "skill": null,
+     "choice": [
+      "locomotion",
+      "climbing"
+     ],
+     "context": "active"
+    },
+    {
+     "trait": "surefooted-lineage",
+     "purpose": "footing_on_uneven_natural_ground",
+     "amount": 2,
+     "skill": null,
+     "choice": [
+      "locomotion",
+      "surefooted"
+     ],
+     "context": "active"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.draconic",
+  "name": "Draconic",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Visible scales or scale patches, horn ridges, distinct eyes; no inherent wings.",
+   "id": "ancestry.draconic",
+   "limitations": "No elemental damage resistance, breath weapon, armor DR or automatic magical affinity.",
+   "name": "Draconic",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Choose warm or cold lineage at creation: +2 resistance checks against ordinary heat or cold exposure respectively.",
+    "Scaled extremities: reduce incidental noncombat abrasion or rough-surface injury by 1 HP, minimum zero."
+   ],
+   "typical_lifespan": "100–180"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "STR",
+    "breath": true
+   },
+   "signature": [
+    "Draconic resistance: half damage from fire (warm lineage) or cold (cold lineage).",
+    "Breath weapon: once per eight-hour rest, an action that deals 2d6 fire or cold (by lineage) to creatures within 5 m in front of you; 3d6 from level 6, 4d6 from 11, 5d6 from 16. An AGI check against 12 + your VIT halves it."
+   ],
+   "checks": [
+    {
+     "trait": "warm-lineage",
+     "purpose": "resist_ordinary_heat_exposure",
+     "amount": 2,
+     "skill": null,
+     "choice": [
+      "thermal",
+      "warm"
+     ],
+     "context": "resistance"
+    },
+    {
+     "trait": "cold-lineage",
+     "purpose": "resist_ordinary_cold_exposure",
+     "amount": 2,
+     "skill": null,
+     "choice": [
+      "thermal",
+      "cold"
+     ],
+     "context": "resistance"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.dwarf",
+  "name": "Dwarf",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Compact, broad-boned stature; diverse complexions and hair patterns.",
+   "id": "ancestry.dwarf",
+   "limitations": "No inherent armor DR, Strength bonus or underground knowledge not learned.",
+   "name": "Dwarf",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Grounded stance: +2 to checks resisting forced displacement while standing on solid ground.",
+    "Mineral familiarity: +2 to Lore checks identifying naturally occurring stone or ore by direct examination."
+   ],
+   "typical_lifespan": "140–220"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "VIT",
+    "skill": "Smithing",
+    "hp_per_level": 1,
+    "resist": "poison"
+   },
+   "signature": [
+    "Dwarven toughness: +1 maximum HP for each level.",
+    "Dwarven resilience: half damage from poison."
+   ],
+   "checks": [
+    {
+     "trait": "grounded-stance",
+     "purpose": "resist_forced_displacement_on_solid_ground",
+     "amount": 2,
+     "skill": null,
+     "choice": null,
+     "context": "resistance"
+    },
+    {
+     "trait": "mineral-familiarity",
+     "purpose": "identify_natural_stone_or_ore_by_examination",
+     "amount": 2,
+     "skill": "Lore",
+     "choice": null,
+     "context": "active"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.elf",
+  "name": "Elf",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Fine or angular ears, varied build; eyes often sensitive to low light.",
+   "id": "ancestry.elf",
+   "limitations": "No vision in total or magical darkness; hearing can still be obstructed.",
+   "name": "Elf",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Twilight sight: treat ordinary dim light as normal visual lighting within 30 m.",
+    "Attentive hearing: +2 to Perception-related Investigation checks based specifically on faint audible details."
+   ],
+   "typical_lifespan": "180–300"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": null,
+    "skill": "Investigation",
+    "movement_m": 2,
+    "magic_resistance": 1
+   },
+   "signature": [
+    "Fleet of foot: +2 m movement each round.",
+    "Fey ancestry: +1 magical resistance."
+   ],
+   "checks": [
+    {
+     "trait": "attentive-hearing",
+     "purpose": "investigate_faint_audible_details",
+     "amount": 2,
+     "skill": "Investigation",
+     "choice": null,
+     "context": "active"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.fae_blooded",
+  "name": "Fae-blooded",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Variable subtle features, unusual iris colors or fine luminous freckles; not a spell effect.",
+   "id": "ancestry.fae_blooded",
+   "limitations": "Does not detect magic automatically, grant Umbra affinity, immunity or reduced rest needs.",
+   "name": "Fae-blooded",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Glamour awareness: +2 to checks to notice contradictions in an existing visual illusion, when there is something observable to compare.",
+    "Unfettered sleep: +2 to resistance checks against externally imposed supernatural sleep."
+   ],
+   "typical_lifespan": "90–180"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "CHA",
+    "skill": "Persuasion",
+    "magic_resistance": 2
+   },
+   "signature": [
+    "Fey ward: +2 magical resistance."
+   ],
+   "checks": [
+    {
+     "trait": "glamour-awareness",
+     "purpose": "compare_observable_visual_illusion_contradiction",
+     "amount": 2,
+     "skill": null,
+     "choice": null,
+     "context": "active"
+    },
+    {
+     "trait": "unfettered-sleep",
+     "purpose": "resist_external_supernatural_sleep",
+     "amount": 2,
+     "skill": null,
+     "choice": null,
+     "context": "resistance"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.halfling",
+  "name": "Halfling",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Short stature and compact frame, varied features; not childlike by default.",
+   "id": "ancestry.halfling",
+   "limitations": "Actual dimensions and carried equipment still govern access; not automatic stealth or AC bonus.",
+   "name": "Halfling",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Small passage: may traverse physically suitable narrow spaces smaller than an ordinary medium person's width without squeezing penalty.",
+    "Careful footing: +2 checks to maintain balance on narrow stable surfaces."
+   ],
+   "typical_lifespan": "80–130"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "AGI",
+    "skill": "Stealth",
+    "lucky": true
+   },
+   "signature": [
+    "Lucky: a natural 1 on your d20 attacks, checks and resistances is rerolled once, automatically."
+   ],
+   "checks": [
+    {
+     "trait": "careful-footing",
+     "purpose": "balance_on_narrow_stable_surface",
+     "amount": 2,
+     "skill": null,
+     "choice": null,
+     "context": "active"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.human",
+  "name": "Human",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Varied skin, hair and stature; broad variation in appearance.",
+   "id": "ancestry.human",
+   "limitations": "Neither trait grants skill rank, affinity, extra allocation points, or flat combat bonuses.",
+   "name": "Human",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Adaptable practice: at creation select one ordinary non-current skill; +1 to consequential checks using it when genuinely unfamiliar tools or local methods are the main complication.",
+    "Acclimation: +2 to one ordinary environmental acclimation check after at least a week of living in the relevant environment."
+   ],
+   "typical_lifespan": "65–95"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": null,
+    "skill": null,
+    "perk_points": 1
+   },
+   "signature": [
+    "Versatile: one additional perk point."
+   ],
+   "checks": [
+    {
+     "trait": "adaptable-practice",
+     "purpose": "consequential_unfamiliar_tools_or_local_methods",
+     "amount": 1,
+     "skill": null,
+     "choice": null,
+     "context": "active"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.mixed_heritage",
+  "name": "Mixed heritage",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Choose two or more established ancestral heritages; appearance can reflect any combination.",
+   "id": "ancestry.mixed_heritage",
+   "limitations": "No mixing individual trait benefits, no additive lifespan or budget advantages; culture remains independent.",
+   "name": "Mixed heritage",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Select exactly one full ancestry mechanical package from the nine above at confirmation.",
+    "Appearance and cultural identity may combine all selected heritages independently of mechanical package."
+   ],
+   "typical_lifespan": "Use selected physiological package; individual variation allowed"
+  },
+  "mechanics": {
+   "bonuses": null,
+   "signature": null,
+   "checks": null
+  }
+ },
+ {
+  "id": "ancestry.orc",
+  "name": "Orc",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Often prominent lower canines and robust features; highly varied frames.",
+   "id": "ancestry.orc",
+   "limitations": "No HP bonus, rage requirement, alignment or presumed occupation.",
+   "name": "Orc",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Steady under strain: +2 to checks resisting involuntary loss of grip from ordinary physical impact.",
+    "Hardy constitution: +2 to resistance checks against ordinary foodborne illness."
+   ],
+   "typical_lifespan": "70–110"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "STR",
+    "skill": "Intimidation",
+    "relentless": true,
+    "savage_dice": 1
+   },
+   "signature": [
+    "Relentless endurance: once per eight-hour rest, a blow that would drop you to 0 HP leaves you at 1 HP.",
+    "Savage attacks: one additional weapon die on a critical melee hit made with STR."
+   ],
+   "checks": [
+    {
+     "trait": "steady-under-strain",
+     "purpose": "resist_grip_loss_from_ordinary_impact",
+     "amount": 2,
+     "skill": null,
+     "choice": null,
+     "context": "resistance"
+    },
+    {
+     "trait": "hardy-constitution",
+     "purpose": "resist_ordinary_foodborne_illness",
+     "amount": 2,
+     "skill": null,
+     "choice": null,
+     "context": "resistance"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ancestry.riverborn",
+  "name": "Riverborn",
+  "source": {
+   "affinity_grants": [],
+   "appearance": "Amphibious-looking traits such as webbing and water-adapted eyes; terrestrial breathing.",
+   "id": "ancestry.riverborn",
+   "limitations": "No underwater respiration, cold immunity or pressure immunity.",
+   "name": "Riverborn",
+   "natural_attribute_adjustments": {},
+   "starting_budget_adjustments": {},
+   "traits": [
+    "Water adaptation: +2 to Swimming checks in ordinary currents.",
+    "Breath control: double normal voluntary breath-holding duration."
+   ],
+   "typical_lifespan": "80–140"
+  },
+  "mechanics": {
+   "bonuses": {
+    "attribute": "SPI",
+    "skill": "Athletics",
+    "resist": "cold"
+   },
+   "signature": [
+    "Deepwater blood: half damage from cold."
+   ],
+   "checks": [
+    {
+     "trait": "water-adaptation",
+     "purpose": "swim_in_ordinary_current",
+     "amount": 2,
+     "skill": "Swimming",
+     "choice": null,
+     "context": "active"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,6255 @@
+[
+ {
+  "id": "perk.agi.acrobatic_recovery",
+  "name": "Acrobatic Recovery",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Standing from prone costs no movement once per turn; gain +2 on physical resistance checks to avoid being knocked prone. Does not end immobilization or other conditions.",
+   "id": "perk.agi.acrobatic_recovery",
+   "name": "Acrobatic Recovery",
+   "natural_minima": {
+    "AGI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Escape Artist"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.escape_artist",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "resist_prone": 2,
+    "free_stand": 1
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.agi.deadeye",
+  "name": "Deadeye",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce partial or substantial cover's defense bonus by 2 on ranged weapon attacks, to a minimum of 0; no effect on total cover.",
+   "id": "perk.agi.deadeye",
+   "name": "Deadeye",
+   "natural_minima": {
+    "AGI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Marksman's Eye"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.marksmans_eye",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "ranged_cover_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.dual_weapon_expert",
+  "name": "Dual Weapon Expert",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce the SP cost of eligible light off-hand weapon attacks from 2 to 1. No additional off-hand attacks or positive off-hand attribute damage.",
+   "id": "perk.agi.dual_weapon_expert",
+   "name": "Dual Weapon Expert",
+   "natural_minima": {
+    "AGI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Quick Draw"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.quick_draw",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "offhand_sp_reduction": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.escape_artist",
+  "name": "Escape Artist",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +3 on checks to escape a grapple or mundane restraint; no effect on restraints that cannot physically be escaped.",
+   "id": "perk.agi.escape_artist",
+   "name": "Escape Artist",
+   "natural_minima": {
+    "AGI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Surefooted"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.surefooted",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "escape_mundane": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.evasive_reflexes",
+  "name": "Evasive Reflexes",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain one additional reaction per combat round restricted to Dodge or Parry. At most one defensive reaction from you per triggering attack; normal costs apply.",
+   "id": "perk.agi.evasive_reflexes",
+   "name": "Evasive Reflexes",
+   "natural_minima": {
+    "AGI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Fleetfoot"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.fleetfoot",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "extra_defense_reaction": 1
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.agi.fleetfoot",
+  "name": "Fleetfoot",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase ordinary combat movement by 3 m before movement penalties and multipliers. Does not increase daily travel distance automatically.",
+   "id": "perk.agi.fleetfoot",
+   "name": "Fleetfoot",
+   "natural_minima": {
+    "AGI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "movement_m": 3
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.ghostwalk",
+  "name": "Ghostwalk",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Moving at up to your normal movement rather than a cautious pace does not by itself penalize a Stealth check; running, open observation and noisy terrain still matter.",
+   "id": "perk.agi.ghostwalk",
+   "name": "Ghostwalk",
+   "natural_minima": {
+    "AGI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Silent Step"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.silent_step",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "normal_pace_stealth": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.light_fingers",
+  "name": "Light Fingers",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Sleight of Hand checks involving discreet manipulation or theft.",
+   "id": "perk.agi.light_fingers",
+   "name": "Light Fingers",
+   "natural_minima": {
+    "AGI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "discreet manipulation or theft": {
+     "purpose": "discreet manipulation or theft",
+     "skills": [
+      "Sleight of Hand"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.longshot",
+  "name": "Longshot",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "For bows and crossbows increase effective range by 50% (round down to whole meters); maximum range remains twice the revised effective range. No effect on total cover.",
+   "id": "perk.agi.longshot",
+   "name": "Longshot",
+   "natural_minima": {
+    "AGI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Deadeye"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.deadeye",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "bow_effective_range_pct": 150
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.marksmans_eye",
+  "name": "Marksman's Eye",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +1 on ranged weapon attack rolls against targets outside engaged range while not moving on the current turn before the shot.",
+   "id": "perk.agi.marksmans_eye",
+   "name": "Marksman's Eye",
+   "natural_minima": {
+    "AGI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "stationary_ranged_accuracy": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.opportunist",
+  "name": "Opportunist",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per round add 1d6 precision damage to a successful finesse or ranged weapon attack when you had advantage on its attack roll. Apply before DR; not doubled by criticals.",
+   "id": "perk.agi.opportunist",
+   "name": "Opportunist",
+   "natural_minima": {
+    "AGI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Precision Strike"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.precision_strike",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI",
+   "type": "conditional",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "opportunist_d6": 1
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.agi.peerless_precision",
+  "name": "Peerless Precision",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn when making a finesse or ranged Called Strike, choose before rolling to spend 2 additional SP to ignore up to 3 physical armor DR on that strike and gain +2 on the attack. Normal injury resistance and reach apply.",
+   "id": "perk.agi.peerless_precision",
+   "name": "Peerless Precision",
+   "natural_minima": {
+    "AGI": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Opportunist"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.opportunist",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "AGI",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "peerless_dr": 3
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.agi.perfect_evasion",
+  "name": "Perfect Evasion",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per round when an attack against you hits despite your Dodge, you may spend 3 additional SP using the same reaction to increase your defense by 4 against that attack only; recompute hit using original dice, not a reroll. No effect on unavoidable damage.",
+   "id": "perk.agi.perfect_evasion",
+   "name": "Perfect Evasion",
+   "natural_minima": {
+    "AGI": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Evasive Reflexes"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.evasive_reflexes",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "AGI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "perfect_evasion": 4
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.agi.phantom_step",
+  "name": "Phantom Step",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn after a successful Vanishing Act check, move an additional 5 m along a physically traversable route without consuming movement. Any new exposure can reveal you normally; not teleportation or magical invisibility.",
+   "id": "perk.agi.phantom_step",
+   "name": "Phantom Step",
+   "natural_minima": {
+    "AGI": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Vanishing Act"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.vanishing_act",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "AGI",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "phantom_step_m": 5
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.precision_strike",
+  "name": "Precision Strike",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "With a finesse melee weapon or ranged weapon, reduce Called Strike's added attack DC from +5 to +3. Normal SP cost and injury resolution apply.",
+   "id": "perk.agi.precision_strike",
+   "name": "Precision Strike",
+   "natural_minima": {
+    "AGI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Quick Draw"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.quick_draw",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "called_strike_dc_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.quick_draw",
+  "name": "Quick Draw",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn, switch between accessible weapons or a handheld focus as a free minor action instead of an action. Does not retrieve packed items or equip armor.",
+   "id": "perk.agi.quick_draw",
+   "name": "Quick Draw",
+   "natural_minima": {
+    "AGI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "quick_draw": 1
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.agi.riposte",
+  "name": "Riposte",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per round when a melee attack misses specifically because of your successful Parry defense bonus, spend 2 additional SP and immediately make one melee counterattack with a wielded weapon against that attacker if reachable. Uses the same reaction, no off-hand follow-up.",
+   "id": "perk.agi.riposte",
+   "name": "Riposte",
+   "natural_minima": {
+    "AGI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Evasive Reflexes"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.evasive_reflexes",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "riposte_sp": 2
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.agi.silent_step",
+  "name": "Silent Step",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Stealth checks specifically to move quietly; does not conceal visibility, tracks or other evidence.",
+   "id": "perk.agi.silent_step",
+   "name": "Silent Step",
+   "natural_minima": {
+    "AGI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "move quietly": {
+     "purpose": "move quietly",
+     "skills": [
+      "Stealth"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.surefooted",
+  "name": "Surefooted",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Acrobatics checks to balance, land safely or traverse unstable footing; difficult terrain and supernatural obstacles still apply.",
+   "id": "perk.agi.surefooted",
+   "name": "Surefooted",
+   "natural_minima": {
+    "AGI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "balance, land safely or traverse unstable footing": {
+     "purpose": "balance, land safely or traverse unstable footing",
+     "skills": [
+      "Acrobatics"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi.vanishing_act",
+  "name": "Vanishing Act",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn spend 2 SP to attempt a Stealth check as part of movement rather than using your action, provided you reach genuine concealment or break line of sight. Does not create concealment or erase witnesses' knowledge.",
+   "id": "perk.agi.vanishing_act",
+   "name": "Vanishing Act",
+   "natural_minima": {
+    "AGI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Ghostwalk"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.ghostwalk",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "vanish_sp": 2
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.agi_cha.infiltrator",
+  "name": "Infiltrator",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Deception checks to explain your presence while trespassing if a plausible cover story exists; when navigating the same site covertly gain +1 on Stealth checks to avoid visual detection. No benefit against conclusive evidence or open direct observation.",
+   "id": "perk.agi_cha.infiltrator",
+   "name": "Infiltrator",
+   "natural_minima": {
+    "AGI": 3,
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Silent Step",
+    "Liar's Face"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.silent_step",
+     "version": 1
+    },
+    {
+     "id": "perk.cha.liars_face",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI+CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "explain presence while trespassing with a plausible cover story": {
+     "purpose": "explain presence while trespassing with a plausible cover story",
+     "skills": [
+      "Deception"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    },
+    "avoid visual detection while covertly navigating the same site": {
+     "purpose": "avoid visual detection while covertly navigating the same site",
+     "skills": [
+      "Stealth"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 1,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi_cha.social_chameleon",
+  "name": "Social Chameleon",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "After at least 30 minutes observing a specific group and its customs, gain +2 on Performance or Deception checks to mimic its ordinary mannerisms for 24 hours; use one applicable skill. Replaces Liar's Face on the same check; no access to secret knowledge, physical transformation or document forgery.",
+   "id": "perk.agi_cha.social_chameleon",
+   "name": "Social Chameleon",
+   "natural_minima": {
+    "AGI": 5,
+    "CHA": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Infiltrator"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi_cha.infiltrator",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI+CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "mimic the ordinary mannerisms of an observed group": {
+     "purpose": "mimic the ordinary mannerisms of an observed group",
+     "skills": [
+      "Performance",
+      "Deception"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.cha.liars_face"
+     ],
+     "group": null,
+     "prepared": {
+      "seconds": 1800,
+      "lasts": 86400
+     }
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi_int.fine_surgery",
+  "name": "Fine Surgery",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When performing a feasible nonmagical procedure requiring precise instrument manipulation, reduce the extra work imposed by a near success by half (round up to whole minutes); if the procedure instead uses an immediate binary treatment outcome, gain +1 on the initial check instead. No invented tissue repair or free retry.",
+   "id": "perk.agi_int.fine_surgery",
+   "name": "Fine Surgery",
+   "natural_minima": {
+    "AGI": 5,
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Surgical Precision"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi_int.surgical_precision",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI+INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "precise_near_success_pct": 50,
+    "precise_binary": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi_int.surgical_precision",
+  "name": "Surgical Precision",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Medicine checks for nonmagical procedures requiring precise instrument manipulation; replaces Steady Hands' flat bonus on the same check if owned. Normal clinical knowledge and material requirements apply.",
+   "id": "perk.agi_int.surgical_precision",
+   "name": "Surgical Precision",
+   "natural_minima": {
+    "AGI": 3,
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Surefooted",
+    "Clinical Eye"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.surefooted",
+     "version": 1
+    },
+    {
+     "id": "perk.int.clinical_eye",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI+INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "nonmagical procedure needing precise instruments": {
+     "purpose": "nonmagical procedure needing precise instruments",
+     "skills": [
+      "Medicine"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.int.steady_hands"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi_spi.arcane_duelist",
+  "name": "Arcane Duelist",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Once per round when using Dodge against an attack spell that targets physical defense, you may spend 1 personal MP instead of its usual SP cost. Uses a reaction; no effect on magical-defense or automatic effects.",
+   "id": "perk.agi_spi.arcane_duelist",
+   "name": "Arcane Duelist",
+   "natural_minima": {
+    "AGI": 3,
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Fleetfoot",
+    "Steady Mind"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.fleetfoot",
+     "version": 1
+    },
+    {
+     "id": "perk.spi.steady_mind",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI+SPI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "dodge_mana": 1
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.agi_spi.spellstep",
+  "name": "Spellstep",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Once per round after successfully avoiding a physical-defense spell attack with Dodge, move up to 3 m along an unblocked, physically traversable route without consuming turn movement. Requires ability to move; no teleportation or immunity to hazards.",
+   "id": "perk.agi_spi.spellstep",
+   "name": "Spellstep",
+   "natural_minima": {
+    "AGI": 5,
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Arcane Duelist"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi_spi.arcane_duelist",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI+SPI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "spellstep_m": 3
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.agi_vit.survivalist",
+  "name": "Survivalist",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Survival checks to traverse hazardous natural terrain and locate a feasible campsite; multiply personal progress per hour setting up or dismantling a field camp by 1.25. No extra supplies or guaranteed safety.",
+   "id": "perk.agi_vit.survivalist",
+   "name": "Survivalist",
+   "natural_minima": {
+    "AGI": 3,
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Surefooted",
+    "Long Haul"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi.surefooted",
+     "version": 1
+    },
+    {
+     "id": "perk.vit.long_haul",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "AGI+VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "traverse hazardous natural terrain or locate a campsite": {
+     "purpose": "traverse hazardous natural terrain or locate a campsite",
+     "skills": [
+      "Survival"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "camp_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.agi_vit.trailblazer",
+  "name": "Trailblazer",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When traveling on foot through forest, hills or swamp, increase applicable terrain travel multiplier by 0.10 up to 1.0, applied before weather; only travelers personally possessing this perk benefit. Does not bypass navigation, obstacles, mount limits or group pace.",
+   "id": "perk.agi_vit.trailblazer",
+   "name": "Trailblazer",
+   "natural_minima": {
+    "AGI": 5,
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Survivalist"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.agi_vit.survivalist",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "AGI+VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "foot_terrain_bonus": 10
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.bargain_broker",
+  "name": "Bargain Broker",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Commerce checks for negotiating actual transaction terms; not cumulative with Merchant's Eye for the same check. Prices remain bounded by genuine supply, demand and willingness.",
+   "id": "perk.cha.bargain_broker",
+   "name": "Bargain Broker",
+   "natural_minima": {
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Merchant's Eye"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.merchants_eye",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "negotiate actual transaction terms": {
+     "purpose": "negotiate actual transaction terms",
+     "skills": [
+      "Commerce"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.cha.merchants_eye"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.born_leader",
+  "name": "Born Leader",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Commanding Voice can target up to three willing allies instead of one for the same action and SP; each chooses an eligible next check. Range increases to 20 m; no stacking or additional actions.",
+   "id": "perk.cha.born_leader",
+   "name": "Born Leader",
+   "natural_minima": {
+    "CHA": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Rally"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.rally",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "CHA",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "command_allies": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.captive_audience",
+  "name": "Captive Audience",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "After at least 1 minute of a willing audience's attention, gain advantage on one Performance check for the ongoing act; once per performance. Does not compel attendance or prevent interruption.",
+   "id": "perk.cha.captive_audience",
+   "name": "Captive Audience",
+   "natural_minima": {
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Stagecraft"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.stagecraft",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "CHA",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "an ongoing act before a willing audience": {
+     "purpose": "an ongoing act before a willing audience",
+     "skills": [
+      "Performance"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null,
+     "prepared": {
+      "seconds": 60,
+      "lasts": 86400
+     },
+     "once": true
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.commanding_voice",
+  "name": "Commanding Voice",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "As an action spend 2 SP to direct one willing ally within 10 m who can hear and understand you; the ally gains +2 on their next weapon attack or physical skill check toward the declared task before the end of their next turn. Does not grant an action, force compliance or stack with itself.",
+   "id": "perk.cha.commanding_voice",
+   "name": "Commanding Voice",
+   "natural_minima": {
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Inspiring Presence"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.inspiring_presence",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "CHA",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "command_bonus": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.inspiring_presence",
+  "name": "Inspiring Presence",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Leadership checks to organize willing participants in a defined shared task; does not override their judgment or consent.",
+   "id": "perk.cha.inspiring_presence",
+   "name": "Inspiring Presence",
+   "natural_minima": {
+    "CHA": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "organize willing participants in a shared task": {
+     "purpose": "organize willing participants in a shared task",
+     "skills": [
+      "Leadership"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.intimidating_bearing",
+  "name": "Intimidating Bearing",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Intimidation checks when your threat is credible to the target; consequences and target autonomy remain.",
+   "id": "perk.cha.intimidating_bearing",
+   "name": "Intimidating Bearing",
+   "natural_minima": {
+    "CHA": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "credible threat": {
+     "purpose": "credible threat",
+     "skills": [
+      "Intimidation"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.legendary_presence",
+  "name": "Legendary Presence",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per materially distinct consequential social encounter, before rolling a feasible Persuasion or Intimidation check, choose to gain +4 on that check instead of any other CHA-tree flat bonus. Normal advantage, evidence, reputation, consequences and autonomy apply.",
+   "id": "perk.cha.legendary_presence",
+   "name": "Legendary Presence",
+   "natural_minima": {
+    "CHA": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Negotiator"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.negotiator",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "CHA",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "a consequential social encounter": {
+     "purpose": "a consequential social encounter",
+     "skills": [
+      "Persuasion",
+      "Intimidation"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 4,
+     "against": null,
+     "excludes": [
+      "perk.cha.silver_tongue",
+      "perk.cha.intimidating_bearing",
+      "perk.cha.renowned_performer"
+     ],
+     "group": null,
+     "once": true
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.liars_face",
+  "name": "Liar's Face",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Deception checks to communicate a deliberate falsehood; does not fabricate evidence or alter listeners' memories.",
+   "id": "perk.cha.liars_face",
+   "name": "Liar's Face",
+   "natural_minima": {
+    "CHA": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "communicate a deliberate falsehood": {
+     "purpose": "communicate a deliberate falsehood",
+     "skills": [
+      "Deception"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.master_manipulator",
+  "name": "Master Manipulator",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on checks to detect inconsistencies in a person's stated motives through conversation, using an appropriate single skill; when you exploit a genuinely established motive in a Deception check, gain advantage. No mind reading or knowledge of concealed motives by fiat.",
+   "id": "perk.cha.master_manipulator",
+   "name": "Master Manipulator",
+   "natural_minima": {
+    "CHA": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Whisper Network"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.whisper_network",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "detect inconsistencies in stated motives": {
+     "purpose": "detect inconsistencies in stated motives",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    },
+    "deception exploiting a genuinely established motive": {
+     "purpose": "deception exploiting a genuinely established motive",
+     "skills": [
+      "Deception"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.master_of_masks",
+  "name": "Master of Masks",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "After at least 1 hour preparing a credible cover identity with appropriate access to clothing, documents or a plausible story, gain advantage on Deception checks specifically to maintain that identity. Does not create documents, change appearance, erase evidence or grant advantage against observers with conclusive contrary evidence.",
+   "id": "perk.cha.master_of_masks",
+   "name": "Master of Masks",
+   "natural_minima": {
+    "CHA": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Master Manipulator"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.master_manipulator",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "CHA",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "maintain the prepared cover identity": {
+     "purpose": "maintain the prepared cover identity",
+     "skills": [
+      "Deception"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null,
+     "prepared": {
+      "seconds": 3600,
+      "lasts": null
+     }
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.measured_threat",
+  "name": "Measured Threat",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain advantage on Intimidation checks to obtain surrender or withdrawal when the target recognizes an immediate credible threat and has a viable alternative to fighting. No forced surrender or consequence immunity.",
+   "id": "perk.cha.measured_threat",
+   "name": "Measured Threat",
+   "natural_minima": {
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Intimidating Bearing"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.intimidating_bearing",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "surrender or withdrawal under an immediate credible threat": {
+     "purpose": "surrender or withdrawal under an immediate credible threat",
+     "skills": [
+      "Intimidation"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.merchants_eye",
+  "name": "Merchant's Eye",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Commerce checks to appraise accessible goods, evaluate offers or identify an anomalous price; no automatic knowledge of undiscovered markets.",
+   "id": "perk.cha.merchants_eye",
+   "name": "Merchant's Eye",
+   "natural_minima": {
+    "CHA": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "appraise goods, evaluate offers or spot an anomalous price": {
+     "purpose": "appraise goods, evaluate offers or spot an anomalous price",
+     "skills": [
+      "Commerce"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.negotiator",
+  "name": "Negotiator",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain advantage on Persuasion checks for a negotiated agreement when offering a real reciprocal concession. The concession must be declared before rolling; cannot make impossible terms acceptable.",
+   "id": "perk.cha.negotiator",
+   "name": "Negotiator",
+   "natural_minima": {
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Silver Tongue"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.silver_tongue",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "negotiated agreement with a declared real concession": {
+     "purpose": "negotiated agreement with a declared real concession",
+     "skills": [
+      "Persuasion"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.rally",
+  "name": "Rally",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per combat encounter, spend your action and 3 SP to allow up to three willing allies within 10 m who can hear and understand you to immediately make a new resistance check against an ongoing fear effect that permits resistance. No free movement, action, immunity or effect on non-fear conditions.",
+   "id": "perk.cha.rally",
+   "name": "Rally",
+   "natural_minima": {
+    "CHA": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Commanding Voice"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.commanding_voice",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "CHA",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "rally_sp": 3
+   },
+   "uses": "encounter"
+  }
+ },
+ {
+  "id": "perk.cha.renowned_performer",
+  "name": "Renowned Performer",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "On a successful meaningful public Performance check, gain +2 on a subsequent applicable Persuasion check with an audience member who witnessed it within 24 hours; once per person per performance. Reputation still follows witnessed events and ordinary propagation.",
+   "id": "perk.cha.renowned_performer",
+   "name": "Renowned Performer",
+   "natural_minima": {
+    "CHA": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Captive Audience"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.captive_audience",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "persuade someone who witnessed the performance": {
+     "purpose": "persuade someone who witnessed the performance",
+     "skills": [
+      "Persuasion"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null,
+     "prepared": {
+      "seconds": null,
+      "lasts": 86400
+     },
+     "once": true,
+     "person": true
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.second_offer",
+  "name": "Second Offer",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per materially distinct negotiation, after a failed non-hostile Persuasion check, you may offer a new genuine concession and make one new check if the counterparty remains willing to negotiate. Both outcomes persist; no reroll of the same offer, no legal immunity.",
+   "id": "perk.cha.second_offer",
+   "name": "Second Offer",
+   "natural_minima": {
+    "CHA": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Negotiator"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.negotiator",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "one new check after a failed non-hostile one, with a new genuine concession": {
+     "purpose": "one new check after a failed non-hostile one, with a new genuine concession",
+     "skills": [
+      "Persuasion"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null,
+     "once": true
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.silver_tongue",
+  "name": "Silver Tongue",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Persuasion checks in genuine conversation; no effect on impossible requests or automatic agreements.",
+   "id": "perk.cha.silver_tongue",
+   "name": "Silver Tongue",
+   "natural_minima": {
+    "CHA": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "genuine conversation": {
+     "purpose": "genuine conversation",
+     "skills": [
+      "Persuasion"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.stagecraft",
+  "name": "Stagecraft",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Performance checks involving an intentional performance for an audience; no automatic revenue or fame.",
+   "id": "perk.cha.stagecraft",
+   "name": "Stagecraft",
+   "natural_minima": {
+    "CHA": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "intentional performance for an audience": {
+     "purpose": "intentional performance for an audience",
+     "skills": [
+      "Performance"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.trade_strategist",
+  "name": "Trade Strategist",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Commerce checks to plan procurement, distribution or inventory strategy for an actual business; multiply personal planning progress per hour by 1.25. No automatic price change, free income or passive company-wide multiplier.",
+   "id": "perk.cha.trade_strategist",
+   "name": "Trade Strategist",
+   "natural_minima": {
+    "CHA": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Bargain Broker"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.bargain_broker",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "plan procurement, distribution or inventory": {
+     "purpose": "plan procurement, distribution or inventory",
+     "skills": [
+      "Commerce"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "planning_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.cha.whisper_network",
+  "name": "Whisper Network",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply progress per hour of discreetly gathering rumors from existing willing or paid contacts by 1.5; gain +2 on checks to identify which existing contact might know a specified subject. Does not create contacts or guaranteed information.",
+   "id": "perk.cha.whisper_network",
+   "name": "Whisper Network",
+   "natural_minima": {
+    "CHA": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Liar's Face"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.cha.liars_face",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "identify which existing contact may know a subject": {
+     "purpose": "identify which existing contact may know a subject",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "rumors_pct": 150
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.analyze",
+  "name": "Analyze",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Investigation checks to reconstruct physical evidence or identify inconsistencies in documents; conclusions remain limited to available evidence.",
+   "id": "perk.int.analyze",
+   "name": "Analyze",
+   "natural_minima": {
+    "INT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "reconstruct physical evidence or find document inconsistencies": {
+     "purpose": "reconstruct physical evidence or find document inconsistencies",
+     "skills": [
+      "Investigation"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.arcane_innovator",
+  "name": "Arcane Innovator",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Reduce additional MP for minor, moderate or major creative spell modifications by 1, minimum 1 additional MP; reduce fundamental reconstruction surcharge by 1 if positive, also minimum 1. No cost discount to the original spell.",
+   "id": "perk.int.arcane_innovator",
+   "name": "Arcane Innovator",
+   "natural_minima": {
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Spell Architect"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.spell_architect",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "modification_surcharge_reduction": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.archivist",
+  "name": "Archivist",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply progress per hour of searching organized records for a specified subject by 1.5; gain +2 on checks to locate a relevant accessible source, not on the subsequent factual interpretation.",
+   "id": "perk.int.archivist",
+   "name": "Archivist",
+   "natural_minima": {
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Field Scholar"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.field_scholar",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "locate a relevant accessible source": {
+     "purpose": "locate a relevant accessible source",
+     "skills": [
+      "Investigation",
+      "Lore"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "records_pct": 150
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.clinical_authority",
+  "name": "Clinical Authority",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When performing a qualified nonmagical treatment, a near success counts as ordinary success if the treatment is feasible and not experimental. Does not apply to diagnosis, magical casting or other check types.",
+   "id": "perk.int.clinical_authority",
+   "name": "Clinical Authority",
+   "natural_minima": {
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Steady Hands"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.steady_hands",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "treatment_near_success": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.clinical_eye",
+  "name": "Clinical Eye",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Medicine checks for diagnosis and determining an appropriate course of treatment; does not grant treatment knowledge or magical detection.",
+   "id": "perk.int.clinical_eye",
+   "name": "Clinical Eye",
+   "natural_minima": {
+    "INT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "diagnosis and course of treatment": {
+     "purpose": "diagnosis and course of treatment",
+     "skills": [
+      "Medicine"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.efficient_craftsman",
+  "name": "Efficient Craftsman",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply progress per hour of mundane non-consumable crafting by 1.25; material requirements and quality DC unchanged. Does not accelerate gathering, alchemy or enchanting.",
+   "id": "perk.int.efficient_craftsman",
+   "name": "Efficient Craftsman",
+   "natural_minima": {
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Methodical Craftsman"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.methodical_craftsman",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "mundane_craft_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.experimental_mind",
+  "name": "Experimental Mind",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on theory-stage checks for original magical or mundane research; does not apply to experimental practical checks or routine learning.",
+   "id": "perk.int.experimental_mind",
+   "name": "Experimental Mind",
+   "natural_minima": {
+    "INT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "research_theory_check": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.field_scholar",
+  "name": "Field Scholar",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Lore checks involving physical remains, inscriptions and historical records that you can directly examine; does not grant knowledge absent from evidence.",
+   "id": "perk.int.field_scholar",
+   "name": "Field Scholar",
+   "natural_minima": {
+    "INT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "directly examined remains, inscriptions or records": {
+     "purpose": "directly examined remains, inscriptions or records",
+     "skills": [
+      "Lore"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.forensic_reconstruction",
+  "name": "Forensic Reconstruction",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Spend 10 minutes examining an accessible scene with relevant evidence; gain advantage on one Investigation check reconstructing a specific sequence of past events. Once per scene unless materially new evidence is found; cannot reveal unobservable facts.",
+   "id": "perk.int.forensic_reconstruction",
+   "name": "Forensic Reconstruction",
+   "natural_minima": {
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Analyze"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.analyze",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "reconstruct a specific sequence of past events from an examined scene": {
+     "purpose": "reconstruct a specific sequence of past events from an examined scene",
+     "skills": [
+      "Investigation"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null,
+     "prepared": {
+      "seconds": 600,
+      "lasts": null
+     },
+     "once": true
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.living_index",
+  "name": "Living Index",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain advantage on Lore checks to recall information you have previously studied or directly documented; no recall of facts never known and no bypass of deliberate secret-knowledge restrictions.",
+   "id": "perk.int.living_index",
+   "name": "Living Index",
+   "natural_minima": {
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Archivist"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.archivist",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "recall previously studied or documented information": {
+     "purpose": "recall previously studied or documented information",
+     "skills": [
+      "Lore"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.master_artisan",
+  "name": "Master Artisan",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce superior and masterwork target quality DC modifiers for mundane non-consumable crafting by 2; no change to material limits or lower quality modifiers.",
+   "id": "perk.int.master_artisan",
+   "name": "Master Artisan",
+   "natural_minima": {
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Efficient Craftsman"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.efficient_craftsman",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "mundane_craft_quality_dc_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.master_of_methods",
+  "name": "Master of Methods",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per mundane non-consumable craft project at initiation, choose either +3 on that check or, at project initiation, reduce required work by 25% (round up to whole minutes). Choice cannot be revised; no quality beyond material limits, no duplicate application to individual batch units.",
+   "id": "perk.int.master_of_methods",
+   "name": "Master of Methods",
+   "natural_minima": {
+    "INT": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Master Artisan"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.master_artisan",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "INT",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "method_check": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.master_researcher",
+  "name": "Master Researcher",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply original research progress per hour by 1.5 for magical or mundane projects you personally conduct. Does not bypass feasibility, research stages, materials or skill checks.",
+   "id": "perk.int.master_researcher",
+   "name": "Master Researcher",
+   "natural_minima": {
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Experimental Mind"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.experimental_mind",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "research_progress_pct": 150
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.methodical_craftsman",
+  "name": "Methodical Craftsman",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on crafting checks for mundane non-consumable objects when working from a complete known design with proper tools; no bonus to enchanting or alchemy.",
+   "id": "perk.int.methodical_craftsman",
+   "name": "Methodical Craftsman",
+   "natural_minima": {
+    "INT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "mundane_craft_check": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.perfect_understanding",
+  "name": "Perfect Understanding",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "On a failed or near-success learning check for a complete instructional source (spell or known recipe), halve the additional work required, round up to whole minutes; severe failure unchanged. Does not bypass the learning check or grant unavailable knowledge.",
+   "id": "perk.int.perfect_understanding",
+   "name": "Perfect Understanding",
+   "natural_minima": {
+    "INT": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Polymath"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.polymath",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "INT",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "learning_failure_work_pct": 50
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.polymath",
+  "name": "Polymath",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply progress per hour of deliberate theoretical study of nonmagical skills by a further 1.2; no effect on actual practice or character XP.",
+   "id": "perk.int.polymath",
+   "name": "Polymath",
+   "natural_minima": {
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Well Read"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.well_read",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "theory_study_pct": 120
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.revolutionary_mind",
+  "name": "Revolutionary Mind",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per research project, after a failed theory-stage check (including severe failure), choose to spend additional work equal to 10% of that stage's originally established workload instead of the usual failure-related additional work. Preserve normal material loss and hazards; then attempt that stage again. No instant breakthrough or free retries.",
+   "id": "perk.int.revolutionary_mind",
+   "name": "Revolutionary Mind",
+   "natural_minima": {
+    "INT": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Master Researcher"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.master_researcher",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "INT",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "research_retry_pct": 10
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.spell_architect",
+  "name": "Spell Architect",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Reduce creative spell-modification DC by 2, excluding cosmetic changes and original research; normal MP, current and INT restrictions apply.",
+   "id": "perk.int.spell_architect",
+   "name": "Spell Architect",
+   "natural_minima": {
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Experimental Mind"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.experimental_mind",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "modification_dc_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.steady_hands",
+  "name": "Steady Hands",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Medicine checks to perform nonmagical treatment; halve time for routine nonmagical stabilization when tools and access permit, minimum one combat action. No change to treatment limits.",
+   "id": "perk.int.steady_hands",
+   "name": "Steady Hands",
+   "natural_minima": {
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Clinical Eye"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.clinical_eye",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "nonmagical treatment": {
+     "purpose": "nonmagical treatment",
+     "skills": [
+      "Medicine"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "routine_stabilization_time": 50
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int.well_read",
+  "name": "Well Read",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply spell-learning and deliberate theoretical skill-study progress per hour by 1.25 after ordinary method and INT multipliers; not practical practice, instruction time or original research.",
+   "id": "perk.int.well_read",
+   "name": "Well Read",
+   "natural_minima": {
+    "INT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "spell_study_pct": 125,
+    "skill_study_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int_cha.institutional_architect",
+  "name": "Institutional Architect",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply personal planning progress per hour for a documented institutional reform, charter or organizational project by 1.5; gain +2 on one applicable Leadership check to organize its willing implementation. Does not alter budgets, laws or other actors' decisions automatically.",
+   "id": "perk.int_cha.institutional_architect",
+   "name": "Institutional Architect",
+   "natural_minima": {
+    "CHA": 5,
+    "INT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Statesman"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int_cha.statesman",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT+CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "organize willing implementation of a documented reform": {
+     "purpose": "organize willing implementation of a documented reform",
+     "skills": [
+      "Leadership"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "reform_pct": 150
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int_cha.statesman",
+  "name": "Statesman",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on checks using Lore or Investigation to interpret actual laws, precedents or institutional documents, using a single applicable skill. If a subsequent negotiation directly cites an applicable established precedent, gain +2 on that Persuasion check instead of Silver Tongue's bonus. No invented authority.",
+   "id": "perk.int_cha.statesman",
+   "name": "Statesman",
+   "natural_minima": {
+    "CHA": 3,
+    "INT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Analyze",
+    "Silver Tongue"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.analyze",
+     "version": 1
+    },
+    {
+     "id": "perk.cha.silver_tongue",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT+CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "interpret actual laws, precedents or institutional documents": {
+     "purpose": "interpret actual laws, precedents or institutional documents",
+     "skills": [
+      "Lore",
+      "Investigation"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    },
+    "negotiation citing an applicable established precedent": {
+     "purpose": "negotiation citing an applicable established precedent",
+     "skills": [
+      "Persuasion"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.cha.silver_tongue"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int_spi.archmage",
+  "name": "Archmage",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Gain +2 on learning checks for hybrid spells and practical experimentation checks for hybrid research. All participating currents, lowest proficiency, affinity and INT rules remain; does not stack Spellcraft with current proficiency.",
+   "id": "perk.int_spi.archmage",
+   "name": "Archmage",
+   "natural_minima": {
+    "INT": 3,
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Experimental Mind",
+    "Mana Well"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int.experimental_mind",
+     "version": 1
+    },
+    {
+     "id": "perk.spi.mana_well",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "INT+SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "hybrid_learning_check": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.int_spi.ritual_architect",
+  "name": "Ritual Architect",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Multiply personal preparation and execution progress per hour for known rituals by 1.25 where duration is work-dependent. Fixed waiting periods and external constraints unchanged; no reduced total mana or material requirements and no multiplication of others' progress.",
+   "id": "perk.int_spi.ritual_architect",
+   "name": "Ritual Architect",
+   "natural_minima": {
+    "INT": 5,
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Archmage"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.int_spi.archmage",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "INT+SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "ritual_work_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.arcane_vessel",
+  "name": "Arcane Vessel",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase personal Arcane Capacity by 4; available to Unkindled characters, no effect on item capacity.",
+   "id": "perk.spi.arcane_vessel",
+   "name": "Arcane Vessel",
+   "natural_minima": {
+    "SPI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "capacity": 4
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.attuned_sense",
+  "name": "Attuned Sense",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Spiritual Attunement checks to interpret a perceptible spiritual or magical phenomenon. Does not independently detect magic or grant channeling.",
+   "id": "perk.spi.attuned_sense",
+   "name": "Attuned Sense",
+   "natural_minima": {
+    "SPI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "interpret a perceptible spiritual or magical phenomenon": {
+     "purpose": "interpret a perceptible spiritual or magical phenomenon",
+     "skills": [
+      "Spiritual Attunement"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.blood_channel",
+  "name": "Blood Channel",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Vitality casting sacrifices 1 HP for the first missing MP of each eligible cast and 2 HP for each additional missing MP. All sacrificed HP reduces recoverable maximum; normal eligibility and incapacitation remain.",
+   "id": "perk.spi.blood_channel",
+   "name": "Blood Channel",
+   "natural_minima": {
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Mana Well"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.mana_well",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "vitality_rule": "channel"
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.blood_mastery",
+  "name": "Blood Mastery",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "For vitality casting, replace Blood Channel's cost rule with 1 HP per missing MP. Every HP sacrificed still reduces recoverable maximum; cannot sacrifice more HP than available or avoid incapacitation.",
+   "id": "perk.spi.blood_mastery",
+   "name": "Blood Mastery",
+   "natural_minima": {
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Blood Channel"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.blood_channel",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "vitality_rule": "mastery"
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.deep_capacity",
+  "name": "Deep Capacity",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase personal Arcane Capacity by a further 6; stacks with Arcane Vessel. No effect on item capacity or overload thresholds.",
+   "id": "perk.spi.deep_capacity",
+   "name": "Deep Capacity",
+   "natural_minima": {
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Arcane Vessel"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.arcane_vessel",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "capacity": 6
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.dual_focus",
+  "name": "Dual Focus",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "May maintain two simultaneous concentration effects instead of one. Each effect resolves its own disruption check; no natural MP regeneration while any effect is maintained.",
+   "id": "perk.spi.dual_focus",
+   "name": "Dual Focus",
+   "natural_minima": {
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Steady Mind"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.steady_mind",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "extra_concentration": 1
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.extreme_overcast",
+  "name": "Extreme Overcast",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Unlock Extreme Overcast at 3 times MP and applicable scalable effect. When the spell or declared circumstances require a control check, resolve it at the predeclared difficulty; never waive risks, requirements or current boundaries. Other intensities remain available.",
+   "id": "perk.spi.extreme_overcast",
+   "name": "Extreme Overcast",
+   "natural_minima": {
+    "SPI": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Greater Overcast"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.greater_overcast",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "SPI",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "overcast_halves": 6
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.font_of_power",
+  "name": "Font of Power",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Increase maximum MP by a further 8 and eligible natural regeneration by a further 1 per hour; stacks with Mana Well and Mana Recovery. No change to prohibited regeneration periods.",
+   "id": "perk.spi.font_of_power",
+   "name": "Font of Power",
+   "natural_minima": {
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Mana Recovery"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.mana_recovery",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "mp": 8,
+    "mp_regen": 1
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.greater_overcast",
+  "name": "Greater Overcast",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Unlock Greater Overcast at 2 times MP and applicable scalable effect; same restrictions as Enhanced. Intensities are alternatives, never multiplied together.",
+   "id": "perk.spi.greater_overcast",
+   "name": "Greater Overcast",
+   "natural_minima": {
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Overcast"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.overcast",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "SPI",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "overcast_halves": 4
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.inner_resolve",
+  "name": "Inner Resolve",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on SPI-based resistance checks against fear, compulsion or mental intrusion; not a passive magical-defense bonus.",
+   "id": "perk.spi.inner_resolve",
+   "name": "Inner Resolve",
+   "natural_minima": {
+    "SPI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "fear, compulsion or mental intrusion": {
+     "purpose": "fear, compulsion or mental intrusion",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "SPI"
+     ],
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.living_relic",
+  "name": "Living Relic",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase personal Arcane Capacity by a further 10 and allow one active wearable enchantment of your choice to contribute 2 less wearer load, minimum 0. Change selection only outside combat/unresolved encounters; no change to item capacity, weapon-independent rules or overload thresholds.",
+   "id": "perk.spi.living_relic",
+   "name": "Living Relic",
+   "natural_minima": {
+    "SPI": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Deep Capacity"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.deep_capacity",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "SPI",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "capacity": 10
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "relic_load": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.mana_nexus",
+  "name": "Mana Nexus",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Increase maximum MP by a further 12. Once per safe eight-hour rest cycle, after 10 minutes of uninterrupted meditation outside combat and with no concentration effects, restore up to 8 spent personal MP. Cannot exceed maximum or recharge reservoirs directly; reset only after completing safe eight-hour rest.",
+   "id": "perk.spi.mana_nexus",
+   "name": "Mana Nexus",
+   "natural_minima": {
+    "SPI": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Font of Power"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.font_of_power",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "SPI",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "mp": 12
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "mana_nexus_mp": 8
+   },
+   "uses": "rest"
+  }
+ },
+ {
+  "id": "perk.spi.mana_recovery",
+  "name": "Mana Recovery",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Increase eligible natural MP regeneration by 2 per hour; no recovery during combat, exertion or maintained concentration.",
+   "id": "perk.spi.mana_recovery",
+   "name": "Mana Recovery",
+   "natural_minima": {
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Mana Well"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.mana_well",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "mp_regen": 2
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.mana_well",
+  "name": "Mana Well",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Increase maximum personal MP by 6; follow ordinary maximum-change rules.",
+   "id": "perk.spi.mana_well",
+   "name": "Mana Well",
+   "natural_minima": {
+    "SPI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "mp": 6
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.overcast",
+  "name": "Overcast",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Unlock Enhanced Overcast for spells with defined scalable effects: multiply applicable base effect and MP by 1.5, round mana up. Declare intensity before resolution; no change to INT eligibility, non-scalable effects or required checks. Use the engine's approved ordering for modifiers.",
+   "id": "perk.spi.overcast",
+   "name": "Overcast",
+   "natural_minima": {
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Mana Well"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.mana_well",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "overcast_halves": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.reservoir_keeper",
+  "name": "Reservoir Keeper",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Multiply progress per hour of personally transferring mana into a compatible reservoir by 1.5; actual MP transferred remains conserved, normal reservoir capacity and access apply.",
+   "id": "perk.spi.reservoir_keeper",
+   "name": "Reservoir Keeper",
+   "natural_minima": {
+    "SPI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "reservoir_transfer_pct": 150
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.spiritual_anchor",
+  "name": "Spiritual Anchor",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain advantage on SPI-based checks against forced possession or involuntary spiritual displacement when resistance is possible; Spiritual Ward costs 1 SP instead of 2. No passive immunity.",
+   "id": "perk.spi.spiritual_anchor",
+   "name": "Spiritual Anchor",
+   "natural_minima": {
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Spiritual Ward"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.spiritual_ward",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "forced possession or involuntary spiritual displacement": {
+     "purpose": "forced possession or involuntary spiritual displacement",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "SPI"
+     ],
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "spiritual_ward_sp_reduction": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.spiritual_ward",
+  "name": "Spiritual Ward",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When targeted by a magical effect resolved against magical resistance, spend a reaction and 2 SP to gain +3 magical resistance against that effect only; declare before attack/opposition roll. No effect on physical-defense spells or automatic effects.",
+   "id": "perk.spi.spiritual_ward",
+   "name": "Spiritual Ward",
+   "natural_minima": {
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Inner Resolve"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.inner_resolve",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "spiritual_ward": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.steady_mind",
+  "name": "Steady Mind",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Concentration checks to maintain an ongoing effect through disruption; no additional concentration slots and no bonus to unrelated checks.",
+   "id": "perk.spi.steady_mind",
+   "name": "Steady Mind",
+   "natural_minima": {
+    "SPI": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "concentration": 2
+   },
+   "checks": {
+    "maintain an ongoing effect through disruption": {
+     "purpose": "maintain an ongoing effect through disruption",
+     "skills": [
+      "Concentration"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi.triple_focus",
+  "name": "Triple Focus",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Increase simultaneous concentration capacity to three instead of two. All effects still independently check disruption; no mana recovery while maintaining any concentration.",
+   "id": "perk.spi.triple_focus",
+   "name": "Triple Focus",
+   "natural_minima": {
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Dual Focus"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.dual_focus",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "extra_concentration": 1
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi_cha.hierophant",
+  "name": "Hierophant",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Performance or Leadership checks to conduct a willing communal spiritual observance, choosing one skill. Gain +2 on Spiritual Attunement checks to interpret an observable communal spiritual phenomenon, replacing Attuned Sense's bonus. No casting or divine intervention granted.",
+   "id": "perk.spi_cha.hierophant",
+   "name": "Hierophant",
+   "natural_minima": {
+    "CHA": 3,
+    "SPI": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Attuned Sense",
+    "Inspiring Presence"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi.attuned_sense",
+     "version": 1
+    },
+    {
+     "id": "perk.cha.inspiring_presence",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "SPI+CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "conduct a willing communal spiritual observance": {
+     "purpose": "conduct a willing communal spiritual observance",
+     "skills": [
+      "Performance",
+      "Leadership"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    },
+    "interpret an observable communal spiritual phenomenon": {
+     "purpose": "interpret an observable communal spiritual phenomenon",
+     "skills": [
+      "Spiritual Attunement"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.spi.attuned_sense"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.spi_cha.ritual_convener",
+  "name": "Ritual Convener",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "During preparation for an established collaborative ritual, spend at least 10 minutes coordinating willing participants; grant +2 on one applicable Leadership check for coordination and give one selected willing participant +1 on their next required ritual check before the ritual ends. No extra mana, automatic success or eligibility bypass; once per ritual.",
+   "id": "perk.spi_cha.ritual_convener",
+   "name": "Ritual Convener",
+   "natural_minima": {
+    "CHA": 5,
+    "SPI": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Hierophant"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.spi_cha.hierophant",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "SPI+CHA",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "coordinate the prepared collaborative ritual": {
+     "purpose": "coordinate the prepared collaborative ritual",
+     "skills": [
+      "Leadership"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null,
+     "prepared": {
+      "seconds": 600,
+      "lasts": 2592000
+     },
+     "once": true
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "ritual_coordination": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.armor_breaker",
+  "name": "Armor Breaker",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Successful melee attacks with heavy weapons gain 2 additional penetration against worn physical armor; cannot bypass magical resistance or force barriers.",
+   "id": "perk.str.armor_breaker",
+   "name": "Armor Breaker",
+   "natural_minima": {
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "heavy_melee_armor_penetration": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.brutal_critical",
+  "name": "Brutal Critical",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "On a successful natural-20 STR-based melee weapon attack, add one extra base weapon damage die after ordinary critical doubling; not an extra full damage roll.",
+   "id": "perk.str.brutal_critical",
+   "name": "Brutal Critical",
+   "natural_minima": {
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "brutal_critical_dice": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.crushing_hold",
+  "name": "Crushing Hold",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "While maintaining a grapple, spend 2 SP and your action to deal 1d6+STR bludgeoning damage, min 0, after winning an opposed grapple check. Normal DR and injury rules apply; losing does not automatically end your existing hold.",
+   "id": "perk.str.crushing_hold",
+   "name": "Crushing Hold",
+   "natural_minima": {
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Wrestling Expert"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.wrestling_expert",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "crush_dice": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.driving_charge",
+  "name": "Driving Charge",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn, after moving at least 5 m in a straight unobstructed line toward a target, spend 2 SP and use your action for one melee attack with +2 flat damage. On hit, may attempt a shove without another action or SP; resolve opposition normally.",
+   "id": "perk.str.driving_charge",
+   "name": "Driving Charge",
+   "natural_minima": {
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Forceful Blow"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.forceful_blow",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "driving_charge_damage": 2
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.str.forceful_blow",
+  "name": "Forceful Blow",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on your opposed shove checks. A successful shove may move the target 1 m farther if space permits.",
+   "id": "perk.str.forceful_blow",
+   "name": "Forceful Blow",
+   "natural_minima": {
+    "STR": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "shove_attack": 2,
+    "shove_extra_displacement_m": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.heavy_hitter",
+  "name": "Heavy Hitter",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Add 2 flat damage to successful melee weapon attacks made with a heavy weapon. Apply once per target per attack, not per die.",
+   "id": "perk.str.heavy_hitter",
+   "name": "Heavy Hitter",
+   "natural_minima": {
+    "STR": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "heavy_melee_damage": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.iron_grip",
+  "name": "Iron Grip",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on checks to resist being disarmed and to maintain an existing grapple against escape.",
+   "id": "perk.str.iron_grip",
+   "name": "Iron Grip",
+   "natural_minima": {
+    "STR": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "resist_disarm": 2,
+    "maintain_grapple": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.laborers_strength",
+  "name": "Laborer's Strength",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Multiply progress per hour of manual digging, hauling or demolition by 1.25 when Strength is the limiting factor; does not create materials or speed up travel.",
+   "id": "perk.str.laborers_strength",
+   "name": "Laborer's Strength",
+   "natural_minima": {
+    "STR": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "labor_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.linebreaker",
+  "name": "Linebreaker",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When Driving Charge succeeds against a target, you may follow it into the space it vacates, up to 3 m, without additional movement expenditure. Cannot move through occupied or obstructed space.",
+   "id": "perk.str.linebreaker",
+   "name": "Linebreaker",
+   "natural_minima": {
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Driving Charge"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.driving_charge",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "charge_follow_m": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.master_of_the_clinch",
+  "name": "Master of the Clinch",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When you win an opposed grapple check by 5 or more, choose either to restrain one free limb while maintaining the grapple or to move the target up to 3 m within available movement. A restrained limb cannot be used until the grapple ends or the target wins an escape check; no automatic helplessness or decisive damage.",
+   "id": "perk.str.master_of_the_clinch",
+   "name": "Master of the Clinch",
+   "natural_minima": {
+    "STR": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Crushing Hold"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.crushing_hold",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "STR",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "clinch": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.powerful_build",
+  "name": "Powerful Build",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase carrying capacity by 20 kg before encumbrance thresholds are applied; does not increase vehicle capacity or weapon handling Strength.",
+   "id": "perk.str.powerful_build",
+   "name": "Powerful Build",
+   "natural_minima": {
+    "STR": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "carry_kg": 20
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.relentless_assault",
+  "name": "Relentless Assault",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per combat round, recover 3 SP when your melee attack genuinely defeats a hostile creature posing a meaningful threat. No reward for repeat defeat of the same creature in that encounter, helpless victims or staged opponents.",
+   "id": "perk.str.relentless_assault",
+   "name": "Relentless Assault",
+   "natural_minima": {
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR",
+   "type": "conditional",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "relentless_sp": 3
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.str.shield_arm",
+  "name": "Shield Arm",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Shield bash costs 1 SP instead of 2; gain +2 on checks to brace a wielded shield against displacement.",
+   "id": "perk.str.shield_arm",
+   "name": "Shield Arm",
+   "natural_minima": {
+    "STR": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "shield_bash_sp_reduction": 1,
+    "brace_shield": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.shield_fortress",
+  "name": "Shield Fortress",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When using Block with a shield, reduce the physical damage of that triggering attack by 2 after DR and before resistance/vulnerability; costs the usual Block reaction and SP.",
+   "id": "perk.str.shield_fortress",
+   "name": "Shield Fortress",
+   "natural_minima": {
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Shield Ram"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.shield_ram",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "block_dr": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.shield_ram",
+  "name": "Shield Ram",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "As an action spend 2 SP for a shield bash. On hit, also attempt a normal opposed shove without an additional action or SP cost. Requires a shield and reachable target.",
+   "id": "perk.str.shield_ram",
+   "name": "Shield Ram",
+   "natural_minima": {
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Shield Arm"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.shield_arm",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "shield_ram": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.siegebreaker",
+  "name": "Siegebreaker",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Double final damage of successful physical melee attacks against nonliving, non-creature physical barriers and structures after DR. Does not affect constructs, worn items or magical barriers.",
+   "id": "perk.str.siegebreaker",
+   "name": "Siegebreaker",
+   "natural_minima": {
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Laborer's Strength"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.laborers_strength",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "structure_damage_multiplier": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.sweeping_strike",
+  "name": "Sweeping Strike",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce the SP cost of Cleave by 2; both targets still require separate attack resolution.",
+   "id": "perk.str.sweeping_strike",
+   "name": "Sweeping Strike",
+   "natural_minima": {
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "cleave_sp_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.titans_grip",
+  "name": "Titan's Grip",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Wield a normally two-handed heavy melee weapon in one hand at its normal base dice, reach and properties; still meet handling requirements. May equip a shield or light off-hand weapon, but may not dual-wield two heavy weapons or gain off-hand attacks with a heavy weapon.",
+   "id": "perk.str.titans_grip",
+   "name": "Titan's Grip",
+   "natural_minima": {
+    "STR": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Armor Breaker"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.armor_breaker",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "STR",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "titans_grip": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.unstoppable_force",
+  "name": "Unstoppable Force",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn when using Driving Charge, choose up to two additional reachable hostile creatures adjacent to the first target; resolve a separate opposed shove against each after the attack hits. No additional damage, no movement through solid barriers, no bypass of size feasibility.",
+   "id": "perk.str.unstoppable_force",
+   "name": "Unstoppable Force",
+   "natural_minima": {
+    "STR": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Linebreaker"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.linebreaker",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "STR",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "charge_targets": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str.wrestling_expert",
+  "name": "Wrestling Expert",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on checks to initiate grapples; initiating a grapple costs 1 SP instead of 2.",
+   "id": "perk.str.wrestling_expert",
+   "name": "Wrestling Expert",
+   "natural_minima": {
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Iron Grip"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.iron_grip",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "grapple_initiate": 2,
+    "grapple_sp_reduction": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str_agi.adaptive_blade",
+  "name": "Adaptive Blade",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per round after a successful melee attack with a versatile weapon, change grip between one and two hands without an action if the necessary hand is free. Your first subsequent Parry before your next turn costs 1 less SP, minimum 0; still consumes a reaction.",
+   "id": "perk.str_agi.adaptive_blade",
+   "name": "Adaptive Blade",
+   "natural_minima": {
+    "AGI": 5,
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Weaponmaster"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str_agi.weaponmaster",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR+AGI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "regrip_parry": 1
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.str_agi.weaponmaster",
+  "name": "Weaponmaster",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When using a versatile melee weapon two-handed, gain +1 on its attack roll; when wielding it one-handed gain +1 on Parry defense granted by that weapon. Stance benefits are mutually exclusive for a given attack or reaction.",
+   "id": "perk.str_agi.weaponmaster",
+   "name": "Weaponmaster",
+   "natural_minima": {
+    "AGI": 3,
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter",
+    "Quick Draw"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    },
+    {
+     "id": "perk.agi.quick_draw",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR+AGI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "weaponmaster": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str_cha.vanguard_captain",
+  "name": "Vanguard Captain",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Warlord may affect up to two willing allies instead of one. Additionally, gain +2 on Leadership checks to organize willing combatants for a specific breach or defensive formation; no forced actions or automatic victory.",
+   "id": "perk.str_cha.vanguard_captain",
+   "name": "Vanguard Captain",
+   "natural_minima": {
+    "CHA": 5,
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Warlord"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str_cha.warlord",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR+CHA",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "organize combatants for a breach or defensive formation": {
+     "purpose": "organize combatants for a breach or defensive formation",
+     "skills": [
+      "Leadership"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "warlord_allies": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str_cha.warlord",
+  "name": "Warlord",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When your opposed shove succeeds against a hostile target, spend 1 additional SP to give one willing ally within 10 m who can see you +2 on their next melee attack against that target before the end of their next turn. Once per round; does not stack with Commanding Voice on that attack.",
+   "id": "perk.str_cha.warlord",
+   "name": "Warlord",
+   "natural_minima": {
+    "CHA": 3,
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Forceful Blow",
+    "Inspiring Presence"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.forceful_blow",
+     "version": 1
+    },
+    {
+     "id": "perk.cha.inspiring_presence",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR+CHA",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "warlord_bonus": 2
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.str_int.enginewright",
+  "name": "Enginewright",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When constructing a nonmagical mechanical device for which you have a validated design, reduce target quality DC modifier by 2 for fine or better quality; does not stack with Master Artisan for the same check. Engineering feasibility, materials and safety constraints remain.",
+   "id": "perk.str_int.enginewright",
+   "name": "Enginewright",
+   "natural_minima": {
+    "INT": 5,
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Master Artificer"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str_int.master_artificer",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR+INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "device_quality_dc_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str_int.master_artificer",
+  "name": "Master Artificer",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Artifice checks to design or construct nonmagical mechanical devices using known principles and suitable tools; multiply personal construction progress per hour for such projects by 1.25, not for gathering or enchanting.",
+   "id": "perk.str_int.master_artificer",
+   "name": "Master Artificer",
+   "natural_minima": {
+    "INT": 3,
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Laborer's Strength",
+    "Methodical Craftsman"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.laborers_strength",
+     "version": 1
+    },
+    {
+     "id": "perk.int.methodical_craftsman",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR+INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "design a nonmagical mechanical device": {
+     "purpose": "design a nonmagical mechanical device",
+     "skills": [
+      "Artifice"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "device_craft_check": 2,
+    "device_craft_pct": 125
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.str_spi.battle_conduit",
+  "name": "Battle Conduit",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "After hitting with an attack empowered by Spellblade, gain +2 on the next concentration maintenance check caused by damage before the start of your next turn. Once per round; no additional damage or stored mana.",
+   "id": "perk.str_spi.battle_conduit",
+   "name": "Battle Conduit",
+   "natural_minima": {
+    "SPI": 5,
+    "STR": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Spellblade"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str_spi.spellblade",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR+SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "conduit_concentration": 2
+   },
+   "uses": "round"
+  }
+ },
+ {
+  "id": "perk.str_spi.spellblade",
+  "name": "Spellblade",
+  "source": {
+   "aptitude": "Kindled",
+   "effect_text": "Once per turn before rolling a melee weapon attack, spend 2 personal MP to add 1d6 magical force damage if it hits. Use the weapon's normal attack defense, resolve physical and magical components by their respective protections; bonus die not doubled on critical. This is a perk technique, not an Arcane spell or new affinity; requires natural Arcane affinity or a known Arcane spell of tier I or higher to activate, not to purchase.",
+   "id": "perk.str_spi.spellblade",
+   "name": "Spellblade",
+   "natural_minima": {
+    "SPI": 3,
+    "STR": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter",
+    "Mana Well"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    },
+    {
+     "id": "perk.spi.mana_well",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR+SPI",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "spellblade_dice": 1
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.str_vit.iron_advance",
+  "name": "Iron Advance",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn spend 2 SP as part of normal movement to ignore nonmagical difficult footing caused by loose debris or mud for that movement. Gain +2 against displacement triggered along that path; no passage through barriers or immunity to hazards.",
+   "id": "perk.str_vit.iron_advance",
+   "name": "Iron Advance",
+   "natural_minima": {
+    "STR": 5,
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Juggernaut"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str_vit.juggernaut",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "STR+VIT",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "iron_advance_sp": 2
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.str_vit.juggernaut",
+  "name": "Juggernaut",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When wearing heavy armor and meeting its Strength requirement, reduce the armor's additional strenuous maneuver SP cost by 1 (minimum 0). Does not stack with Armor Handling removal of that same surcharge.",
+   "id": "perk.str_vit.juggernaut",
+   "name": "Juggernaut",
+   "natural_minima": {
+    "STR": 3,
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Heavy Hitter",
+    "Deep Reserves"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.str.heavy_hitter",
+     "version": 1
+    },
+    {
+     "id": "perk.vit.deep_reserves",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "STR+VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "heavy_armor_surcharge_reduction": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.deep_reserves",
+  "name": "Deep Reserves",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase maximum SP by 4; apply ordinary maximum-change rules.",
+   "id": "perk.vit.deep_reserves",
+   "name": "Deep Reserves",
+   "natural_minima": {
+    "VIT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "sp": 4
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.efficient_exertion",
+  "name": "Efficient Exertion",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce Sprint SP cost by 1; restore full SP after 5 minutes of safe rest instead of 10.",
+   "id": "perk.vit.efficient_exertion",
+   "name": "Efficient Exertion",
+   "natural_minima": {
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Deep Reserves"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.deep_reserves",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "sprint_sp_reduction": 1,
+    "sp_rest_seconds": 300
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.hardy",
+  "name": "Hardy",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase maximum HP by 6; apply ordinary maximum-change rules, not free healing.",
+   "id": "perk.vit.hardy",
+   "name": "Hardy",
+   "natural_minima": {
+    "VIT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "hp": 6
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.hold_the_line",
+  "name": "Hold the Line",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When a hostile effect would physically displace or knock you prone, spend 1 SP and a reaction for advantage on the corresponding resistance check. Cannot resist impossible forces solely through this perk.",
+   "id": "perk.vit.hold_the_line",
+   "name": "Hold the Line",
+   "natural_minima": {
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Second Wind"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.second_wind",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "hold_the_line_sp": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.immovable",
+  "name": "Immovable",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on opposed checks to resist grapples and shoves. Hold the Line costs 0 SP but still consumes a reaction.",
+   "id": "perk.vit.immovable",
+   "name": "Immovable",
+   "natural_minima": {
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Hold the Line"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.hold_the_line",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "resist_grapple_shove": 2,
+    "hold_the_line_free": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.indomitable",
+  "name": "Indomitable",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per encounter, after failing an injury resistance check, reroll it once using the same modifiers and take the new result. No reroll of attack, damage or decisive outcomes; requires no action and works if the triggering injury incapacitates you.",
+   "id": "perk.vit.indomitable",
+   "name": "Indomitable",
+   "natural_minima": {
+    "VIT": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Refuse Death"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.refuse_death",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "VIT",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "indomitable": 1
+   },
+   "uses": "encounter"
+  }
+ },
+ {
+  "id": "perk.vit.iron_constitution",
+  "name": "Iron Constitution",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +3 on physical resistance checks against disease, infection and poison, replacing rather than stacking with Resilient on those checks; no automatic immunity or removal of existing condition.",
+   "id": "perk.vit.iron_constitution",
+   "name": "Iron Constitution",
+   "natural_minima": {
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Resilient"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.resilient",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "disease, infection or poison": {
+     "purpose": "disease, infection or poison",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "VIT"
+     ],
+     "grant": "bonus",
+     "amount": 3,
+     "against": null,
+     "excludes": [
+      "perk.vit.resilient"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.living_fortress",
+  "name": "Living Fortress",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce incoming physical damage by 3 after armor DR and before resistance/vulnerability, min 0, when conscious and physically capable of bracing. Excludes vitality sacrifice, internal disease and decisive damage. Does not grant additional armor penetration targets.",
+   "id": "perk.vit.living_fortress",
+   "name": "Living Fortress",
+   "natural_minima": {
+    "VIT": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Immovable"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.immovable",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "VIT",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "braced_dr": 3
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.long_haul",
+  "name": "Long Haul",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Increase sustainable walking distance by 20% before terrain and weather adjustments; no automatic benefit to mounts, forced marches or movement in combat.",
+   "id": "perk.vit.long_haul",
+   "name": "Long Haul",
+   "natural_minima": {
+    "VIT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "walk_speed_pct": 120
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.marathoner",
+  "name": "Marathoner",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn your first Sprint costs 0 SP; restore full SP after 1 minute of safe rest. Does not regenerate SP during combat or remove carrying penalties.",
+   "id": "perk.vit.marathoner",
+   "name": "Marathoner",
+   "natural_minima": {
+    "VIT": 7
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Unflagging"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.unflagging",
+     "version": 1
+    }
+   ],
+   "tier": 4,
+   "tree": "VIT",
+   "type": "transformative",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "free_sprint": 1,
+    "sp_rest_seconds": 60
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.vit.pain_tolerance",
+  "name": "Pain Tolerance",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Reduce numerical penalties caused solely by pain from physical injuries by 2, to a minimum penalty of zero. No effect on structural loss of function, bleeding or incapacitation.",
+   "id": "perk.vit.pain_tolerance",
+   "name": "Pain Tolerance",
+   "natural_minima": {
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Resilient"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.resilient",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "injury_pain_reduction": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.rapid_recovery",
+  "name": "Rapid Recovery",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Safe eight-hour rest restores an additional 15% of normal maximum HP (round down), capped at recoverable maximum; does not repair injuries beyond rest's normal scope.",
+   "id": "perk.vit.rapid_recovery",
+   "name": "Rapid Recovery",
+   "natural_minima": {
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Hardy"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.hardy",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "rest_hp_pct": 15
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.refuse_death",
+  "name": "Refuse Death",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per encounter when reduced to 0 HP by non-instantly-lethal damage, add 2 rounds to your initial dying survival window. No extra window for later damage, no stabilization, no protection from decisive instant death.",
+   "id": "perk.vit.refuse_death",
+   "name": "Refuse Death",
+   "natural_minima": {
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Hardy"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.hardy",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT",
+   "type": "conditional",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "refuse_death_seconds": 12
+   },
+   "uses": "encounter"
+  }
+ },
+ {
+  "id": "perk.vit.resilient",
+  "name": "Resilient",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on VIT-based physical resistance checks against environmental hazards and injury; not on attack defense or damage reduction.",
+   "id": "perk.vit.resilient",
+   "name": "Resilient",
+   "natural_minima": {
+    "VIT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "injury": 2
+   },
+   "checks": {
+    "environmental hazard": {
+     "purpose": "environmental hazard",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "VIT"
+     ],
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": "vit_ambient"
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.seasoned_body",
+  "name": "Seasoned Body",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Natural safe eight-hour HP recovery gains a further 10% of normal max HP (round down), in addition to Rapid Recovery. No separate healing event or injury cure.",
+   "id": "perk.vit.seasoned_body",
+   "name": "Seasoned Body",
+   "natural_minima": {
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Rapid Recovery"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.rapid_recovery",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {
+    "rest_hp_pct": 10
+   },
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.second_wind",
+  "name": "Second Wind",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per encounter as an action recover 4 SP, capped at maximum. Requires consciousness and a genuine combat or strenuous encounter; cannot reset by briefly leaving it.",
+   "id": "perk.vit.second_wind",
+   "name": "Second Wind",
+   "natural_minima": {
+    "VIT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "VIT",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "second_wind_sp": 4
+   },
+   "uses": "encounter"
+  }
+ },
+ {
+  "id": "perk.vit.steady_march",
+  "name": "Steady March",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When walking or hiking while encumbered up to 100% of carrying capacity, ignore the movement penalty arising from the 75–100% load band; also gain +2 on Endurance checks for extended travel.",
+   "id": "perk.vit.steady_march",
+   "name": "Steady March",
+   "natural_minima": {
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Long Haul"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.long_haul",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "extended travel": {
+     "purpose": "extended travel",
+     "skills": [
+      "Endurance"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "loaded_march": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.survivors_instinct",
+  "name": "Survivor's Instinct",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain advantage on VIT resistance checks against noncombat environmental hazards when failure would cause severe injury or death. Never negates exposure, lack of oxygen or impossible survival.",
+   "id": "perk.vit.survivors_instinct",
+   "name": "Survivor's Instinct",
+   "natural_minima": {
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Iron Constitution"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.iron_constitution",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "noncombat hazard with severe injury or death at stake": {
+     "purpose": "noncombat hazard with severe injury or death at stake",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "VIT"
+     ],
+     "grant": "advantage",
+     "amount": 0,
+     "against": null,
+     "excludes": [],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit.unflagging",
+  "name": "Unflagging",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per turn reduce one paid physical maneuver's SP cost by 1 after other discounts (minimum 1 if original cost was positive, unless another rule expressly makes it free); does not apply to reaction or magic costs.",
+   "id": "perk.vit.unflagging",
+   "name": "Unflagging",
+   "natural_minima": {
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Efficient Exertion"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.efficient_exertion",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "unflagging_sp": 1
+   },
+   "uses": "turn"
+  }
+ },
+ {
+  "id": "perk.vit.weathered",
+  "name": "Weathered",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on VIT resistance checks against harmful ambient heat and cold, excluding direct attacks; compatible with Resilient but total perk bonus on the same check capped at +3.",
+   "id": "perk.vit.weathered",
+   "name": "Weathered",
+   "natural_minima": {
+    "VIT": 1
+   },
+   "point_cost": 1,
+   "prerequisite_names": [],
+   "prerequisites": [],
+   "tier": 1,
+   "tree": "VIT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "harmful ambient heat or cold": {
+     "purpose": "harmful ambient heat or cold",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "VIT"
+     ],
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [],
+     "group": "vit_ambient"
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit_cha.guardian",
+  "name": "Guardian",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When a willing adjacent ally is targeted by a single-target physical attack you can perceive, spend 2 SP and a reaction before the roll to grant them +2 physical defense against that attack by interposing. Requires free physical access and a plausible means to interfere; no redirect, no protection against areas or automatic effects.",
+   "id": "perk.vit_cha.guardian",
+   "name": "Guardian",
+   "natural_minima": {
+    "CHA": 3,
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Hold the Line",
+    "Inspiring Presence"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.hold_the_line",
+     "version": 1
+    },
+    {
+     "id": "perk.cha.inspiring_presence",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT+CHA",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "guardian_defense": 2
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit_cha.last_bastion",
+  "name": "Last Bastion",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When using Guardian, you may instead become the target of the triggering attack if both you and the original ally are valid targets within the attack's reach and line. Resolve against your own defenses and protections, without Guardian's +2. Declare before rolling; cannot redirect effects that specifically require the original target.",
+   "id": "perk.vit_cha.last_bastion",
+   "name": "Last Bastion",
+   "natural_minima": {
+    "CHA": 5,
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Guardian"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit_cha.guardian",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT+CHA",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "last_bastion": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit_int.master_physician",
+  "name": "Master Physician",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on Medicine checks to assess or treat disease or poison by nonmagical means; use the highest applicable perk flat bonus among Master Physician, Clinical Eye and Steady Hands for the same check. Does not create a cure.",
+   "id": "perk.vit_int.master_physician",
+   "name": "Master Physician",
+   "natural_minima": {
+    "INT": 3,
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Resilient",
+    "Clinical Eye"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.resilient",
+     "version": 1
+    },
+    {
+     "id": "perk.int.clinical_eye",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT+INT",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "assess or treat disease or poison by nonmagical means": {
+     "purpose": "assess or treat disease or poison by nonmagical means",
+     "skills": [
+      "Medicine"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "attributes": null,
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.int.clinical_eye",
+      "perk.int.steady_hands"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit_int.trauma_specialist",
+  "name": "Trauma Specialist",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "When performing feasible nonmagical stabilization on a dying creature, spend 1 SP to gain advantage on that Medicine check. Once per patient per injury episode; normal action, tools and elapsed time apply, no benefit to magical healing.",
+   "id": "perk.vit_int.trauma_specialist",
+   "name": "Trauma Specialist",
+   "natural_minima": {
+    "INT": 5,
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Master Physician"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit_int.master_physician",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT+INT",
+   "type": "active",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "trauma_advantage": 1
+   },
+   "uses": null
+  }
+ },
+ {
+  "id": "perk.vit_spi.sanctified_endurance",
+  "name": "Sanctified Endurance",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Once per encounter after failing a resistance check to an ongoing supernatural effect targeting you, spend 3 SP and a reaction to reroll with unchanged modifiers; take the new result. No additional attempt if that check has already been rerolled, no attack or decisive rerolls.",
+   "id": "perk.vit_spi.sanctified_endurance",
+   "name": "Sanctified Endurance",
+   "natural_minima": {
+    "SPI": 5,
+    "VIT": 5
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Templar"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit_spi.templar",
+     "version": 1
+    }
+   ],
+   "tier": 3,
+   "tree": "VIT+SPI",
+   "type": "reactive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {},
+   "pending": {},
+   "blocked": {},
+   "effects": {
+    "sanctified_sp": 3
+   },
+   "uses": "encounter"
+  }
+ },
+ {
+  "id": "perk.vit_spi.templar",
+  "name": "Templar",
+  "source": {
+   "aptitude": "Any",
+   "effect_text": "Gain +2 on VIT or SPI resistance checks against ongoing supernatural effects that directly threaten bodily or spiritual integrity. Do not stack with Resilient or Inner Resolve on the same check; highest applies. Unkindled eligible.",
+   "id": "perk.vit_spi.templar",
+   "name": "Templar",
+   "natural_minima": {
+    "SPI": 3,
+    "VIT": 3
+   },
+   "point_cost": 1,
+   "prerequisite_names": [
+    "Hardy",
+    "Inner Resolve"
+   ],
+   "prerequisites": [
+    {
+     "id": "perk.vit.hardy",
+     "version": 1
+    },
+    {
+     "id": "perk.spi.inner_resolve",
+     "version": 1
+    }
+   ],
+   "tier": 2,
+   "tree": "VIT+SPI",
+   "type": "passive",
+   "version": 1
+  },
+  "mechanics": {
+   "maxima": {},
+   "checks": {
+    "ongoing supernatural effect threatening bodily or spiritual integrity": {
+     "purpose": "ongoing supernatural effect threatening bodily or spiritual integrity",
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "attributes": [
+      "VIT",
+      "SPI"
+     ],
+     "grant": "bonus",
+     "amount": 2,
+     "against": null,
+     "excludes": [
+      "perk.vit.resilient",
+      "perk.spi.inner_resolve"
+     ],
+     "group": null
+    }
+   },
+   "pending": {},
+   "blocked": {},
+   "effects": {},
+   "uses": null
+  }
+ }
+]

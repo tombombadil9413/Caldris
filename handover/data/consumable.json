@@ -1,0 +1,6570 @@
+[
+ {
+  "id": "consumable.antivenom_basic",
+  "name": "Field antivenom",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to next resistance check against the recipe's preselected venom family.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "Correct family must be identified; no universal poison cure.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.antivenom_basic",
+   "name": "Field antivenom",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.venom_sample",
+      "quantity": 1,
+      "unit": "vial"
+     },
+     {
+      "material_id": "material.sage",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 75,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.antivenom_basic",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 110,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.062
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "antivenom"
+    }
+   ],
+   "scopes": {
+    "antivenom": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "condition": "resisting the venom family recorded on the dose",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.arcane_lens",
+  "name": "Trace lens solution",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Expose existing magical residue on one object; +2 to one appropriate Spellcraft examination.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Does not identify a spell automatically.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.arcane_lens",
+   "name": "Trace lens solution",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.alcohol",
+      "quantity": 0.1,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 266,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.arcane_lens",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 400,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.128
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "residue_exam"
+    }
+   ],
+   "scopes": {
+    "residue_exam": {
+     "skills": [
+      "Spellcraft"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "examine exposed magical residue",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {
+    "expose residue on an object": "DM"
+   },
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.arcane_step",
+  "name": "Foldstep vial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Teleport to an unoccupied visible point up to 10 m away upon consumption.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "No passing through active anti-teleport wards; carried load only; action.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.arcane_step",
+   "name": "Foldstep vial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 8,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 3,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 2458,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.arcane_step",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3500,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.268
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 10,
+    "kind": "step",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the point is visible and unoccupied",
+     "no anti-teleport ward bars it"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.beast_speech",
+  "name": "Beast-tongue elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Communicate simple impressions with ordinary animals.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "No control or increased intelligence; animal may refuse.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.beast_speech",
+   "name": "Beast-tongue elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 0.3,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 276,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.beast_speech",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1100,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.168
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 600,
+     "channel": "beast_speech"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.cleanser",
+  "name": "Field cleanser",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Clean one exposed wound or tool; +1 to next Medicine check where contamination matters.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "1 minute; not Purify; cannot treat established infection.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.cleanser",
+   "name": "Field cleanser",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.alcohol",
+      "quantity": 0.1,
+      "unit": "liter"
+     },
+     {
+      "material_id": "material.sage",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 18,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.cleanser",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 20,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.077
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 60,
+     "channel": "clean_treatment"
+    }
+   ],
+   "scopes": {
+    "clean_treatment": {
+     "skills": [
+      "Medicine"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "contamination matters to the cleaned wound or tool",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "interval": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.cleansing_draught",
+  "name": "Cleansing draught",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Attempt to end one identified mundane toxin effect: creator's recorded INT+Alchemy versus its resistance DC.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "One attempt per dose; no curse or structural repair.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.cleansing_draught",
+   "name": "Cleansing draught",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.sage",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 242,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.cleansing_draught",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 380,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.143
+  },
+  "mechanics": {
+   "scene": {
+    "kind": "toxin",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the toxin is identified and mundane"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.clear_ink",
+  "name": "Clear-script reagent",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reveal one page of ordinary concealed magical ink if technique is compatible.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Does not decode, dispel wards or expose all illusions.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.clear_ink",
+   "name": "Clear-script reagent",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.ink",
+      "quantity": 1,
+      "unit": "vial"
+     }
+    ],
+    "input_cost_copper": 270,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.clear_ink",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 380,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.068
+  },
+  "mechanics": {
+   "scene": {
+    "place": {},
+    "kind": "signal",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the page holds ordinary concealed magical ink of a compatible technique"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.cold_resist",
+  "name": "Rime guard",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Resistance to cold damage.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "No immunity; ordinary stacking rules.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.cold_resist",
+   "name": "Rime guard",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.ice_quartz",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 268,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.cold_resist",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 400,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "resist",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 60,
+     "channel": "cold"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.cooling_salve",
+  "name": "Cooling salve",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reduce ordinary heat discomfort; +2 to one heat exposure check.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "No magical fire mitigation or healing.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.cooling_salve",
+   "name": "Cooling salve",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.1,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 50,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.cooling_salve",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 100,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.077
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "heat_exposure"
+    }
+   ],
+   "scopes": {
+    "heat_exposure": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "condition": "ordinary heat exposure",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.dusk_eye",
+  "name": "Dusk-eye drops",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 60
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "See in ordinary dim light as in daylight.",
+    "duration_label": "30 min",
+    "duration_seconds": 1800,
+    "limitations": "Not total darkness or magical darkness; one minute application.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.dusk_eye",
+   "name": "Dusk-eye drops",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.1,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 55,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.dusk_eye",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 115,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.077
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 1800,
+     "channel": "dim_sight"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 60,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.endurance_elixir",
+  "name": "Endurance elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Temporary +2 effective Vitality.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "No natural attribute eligibility; current HP/SP preserved on increase and clamped on expiry; no debt removal; no stacking identical effects.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.endurance_elixir",
+   "name": "Endurance elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 0.3,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 3,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 3,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 191,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.endurance_elixir",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1100,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.255
+  }
+ },
+ {
+  "id": "consumable.farstep",
+  "name": "Farstep ampoule",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Teleport to one previously inspected fixed prepared anchor within 1 km, encoded at manufacture.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Anchor must exist and be accessible; no blocked destination or anti-teleport ward bypass.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.farstep",
+   "name": "Farstep ampoule",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 20,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 3,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 9508,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.farstep",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 15000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.53
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 1000,
+    "kind": "anchor",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the prepared anchor exists and is accessible",
+     "no anti-teleport ward bars it"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.field_clot",
+  "name": "Field clot dressing",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 60
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "With a successful Medicine stabilization check, control accessible external bleeding; +1 to that check.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "1 minute application; no HP restoration or internal injury treatment.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.field_clot",
+   "name": "Field clot dressing",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.yarrow",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.linen",
+      "quantity": 0.5,
+      "unit": "m2"
+     }
+    ],
+    "input_cost_copper": 24,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.field_clot",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 24,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.086
+  },
+  "mechanics": {
+   "scene": {
+    "kind": "clot",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the bleeding is external and accessible"
+    ]
+   },
+   "blocked": {},
+   "application": 60,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.fire_burst",
+  "name": "Ember burst ampoule",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "2d6 fire damage to creatures within 2 m of impact, AGI resistance DC15 for half.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Range 10 m; no caster SPI; target-specific mitigation.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "damage",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.fire_burst",
+   "name": "Ember burst ampoule",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.emberglass",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.emberroot",
+      "quantity": 3,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 670,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.fire_burst",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1100,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.205
+  },
+  "mechanics": [
+   "bf1ee6c96a5081d2c2d8ee34158c22bea92b01c20ff4e2a2d0ee00b031b6fc74",
+   [
+    "fire",
+    2,
+    "AGI",
+    15,
+    2,
+    10
+   ]
+  ]
+ },
+ {
+  "id": "consumable.fire_ward",
+  "name": "Furnace ward potion",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Resistance to fire and +2 to one ordinary extreme heat exposure check.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Not immunity to catastrophic thermal environments.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.fire_ward",
+   "name": "Furnace ward potion",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.emberglass",
+      "quantity": 6,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.emberroot",
+      "quantity": 6,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 1328,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.fire_ward",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3000,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.33
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "resist",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 600,
+     "channel": "fire"
+    },
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "extreme_heat"
+    }
+   ],
+   "scopes": {
+    "extreme_heat": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "condition": "ordinary extreme heat exposure",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.firebreak",
+  "name": "Firebreak powder",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Suppress ordinary flames along a 3 m line for duration.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "No extinguishing magical fire or replenishing fuel; no damage.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "powder",
+   "id": "consumable.firebreak",
+   "name": "Firebreak powder",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.emberglass",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.sand",
+      "quantity": 0.5,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 541,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.firebreak",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1000,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.2
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "length_m": 3
+    },
+    "kind": "placed",
+    "seconds": 60,
+    "scaled": "duration",
+    "needs": [
+     "the flames are ordinary"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.flash_bead",
+  "name": "Signal flash bead",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Emit bright visible signal for observers with line of sight up to 100 m in clear conditions.",
+    "duration_label": "6 s",
+    "duration_seconds": 6,
+    "limitations": "No blindness or damage.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.flash_bead",
+   "name": "Signal flash bead",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.05,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 44,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.flash_bead",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 125,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.068
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "visible_m": 100
+    },
+    "kind": "signal",
+    "seconds": 6,
+    "scaled": "none",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.force_cell",
+  "name": "Force-cell ampoule",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Create a 1 m wide stationary force barrier with 12 HP and DR0.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Range 10 m; ends on destruction; cannot form inside occupied volume.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "barrier HP",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.force_cell",
+   "name": "Force-cell ampoule",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 4,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 1010,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.force_cell",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1300,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.155
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 10,
+    "hp": 12,
+    "place": {
+     "width_m": 1
+    },
+    "kind": "placed",
+    "seconds": 60,
+    "scaled": "barrier HP",
+    "needs": [
+     "the volume is unoccupied"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.freeze_burst",
+  "name": "Rime burst ampoule",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "2d6 cold damage within 2 m, VIT resistance DC15 for half.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Range 10 m; no caster SPI or instant lethal freeze.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "damage",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.freeze_burst",
+   "name": "Rime burst ampoule",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.ice_quartz",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 3,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 670,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.freeze_burst",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1100,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.205
+  },
+  "mechanics": [
+   "2637dad8eca3000e149843224b7f21aa64897dc417a2137e22997c426898b5f7",
+   [
+    "cold",
+    2,
+    "VIT",
+    15,
+    2,
+    10
+   ]
+  ]
+ },
+ {
+  "id": "consumable.frost_patch",
+  "name": "Rime patch vial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Coat 2 m radius wet ground in ice; AGI+Acrobatics DC14 on rapid crossing or fall prone.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Range 10 m; no automatic freeze on dry ground.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.frost_patch",
+   "name": "Rime patch vial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.ice_quartz",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 268,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.frost_patch",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 360,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 10,
+    "place": {
+     "radius_m": 2,
+     "dc": 14
+    },
+    "kind": "placed",
+    "seconds": 60,
+    "scaled": "duration",
+    "needs": [
+     "the ground is wet"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.frost_ward",
+  "name": "Glacier ward potion",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Resistance to cold and +2 to one ordinary extreme cold exposure check.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Not immunity to catastrophic exposure.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.frost_ward",
+   "name": "Glacier ward potion",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.ice_quartz",
+      "quantity": 6,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 6,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 1328,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.frost_ward",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3000,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.33
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "resist",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 600,
+     "channel": "cold"
+    },
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "extreme_cold"
+    }
+   ],
+   "scopes": {
+    "extreme_cold": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "condition": "ordinary extreme cold exposure",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.healing_elixir",
+  "name": "Deep restorative elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Restore 3d6+4 HP within recoverable maximum; stabilize and treat acute injuries.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Not Greater Mend; no permanent structural reconstruction.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "healing",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.healing_elixir",
+   "name": "Deep restorative elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 4,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 3,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 328,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.healing_elixir",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 850,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.218
+  },
+  "mechanics": {
+   "stabilizes": true,
+   "use": {
+    "pool": "hp",
+    "count": 3,
+    "sides": 6,
+    "flat": 4,
+    "rounding": "down"
+   },
+   "lockout": 0,
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.healing_major",
+  "name": "Physician's restorative",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Restore 2d6+3 HP within recoverable maximum; treats acute minor bleeding if source accessible.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "No restoration of structural injury or vitality debt.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "healing",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.healing_major",
+   "name": "Physician's restorative",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.comfrey",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.yarrow",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 2,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 114,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.healing_major",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 320,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.18
+  },
+  "mechanics": {
+   "cures": "hemorrhage",
+   "use": {
+    "pool": "hp",
+    "count": 2,
+    "sides": 6,
+    "flat": 3,
+    "rounding": "down"
+   },
+   "lockout": 0,
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.heat_resist",
+  "name": "Cinder guard",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Resistance to fire damage.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "No immunity; ordinary stacking rules.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.heat_resist",
+   "name": "Cinder guard",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.emberroot",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.emberglass",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 268,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.heat_resist",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 400,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "resist",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 60,
+     "channel": "fire"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.heat_stone",
+  "name": "Ember warming stone",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Heat a small cooking vessel or keep a bedroll warm without fuel.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "Not damaging as ordinary activation; no indefinite energy.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.heat_stone",
+   "name": "Ember warming stone",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.emberglass",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.basalt",
+      "quantity": 0.2,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 181,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.heat_stone",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 370,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.075
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "heat_source"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.herbal_poultice",
+  "name": "Herbal poultice",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 600
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to one Medicine check for accessible soft-tissue care.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "10 minute application; no instant HP.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.herbal_poultice",
+   "name": "Herbal poultice",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.comfrey",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.yarrow",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.linen",
+      "quantity": 0.5,
+      "unit": "m2"
+     }
+    ],
+    "input_cost_copper": 34,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.herbal_poultice",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 45,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.111
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 3600,
+     "channel": "soft_tissue"
+    }
+   ],
+   "scopes": {
+    "soft_tissue": {
+     "skills": [
+      "Medicine"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "accessible soft-tissue care",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 600,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.ice_bridge",
+  "name": "Icebridge vial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Freeze existing surface water along a 3 m by 1 m strip capable of supporting 100 kg total.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "No creation of water; load and current can break bridge.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.ice_bridge",
+   "name": "Icebridge vial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.ice_quartz",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 3,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 668,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.ice_bridge",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1150,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.18
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "length_m": 3,
+     "width_m": 1,
+     "capacity_kg": 100
+    },
+    "kind": "placed",
+    "seconds": 600,
+    "scaled": "duration",
+    "needs": [
+     "surface water is present"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.insect_balm",
+  "name": "Insect balm",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Repel ordinary biting insects from treated exposed skin.",
+    "duration_label": "4 h",
+    "duration_seconds": 14400,
+    "limitations": "Not effective on swarms attacking deliberately or supernatural insects.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.insect_balm",
+   "name": "Insect balm",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.1,
+      "unit": "liter"
+     },
+     {
+      "material_id": "material.mint",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.sage",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 22,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.insect_balm",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 40,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.103
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 14400,
+     "channel": "insects_repelled"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.leather_wax",
+  "name": "Weather wax",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reduce next ordinary rain-related durability loss of one leather item by 2, minimum zero.",
+    "duration_label": "24 h",
+    "duration_seconds": 86400,
+    "limitations": "10 minutes application; not repair.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.leather_wax",
+   "name": "Weather wax",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.beeswax",
+      "quantity": 0.1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.1,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 12,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.leather_wax",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 20,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.077
+  },
+  "mechanics": {
+   "wear_treatment": "leather_wax",
+   "application": 600,
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.lock_trace",
+  "name": "Latch-trace powder",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reveal shape of accessible internal metal lock components by surface markings; +2 to one Lockpicking check.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "No unlocking or knowledge of magic wards.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "powder",
+   "id": "consumable.lock_trace",
+   "name": "Latch-trace powder",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.iron",
+      "quantity": 0.05,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 254,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.lock_trace",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 330,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.062
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "traced_lock"
+    }
+   ],
+   "scopes": {
+    "traced_lock": {
+     "skills": [
+      "Lockpicking"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "accessible traced metal lock",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {
+    "reveal internal lock shape": "DM"
+   },
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.lung_tonic",
+  "name": "Reedlung tonic",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Extend ordinary voluntary breath-holding by 5 minutes.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "No underwater breathing or effect on airway obstruction.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.lung_tonic",
+   "name": "Reedlung tonic",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 0.1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.mint",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 69,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.lung_tonic",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 350,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.13
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 300,
+     "spi": false,
+     "seconds": 600,
+     "channel": "breath"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.mana_crystal",
+  "name": "Charged mana crystal",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release 2d6 stored MP into a Kindled recipient up to current maximum.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "At manufacture bind actual personal MP equal to maximum possible quality-scaled restoration, in addition to production cost; no reuse, no transfer to reservoir.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "mana",
+    "resource_cap": "current maximum; stored charge finite, no self-recharge, no vitality casting for manufacture",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.mana_crystal",
+   "name": "Charged mana crystal",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": "ceil(12 * quality multiplier) actual MP",
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 400,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.mana_crystal",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 450,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.038
+  }
+ },
+ {
+  "id": "consumable.mana_elixir",
+  "name": "Deep mana elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release 4d6 stored MP into a Kindled recipient up to maximum.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Bind actual personal MP equal to maximum possible quality-scaled restoration at manufacture in addition to production cost; cannot use vitality casting to bind; single use.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "mana",
+    "resource_cap": "current maximum; stored charge finite, no self-recharge, no vitality casting for manufacture",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.mana_elixir",
+   "name": "Deep mana elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": "ceil(24 * quality multiplier) actual MP",
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 6,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 3,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 1958,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.mana_elixir",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3200,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.218
+  }
+ },
+ {
+  "id": "consumable.mirror_skin",
+  "name": "Mirage oil",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Create one stationary visual double adjacent to treated creature on activation.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Double has no material substance; ends on physical interaction; no forced miss.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.mirror_skin",
+   "name": "Mirage oil",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.smokestone",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.2,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 461,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.mirror_skin",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1050,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.15
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 60,
+     "channel": "visual_double"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.monolith_seal",
+  "name": "Monolith seal",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 600
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reinforce one existing stone structure section up to 1 cubic m; +5 structural DR against ordinary physical damage.",
+    "duration_label": "1 day",
+    "duration_seconds": 86400,
+    "limitations": "No creature armor or newly created stone; 10 minute application.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.monolith_seal",
+   "name": "Monolith seal",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 12,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.basalt",
+      "quantity": 2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 6008,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.monolith_seal",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 12000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.5
+  },
+  "mechanics": {
+   "scene": {
+    "subject": true,
+    "place": {
+     "structural_dr": 5
+    },
+    "kind": "placed",
+    "seconds": 86400,
+    "scaled": "duration",
+    "needs": [
+     "the section is existing stone of at most 1 cubic metre"
+    ]
+   },
+   "blocked": {},
+   "application": 600,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.night_salve",
+  "name": "Night-eye salve",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 60
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "See in ordinary darkness up to 15 m; colors indistinct.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "Not magical darkness; one minute application.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.night_salve",
+   "name": "Night-eye salve",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.smokestone",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 248,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.night_salve",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 350,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 15,
+     "spi": false,
+     "seconds": 3600,
+     "channel": "dark_sight"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 60,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.quiet_mind",
+  "name": "Quiet-mind draught",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to resistance checks against magical fear.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "No immunity or emotion control.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.quiet_mind",
+   "name": "Quiet-mind draught",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.amethyst",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 188,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.quiet_mind",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 350,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.092
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "magical_fear"
+    }
+   ],
+   "scopes": {
+    "magical_fear": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "condition": "resisting magical fear",
+     "use": "duration",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.regrowth_elixir",
+  "name": "Regrowth elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Regrow one missing limb or organ in a living patient over 24 h; restore 6d6+6 HP at completion.",
+    "duration_label": "24 h",
+    "duration_seconds": 86400,
+    "limitations": "Supervised treatment; no resurrection or vitality debt bypass; irreversible death interrupts.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "healing",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.regrowth_elixir",
+   "name": "Regrowth elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 15,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 10,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 3,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 5133,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.regrowth_elixir",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 12000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.53
+  },
+  "mechanics": {
+   "scene": {
+    "heal": [
+     6,
+     6
+    ],
+    "kind": "regrow",
+    "seconds": 86400,
+    "scaled": "healing",
+    "needs": [
+     "the patient is living and the treatment is supervised"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.renewal_salve",
+  "name": "Knitting salve",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 3600
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Treat one diagnosed uncomplicated fracture or torn tissue, restore 1d6 HP.",
+    "duration_label": "1 h application",
+    "duration_seconds": null,
+    "limitations": "No lost limb, organ failure or vitality debt; Medicine diagnosis required.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "healing",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.renewal_salve",
+   "name": "Knitting salve",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 4,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 4,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.silver",
+      "quantity": 0.05,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 208,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.renewal_salve",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1000,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.243
+  },
+  "mechanics": {
+   "scene": {
+    "heal": [
+     1,
+     0
+    ],
+    "kind": "mend",
+    "seconds": null,
+    "scaled": "healing",
+    "needs": [
+     "Medicine diagnosed an uncomplicated fracture or torn tissue"
+    ]
+   },
+   "blocked": {},
+   "application": 3600,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.repair_resin",
+  "name": "Mason's binding resin",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to a repair check for an inorganic object and reduce required work by 25%.",
+    "duration_label": "one repair",
+    "duration_seconds": null,
+    "limitations": "Materials still required; no enchant repair or stacking.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.repair_resin",
+   "name": "Mason's binding resin",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resin",
+      "quantity": 0.3,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 267,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.repair_resin",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 380,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.18
+  }
+ },
+ {
+  "id": "consumable.resin_patch",
+  "name": "Quickpatch resin",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Temporarily seal a small nonpressurized crack in an inorganic container.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "No restoration of durability, structural load rating or enchantment.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.resin_patch",
+   "name": "Quickpatch resin",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.resin",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 13,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.resin_patch",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 130,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "scene": {
+    "place": {},
+    "kind": "placed",
+    "seconds": 7200,
+    "scaled": "duration",
+    "needs": [
+     "the crack is small, unpressurized and in an inorganic container"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.restoration_elixir",
+  "name": "Restoration elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Restore 5d6+5 HP and repair one diagnosed recoverable organ dysfunction.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Not resurrection, lost organ replacement or vitality debt restoration.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "healing",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.restoration_elixir",
+   "name": "Restoration elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 8,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 6,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 1848,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.restoration_elixir",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3000,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.385
+  },
+  "mechanics": {
+   "cures": "structural",
+   "use": {
+    "pool": "hp",
+    "count": 5,
+    "sides": 6,
+    "flat": 5,
+    "rounding": "down"
+   },
+   "lockout": 0,
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.restorative",
+  "name": "Restorative draught",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Restore 1d6+2 HP, minimum zero, within recoverable maximum; no structural treatment.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Stabilizes only if healing actually resolves immediate lethal condition per rules; no vitality debt removal.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "healing",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.restorative",
+   "name": "Restorative draught",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.yarrow",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 61,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.restorative",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 125,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "use": {
+    "pool": "hp",
+    "count": 1,
+    "sides": 6,
+    "flat": 2,
+    "rounding": "down"
+   },
+   "lockout": 0,
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.river_breath",
+  "name": "Riverlung potion",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Permit underwater respiration.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "No swimming bonus, pressure immunity or airless vacuum breathing.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.river_breath",
+   "name": "Riverlung potion",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 0.3,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 3,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.aquamarine",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 461,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.river_breath",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1150,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.205
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 600,
+     "channel": "water_breathing"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.root_tangle",
+  "name": "Root tangle seed",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Existing roots in 2 m radius impede movement (half movement across affected ground).",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Range 10 m; requires living rooted plants; no creation of matter.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.root_tangle",
+   "name": "Root tangle seed",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 0.1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 2,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 44,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.root_tangle",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 380,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 10,
+    "place": {
+     "radius_m": 2,
+     "half_movement": true
+    },
+    "kind": "placed",
+    "seconds": 60,
+    "scaled": "duration",
+    "needs": [
+     "living rooted plants cover the ground"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.sanctuary_incense",
+  "name": "Sanctuary incense",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Willing creatures within 3 m gain +2 magical resistance against fear and coercive spiritual effects.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Fixed source; ends if incense destroyed; no stacking identical bonuses.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.sanctuary_incense",
+   "name": "Sanctuary incense",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 6,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.silver",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 590,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.sanctuary_incense",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 2800,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.225
+  },
+  "mechanics": {
+   "scene": {
+    "channel": "check:sanctuary",
+    "power": 2,
+    "place": {
+     "radius_m": 3
+    },
+    "kind": "placed",
+    "seconds": 600,
+    "scaled": "duration",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scopes": {
+    "sanctuary": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "condition": "a willing creature within 3 m of the source resisting fear or a coercive spiritual effect",
+     "use": "duration",
+     "grant": "bonus"
+    }
+   },
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.scroll_alarm",
+  "name": "Spell scroll: Alarm",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release the pinned Learned spell arcane.alarm as authored.",
+    "duration_label": "spell definition",
+    "duration_seconds": null,
+    "limitations": "Single-use spell scroll; not instructional; no personal MP; creator pays and records casting energy at manufacture.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "scroll",
+   "id": "consumable.scroll_alarm",
+   "name": "Spell scroll: Alarm",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.parchment",
+      "quantity": 1,
+      "unit": "sheet"
+     },
+     {
+      "material_id": "material.ink",
+      "quantity": 1,
+      "unit": "vial"
+     },
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 267,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": "arcane.alarm",
+    "production_mana_cost_draft": null,
+    "recipe_id": "alchemy.scroll_alarm",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 400,
+   "scroll_spell_id": "arcane.alarm",
+   "tier": 1,
+   "weight_kg": 0.043
+  },
+  "mechanics": {
+   "scroll": "arcane.alarm",
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.scroll_gust",
+  "name": "Spell scroll: Gust",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release the pinned Learned spell storm.gust as authored.",
+    "duration_label": "spell definition",
+    "duration_seconds": null,
+    "limitations": "Single-use spell scroll; not instructional; no personal MP; creator pays and records casting energy at manufacture.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "scroll",
+   "id": "consumable.scroll_gust",
+   "name": "Spell scroll: Gust",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.parchment",
+      "quantity": 1,
+      "unit": "sheet"
+     },
+     {
+      "material_id": "material.ink",
+      "quantity": 1,
+      "unit": "vial"
+     },
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 237,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": "storm.gust",
+    "production_mana_cost_draft": null,
+    "recipe_id": "alchemy.scroll_gust",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 350,
+   "scroll_spell_id": "storm.gust",
+   "tier": 1,
+   "weight_kg": 0.043
+  },
+  "mechanics": {
+   "scroll": "storm.gust",
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.scroll_light",
+  "name": "Spell scroll: Light",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release the pinned Learned spell radiance.light as authored.",
+    "duration_label": "spell definition",
+    "duration_seconds": null,
+    "limitations": "Single-use spell scroll; not instructional; no personal MP; creator pays and records casting energy at manufacture.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "scroll",
+   "id": "consumable.scroll_light",
+   "name": "Spell scroll: Light",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.parchment",
+      "quantity": 1,
+      "unit": "sheet"
+     },
+     {
+      "material_id": "material.ink",
+      "quantity": 1,
+      "unit": "vial"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 52,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": "radiance.light",
+    "production_mana_cost_draft": null,
+    "recipe_id": "alchemy.scroll_light",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 150,
+   "scroll_spell_id": "radiance.light",
+   "tier": 1,
+   "weight_kg": 0.043
+  },
+  "mechanics": {
+   "scroll": "radiance.light",
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.seed_surge",
+  "name": "Garden surge",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Accelerate healthy existing plants within 2 m radius by one day of normal growth.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Consumes normal nutrients/water; one treatment per plant per natural day; no magical reagent multiplication.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.seed_surge",
+   "name": "Garden surge",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 0.3,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.comfrey",
+      "quantity": 4,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 96,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.seed_surge",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1000,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.205
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "radius_m": 2,
+     "growth_days": 1
+    },
+    "kind": "signal",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the plants are healthy, watered and untreated today"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.settling_tea",
+  "name": "Settling tea",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reduce ordinary nausea; +1 to next resistance check against motion sickness.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "No immunity or detoxification.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.settling_tea",
+   "name": "Settling tea",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.mint",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.valerian",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 25,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.settling_tea",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 40,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.08
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "motion_sickness"
+    }
+   ],
+   "scopes": {
+    "motion_sickness": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "resistance"
+     ],
+     "condition": "resisting motion sickness",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.shadow_body",
+  "name": "Vanishing cordial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Visual invisibility ending on hostile action.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Does not silence, hide tracks or allow passage through objects.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.shadow_body",
+   "name": "Vanishing cordial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 4,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.smokestone",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 488,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.shadow_body",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1000,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.18
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 60,
+     "channel": "invisible"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.shadow_pass",
+  "name": "Shade passage cordial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Remain visually invisible even after hostile action.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Physical tracks and sound remain; not incorporeal.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.shadow_pass",
+   "name": "Shade passage cordial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 8,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.smokestone",
+      "quantity": 4,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 968,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.shadow_pass",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 2800,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.33
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 60,
+     "channel": "invisible_lasting"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.sky_current",
+  "name": "Sky-current cordial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Controlled flight at 10 m movement per round while active.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Encumbrance applies; no automatic safe landing on expiry; no extra action.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.sky_current",
+   "name": "Sky-current cordial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 15,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.feathers",
+      "quantity": 10,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 6358,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.sky_current",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 12000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.53
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 10,
+     "spi": false,
+     "seconds": 600,
+     "channel": "flight"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.smoke_veil",
+  "name": "Gloam ampoule",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Visual obscurity in 2 m radius around impact; intangible.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "Range 10 m; no physical smoke, sound blocking or damage.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.smoke_veil",
+   "name": "Gloam ampoule",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.smokestone",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 250,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.smoke_veil",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 350,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.13
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 10,
+    "place": {
+     "radius_m": 2
+    },
+    "kind": "placed",
+    "seconds": 60,
+    "scaled": "duration",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.soft_step",
+  "name": "Softstep oil",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to Stealth checks relying on visual concealment of treated footwear.",
+    "duration_label": "30 min",
+    "duration_seconds": 1800,
+    "limitations": "Does not silence sound or grant invisibility.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.soft_step",
+   "name": "Softstep oil",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.1,
+      "unit": "liter"
+     },
+     {
+      "material_id": "material.smokestone",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 250,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.soft_step",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 360,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.128
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 1800,
+     "channel": "treated_footwear"
+    }
+   ],
+   "scopes": {
+    "treated_footwear": {
+     "skills": [
+      "Stealth"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "visual concealment of treated footwear",
+     "use": "duration",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.sound_bead",
+  "name": "Echo bead",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release one prerecorded sound up to six seconds, audible within 20 m.",
+    "duration_label": "6 s",
+    "duration_seconds": 6,
+    "limitations": "Recording set during manufacture; no compulsion.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.sound_bead",
+   "name": "Echo bead",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 230,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.sound_bead",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 350,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.08
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "audible_m": 20
+    },
+    "kind": "signal",
+    "seconds": 6,
+    "scaled": "none",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.stamina_tonic",
+  "name": "Marcher's tonic",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Restore 2d4 SP up to maximum.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "No HP or MP; after dose, another stamina tonic has no effect for 10 minutes; provisional specific interaction.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "stamina",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.stamina_tonic",
+   "name": "Marcher's tonic",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.mint",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.valerian",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.1,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 32,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.stamina_tonic",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 60,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.128
+  },
+  "mechanics": {
+   "use": {
+    "pool": "sp",
+    "count": 2,
+    "sides": 4,
+    "flat": 0,
+    "rounding": "down"
+   },
+   "lockout": 600,
+   "blocked": {},
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.starfire_ampoule",
+  "name": "Starfire ampoule",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "5d6 fire damage in 4 m radius, AGI resistance DC22 for half.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Range 15 m; no caster SPI; ordinary fire consequences adjudicated.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "damage",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.starfire_ampoule",
+   "name": "Starfire ampoule",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.emberglass",
+      "quantity": 15,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.emberroot",
+      "quantity": 10,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 4608,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.starfire_ampoule",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 11000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.53
+  },
+  "mechanics": [
+   "48759f8f6bc5eae2cfe73654cf4869f9a76b4725a5c62f52d77bdf0187286544",
+   [
+    "fire",
+    5,
+    "AGI",
+    22,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "id": "consumable.steadfast",
+  "name": "Anchor draught",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Advantage on checks resisting forced displacement while feet contact solid ground.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Not immunity to falls or forced teleportation.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.steadfast",
+   "name": "Anchor draught",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.basalt",
+      "quantity": 0.5,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 510,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.steadfast",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1050,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.205
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 600,
+     "channel": "hold_ground"
+    }
+   ],
+   "scopes": {
+    "hold_ground": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "condition": "resisting forced displacement with feet on solid ground",
+     "use": "duration",
+     "grant": "advantage"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.steady_hand",
+  "name": "Steady-hand tonic",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to one deliberate fine-motor check impaired by ordinary tremor.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "No bonus to attacks; dose consumed even if unused.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.steady_hand",
+   "name": "Steady-hand tonic",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.valerian",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.mint",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.plant_oil",
+      "quantity": 0.05,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 26,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.steady_hand",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 40,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.091
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 3600,
+     "channel": "fine_motor"
+    }
+   ],
+   "scopes": {
+    "fine_motor": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "deliberate fine-motor check impaired by ordinary tremor",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.still_dust",
+  "name": "Still-dust",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Dim visible light within 1 m of a marked point by one lighting category.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Not darkness immunity; effect fixed to surface, no stacking.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "powder",
+   "id": "consumable.still_dust",
+   "name": "Still-dust",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.charcoal",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 46,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.still_dust",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 120,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.05
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "radius_m": 1
+    },
+    "kind": "placed",
+    "seconds": 600,
+    "scaled": "duration",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.stone_grip",
+  "name": "Stonegrip resin",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to one Athletics check to hold a rough mineral surface.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "No adhesion to smooth ceilings; consumes application on check.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.stone_grip",
+   "name": "Stonegrip resin",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.resin",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.basalt",
+      "quantity": 0.1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.05,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 13,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.stone_grip",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 120,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.118
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 3600,
+     "channel": "mineral_grip"
+    }
+   ],
+   "scopes": {
+    "mineral_grip": {
+     "skills": [
+      "Athletics"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "hold a rough mineral surface",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.stone_guard",
+  "name": "Bastion oil",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 60
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Temporary +2 physical DR.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "One minute application; strongest identical effect only.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.stone_guard",
+   "name": "Bastion oil",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 5,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.basalt",
+      "quantity": 1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.5,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 1275,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.stone_guard",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3100,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.53
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "ward",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "physical"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 60,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.stone_skin",
+  "name": "Stonehide wash",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": 60
+   },
+   "current": "Stone",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+1 physical DR from temporary skin protection.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "No armor quality bonus; one minute application; identical effect strongest.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.stone_skin",
+   "name": "Stonehide wash",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.basalt",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.quartz",
+      "quantity": 0.2,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 264,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.stone_skin",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 360,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.155
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "ward",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 60,
+     "channel": "physical"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 60,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.storm_beacon",
+  "name": "Thunder beacon",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Release a loud directional signal audible up to 1 km in open conditions.",
+    "duration_label": "6 s",
+    "duration_seconds": 6,
+    "limitations": "No damage or incapacitation.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.storm_beacon",
+   "name": "Thunder beacon",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.glass",
+      "quantity": 0.2,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 671,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.storm_beacon",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1050,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.155
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "audible_m": 1000
+    },
+    "kind": "signal",
+    "seconds": 6,
+    "scaled": "none",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.storm_dash",
+  "name": "Gale-step elixir",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Increase movement by 5 m and ignore ordinary wind-related movement penalties.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "No flight, teleportation or extra actions.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.storm_dash",
+   "name": "Gale-step elixir",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 6,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.feathers",
+      "quantity": 4,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 1348,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.storm_dash",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3100,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.23
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "stride",
+     "count": 0,
+     "sides": 6,
+     "flat": 5,
+     "spi": false,
+     "seconds": 60,
+     "channel": "ordinary"
+    }
+   ],
+   "scopes": {},
+   "blocked": {
+    "ignore wind movement penalties": "DM"
+   },
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.track_chalk",
+  "name": "Tracking chalk",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Mark up to ten surfaces with removable visible signs.",
+    "duration_label": "until washed",
+    "duration_seconds": null,
+    "limitations": "One action per mark; no magical tracking.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.track_chalk",
+   "name": "Tracking chalk",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.lime",
+      "quantity": 0.1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.charcoal",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 1,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.track_chalk",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 15,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.05
+  },
+  "mechanics": {
+   "scene": {
+    "marks": 10,
+    "kind": "mark",
+    "seconds": null,
+    "scaled": "none",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.trail_eyes",
+  "name": "Trail-eye infusion",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 to one Survival check to identify fresh animal tracks.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "Does not reveal hidden tracks automatically.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.trail_eyes",
+   "name": "Trail-eye infusion",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.mint",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 48,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.trail_eyes",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 100,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.08
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "fresh_tracks"
+    }
+   ],
+   "scopes": {
+    "fresh_tracks": {
+     "skills": [
+      "Survival"
+     ],
+     "contexts": [
+      "active"
+     ],
+     "condition": "identify fresh animal tracks",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.venom_veil",
+  "name": "Veilcap venom",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "One damaging hit with treated weapon causes target SPI resistance DC14 or disadvantage on next visual perception check.",
+    "duration_label": "10 min or one hit",
+    "duration_seconds": null,
+    "limitations": "One application; single target; no effect if damage zero or immune to poison; fantastical reagent, no real-world formula.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "oil",
+   "id": "consumable.venom_veil",
+   "name": "Veilcap venom",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.veilcap",
+      "quantity": 3,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.smokestone",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.venom_sample",
+      "quantity": 1,
+      "unit": "vial"
+     }
+    ],
+    "input_cost_copper": 353,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.venom_veil",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 390,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.138
+  },
+  "mechanics": {
+   "scene": {
+    "dc": 14,
+    "lasts": 600,
+    "kind": "coat",
+    "seconds": null,
+    "scaled": "none",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.verdant_adapt",
+  "name": "Wildform cordial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Choose at manufacture either underwater respiration or ordinary dark-adapted sight within 30 m.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "One fixed adaptation; no attribute, species or affinity change.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.verdant_adapt",
+   "name": "Wildform cordial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 22,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 1,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 5,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.moonstone",
+      "quantity": 3,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 793,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 11,
+    "recipe_id": "alchemy.verdant_adapt",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 960
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 3200,
+   "scroll_spell_id": null,
+   "tier": 4,
+   "weight_kg": 0.443
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 0,
+     "spi": false,
+     "seconds": 3600,
+     "channel": "water_breathing"
+    },
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 30,
+     "spi": false,
+     "seconds": 3600,
+     "channel": "dark_sight"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "variants": {
+    "respiration": "water_breathing",
+    "sight": "dark_sight"
+   },
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.verdant_refuge",
+  "name": "Refuge seed",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Verdance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Grow existing suitable plants into shelter for four in 10 minutes using local biomass.",
+    "duration_label": "24 h",
+    "duration_seconds": 86400,
+    "limitations": "Requires fertile soil, water and sufficient vegetation; no saleable material creation.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.verdant_refuge",
+   "name": "Refuge seed",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.livingwood",
+      "quantity": 3,
+      "unit": "kg"
+     },
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 10,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 3830,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.verdant_refuge",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 12500,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.5
+  },
+  "mechanics": {
+   "scene": {
+    "setup": 600,
+    "place": {
+     "shelters": 4
+    },
+    "kind": "placed",
+    "seconds": 86400,
+    "scaled": "duration",
+    "needs": [
+     "fertile soil, water and sufficient suitable plants are present"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.ward_break",
+  "name": "Unbinding wash",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Arcane",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Attempt to dispel one identified eligible tier I-II persistent spell using recorded creator check versus established dispel DC.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Does not remove permanent enchantments; no automatic success.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.ward_break",
+   "name": "Unbinding wash",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.arcane_crystal",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.alcohol",
+      "quantity": 0.2,
+      "unit": "liter"
+     }
+    ],
+    "input_cost_copper": 763,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.ward_break",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1200,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.15
+  },
+  "mechanics": {
+   "scene": {
+    "max_tier": 2,
+    "kind": "dispel",
+    "seconds": 0,
+    "scaled": "none",
+    "needs": [
+     "the spell is identified and within reach"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.warming_balm",
+  "name": "Hearth balm",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Flame",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Maintain comfortable skin warmth in ordinary cold; +2 to one cold exposure check.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "No fire or Frost damage resistance.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "salve",
+   "id": "consumable.warming_balm",
+   "name": "Hearth balm",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.emberroot",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.beeswax",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 51,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.warming_balm",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 100,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.08
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "cold_exposure"
+    }
+   ],
+   "scopes": {
+    "cold_exposure": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "condition": "ordinary cold exposure",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.water_clear",
+  "name": "Clearwater drops",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Radiance",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Remove ordinary biological contamination in up to 2 L of water.",
+    "duration_label": "instant",
+    "duration_seconds": 0,
+    "limitations": "Does not remove dissolved toxins, salt or magic.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "volume",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "wash",
+   "id": "consumable.water_clear",
+   "name": "Clearwater drops",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 10,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.glowmoss",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.salt",
+      "quantity": 0.1,
+      "unit": "kg"
+     }
+    ],
+    "input_cost_copper": 44,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 2,
+    "recipe_id": "alchemy.water_clear",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 30
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 120,
+   "scroll_spell_id": null,
+   "tier": 1,
+   "weight_kg": 0.08
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "volume_ml": 2000
+    },
+    "kind": "signal",
+    "seconds": 0,
+    "scaled": "volume",
+    "needs": [
+     "the contamination is ordinary and biological"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.willow_draught",
+  "name": "Willow draught",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": null,
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Relieve ordinary aches and fever discomfort; +1 to the next check specifically impaired by pain.",
+    "duration_label": "2 h",
+    "duration_seconds": 7200,
+    "limitations": "Does not treat cause or negate serious injury.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.willow_draught",
+   "name": "Willow draught",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 5,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_bench",
+    "ingredients": [
+     {
+      "material_id": "material.willow_bark",
+      "quantity": 1,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.mint",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 19,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 0,
+    "recipe_id": "alchemy.willow_draught",
+    "requires_qualified_magical_source": false,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 15
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 35,
+   "scroll_spell_id": null,
+   "tier": 0,
+   "weight_kg": 0.08
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "check",
+     "count": 0,
+     "sides": 6,
+     "flat": 1,
+     "spi": false,
+     "seconds": 7200,
+     "channel": "eased_pain"
+    }
+   ],
+   "scopes": {
+    "eased_pain": {
+     "skills": [
+      "any"
+     ],
+     "contexts": [
+      "active",
+      "resistance"
+     ],
+     "condition": "check specifically impaired by ordinary pain",
+     "use": "once",
+     "grant": "bonus"
+    }
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.windlift",
+  "name": "Featherfall cordial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Reduce ordinary falling damage by 2d6, minimum zero.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Only first fall; catastrophic adjudication still applies if remainder lethal.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "none",
+    "scale_order": "none",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.windlift",
+   "name": "Featherfall cordial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 18,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.feathers",
+      "quantity": 3,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 683,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 7,
+    "recipe_id": "alchemy.windlift",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 360
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 1100,
+   "scroll_spell_id": null,
+   "tier": 3,
+   "weight_kg": 0.143
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "state",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 600,
+     "channel": "fall_guard"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": false
+  }
+ },
+ {
+  "id": "consumable.windstride",
+  "name": "Windstride cordial",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Storm",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "+2 m movement allowance.",
+    "duration_label": "1 min",
+    "duration_seconds": 60,
+    "limitations": "No flight or extra action; encumbrance applies normally.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "drink",
+   "id": "consumable.windstride",
+   "name": "Windstride cordial",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 14,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.resonant_crystal",
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.feathers",
+      "quantity": 2,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.mint",
+      "quantity": 1,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 243,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 4,
+    "recipe_id": "alchemy.windstride",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 120
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 380,
+   "scroll_spell_id": null,
+   "tier": 2,
+   "weight_kg": 0.105
+  },
+  "mechanics": {
+   "effects": [
+    {
+     "op": "stride",
+     "count": 0,
+     "sides": 6,
+     "flat": 2,
+     "spi": false,
+     "seconds": 60,
+     "channel": "ordinary"
+    }
+   ],
+   "scopes": {},
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.winter_seed",
+  "name": "Winter seed",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Frost",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Freeze existing water in 5 m radius to 0.3 m depth where thermally feasible.",
+    "duration_label": "10 min",
+    "duration_seconds": 600,
+    "limitations": "Range 15 m; no instant creature freezing; structural effects contextual.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "throw",
+   "id": "consumable.winter_seed",
+   "name": "Winter seed",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.ice_quartz",
+      "quantity": 15,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.frost_fern",
+      "quantity": 10,
+      "unit": "bundle"
+     },
+     {
+      "material_id": "material.diamond",
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "input_cost_copper": 4608,
+    "package_consumed": true,
+    "packaging_item_id": "item.glass_vial",
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.winter_seed",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 11000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.53
+  },
+  "mechanics": {
+   "scene": {
+    "range_m": 15,
+    "place": {
+     "radius_m": 5,
+     "depth_cm": 30
+    },
+    "kind": "placed",
+    "seconds": 600,
+    "scaled": "duration",
+    "needs": [
+     "water is present and can freeze here"
+    ]
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ },
+ {
+  "id": "consumable.worldshade",
+  "name": "Worldshade incense",
+  "source": {
+   "activation": {
+    "consumes_unit": true,
+    "default": "action; longer entry-specific treatment prevails",
+    "requires_usable_target": true,
+    "seconds_override": null
+   },
+   "current": "Umbra",
+   "effect": {
+    "creator_potency_snapshot": true,
+    "description": "Suppress visible light within 15 m radius around fixed source.",
+    "duration_label": "1 h",
+    "duration_seconds": 3600,
+    "limitations": "No selective vision unless separate effect; no physical damage; source destructible.",
+    "personal_arcane_load": 0,
+    "quality_scaled_field": "duration",
+    "scale_order": "resolve dice + flat, multiply by quality, floor nonnegative; for duration or volume scale only the declared effect duration/volume; no change to DC, cost, range, capacity, or unrelated effect",
+    "stacking": "identical effects strongest only; compatible effects per approved rules"
+   },
+   "form": "tool",
+   "id": "consumable.worldshade",
+   "name": "Worldshade incense",
+   "production": {
+    "attribute": "INT",
+    "base_dc": 26,
+    "batch_additional_work_fraction": 0.6,
+    "energy_reservation": null,
+    "facility": "alchemy_lab",
+    "ingredients": [
+     {
+      "material_id": "material.smokestone",
+      "quantity": 12,
+      "unit": "piece"
+     },
+     {
+      "material_id": "material.veilcap",
+      "quantity": 15,
+      "unit": "bundle"
+     }
+    ],
+    "input_cost_copper": 2475,
+    "package_consumed": false,
+    "packaging_item_id": null,
+    "pinned_spell_id": null,
+    "production_mana_cost_draft": 16,
+    "recipe_id": "alchemy.worldshade",
+    "requires_qualified_magical_source": true,
+    "requires_recipe_knowledge": true,
+    "skill": "Alchemy",
+    "work_minutes": 2400
+   },
+   "quality": "standard",
+   "quantity_per_batch_unit": 1,
+   "reference_price_copper": 10000,
+   "scroll_spell_id": null,
+   "tier": 5,
+   "weight_kg": 0.5
+  },
+  "mechanics": {
+   "scene": {
+    "place": {
+     "radius_m": 15
+    },
+    "kind": "placed",
+    "seconds": 3600,
+    "scaled": "duration",
+    "needs": []
+   },
+   "blocked": {},
+   "application": 0,
+   "scaled": true
+  }
+ }
+]

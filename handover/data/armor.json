@@ -1,0 +1,420 @@
+[
+ {
+  "id": "armor.boiled_leather_cuirass",
+  "name": "Boiled leather cuirass",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 3,
+   "base_durability": 60,
+   "base_price_copper": 2500,
+   "coverage_note": "Rigid formed leather shell.",
+   "default_material_id": "material.leather",
+   "id": "armor.boiled_leather_cuirass",
+   "minimum_strength": -1,
+   "name": "Boiled leather cuirass",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 7.5
+  }
+ },
+ {
+  "id": "armor.brigandine",
+  "name": "Brigandine",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 4,
+   "base_durability": 150,
+   "base_price_copper": 6500,
+   "coverage_note": "Internal plates under textile shell.",
+   "default_material_id": "material.steel",
+   "id": "armor.brigandine",
+   "minimum_strength": 1,
+   "name": "Brigandine",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 15.0
+  }
+ },
+ {
+  "id": "armor.chainmail",
+  "name": "Chainmail",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 4,
+   "base_durability": 150,
+   "base_price_copper": 5000,
+   "coverage_note": "Interlinked metal torso armor.",
+   "default_material_id": "material.steel",
+   "id": "armor.chainmail",
+   "minimum_strength": 1,
+   "name": "Chainmail",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 12.0
+  }
+ },
+ {
+  "id": "armor.clothing",
+  "name": "Clothing",
+  "source": {
+   "armor_class": "clothing",
+   "base_dr": 0,
+   "base_durability": 30,
+   "base_price_copper": 100,
+   "coverage_note": "Ordinary clothing; no armor benefit.",
+   "default_material_id": "material.linen",
+   "id": "armor.clothing",
+   "minimum_strength": null,
+   "name": "Clothing",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "armor.coat_of_plates",
+  "name": "Coat of plates",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 4,
+   "base_durability": 150,
+   "base_price_copper": 6200,
+   "coverage_note": "Large plates riveted inside a coat.",
+   "default_material_id": "material.steel",
+   "id": "armor.coat_of_plates",
+   "minimum_strength": 1,
+   "name": "Coat of plates",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 14.0
+  }
+ },
+ {
+  "id": "armor.full_plate",
+  "name": "Full plate",
+  "source": {
+   "armor_class": "heavy",
+   "base_dr": 6,
+   "base_durability": 150,
+   "base_price_copper": 20000,
+   "coverage_note": "Complete articulated harness.",
+   "default_material_id": "material.steel",
+   "id": "armor.full_plate",
+   "minimum_strength": 3,
+   "name": "Full plate",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 24.0
+  }
+ },
+ {
+  "id": "armor.gambeson",
+  "name": "Gambeson",
+  "source": {
+   "armor_class": "light",
+   "base_dr": 1,
+   "base_durability": 60,
+   "base_price_copper": 500,
+   "coverage_note": "Padded torso armor.",
+   "default_material_id": "material.linen",
+   "id": "armor.gambeson",
+   "minimum_strength": -3,
+   "name": "Gambeson",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 3.0
+  }
+ },
+ {
+  "id": "armor.half_harness",
+  "name": "Half harness",
+  "source": {
+   "armor_class": "heavy",
+   "base_dr": 5,
+   "base_durability": 150,
+   "base_price_copper": 11000,
+   "coverage_note": "Plate with reduced limb coverage.",
+   "default_material_id": "material.steel",
+   "id": "armor.half_harness",
+   "minimum_strength": 2,
+   "name": "Half harness",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 17.0
+  }
+ },
+ {
+  "id": "armor.hide_jerkin",
+  "name": "Hide jerkin",
+  "source": {
+   "armor_class": "light",
+   "base_dr": 2,
+   "base_durability": 60,
+   "base_price_copper": 1200,
+   "coverage_note": "Heavy cured hide torso.",
+   "default_material_id": "material.rawhide",
+   "id": "armor.hide_jerkin",
+   "minimum_strength": -2,
+   "name": "Hide jerkin",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 5.5
+  }
+ },
+ {
+  "id": "armor.lamellar_cuirass",
+  "name": "Lamellar cuirass",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 4,
+   "base_durability": 150,
+   "base_price_copper": 5200,
+   "coverage_note": "Laced metal lamellae.",
+   "default_material_id": "material.iron",
+   "id": "armor.lamellar_cuirass",
+   "minimum_strength": 1,
+   "name": "Lamellar cuirass",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 11.0
+  }
+ },
+ {
+  "id": "armor.layered_felt_armor",
+  "name": "Layered felt armor",
+  "source": {
+   "armor_class": "light",
+   "base_dr": 2,
+   "base_durability": 60,
+   "base_price_copper": 1100,
+   "coverage_note": "Dense felt and leather layers.",
+   "default_material_id": "material.wool",
+   "id": "armor.layered_felt_armor",
+   "minimum_strength": -2,
+   "name": "Layered felt armor",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 6.0
+  }
+ },
+ {
+  "id": "armor.leather",
+  "name": "Leather",
+  "source": {
+   "armor_class": "light",
+   "base_dr": 2,
+   "base_durability": 60,
+   "base_price_copper": 1500,
+   "coverage_note": "Flexible leather armor.",
+   "default_material_id": "material.leather",
+   "id": "armor.leather",
+   "minimum_strength": -2,
+   "name": "Leather",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 5.0
+  }
+ },
+ {
+  "id": "armor.mail_hauberk",
+  "name": "Mail hauberk",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 4,
+   "base_durability": 150,
+   "base_price_copper": 5700,
+   "coverage_note": "Long mail coat.",
+   "default_material_id": "material.steel",
+   "id": "armor.mail_hauberk",
+   "minimum_strength": 1,
+   "name": "Mail hauberk",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 13.0
+  }
+ },
+ {
+  "id": "armor.mail_shirt",
+  "name": "Mail shirt",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 3,
+   "base_durability": 150,
+   "base_price_copper": 3500,
+   "coverage_note": "Short mail shirt with less coverage.",
+   "default_material_id": "material.steel",
+   "id": "armor.mail_shirt",
+   "minimum_strength": -1,
+   "name": "Mail shirt",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "armor.padded_coat",
+  "name": "Padded coat",
+  "source": {
+   "armor_class": "light",
+   "base_dr": 1,
+   "base_durability": 60,
+   "base_price_copper": 650,
+   "coverage_note": "Long padded outer garment.",
+   "default_material_id": "material.wool",
+   "id": "armor.padded_coat",
+   "minimum_strength": -3,
+   "name": "Padded coat",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 4.0
+  }
+ },
+ {
+  "id": "armor.partial_plate",
+  "name": "Partial plate",
+  "source": {
+   "armor_class": "heavy",
+   "base_dr": 5,
+   "base_durability": 150,
+   "base_price_copper": 12000,
+   "coverage_note": "Plate over vulnerable areas.",
+   "default_material_id": "material.steel",
+   "id": "armor.partial_plate",
+   "minimum_strength": 2,
+   "name": "Partial plate",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 18.0
+  }
+ },
+ {
+  "id": "armor.quilted_vest",
+  "name": "Quilted vest",
+  "source": {
+   "armor_class": "light",
+   "base_dr": 1,
+   "base_durability": 60,
+   "base_price_copper": 320,
+   "coverage_note": "Short padded torso protection.",
+   "default_material_id": "material.wool",
+   "id": "armor.quilted_vest",
+   "minimum_strength": -3,
+   "name": "Quilted vest",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 2.2
+  }
+ },
+ {
+  "id": "armor.reinforced_leather",
+  "name": "Reinforced leather",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 3,
+   "base_durability": 60,
+   "base_price_copper": 2800,
+   "coverage_note": "Leather armor with stiff reinforcement.",
+   "default_material_id": "material.leather",
+   "id": "armor.reinforced_leather",
+   "minimum_strength": -1,
+   "name": "Reinforced leather",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 7.0
+  }
+ },
+ {
+  "id": "armor.scale_vest",
+  "name": "Scale vest",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 3,
+   "base_durability": 150,
+   "base_price_copper": 3400,
+   "coverage_note": "Overlapping scales on a flexible carrier.",
+   "default_material_id": "material.bronze",
+   "id": "armor.scale_vest",
+   "minimum_strength": -1,
+   "name": "Scale vest",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 9.0
+  }
+ },
+ {
+  "id": "armor.segmented_harness",
+  "name": "Segmented harness",
+  "source": {
+   "armor_class": "heavy",
+   "base_dr": 5,
+   "base_durability": 150,
+   "base_price_copper": 10500,
+   "coverage_note": "Segmented torso and limb protection.",
+   "default_material_id": "material.steel",
+   "id": "armor.segmented_harness",
+   "minimum_strength": 2,
+   "name": "Segmented harness",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 19.0
+  }
+ },
+ {
+  "id": "armor.studded_leather_coat",
+  "name": "Studded leather coat",
+  "source": {
+   "armor_class": "medium",
+   "base_dr": 3,
+   "base_durability": 60,
+   "base_price_copper": 3100,
+   "coverage_note": "Leather coat with metal reinforcement.",
+   "default_material_id": "material.leather",
+   "id": "armor.studded_leather_coat",
+   "minimum_strength": -1,
+   "name": "Studded leather coat",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "armor.tournament_harness",
+  "name": "Tournament harness",
+  "source": {
+   "armor_class": "heavy",
+   "base_dr": 6,
+   "base_durability": 150,
+   "base_price_copper": 23000,
+   "coverage_note": "Heavy specialized protective suit; no automatic additional DR.",
+   "default_material_id": "material.steel",
+   "id": "armor.tournament_harness",
+   "minimum_strength": 3,
+   "name": "Tournament harness",
+   "primary_armor": true,
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 28.0
+  }
+ }
+]

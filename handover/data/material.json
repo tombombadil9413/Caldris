@@ -1,0 +1,1442 @@
+[
+ {
+  "id": "material.adamantine",
+  "name": "Adamantine",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 10000,
+   "category": "metal",
+   "description": "Extremely durable structural material, difficult to work",
+   "id": "material.adamantine",
+   "item_capacity_adjustment": 2,
+   "name": "Adamantine",
+   "rarity": "rare",
+   "relative_durability_multiplier": 1.6,
+   "relative_weight_multiplier": 1.2,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.alcohol",
+  "name": "Alcohol",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 25,
+   "category": "processed",
+   "description": "Solvent and fictional alchemy reagent",
+   "id": "material.alcohol",
+   "item_capacity_adjustment": 0,
+   "name": "Alcohol",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "liter",
+   "unit_weight_kg": 0.9
+  }
+ },
+ {
+  "id": "material.amethyst",
+  "name": "Amethyst",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 110,
+   "category": "crystal",
+   "description": "Jewelry and focus ornament",
+   "id": "material.amethyst",
+   "item_capacity_adjustment": 0,
+   "name": "Amethyst",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.aquamarine",
+  "name": "Aquamarine",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 150,
+   "category": "crystal",
+   "description": "Optics and jewelry",
+   "id": "material.aquamarine",
+   "item_capacity_adjustment": 0,
+   "name": "Aquamarine",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.arcane_crystal",
+  "name": "Arcane crystal",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 250,
+   "category": "crystal",
+   "description": "Arcane focus and enchantment substrate",
+   "id": "material.arcane_crystal",
+   "item_capacity_adjustment": 2,
+   "name": "Arcane crystal",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.ash",
+  "name": "Ash",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 10,
+   "category": "wood",
+   "description": "Flexible shafts and staves",
+   "id": "material.ash",
+   "item_capacity_adjustment": 0,
+   "name": "Ash",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.basalt",
+  "name": "Basalt",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 4,
+   "category": "mineral",
+   "description": "Hard stone tools and focuses",
+   "id": "material.basalt",
+   "item_capacity_adjustment": 0,
+   "name": "Basalt",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.1,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.beeswax",
+  "name": "Beeswax",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 25,
+   "category": "animal",
+   "description": "Candles and seals",
+   "id": "material.beeswax",
+   "item_capacity_adjustment": 0,
+   "name": "Beeswax",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.blackwood",
+  "name": "Blackwood",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 100,
+   "category": "wood",
+   "description": "Umbra focus substrate",
+   "id": "material.blackwood",
+   "item_capacity_adjustment": 1,
+   "name": "Blackwood",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.15,
+   "relative_weight_multiplier": 1.1,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.bone",
+  "name": "Bone",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 8,
+   "category": "animal",
+   "description": "Small implements and powder",
+   "id": "material.bone",
+   "item_capacity_adjustment": 0,
+   "name": "Bone",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.bronze",
+  "name": "Bronze",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 70,
+   "category": "metal",
+   "description": "Cast tools, bells and armor scales",
+   "id": "material.bronze",
+   "item_capacity_adjustment": 0,
+   "name": "Bronze",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.9,
+   "relative_weight_multiplier": 1.05,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.cedar",
+  "name": "Cedar",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "wood",
+   "description": "Storage furniture and joinery",
+   "id": "material.cedar",
+   "item_capacity_adjustment": 0,
+   "name": "Cedar",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 0.8,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.charcoal",
+  "name": "Charcoal",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 4,
+   "category": "processed",
+   "description": "Fuel and pigment",
+   "id": "material.charcoal",
+   "item_capacity_adjustment": 0,
+   "name": "Charcoal",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.clay",
+  "name": "Clay",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 2,
+   "category": "mineral",
+   "description": "Pottery and molds",
+   "id": "material.clay",
+   "item_capacity_adjustment": 0,
+   "name": "Clay",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.comfrey",
+  "name": "Comfrey",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 10,
+   "category": "botanical",
+   "description": "External preparation ingredient",
+   "id": "material.comfrey",
+   "item_capacity_adjustment": 0,
+   "name": "Comfrey",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.copper",
+  "name": "Copper",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 35,
+   "category": "metal",
+   "description": "Conductive metal, vessels and fittings",
+   "id": "material.copper",
+   "item_capacity_adjustment": 0,
+   "name": "Copper",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.85,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.cotton",
+  "name": "Cotton",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 18,
+   "category": "fiber_hide",
+   "description": "Light cloth",
+   "id": "material.cotton",
+   "item_capacity_adjustment": 0,
+   "name": "Cotton",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "m2",
+   "unit_weight_kg": 0.25
+  }
+ },
+ {
+  "id": "material.diamond",
+  "name": "Diamond",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 1500,
+   "category": "crystal",
+   "description": "Precision cutting and valuable jewelry",
+   "id": "material.diamond",
+   "item_capacity_adjustment": 0,
+   "name": "Diamond",
+   "rarity": "rare",
+   "relative_durability_multiplier": 1.3,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.02
+  }
+ },
+ {
+  "id": "material.emberglass",
+  "name": "Emberglass",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 180,
+   "category": "crystal",
+   "description": "Flame-compatible substrate",
+   "id": "material.emberglass",
+   "item_capacity_adjustment": 1,
+   "name": "Emberglass",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.emberroot",
+  "name": "Emberroot",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 40,
+   "category": "botanical",
+   "description": "Flame reagent",
+   "id": "material.emberroot",
+   "item_capacity_adjustment": 0,
+   "name": "Emberroot",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.feathers",
+  "name": "Feathers",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 5,
+   "category": "animal",
+   "description": "Fletching and pens",
+   "id": "material.feathers",
+   "item_capacity_adjustment": 0,
+   "name": "Feathers",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.fish_oil",
+  "name": "Fish oil",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "animal",
+   "description": "Fuel and preparation ingredient",
+   "id": "material.fish_oil",
+   "item_capacity_adjustment": 0,
+   "name": "Fish oil",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "liter",
+   "unit_weight_kg": 0.9
+  }
+ },
+ {
+  "id": "material.flint",
+  "name": "Flint",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 8,
+   "category": "mineral",
+   "description": "Spark and cutting tools",
+   "id": "material.flint",
+   "item_capacity_adjustment": 0,
+   "name": "Flint",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.frost_fern",
+  "name": "Frost fern",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 40,
+   "category": "botanical",
+   "description": "Frost reagent",
+   "id": "material.frost_fern",
+   "item_capacity_adjustment": 0,
+   "name": "Frost fern",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.fur",
+  "name": "Fur",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 75,
+   "category": "fiber_hide",
+   "description": "Cold-weather linings",
+   "id": "material.fur",
+   "item_capacity_adjustment": 0,
+   "name": "Fur",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "m2",
+   "unit_weight_kg": 0.8
+  }
+ },
+ {
+  "id": "material.garnet",
+  "name": "Garnet",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 130,
+   "category": "crystal",
+   "description": "Jewelry and abrasive",
+   "id": "material.garnet",
+   "item_capacity_adjustment": 0,
+   "name": "Garnet",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.glass",
+  "name": "Glass",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "processed",
+   "description": "Bottles and optics",
+   "id": "material.glass",
+   "item_capacity_adjustment": 0,
+   "name": "Glass",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.65,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.glowmoss",
+  "name": "Glowmoss",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 35,
+   "category": "botanical",
+   "description": "Magical reagent; effect defined by recipe",
+   "id": "material.glowmoss",
+   "item_capacity_adjustment": 0,
+   "name": "Glowmoss",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.gold",
+  "name": "Gold",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 1800,
+   "category": "metal",
+   "description": "Jewelry and specialized magical circuitry",
+   "id": "material.gold",
+   "item_capacity_adjustment": 1,
+   "name": "Gold",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.6,
+   "relative_weight_multiplier": 2.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.granite",
+  "name": "Granite",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 2,
+   "category": "mineral",
+   "description": "Building stone",
+   "id": "material.granite",
+   "item_capacity_adjustment": 0,
+   "name": "Granite",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.hemp",
+  "name": "Hemp",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "fiber_hide",
+   "description": "Rope, canvas and thread",
+   "id": "material.hemp",
+   "item_capacity_adjustment": 0,
+   "name": "Hemp",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.horn",
+  "name": "Horn",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 18,
+   "category": "animal",
+   "description": "Composite bows and containers",
+   "id": "material.horn",
+   "item_capacity_adjustment": 0,
+   "name": "Horn",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.horsehair",
+  "name": "Horsehair",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 8,
+   "category": "fiber_hide",
+   "description": "Brushes, cord and instrument strings",
+   "id": "material.horsehair",
+   "item_capacity_adjustment": 0,
+   "name": "Horsehair",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.ice_quartz",
+  "name": "Ice quartz",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 180,
+   "category": "crystal",
+   "description": "Frost-compatible substrate",
+   "id": "material.ice_quartz",
+   "item_capacity_adjustment": 1,
+   "name": "Ice quartz",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.ink",
+  "name": "Ink",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "processed",
+   "description": "Writing and mundane marking",
+   "id": "material.ink",
+   "item_capacity_adjustment": 0,
+   "name": "Ink",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "vial",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.iron",
+  "name": "Iron",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 20,
+   "category": "metal",
+   "description": "General ferrous construction and tools",
+   "id": "material.iron",
+   "item_capacity_adjustment": 0,
+   "name": "Iron",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.ironwood",
+  "name": "Ironwood",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 200,
+   "category": "wood",
+   "description": "Tough handles and structural parts",
+   "id": "material.ironwood",
+   "item_capacity_adjustment": 1,
+   "name": "Ironwood",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.4,
+   "relative_weight_multiplier": 1.3,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.ivory",
+  "name": "Ivory",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 150,
+   "category": "animal",
+   "description": "Carved implements; provenance tracked",
+   "id": "material.ivory",
+   "item_capacity_adjustment": 0,
+   "name": "Ivory",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.9,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.lead",
+  "name": "Lead",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 15,
+   "category": "metal",
+   "description": "Weights and seals; toxic if ingested",
+   "id": "material.lead",
+   "item_capacity_adjustment": 0,
+   "name": "Lead",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.65,
+   "relative_weight_multiplier": 1.4,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.leather",
+  "name": "Leather",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 55,
+   "category": "fiber_hide",
+   "description": "Armor, shoes and containers",
+   "id": "material.leather",
+   "item_capacity_adjustment": 0,
+   "name": "Leather",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "m2",
+   "unit_weight_kg": 0.9
+  }
+ },
+ {
+  "id": "material.lime",
+  "name": "Lime",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 5,
+   "category": "processed",
+   "description": "Mortar and tanning ingredient",
+   "id": "material.lime",
+   "item_capacity_adjustment": 0,
+   "name": "Lime",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.limestone",
+  "name": "Limestone",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 2,
+   "category": "mineral",
+   "description": "Masonry and lime production",
+   "id": "material.limestone",
+   "item_capacity_adjustment": 0,
+   "name": "Limestone",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.9,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.linen",
+  "name": "Linen",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 15,
+   "category": "fiber_hide",
+   "description": "Clothing and bandages",
+   "id": "material.linen",
+   "item_capacity_adjustment": 0,
+   "name": "Linen",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "m2",
+   "unit_weight_kg": 0.25
+  }
+ },
+ {
+  "id": "material.livingwood",
+  "name": "Livingwood",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 160,
+   "category": "wood",
+   "description": "Verdance-compatible blanks; no spontaneous regrowth",
+   "id": "material.livingwood",
+   "item_capacity_adjustment": 1,
+   "name": "Livingwood",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.2,
+   "relative_weight_multiplier": 0.9,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.mint",
+  "name": "Mint",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 5,
+   "category": "botanical",
+   "description": "Flavor and herbal preparation",
+   "id": "material.mint",
+   "item_capacity_adjustment": 0,
+   "name": "Mint",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.mithril",
+  "name": "Mithril",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 6000,
+   "category": "metal",
+   "description": "Light structural alloy, substitution must suit design",
+   "id": "material.mithril",
+   "item_capacity_adjustment": 2,
+   "name": "Mithril",
+   "rarity": "rare",
+   "relative_durability_multiplier": 1.3,
+   "relative_weight_multiplier": 0.55,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.moonstone",
+  "name": "Moonstone",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 150,
+   "category": "crystal",
+   "description": "Jewelry and ritual ornament",
+   "id": "material.moonstone",
+   "item_capacity_adjustment": 0,
+   "name": "Moonstone",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.oak",
+  "name": "Oak",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 8,
+   "category": "wood",
+   "description": "Rigid handles and shields",
+   "id": "material.oak",
+   "item_capacity_adjustment": 0,
+   "name": "Oak",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.obsidian",
+  "name": "Obsidian",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 20,
+   "category": "mineral",
+   "description": "Sharp brittle glass and Umbra implements",
+   "id": "material.obsidian",
+   "item_capacity_adjustment": 1,
+   "name": "Obsidian",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.6,
+   "relative_weight_multiplier": 0.9,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.paper",
+  "name": "Paper",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 2,
+   "category": "processed",
+   "description": "Writing and records",
+   "id": "material.paper",
+   "item_capacity_adjustment": 0,
+   "name": "Paper",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "sheet",
+   "unit_weight_kg": 0.01
+  }
+ },
+ {
+  "id": "material.parchment",
+  "name": "Parchment",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 5,
+   "category": "processed",
+   "description": "Durable writing surface",
+   "id": "material.parchment",
+   "item_capacity_adjustment": 0,
+   "name": "Parchment",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "sheet",
+   "unit_weight_kg": 0.02
+  }
+ },
+ {
+  "id": "material.pine",
+  "name": "Pine",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 5,
+   "category": "wood",
+   "description": "Ordinary carpentry",
+   "id": "material.pine",
+   "item_capacity_adjustment": 0,
+   "name": "Pine",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 0.8,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.pitch",
+  "name": "Pitch",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 10,
+   "category": "processed",
+   "description": "Sealing and waterproofing",
+   "id": "material.pitch",
+   "item_capacity_adjustment": 0,
+   "name": "Pitch",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.plant_oil",
+  "name": "Plant oil",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 15,
+   "category": "processed",
+   "description": "Fuel and preparation",
+   "id": "material.plant_oil",
+   "item_capacity_adjustment": 0,
+   "name": "Plant oil",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "liter",
+   "unit_weight_kg": 0.9
+  }
+ },
+ {
+  "id": "material.quartz",
+  "name": "Quartz",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 25,
+   "category": "mineral",
+   "description": "Optical and magical implements",
+   "id": "material.quartz",
+   "item_capacity_adjustment": 0,
+   "name": "Quartz",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.85,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.rawhide",
+  "name": "Rawhide",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 30,
+   "category": "fiber_hide",
+   "description": "Stiff bindings and shields",
+   "id": "material.rawhide",
+   "item_capacity_adjustment": 0,
+   "name": "Rawhide",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.9,
+   "relative_weight_multiplier": 1.15,
+   "unit": "m2",
+   "unit_weight_kg": 1.1
+  }
+ },
+ {
+  "id": "material.resin",
+  "name": "Resin",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "processed",
+   "description": "Adhesive and varnish",
+   "id": "material.resin",
+   "item_capacity_adjustment": 0,
+   "name": "Resin",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.resonant_crystal",
+  "name": "Resonant crystal",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 220,
+   "category": "crystal",
+   "description": "Storm-compatible substrate",
+   "id": "material.resonant_crystal",
+   "item_capacity_adjustment": 1,
+   "name": "Resonant crystal",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.sage",
+  "name": "Sage",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 7,
+   "category": "botanical",
+   "description": "Herbal preparation and incense",
+   "id": "material.sage",
+   "item_capacity_adjustment": 0,
+   "name": "Sage",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.salt",
+  "name": "Salt",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 10,
+   "category": "mineral",
+   "description": "Preservation and reagent",
+   "id": "material.salt",
+   "item_capacity_adjustment": 0,
+   "name": "Salt",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.sand",
+  "name": "Sand",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 1,
+   "category": "mineral",
+   "description": "Glass and mortar feedstock",
+   "id": "material.sand",
+   "item_capacity_adjustment": 0,
+   "name": "Sand",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.shell",
+  "name": "Shell",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 5,
+   "category": "animal",
+   "description": "Decoration and powder",
+   "id": "material.shell",
+   "item_capacity_adjustment": 0,
+   "name": "Shell",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.silk",
+  "name": "Silk",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 100,
+   "category": "fiber_hide",
+   "description": "Fine cloth and cords",
+   "id": "material.silk",
+   "item_capacity_adjustment": 0,
+   "name": "Silk",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.9,
+   "relative_weight_multiplier": 0.7,
+   "unit": "m2",
+   "unit_weight_kg": 0.12
+  }
+ },
+ {
+  "id": "material.silver",
+  "name": "Silver",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 400,
+   "category": "metal",
+   "description": "Ritual and jewelry substrate, no inherent damage bonus",
+   "id": "material.silver",
+   "item_capacity_adjustment": 1,
+   "name": "Silver",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.2,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.sinew",
+  "name": "Sinew",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "fiber_hide",
+   "description": "Composite bow backing and thread",
+   "id": "material.sinew",
+   "item_capacity_adjustment": 0,
+   "name": "Sinew",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.slate",
+  "name": "Slate",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 3,
+   "category": "mineral",
+   "description": "Flat tablets and roofing",
+   "id": "material.slate",
+   "item_capacity_adjustment": 0,
+   "name": "Slate",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.smokestone",
+  "name": "Smokestone",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 150,
+   "category": "crystal",
+   "description": "Umbra-compatible substrate",
+   "id": "material.smokestone",
+   "item_capacity_adjustment": 1,
+   "name": "Smokestone",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 1.0,
+   "unit": "piece",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.spider_silk",
+  "name": "Spider silk",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 80,
+   "category": "animal",
+   "description": "Fine filament, not a free restraint effect",
+   "id": "material.spider_silk",
+   "item_capacity_adjustment": 0,
+   "name": "Spider silk",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.2,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.05
+  }
+ },
+ {
+  "id": "material.steel",
+  "name": "Steel",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 65,
+   "category": "metal",
+   "description": "Weapon and armor baseline",
+   "id": "material.steel",
+   "item_capacity_adjustment": 0,
+   "name": "Steel",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.sunwood",
+  "name": "Sunwood",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 100,
+   "category": "wood",
+   "description": "Radiance focus substrate",
+   "id": "material.sunwood",
+   "item_capacity_adjustment": 1,
+   "name": "Sunwood",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 0.9,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.tallow",
+  "name": "Tallow",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 8,
+   "category": "animal",
+   "description": "Candles and soap feedstock",
+   "id": "material.tallow",
+   "item_capacity_adjustment": 0,
+   "name": "Tallow",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.tin",
+  "name": "Tin",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 45,
+   "category": "metal",
+   "description": "Alloy ingredient, soft metal",
+   "id": "material.tin",
+   "item_capacity_adjustment": 0,
+   "name": "Tin",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.7,
+   "relative_weight_multiplier": 1.0,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.valerian",
+  "name": "Valerian",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 12,
+   "category": "botanical",
+   "description": "Alchemy ingredient",
+   "id": "material.valerian",
+   "item_capacity_adjustment": 0,
+   "name": "Valerian",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.veilcap",
+  "name": "Veilcap",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 45,
+   "category": "botanical",
+   "description": "Umbra reagent",
+   "id": "material.veilcap",
+   "item_capacity_adjustment": 0,
+   "name": "Veilcap",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.venom_sample",
+  "name": "Venom sample",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 60,
+   "category": "animal",
+   "description": "Hazardous fictional reagent; effects require recipe",
+   "id": "material.venom_sample",
+   "item_capacity_adjustment": 0,
+   "name": "Venom sample",
+   "rarity": "uncommon",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "vial",
+   "unit_weight_kg": 0.03
+  }
+ },
+ {
+  "id": "material.willow",
+  "name": "Willow",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 6,
+   "category": "wood",
+   "description": "Wicker and light implements",
+   "id": "material.willow",
+   "item_capacity_adjustment": 0,
+   "name": "Willow",
+   "rarity": "common",
+   "relative_durability_multiplier": 0.8,
+   "relative_weight_multiplier": 0.75,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ },
+ {
+  "id": "material.willow_bark",
+  "name": "Willow bark",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 6,
+   "category": "botanical",
+   "description": "Herbal preparation ingredient",
+   "id": "material.willow_bark",
+   "item_capacity_adjustment": 0,
+   "name": "Willow bark",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.wool",
+  "name": "Wool",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 20,
+   "category": "fiber_hide",
+   "description": "Insulation and padded clothing",
+   "id": "material.wool",
+   "item_capacity_adjustment": 0,
+   "name": "Wool",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "m2",
+   "unit_weight_kg": 0.45
+  }
+ },
+ {
+  "id": "material.yarrow",
+  "name": "Yarrow",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 8,
+   "category": "botanical",
+   "description": "Dressing and alchemy ingredient",
+   "id": "material.yarrow",
+   "item_capacity_adjustment": 0,
+   "name": "Yarrow",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 1.0,
+   "unit": "bundle",
+   "unit_weight_kg": 0.1
+  }
+ },
+ {
+  "id": "material.yew",
+  "name": "Yew",
+  "source": {
+   "application": "Only on explicitly compatible substitution; relative to original template material, never blindly to composite whole-item mass.",
+   "base_price_copper": 25,
+   "category": "wood",
+   "description": "Bow stock and focus blanks",
+   "id": "material.yew",
+   "item_capacity_adjustment": 0,
+   "name": "Yew",
+   "rarity": "common",
+   "relative_durability_multiplier": 1.0,
+   "relative_weight_multiplier": 0.95,
+   "unit": "kg",
+   "unit_weight_kg": 1.0
+  }
+ }
+]

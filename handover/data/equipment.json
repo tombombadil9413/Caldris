@@ -1,0 +1,2852 @@
+[
+ {
+  "id": "item.ale_serving",
+  "name": "Ale serving",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 5,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One drink serving",
+   "effects": [],
+   "id": "item.ale_serving",
+   "name": "Ale serving",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.armor_repair_kit",
+  "name": "Armor repair kit",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "arms_accessories",
+   "default_material_id": "material.steel",
+   "description": "Portable repair materials and tools",
+   "effects": [],
+   "id": "item.armor_repair_kit",
+   "name": "Armor repair kit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "item.arrow",
+  "name": "Arrow",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 3,
+   "category": "arms_accessories",
+   "default_material_id": "material.ash",
+   "description": "One bow ammunition unit",
+   "effects": [],
+   "id": "item.arrow",
+   "name": "Arrow",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.04
+  }
+ },
+ {
+  "id": "item.awl",
+  "name": "Awl",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 25,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Piercing leather",
+   "effects": [],
+   "id": "item.awl",
+   "name": "Awl",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.backpack",
+  "name": "Backpack",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 100,
+   "category": "containers",
+   "default_material_id": "material.leather",
+   "description": "Carried storage; suggested 30 L",
+   "effects": [],
+   "id": "item.backpack",
+   "name": "Backpack",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.9
+  }
+ },
+ {
+  "id": "item.balance_scale",
+  "name": "Balance scale",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 110,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.bronze",
+   "description": "Weighing small quantities",
+   "effects": [],
+   "id": "item.balance_scale",
+   "name": "Balance scale",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.barrel",
+  "name": "Barrel",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 460,
+   "category": "containers",
+   "default_material_id": "material.oak",
+   "description": "Fifty liter cargo container",
+   "effects": [],
+   "id": "item.barrel",
+   "name": "Barrel",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 12.0
+  }
+ },
+ {
+  "id": "item.bedroll",
+  "name": "Bedroll",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 100,
+   "category": "camp_travel",
+   "default_material_id": "material.wool",
+   "description": "Portable bedding",
+   "effects": [],
+   "id": "item.bedroll",
+   "name": "Bedroll",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 2.0
+  }
+ },
+ {
+  "id": "item.belt_pouch",
+  "name": "Belt pouch",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 25,
+   "category": "containers",
+   "default_material_id": "material.leather",
+   "description": "Small accessible storage",
+   "effects": [],
+   "id": "item.belt_pouch",
+   "name": "Belt pouch",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.blank_ledger",
+  "name": "Blank ledger",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 100,
+   "category": "writing_navigation",
+   "default_material_id": "material.paper",
+   "description": "Accounting records",
+   "effects": [],
+   "id": "item.blank_ledger",
+   "name": "Blank ledger",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.blank_notebook",
+  "name": "Blank notebook",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 45,
+   "category": "writing_navigation",
+   "default_material_id": "material.paper",
+   "description": "Blank notes; no instructional knowledge",
+   "effects": [],
+   "id": "item.blank_notebook",
+   "name": "Blank notebook",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.blanket",
+  "name": "Blanket",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 65,
+   "category": "camp_travel",
+   "default_material_id": "material.wool",
+   "description": "Warmth and bedding",
+   "effects": [],
+   "id": "item.blanket",
+   "name": "Blanket",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.3
+  }
+ },
+ {
+  "id": "item.bolt_case",
+  "name": "Bolt case",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 45,
+   "category": "arms_accessories",
+   "default_material_id": "material.leather",
+   "description": "Bolt storage; suggested 20 rounds",
+   "effects": [],
+   "id": "item.bolt_case",
+   "name": "Bolt case",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.bowstring",
+  "name": "Bowstring",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 18,
+   "category": "arms_accessories",
+   "default_material_id": "material.hemp",
+   "description": "Replacement bowstring",
+   "effects": [],
+   "id": "item.bowstring",
+   "name": "Bowstring",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.03
+  }
+ },
+ {
+  "id": "item.bread",
+  "name": "Bread",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 3,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One loaf; meal component",
+   "effects": [],
+   "id": "item.bread",
+   "name": "Bread",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.broad_hat",
+  "name": "Broad hat",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 40,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Sun and rain shade",
+   "effects": [],
+   "id": "item.broad_hat",
+   "name": "Broad hat",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.broom",
+  "name": "Broom",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 20,
+   "category": "household",
+   "default_material_id": "material.willow",
+   "description": "Cleaning tool",
+   "effects": [],
+   "id": "item.broom",
+   "name": "Broom",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.brush_set",
+  "name": "Brush set",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 30,
+   "category": "field_work",
+   "default_material_id": "material.horsehair",
+   "description": "Cleaning and careful excavation",
+   "effects": [],
+   "id": "item.brush_set",
+   "name": "Brush set",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.candle",
+  "name": "Candle",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 4,
+   "category": "household",
+   "default_material_id": "material.beeswax",
+   "description": "Consumable light",
+   "effects": [],
+   "id": "item.candle",
+   "name": "Candle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.08
+  }
+ },
+ {
+  "id": "item.canvas_sack",
+  "name": "Canvas sack",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "containers",
+   "default_material_id": "material.hemp",
+   "description": "Loose cargo; suggested 40 L",
+   "effects": [],
+   "id": "item.canvas_sack",
+   "name": "Canvas sack",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.carving_knife",
+  "name": "Carving knife",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 50,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Detailed shaping",
+   "effects": [],
+   "id": "item.carving_knife",
+   "name": "Carving knife",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.chalk_stick",
+  "name": "Chalk stick",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 2,
+   "category": "writing_navigation",
+   "default_material_id": "material.limestone",
+   "description": "Temporary mundane marks",
+   "effects": [],
+   "id": "item.chalk_stick",
+   "name": "Chalk stick",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.03
+  }
+ },
+ {
+  "id": "item.cheese_portion",
+  "name": "Cheese portion",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 10,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One food portion",
+   "effects": [],
+   "id": "item.cheese_portion",
+   "name": "Cheese portion",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.chisel_set",
+  "name": "Chisel set",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 110,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Carving wood or stone as appropriate",
+   "effects": [],
+   "id": "item.chisel_set",
+   "name": "Chisel set",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.clay_jug",
+  "name": "Clay jug",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "containers",
+   "default_material_id": "material.clay",
+   "description": "Two liter liquid capacity",
+   "effects": [],
+   "id": "item.clay_jug",
+   "name": "Clay jug",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "item.clay_plate",
+  "name": "Clay plate",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 8,
+   "category": "household",
+   "default_material_id": "material.clay",
+   "description": "Serving dish",
+   "effects": [],
+   "id": "item.clay_plate",
+   "name": "Clay plate",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.clean_dressing_bundle",
+  "name": "Clean dressing bundle",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 20,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.linen",
+   "description": "Wound covering supply",
+   "effects": [],
+   "id": "item.clean_dressing_bundle",
+   "name": "Clean dressing bundle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.coin_purse",
+  "name": "Coin purse",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "containers",
+   "default_material_id": "material.leather",
+   "description": "Small currency storage",
+   "effects": [],
+   "id": "item.coin_purse",
+   "name": "Coin purse",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.08
+  }
+ },
+ {
+  "id": "item.compass",
+  "name": "Compass",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 180,
+   "category": "writing_navigation",
+   "default_material_id": "material.iron",
+   "description": "Magnetic direction when reliable",
+   "effects": [],
+   "id": "item.compass",
+   "name": "Compass",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.cooking_pot",
+  "name": "Cooking pot",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 85,
+   "category": "household",
+   "default_material_id": "material.iron",
+   "description": "Camp or domestic cooking",
+   "effects": [],
+   "id": "item.cooking_pot",
+   "name": "Cooking pot",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 2.0
+  }
+ },
+ {
+  "id": "item.cooking_spice_pouch",
+  "name": "Cooking spice pouch",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 25,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One seasoning pouch",
+   "effects": [],
+   "id": "item.cooking_spice_pouch",
+   "name": "Cooking spice pouch",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.05
+  }
+ },
+ {
+  "id": "item.crossbow_bolt",
+  "name": "Crossbow bolt",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 4,
+   "category": "arms_accessories",
+   "default_material_id": "material.ash",
+   "description": "One standard crossbow ammunition unit",
+   "effects": [],
+   "id": "item.crossbow_bolt",
+   "name": "Crossbow bolt",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.05
+  }
+ },
+ {
+  "id": "item.crowbar",
+  "name": "Crowbar",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 90,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Levering and demolition",
+   "effects": [],
+   "id": "item.crowbar",
+   "name": "Crowbar",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "item.door_lock",
+  "name": "Door lock",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "household",
+   "default_material_id": "material.iron",
+   "description": "Ordinary keyed lock; difficulty contextual",
+   "effects": [],
+   "id": "item.door_lock",
+   "name": "Door lock",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.drawing_kit",
+  "name": "Drawing kit",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 90,
+   "category": "writing_navigation",
+   "default_material_id": "material.charcoal",
+   "description": "Sketches and maps",
+   "effects": [],
+   "id": "item.drawing_kit",
+   "name": "Drawing kit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.dried_fruit_pouch",
+  "name": "Dried fruit pouch",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 12,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One preserved portion",
+   "effects": [],
+   "id": "item.dried_fruit_pouch",
+   "name": "Dried fruit pouch",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.dried_meat_ration",
+  "name": "Dried meat ration",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One preserved portion",
+   "effects": [],
+   "id": "item.dried_meat_ration",
+   "name": "Dried meat ration",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "item.field_snare_cord",
+  "name": "Field snare cord",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 15,
+   "category": "field_work",
+   "default_material_id": "material.hemp",
+   "description": "Ordinary fictional trapping equipment",
+   "effects": [],
+   "id": "item.field_snare_cord",
+   "name": "Field snare cord",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.file_set",
+  "name": "File set",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 100,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Shaping and finishing",
+   "effects": [],
+   "id": "item.file_set",
+   "name": "File set",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.fishing_line_kit",
+  "name": "Fishing line kit",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 25,
+   "category": "field_work",
+   "default_material_id": "material.hemp",
+   "description": "Line and hooks",
+   "effects": [],
+   "id": "item.fishing_line_kit",
+   "name": "Fishing line kit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.fishing_net",
+  "name": "Fishing net",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 100,
+   "category": "field_work",
+   "default_material_id": "material.hemp",
+   "description": "Fishing aid",
+   "effects": [],
+   "id": "item.fishing_net",
+   "name": "Fishing net",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "item.flour_sack",
+  "name": "Flour sack",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 40,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "Five kilograms of flour",
+   "effects": [],
+   "id": "item.flour_sack",
+   "name": "Flour sack",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 5.0
+  }
+ },
+ {
+  "id": "item.folding_camp_stool",
+  "name": "Folding camp stool",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 80,
+   "category": "camp_travel",
+   "default_material_id": "material.oak",
+   "description": "Portable seating",
+   "effects": [],
+   "id": "item.folding_camp_stool",
+   "name": "Folding camp stool",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "item.formal_robe",
+  "name": "Formal robe",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 220,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Formal clothing",
+   "effects": [],
+   "id": "item.formal_robe",
+   "name": "Formal robe",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.3
+  }
+ },
+ {
+  "id": "item.fresh_fruit",
+  "name": "Fresh fruit",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 4,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One portion; perishable",
+   "effects": [],
+   "id": "item.fresh_fruit",
+   "name": "Fresh fruit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.frying_pan",
+  "name": "Frying pan",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 65,
+   "category": "household",
+   "default_material_id": "material.iron",
+   "description": "Cooking vessel",
+   "effects": [],
+   "id": "item.frying_pan",
+   "name": "Frying pan",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "item.funnel",
+  "name": "Funnel",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 20,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.glass",
+   "description": "Transferring liquids",
+   "effects": [],
+   "id": "item.funnel",
+   "name": "Funnel",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.12
+  }
+ },
+ {
+  "id": "item.fur_lined_coat",
+  "name": "Fur-lined coat",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 300,
+   "category": "clothing",
+   "default_material_id": "material.fur",
+   "description": "Cold-weather outerwear",
+   "effects": [],
+   "id": "item.fur_lined_coat",
+   "name": "Fur-lined coat",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 2.5
+  }
+ },
+ {
+  "id": "item.glass_bottle",
+  "name": "Glass bottle",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 18,
+   "category": "containers",
+   "default_material_id": "material.glass",
+   "description": "Half-liter liquid container",
+   "effects": [],
+   "id": "item.glass_bottle",
+   "name": "Glass bottle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "item.glass_vial",
+  "name": "Glass vial",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 8,
+   "category": "containers",
+   "default_material_id": "material.glass",
+   "description": "Small reagent container",
+   "effects": [],
+   "id": "item.glass_vial",
+   "name": "Glass vial",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.03
+  }
+ },
+ {
+  "id": "item.graduated_cup",
+  "name": "Graduated cup",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 45,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.glass",
+   "description": "Measuring liquids",
+   "effects": [],
+   "id": "item.graduated_cup",
+   "name": "Graduated cup",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.grain_sack",
+  "name": "Grain sack",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 35,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "Five kilograms of grain",
+   "effects": [],
+   "id": "item.grain_sack",
+   "name": "Grain sack",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 5.0
+  }
+ },
+ {
+  "id": "item.grappling_hook",
+  "name": "Grappling hook",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 95,
+   "category": "camp_travel",
+   "default_material_id": "material.iron",
+   "description": "Climbing anchor when secured",
+   "effects": [],
+   "id": "item.grappling_hook",
+   "name": "Grappling hook",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.1
+  }
+ },
+ {
+  "id": "item.halter",
+  "name": "Halter",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 30,
+   "category": "arms_accessories",
+   "default_material_id": "material.hemp",
+   "description": "Animal handling equipment",
+   "effects": [],
+   "id": "item.halter",
+   "name": "Halter",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.hand_anvil",
+  "name": "Hand anvil",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 250,
+   "category": "craft_tools",
+   "default_material_id": "material.iron",
+   "description": "Portable small forging surface",
+   "effects": [],
+   "id": "item.hand_anvil",
+   "name": "Hand anvil",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "item.hand_bellows",
+  "name": "Hand bellows",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 80,
+   "category": "field_work",
+   "default_material_id": "material.leather",
+   "description": "Airflow for hearth or forge",
+   "effects": [],
+   "id": "item.hand_bellows",
+   "name": "Hand bellows",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.hand_crossbow_bolt",
+  "name": "Hand crossbow bolt",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 4,
+   "category": "arms_accessories",
+   "default_material_id": "material.ash",
+   "description": "One hand crossbow ammunition unit",
+   "effects": [],
+   "id": "item.hand_crossbow_bolt",
+   "name": "Hand crossbow bolt",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.025
+  }
+ },
+ {
+  "id": "item.hand_drill",
+  "name": "Hand drill",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 90,
+   "category": "craft_tools",
+   "default_material_id": "material.iron",
+   "description": "Boring holes",
+   "effects": [],
+   "id": "item.hand_drill",
+   "name": "Hand drill",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.hand_saw",
+  "name": "Hand saw",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 80,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Cutting timber",
+   "effects": [],
+   "id": "item.hand_saw",
+   "name": "Hand saw",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.hardtack_ration",
+  "name": "Hardtack ration",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 8,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One travel ration; dry storage",
+   "effects": [],
+   "id": "item.hardtack_ration",
+   "name": "Hardtack ration",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.harvest_basket",
+  "name": "Harvest basket",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 35,
+   "category": "field_work",
+   "default_material_id": "material.willow",
+   "description": "Field produce collection",
+   "effects": [],
+   "id": "item.harvest_basket",
+   "name": "Harvest basket",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.hatchet",
+  "name": "Hatchet",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 60,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Woodcutting tool; use weapon rules if improvised",
+   "effects": [],
+   "id": "item.hatchet",
+   "name": "Hatchet",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.hemp_rope_10_m",
+  "name": "Hemp rope 10 m",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 50,
+   "category": "camp_travel",
+   "default_material_id": "material.hemp",
+   "description": "Ten meter rope",
+   "effects": [],
+   "id": "item.hemp_rope_10_m",
+   "name": "Hemp rope 10 m",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "item.hemp_rope_30_m",
+  "name": "Hemp rope 30 m",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "camp_travel",
+   "default_material_id": "material.hemp",
+   "description": "Thirty meter rope",
+   "effects": [],
+   "id": "item.hemp_rope_30_m",
+   "name": "Hemp rope 30 m",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 3.6
+  }
+ },
+ {
+  "id": "item.honey_jar",
+  "name": "Honey jar",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 30,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One jar of honey",
+   "effects": [],
+   "id": "item.honey_jar",
+   "name": "Honey jar",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.hooded_mantle",
+  "name": "Hooded mantle",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 90,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Head and shoulder covering",
+   "effects": [],
+   "id": "item.hooded_mantle",
+   "name": "Hooded mantle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "item.horseshoe_set",
+  "name": "Horseshoe set",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 80,
+   "category": "arms_accessories",
+   "default_material_id": "material.iron",
+   "description": "Mount maintenance supply",
+   "effects": [],
+   "id": "item.horseshoe_set",
+   "name": "Horseshoe set",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "item.ink_vial",
+  "name": "Ink vial",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 12,
+   "category": "writing_navigation",
+   "default_material_id": "material.ink",
+   "description": "Writing supply",
+   "effects": [],
+   "id": "item.ink_vial",
+   "name": "Ink vial",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.05
+  }
+ },
+ {
+  "id": "item.jeweler_pliers",
+  "name": "Jeweler pliers",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 90,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Fine metal work",
+   "effects": [],
+   "id": "item.jeweler_pliers",
+   "name": "Jeweler pliers",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.lamp_oil_flask",
+  "name": "Lamp oil flask",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 18,
+   "category": "camp_travel",
+   "default_material_id": "material.plant_oil",
+   "description": "Half-liter fuel supply",
+   "effects": [],
+   "id": "item.lamp_oil_flask",
+   "name": "Lamp oil flask",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.leather_belt",
+  "name": "Leather belt",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 25,
+   "category": "clothing",
+   "default_material_id": "material.leather",
+   "description": "Waist attachment",
+   "effects": [],
+   "id": "item.leather_belt",
+   "name": "Leather belt",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.leather_boots",
+  "name": "Leather boots",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 100,
+   "category": "clothing",
+   "default_material_id": "material.leather",
+   "description": "Walking footwear",
+   "effects": [],
+   "id": "item.leather_boots",
+   "name": "Leather boots",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.1
+  }
+ },
+ {
+  "id": "item.leather_punch",
+  "name": "Leather punch",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 70,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Leatherworking holes",
+   "effects": [],
+   "id": "item.leather_punch",
+   "name": "Leather punch",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.linen_bandage_roll",
+  "name": "Linen bandage roll",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 12,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.linen",
+   "description": "One dressing supply; no automatic healing",
+   "effects": [],
+   "id": "item.linen_bandage_roll",
+   "name": "Linen bandage roll",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.linen_shirt",
+  "name": "Linen shirt",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 35,
+   "category": "clothing",
+   "default_material_id": "material.linen",
+   "description": "Ordinary upper garment",
+   "effects": [],
+   "id": "item.linen_shirt",
+   "name": "Linen shirt",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.lockbox",
+  "name": "Lockbox",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 150,
+   "category": "containers",
+   "default_material_id": "material.iron",
+   "description": "Lockable small valuables container",
+   "effects": [],
+   "id": "item.lockbox",
+   "name": "Lockbox",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 2.0
+  }
+ },
+ {
+  "id": "item.mallet",
+  "name": "Mallet",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 40,
+   "category": "field_work",
+   "default_material_id": "material.oak",
+   "description": "Driving stakes and assembly",
+   "effects": [],
+   "id": "item.mallet",
+   "name": "Mallet",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.map_tube",
+  "name": "Map tube",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 40,
+   "category": "containers",
+   "default_material_id": "material.oak",
+   "description": "Protects rolled maps",
+   "effects": [],
+   "id": "item.map_tube",
+   "name": "Map tube",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.mattock",
+  "name": "Mattock",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 95,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Breaking compacted ground",
+   "effects": [],
+   "id": "item.mattock",
+   "name": "Mattock",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 2.3
+  }
+ },
+ {
+  "id": "item.mattress",
+  "name": "Mattress",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 200,
+   "category": "household",
+   "default_material_id": "material.wool",
+   "description": "Bedding",
+   "effects": [],
+   "id": "item.mattress",
+   "name": "Mattress",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "item.measuring_cord",
+  "name": "Measuring cord",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 18,
+   "category": "writing_navigation",
+   "default_material_id": "material.hemp",
+   "description": "Ten meter marked length",
+   "effects": [],
+   "id": "item.measuring_cord",
+   "name": "Measuring cord",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.medical_forceps",
+  "name": "Medical forceps",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 80,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.steel",
+   "description": "Clinical instrument",
+   "effects": [],
+   "id": "item.medical_forceps",
+   "name": "Medical forceps",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.medical_knife",
+  "name": "Medical knife",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 85,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.steel",
+   "description": "Clinical instrument",
+   "effects": [],
+   "id": "item.medical_knife",
+   "name": "Medical knife",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.12
+  }
+ },
+ {
+  "id": "item.miner_lamp",
+  "name": "Miner lamp",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 110,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Fuel-dependent light",
+   "effects": [],
+   "id": "item.miner_lamp",
+   "name": "Miner lamp",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "item.mixing_bowl",
+  "name": "Mixing bowl",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 25,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.clay",
+   "description": "Preparation vessel",
+   "effects": [],
+   "id": "item.mixing_bowl",
+   "name": "Mixing bowl",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.mortar_and_pestle",
+  "name": "Mortar and pestle",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 80,
+   "category": "craft_tools",
+   "default_material_id": "material.granite",
+   "description": "Grinding ingredients",
+   "effects": [],
+   "id": "item.mortar_and_pestle",
+   "name": "Mortar and pestle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "item.oil_lantern",
+  "name": "Oil lantern",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 90,
+   "category": "camp_travel",
+   "default_material_id": "material.iron",
+   "description": "Fuel-dependent portable light",
+   "effects": [],
+   "id": "item.oil_lantern",
+   "name": "Oil lantern",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.one_person_tent",
+  "name": "One-person tent",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 250,
+   "category": "camp_travel",
+   "default_material_id": "material.hemp",
+   "description": "Small shelter",
+   "effects": [],
+   "id": "item.one_person_tent",
+   "name": "One-person tent",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 3.5
+  }
+ },
+ {
+  "id": "item.paper_sheet",
+  "name": "Paper sheet",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 2,
+   "category": "writing_navigation",
+   "default_material_id": "material.paper",
+   "description": "One blank sheet",
+   "effects": [],
+   "id": "item.paper_sheet",
+   "name": "Paper sheet",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.01
+  }
+ },
+ {
+  "id": "item.parchment_sheet",
+  "name": "Parchment sheet",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 5,
+   "category": "writing_navigation",
+   "default_material_id": "material.parchment",
+   "description": "One blank durable sheet",
+   "effects": [],
+   "id": "item.parchment_sheet",
+   "name": "Parchment sheet",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.02
+  }
+ },
+ {
+  "id": "item.physician_bag",
+  "name": "Physician bag",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.leather",
+   "description": "Empty medical storage",
+   "effects": [],
+   "id": "item.physician_bag",
+   "name": "Physician bag",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "item.pickaxe",
+  "name": "Pickaxe",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 110,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Mining tool",
+   "effects": [],
+   "id": "item.pickaxe",
+   "name": "Pickaxe",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 2.5
+  }
+ },
+ {
+  "id": "item.pocket_abacus",
+  "name": "Pocket abacus",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 60,
+   "category": "writing_navigation",
+   "default_material_id": "material.oak",
+   "description": "Calculation aid",
+   "effects": [],
+   "id": "item.pocket_abacus",
+   "name": "Pocket abacus",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "item.quill",
+  "name": "Quill",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 4,
+   "category": "writing_navigation",
+   "default_material_id": "material.feathers",
+   "description": "Writing implement",
+   "effects": [],
+   "id": "item.quill",
+   "name": "Quill",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.01
+  }
+ },
+ {
+  "id": "item.quiver",
+  "name": "Quiver",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 40,
+   "category": "arms_accessories",
+   "default_material_id": "material.leather",
+   "description": "Arrow storage; suggested 20 rounds",
+   "effects": [],
+   "id": "item.quiver",
+   "name": "Quiver",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.reagent_rack",
+  "name": "Reagent rack",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 60,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.oak",
+   "description": "Holds vials; no included reagents",
+   "effects": [],
+   "id": "item.reagent_rack",
+   "name": "Reagent rack",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.retort",
+  "name": "Retort",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 150,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.glass",
+   "description": "Laboratory vessel",
+   "effects": [],
+   "id": "item.retort",
+   "name": "Retort",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.saddle",
+  "name": "Saddle",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 250,
+   "category": "arms_accessories",
+   "default_material_id": "material.leather",
+   "description": "Riding equipment",
+   "effects": [],
+   "id": "item.saddle",
+   "name": "Saddle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "item.saddlebags",
+  "name": "Saddlebags",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "arms_accessories",
+   "default_material_id": "material.leather",
+   "description": "Mount storage; capacity separately defined",
+   "effects": [],
+   "id": "item.saddlebags",
+   "name": "Saddlebags",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "item.salted_fish",
+  "name": "Salted fish",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 12,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One preserved portion",
+   "effects": [],
+   "id": "item.salted_fish",
+   "name": "Salted fish",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.sand_timer",
+  "name": "Sand timer",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 85,
+   "category": "writing_navigation",
+   "default_material_id": "material.glass",
+   "description": "Fixed interval timer",
+   "effects": [],
+   "id": "item.sand_timer",
+   "name": "Sand timer",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "item.scabbard",
+  "name": "Scabbard",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 50,
+   "category": "arms_accessories",
+   "default_material_id": "material.leather",
+   "description": "Blade carriage",
+   "effects": [],
+   "id": "item.scabbard",
+   "name": "Scabbard",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.scroll_case",
+  "name": "Scroll case",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 55,
+   "category": "containers",
+   "default_material_id": "material.leather",
+   "description": "Protects rolled documents",
+   "effects": [],
+   "id": "item.scroll_case",
+   "name": "Scroll case",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.scrub_brush",
+  "name": "Scrub brush",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "household",
+   "default_material_id": "material.horsehair",
+   "description": "Cleaning tool",
+   "effects": [],
+   "id": "item.scrub_brush",
+   "name": "Scrub brush",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.sewing_kit",
+  "name": "Sewing kit",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 45,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Stitching and mending",
+   "effects": [],
+   "id": "item.sewing_kit",
+   "name": "Sewing kit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.shield_strap",
+  "name": "Shield strap",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "arms_accessories",
+   "default_material_id": "material.leather",
+   "description": "Replacement fastening",
+   "effects": [],
+   "id": "item.shield_strap",
+   "name": "Shield strap",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.shovel",
+  "name": "Shovel",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 70,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Excavation tool",
+   "effects": [],
+   "id": "item.shovel",
+   "name": "Shovel",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.8
+  }
+ },
+ {
+  "id": "item.sickle_tool",
+  "name": "Sickle tool",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 50,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Harvesting vegetation",
+   "effects": [],
+   "id": "item.sickle_tool",
+   "name": "Sickle tool",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.sieve",
+  "name": "Sieve",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 35,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.hemp",
+   "description": "Separating coarse solids",
+   "effects": [],
+   "id": "item.sieve",
+   "name": "Sieve",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "item.sighting_rule",
+  "name": "Sighting rule",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 65,
+   "category": "writing_navigation",
+   "default_material_id": "material.oak",
+   "description": "Surveying and measurement",
+   "effects": [],
+   "id": "item.sighting_rule",
+   "name": "Sighting rule",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.silk_scarf",
+  "name": "Silk scarf",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 110,
+   "category": "clothing",
+   "default_material_id": "material.silk",
+   "description": "Fine accessory",
+   "effects": [],
+   "id": "item.silk_scarf",
+   "name": "Silk scarf",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.08
+  }
+ },
+ {
+  "id": "item.slate_tablet",
+  "name": "Slate tablet",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 12,
+   "category": "writing_navigation",
+   "default_material_id": "material.slate",
+   "description": "Reusable writing surface",
+   "effects": [],
+   "id": "item.slate_tablet",
+   "name": "Slate tablet",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.sling_stone",
+  "name": "Sling stone",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 1,
+   "category": "arms_accessories",
+   "default_material_id": "material.granite",
+   "description": "One sling ammunition unit",
+   "effects": [],
+   "id": "item.sling_stone",
+   "name": "Sling stone",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.06
+  }
+ },
+ {
+  "id": "item.small_chest",
+  "name": "Small chest",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "containers",
+   "default_material_id": "material.oak",
+   "description": "Lockable storage; suggested 25 L",
+   "effects": [],
+   "id": "item.small_chest",
+   "name": "Small chest",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 3.0
+  }
+ },
+ {
+  "id": "item.smith_hammer",
+  "name": "Smith hammer",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 120,
+   "category": "craft_tools",
+   "default_material_id": "material.steel",
+   "description": "Metalworking tool",
+   "effects": [],
+   "id": "item.smith_hammer",
+   "name": "Smith hammer",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.4
+  }
+ },
+ {
+  "id": "item.soap_bar",
+  "name": "Soap bar",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 8,
+   "category": "household",
+   "default_material_id": "material.tallow",
+   "description": "Cleaning supply",
+   "effects": [],
+   "id": "item.soap_bar",
+   "name": "Soap bar",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.soft_shoes",
+  "name": "Soft shoes",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 55,
+   "category": "clothing",
+   "default_material_id": "material.leather",
+   "description": "Indoor footwear",
+   "effects": [],
+   "id": "item.soft_shoes",
+   "name": "Soft shoes",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.spade",
+  "name": "Spade",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 65,
+   "category": "field_work",
+   "default_material_id": "material.iron",
+   "description": "Soil cutting tool",
+   "effects": [],
+   "id": "item.spade",
+   "name": "Spade",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "item.splint_set",
+  "name": "Splint set",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 35,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.ash",
+   "description": "Immobilization support",
+   "effects": [],
+   "id": "item.splint_set",
+   "name": "Splint set",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.suture_kit",
+  "name": "Suture kit",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 60,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.steel",
+   "description": "Clinical suturing tool and thread",
+   "effects": [],
+   "id": "item.suture_kit",
+   "name": "Suture kit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.table_knife",
+  "name": "Table knife",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 15,
+   "category": "household",
+   "default_material_id": "material.iron",
+   "description": "Eating utensil",
+   "effects": [],
+   "id": "item.table_knife",
+   "name": "Table knife",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.tarp",
+  "name": "Tarp",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 120,
+   "category": "camp_travel",
+   "default_material_id": "material.hemp",
+   "description": "Improvised weather cover",
+   "effects": [],
+   "id": "item.tarp",
+   "name": "Tarp",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.5
+  }
+ },
+ {
+  "id": "item.tea_portion",
+  "name": "Tea portion",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 6,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One brewing portion",
+   "effects": [],
+   "id": "item.tea_portion",
+   "name": "Tea portion",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.02
+  }
+ },
+ {
+  "id": "item.tent_peg_set",
+  "name": "Tent peg set",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 25,
+   "category": "camp_travel",
+   "default_material_id": "material.oak",
+   "description": "Shelter anchoring",
+   "effects": [],
+   "id": "item.tent_peg_set",
+   "name": "Tent peg set",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.tinderbox",
+  "name": "Tinderbox",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 35,
+   "category": "camp_travel",
+   "default_material_id": "material.flint",
+   "description": "Mundane fire starting",
+   "effects": [],
+   "id": "item.tinderbox",
+   "name": "Tinderbox",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.25
+  }
+ },
+ {
+  "id": "item.tongs",
+  "name": "Tongs",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 80,
+   "category": "craft_tools",
+   "default_material_id": "material.iron",
+   "description": "Handling heated objects",
+   "effects": [],
+   "id": "item.tongs",
+   "name": "Tongs",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.8
+  }
+ },
+ {
+  "id": "item.torch",
+  "name": "Torch",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 6,
+   "category": "camp_travel",
+   "default_material_id": "material.pine",
+   "description": "Consumable portable light",
+   "effects": [],
+   "id": "item.torch",
+   "name": "Torch",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.4
+  }
+ },
+ {
+  "id": "item.travel_cloak",
+  "name": "Travel cloak",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 120,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Weather protection",
+   "effects": [],
+   "id": "item.travel_cloak",
+   "name": "Travel cloak",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "item.travel_trunk",
+  "name": "Travel trunk",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 250,
+   "category": "containers",
+   "default_material_id": "material.oak",
+   "description": "Cargo storage; suggested 100 L",
+   "effects": [],
+   "id": "item.travel_trunk",
+   "name": "Travel trunk",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "item.two_person_tent",
+  "name": "Two-person tent",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 400,
+   "category": "camp_travel",
+   "default_material_id": "material.hemp",
+   "description": "Shared shelter",
+   "effects": [],
+   "id": "item.two_person_tent",
+   "name": "Two-person tent",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 6.0
+  }
+ },
+ {
+  "id": "item.vegetable_bundle",
+  "name": "Vegetable bundle",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 5,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One cooking portion",
+   "effects": [],
+   "id": "item.vegetable_bundle",
+   "name": "Vegetable bundle",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.walking_pole",
+  "name": "Walking pole",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 20,
+   "category": "camp_travel",
+   "default_material_id": "material.ash",
+   "description": "Terrain support",
+   "effects": [],
+   "id": "item.walking_pole",
+   "name": "Walking pole",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ },
+ {
+  "id": "item.wash_basin",
+  "name": "Wash basin",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 35,
+   "category": "medicine_alchemy",
+   "default_material_id": "material.copper",
+   "description": "Washing and clinical preparation",
+   "effects": [],
+   "id": "item.wash_basin",
+   "name": "Wash basin",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.0
+  }
+ },
+ {
+  "id": "item.water_bucket",
+  "name": "Water bucket",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 35,
+   "category": "household",
+   "default_material_id": "material.oak",
+   "description": "Ten liter water carrier",
+   "effects": [],
+   "id": "item.water_bucket",
+   "name": "Water bucket",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.1
+  }
+ },
+ {
+  "id": "item.waterskin_empty",
+  "name": "Waterskin empty",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 18,
+   "category": "containers",
+   "default_material_id": "material.leather",
+   "description": "One liter liquid capacity",
+   "effects": [],
+   "id": "item.waterskin_empty",
+   "name": "Waterskin empty",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.waterskin_full",
+  "name": "Waterskin full",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 22,
+   "category": "provisions",
+   "default_material_id": null,
+   "description": "One liter of water plus skin",
+   "effects": [],
+   "id": "item.waterskin_full",
+   "name": "Waterskin full",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 1.2
+  }
+ },
+ {
+  "id": "item.wax_seal_kit",
+  "name": "Wax seal kit",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 65,
+   "category": "writing_navigation",
+   "default_material_id": "material.beeswax",
+   "description": "Seals documents; no forgery guarantee",
+   "effects": [],
+   "id": "item.wax_seal_kit",
+   "name": "Wax seal kit",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.weapon_oil",
+  "name": "Weapon oil",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 20,
+   "category": "arms_accessories",
+   "default_material_id": "material.plant_oil",
+   "description": "Maintenance supply",
+   "effects": [],
+   "id": "item.weapon_oil",
+   "name": "Weapon oil",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.whetstone",
+  "name": "Whetstone",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 15,
+   "category": "craft_tools",
+   "default_material_id": "material.slate",
+   "description": "Edge maintenance",
+   "effects": [],
+   "id": "item.whetstone",
+   "name": "Whetstone",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.3
+  }
+ },
+ {
+  "id": "item.wicker_basket",
+  "name": "Wicker basket",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 30,
+   "category": "containers",
+   "default_material_id": "material.willow",
+   "description": "Open storage; suggested 15 L",
+   "effects": [],
+   "id": "item.wicker_basket",
+   "name": "Wicker basket",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.winter_mittens",
+  "name": "Winter mittens",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 35,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Cold-weather hand covering",
+   "effects": [],
+   "id": "item.winter_mittens",
+   "name": "Winter mittens",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.wood_plane",
+  "name": "Wood plane",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 100,
+   "category": "craft_tools",
+   "default_material_id": "material.oak",
+   "description": "Smoothing timber",
+   "effects": [],
+   "id": "item.wood_plane",
+   "name": "Wood plane",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.7
+  }
+ },
+ {
+  "id": "item.wooden_chair",
+  "name": "Wooden chair",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 100,
+   "category": "household",
+   "default_material_id": "material.oak",
+   "description": "Domestic furniture",
+   "effects": [],
+   "id": "item.wooden_chair",
+   "name": "Wooden chair",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 5.0
+  }
+ },
+ {
+  "id": "item.wooden_cup",
+  "name": "Wooden cup",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 6,
+   "category": "household",
+   "default_material_id": "material.oak",
+   "description": "Drinking vessel",
+   "effects": [],
+   "id": "item.wooden_cup",
+   "name": "Wooden cup",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.15
+  }
+ },
+ {
+  "id": "item.wooden_spoon",
+  "name": "Wooden spoon",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 4,
+   "category": "household",
+   "default_material_id": "material.oak",
+   "description": "Cooking and serving",
+   "effects": [],
+   "id": "item.wooden_spoon",
+   "name": "Wooden spoon",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.05
+  }
+ },
+ {
+  "id": "item.wool_cap",
+  "name": "Wool cap",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 20,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Head insulation",
+   "effects": [],
+   "id": "item.wool_cap",
+   "name": "Wool cap",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.1
+  }
+ },
+ {
+  "id": "item.wool_trousers",
+  "name": "Wool trousers",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 45,
+   "category": "clothing",
+   "default_material_id": "material.wool",
+   "description": "Ordinary lower garment",
+   "effects": [],
+   "id": "item.wool_trousers",
+   "name": "Wool trousers",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.5
+  }
+ },
+ {
+  "id": "item.work_gloves",
+  "name": "Work gloves",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 35,
+   "category": "clothing",
+   "default_material_id": "material.leather",
+   "description": "Hand protection",
+   "effects": [],
+   "id": "item.work_gloves",
+   "name": "Work gloves",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.2
+  }
+ },
+ {
+  "id": "item.work_table",
+  "name": "Work table",
+  "source": {
+   "base_durability": null,
+   "base_price_copper": 250,
+   "category": "household",
+   "default_material_id": "material.oak",
+   "description": "Domestic furniture; not full workshop",
+   "effects": [],
+   "id": "item.work_table",
+   "name": "Work table",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 18.0
+  }
+ },
+ {
+  "id": "item.work_tunic",
+  "name": "Work tunic",
+  "source": {
+   "base_durability": 30,
+   "base_price_copper": 60,
+   "category": "clothing",
+   "default_material_id": "material.linen",
+   "description": "Durable work garment",
+   "effects": [],
+   "id": "item.work_tunic",
+   "name": "Work tunic",
+   "quality": "standard",
+   "rarity": "common",
+   "requires_contextual_adjudication": true,
+   "unit": "one listed object or portion",
+   "weight_kg": 0.6
+  }
+ }
+]

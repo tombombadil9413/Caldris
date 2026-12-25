@@ -3,6 +3,8 @@
 A text role-playing game with real rules. A program keeps the world, rolls the dice and saves the game; a chat AI plays
 the narrator. It needs only Python 3.12 or newer. Build **6.0-master-M8.6**, schema 11.
 
+**This version is finished and frozen.** Caldris is being rebuilt from scratch: start with [the handover](handover/HANDOVER.md).
+
 **To play**, read [the launch guide](BETA-LAUNCH.md). The world itself is private and is not in this repository.
 
 ## Where things are

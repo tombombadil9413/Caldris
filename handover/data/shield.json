@@ -1,0 +1,162 @@
+[
+ {
+  "id": "shield.buckler",
+  "name": "Buckler",
+  "source": {
+   "base_durability": 120,
+   "base_price_copper": 300,
+   "default_material_id": "material.steel",
+   "defense_bonus": 1,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.buckler",
+   "minimum_strength": -1,
+   "movement_penalty_m": 0,
+   "name": "Buckler",
+   "profile": "buckler",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 0.9
+  }
+ },
+ {
+  "id": "shield.heater",
+  "name": "Heater",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 800,
+   "default_material_id": "material.oak",
+   "defense_bonus": 3,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.heater",
+   "minimum_strength": 1,
+   "movement_penalty_m": 0,
+   "name": "Heater",
+   "profile": "heater",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 4.5
+  }
+ },
+ {
+  "id": "shield.hide_shield",
+  "name": "Hide shield",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 300,
+   "default_material_id": "material.rawhide",
+   "defense_bonus": 2,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.hide_shield",
+   "minimum_strength": 0,
+   "movement_penalty_m": 0,
+   "name": "Hide shield",
+   "profile": "round",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 2.8
+  }
+ },
+ {
+  "id": "shield.kite_shield",
+  "name": "Kite shield",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 850,
+   "default_material_id": "material.oak",
+   "defense_bonus": 3,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.kite_shield",
+   "minimum_strength": 1,
+   "movement_penalty_m": 0,
+   "name": "Kite shield",
+   "profile": "heater",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 5.5
+  }
+ },
+ {
+  "id": "shield.pavise",
+  "name": "Pavise",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 1500,
+   "default_material_id": "material.oak",
+   "defense_bonus": 4,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.pavise",
+   "minimum_strength": 3,
+   "movement_penalty_m": 2,
+   "name": "Pavise",
+   "profile": "tower",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 10.0
+  }
+ },
+ {
+  "id": "shield.round",
+  "name": "Round",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 450,
+   "default_material_id": "material.oak",
+   "defense_bonus": 2,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.round",
+   "minimum_strength": 0,
+   "movement_penalty_m": 0,
+   "name": "Round",
+   "profile": "round",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 3.0
+  }
+ },
+ {
+  "id": "shield.tower",
+  "name": "Tower",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 1300,
+   "default_material_id": "material.oak",
+   "defense_bonus": 4,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.tower",
+   "minimum_strength": 3,
+   "movement_penalty_m": 2,
+   "name": "Tower",
+   "profile": "tower",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 8.0
+  }
+ },
+ {
+  "id": "shield.wicker_shield",
+  "name": "Wicker shield",
+  "source": {
+   "base_durability": 80,
+   "base_price_copper": 90,
+   "default_material_id": "material.willow",
+   "defense_bonus": 1,
+   "directional": true,
+   "hands": 1,
+   "id": "shield.wicker_shield",
+   "minimum_strength": -1,
+   "movement_penalty_m": 0,
+   "name": "Wicker shield",
+   "profile": "buckler",
+   "quality": "standard",
+   "rarity": "common",
+   "weight_kg": 1.1
+  }
+ }
+]
