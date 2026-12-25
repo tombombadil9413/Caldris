@@ -65,7 +65,7 @@ def opening_panel(scene, revision):
     return heading, prompt, controls, ""
 
 
-def render(state, history, result):
+def render(state, history, result, *, recovery_panel="", backup_link=""):
     feedback = ""
     if result:
         if result["status"] == "committed":
@@ -110,7 +110,7 @@ def render(state, history, result):
         if case["notes"]:
             items = "".join(f"<li>{escape(note)}</li>" for note in case["notes"])
             notes = f'<details class="case-notes"><summary>Case notes ({len(case["notes"])})</summary><ol>{items}</ol></details>'
-    return LAYOUT.substitute(chapter=chapter, notes=notes, journal_title=journal_title, secondary=secondary, heading=escape(heading), prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
+    return LAYOUT.substitute(recovery_panel=recovery_panel, backup_link=backup_link, chapter=chapter, notes=notes, journal_title=journal_title, secondary=secondary, heading=escape(heading), prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
                              revision=state["revision"], key=uuid4(), feedback=feedback,
                              history="".join(rows) or '<p class="empty">Your first turn will appear here.</p>',
                              mode=escape(state["mode"].capitalize()))
