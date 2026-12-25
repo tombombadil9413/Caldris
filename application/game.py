@@ -35,6 +35,16 @@ class Game:
         with closing(kernel.connect(self.save)) as db:
             return kernel.state(db)
 
+    def screen_state(self):
+        """Read the clock and the last ten application turns from one snapshot."""
+        with closing(kernel.connect(self.save)) as db:
+            db.execute("BEGIN")
+            state = kernel.state(db)
+            rows = db.execute("""SELECT id, result FROM transaction_log
+                                 WHERE id LIKE 'cai-%' ORDER BY revision DESC LIMIT 10""")
+            history = [dict(id=row["id"], **json.loads(row["result"])) for row in rows]
+            return state, history
+
     def _reserve(self, db, log, key, intent, revision):
         # Reserve the exact envelope durably before calling the engine.
         with log:
