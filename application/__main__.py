@@ -5,6 +5,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
 from application.screen import render
+from application.decision import initialize
 
 from application.game import Game
 from engine import kernel
@@ -59,13 +60,15 @@ def serve(game, port, bind="127.0.0.1"):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init-demo", "state", "serve"])
+    parser.add_argument("command", choices=["init-demo", "init-choice-demo", "state", "serve"])
     parser.add_argument("save")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--bind", default="127.0.0.1", choices=["127.0.0.1", "0.0.0.0"])
     args = parser.parse_args()
     if args.command == "init-demo":
         kernel.init(args.save, synthetic=True)
+    if args.command == "init-choice-demo":
+        initialize(args.save)
     game = Game(args.save)
     print(json.dumps(game.state()), flush=True)
     if args.command == "serve":

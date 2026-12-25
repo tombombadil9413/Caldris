@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from application.decision import CHECKPOINT, CONTINUE, END, PROMPT, initialize
 from application.game import Game, MockProvider
 from engine import host, kernel
 
@@ -36,7 +37,7 @@ class ApplicationTests(unittest.TestCase):
             row = db.execute("SELECT id,result FROM transaction_log").fetchone()
             self.assertEqual(result["receipt"], dict(id=row[0], **json.loads(row[1])))
         self.assertEqual(self.game.state()["seconds"], 60)
-        self.assertEqual(result["narration"], "60 seconds passed.")
+        self.assertEqual(result["narration"], "Campaign time is now 60 seconds.")
 
     def test_invalid_proposal_is_logged(self):
         result = self.game.submit(self.key, "make up a reward", 0)
@@ -88,9 +89,32 @@ class ApplicationTests(unittest.TestCase):
                 dict(op="schedule", id="choose", due=15, notice="Choose", decision=True, public=True)
             ]))
         result = self.game.submit(self.key, "wait one minute", 1)
-        self.assertEqual(result["narration"], "15 seconds passed.")
+        self.assertEqual(result["narration"], "Campaign time is now 15 seconds.")
         self.assertTrue(result["receipt"]["outcomes"][0]["decision_required"])
         self.assertEqual(self.game.state()["waiting"], "choose")
+
+    def test_checkpoint_choices_survive_reopen_and_concurrent_answer(self):
+        for choice, elapsed in [(END, 15), (CONTINUE, 60)]:
+            with self.subTest(choice=choice):
+                save = self.save.with_name(f"decision-{elapsed}.sqlite")
+                initialize(save)
+                game = Game(save)
+                self.assertEqual(game.submit(str(uuid4()), choice, 1)["status"], "rejected")
+                game.submit(str(uuid4()), "Wait one minute", 1)
+                game = Game(save)
+                state, history = game.screen_state()
+                self.assertEqual(state["seconds"], 15)
+                self.assertEqual(state["waiting"], CHECKPOINT)
+                self.assertEqual(state["next"]["prompt"], PROMPT)
+                self.assertEqual(len(history), 1)
+                self.assertEqual(game.submit(str(uuid4()), "Wait one minute", 2)["status"], "rejected")
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    answers = list(pool.map(lambda _: game.submit(self.key, choice, 2), range(2)))
+                self.assertEqual(answers[0], answers[1])
+                self.assertTrue(answers[0]["receipt"]["outcomes"][0]["answered"])
+                state, history = Game(save).screen_state()
+                self.assertEqual((state["seconds"], state["revision"], state["waiting"]), (elapsed, 3, None))
+                self.assertEqual([title for title, _ in history], [choice, "Wait one minute"])
 
     def test_missing_transaction_cannot_display_success(self):
         with patch.object(host, "turn", return_value={"committed": True, "receipt": {}}):
@@ -136,9 +160,9 @@ class ApplicationTests(unittest.TestCase):
                 form = response.read().decode()
             key = re.search(r'name=id value="([^"]+)"', form)[1]
             body = urlencode(dict(id=key, intent="wait one minute", revision=0)).encode()
-            self.assertIn("60 seconds passed.", post(address, body))
+            self.assertIn("Campaign time is now 60 seconds.", post(address, body))
         with server() as (restored, address):
             self.assertEqual(restored["save_uid"], initial["save_uid"])
             self.assertEqual(restored["seconds"], 60)
-            self.assertIn("60 seconds passed.", post(address, body))
+            self.assertIn("Campaign time is now 60 seconds.", post(address, body))
         self.assertEqual(self.game.state()["revision"], 1)
