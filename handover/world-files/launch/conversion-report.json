@@ -1,0 +1,48 @@
+{
+ "ancestries": [
+  "ancestry.beastkin",
+  "ancestry.dwarf",
+  "ancestry.fae_blooded",
+  "ancestry.mixed_heritage",
+  "ancestry.orc"
+ ],
+ "changes": [
+  {
+   "field": "calendar.anchor+weekdays",
+   "records": 1
+  },
+  {
+   "field": "milestone.trigger+effect",
+   "records": 12
+  },
+  {
+   "field": "quest.deadline.trigger",
+   "records": 4
+  }
+ ],
+ "edition": 1,
+ "format": "caldris.beta.conversion.1",
+ "notes": [
+  "calendar: start anchor and weekdays supplied from the plan; the authored weekday anchor agrees",
+  "calendar: no native field for `ashen_days_continue_week`; native weekdays run continuously, which matches true but should be confirmed by the creative author",
+  "calendar: lunar observances have no native field and no mechanical specification; left to the DM",
+  "deadlines: native absolute fixed deadlines resolve automatically at the authored second; the plan's 'DM verify prerequisites' step has no native counterpart and needs the creative author's confirmation",
+  "origins: place and the five executable ancestries; no starting spells, techniques or gear, because the plan authorizes no inferred capability or possessions. Context and limitations stay DM-facing"
+ ],
+ "origins": 12,
+ "source": {
+  "files": 17,
+  "internal_digests": "verified",
+  "sha256": "a12febae5c51bf4e7f7409716848dd1dd7e8bcba97cd2e6d8ef19cdc05e26b65"
+ },
+ "unmapped_plan_fields": [
+  "catalogue_pin",
+  "gates",
+  "mechanical_baselines",
+  "place_extensions",
+  "time_basis",
+  "timeline",
+  "workplace_hints"
+ ],
+ "world": "caldris.hollow-throne"
+}

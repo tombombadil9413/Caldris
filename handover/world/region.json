@@ -1,0 +1,578 @@
+[
+ {
+  "boundary": [
+   [
+    0,
+    980
+   ],
+   [
+    1400,
+    980
+   ],
+   [
+    1400,
+    1000
+   ],
+   [
+    0,
+    1000
+   ]
+  ],
+  "climate": "Ash storms, severe exposure.",
+  "danger": "extreme",
+  "geography": "Ash-scarred waste beyond the Greywall.",
+  "id": "region.ashlands",
+  "layer": "layer.continent",
+  "name": "Ashlands",
+  "resources": [
+   "none ordinarily harvestable"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    -1400,
+    -1200
+   ],
+   [
+    1400,
+    -1200
+   ],
+   [
+    1400,
+    1200
+   ],
+   [
+    -1400,
+    1200
+   ]
+  ],
+  "climate": "Mild central seasons.",
+  "danger": "ordinary",
+  "geography": "Local schematic wards; roads explicitly linked. Buildings and interior rooms are resolved as needed.",
+  "id": "region.districts.aurelion",
+  "layer": "layer.local.aurelion",
+  "name": "Aurelion urban wards",
+  "parent": "region.regency",
+  "resources": [
+   "administration",
+   "trade",
+   "scholarship"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    -1400,
+    -1200
+   ],
+   [
+    1400,
+    -1200
+   ],
+   [
+    1400,
+    1200
+   ],
+   [
+    -1400,
+    1200
+   ]
+  ],
+  "climate": "Cool, misty highlands.",
+  "danger": "ordinary",
+  "geography": "Local schematic wards; roads explicitly linked. Buildings and interior rooms are resolved as needed.",
+  "id": "region.districts.ithmar",
+  "layer": "layer.local.ithmar",
+  "name": "Ithmar urban wards",
+  "parent": "region.ithrane",
+  "resources": [
+   "scrolls",
+   "crystals",
+   "enchanting"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    -1400,
+    -1200
+   ],
+   [
+    1400,
+    -1200
+   ],
+   [
+    1400,
+    1200
+   ],
+   [
+    -1400,
+    1200
+   ]
+  ],
+  "climate": "Long severe winters and short cool summers.",
+  "danger": "ordinary",
+  "geography": "Local schematic wards; roads explicitly linked. Buildings and interior rooms are resolved as needed.",
+  "id": "region.districts.kraygard",
+  "layer": "layer.local.kraygard",
+  "name": "Kraygard urban wards",
+  "parent": "region.dravenholt",
+  "resources": [
+   "iron",
+   "timber",
+   "arms"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    -1400,
+    -1200
+   ],
+   [
+    1400,
+    -1200
+   ],
+   [
+    1400,
+    1200
+   ],
+   [
+    -1400,
+    1200
+   ]
+  ],
+  "climate": "Humid summers and seasonal storms.",
+  "danger": "ordinary",
+  "geography": "Local schematic wards; roads explicitly linked. Buildings and interior rooms are resolved as needed.",
+  "id": "region.districts.port-maressa",
+  "layer": "layer.local.port-maressa",
+  "name": "Port Maressa urban wards",
+  "parent": "region.selvarra",
+  "resources": [
+   "shipping",
+   "spices",
+   "banking"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    -1400,
+    -1200
+   ],
+   [
+    1400,
+    -1200
+   ],
+   [
+    1400,
+    1200
+   ],
+   [
+    -1400,
+    1200
+   ]
+  ],
+  "climate": "Dry windy summers, cold winters.",
+  "danger": "ordinary",
+  "geography": "Local schematic wards; roads explicitly linked. Buildings and interior rooms are resolved as needed.",
+  "id": "region.districts.tolmun",
+  "layer": "layer.local.tolmun",
+  "name": "Tolmun urban wards",
+  "parent": "region.kesh",
+  "resources": [
+   "horses",
+   "salt",
+   "leather"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    -1400,
+    -1200
+   ],
+   [
+    1400,
+    -1200
+   ],
+   [
+    1400,
+    1200
+   ],
+   [
+    -1400,
+    1200
+   ]
+  ],
+  "climate": "Temperate, wet spring; river floods.",
+  "danger": "ordinary",
+  "geography": "Local schematic wards; roads explicitly linked. Buildings and interior rooms are resolved as needed.",
+  "id": "region.districts.varrow",
+  "layer": "layer.local.varrow",
+  "name": "Varrow urban wards",
+  "parent": "region.elmsreach",
+  "resources": [
+   "grain",
+   "cloth",
+   "medicine"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    240,
+    715
+   ],
+   [
+    1150,
+    715
+   ],
+   [
+    1150,
+    950
+   ],
+   [
+    780,
+    990
+   ],
+   [
+    260,
+    935
+   ]
+  ],
+  "climate": "Long severe winters and short cool summers.",
+  "danger": "ordinary",
+  "geography": "Pine forest, cold moors and Greywall approaches north of the Grey River.",
+  "id": "region.dravenholt",
+  "layer": "layer.continent",
+  "name": "Dravenholt",
+  "resources": [
+   "iron",
+   "timber",
+   "furs"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    385,
+    235
+   ],
+   [
+    690,
+    205
+   ],
+   [
+    710,
+    465
+   ],
+   [
+    500,
+    475
+   ],
+   [
+    390,
+    405
+   ]
+  ],
+  "climate": "Temperate, wet spring; river floods.",
+  "danger": "ordinary",
+  "geography": "Fertile Elm basin, manor villages, old road network. Western march disputed.",
+  "id": "region.elmsreach",
+  "layer": "layer.continent",
+  "name": "Elmsreach",
+  "resources": [
+   "wheat",
+   "barley",
+   "wool",
+   "orchards"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    255,
+    935
+   ],
+   [
+    1150,
+    935
+   ],
+   [
+    1150,
+    980
+   ],
+   [
+    255,
+    980
+   ]
+  ],
+  "climate": "Alpine, persistent high snow.",
+  "danger": "dangerous",
+  "geography": "High mountain entrances to independent allied dwarven communities. Regional envelope does not imply continuous hold territory.",
+  "id": "region.holds",
+  "layer": "layer.continent",
+  "name": "Khazmor Holds and Greywall",
+  "resources": [
+   "metalwork",
+   "ore"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    700,
+    265
+   ],
+   [
+    820,
+    265
+   ],
+   [
+    825,
+    420
+   ],
+   [
+    710,
+    420
+   ]
+  ],
+  "climate": "Waterlogged, seasonal floods.",
+  "danger": "dangerous",
+  "geography": "Wetland, broken imperial causeway and isolated ruins; claims not yet delineated.",
+  "id": "region.hollowmere",
+  "layer": "layer.continent",
+  "name": "Hollowmere",
+  "resources": [
+   "reeds",
+   "fish",
+   "guiding"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    800,
+    20
+   ],
+   [
+    1120,
+    20
+   ],
+   [
+    1120,
+    95
+   ],
+   [
+    800,
+    95
+   ]
+  ],
+  "climate": "Maritime, storms.",
+  "danger": "dangerous",
+  "geography": "Offshore islands nominally Sel’Varran; jurisdiction varies by island.",
+  "id": "region.isles",
+  "layer": "layer.continent",
+  "name": "Corsair Isles",
+  "resources": [
+   "fish",
+   "navigation"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    765,
+    265
+   ],
+   [
+    1150,
+    265
+   ],
+   [
+    1160,
+    710
+   ],
+   [
+    790,
+    710
+   ],
+   [
+    755,
+    500
+   ]
+  ],
+  "climate": "Cool, misty highlands.",
+  "danger": "ordinary",
+  "geography": "Seren highlands, crystal deposits, terraced farms and arcane towers. Southern customs border disputed.",
+  "id": "region.ithrane",
+  "layer": "layer.continent",
+  "name": "Ithrane",
+  "resources": [
+   "crystals",
+   "glass",
+   "scrolls"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    35,
+    360
+   ],
+   [
+    450,
+    360
+   ],
+   [
+    460,
+    525
+   ],
+   [
+    350,
+    685
+   ],
+   [
+    35,
+    685
+   ]
+  ],
+  "climate": "Dry windy summers, cold winters.",
+  "danger": "ordinary",
+  "geography": "Redgrass Steppe, Westering Hills, salt flats; seasonal clan territories.",
+  "id": "region.kesh",
+  "layer": "layer.continent",
+  "name": "Kesh",
+  "resources": [
+   "horses",
+   "wool",
+   "salt",
+   "ore"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    625,
+    470
+   ],
+   [
+    770,
+    470
+   ],
+   [
+    785,
+    580
+   ],
+   [
+    635,
+    585
+   ]
+  ],
+  "climate": "Mild central seasons.",
+  "danger": "secure",
+  "geography": "Neutral lake city and nearby imperial estates, Barrow Downs on west.",
+  "id": "region.regency",
+  "layer": "layer.continent",
+  "name": "Aurelion and Lake Aurel",
+  "resources": [
+   "trade",
+   "archives",
+   "grain"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    640,
+    80
+   ],
+   [
+    1150,
+    80
+   ],
+   [
+    1150,
+    255
+   ],
+   [
+    830,
+    290
+   ],
+   [
+    640,
+    250
+   ]
+  ],
+  "climate": "Humid summers and seasonal storms.",
+  "danger": "ordinary",
+  "geography": "Warm southern coastline and Seren estuary, plantation hinterland.",
+  "id": "region.selvarra",
+  "layer": "layer.continent",
+  "name": "Sel'Varra",
+  "resources": [
+   "sugar",
+   "spices",
+   "cotton",
+   "shipping"
+  ],
+  "version": 1
+ },
+ {
+  "boundary": [
+   [
+    1100,
+    300
+   ],
+   [
+    1400,
+    300
+   ],
+   [
+    1400,
+    720
+   ],
+   [
+    1150,
+    720
+   ],
+   [
+    1095,
+    510
+   ],
+   [
+    1095,
+    470
+   ]
+  ],
+  "climate": "Dense forest, persistent mist.",
+  "danger": "dangerous",
+  "geography": "Ancient forest beyond Ithrane; Court of Thorns controls access. Western entry strip is a treaty corridor, not an exclusive border.",
+  "id": "region.veilwood",
+  "layer": "layer.continent",
+  "name": "Veilwood",
+  "resources": [
+   "woodcraft",
+   "herbs"
+  ],
+  "version": 1
+ }
+]

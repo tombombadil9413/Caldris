@@ -1,0 +1,3313 @@
+[
+ {
+  "description": "Crossing with basketmakers and a small grain market.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.alderford",
+  "layer": "layer.continent",
+  "name": "Alderford",
+  "point": [
+   595,
+   315
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "willow",
+   "grain"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Manor overlooking the Elm and its ferry traffic.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.ashby-hall",
+  "layer": "layer.continent",
+  "name": "Ashby Hall",
+  "point": [
+   569,
+   272
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "grain",
+   "horses"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Wool and military market at the western marches.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.ashcombe",
+  "layer": "layer.continent",
+  "name": "Ashcombe",
+  "point": [
+   455,
+   350
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "wool",
+   "horse fodder"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Ceramic and reagent vessel makers.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.ashless-kiln",
+  "layer": "layer.continent",
+  "name": "Ashless Kiln",
+  "point": [
+   870,
+   420
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "ceramics",
+   "clay"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Farming settlement on disputed western land.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.ashwell",
+  "layer": "layer.continent",
+  "name": "Ashwell",
+  "point": [
+   420,
+   385
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "oats",
+   "sheep"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Island mausoleum and pilgrimage site.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.aurel-s-tomb",
+  "layer": "layer.continent",
+  "name": "Aurel's Tomb",
+  "point": [
+   730,
+   503
+  ],
+  "region": "region.regency",
+  "resources": [],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Neutral imperial capital on Lake Aurel; Regency and imperial archives.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.aurelion",
+  "layer": "layer.continent",
+  "name": "Aurelion",
+  "point": [
+   720,
+   510
+  ],
+  "region": "region.regency",
+  "resources": [
+   "administration",
+   "trade",
+   "scholarship"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Reading rooms, conservation workshops and restricted repositories.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.aurelion.archive",
+  "layer": "layer.local.aurelion",
+  "name": "Imperial Archive",
+  "point": [
+   -550,
+   400
+  ],
+  "region": "region.districts.aurelion",
+  "resources": [
+   "books",
+   "research"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Regency offices and guarded audience halls, embassies near public petition courts.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.aurelion.council",
+  "layer": "layer.local.aurelion",
+  "name": "Hollow Throne Precinct",
+  "point": [
+   0,
+   800
+  ],
+  "region": "region.districts.aurelion",
+  "resources": [
+   "law",
+   "diplomacy"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Separate residences and public delegation offices; entry authority differs by house.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.aurelion.embassy",
+  "layer": "layer.local.aurelion",
+  "name": "Five Embassies",
+  "point": [
+   650,
+   400
+  ],
+  "region": "region.districts.aurelion",
+  "resources": [
+   "diplomacy",
+   "records"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Neutral Guild hall, licensed contractors, market notices and oath witnesses.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.aurelion.guild",
+  "layer": "layer.local.aurelion",
+  "name": "Charter Square",
+  "point": [
+   0,
+   0
+  ],
+  "region": "region.districts.aurelion",
+  "resources": [
+   "contracts",
+   "food"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Ferries, bonded warehouses, pilgrims and watermen.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.aurelion.lake",
+  "layer": "layer.local.aurelion",
+  "name": "Lake Quays",
+  "point": [
+   450,
+   -650
+  ],
+  "region": "region.districts.aurelion",
+  "resources": [
+   "freight",
+   "passage"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Older street levels, modest pawnbrokers, shops and narrow public passages.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.aurelion.undercroft",
+  "layer": "layer.local.aurelion",
+  "name": "Lower Arcades",
+  "point": [
+   -700,
+   -300
+  ],
+  "region": "region.districts.aurelion",
+  "resources": [
+   "lodging",
+   "commerce"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Isolated manor with a malt kiln.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.barleywick",
+  "layer": "layer.continent",
+  "name": "Barleywick",
+  "point": [
+   675,
+   350
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "barley",
+   "malt"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Pre-imperial burial landscape and grazing land.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.barrow-downs",
+  "layer": "layer.continent",
+  "name": "Barrow Downs",
+  "point": [
+   655,
+   565
+  ],
+  "region": "region.regency",
+  "resources": [],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Ancient burial mound; access subject to local law.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.barrow-king-s-mound",
+  "layer": "layer.continent",
+  "name": "Barrow King's Mound",
+  "point": [
+   650,
+   570
+  ],
+  "region": "region.regency",
+  "resources": [],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Logging settlement with a communal winter hall.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.bear-s-hearth",
+  "layer": "layer.continent",
+  "name": "Bear's Hearth",
+  "point": [
+   590,
+   840
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "timber",
+   "furs"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Boatbuilding hamlet with a sheltered slip.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.bellamar",
+  "layer": "layer.continent",
+  "name": "Bellamar",
+  "point": [
+   970,
+   115
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "timber",
+   "boats"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Timber camp with a sawmill and resin still.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.black-spruce",
+  "layer": "layer.continent",
+  "name": "Black Spruce",
+  "point": [
+   340,
+   850
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "timber",
+   "resin"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Terraced grain farms irrigated by channel works.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.blue-terrace",
+  "layer": "layer.continent",
+  "name": "Blue Terrace",
+  "point": [
+   940,
+   520
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "grain",
+   "herbs"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Oak and hazel woodland above Brindlewick.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.brakewood",
+  "layer": "layer.continent",
+  "name": "Brakewood",
+  "point": [
+   670,
+   455
+  ],
+  "region": "region.elmsreach",
+  "resources": [],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Border hamlet for herders and miners.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.briar-cairn",
+  "layer": "layer.continent",
+  "name": "Briar Cairn",
+  "point": [
+   350,
+   405
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "goats",
+   "ore"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Manor village on the Brindle brook; shrine, mill and farms.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.brindlewick",
+  "layer": "layer.continent",
+  "name": "Brindlewick",
+  "point": [
+   670,
+   445
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "barley",
+   "beans",
+   "sheep"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Smiths' encampment trading with northern caravans.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.bronze-bell",
+  "layer": "layer.continent",
+  "name": "Bronze Bell",
+  "point": [
+   230,
+   655
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "bronze",
+   "tools"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Fishing and shell-dye settlement.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.cala-bruna",
+  "layer": "layer.continent",
+  "name": "Cala Bruna",
+  "point": [
+   1100,
+   115
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "fish",
+   "dye"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Western coastal exchange for upriver grain and southern imports.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.canto-verde",
+  "layer": "layer.continent",
+  "name": "Canto Verde",
+  "point": [
+   680,
+   170
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "grain",
+   "spice"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Sail repair village beside exposed cliffs.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.casa-del-vento",
+  "layer": "layer.continent",
+  "name": "Casa del Vento",
+  "point": [
+   880,
+   100
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "canvas",
+   "rope"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Charcoal and metalworking town beside a steppe escarpment.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.cinderfall",
+  "layer": "layer.continent",
+  "name": "Cinderfall",
+  "point": [
+   285,
+   455
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "iron",
+   "charcoal"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Shepherds and ice-cutters around a high tarn.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.cold-tarn",
+  "layer": "layer.continent",
+  "name": "Cold Tarn",
+  "point": [
+   820,
+   910
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "ice",
+   "wool"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Roadside manor village with a coaching inn.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.coldharbour",
+  "layer": "layer.continent",
+  "name": "Coldharbour",
+  "point": [
+   654,
+   420
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "oats",
+   "hay"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Mine hamlet beside an old burial marker.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.copper-cairn",
+  "layer": "layer.continent",
+  "name": "Copper Cairn",
+  "point": [
+   330,
+   445
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "copper",
+   "stone"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Mining village with ore yards and worker housing.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.copperhill",
+  "layer": "layer.continent",
+  "name": "Copperhill",
+  "point": [
+   1050,
+   550
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "copper",
+   "crystal"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Ridge-side well and tack repair yard.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.dry-spur",
+  "layer": "layer.continent",
+  "name": "Dry Spur",
+  "point": [
+   140,
+   440
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "leather",
+   "water"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Market town serving the southwest farms and lake fisheries.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.dunmere",
+  "layer": "layer.continent",
+  "name": "Dunmere",
+  "point": [
+   400,
+   260
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "barley",
+   "fish"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "High ground at the western wetland edge, serving guides and traders.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.duskhollow",
+  "layer": "layer.continent",
+  "name": "Duskhollow",
+  "point": [
+   790,
+   370
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "herbs",
+   "transport"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Frontier farms trading through supervised forest crossings.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.eastmere",
+  "layer": "layer.continent",
+  "name": "Eastmere",
+  "point": [
+   1120,
+   530
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "fruit",
+   "timber"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Fishing village with winter drying racks.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.eiderbank",
+  "layer": "layer.continent",
+  "name": "Eiderbank",
+  "point": [
+   935,
+   825
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "fish",
+   "down"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Customs port at the mouth of the Elm.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.elm-mouth",
+  "layer": "layer.continent",
+  "name": "Elm Mouth",
+  "point": [
+   560,
+   225
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "grain",
+   "fish",
+   "rope"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Scarred northern waste beyond the gate; extraordinary environmental danger.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.ember-pit",
+  "layer": "layer.continent",
+  "name": "Ember Pit",
+  "point": [
+   750,
+   985
+  ],
+  "region": "region.ashlands",
+  "resources": [],
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "description": "Caravan crossroads and relay inns one day's journey from Aurelion.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.fallow-cross",
+  "layer": "layer.continent",
+  "name": "Fallow Cross",
+  "point": [
+   698,
+   533
+  ],
+  "region": "region.regency",
+  "resources": [
+   "transport",
+   "grain"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Low coastal beacon and net menders.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.faro-basso",
+  "layer": "layer.continent",
+  "name": "Faro Basso",
+  "point": [
+   670,
+   115
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "fish",
+   "oil"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Fenn manor seat and weekly market beside the millrace.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.fenwick-mill",
+  "layer": "layer.continent",
+  "name": "Fenwick Mill",
+  "point": [
+   646,
+   445
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "flour",
+   "leather"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Charcoal burners under a small watchtower.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.firshield",
+  "layer": "layer.continent",
+  "name": "Firshield",
+  "point": [
+   780,
+   790
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "charcoal",
+   "game"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Sheltered sheep camp and hide market.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.fox-hollow",
+  "layer": "layer.continent",
+  "name": "Fox Hollow",
+  "point": [
+   250,
+   380
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "wool",
+   "hides"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Western winter market with fortified granaries.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.frostmark",
+  "layer": "layer.continent",
+  "name": "Frostmark",
+  "point": [
+   280,
+   790
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "furs",
+   "grain"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Crystal cutting and glassworks along a river tributary.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.glasswater",
+  "layer": "layer.continent",
+  "name": "Glasswater",
+  "point": [
+   1070,
+   395
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "glass",
+   "crystal"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Camp market for reed and grass crafts.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.grassglass",
+  "layer": "layer.continent",
+  "name": "Grassglass",
+  "point": [
+   115,
+   550
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "reeds",
+   "herbs"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Shallow crossing with farriers and water troughs.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.grey-mane-ford",
+  "layer": "layer.continent",
+  "name": "Grey Mane Ford",
+  "point": [
+   240,
+   565
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "horses",
+   "iron shoes"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Collapsed imperial fort on a rocky rise.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.greyhallow",
+  "layer": "layer.continent",
+  "name": "Greyhallow",
+  "point": [
+   665,
+   390
+  ],
+  "region": "region.elmsreach",
+  "resources": [],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Orchards and a seasonal cattle fair.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.harrowden",
+  "layer": "layer.continent",
+  "name": "Harrowden",
+  "point": [
+   490,
+   310
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "apples",
+   "cattle"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Surveyors' staging village and instrument repair market.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.hearthmeasure",
+  "layer": "layer.continent",
+  "name": "Hearthmeasure",
+  "point": [
+   1005,
+   570
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "tools",
+   "grain"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Ford and carters' lodging on the imperial road.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.hensford",
+  "layer": "layer.continent",
+  "name": "Hensford",
+  "point": [
+   634,
+   397
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "eggs",
+   "barley"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Pine village near the Warden road.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.hollin-s-end",
+  "layer": "layer.continent",
+  "name": "Hollin's End",
+  "point": [
+   650,
+   800
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "timber",
+   "game"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Monastery-fort guarding a northern approach.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.hollin-s-watch",
+  "layer": "layer.continent",
+  "name": "Hollin's Watch",
+  "point": [
+   655,
+   810
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "stone",
+   "provisions"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Raised imperial stone road across the wetland.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.imperial-causeway",
+  "layer": "layer.continent",
+  "name": "Imperial Causeway",
+  "point": [
+   760,
+   350
+  ],
+  "region": "region.hollowmere",
+  "resources": [],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Sealed dwarven excavation; access restricted.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.ironroot-deep",
+  "layer": "layer.continent",
+  "name": "Ironroot Deep",
+  "point": [
+   470,
+   973
+  ],
+  "region": "region.holds",
+  "resources": [],
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "description": "Mining and forge town beneath the Greywall.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.ironvale",
+  "layer": "layer.continent",
+  "name": "Ironvale",
+  "point": [
+   525,
+   915
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "iron",
+   "coal"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Conclave seat and major arcane academy city in the Seren basin.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.ithmar",
+  "layer": "layer.continent",
+  "name": "Ithmar",
+  "point": [
+   990,
+   490
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "scrolls",
+   "crystals",
+   "enchanting"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Municipal courts, print shops, schoolhouses and civic petitions.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.ithmar.civic",
+  "layer": "layer.local.ithmar",
+  "name": "Civic Terrace",
+  "point": [
+   -550,
+   0
+  ],
+  "region": "region.districts.ithmar",
+  "resources": [
+   "records",
+   "books"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Workers' households, food market, independent teachers and common clinic.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.ithmar.commons",
+  "layer": "layer.local.ithmar",
+  "name": "Lower Commons",
+  "point": [
+   -500,
+   -500
+  ],
+  "region": "region.districts.ithmar",
+  "resources": [
+   "food",
+   "medical care"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Lens grinders, glass furnaces, toolmakers and testing courts.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.ithmar.glass",
+  "layer": "layer.local.ithmar",
+  "name": "Glass Quarter",
+  "point": [
+   500,
+   -300
+  ],
+  "region": "region.districts.ithmar",
+  "resources": [
+   "instruments",
+   "glass"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "River quays, warehouse rows, toll office and pilot lodgings.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.ithmar.landing",
+  "layer": "layer.local.ithmar",
+  "name": "Seren Landing",
+  "point": [
+   0,
+   -850
+  ],
+  "region": "region.districts.ithmar",
+  "resources": [
+   "freight",
+   "lodging"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Academy towers and public lecture courts with clear entry rules and quiet workrooms.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.ithmar.spire",
+  "layer": "layer.local.ithmar",
+  "name": "The Spire",
+  "point": [
+   0,
+   700
+  ],
+  "region": "region.districts.ithmar",
+  "resources": [
+   "training",
+   "research"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Fishing hamlet in a sheltered cove.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.kettle-cove",
+  "layer": "layer.continent",
+  "name": "Kettle Cove",
+  "point": [
+   865,
+   145
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "fish",
+   "rope"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Eastern dwarven hold on the Greywall trade network.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.khazmor-east",
+  "layer": "layer.continent",
+  "name": "Khazmor-East",
+  "point": [
+   1000,
+   960
+  ],
+  "region": "region.holds",
+  "resources": [
+   "ore",
+   "engineering"
+  ],
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "description": "Dwarven underground hold with a fortified cliff entrance.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.khazmor-west",
+  "layer": "layer.continent",
+  "name": "Khazmor-West",
+  "point": [
+   450,
+   960
+  ],
+  "region": "region.holds",
+  "resources": [
+   "metalwork",
+   "ore"
+  ],
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "description": "Northern fortified capital overseeing mountain approaches and river roads.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.kraygard",
+  "layer": "layer.continent",
+  "name": "Kraygard",
+  "point": [
+   720,
+   870
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "iron",
+   "timber",
+   "arms"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Furnaces, riveters, metal shops and organized crews.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.kraygard.forge",
+  "layer": "layer.local.kraygard",
+  "name": "North Forge",
+  "point": [
+   -500,
+   300
+  ],
+  "region": "region.districts.kraygard",
+  "resources": [
+   "ironwork",
+   "tools"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Insulated homes, stove shops, a clinic and winter relief kitchens.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.kraygard.hearth",
+  "layer": "layer.local.kraygard",
+  "name": "Hearth Ward",
+  "point": [
+   550,
+   -200
+  ],
+  "region": "region.districts.kraygard",
+  "resources": [
+   "food",
+   "medical care"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Warden court and store report offices above the cold river.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.kraygard.keep",
+  "layer": "layer.local.kraygard",
+  "name": "Kray Keep",
+  "point": [
+   0,
+   650
+  ],
+  "region": "region.districts.kraygard",
+  "resources": [
+   "court services",
+   "records"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Oath registrar, guild tenders, barracks and public assemblies.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.kraygard.muster",
+  "layer": "layer.local.kraygard",
+  "name": "Muster Square",
+  "point": [
+   100,
+   0
+  ],
+  "region": "region.districts.kraygard",
+  "resources": [
+   "contracts",
+   "training"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Granary barges, warehouses and winter staging.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.kraygard.river",
+  "layer": "layer.local.kraygard",
+  "name": "Grey Landing",
+  "point": [
+   0,
+   -600
+  ],
+  "region": "region.districts.kraygard",
+  "resources": [
+   "freight",
+   "grain"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Reed lake and sugar mill village.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.lago-cane",
+  "layer": "layer.continent",
+  "name": "Lago Cane",
+  "point": [
+   1040,
+   245
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "sugar",
+   "reeds"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Lakeside fish market and ferry pier.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.lakeward",
+  "layer": "layer.continent",
+  "name": "Lakeward",
+  "point": [
+   747,
+   520
+  ],
+  "region": "region.regency",
+  "resources": [
+   "fish",
+   "transport"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Lighthouse on the offshore sailing route.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.lantern-rock",
+  "layer": "layer.continent",
+  "name": "Lantern Rock",
+  "point": [
+   950,
+   65
+  ],
+  "region": "region.isles",
+  "resources": [
+   "navigation"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Winter pasture station with communal pens.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.long-grazing",
+  "layer": "layer.continent",
+  "name": "Long Grazing",
+  "point": [
+   75,
+   610
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "livestock",
+   "fodder"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Small sheep village on the royal road.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.lynton",
+  "layer": "layer.continent",
+  "name": "Lynton",
+  "point": [
+   606,
+   369
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "wool",
+   "cheese"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Market gardens serving river crews.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.mallowbank",
+  "layer": "layer.continent",
+  "name": "Mallowbank",
+  "point": [
+   530,
+   245
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "vegetables",
+   "flax"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Stoneworkers and farms beside an old imperial estate.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.marble-end",
+  "layer": "layer.continent",
+  "name": "Marble End",
+  "point": [
+   695,
+   485
+  ],
+  "region": "region.regency",
+  "resources": [
+   "stone",
+   "grain"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Barge station where the inland marsh meets farmland.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.marsh-quay",
+  "layer": "layer.continent",
+  "name": "Marsh Quay",
+  "point": [
+   805,
+   255
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "reeds",
+   "transport"
+  ],
+  "terrain": "swamp",
+  "version": 1
+ },
+ {
+  "description": "Raised settlement of bog guides near Duskhollow.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.marshlight",
+  "layer": "layer.continent",
+  "name": "Marshlight",
+  "point": [
+   770,
+   345
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "reeds",
+   "herbs"
+  ],
+  "terrain": "swamp",
+  "version": 1
+ },
+ {
+  "description": "Seren crossing and caravan rest.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.mira-ponte",
+  "layer": "layer.continent",
+  "name": "Mira Ponte",
+  "point": [
+   830,
+   270
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "transport",
+   "fruit"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Warm coastal city serving sugar estates and fishing fleets.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.miravento",
+  "layer": "layer.continent",
+  "name": "Miravento",
+  "point": [
+   1040,
+   160
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "sugar",
+   "fish"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Terrace stairways climbing a steep valley.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.mist-stair",
+  "layer": "layer.continent",
+  "name": "Mist Stair",
+  "point": [
+   1075,
+   600
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "stone",
+   "fruit"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Bridge village above dark peatlands.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.mossbridge",
+  "layer": "layer.continent",
+  "name": "Mossbridge",
+  "point": [
+   430,
+   775
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "peat",
+   "timber"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Silk and glass craft settlement at the wooded border.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.mothglass",
+  "layer": "layer.continent",
+  "name": "Mothglass",
+  "point": [
+   1130,
+   470
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "silk",
+   "glass"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Relay station on the eastern approach.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.nettle-post",
+  "layer": "layer.continent",
+  "name": "Nettle Post",
+  "point": [
+   350,
+   550
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "fodder",
+   "transport"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Fortress guarding the Ashen Gap in the Greywall.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.ninth-gate",
+  "layer": "layer.continent",
+  "name": "Ninth Gate",
+  "point": [
+   750,
+   970
+  ],
+  "region": "region.dravenholt",
+  "resources": [],
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "description": "Hardy grain farms gathered around a fortified mill.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.northmill",
+  "layer": "layer.continent",
+  "name": "Northmill",
+  "point": [
+   560,
+   790
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "rye",
+   "flour"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Watering settlement on the southern caravan route.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.ochre-wells",
+  "layer": "layer.continent",
+  "name": "Ochre Wells",
+  "point": [
+   100,
+   385
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "water",
+   "salt"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Ruined relay inn beside the Fenwick road.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.old-wayhouse",
+  "layer": "layer.continent",
+  "name": "Old Wayhouse",
+  "point": [
+   658,
+   445
+  ],
+  "region": "region.elmsreach",
+  "resources": [],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Oil presses and walled orchards.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.oliva",
+  "layer": "layer.continent",
+  "name": "Oliva",
+  "point": [
+   860,
+   220
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "oil",
+   "fruit"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Seasonal crossing where clan caravans converge.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.ostra-s-crossing",
+  "layer": "layer.continent",
+  "name": "Ostra's Crossing",
+  "point": [
+   205,
+   400
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "horses",
+   "wool"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Lapidary and lens polishing village.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.pale-lens",
+  "layer": "layer.continent",
+  "name": "Pale Lens",
+  "point": [
+   1050,
+   450
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "crystal",
+   "glass"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Eastern frontier market serving remote valleys.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.pale-reach",
+  "layer": "layer.continent",
+  "name": "Pale Reach",
+  "point": [
+   1100,
+   780
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "timber",
+   "goats"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Salt pans supplied by tidal channels.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.pietra-sale",
+  "layer": "layer.continent",
+  "name": "Pietra Sale",
+  "point": [
+   720,
+   120
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "salt"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Principal maritime harbor at the Seren mouth; counting houses and shipyards.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.port-maressa",
+  "layer": "layer.continent",
+  "name": "Port Maressa",
+  "point": [
+   795,
+   190
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "shipping",
+   "spices",
+   "banking"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Market arcades, textile and ingredient traders, small religious shrines.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.port-maressa.bazaar",
+  "layer": "layer.local.port-maressa",
+  "name": "Spice Bazaar",
+  "point": [
+   500,
+   100
+  ],
+  "region": "region.districts.port-maressa",
+  "resources": [
+   "spices",
+   "cloth",
+   "alchemy"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Freight cranes, tidal pilots and crew wage offices.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.port-maressa.docks",
+  "layer": "layer.local.port-maressa",
+  "name": "Outer Quays",
+  "point": [
+   0,
+   -750
+  ],
+  "region": "region.districts.port-maressa",
+  "resources": [
+   "shipping",
+   "freight"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Signal offices, coastal charts and relief clinics near the sea wall.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.port-maressa.lamps",
+  "layer": "layer.local.port-maressa",
+  "name": "Lantern Ward",
+  "point": [
+   750,
+   -450
+  ],
+  "region": "region.districts.port-maressa",
+  "resources": [
+   "navigation",
+   "medical care"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Union hall, repair sheds, taverns and communal kitchens.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.port-maressa.sail",
+  "layer": "layer.local.port-maressa",
+  "name": "Free Sail Row",
+  "point": [
+   -650,
+   -250
+  ],
+  "region": "region.districts.port-maressa",
+  "resources": [
+   "labor",
+   "food"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Senate halls, merchant court, insurance offices and charter archive.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.port-maressa.senate",
+  "layer": "layer.local.port-maressa",
+  "name": "Concord Terrace",
+  "point": [
+   0,
+   900
+  ],
+  "region": "region.districts.port-maressa",
+  "resources": [
+   "finance",
+   "law"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Licensed crystalline ruin and survey galleries east of Glasswater. Access requires the actual holder’s authorization.",
+  "features": [
+   "Historic site; access and survey conditions apply"
+  ],
+  "id": "place.prism-halls",
+  "layer": "layer.continent",
+  "name": "Prism Halls",
+  "point": [
+   1082,
+   401
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "historic records or finite local materials"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Paper mills and binderies at a bridge.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.quillbank",
+  "layer": "layer.continent",
+  "name": "Quillbank",
+  "point": [
+   1010,
+   420
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "paper",
+   "ink"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Mining boom town in the Westering Hills.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.redcap",
+  "layer": "layer.continent",
+  "name": "Redcap",
+  "point": [
+   370,
+   475
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "silver",
+   "ore"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Potters' village with common drying yards.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.redclay",
+  "layer": "layer.continent",
+  "name": "Redclay",
+  "point": [
+   635,
+   320
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "clay",
+   "pottery"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "River-town hosting drovers from the far western pasture.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.redwater",
+  "layer": "layer.continent",
+  "name": "Redwater",
+  "point": [
+   95,
+   485
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "hides",
+   "fish"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Grey River crossing with sheltered stables.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.rimeford",
+  "layer": "layer.continent",
+  "name": "Rimeford",
+  "point": [
+   730,
+   740
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "transport",
+   "fish"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Lime quarry and whitewashed farm hamlets.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.riva-bianca",
+  "layer": "layer.continent",
+  "name": "Riva Bianca",
+  "point": [
+   1090,
+   205
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "lime",
+   "grain"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Old woodland delve; local access subject to licensing.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.rootcellar",
+  "layer": "layer.continent",
+  "name": "Rootcellar",
+  "point": [
+   672,
+   458
+  ],
+  "region": "region.elmsreach",
+  "resources": [],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Pond village supplying dye materials.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.sable-pool",
+  "layer": "layer.continent",
+  "name": "Sable Pool",
+  "point": [
+   820,
+   460
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "dyes",
+   "fish"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Spice gardens surrounding maintained wells.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.saffron-wells",
+  "layer": "layer.continent",
+  "name": "Saffron Wells",
+  "point": [
+   990,
+   220
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "spices",
+   "water"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Known salt-flat delve; route requires local survey.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.salt-maw",
+  "layer": "layer.continent",
+  "name": "Salt Maw",
+  "point": [
+   425,
+   441
+  ],
+  "region": "region.kesh",
+  "resources": [],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Salt-workers' settlement beside the flats.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.saltbridge",
+  "layer": "layer.continent",
+  "name": "Saltbridge",
+  "point": [
+   475,
+   440
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "salt",
+   "clay"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Salt flats and caravan tracks near the disputed border.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.saltpan",
+  "layer": "layer.continent",
+  "name": "Saltpan",
+  "point": [
+   420,
+   440
+  ],
+  "region": "region.kesh",
+  "resources": [],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Inland commercial town with irrigation and warehouse cooperatives.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.san-orsano",
+  "layer": "layer.continent",
+  "name": "San Orsano",
+  "point": [
+   905,
+   235
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "sugar",
+   "cotton"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Customs crossing on the northern road.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.sealbridge",
+  "layer": "layer.continent",
+  "name": "Sealbridge",
+  "point": [
+   740,
+   560
+  ],
+  "region": "region.regency",
+  "resources": [
+   "transport",
+   "grain"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Academy service town and northern valley market.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.serenwatch",
+  "layer": "layer.continent",
+  "name": "Serenwatch",
+  "point": [
+   930,
+   610
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "tools",
+   "books"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Ore washing and mountain stream farms.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.silver-rill",
+  "layer": "layer.continent",
+  "name": "Silver Rill",
+  "point": [
+   1010,
+   870
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "silver",
+   "barley"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Roofing slate quarry and pack-animal station.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.slatewick",
+  "layer": "layer.continent",
+  "name": "Slatewick",
+  "point": [
+   485,
+   850
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "slate",
+   "goats"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Supply station before the high fortress road.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.snowgate",
+  "layer": "layer.continent",
+  "name": "Snowgate",
+  "point": [
+   710,
+   940
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "fodder",
+   "tools"
+  ],
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "description": "Lake town dependent on fisheries and inland boats.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.sorrowmere",
+  "layer": "layer.continent",
+  "name": "Sorrowmere",
+  "point": [
+   900,
+   865
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "fish",
+   "peat"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Rope ferry and grain-barge stopping place.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.stallford",
+  "layer": "layer.continent",
+  "name": "Stallford",
+  "point": [
+   572,
+   297
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "grain",
+   "ferry services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Spring-fed village supporting observatories.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.starwell",
+  "layer": "layer.continent",
+  "name": "Starwell",
+  "point": [
+   880,
+   575
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "water",
+   "stone"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Partially submerged monastic ruin.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.sunken-abbey",
+  "layer": "layer.continent",
+  "name": "Sunken Abbey",
+  "point": [
+   755,
+   330
+  ],
+  "region": "region.hollowmere",
+  "resources": [],
+  "terrain": "swamp",
+  "version": 1
+ },
+ {
+  "description": "Roadside meal houses and cart yards.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.tavola",
+  "layer": "layer.continent",
+  "name": "Tavola",
+  "point": [
+   920,
+   180
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "food",
+   "transport"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Meeting place for long-distance steppe riders.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.tern-s-rest",
+  "layer": "layer.continent",
+  "name": "Tern's Rest",
+  "point": [
+   310,
+   595
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "felt",
+   "jerky"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Barter market at a Seren crossing.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.ternbridge",
+  "layer": "layer.continent",
+  "name": "Ternbridge",
+  "point": [
+   945,
+   355
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "grain",
+   "transport"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Ruined imperial engineer’s tower in the Thornwold. No automatic access to sealed records.",
+  "features": [
+   "Historic site; access and survey conditions apply"
+  ],
+  "id": "place.thessalys-tower",
+  "layer": "layer.continent",
+  "name": "Thessaly’s Tower",
+  "point": [
+   1091,
+   675
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "historic records or finite local materials"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Woodcutters' village near Thornwold.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.thornbury",
+  "layer": "layer.continent",
+  "name": "Thornbury",
+  "point": [
+   1100,
+   650
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "timber",
+   "resin"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Seat of the Court of Thorns; access by permission.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.thornhall",
+  "layer": "layer.continent",
+  "name": "Thornhall",
+  "point": [
+   1250,
+   490
+  ],
+  "region": "region.veilwood",
+  "resources": [
+   "woodcraft",
+   "herbs"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Dense northern forest, a buffer to the Veilwood.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.thornwold",
+  "layer": "layer.continent",
+  "name": "Thornwold",
+  "point": [
+   1080,
+   680
+  ],
+  "region": "region.ithrane",
+  "resources": [],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Deep woodland delve.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.thornwold-hollow",
+  "layer": "layer.continent",
+  "name": "Thornwold Hollow",
+  "point": [
+   1090,
+   690
+  ],
+  "region": "region.ithrane",
+  "resources": [],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Gathering ground and horse exchange.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.three-winds",
+  "layer": "layer.continent",
+  "name": "Three Winds",
+  "point": [
+   295,
+   510
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "horses",
+   "felt"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Free trading town where the old imperial road meets the western grasslands.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.tolmun",
+  "layer": "layer.continent",
+  "name": "Tolmun",
+  "point": [
+   405,
+   520
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "horses",
+   "salt",
+   "leather"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Corrals, saddlers, farriers and a veterinary shed.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.tolmun.corral",
+  "layer": "layer.local.tolmun",
+  "name": "Remount Yards",
+  "point": [
+   -550,
+   -300
+  ],
+  "region": "region.districts.tolmun",
+  "resources": [
+   "mounts",
+   "tack"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Sheltered market, merchants, spice sellers and seasonal camp supplies.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.tolmun.market",
+  "layer": "layer.local.tolmun",
+  "name": "Felt Market",
+  "point": [
+   450,
+   100
+  ],
+  "region": "region.districts.tolmun",
+  "resources": [
+   "food",
+   "felt",
+   "tools"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Open meeting ground, rotating clan delegates and neutral witnesses.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.tolmun.ring",
+  "layer": "layer.local.tolmun",
+  "name": "Assembly Ring",
+  "point": [
+   0,
+   0
+  ],
+  "region": "region.districts.tolmun",
+  "resources": [
+   "arbitration",
+   "news"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Guide board, courier lodge and wagon yard.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.tolmun.road",
+  "layer": "layer.local.tolmun",
+  "name": "Road Gate",
+  "point": [
+   600,
+   -550
+  ],
+  "region": "region.districts.tolmun",
+  "resources": [
+   "guides",
+   "freight"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Water-share office, pumps and guest benches.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.tolmun.water",
+  "layer": "layer.local.tolmun",
+  "name": "Common Well",
+  "point": [
+   0,
+   500
+  ],
+  "region": "region.districts.tolmun",
+  "resources": [
+   "water",
+   "repair"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Royal capital on the Elm, with a palace, cathedral, guild markets and physicians' quarter.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.varrow",
+  "layer": "layer.continent",
+  "name": "Varrow",
+  "point": [
+   575,
+   340
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "grain",
+   "cloth",
+   "medicine"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Independent inn with reading shelf, hearth, small dining room and private lodging.",
+  "features": [
+   "Named establishment; entry subject to opening hours and permission"
+  ],
+  "id": "place.varrow.bell-book",
+  "layer": "layer.local.varrow",
+  "name": "Bell & Book",
+  "point": [
+   -470,
+   520
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Crowded mixed-ancestry neighborhood, dock families, taverns and small independent shops.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.burrows",
+  "layer": "layer.local.varrow",
+  "name": "The Burrows",
+  "point": [
+   -1000,
+   0
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "food",
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Temple registry, hospital, teaching wards and charitable kitchens; the secular and clerical authorities meet here.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.cathedral",
+  "layer": "layer.local.varrow",
+  "name": "Cathedral and Physicians' Hall",
+  "point": [
+   450,
+   550
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "medicine",
+   "teaching",
+   "licenses"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Teaching ward and examination rooms; entry to clinical work requires actual consent and authorization.",
+  "features": [
+   "Named establishment; entry subject to opening hours and permission"
+  ],
+  "id": "place.varrow.clinic",
+  "layer": "layer.local.varrow",
+  "name": "Physicians’ Hall",
+  "point": [
+   480,
+   570
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Palace offices, guarded terraces, petition benches and a small chapel; access depends on actual authorization.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.crownhill",
+  "layer": "layer.local.varrow",
+  "name": "Crownhill",
+  "point": [
+   0,
+   900
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "court services",
+   "records"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Trade workshops, independent ward artisans, licensed instructors and modest shops.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.fairfield",
+  "layer": "layer.local.varrow",
+  "name": "Fairfield and Lamp Row",
+  "point": [
+   700,
+   100
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "tools",
+   "ward services",
+   "craft"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Public contracts and charter arbitration, with separate private record rooms.",
+  "features": [
+   "Named establishment; entry subject to opening hours and permission"
+  ],
+  "id": "place.varrow.guildhall",
+  "layer": "layer.local.varrow",
+  "name": "Varrow Guild Hall",
+  "point": [
+   -30,
+   25
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Forge doors, tool merchants, charcoal carts and training yards.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.hammer-lane",
+  "layer": "layer.local.varrow",
+  "name": "Hammer Lane",
+  "point": [
+   100,
+   -650
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "smithing",
+   "tools"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Seasonal produce stall near the Elm landing.",
+  "features": [
+   "Named establishment; entry subject to opening hours and permission"
+  ],
+  "id": "place.varrow.mags-stall",
+  "layer": "layer.local.varrow",
+  "name": "Mags’s Produce Stall",
+  "point": [
+   -680,
+   -390
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Narrow streets with inns, reading rooms, bookbinders and small courtyards.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.old-vael",
+  "layer": "layer.local.varrow",
+  "name": "Old Vael",
+  "point": [
+   -450,
+   500
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "lodging",
+   "copying"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Licensed instructional-copy dealer, stock and learning access subject to real terms.",
+  "features": [
+   "Named establishment; entry subject to opening hours and permission"
+  ],
+  "id": "place.varrow.oriel",
+  "layer": "layer.local.varrow",
+  "name": "Oriel’s Scroll Shop",
+  "point": [
+   35,
+   20
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Elm landings, laundries, carts, riverside stalls and rope warehouses.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.riverside",
+  "layer": "layer.local.varrow",
+  "name": "Riverside",
+  "point": [
+   -700,
+   -400
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "fish",
+   "freight",
+   "produce"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Public market and reeve notices, guild offices, booksellers and food stalls. The ordinary city gathers here.",
+  "features": [
+   "Urban district; public approach not permission to enter private premises"
+  ],
+  "id": "place.varrow.square",
+  "layer": "layer.local.varrow",
+  "name": "The Square",
+  "point": [
+   0,
+   0
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "food",
+   "contracts",
+   "books"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Independent ward artisan’s shop; actual trade licence and available services checked locally.",
+  "features": [
+   "Named establishment; entry subject to opening hours and permission"
+  ],
+  "id": "place.varrow.talm",
+  "layer": "layer.local.varrow",
+  "name": "Talm’s Ward Workshop",
+  "point": [
+   740,
+   130
+  ],
+  "region": "region.districts.varrow",
+  "resources": [
+   "local services"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Traditional outer boundary crossing with controlled access.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.veilwood-edge",
+  "layer": "layer.continent",
+  "name": "Veilwood Edge",
+  "point": [
+   1110,
+   490
+  ],
+  "region": "region.veilwood",
+  "resources": [
+   "guidance"
+  ],
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "description": "Sheltered harbor specializing in sailcloth and commercial insurance.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.vela-sarda",
+  "layer": "layer.continent",
+  "name": "Vela Sarda",
+  "point": [
+   940,
+   145
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "cotton",
+   "canvas"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "River customs town controlling the lower Seren approach.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.vellmoor",
+  "layer": "layer.continent",
+  "name": "Vellmoor",
+  "point": [
+   930,
+   285
+  ],
+  "region": "region.ithrane",
+  "resources": [
+   "river transport",
+   "grain"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Barrow Downs village serving shepherds and burial grounds.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.vey-s-rest",
+  "layer": "layer.continent",
+  "name": "Vey's Rest",
+  "point": [
+   663,
+   550
+  ],
+  "region": "region.regency",
+  "resources": [
+   "wool",
+   "stone"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Vineyard and fruit estate village.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.vigna-rossa",
+  "layer": "layer.continent",
+  "name": "Vigna Rossa",
+  "point": [
+   750,
+   235
+  ],
+  "region": "region.selvarra",
+  "resources": [
+   "wine",
+   "fruit"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Old imperial bridge across the Grey River; the northern abutment lies within Dravenholt. The approach and toll rights are separately governed.",
+  "features": [
+   "Historic site; access and survey conditions apply"
+  ],
+  "id": "place.weeping-bridge",
+  "layer": "layer.continent",
+  "name": "Weeping Bridge",
+  "point": [
+   720,
+   720
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "historic records or finite local materials"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Ancient imperial road markers on a rise.",
+  "features": [
+   "Point of interest"
+  ],
+  "id": "place.wending-stones",
+  "layer": "layer.continent",
+  "name": "Wending Stones",
+  "point": [
+   671,
+   444
+  ],
+  "region": "region.elmsreach",
+  "resources": [],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Hill pasture with sheep washes.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.westfold",
+  "layer": "layer.continent",
+  "name": "Westfold",
+  "point": [
+   455,
+   290
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "wool",
+   "lanolin"
+  ],
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "description": "Drainage-managed farms on a shallow wetland margin.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.wheatmere",
+  "layer": "layer.continent",
+  "name": "Wheatmere",
+  "point": [
+   535,
+   300
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "wheat",
+   "reeds"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Horse-breeding village at reliable springs.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.white-rein",
+  "layer": "layer.continent",
+  "name": "White Rein",
+  "point": [
+   180,
+   510
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "horses",
+   "leather"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Masonry, kilns and agricultural implements beside the south road.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.whitestone",
+  "layer": "layer.continent",
+  "name": "Whitestone",
+  "point": [
+   610,
+   285
+  ],
+  "region": "region.elmsreach",
+  "resources": [
+   "stone",
+   "ceramics"
+  ],
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "description": "Permanent market near the rotating assemblies of the clans.",
+  "features": [
+   "Regional urban or political centre"
+  ],
+  "id": "place.windmeet",
+  "layer": "layer.continent",
+  "name": "Windmeet",
+  "point": [
+   155,
+   620
+  ],
+  "region": "region.kesh",
+  "resources": [
+   "livestock",
+   "felt"
+  ],
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "description": "Wet woodland settlement with a maintained causeway.",
+  "features": [
+   "Local settlement or inhabited outpost"
+  ],
+  "id": "place.wolfsfen",
+  "layer": "layer.continent",
+  "name": "Wolfsfen",
+  "point": [
+   1040,
+   745
+  ],
+  "region": "region.dravenholt",
+  "resources": [
+   "reeds",
+   "furs"
+  ],
+  "terrain": "forest",
+  "version": 1
+ }
+]

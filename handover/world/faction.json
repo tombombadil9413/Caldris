@@ -1,0 +1,712 @@
+[
+ {
+  "allies": [
+   "faction.regency",
+   "faction.question"
+  ],
+  "divisions": "Some papers are sensitive; access reform debated",
+  "entry": "Certified clerk or supervised researcher",
+  "id": "faction.archive",
+  "leadership": "npc.holt",
+  "name": "Imperial Archive Fellowship",
+  "objectives": "Preserve authentic history and public access",
+  "policies": "Witnessed loans; sealed materials require lawful permission",
+  "resources": "Catalogues, charter copies and reading rooms",
+  "rivals": [],
+  "seat": "place.aurelion",
+  "territory": [
+   "region.regency"
+  ],
+  "values": "Traceable evidence and preservation",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.concord"
+  ],
+  "divisions": "Some owners support wage transition; others defend coercive terms",
+  "entry": "Estate subscription",
+  "id": "faction.bonds",
+  "leadership": "npc.orsa",
+  "name": "Bonded Estates Association",
+  "objectives": "Protect estate cashflow and contractual labor supply",
+  "policies": "Lobby bond law; individual offenses require investigation",
+  "resources": "Plantations, labor contracts and rural courts",
+  "rivals": [
+   "faction.sails",
+   "faction.clans",
+   "faction.remedy"
+  ],
+  "seat": "place.canto-verde",
+  "territory": [
+   "region.selvarra"
+  ],
+  "values": "Continuity of production and enforceable bargains",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.spire"
+  ],
+  "divisions": "Some backers favor a forest cut despite objections",
+  "entry": "Contracted surveyor or subscribing town",
+  "id": "faction.canal",
+  "leadership": "npc.kask",
+  "name": "Seren Survey Partnership",
+  "objectives": "Investigate lawful alternatives to southern tolls",
+  "policies": "No construction without survey and land rights; some contractors press limits",
+  "resources": "Survey instruments, investors, charter applications",
+  "rivals": [
+   "faction.thorns",
+   "faction.terrace"
+  ],
+  "seat": "place.vellmoor",
+  "territory": [
+   "region.ithrane"
+  ],
+  "values": "Practical experiment and civic wealth",
+  "version": 1
+ },
+ {
+  "allies": [],
+  "divisions": "True believers and opportunists distrust each other",
+  "entry": "Private recruitment; consent does not legitimize unlawful acts",
+  "id": "faction.choir",
+  "leadership": "npc.lucien",
+  "name": "Ninefold Choir",
+  "objectives": "Test dangerous Ash theories and manipulate Gate politics",
+  "policies": "Conceal operations; members differ on violence",
+  "resources": "Illicit texts, rare materials, dispersed cells",
+  "rivals": [
+   "faction.wardens",
+   "faction.holds"
+  ],
+  "seat": "place.sorrowmere",
+  "territory": [
+   "region.dravenholt"
+  ],
+  "values": "Private revelation claimed above public evidence",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.water",
+   "faction.wardens"
+  ],
+  "divisions": "Mobile families and permanent towns differ",
+  "entry": "Delegation by consenting clan",
+  "id": "faction.clans",
+  "leadership": "npc.rasha",
+  "name": "Council of Kesh Clans",
+  "objectives": "Keep wells and routes open, secure clan voice in imperial affairs",
+  "policies": "No forced clan service; disputes heard by witnesses",
+  "resources": "Seasonal herds, scouts, assembly compacts",
+  "rivals": [
+   "faction.gilded",
+   "faction.bonds"
+  ],
+  "seat": "place.tolmun",
+  "territory": [
+   "region.kesh"
+  ],
+  "values": "Hospitality and freely renewed allegiance",
+  "version": 1
+ },
+ {
+  "allies": [],
+  "divisions": "Smugglers resent predatory lenders",
+  "entry": "Introduced through trusted contact; no forced enrollment",
+  "id": "faction.coin",
+  "leadership": "npc.odile",
+  "name": "Quiet Coin",
+  "objectives": "Control illicit trade and profitable information",
+  "policies": "Bargain individually; avoid unnecessary violence where profitable",
+  "resources": "Informal credit, smugglers, fences and papers",
+  "rivals": [
+   "faction.regency",
+   "faction.sails"
+  ],
+  "seat": "place.aurelion",
+  "territory": [
+   "region.regency",
+   "region.selvarra",
+   "region.elmsreach"
+  ],
+  "values": "Discretion and leverage",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.fortune"
+  ],
+  "divisions": "Reform houses oppose opaque debts and private influence",
+  "entry": "Recognized merchant charter or ward delegation",
+  "id": "faction.concord",
+  "leadership": "npc.isavel",
+  "name": "Merchant Concord",
+  "objectives": "Maintain trade advantage and legitimate imperial candidacy",
+  "policies": "Customs compact, civil arbitration and published port rules",
+  "resources": "Shipping, houses, senate votes and credit",
+  "rivals": [
+   "faction.spire",
+   "faction.sails"
+  ],
+  "seat": "place.port-maressa",
+  "territory": [
+   "region.selvarra"
+  ],
+  "values": "Solvency and reliable contracts",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.sails",
+   "faction.concord"
+  ],
+  "divisions": "Charity advocates oppose high-risk underwriting",
+  "entry": "Witnessed subscription",
+  "id": "faction.fortune",
+  "leadership": "npc.celia",
+  "name": "Fortune’s Open Chest",
+  "objectives": "Keep voyage risk from destroying households",
+  "policies": "Disclose terms; no divine guarantee of profit",
+  "resources": "Oath banks and mutual relief funds",
+  "rivals": [],
+  "seat": "place.vela-sarda",
+  "territory": [
+   "region.selvarra",
+   "region.regency"
+  ],
+  "values": "Honest odds and mutual aid",
+  "version": 1
+ },
+ {
+  "allies": [],
+  "divisions": "Taveran favors a lawful bid; some lords want military coercion",
+  "entry": "Invitation by participating house",
+  "id": "faction.gilded",
+  "leadership": "npc.mallory",
+  "name": "Gilded Hand",
+  "objectives": "Accelerate an imperial congress and preserve landed privileges",
+  "policies": "Lobby charter votes; illegal intimidation is not formal policy",
+  "resources": "Estate revenues, provincial patronage, legal advocates",
+  "rivals": [
+   "faction.vael",
+   "faction.clans"
+  ],
+  "seat": "place.ashby-hall",
+  "territory": [
+   "region.elmsreach"
+  ],
+  "values": "Lineage, order, obligations of rank",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.regency",
+   "faction.remedy"
+  ],
+  "divisions": "Frontier chapters want more authority",
+  "entry": "Competence assessment and voluntary charter",
+  "id": "faction.guild",
+  "leadership": "npc.varga",
+  "name": "Adventurers’ Guild",
+  "objectives": "Safe monster work, recovery and local contracts",
+  "policies": "No war mandate; verify terms and pay on completion",
+  "resources": "Chapter halls, contract arbitration and salvage assessors",
+  "rivals": [],
+  "seat": "place.aurelion",
+  "territory": [
+   "region.regency",
+   "region.elmsreach",
+   "region.kesh",
+   "region.dravenholt",
+   "region.ithrane",
+   "region.selvarra"
+  ],
+  "values": "Competence and neutral service",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.wardens",
+   "faction.iron"
+  ],
+  "divisions": "Isolationists versus trade stewards",
+  "entry": "Hold citizenship or treaty apprenticeship",
+  "id": "faction.holds",
+  "leadership": "npc.thrain",
+  "name": "Khazmor Covenant",
+  "objectives": "Honor Gate oath and recover useful galleries",
+  "policies": "No untested excavation; negotiate research access",
+  "resources": "Hold assemblies, archives and deep workshops",
+  "rivals": [
+   "faction.spire"
+  ],
+  "seat": "place.khazmor-west",
+  "territory": [
+   "region.holds"
+  ],
+  "values": "Witnessed promises and craft integrity",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.holds",
+   "faction.rusk"
+  ],
+  "divisions": "Owners and crews disagree about closures",
+  "entry": "Apprenticeship, worker or owner charter",
+  "id": "faction.iron",
+  "leadership": "npc.hessa",
+  "name": "Grey River Iron Charter",
+  "objectives": "Maintain supply and safe works",
+  "policies": "Publish defects, bargain over lost shifts",
+  "resources": "Furnaces, sawmills, craftsmen and barges",
+  "rivals": [],
+  "seat": "place.ironvale",
+  "territory": [
+   "region.dravenholt"
+  ],
+  "values": "Reliable materials and safe workmanship",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.sails",
+   "faction.fortune"
+  ],
+  "divisions": "Private operators resist public standards",
+  "entry": "Qualified pilot or beacon worker",
+  "id": "faction.lanterns",
+  "leadership": "npc.tavio",
+  "name": "Sapphire Lantern Service",
+  "objectives": "Keep coastal routes safe and salvage transparent",
+  "policies": "Log outages and issue truthful warnings",
+  "resources": "Beacons, charts, pilots and maintenance crews",
+  "rivals": [
+   "faction.bonds"
+  ],
+  "seat": "place.bellamar",
+  "territory": [
+   "region.selvarra",
+   "region.isles"
+  ],
+  "values": "Rescue before salvage claims",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.remedy"
+  ],
+  "divisions": "Incremental charter reform versus strike advocates",
+  "entry": "Voluntary civic membership",
+  "id": "faction.ledger",
+  "leadership": "npc.tamsin",
+  "name": "Ember Ledger",
+  "objectives": "Expand Unkindled civil representation and education",
+  "policies": "Open meetings and nonviolent organizing; no affiliation without consent",
+  "resources": "Mutual schools, print rooms and household subscriptions",
+  "rivals": [
+   "faction.spire"
+  ],
+  "seat": "place.ithmar",
+  "territory": [
+   "region.ithrane"
+  ],
+  "values": "Equal dignity and public accountability",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.clans",
+   "faction.sheaf"
+  ],
+  "divisions": "Both capitals question its neutrality",
+  "entry": "Election in a participating settlement",
+  "id": "faction.march",
+  "leadership": "npc.mireya",
+  "name": "Westering Witness Council",
+  "objectives": "Resolve grazing and mine disputes without war",
+  "policies": "Joint inspections; no concealed border changes",
+  "resources": "Cross-border witnesses and local surveys",
+  "rivals": [
+   "faction.gilded"
+  ],
+  "seat": "place.redwater",
+  "territory": [
+   "region.kesh",
+   "region.elmsreach"
+  ],
+  "values": "Local evidence and kinship",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.seven",
+   "faction.remedy"
+  ],
+  "divisions": "Temple-trained and civil practitioners disagree over oversight",
+  "entry": "Demonstrated competency and supervised practice",
+  "id": "faction.physicians",
+  "leadership": "npc.brightwater",
+  "name": "College of Physicians",
+  "objectives": "Improve ordinary and magical medical care",
+  "policies": "Treat regardless of patron; require supervised dangerous procedures",
+  "resources": "Hospital wards, clinical records, teachers",
+  "rivals": [],
+  "seat": "place.varrow",
+  "territory": [
+   "region.elmsreach"
+  ],
+  "values": "Evidence, consent and relief",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.archive",
+   "faction.ledger"
+  ],
+  "divisions": "Public reformers versus cautious archivists",
+  "entry": "Invitation to voluntary discussion",
+  "id": "faction.question",
+  "leadership": "npc.wren",
+  "name": "Order of the Unanswered Question",
+  "objectives": "Preserve contradictory testimony and freedom of inquiry",
+  "policies": "No compulsory secrecy oath or chosen-one claim",
+  "resources": "Witness notebooks, copyists and safe study rooms",
+  "rivals": [
+   "faction.seven"
+  ],
+  "seat": "place.varrow",
+  "territory": [
+   "region.elmsreach",
+   "region.regency",
+   "region.ithrane"
+  ],
+  "values": "Uncertainty honestly stated",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.regency",
+   "faction.water"
+  ],
+  "divisions": "Road investors favor tolls, reed families favor free passage",
+  "entry": "Local worker or village mandate",
+  "id": "faction.reed",
+  "leadership": "npc.mara",
+  "name": "Hollowmere Causeway Cooperative",
+  "objectives": "Keep routes open without draining commons",
+  "policies": "Mark actual closures; no claim of safe routes without inspection",
+  "resources": "Reed boats, masons, local guides",
+  "rivals": [],
+  "seat": "place.imperial-causeway",
+  "territory": [
+   "region.hollowmere",
+   "region.regency"
+  ],
+  "values": "Practical stewardship and neighbor duty",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.archive",
+   "faction.guild"
+  ],
+  "divisions": "Delegates contest budgets and credentials",
+  "entry": "Treaty appointment or district election",
+  "id": "faction.regency",
+  "leadership": "npc.severin",
+  "name": "Hollow Throne Council",
+  "objectives": "Maintain neutral sovereignty and a credible succession procedure",
+  "policies": "Three acknowledgements and Crown required; no secret emperor vote",
+  "resources": "Neutral courts, archives, embassies and road fees",
+  "rivals": [
+   "faction.coin"
+  ],
+  "seat": "place.aurelion",
+  "territory": [
+   "region.regency"
+  ],
+  "values": "Concord and public procedure",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.physicians",
+   "faction.ledger",
+   "faction.sails"
+  ],
+  "divisions": "Free formulas versus paid training",
+  "entry": "Clinical supervision or voluntary relief work",
+  "id": "faction.remedy",
+  "leadership": "npc.edda",
+  "name": "Common Remedy Fellowship",
+  "objectives": "Make safe treatment available outside monopolies",
+  "policies": "No promise of resurrection; report adverse events",
+  "resources": "Mobile clinics, apprentices and public formula books",
+  "rivals": [],
+  "seat": "place.duskhollow",
+  "territory": [
+   "region.ithrane",
+   "region.elmsreach",
+   "region.selvarra"
+  ],
+  "values": "Consent, observation and access",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.clans"
+  ],
+  "divisions": "Military orders compete with farm stock",
+  "entry": "Contracted breeder or drover",
+  "id": "faction.remount",
+  "leadership": "npc.saran",
+  "name": "Redgrass Remount League",
+  "objectives": "Reliable healthy mounts for travelers and armies",
+  "policies": "No exclusive supply to an unratified invasion",
+  "resources": "Horse breeders, corrals and guides",
+  "rivals": [
+   "faction.bonds"
+  ],
+  "seat": "place.cinderfall",
+  "territory": [
+   "region.kesh"
+  ],
+  "values": "Animal welfare and reliable bargains",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.iron"
+  ],
+  "divisions": "Relief advocates reject aggressive expeditions",
+  "entry": "Local assembly election",
+  "id": "faction.rusk",
+  "leadership": "npc.rusk",
+  "name": "Northern Hearth Assembly",
+  "objectives": "Force a fairer distribution of defense costs",
+  "policies": "Petition and withhold extraordinary contributions within law",
+  "resources": "Jarldom delegates, winter grain claims",
+  "rivals": [
+   "faction.wardens"
+  ],
+  "seat": "place.frostmark",
+  "territory": [
+   "region.dravenholt"
+  ],
+  "values": "Household survival and northern autonomy",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.fortune",
+   "faction.remedy"
+  ],
+  "divisions": "Strike advocates versus arbitration advocates",
+  "entry": "Voluntary crew subscription",
+  "id": "faction.sails",
+  "leadership": "npc.marin",
+  "name": "Free Sail Union",
+  "objectives": "Safe ships, wage payment and debt reform",
+  "policies": "Rescue without debt service; documented strike votes",
+  "resources": "Crew dues, relief chests and harbor contacts",
+  "rivals": [
+   "faction.concord",
+   "faction.bonds"
+  ],
+  "seat": "place.port-maressa",
+  "territory": [
+   "region.selvarra",
+   "region.isles"
+  ],
+  "values": "Equal shares of risk and dignity",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.physicians"
+  ],
+  "divisions": "Central licensing advocates and local mercy reformers",
+  "entry": "Ordination or lay service",
+  "id": "faction.seven",
+  "leadership": "npc.merrow",
+  "name": "Synod of the Radiant Seven",
+  "objectives": "Maintain worship, education and charitable services",
+  "policies": "Public worship protected; contested teaching heard by local tribunal",
+  "resources": "Seminaries, parishes, relief houses, endowments",
+  "rivals": [
+   "faction.question"
+  ],
+  "seat": "place.varrow",
+  "territory": [
+   "region.elmsreach",
+   "region.dravenholt",
+   "region.regency"
+  ],
+  "values": "Mercy, law and witness",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.vael",
+   "faction.water"
+  ],
+  "divisions": "Small farmers fear wholesale consolidation",
+  "entry": "Grower or miller subscription",
+  "id": "faction.sheaf",
+  "leadership": "npc.fenn",
+  "name": "Golden Sheaf Association",
+  "objectives": "Reliable measures and flood defenses",
+  "policies": "Publish grain prices and maintain reserve seed",
+  "resources": "Mills, grain cooperatives, storehouses",
+  "rivals": [
+   "faction.gilded"
+  ],
+  "seat": "place.fenwick-mill",
+  "territory": [
+   "region.elmsreach"
+  ],
+  "values": "Fair weights and workable rents",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.terrace"
+  ],
+  "divisions": "Vantaal’s pressure bloc, Kask’s survey bloc, civic reformers",
+  "entry": "Accreditation or limited civic mandate",
+  "id": "faction.spire",
+  "leadership": "npc.corvane",
+  "name": "Conclave and Spire of Ithmar",
+  "objectives": "Maintain research and secure freer trade",
+  "policies": "Research permits, published hazard standards; no automatic student conscription",
+  "resources": "Schools, licenses, laboratories and city votes",
+  "rivals": [
+   "faction.ledger",
+   "faction.concord"
+  ],
+  "seat": "place.ithmar",
+  "territory": [
+   "region.ithrane"
+  ],
+  "values": "Testable craft and institutional prestige",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.water",
+   "faction.spire"
+  ],
+  "divisions": "Urban investors promise cheaper improvements",
+  "entry": "Water-share holder or elected worker",
+  "id": "faction.terrace",
+  "leadership": "npc.nima",
+  "name": "Seren Terrace Association",
+  "objectives": "Retain local ownership while using useful magic",
+  "policies": "Require surveyed water impacts before major changes",
+  "resources": "Irrigation works, grower contracts and local stewards",
+  "rivals": [
+   "faction.canal"
+  ],
+  "seat": "place.glasswater",
+  "territory": [
+   "region.ithrane"
+  ],
+  "values": "Common water and fair harvests",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.holds"
+  ],
+  "divisions": "Younger households want more travel and trade",
+  "entry": "Household appointment or accepted residency",
+  "id": "faction.thorns",
+  "leadership": "npc.ilvarre",
+  "name": "Court of Thorns",
+  "objectives": "Protect forest ecology and preserve truthful Sealing testimony",
+  "policies": "Warn before exclusion; passage negotiated, not inherited by ancestry",
+  "resources": "Forest guides, long-lived records and treaty guardians",
+  "rivals": [
+   "faction.canal"
+  ],
+  "seat": "place.thornhall",
+  "territory": [
+   "region.veilwood"
+  ],
+  "values": "Patient stewardship and reciprocal consent",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.sheaf",
+   "faction.physicians"
+  ],
+  "divisions": "Court reformers versus provincial privilege",
+  "entry": "Sworn appointment or elected town delegation",
+  "id": "faction.vael",
+  "leadership": "npc.odric",
+  "name": "Crown of Elmsreach",
+  "objectives": "Orderly succession, solvent granaries, recognition of Vael imperial claim",
+  "policies": "No invasion without extraordinary levy; civil appeals remain open",
+  "resources": "Royal charter, granaries and palace guard",
+  "rivals": [
+   "faction.gilded"
+  ],
+  "seat": "place.varrow",
+  "territory": [
+   "region.elmsreach"
+  ],
+  "values": "Lawful inheritance and public peace",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.holds",
+   "faction.clans"
+  ],
+  "divisions": "Rusk’s supporters want forcible collection",
+  "entry": "Oath and training; voluntary enlistment",
+  "id": "faction.wardens",
+  "leadership": "npc.ysolde",
+  "name": "Wardens of the Gate",
+  "objectives": "Maintain the Sealing and negotiate sustainable defense funding",
+  "policies": "Guard the frontier; civilian requisitions require lawful order",
+  "resources": "Gate garrison, engineers, oath roads",
+  "rivals": [
+   "faction.choir"
+  ],
+  "seat": "place.ninth-gate",
+  "territory": [
+   "region.dravenholt"
+  ],
+  "values": "Duty and truthful readiness reports",
+  "version": 1
+ },
+ {
+  "allies": [
+   "faction.clans",
+   "faction.sheaf",
+   "faction.terrace"
+  ],
+  "divisions": "Well owners versus common users",
+  "entry": "Local cooperative mandate",
+  "id": "faction.water",
+  "leadership": "npc.selka",
+  "name": "Well and Terrace Compact",
+  "objectives": "Shared maintenance and safe water access",
+  "policies": "Publish rotations; negotiate emergency changes",
+  "resources": "Water maps, well crews, irrigation agreements",
+  "rivals": [],
+  "seat": "place.windmeet",
+  "territory": [
+   "region.kesh",
+   "region.ithrane"
+  ],
+  "values": "Transparent shares and reciprocity",
+  "version": 1
+ }
+]

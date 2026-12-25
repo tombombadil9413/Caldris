@@ -1,0 +1,63 @@
+{
+ "edition": 1,
+ "origins": [
+  {
+   "id": "origin.varrow-town",
+   "version": 1
+  },
+  {
+   "id": "origin.brindlewick-local",
+   "version": 1
+  },
+  {
+   "id": "origin.elm-mouth-arrival",
+   "version": 1
+  },
+  {
+   "id": "origin.tolmun-clan",
+   "version": 1
+  },
+  {
+   "id": "origin.windmeet-traveller",
+   "version": 1
+  },
+  {
+   "id": "origin.kraygard-craft",
+   "version": 1
+  },
+  {
+   "id": "origin.ironvale-worker",
+   "version": 1
+  },
+  {
+   "id": "origin.ithmar-study",
+   "version": 1
+  },
+  {
+   "id": "origin.thornbury-local",
+   "version": 1
+  },
+  {
+   "id": "origin.maressa-trade",
+   "version": 1
+  },
+  {
+   "id": "origin.canto-verde-household",
+   "version": 1
+  },
+  {
+   "id": "origin.aurelion-neutral",
+   "version": 1
+  }
+ ],
+ "review": {
+  "authorship": {
+   "by": "ChatGPT (creative proposals); Claude (native conversion)",
+   "notes": "Native launch inputs translated mechanically from the reviewed baseline's provisional launch plan; no content authored."
+  },
+  "critical": {
+   "by": "Claude (conversion self-check; not an independent review)",
+   "notes": "Checked exact occurrence, calendar and place matches; independent critical review by Codex required before activation."
+  }
+ }
+}

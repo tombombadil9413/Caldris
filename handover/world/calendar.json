@@ -1,0 +1,103 @@
+[
+ {
+  "anchor": {
+   "day": 14,
+   "month": 1,
+   "second": 28800,
+   "weekday": 5,
+   "year": 412
+  },
+  "day_seconds": 86400,
+  "epoch_year": 412,
+  "festivals": [
+   {
+    "day": 20,
+    "month": 4,
+    "name": "Midsummer Day"
+   },
+   {
+    "day": 1,
+    "month": 7,
+    "name": "Reaping Fair"
+   }
+  ],
+  "id": "calendar.caldric",
+  "months": [
+   {
+    "days": 30,
+    "name": "Thawing",
+    "season": "spring"
+   },
+   {
+    "days": 30,
+    "name": "Seedtide",
+    "season": "spring"
+   },
+   {
+    "days": 30,
+    "name": "Bloom",
+    "season": "spring"
+   },
+   {
+    "days": 30,
+    "name": "Highsun",
+    "season": "summer"
+   },
+   {
+    "days": 30,
+    "name": "Emberfall",
+    "season": "summer"
+   },
+   {
+    "days": 30,
+    "name": "Harvestwake",
+    "season": "summer"
+   },
+   {
+    "days": 30,
+    "name": "Reaping",
+    "season": "autumn"
+   },
+   {
+    "days": 30,
+    "name": "Fading",
+    "season": "autumn"
+   },
+   {
+    "days": 30,
+    "name": "Mistmoot",
+    "season": "autumn"
+   },
+   {
+    "days": 30,
+    "name": "Frostfall",
+    "season": "winter"
+   },
+   {
+    "days": 30,
+    "name": "Deepwinter",
+    "season": "winter"
+   },
+   {
+    "days": 30,
+    "name": "Longnight",
+    "season": "winter"
+   },
+   {
+    "days": 5,
+    "name": "Ashen Days",
+    "season": "winter"
+   }
+  ],
+  "name": "Caldric calendar",
+  "version": 1,
+  "weekdays": [
+   "Sun-day",
+   "Fairday",
+   "Haddorday",
+   "Merithday",
+   "Calvosday",
+   "Irielday"
+  ]
+ }
+]

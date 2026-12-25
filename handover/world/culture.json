@@ -1,0 +1,219 @@
+[
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.riverborn",
+   "ancestry.beastkin",
+   "ancestry.draconic",
+   "ancestry.halfling"
+  ],
+  "customs": "Shipboard shares, painted door lintels and funeral lamps set afloat in sheltered water.",
+  "id": "culture.coast",
+  "languages": [
+   "Caldric",
+   "Maressan"
+  ],
+  "name": "Sapphire littoral",
+  "regions": [
+   "region.selvarra",
+   "region.isles"
+  ],
+  "social_order": "Merchant houses finance elected ward councils; sailors bargain collectively; estates rely on seasonal labor and disputed debt contracts.",
+  "tensions": "Debt bondage, tariffs, harbor safety, plantation land and creditors’ voting influence.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.halfling",
+   "ancestry.mixed_heritage",
+   "ancestry.beastkin"
+  ],
+  "customs": "Market-day vows, bread gifts on new leases, mill and orchard festivals. Disputes heard publicly at reeve benches.",
+  "id": "culture.elm",
+  "languages": [
+   "Caldric",
+   "Elm cant"
+  ],
+  "name": "Elmfolk",
+  "regions": [
+   "region.elmsreach"
+  ],
+  "social_order": "Households, guilds and landed estates coexist with town franchises. Church schools are common; independent physicians compete with temple healers.",
+  "tensions": "Debate over crown succession, rural rents and licensed magic. No legal ancestry exclusions.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.dwarf",
+   "ancestry.human",
+   "ancestry.orc"
+  ],
+  "customs": "Apprentices present a finished object and account of mistakes. Disputed oaths are inscribed only after witnesses agree.",
+  "id": "culture.holds",
+  "languages": [
+   "Caldric",
+   "Khazmoric"
+  ],
+  "name": "Khazmor covenant",
+  "regions": [
+   "region.holds",
+   "region.dravenholt"
+  ],
+  "social_order": "Independent hold assemblies, hereditary craft archives, elected tunnel stewards.",
+  "tensions": "Long memory of the 302 collapse and disagreement about foreign research.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.elf",
+   "ancestry.dwarf",
+   "ancestry.riverborn",
+   "ancestry.mixed_heritage"
+  ],
+  "customs": "Neutral feast tables, public petitions read at midday, pilgrims trade seal impressions.",
+  "id": "culture.lake",
+  "languages": [
+   "Caldric",
+   "Maressan",
+   "Serenic"
+  ],
+  "name": "Imperial lakeland",
+  "regions": [
+   "region.regency",
+   "region.hollowmere"
+  ],
+  "social_order": "Regency officers, district councils, chartered guilds, watermen and independent abbey houses.",
+  "tensions": "Neutrality is expensive; archive access, customs revenue and relief obligations compete.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.orc",
+   "ancestry.beastkin",
+   "ancestry.halfling"
+  ],
+  "customs": "Two-sided fair days and shared livestock marks; families often maintain kin across the border.",
+  "id": "culture.march",
+  "languages": [
+   "Caldric",
+   "Kesh speech"
+  ],
+  "name": "Westering marchers",
+  "regions": [
+   "region.kesh",
+   "region.elmsreach"
+  ],
+  "social_order": "Village councils, sworn road wardens and chartered miners. Neither crown automatically commands a household.",
+  "tensions": "Competing surveys and military taxation make mixed loyalties costly.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.dwarf",
+   "ancestry.orc",
+   "ancestry.draconic"
+  ],
+  "customs": "Winter stores are inventoried communally; names of the lost are spoken at first thaw.",
+  "id": "culture.north",
+  "languages": [
+   "Caldric",
+   "Northern Caldric"
+  ],
+  "name": "Grey River folk",
+  "regions": [
+   "region.dravenholt"
+  ],
+  "social_order": "Tenant farms, jarldoms, craft halls and public muster obligations; wardens have separate oath law.",
+  "tensions": "Defense tithe competes with household survival and maintenance of mines.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.elf",
+   "ancestry.fae_blooded",
+   "ancestry.mixed_heritage"
+  ],
+  "customs": "Public demonstrations at the end of term, signed citations, heated tea in lecture courtyards.",
+  "id": "culture.spire",
+  "languages": [
+   "Caldric",
+   "Serenic"
+  ],
+  "name": "Seren scholarly cities",
+  "regions": [
+   "region.ithrane"
+  ],
+  "social_order": "Conclave representation is tied to accredited magical achievement; town franchises vary. Unkindled households organize mutual teaching.",
+  "tensions": "Eligibility for public power, patents, tuition and access to training.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.beastkin",
+   "ancestry.orc",
+   "ancestry.mixed_heritage"
+  ],
+  "customs": "A guest is watered before questioned; witnesses exchange braided cords when settling a dispute. Herd routes are negotiated each season.",
+  "id": "culture.steppe",
+  "languages": [
+   "Caldric",
+   "Kesh speech"
+  ],
+  "name": "Redgrass clans",
+  "regions": [
+   "region.kesh"
+  ],
+  "social_order": "Clans elect speakers; personal allegiance can change. Permanent markets elect reeves alongside seasonal assemblies.",
+  "tensions": "Fenced wells, new mines and disputed grazing rights divide mobile and settled families.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.human",
+   "ancestry.elf",
+   "ancestry.riverborn",
+   "ancestry.fae_blooded"
+  ],
+  "customs": "Irrigation shares are marked on wooden boards; a meal follows repair of common terraces.",
+  "id": "culture.terrace",
+  "languages": [
+   "Caldric",
+   "Serenic",
+   "Veil speech"
+  ],
+  "name": "Seren terrace communities",
+  "regions": [
+   "region.ithrane",
+   "region.veilwood"
+  ],
+  "social_order": "Water associations and village elders contract with mages rather than yielding ownership to them.",
+  "tensions": "Canal speculation, river rights, urban land purchase and forest boundaries.",
+  "version": 1
+ },
+ {
+  "ancestries": [
+   "ancestry.elf",
+   "ancestry.fae_blooded",
+   "ancestry.human"
+  ],
+  "customs": "Seasonal seed exchanges, witness trees, remembrance of the Sealing through spoken testimony.",
+  "id": "culture.wood",
+  "languages": [
+   "Veil speech",
+   "Caldric"
+  ],
+  "name": "Veilwood households",
+  "regions": [
+   "region.veilwood"
+  ],
+  "social_order": "Court of Thorns adjudicates common forest boundaries; households choose their occupations. Outsiders require passage for ecological reasons.",
+  "tensions": "Isolation versus scholarship; old obligations and younger residents who leave voluntarily.",
+  "version": 1
+ }
+]

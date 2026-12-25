@@ -1,0 +1,734 @@
+[
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.aurelion",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.aurelion-neutral",
+  "kind": "origin",
+  "name": "Regency city resident or visitor",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.brindlewick",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.brindlewick-local",
+  "kind": "origin",
+  "name": "Manor village resident",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.canto-verde",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.canto-verde-household",
+  "kind": "origin",
+  "name": "Estate-country household",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.elm-mouth",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.elm-mouth-arrival",
+  "kind": "origin",
+  "name": "River-port newcomer",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.ironvale",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.ironvale-worker",
+  "kind": "origin",
+  "name": "Hold-country worker",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.ithmar",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.ithmar-study",
+  "kind": "origin",
+  "name": "Scholar or independent practitioner",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.kraygard",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.kraygard-craft",
+  "kind": "origin",
+  "name": "Northern town craft background",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.port-maressa",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.maressa-trade",
+  "kind": "origin",
+  "name": "Harbor resident or new arrival",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.thornbury",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.thornbury-local",
+  "kind": "origin",
+  "name": "Terrace and woodland community",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.tolmun",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.tolmun-clan",
+  "kind": "origin",
+  "name": "Plains community upbringing",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.varrow",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.varrow-town",
+  "kind": "origin",
+  "name": "Resident of a charter town",
+  "tags": [],
+  "version": 1
+ },
+ {
+  "data": {
+   "ancestries": [
+    {
+     "id": "ancestry.beastkin",
+     "version": 1
+    },
+    {
+     "id": "ancestry.draconic",
+     "version": 1
+    },
+    {
+     "id": "ancestry.dwarf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.elf",
+     "version": 1
+    },
+    {
+     "id": "ancestry.fae_blooded",
+     "version": 1
+    },
+    {
+     "id": "ancestry.halfling",
+     "version": 1
+    },
+    {
+     "id": "ancestry.human",
+     "version": 1
+    },
+    {
+     "id": "ancestry.mixed_heritage",
+     "version": 1
+    },
+    {
+     "id": "ancestry.orc",
+     "version": 1
+    },
+    {
+     "id": "ancestry.riverborn",
+     "version": 1
+    }
+   ],
+   "gear": [],
+   "innate_minors": [],
+   "places": [
+    {
+     "id": "place.windmeet",
+     "version": 1
+    }
+   ],
+   "spells": []
+  },
+  "dependencies": [],
+  "id": "origin.windmeet-traveller",
+  "kind": "origin",
+  "name": "Independent caravan visitor",
+  "tags": [],
+  "version": 1
+ }
+]

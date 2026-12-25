@@ -1,0 +1,182 @@
+[
+ {
+  "at": 2764800,
+  "condition": "Independent; disputed contracts listed for hearing",
+  "consequences": "No settlement without adjudication or consent.",
+  "development": "Arbitration clerk issues notices",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.arbitration",
+  "name": "Arbitration clerk issues notices",
+  "scope": "place.port-maressa",
+  "subject": "faction.sails",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 259200,
+  "condition": "Independent; routine beacon inspection due",
+  "consequences": "Actual finding adjudicated before route warning changes.",
+  "development": "Inspection records are delivered to the lantern service",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.beacon-check",
+  "name": "Inspection records are delivered to the lantern service",
+  "scope": "place.bellamar",
+  "subject": "npc.tavio",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 172800,
+  "condition": "Independent; ordinary board update",
+  "consequences": "Unaccepted offers remain opportunities, subject to expiry and changed circumstances.",
+  "development": "Escort terms are posted without presuming acceptance",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.board-offers",
+  "name": "Escort terms are posted without presuming acceptance",
+  "scope": "place.aurelion",
+  "subject": "faction.guild",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 2246400,
+  "condition": "Independent; petition delivered unless withdrawn",
+  "consequences": "A hearing exists, not a guaranteed vote or riot.",
+  "development": "Clerks accept the petition for scheduling",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.civic-hearing",
+  "name": "Clerks accept the petition for scheduling",
+  "scope": "place.ithmar",
+  "subject": "faction.ledger",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 1036800,
+  "condition": "Independent; prepared notices sent unless council lawfully cancels the invitation",
+  "consequences": "Archive and embassy appointments become available, not mandatory quests.",
+  "development": "Invitation to a procedural congress is issued",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.congress-invitation",
+  "name": "Invitation to a procedural congress is issued",
+  "scope": "place.aurelion",
+  "subject": "state.reg",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 777600,
+  "condition": "Independent; send seasonal approach notice",
+  "consequences": "Affected households know of planned movement, not a preordained battle.",
+  "development": "Well compact chair requests hearing",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.herd-notice",
+  "name": "Well compact chair requests hearing",
+  "scope": "place.windmeet",
+  "subject": "faction.clans",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 432000,
+  "condition": "Independent; proposal due unless sponsor withdraws",
+  "consequences": "Notice creates no debt until terms are approved.",
+  "development": "Draft levy presented for hearing",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.levy-notice",
+  "name": "Draft levy presented for hearing",
+  "scope": "place.varrow",
+  "subject": "state.elm",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 1209600,
+  "condition": "Independent; posted registry renewal date",
+  "consequences": "Ordinary applications processed with actual eligibility.",
+  "development": "The registry opens a scheduled inspection window",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.renewal",
+  "name": "The registry opens a scheduled inspection window",
+  "scope": "place.varrow",
+  "subject": "npc.hale",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 604800,
+  "condition": "Independent; cooperative receives report if sheep remain missing",
+  "consequences": "Opportunity exists for a claimant or another crew.",
+  "development": "Owners publish a specific report and bounty inquiry",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.sheep-report",
+  "name": "Owners publish a specific report and bounty inquiry",
+  "scope": "place.brindlewick",
+  "subject": "faction.sheaf",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 1900800,
+  "condition": "Independent; preliminary report scheduled for release",
+  "consequences": "No construction or land sale occurs from release alone.",
+  "development": "Report and objections enter public docket",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.survey-release",
+  "name": "Report and objections enter public docket",
+  "scope": "place.vellmoor",
+  "subject": "faction.canal",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 1296000,
+  "condition": "Independent; assembly hearing announced",
+  "consequences": "No compulsory participation or military movement.",
+  "development": "Arrears petition read in public",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.tithe-hearing",
+  "name": "Arrears petition read in public",
+  "scope": "place.frostmark",
+  "subject": "faction.rusk",
+  "trigger": "absolute",
+  "version": 1
+ },
+ {
+  "at": 1555200,
+  "condition": "Independent; routine signed supply and instrumentation report due unless superseded",
+  "consequences": "Schedule scoped investigation and any actual mandatory maintenance tasks, not a generic world crisis.",
+  "development": "Technical report delivered for private review",
+  "effect": {
+   "kind": "private"
+  },
+  "id": "milestone.ward-report",
+  "name": "Technical report delivered for private review",
+  "scope": "place.kraygard",
+  "subject": "npc.ysolde",
+  "trigger": "absolute",
+  "version": 1
+ }
+]

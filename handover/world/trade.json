@@ -1,0 +1,120 @@
+[
+ {
+  "constraints": "Licensed dangerous goods require manifests.",
+  "goods": [
+   "crystal",
+   "scrolls",
+   "instruments"
+  ],
+  "id": "trade.crystal",
+  "name": "Seren academy route",
+  "routes": [
+   "route.aurelion--ithmar--walk"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Local market demand and river crossings.",
+  "goods": [
+   "grain",
+   "cloth",
+   "medical goods"
+  ],
+  "id": "trade.elm",
+  "name": "Elm provisioning",
+  "routes": [
+   "route.tolmun--varrow--walk",
+   "route.aurelion--tolmun--walk",
+   "route.aurelion--brindlewick--walk"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Oath-road access controlled by wardens.",
+  "goods": [
+   "food",
+   "oil",
+   "iron",
+   "tools"
+  ],
+  "id": "trade.gate",
+  "name": "Gate stores",
+  "routes": [
+   "route.kraygard--ninth-gate--walk"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Seasonal spring floods; neutral tolls apply.",
+  "goods": [
+   "grain",
+   "flour",
+   "wool"
+  ],
+  "id": "trade.grain",
+  "name": "Imperial grain road",
+  "routes": [
+   "route.aurelion--brindlewick--walk"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Access to remounts depends on contracts and water.",
+  "goods": [
+   "horses",
+   "felt",
+   "salt"
+  ],
+  "id": "trade.horse",
+  "name": "Kesh remount road",
+  "routes": [
+   "route.aurelion--tolmun--walk"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Winter closures and disputed Warden assessments.",
+  "goods": [
+   "iron",
+   "timber",
+   "grain"
+  ],
+  "id": "trade.iron",
+  "name": "Northern tithe road",
+  "routes": [
+   "route.aurelion--kraygard--walk"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Directed boat schedules and customs inspections.",
+  "goods": [
+   "glass",
+   "crystals",
+   "sugar",
+   "spices"
+  ],
+  "id": "trade.seren",
+  "name": "Seren water trade",
+  "routes": [
+   "route.ithmar--port-maressa--river"
+  ],
+  "version": 1
+ },
+ {
+  "constraints": "Broken causeway sections and seasonal floods.",
+  "goods": [
+   "spices",
+   "cotton",
+   "salt fish",
+   "letters"
+  ],
+  "id": "trade.south",
+  "name": "Causeway exchange",
+  "routes": [
+   "route.aurelion--ithmar--walk",
+   "route.ithmar--port-maressa--river"
+  ],
+  "version": 1
+ }
+]

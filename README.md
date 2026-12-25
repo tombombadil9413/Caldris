@@ -5,7 +5,8 @@ the narrator. It needs only Python 3.12 or newer. Build **6.0-master-M8.6**, sch
 
 **This version is finished and frozen.** Caldris is being rebuilt from scratch: start with [the handover](handover/HANDOVER.md).
 
-**To play**, read [the launch guide](BETA-LAUNCH.md). The world itself is private and is not in this repository.
+**To play**, read [the launch guide](BETA-LAUNCH.md). The world is in [handover/world](handover/world), and a ready kit is in
+[handover/playable-kit](handover/playable-kit). Both contain story spoilers.
 
 ## Where things are
 
@@ -42,4 +43,4 @@ one that lists its build.
 - State changes go through `transact` or `turn`. An unclear or unsupported action is refused, never guessed.
 - Catalogue data never runs as code.
 - The player approves rule changes and campaign activation.
-- No private world data, saves or DM rulings in Git.
+- Never put passwords or keys in Git.

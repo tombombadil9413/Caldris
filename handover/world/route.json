@@ -1,0 +1,2921 @@
+[
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.elm-mouth",
+  "direction": "both",
+  "distance_m": 48000,
+  "id": "route.ashby-hall--elm-mouth--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ashby Hall – Elm Mouth",
+  "origin": "place.ashby-hall",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ashwell",
+  "direction": "both",
+  "distance_m": 61000,
+  "id": "route.ashcombe--ashwell--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ashcombe – Ashwell",
+  "origin": "place.ashcombe",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.dunmere",
+  "direction": "both",
+  "distance_m": 129000,
+  "id": "route.ashcombe--dunmere--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ashcombe – Dunmere",
+  "origin": "place.ashcombe",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.harrowden",
+  "direction": "both",
+  "distance_m": 65000,
+  "id": "route.ashcombe--harrowden--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ashcombe – Harrowden",
+  "origin": "place.ashcombe",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.saltbridge",
+  "direction": "both",
+  "distance_m": 113000,
+  "id": "route.ashcombe--saltbridge--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ashcombe – Saltbridge",
+  "origin": "place.ashcombe",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.tolmun",
+  "direction": "both",
+  "distance_m": 217000,
+  "id": "route.ashcombe--tolmun--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ashcombe – Tolmun",
+  "origin": "place.ashcombe",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.aurel-s-tomb",
+  "direction": "both",
+  "distance_m": 15000,
+  "id": "route.aurelion--aurel-s-tomb--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Aurelion – Aurel's Tomb",
+  "origin": "place.aurelion",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.brindlewick",
+  "direction": "both",
+  "distance_m": 90000,
+  "id": "route.aurelion--brindlewick--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Brindlewick",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.fallow-cross",
+  "direction": "both",
+  "distance_m": 37000,
+  "id": "route.aurelion--fallow-cross--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Fallow Cross",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Raised imperial road; inspect water levels and detours.",
+  "destination": "place.imperial-causeway",
+  "direction": "both",
+  "distance_m": 170000,
+  "id": "route.aurelion--imperial-causeway--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Imperial Causeway",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ithmar",
+  "direction": "both",
+  "distance_m": 300000,
+  "id": "route.aurelion--ithmar--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Ithmar",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.kraygard",
+  "direction": "both",
+  "distance_m": 450000,
+  "id": "route.aurelion--kraygard--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Kraygard",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.lakeward",
+  "direction": "both",
+  "distance_m": 33000,
+  "id": "route.aurelion--lakeward--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Lakeward",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.marble-end",
+  "direction": "both",
+  "distance_m": 41000,
+  "id": "route.aurelion--marble-end--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Marble End",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.sealbridge",
+  "direction": "both",
+  "distance_m": 62000,
+  "id": "route.aurelion--sealbridge--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Sealbridge",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.tolmun",
+  "direction": "both",
+  "distance_m": 330000,
+  "id": "route.aurelion--tolmun--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion – Tolmun",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.vey-s-rest",
+  "direction": "both",
+  "distance_m": 85000,
+  "id": "route.aurelion--vey-s-rest--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Aurelion – Vey's Rest",
+  "origin": "place.aurelion",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Public gate and street access; actual closures and legal permissions govern.",
+  "destination": "place.aurelion.guild",
+  "direction": "both",
+  "distance_m": 100,
+  "id": "route.aurelion.approach",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Aurelion public approach",
+  "origin": "place.aurelion",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.aurelion.archive",
+  "direction": "both",
+  "distance_m": 810,
+  "id": "route.aurelion.guild--archive",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Charter Square – Imperial Archive",
+  "origin": "place.aurelion.guild",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.aurelion.council",
+  "direction": "both",
+  "distance_m": 950,
+  "id": "route.aurelion.guild--council",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Charter Square – Hollow Throne Precinct",
+  "origin": "place.aurelion.guild",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.aurelion.embassy",
+  "direction": "both",
+  "distance_m": 910,
+  "id": "route.aurelion.guild--embassy",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Charter Square – Five Embassies",
+  "origin": "place.aurelion.guild",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.aurelion.lake",
+  "direction": "both",
+  "distance_m": 940,
+  "id": "route.aurelion.guild--lake",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Charter Square – Lake Quays",
+  "origin": "place.aurelion.guild",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.aurelion.undercroft",
+  "direction": "both",
+  "distance_m": 900,
+  "id": "route.aurelion.guild--undercroft",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Charter Square – Lower Arcades",
+  "origin": "place.aurelion.guild",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.barrow-king-s-mound",
+  "direction": "both",
+  "distance_m": 9000,
+  "id": "route.barrow-downs--barrow-king-s-mound--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Barrow Downs – Barrow King's Mound",
+  "origin": "place.barrow-downs",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.rootcellar",
+  "direction": "both",
+  "distance_m": 5000,
+  "id": "route.brakewood--rootcellar--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Brakewood – Rootcellar",
+  "origin": "place.brakewood",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.brakewood",
+  "direction": "both",
+  "distance_m": 13000,
+  "id": "route.brindlewick--brakewood--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Brindlewick – Brakewood",
+  "origin": "place.brindlewick",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.coldharbour",
+  "direction": "both",
+  "distance_m": 30000,
+  "id": "route.brindlewick--coldharbour--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Brindlewick – Coldharbour",
+  "origin": "place.brindlewick",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.fenwick-mill",
+  "direction": "both",
+  "distance_m": 25000,
+  "id": "route.brindlewick--fenwick-mill--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Brindlewick – Fenwick Mill",
+  "origin": "place.brindlewick",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.greyhallow",
+  "direction": "both",
+  "distance_m": 60000,
+  "id": "route.brindlewick--greyhallow--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Brindlewick – Greyhallow",
+  "origin": "place.brindlewick",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.wending-stones",
+  "direction": "both",
+  "distance_m": 2000,
+  "id": "route.brindlewick--wending-stones--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Brindlewick – Wending Stones",
+  "origin": "place.brindlewick",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.elm-mouth",
+  "direction": "both",
+  "distance_m": 151000,
+  "id": "route.canto-verde--elm-mouth--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Canto Verde – Elm Mouth",
+  "origin": "place.canto-verde",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.faro-basso",
+  "direction": "both",
+  "distance_m": 64000,
+  "id": "route.canto-verde--faro-basso--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Canto Verde – Faro Basso",
+  "origin": "place.canto-verde",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.pietra-sale",
+  "direction": "both",
+  "distance_m": 79000,
+  "id": "route.canto-verde--pietra-sale--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Canto Verde – Pietra Sale",
+  "origin": "place.canto-verde",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.copper-cairn",
+  "direction": "both",
+  "distance_m": 57000,
+  "id": "route.cinderfall--copper-cairn--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Cinderfall – Copper Cairn",
+  "origin": "place.cinderfall",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ostra-s-crossing",
+  "direction": "both",
+  "distance_m": 119000,
+  "id": "route.cinderfall--ostra-s-crossing--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Cinderfall – Ostra's Crossing",
+  "origin": "place.cinderfall",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.hensford",
+  "direction": "both",
+  "distance_m": 32000,
+  "id": "route.coldharbour--hensford--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Coldharbour – Hensford",
+  "origin": "place.coldharbour",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.eastmere",
+  "direction": "both",
+  "distance_m": 89000,
+  "id": "route.copperhill--eastmere--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Copperhill – Eastmere",
+  "origin": "place.copperhill",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.westfold",
+  "direction": "both",
+  "distance_m": 77000,
+  "id": "route.dunmere--westfold--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Dunmere – Westfold",
+  "origin": "place.dunmere",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ashless-kiln",
+  "direction": "both",
+  "distance_m": 116000,
+  "id": "route.duskhollow--ashless-kiln--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Duskhollow – Ashless Kiln",
+  "origin": "place.duskhollow",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.imperial-causeway",
+  "direction": "both",
+  "distance_m": 44000,
+  "id": "route.duskhollow--imperial-causeway--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Duskhollow – Imperial Causeway",
+  "origin": "place.duskhollow",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.marshlight",
+  "direction": "both",
+  "distance_m": 40000,
+  "id": "route.duskhollow--marshlight--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Duskhollow – Marshlight",
+  "origin": "place.duskhollow",
+  "terrain": "swamp",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.sable-pool",
+  "direction": "both",
+  "distance_m": 116000,
+  "id": "route.duskhollow--sable-pool--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Duskhollow – Sable Pool",
+  "origin": "place.duskhollow",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.mallowbank",
+  "direction": "both",
+  "distance_m": 42000,
+  "id": "route.elm-mouth--mallowbank--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Elm Mouth – Mallowbank",
+  "origin": "place.elm-mouth",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Coastal shipping; distance is draft calibration, not old Varrow-to-coast combined journey.",
+  "destination": "place.port-maressa",
+  "direction": "both",
+  "distance_m": 600000,
+  "id": "route.elm-mouth--port-maressa--sail",
+  "modes": [
+   "sail"
+  ],
+  "name": "Elm Mouth – Port Maressa",
+  "origin": "place.elm-mouth",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Upstream Elm; vessel speed convention pending.",
+  "destination": "place.varrow",
+  "direction": "forward",
+  "distance_m": 120000,
+  "id": "route.elm-mouth--varrow--river",
+  "modes": [
+   "river"
+  ],
+  "name": "Elm Mouth – Varrow",
+  "origin": "place.elm-mouth",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.old-wayhouse",
+  "direction": "both",
+  "distance_m": 14000,
+  "id": "route.fenwick-mill--old-wayhouse--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Fenwick Mill – Old Wayhouse",
+  "origin": "place.fenwick-mill",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.black-spruce",
+  "direction": "both",
+  "distance_m": 104000,
+  "id": "route.frostmark--black-spruce--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Frostmark – Black Spruce",
+  "origin": "place.frostmark",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ironvale",
+  "direction": "both",
+  "distance_m": 336000,
+  "id": "route.frostmark--ironvale--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Frostmark – Ironvale",
+  "origin": "place.frostmark",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.mossbridge",
+  "direction": "both",
+  "distance_m": 184000,
+  "id": "route.frostmark--mossbridge--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Frostmark – Mossbridge",
+  "origin": "place.frostmark",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.mothglass",
+  "direction": "both",
+  "distance_m": 118000,
+  "id": "route.glasswater--mothglass--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Glasswater – Mothglass",
+  "origin": "place.glasswater",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.pale-lens",
+  "direction": "both",
+  "distance_m": 72000,
+  "id": "route.glasswater--pale-lens--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Glasswater – Pale Lens",
+  "origin": "place.glasswater",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Actual permission, weather and safety govern travel.",
+  "destination": "place.prism-halls",
+  "direction": "both",
+  "distance_m": 16000,
+  "id": "route.glasswater--prism-halls",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Glasswater – Prism Halls",
+  "origin": "place.glasswater",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.vellmoor",
+  "direction": "both",
+  "distance_m": 203000,
+  "id": "route.glasswater--vellmoor--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Glasswater – Vellmoor",
+  "origin": "place.glasswater",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.lynton",
+  "direction": "both",
+  "distance_m": 42000,
+  "id": "route.hensford--lynton--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Hensford – Lynton",
+  "origin": "place.hensford",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.hollin-s-watch",
+  "direction": "both",
+  "distance_m": 14000,
+  "id": "route.hollin-s-end--hollin-s-watch--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Hollin's End – Hollin's Watch",
+  "origin": "place.hollin-s-end",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Actual permission, weather and safety govern travel.",
+  "destination": "place.weeping-bridge",
+  "direction": "both",
+  "distance_m": 128000,
+  "id": "route.hollin-s-watch--weeping-bridge",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Hollin's Watch – Weeping Bridge",
+  "origin": "place.hollin-s-watch",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Causeway breaks may require separate detour legs.",
+  "destination": "place.port-maressa",
+  "direction": "both",
+  "distance_m": 190000,
+  "id": "route.imperial-causeway--port-maressa--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Imperial Causeway – Port Maressa",
+  "origin": "place.imperial-causeway",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.sunken-abbey",
+  "direction": "both",
+  "distance_m": 26000,
+  "id": "route.imperial-causeway--sunken-abbey--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Imperial Causeway – Sunken Abbey",
+  "origin": "place.imperial-causeway",
+  "terrain": "swamp",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.khazmor-west",
+  "direction": "both",
+  "distance_m": 107000,
+  "id": "route.ironvale--khazmor-west--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ironvale – Khazmor-West",
+  "origin": "place.ironvale",
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.northmill",
+  "direction": "both",
+  "distance_m": 159000,
+  "id": "route.ironvale--northmill--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ironvale – Northmill",
+  "origin": "place.ironvale",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.slatewick",
+  "direction": "both",
+  "distance_m": 94000,
+  "id": "route.ironvale--slatewick--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ironvale – Slatewick",
+  "origin": "place.ironvale",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.blue-terrace",
+  "direction": "both",
+  "distance_m": 72000,
+  "id": "route.ithmar--blue-terrace--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ithmar – Blue Terrace",
+  "origin": "place.ithmar",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.copperhill",
+  "direction": "both",
+  "distance_m": 104000,
+  "id": "route.ithmar--copperhill--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ithmar – Copperhill",
+  "origin": "place.ithmar",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.duskhollow",
+  "direction": "both",
+  "distance_m": 285000,
+  "id": "route.ithmar--duskhollow--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ithmar – Duskhollow",
+  "origin": "place.ithmar",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.glasswater",
+  "direction": "both",
+  "distance_m": 152000,
+  "id": "route.ithmar--glasswater--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ithmar – Glasswater",
+  "origin": "place.ithmar",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.hearthmeasure",
+  "direction": "both",
+  "distance_m": 100000,
+  "id": "route.ithmar--hearthmeasure--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ithmar – Hearthmeasure",
+  "origin": "place.ithmar",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Downstream Seren; use M6 vessel-speed bounds, subject to customs and access.",
+  "destination": "place.port-maressa",
+  "direction": "forward",
+  "distance_m": 380000,
+  "id": "route.ithmar--port-maressa--river",
+  "modes": [
+   "river"
+  ],
+  "name": "Ithmar – Port Maressa",
+  "origin": "place.ithmar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.quillbank",
+  "direction": "both",
+  "distance_m": 83000,
+  "id": "route.ithmar--quillbank--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ithmar – Quillbank",
+  "origin": "place.ithmar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.serenwatch",
+  "direction": "both",
+  "distance_m": 164000,
+  "id": "route.ithmar--serenwatch--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ithmar – Serenwatch",
+  "origin": "place.ithmar",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.veilwood-edge",
+  "direction": "both",
+  "distance_m": 120000,
+  "id": "route.ithmar--veilwood-edge--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ithmar – Veilwood Edge",
+  "origin": "place.ithmar",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Public gate and street access; actual closures and legal permissions govern.",
+  "destination": "place.ithmar.civic",
+  "direction": "both",
+  "distance_m": 100,
+  "id": "route.ithmar.approach",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ithmar public approach",
+  "origin": "place.ithmar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.ithmar.commons",
+  "direction": "both",
+  "distance_m": 600,
+  "id": "route.ithmar.civic--commons",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Civic Terrace – Lower Commons",
+  "origin": "place.ithmar.civic",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.ithmar.glass",
+  "direction": "both",
+  "distance_m": 1290,
+  "id": "route.ithmar.civic--glass",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Civic Terrace – Glass Quarter",
+  "origin": "place.ithmar.civic",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.ithmar.landing",
+  "direction": "both",
+  "distance_m": 1200,
+  "id": "route.ithmar.civic--landing",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Civic Terrace – Seren Landing",
+  "origin": "place.ithmar.civic",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.ithmar.spire",
+  "direction": "both",
+  "distance_m": 1060,
+  "id": "route.ithmar.civic--spire",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Civic Terrace – The Spire",
+  "origin": "place.ithmar.civic",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ironroot-deep",
+  "direction": "both",
+  "distance_m": 30000,
+  "id": "route.khazmor-west--ironroot-deep--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Khazmor-West – Ironroot Deep",
+  "origin": "place.khazmor-west",
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.bear-s-hearth",
+  "direction": "both",
+  "distance_m": 163000,
+  "id": "route.kraygard--bear-s-hearth--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Kraygard – Bear's Hearth",
+  "origin": "place.kraygard",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.firshield",
+  "direction": "both",
+  "distance_m": 122000,
+  "id": "route.kraygard--firshield--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Kraygard – Firshield",
+  "origin": "place.kraygard",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.frostmark",
+  "direction": "both",
+  "distance_m": 546000,
+  "id": "route.kraygard--frostmark--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Kraygard – Frostmark",
+  "origin": "place.kraygard",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.hollin-s-end",
+  "direction": "both",
+  "distance_m": 121000,
+  "id": "route.kraygard--hollin-s-end--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Kraygard – Hollin's End",
+  "origin": "place.kraygard",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ironvale",
+  "direction": "both",
+  "distance_m": 245000,
+  "id": "route.kraygard--ironvale--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Kraygard – Ironvale",
+  "origin": "place.kraygard",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ninth-gate",
+  "direction": "both",
+  "distance_m": 150000,
+  "id": "route.kraygard--ninth-gate--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Kraygard – Ninth Gate",
+  "origin": "place.kraygard",
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.rimeford",
+  "direction": "both",
+  "distance_m": 149000,
+  "id": "route.kraygard--rimeford--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Kraygard – Rimeford",
+  "origin": "place.kraygard",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.snowgate",
+  "direction": "both",
+  "distance_m": 87000,
+  "id": "route.kraygard--snowgate--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Kraygard – Snowgate",
+  "origin": "place.kraygard",
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.sorrowmere",
+  "direction": "both",
+  "distance_m": 220000,
+  "id": "route.kraygard--sorrowmere--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Kraygard – Sorrowmere",
+  "origin": "place.kraygard",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Public gate and street access; actual closures and legal permissions govern.",
+  "destination": "place.kraygard.muster",
+  "direction": "both",
+  "distance_m": 100,
+  "id": "route.kraygard.approach",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Kraygard public approach",
+  "origin": "place.kraygard",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.kraygard.forge",
+  "direction": "both",
+  "distance_m": 800,
+  "id": "route.kraygard.muster--forge",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Muster Square – North Forge",
+  "origin": "place.kraygard.muster",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.kraygard.hearth",
+  "direction": "both",
+  "distance_m": 590,
+  "id": "route.kraygard.muster--hearth",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Muster Square – Hearth Ward",
+  "origin": "place.kraygard.muster",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.kraygard.keep",
+  "direction": "both",
+  "distance_m": 780,
+  "id": "route.kraygard.muster--keep",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Muster Square – Kray Keep",
+  "origin": "place.kraygard.muster",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.kraygard.river",
+  "direction": "both",
+  "distance_m": 720,
+  "id": "route.kraygard.muster--river",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Muster Square – Grey Landing",
+  "origin": "place.kraygard.muster",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.varrow",
+  "direction": "both",
+  "distance_m": 46000,
+  "id": "route.lynton--varrow--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Lynton – Varrow",
+  "origin": "place.lynton",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.cala-bruna",
+  "direction": "both",
+  "distance_m": 92000,
+  "id": "route.miravento--cala-bruna--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Miravento – Cala Bruna",
+  "origin": "place.miravento",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.lago-cane",
+  "direction": "both",
+  "distance_m": 104000,
+  "id": "route.miravento--lago-cane--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Miravento – Lago Cane",
+  "origin": "place.miravento",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.riva-bianca",
+  "direction": "both",
+  "distance_m": 83000,
+  "id": "route.miravento--riva-bianca--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Miravento – Riva Bianca",
+  "origin": "place.miravento",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Extraordinary danger; access controlled by Wardens.",
+  "destination": "place.ember-pit",
+  "direction": "both",
+  "distance_m": 15000,
+  "id": "route.ninth-gate--ember-pit--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Ninth Gate – Ember Pit",
+  "origin": "place.ninth-gate",
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.fox-hollow",
+  "direction": "both",
+  "distance_m": 61000,
+  "id": "route.ostra-s-crossing--fox-hollow--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Ostra's Crossing – Fox Hollow",
+  "origin": "place.ostra-s-crossing",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.redwater",
+  "direction": "both",
+  "distance_m": 170000,
+  "id": "route.ostra-s-crossing--redwater--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ostra's Crossing – Redwater",
+  "origin": "place.ostra-s-crossing",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.white-rein",
+  "direction": "both",
+  "distance_m": 138000,
+  "id": "route.ostra-s-crossing--white-rein--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Ostra's Crossing – White Rein",
+  "origin": "place.ostra-s-crossing",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.serenwatch",
+  "direction": "both",
+  "distance_m": 294000,
+  "id": "route.pale-reach--serenwatch--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Pale Reach – Serenwatch",
+  "origin": "place.pale-reach",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.silver-rill",
+  "direction": "both",
+  "distance_m": 156000,
+  "id": "route.pale-reach--silver-rill--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Pale Reach – Silver Rill",
+  "origin": "place.pale-reach",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.wolfsfen",
+  "direction": "both",
+  "distance_m": 85000,
+  "id": "route.pale-reach--wolfsfen--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Pale Reach – Wolfsfen",
+  "origin": "place.pale-reach",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.canto-verde",
+  "direction": "both",
+  "distance_m": 134000,
+  "id": "route.port-maressa--canto-verde--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Port Maressa – Canto Verde",
+  "origin": "place.port-maressa",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Upstream Seren; old 25 km/day rate conflicts with M6 minimum 50; authoring review required.",
+  "destination": "place.ithmar",
+  "direction": "forward",
+  "distance_m": 380000,
+  "id": "route.port-maressa--ithmar--river",
+  "modes": [
+   "river"
+  ],
+  "name": "Port Maressa – Ithmar",
+  "origin": "place.port-maressa",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.kettle-cove",
+  "direction": "both",
+  "distance_m": 95000,
+  "id": "route.port-maressa--kettle-cove--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Port Maressa – Kettle Cove",
+  "origin": "place.port-maressa",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.marsh-quay",
+  "direction": "both",
+  "distance_m": 81000,
+  "id": "route.port-maressa--marsh-quay--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Port Maressa – Marsh Quay",
+  "origin": "place.port-maressa",
+  "terrain": "swamp",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.san-orsano",
+  "direction": "both",
+  "distance_m": 145000,
+  "id": "route.port-maressa--san-orsano--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Port Maressa – San Orsano",
+  "origin": "place.port-maressa",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.vela-sarda",
+  "direction": "both",
+  "distance_m": 174000,
+  "id": "route.port-maressa--vela-sarda--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Port Maressa – Vela Sarda",
+  "origin": "place.port-maressa",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.vigna-rossa",
+  "direction": "both",
+  "distance_m": 78000,
+  "id": "route.port-maressa--vigna-rossa--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Port Maressa – Vigna Rossa",
+  "origin": "place.port-maressa",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Public gate and street access; actual closures and legal permissions govern.",
+  "destination": "place.port-maressa.bazaar",
+  "direction": "both",
+  "distance_m": 100,
+  "id": "route.port-maressa.approach",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Port Maressa public approach",
+  "origin": "place.port-maressa",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.port-maressa.docks",
+  "direction": "both",
+  "distance_m": 1170,
+  "id": "route.port-maressa.bazaar--docks",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Spice Bazaar – Outer Quays",
+  "origin": "place.port-maressa.bazaar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.port-maressa.lamps",
+  "direction": "both",
+  "distance_m": 720,
+  "id": "route.port-maressa.bazaar--lamps",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Spice Bazaar – Lantern Ward",
+  "origin": "place.port-maressa.bazaar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.port-maressa.sail",
+  "direction": "both",
+  "distance_m": 1420,
+  "id": "route.port-maressa.bazaar--sail",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Spice Bazaar – Free Sail Row",
+  "origin": "place.port-maressa.bazaar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.port-maressa.senate",
+  "direction": "both",
+  "distance_m": 1120,
+  "id": "route.port-maressa.bazaar--senate",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Spice Bazaar – Concord Terrace",
+  "origin": "place.port-maressa.bazaar",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.briar-cairn",
+  "direction": "both",
+  "distance_m": 89000,
+  "id": "route.redcap--briar-cairn--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Redcap – Briar Cairn",
+  "origin": "place.redcap",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.dry-spur",
+  "direction": "both",
+  "distance_m": 78000,
+  "id": "route.redwater--dry-spur--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Redwater – Dry Spur",
+  "origin": "place.redwater",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ochre-wells",
+  "direction": "both",
+  "distance_m": 123000,
+  "id": "route.redwater--ochre-wells--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Redwater – Ochre Wells",
+  "origin": "place.redwater",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.saltpan",
+  "direction": "both",
+  "distance_m": 68000,
+  "id": "route.saltbridge--saltpan--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Saltbridge – Saltpan",
+  "origin": "place.saltbridge",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.salt-maw",
+  "direction": "both",
+  "distance_m": 7000,
+  "id": "route.saltpan--salt-maw--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Saltpan – Salt Maw",
+  "origin": "place.saltpan",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.mira-ponte",
+  "direction": "both",
+  "distance_m": 95000,
+  "id": "route.san-orsano--mira-ponte--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "San Orsano – Mira Ponte",
+  "origin": "place.san-orsano",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.oliva",
+  "direction": "both",
+  "distance_m": 58000,
+  "id": "route.san-orsano--oliva--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "San Orsano – Oliva",
+  "origin": "place.san-orsano",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.saffron-wells",
+  "direction": "both",
+  "distance_m": 106000,
+  "id": "route.san-orsano--saffron-wells--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "San Orsano – Saffron Wells",
+  "origin": "place.san-orsano",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.vela-sarda",
+  "direction": "both",
+  "distance_m": 111000,
+  "id": "route.san-orsano--vela-sarda--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "San Orsano – Vela Sarda",
+  "origin": "place.san-orsano",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.mist-stair",
+  "direction": "both",
+  "distance_m": 178000,
+  "id": "route.serenwatch--mist-stair--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Serenwatch – Mist Stair",
+  "origin": "place.serenwatch",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.starwell",
+  "direction": "both",
+  "distance_m": 75000,
+  "id": "route.serenwatch--starwell--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Serenwatch – Starwell",
+  "origin": "place.serenwatch",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.thornbury",
+  "direction": "both",
+  "distance_m": 214000,
+  "id": "route.serenwatch--thornbury--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Serenwatch – Thornbury",
+  "origin": "place.serenwatch",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.cold-tarn",
+  "direction": "both",
+  "distance_m": 112000,
+  "id": "route.sorrowmere--cold-tarn--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Sorrowmere – Cold Tarn",
+  "origin": "place.sorrowmere",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.eiderbank",
+  "direction": "both",
+  "distance_m": 65000,
+  "id": "route.sorrowmere--eiderbank--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Sorrowmere – Eiderbank",
+  "origin": "place.sorrowmere",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.khazmor-east",
+  "direction": "both",
+  "distance_m": 169000,
+  "id": "route.sorrowmere--khazmor-east--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Sorrowmere – Khazmor-East",
+  "origin": "place.sorrowmere",
+  "terrain": "mountains",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.pale-reach",
+  "direction": "both",
+  "distance_m": 266000,
+  "id": "route.sorrowmere--pale-reach--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Sorrowmere – Pale Reach",
+  "origin": "place.sorrowmere",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ashby-hall",
+  "direction": "both",
+  "distance_m": 27000,
+  "id": "route.stallford--ashby-hall--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Stallford – Ashby Hall",
+  "origin": "place.stallford",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.thornwold",
+  "direction": "both",
+  "distance_m": 44000,
+  "id": "route.thornbury--thornwold--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Thornbury – Thornwold",
+  "origin": "place.thornbury",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Actual permission, weather and safety govern travel.",
+  "destination": "place.thessalys-tower",
+  "direction": "both",
+  "distance_m": 14000,
+  "id": "route.thornwold--thessalys-tower",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Thornwold – Thessaly’s Tower",
+  "origin": "place.thornwold",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.thornwold-hollow",
+  "direction": "both",
+  "distance_m": 18000,
+  "id": "route.thornwold--thornwold-hollow--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Thornwold – Thornwold Hollow",
+  "origin": "place.thornwold",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.cinderfall",
+  "direction": "both",
+  "distance_m": 167000,
+  "id": "route.tolmun--cinderfall--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Cinderfall",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.grey-mane-ford",
+  "direction": "both",
+  "distance_m": 209000,
+  "id": "route.tolmun--grey-mane-ford--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Grey Mane Ford",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.nettle-post",
+  "direction": "both",
+  "distance_m": 77000,
+  "id": "route.tolmun--nettle-post--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Nettle Post",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ostra-s-crossing",
+  "direction": "both",
+  "distance_m": 285000,
+  "id": "route.tolmun--ostra-s-crossing--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Ostra's Crossing",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.redcap",
+  "direction": "both",
+  "distance_m": 70000,
+  "id": "route.tolmun--redcap--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Tolmun – Redcap",
+  "origin": "place.tolmun",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.three-winds",
+  "direction": "both",
+  "distance_m": 135000,
+  "id": "route.tolmun--three-winds--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Three Winds",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.varrow",
+  "direction": "both",
+  "distance_m": 260000,
+  "id": "route.tolmun--varrow--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Varrow",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.windmeet",
+  "direction": "both",
+  "distance_m": 329000,
+  "id": "route.tolmun--windmeet--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun – Windmeet",
+  "origin": "place.tolmun",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Public gate and street access; actual closures and legal permissions govern.",
+  "destination": "place.tolmun.ring",
+  "direction": "both",
+  "distance_m": 100,
+  "id": "route.tolmun.approach",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Tolmun public approach",
+  "origin": "place.tolmun",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.tolmun.corral",
+  "direction": "both",
+  "distance_m": 740,
+  "id": "route.tolmun.ring--corral",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Assembly Ring – Remount Yards",
+  "origin": "place.tolmun.ring",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.tolmun.market",
+  "direction": "both",
+  "distance_m": 550,
+  "id": "route.tolmun.ring--market",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Assembly Ring – Felt Market",
+  "origin": "place.tolmun.ring",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.tolmun.road",
+  "direction": "both",
+  "distance_m": 970,
+  "id": "route.tolmun.ring--road",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Assembly Ring – Road Gate",
+  "origin": "place.tolmun.ring",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.tolmun.water",
+  "direction": "both",
+  "distance_m": 590,
+  "id": "route.tolmun.ring--water",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "Assembly Ring – Common Well",
+  "origin": "place.tolmun.ring",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.alderford",
+  "direction": "both",
+  "distance_m": 37000,
+  "id": "route.varrow--alderford--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Varrow – Alderford",
+  "origin": "place.varrow",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ashcombe",
+  "direction": "both",
+  "distance_m": 147000,
+  "id": "route.varrow--ashcombe--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse"
+  ],
+  "name": "Varrow – Ashcombe",
+  "origin": "place.varrow",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Downstream Elm; subject to barge schedule.",
+  "destination": "place.elm-mouth",
+  "direction": "forward",
+  "distance_m": 120000,
+  "id": "route.varrow--elm-mouth--river",
+  "modes": [
+   "river"
+  ],
+  "name": "Varrow – Elm Mouth",
+  "origin": "place.varrow",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.stallford",
+  "direction": "both",
+  "distance_m": 45000,
+  "id": "route.varrow--stallford--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Varrow – Stallford",
+  "origin": "place.varrow",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.wheatmere",
+  "direction": "both",
+  "distance_m": 70000,
+  "id": "route.varrow--wheatmere--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Varrow – Wheatmere",
+  "origin": "place.varrow",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.whitestone",
+  "direction": "both",
+  "distance_m": 75000,
+  "id": "route.varrow--whitestone--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Varrow – Whitestone",
+  "origin": "place.varrow",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Public gate and street access; actual closures and legal permissions govern.",
+  "destination": "place.varrow.square",
+  "direction": "both",
+  "distance_m": 100,
+  "id": "route.varrow.approach",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Varrow public approach",
+  "origin": "place.varrow",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Approach to public entrance, not automatic admission.",
+  "destination": "place.varrow.clinic",
+  "direction": "both",
+  "distance_m": 37,
+  "id": "route.varrow.cathedral--clinic",
+  "modes": [
+   "walk"
+  ],
+  "name": "Physicians’ Hall public entrance",
+  "origin": "place.varrow.cathedral",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Approach to public entrance, not automatic admission.",
+  "destination": "place.varrow.talm",
+  "direction": "both",
+  "distance_m": 50,
+  "id": "route.varrow.fairfield--talm",
+  "modes": [
+   "walk"
+  ],
+  "name": "Talm’s Ward Workshop public entrance",
+  "origin": "place.varrow.fairfield",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Approach to public entrance, not automatic admission.",
+  "destination": "place.varrow.bell-book",
+  "direction": "both",
+  "distance_m": 29,
+  "id": "route.varrow.old-vael--bell-book",
+  "modes": [
+   "walk"
+  ],
+  "name": "Bell & Book public entrance",
+  "origin": "place.varrow.old-vael",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Approach to public entrance, not automatic admission.",
+  "destination": "place.varrow.mags-stall",
+  "direction": "both",
+  "distance_m": 23,
+  "id": "route.varrow.riverside--mags-stall",
+  "modes": [
+   "walk"
+  ],
+  "name": "Mags’s Produce Stall public entrance",
+  "origin": "place.varrow.riverside",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.burrows",
+  "direction": "both",
+  "distance_m": 1180,
+  "id": "route.varrow.square--burrows",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – The Burrows",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.cathedral",
+  "direction": "both",
+  "distance_m": 840,
+  "id": "route.varrow.square--cathedral",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – Cathedral and Physicians' Hall",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.crownhill",
+  "direction": "both",
+  "distance_m": 1070,
+  "id": "route.varrow.square--crownhill",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – Crownhill",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.fairfield",
+  "direction": "both",
+  "distance_m": 840,
+  "id": "route.varrow.square--fairfield",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – Fairfield and Lamp Row",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Approach to public entrance, not automatic admission.",
+  "destination": "place.varrow.guildhall",
+  "direction": "both",
+  "distance_m": 40,
+  "id": "route.varrow.square--guildhall",
+  "modes": [
+   "walk"
+  ],
+  "name": "Varrow Guild Hall public entrance",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.hammer-lane",
+  "direction": "both",
+  "distance_m": 780,
+  "id": "route.varrow.square--hammer-lane",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – Hammer Lane",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.old-vael",
+  "direction": "both",
+  "distance_m": 800,
+  "id": "route.varrow.square--old-vael",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – Old Vael",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Approach to public entrance, not automatic admission.",
+  "destination": "place.varrow.oriel",
+  "direction": "both",
+  "distance_m": 41,
+  "id": "route.varrow.square--oriel",
+  "modes": [
+   "walk"
+  ],
+  "name": "Oriel’s Scroll Shop public entrance",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary public streets; private entrances require separate permission.",
+  "destination": "place.varrow.riverside",
+  "direction": "both",
+  "distance_m": 960,
+  "id": "route.varrow.square--riverside",
+  "modes": [
+   "walk",
+   "forced"
+  ],
+  "name": "The Square – Riverside",
+  "origin": "place.varrow.square",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Permission or authorized guide required; no automatic right of passage.",
+  "destination": "place.thornhall",
+  "direction": "both",
+  "distance_m": 171000,
+  "id": "route.veilwood-edge--thornhall--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Veilwood Edge – Thornhall",
+  "origin": "place.veilwood-edge",
+  "terrain": "forest",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.bellamar",
+  "direction": "both",
+  "distance_m": 49000,
+  "id": "route.vela-sarda--bellamar--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vela Sarda – Bellamar",
+  "origin": "place.vela-sarda",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.casa-del-vento",
+  "direction": "both",
+  "distance_m": 92000,
+  "id": "route.vela-sarda--casa-del-vento--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vela Sarda – Casa del Vento",
+  "origin": "place.vela-sarda",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.lantern-rock",
+  "direction": "both",
+  "distance_m": 99000,
+  "id": "route.vela-sarda--lantern-rock--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vela Sarda – Lantern Rock",
+  "origin": "place.vela-sarda",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.miravento",
+  "direction": "both",
+  "distance_m": 124000,
+  "id": "route.vela-sarda--miravento--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vela Sarda – Miravento",
+  "origin": "place.vela-sarda",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.tavola",
+  "direction": "both",
+  "distance_m": 46000,
+  "id": "route.vela-sarda--tavola--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vela Sarda – Tavola",
+  "origin": "place.vela-sarda",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.san-orsano",
+  "direction": "both",
+  "distance_m": 64000,
+  "id": "route.vellmoor--san-orsano--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vellmoor – San Orsano",
+  "origin": "place.vellmoor",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.ternbridge",
+  "direction": "both",
+  "distance_m": 82000,
+  "id": "route.vellmoor--ternbridge--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Vellmoor – Ternbridge",
+  "origin": "place.vellmoor",
+  "terrain": "road",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.barrow-downs",
+  "direction": "both",
+  "distance_m": 21000,
+  "id": "route.vey-s-rest--barrow-downs--walk",
+  "modes": [
+   "walk"
+  ],
+  "name": "Vey's Rest – Barrow Downs",
+  "origin": "place.vey-s-rest",
+  "terrain": "hills",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.barleywick",
+  "direction": "both",
+  "distance_m": 113000,
+  "id": "route.whitestone--barleywick--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Whitestone – Barleywick",
+  "origin": "place.whitestone",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.redclay",
+  "direction": "both",
+  "distance_m": 53000,
+  "id": "route.whitestone--redclay--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Whitestone – Redclay",
+  "origin": "place.whitestone",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.bronze-bell",
+  "direction": "both",
+  "distance_m": 101000,
+  "id": "route.windmeet--bronze-bell--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Windmeet – Bronze Bell",
+  "origin": "place.windmeet",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.frostmark",
+  "direction": "both",
+  "distance_m": 258000,
+  "id": "route.windmeet--frostmark--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Windmeet – Frostmark",
+  "origin": "place.windmeet",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.grassglass",
+  "direction": "both",
+  "distance_m": 99000,
+  "id": "route.windmeet--grassglass--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Windmeet – Grassglass",
+  "origin": "place.windmeet",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.long-grazing",
+  "direction": "both",
+  "distance_m": 99000,
+  "id": "route.windmeet--long-grazing--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Windmeet – Long Grazing",
+  "origin": "place.windmeet",
+  "terrain": "open",
+  "version": 1
+ },
+ {
+  "conditions": "Ordinary travel subject to local law and weather.",
+  "destination": "place.tern-s-rest",
+  "direction": "both",
+  "distance_m": 192000,
+  "id": "route.windmeet--tern-s-rest--walk",
+  "modes": [
+   "walk",
+   "forced",
+   "horse",
+   "wagon"
+  ],
+  "name": "Windmeet – Tern's Rest",
+  "origin": "place.windmeet",
+  "terrain": "open",
+  "version": 1
+ }
+]

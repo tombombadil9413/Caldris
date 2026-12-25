@@ -16,7 +16,7 @@ A solo text RPG for a phone. ChatGPT narrates; this program owns dice, numbers a
 - Python 3.12 standard library only. Files depend in one direction: rules, data, state, actions, play.
 - Never invent a roll, a test result or a save. Say what was not tested.
 - Nathaniel is the player. Do not spoil the world in chat, commits or summaries.
-- No world text, saves or secrets in a public repository.
+- World files may be committed. Never commit passwords or keys.
 
 ## Style
 

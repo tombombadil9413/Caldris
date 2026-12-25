@@ -1,0 +1,109 @@
+[
+ {
+  "cultures": [
+   "culture.elm",
+   "culture.march"
+  ],
+  "diplomacy": "Kesh grazing and mines contested; trades grain with Dravenholt and ships with Sel’Varra. It claims imperial legitimacy through descent, not exclusive entitlement.",
+  "economy": "Grain, wool, orchards, mills, physicians, commercial wardwork and cloth. Seasonal floods expose dependence on common embankments.",
+  "government": "Odric III of House Vael reigns; Princess Maelis is acknowledged heir. Great Lords consent to extraordinary levies. Charter towns elect reeves.",
+  "id": "state.elm",
+  "law": "Crown courts, manor leases, town charters. Public licensed spell services and parish schools; no ancestry or same-sex partnership exclusion. Appeals on licensing go to civil benches and church authorities separately.",
+  "name": "Kingdom of Elmsreach",
+  "politics": "The king’s health and authority provoke disputes over whether an imperial bid would protect or impoverish the realm. Maelis seeks restraint; Mallory’s bloc wants an early coronation congress.",
+  "seat": "place.varrow",
+  "territory": [
+   "region.elmsreach"
+  ],
+  "version": 1
+ },
+ {
+  "cultures": [
+   "culture.spire",
+   "culture.terrace"
+  ],
+  "diplomacy": "Claims imperial competence through institutions and records, not blood. Rivalry with Sel’Varra over Seren tolls; Veilwood consent needed for forest works.",
+  "economy": "Crystals, glass, instruments, scrolls, technical expertise and magically managed terraces. River customs constrain exports.",
+  "government": "The Conclave elects its Archmagister and represents accredited orders. A limited number of civic seats speak for nonmagical trades but cannot vote on certain appointments.",
+  "id": "state.ith",
+  "law": "Civil courts regulate fraud, dangerous experiments and water rights. Accredited tuition and public spell contracts; Unkindled reformers contest franchise exclusions.",
+  "name": "Conclave of Ithrane",
+  "politics": "Archmagister Corvane Dellith faces rival economic and academic blocs. Vantaal wants tariff leverage, Kask a canal compact, civic societies public access.",
+  "seat": "place.ithmar",
+  "territory": [
+   "region.ithrane"
+  ],
+  "version": 1
+ },
+ {
+  "cultures": [
+   "culture.steppe",
+   "culture.march"
+  ],
+  "diplomacy": "Opposes new western fences; honors mutual defense with Dravenholt. Imperial legitimacy claimed through a freely renewed covenant.",
+  "economy": "Horses, salt, wool, iron and guides. Nomadic routes supply town markets and remount stations.",
+  "government": "Hetman Rasha Greymane speaks for a seasonally renewed assembly. Clan leaders can refuse their own contributions; permanent towns administer local law.",
+  "id": "state.kesh",
+  "law": "Witnessed restitution, grazing compacts, assembly arbitration and strong prohibitions on involuntary debt service. Passage rights depend on water and season.",
+  "name": "Free Clans of Kesh",
+  "politics": "Settled charter towns want fixed tariffs; mobile herders want open wells. The Hetman’s mandate to vote for an emperor is disputed.",
+  "seat": "place.tolmun",
+  "territory": [
+   "region.kesh"
+  ],
+  "version": 1
+ },
+ {
+  "cultures": [
+   "culture.north",
+   "culture.holds"
+  ],
+  "diplomacy": "Claims legitimacy through guardianship of the Sealing; allied Khazmor holds; seeks tithe renewal without conquest.",
+  "economy": "Iron, timber, furs, trained warders, furnaces and deep transport. Dependence on imported food and lantern oil.",
+  "government": "Warden-Queen Ysolde Kray commands the Gate through a separate defense oath. Jarls hold assemblies and finance local roads.",
+  "id": "state.north",
+  "law": "Muster, tithe and winter stores governed by charter; hazardous ash study restricted. Independent hold law respected under treaty.",
+  "name": "Kingdom of Dravenholt",
+  "politics": "Wardens demand supplies; Rusk calls for enforcement by force; households want protection from requisition. Ysolde seeks a compact with the other realms.",
+  "seat": "place.kraygard",
+  "territory": [
+   "region.dravenholt"
+  ],
+  "version": 1
+ },
+ {
+  "cultures": [
+   "culture.lake"
+  ],
+  "diplomacy": "Maintains embassies for all five kingdoms and treaty recognition of Khazmor and Veilwood. No exclusive right to choose an emperor.",
+  "economy": "Archive and court services, lake fishing, road fees and pilgrimage, dependent on grain imports.",
+  "government": "Lord Regent Severin Ashdown presides over neutral council delegates. Aurelion has no sixth imperial claim; the Crown of Aurel and acknowledgement by three of five sovereign authorities are required for accession under the Concord.",
+  "id": "state.reg",
+  "law": "Neutral charter protects common roads, archives, embassies and local appeal. Independent courts distinguish state agents from private guilds.",
+  "name": "Hollow Throne Regency",
+  "politics": "A deficit and contested voting credentials threaten neutrality. No recognized emperor and no automatic succession timetable.",
+  "seat": "place.aurelion",
+  "territory": [
+   "region.regency"
+  ],
+  "version": 1
+ },
+ {
+  "cultures": [
+   "culture.coast"
+  ],
+  "diplomacy": "Claims imperial legitimacy through solvency and sea access; tariff conflict with Ithrane and debt dispute with Kesh.",
+  "economy": "Shipping, banking, salt fish, cotton, sugar, spices and imported arcane goods. Dependent on navigable Seren and reliable lighthouses.",
+  "government": "Merchant houses nominate the harbor senate; municipal wards elect delegates. Isavel Velloran chairs the current Concord, not a hereditary monarch.",
+  "id": "state.sel",
+  "law": "Commercial courts, ship charters, bonded contracts disputed by free-sail groups. No ancestry bar. Mixed jurisdictions on islands by treaty.",
+  "name": "Merchant Concord of Sel’Varra",
+  "politics": "Old houses seek Regency influence; reformers want transparent accounts and limits on debt bondage. Port safety often loses to quarterly profit.",
+  "seat": "place.port-maressa",
+  "territory": [
+   "region.selvarra",
+   "region.isles"
+  ],
+  "version": 1
+ }
+]

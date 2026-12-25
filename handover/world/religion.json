@@ -1,0 +1,91 @@
+[
+ {
+  "beliefs": "Fortune is a genuine divine presence concerned with contingency and exchange; no promise that profit indicates virtue.",
+  "cultures": [
+   "culture.coast",
+   "culture.lake"
+  ],
+  "id": "religion.fortune",
+  "institutions": "Oath banks, small quay shrines and merchant confraternities; competing charitable and commercial interpretations.",
+  "name": "Lady Fortune",
+  "practices": "A share of voyage profit placed in a communal relief chest; witnesses to risky undertakings.",
+  "version": 1
+ },
+ {
+  "beliefs": "The gods and the living world are distinct. No god owes mortals rescue. The long-lived bear witness when short-lived governments forget.",
+  "cultures": [
+   "culture.wood",
+   "culture.terrace"
+  ],
+  "id": "religion.grove",
+  "institutions": "Household keepers, grove assemblies, wandering witnesses. No separate political citizenship rule.",
+  "name": "Witness of the Living Grove",
+  "practices": "Seasonal tending, mourning trees, oral accounts cross-checked by multiple witnesses.",
+  "version": 1
+ },
+ {
+  "beliefs": "Secular civic tradition rather than worship. Accepts credible divine encounters while rejecting clerical jurisdiction over experimental magic.",
+  "cultures": [
+   "culture.spire",
+   "culture.terrace",
+   "culture.coast"
+  ],
+  "id": "religion.inquiry",
+  "institutions": "Lecturers, reading societies and municipal charities.",
+  "name": "Free Inquiry and Civil Ethics",
+  "practices": "Public argument, falsifiable demonstrations, contracts and civil naming rites.",
+  "version": 1
+ },
+ {
+  "beliefs": "Solenne (law and sun), Haddor (forge and war), Merith (harvest and mercy), Calvos (sea and journeys), Iriel (knowledge), Venn (death and endings), Asha (hearth and family) are real gods. Their power is not a guarantee that doctrine or clergy are right.",
+  "cultures": [
+   "culture.elm",
+   "culture.north",
+   "culture.lake",
+   "culture.coast",
+   "culture.march"
+  ],
+  "id": "religion.seven",
+  "institutions": "Hierophant, regional synods, local parishes, seminary and hospital houses. Reformers and centralizers disagree over charitable endowments and licensing.",
+  "name": "Church of the Radiant Seven",
+  "practices": "Six-day rest observance, public vows, burial rites and healing charities. Radiance is a learned current, not proof of sanctity.",
+  "version": 1
+ },
+ {
+  "beliefs": "Haddor and Venn are honored as keepers of work and ending. A craft completed honestly is worship, not an enchanted contract.",
+  "cultures": [
+   "culture.holds",
+   "culture.north"
+  ],
+  "id": "religion.stone",
+  "institutions": "Hold archivists and oath-smiths; no priest can cancel a witnessed obligation by fiat.",
+  "name": "The Deep Covenant",
+  "practices": "First hammer rite, remembrance of the buried and lamp vigils at sealed galleries.",
+  "version": 1
+ },
+ {
+  "beliefs": "Sister Wren founded a school of theology arguing that rare encounters with gods cannot establish universal doctrine. The Watching presence may be real but its motives are not understood.",
+  "cultures": [
+   "culture.elm",
+   "culture.spire",
+   "culture.lake"
+  ],
+  "id": "religion.watcher",
+  "institutions": "Small circles of copyists and travelers; the Church considers their unauthorized teaching suspect.",
+  "name": "Order of the Unanswered Question",
+  "practices": "Debates, annotated witness accounts, mutual aid, silence before questions. No chosen mortal and no reincarnation premise.",
+  "version": 1
+ },
+ {
+  "beliefs": "The living owe memory and hospitality to the dead. The Wind is a name for the relationship between roads, ancestors and the gods of passage, not a separate ninth current.",
+  "cultures": [
+   "culture.steppe",
+   "culture.march"
+  ],
+  "id": "religion.wind",
+  "institutions": "Clan hearth-keepers and traveling shamans; no central hierarchy.",
+  "name": "Old Ways of the Wind",
+  "practices": "Water and wool offerings, sung genealogies, memorial cairns. No claim that a spirit answers every request.",
+  "version": 1
+ }
+]

@@ -1,0 +1,4266 @@
+[
+ {
+  "activation": "Guide hire, archive commission or independent exploration.",
+  "alternatives": [
+   "Use safe survey and preservation methods with competent crew.",
+   "Work from exterior or existing archive references; defer submerged access."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t take a boat into dangerous channels",
+    "motive": "Maintain guiding work and protect visitors",
+    "npc": "npc.ben"
+   },
+   {
+    "limits": "No unsupervised removal of fragile originals",
+    "motive": "Preserve documents while making ordinary research feasible",
+    "npc": "npc.holt"
+   },
+   {
+    "limits": "Won’t disturb human remains without proper authority",
+    "motive": "Document ruins before salvage destroys context",
+    "npc": "npc.bren"
+   },
+   {
+    "limits": "No guaranteed safe passage in uninspected flood",
+    "motive": "Keep the causeway useful without draining the marsh",
+    "npc": "npc.mara"
+   }
+  ],
+  "category": "exploration, scholarship",
+  "clues": [
+   {
+    "condition": "Check safe conditions before entry.",
+    "id": "levels",
+    "revelation": "Water levels vary with wind and current; the upper landing is not always dry.",
+    "source": "npc.ben"
+   },
+   {
+    "condition": "Compare source wording and expected shelf identifiers.",
+    "id": "index",
+    "revelation": "A catalogue description distinguishes the index from the original manuals.",
+    "source": "npc.holt"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Qualified party surveys the landing and side room",
+    "consequences": "Swimming, breathing and load follow actual mechanics; no assumed magical protection.",
+    "event": "Assess hazards, preserve materials if safe.",
+    "id": "access"
+   },
+   {
+    "condition": "Index copied or removed with permission",
+    "consequences": "No hidden automatic knowledge of unread volumes.",
+    "event": "Archivists compare and stabilize material.",
+    "id": "recover"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Index recovered or copied without avoidable destruction",
+    "consequences": "Documented leads to other archives, not mandatory epic.",
+    "id": "index",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Site mapped but material inaccessible",
+    "consequences": "Preserve findings and return option.",
+    "id": "survey",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Unsafe recovery loses material or harms party",
+    "consequences": "Record losses and actual rescue needs.",
+    "id": "lost",
+    "outcome": "failed"
+   }
+  ],
+  "history": "The abbey sank gradually; a few upper rooms were recovered before the final collapse.",
+  "id": "quest.abbey-index",
+  "links": [
+   "quest.winter-under-stone"
+  ],
+  "locations": [
+   "place.sunken-abbey",
+   "place.imperial-causeway",
+   "place.aurelion"
+  ],
+  "name": "An Index Beneath the Water",
+  "premise": "A guide describes shelves visible through flooded windows of an old abbey.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "A recoverable index is useful without providing a ritual. Keep unstable shelves and drowned dead separate; no unlimited recoverable treasures. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Actual commissioned recovery, copies and scholarly access."
+  ],
+  "secrets": [
+   "An intact index survives in a partly dry side room; the flooded lower library has unstable shelves and two drowned dead, not an automatic treasure cache. The index points to engineering records rather than supplying a completed ritual."
+  ],
+  "stakes": "Historical evidence, preservation and lives.",
+  "themes": [
+   "preservation",
+   "discovery"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "An intact index survives in a partly dry side room; the flooded lower library has unstable shelves and two drowned dead, not an automatic treasure cache. The index points to engineering records rather than supplying a completed ritual.",
+  "version": 1
+ },
+ {
+  "activation": "Survey tender, archive research or exploration.",
+  "alternatives": [
+   "Document and negotiate protection; avoid disturbing burial.",
+   "Arrange lawful expedition if entry justified, or use independent archive evidence."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t disturb human remains without proper authority",
+    "motive": "Document ruins before salvage destroys context",
+    "npc": "npc.bren"
+   },
+   {
+    "limits": "No arrest based on nationality",
+    "motive": "Keep neutral law enforceable across embassy disputes",
+    "npc": "npc.merel"
+   },
+   {
+    "limits": "No unsupervised removal of fragile originals",
+    "motive": "Preserve documents while making ordinary research feasible",
+    "npc": "npc.holt"
+   },
+   {
+    "limits": "No war contract under guild charter",
+    "motive": "Keep guild neutrality and fair contracts",
+    "npc": "npc.varga"
+   }
+  ],
+  "category": "delve, antiquarian work",
+  "clues": [
+   {
+    "condition": "Read the exterior inscription or compare documented sketches.",
+    "id": "inscription",
+    "revelation": "The visible name and burial style predate the empire.",
+    "source": "place.barrow-king-s-mound"
+   },
+   {
+    "condition": "Ask with evidence; no automatic guilt of every collector.",
+    "id": "buyer",
+    "revelation": "A private buyer requested an unrecorded object.",
+    "source": "npc.bren"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Access granted or site approached",
+    "consequences": "No automatic animation; fixed site inhabitants and boundaries.",
+    "event": "Map outer evidence and choose whether to enter.",
+    "id": "survey"
+   },
+   {
+    "condition": "Object documented or removed",
+    "consequences": "No imperial claim granted by object possession.",
+    "event": "Authority considers preservation and any actual offense.",
+    "id": "custody"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Site documented and lawful disposition recorded",
+    "consequences": "Accurate history and site status; no chosen-one revelation.",
+    "id": "preserved",
+    "outcome": "completed"
+   },
+   {
+    "condition": "External evidence sufficient and chamber left intact",
+    "consequences": "Preserve site, record uncertainty about interior.",
+    "id": "copy",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Actual unauthorized removal or destructive encounter occurs",
+    "consequences": "Object custody, damage and legal consequences recorded.",
+    "id": "looted",
+    "outcome": "failed"
+   }
+  ],
+  "history": "The mound predates the empire; a later repair inscription was mistaken for an imperial title.",
+  "id": "quest.barrow",
+  "links": [
+   "quest.five-witnesses"
+  ],
+  "locations": [
+   "place.barrow-downs",
+   "place.barrow-king-s-mound",
+   "place.vey-s-rest"
+  ],
+  "name": "The Bronze Crown",
+  "premise": "An antiquarian seeks a witnessed survey of a burial mound before private collectors arrive.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "False crown provenance is discoverable without looting. Burial boundary, actual intrusion and lawful salvage are distinct."
+   }
+  },
+  "rewards": [
+   "Survey fee, permitted copies; treasure only with lawful recovery."
+  ],
+  "secrets": [
+   "A bronze circlet in the chamber is a pre-imperial burial object, not the Crown of Aurel. A barrow wight and two restless skeletons guard an oath-bound burial site; their behavior depends on actual intrusion and established terms. An inscription can establish provenance without taking the circlet."
+  ],
+  "stakes": "Preservation, lawful salvage and safety.",
+  "themes": [
+   "memory",
+   "temptation"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A bronze circlet in the chamber is a pre-imperial burial object, not the Crown of Aurel. A barrow wight and two restless skeletons guard an oath-bound burial site; their behavior depends on actual intrusion and established terms. An inscription can establish provenance without taking the circlet.",
+  "version": 1
+ },
+ {
+  "activation": "Public navigation warning or maintenance contract.",
+  "alternatives": [
+   "Inspect optical and signal faults and carry out verified repair.",
+   "Arrange temporary pilot coverage and commission a repair crew."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t report a beacon lit if it is not",
+    "motive": "Restore reliable public navigation",
+    "npc": "npc.tavio"
+   },
+   {
+    "limits": "Will not leave a dark beacon without a warning",
+    "motive": "Qualify as a full pilot",
+    "npc": "npc.ella"
+   },
+   {
+    "limits": "No false storm warning",
+    "motive": "Create a dependable local weather record",
+    "npc": "npc.liv"
+   },
+   {
+    "limits": "No untested signal modification during active navigation",
+    "motive": "Improve signal reliability between inland and coast",
+    "npc": "npc.paz"
+   }
+  ],
+  "category": "navigation, craft",
+  "clues": [
+   {
+    "condition": "Inspect the lens and compare old specification.",
+    "id": "lens",
+    "revelation": "Replacement glass scatters a measured beam.",
+    "source": "npc.tavio"
+   },
+   {
+    "condition": "Use controlled test and alert active navigation before changing settings.",
+    "id": "signal",
+    "revelation": "Interference appears only at the neighbor's test setting.",
+    "source": "npc.paz"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Fault confirmed",
+    "consequences": "Actual ships respond only if informed.",
+    "event": "Lantern service issues a warning and limits relevant routes.",
+    "id": "warning"
+   },
+   {
+    "condition": "Safe repair and signal plan agreed",
+    "consequences": "Lift warning only after verified function.",
+    "event": "Beacon tested with independent witness.",
+    "id": "repair"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Beacon stable across relevant cycles",
+    "consequences": "Coastal route warning lifted and work paid.",
+    "id": "light",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Reliable temporary manual warning replaces light",
+    "consequences": "Navigation remains limited; later repair separate.",
+    "id": "manual",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Warning or repair fails and actual navigation loss occurs",
+    "consequences": "Record real ship/crew consequences, not a predetermined wreck.",
+    "id": "dark",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A private contractor supplied new glass and signal units.",
+  "id": "quest.beacon",
+  "links": [
+   "quest.reef"
+  ],
+  "locations": [
+   "place.bellamar",
+   "place.faro-basso",
+   "place.casa-del-vento"
+  ],
+  "name": "When the Beacon Goes Dark",
+  "premise": "A beacon's light sometimes fades during the wrong phase of its nightly cycle.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Lens grading and interference can both matter; stop navigation when indicated without assuming deliberate wrecking. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Repair fee, pilot instruction if agreed."
+  ],
+  "secrets": [
+   "The lens is poorly graded and a neighboring signal unit interferes at a specific setting. An unauthorized signal may be a separate crew's test, not deliberate wrecking."
+  ],
+  "stakes": "Ship safety and coastal trade.",
+  "themes": [
+   "duty",
+   "trust"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The lens is poorly graded and a neighboring signal unit interferes at a specific setting. An unauthorized signal may be a separate crew's test, not deliberate wrecking.",
+  "version": 1
+ },
+ {
+  "activation": "Posted closure, repair commission, alternative transport.",
+  "alternatives": [
+   "Repair the hinge and verify load with the appropriate craft.",
+   "Provide safe alternative transport while a specialist takes the work."
+  ],
+  "cast": [
+   {
+    "limits": "Closes bridge if truly unsafe",
+    "motive": "Keep bridge and waterworks safe",
+    "npc": "npc.teo"
+   },
+   {
+    "limits": "No signature without measurements",
+    "motive": "Ensure the feasibility report describes true costs",
+    "npc": "npc.mina"
+   },
+   {
+    "limits": "No drainage without consent",
+    "motive": "Protect marsh habitat and livelihood",
+    "npc": "npc.yara"
+   }
+  ],
+  "category": "engineering, local transport",
+  "clues": [
+   {
+    "condition": "Inspect old and new marks.",
+    "id": "mark",
+    "revelation": "A fresh tool mark suggests attempted repair rather than deliberate destruction.",
+    "source": "npc.teo"
+   },
+   {
+    "condition": "Review specifications and actual load.",
+    "id": "load",
+    "revelation": "The replacement hinge needs a different rated pin than advertised.",
+    "source": "npc.mina"
+   }
+  ],
+  "deadline": {
+   "at": 518400,
+   "ending": "lost-contract",
+   "kind": "fixed",
+   "trigger": "absolute"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Bridge closure verified",
+    "consequences": "Route access changes through explicit settlement, not rumor.",
+    "event": "Alternative crossing needs arranged.",
+    "id": "close"
+   },
+   {
+    "condition": "Qualified repair or alternative agreed",
+    "consequences": "Reopen only after inspection.",
+    "event": "Crew completes actual work.",
+    "id": "work"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Bridge verified safe within contract window",
+    "consequences": "Access restored and actual fee paid.",
+    "id": "reopen",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Permanent alternative lawfully agreed before deadline",
+    "consequences": "Old bridge remains closed.",
+    "id": "bypass",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Repair tender expires without completion or extension",
+    "consequences": "Another tender may be issued; closure remains until valid change.",
+    "id": "lost-contract",
+    "outcome": "expired"
+   }
+  ],
+  "history": "The bridge serves people with no easy alternative route.",
+  "id": "quest.bridge-hinge",
+  "links": [],
+  "locations": [
+   "place.ternbridge",
+   "place.glasswater",
+   "place.marshlight"
+  ],
+  "name": "The Eastern Hinge",
+  "premise": "A small crossing is closed after its hinge begins to bind.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "A missed contract need not lead to a collapse. Verified support is necessary for reopening; appearance alone is insufficient."
+   }
+  },
+  "rewards": [
+   "Contract fee or negotiated transport wages."
+  ],
+  "secrets": [
+   "The hinge was accidentally damaged by an overloaded cart; a later repair obscured the mark. The deck remains usable only after verified support work, not after a cosmetic magical fix."
+  ],
+  "stakes": "Access to work and markets.",
+  "themes": [
+   "trust",
+   "public access"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The hinge was accidentally damaged by an overloaded cart; a later repair obscured the mark. The deck remains usable only after verified support work, not after a cosmetic magical fix.",
+  "version": 1
+ },
+ {
+  "activation": "Travel delay, cooperative hearing or repair contract.",
+  "alternatives": [
+   "Survey, repair and negotiate lawful maintenance funding.",
+   "Arrange safe alternative transport while maintaining a clear warning."
+  ],
+  "cast": [
+   {
+    "limits": "No guaranteed safe passage in uninspected flood",
+    "motive": "Keep the causeway useful without draining the marsh",
+    "npc": "npc.mara"
+   },
+   {
+    "limits": "Won’t put weight on unsupported arches",
+    "motive": "Repair old stonework without excessive expense",
+    "npc": "npc.ellis"
+   },
+   {
+    "limits": "Won’t collect an unauthorized fee",
+    "motive": "Find a fair maintenance contribution",
+    "npc": "npc.rin"
+   },
+   {
+    "limits": "Will not approve use beyond capacity",
+    "motive": "Make lake crossing fees cover actual maintenance",
+    "npc": "npc.fenna"
+   }
+  ],
+  "category": "infrastructure, trade",
+  "clues": [
+   {
+    "condition": "Inspect safely and compare past work.",
+    "id": "arch",
+    "revelation": "Mortar in one arch is inadequate for current load.",
+    "source": "npc.ellis"
+   },
+   {
+    "condition": "Read current charter and disclosed conflict.",
+    "id": "fee",
+    "revelation": "An old exemption benefits his own household but no longer matches current fee authority.",
+    "source": "npc.rin"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Unsafe span verified",
+    "consequences": "Effective route access changes at actual settlement.",
+    "event": "Close relevant cart access, mark lawful bypass.",
+    "id": "limit"
+   },
+   {
+    "condition": "Repair or fee proposal heard",
+    "consequences": "No hidden automatic debit on travelers.",
+    "event": "Consent and resources determine work.",
+    "id": "fund"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Verified repair and lawful fee terms",
+    "consequences": "Route reopened for actual permitted modes.",
+    "id": "repair",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Reliable limited detour adopted",
+    "consequences": "Heavy traffic remains diverted.",
+    "id": "detour",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unauthorized load causes verified collapse or closure persists without remedy",
+    "consequences": "Track actual damage and relief needs.",
+    "id": "harm",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Old imperial fee tables remain in circulation after the cooperative assumed maintenance.",
+  "id": "quest.causeway",
+  "links": [
+   "quest.right-to-the-river"
+  ],
+  "locations": [
+   "place.imperial-causeway",
+   "place.fallow-cross",
+   "place.port-maressa"
+  ],
+  "name": "The Toll on Broken Stone",
+  "premise": "A damaged causeway delays caravans while a toll dispute grows.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Preserve the load-limited bypass and lawful toll distinction; funding a repair does not establish completion. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Guide fee, repair work, actual verified passage."
+  ],
+  "secrets": [
+   "One section needs major repair and a bypass can handle walkers but not heavy carts. The disputed toll has no current authority; lawful fee reform may fund the work."
+  ],
+  "stakes": "Travel safety, local revenue and equitable access.",
+  "themes": [
+   "commons",
+   "obligation"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "One section needs major repair and a bypass can handle walkers but not heavy carts. The disputed toll has no current authority; lawful fee reform may fund the work.",
+  "version": 1
+ },
+ {
+  "activation": "Shop inspection, learning, a printing commission.",
+  "alternatives": [
+   "Authenticate the text and negotiate correction.",
+   "Create a lawful competing instruction service or pursue licensing appeal."
+  ],
+  "cast": [
+   {
+    "limits": "Will not sell a known defective instructional copy",
+    "motive": "Protect a shop built on years of study while adapting to competition",
+    "npc": "npc.oriel"
+   },
+   {
+    "limits": "Will not accept payment to jump a queue",
+    "motive": "Make the registry predictable and fair",
+    "npc": "npc.hale"
+   },
+   {
+    "limits": "Will not add a claim of authenticity",
+    "motive": "Establish an honest independent manuscript trade",
+    "npc": "npc.merit"
+   },
+   {
+    "limits": "Won’t hide evidence of an altered page",
+    "motive": "Keep damaged books readable and earn a living",
+    "npc": "npc.eli"
+   }
+  ],
+  "category": "scholarship, commerce",
+  "clues": [
+   {
+    "condition": "Inspect with permission and compare samples.",
+    "id": "paper",
+    "revelation": "Some pages use a different paper and ink than the authenticated example.",
+    "source": "npc.oriel"
+   },
+   {
+    "condition": "Compare full text to verified edition.",
+    "id": "step",
+    "revelation": "A short line is absent in the suspect copy, changing the practice instruction.",
+    "source": "npc.merit"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A suspect source is presented",
+    "consequences": "Separate copy defect from legal ownership and learner eligibility.",
+    "event": "Review actual completeness and licensing.",
+    "id": "identify"
+   },
+   {
+    "condition": "Vendor or tribunal accepts evidence",
+    "consequences": "No automatic prosecution or mastery credit.",
+    "event": "Withdraw, correct, compensate or dispute the batch.",
+    "id": "remedy"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Copies corrected, purchasers notified and claims settled",
+    "consequences": "Legitimate copies usable under approved learning rules.",
+    "id": "correct",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Shop privately withdraws batch and resolves purchasers' claims",
+    "consequences": "Access preserved, wider enforcement optional.",
+    "id": "private",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Defective batch remains in circulation after warning",
+    "consequences": "Only documented buyers face relevant risk; no global failure.",
+    "id": "unfixed",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Demand for beginner instruction attracts copyists working on narrow margins.",
+  "id": "quest.copyists-choice",
+  "links": [
+   "quest.ward-of-mercy"
+  ],
+  "locations": [
+   "place.varrow",
+   "place.aurelion"
+  ],
+  "name": "The Copyist's Choice",
+  "premise": "A cheap batch of instructional scrolls arrives before licensing renewal.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "A defective teaching source does not itself unlock a spell. Distinguish intentional deception from error; vendor can remedy the issue. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Copying fees, legitimate learning source access."
+  ],
+  "secrets": [
+   "The batch mixes authentic copies with pages that omit an important preparation step. The vendor may not know. Selling a defective source is not a route to automatic spell mastery."
+  ],
+  "stakes": "Safety, affordable study, shop reputation.",
+  "themes": [
+   "authorship",
+   "access"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The batch mixes authentic copies with pages that omit an important preparation step. The vendor may not know. Selling a defective source is not a route to automatic spell mastery.",
+  "version": 1
+ },
+ {
+  "activation": "Dock meeting, accounting help, lawful advocacy.",
+  "alternatives": [
+   "Reconcile accounts and negotiate agreed settlement.",
+   "Help crew obtain neutral arbitration or alternate work without accepting a false claim."
+  ],
+  "cast": [
+   {
+    "limits": "No forced strike participation",
+    "motive": "Secure wages and safe rescue rights",
+    "npc": "npc.marin"
+   },
+   {
+    "limits": "Will not falsify cargo weight",
+    "motive": "Secure payment for hazardous loading work",
+    "npc": "npc.tomas"
+   },
+   {
+    "limits": "No anonymous public accusation without evidence",
+    "motive": "Expose systematic overcharging without destroying useful routes",
+    "npc": "npc.lia"
+   },
+   {
+    "limits": "No guarantee that a god will reverse loss",
+    "motive": "Build a relief fund that survives storms",
+    "npc": "npc.celia"
+   }
+  ],
+  "category": "commercial, personal",
+  "clues": [
+   {
+    "condition": "Verify signatures and amount.",
+    "id": "advance",
+    "revelation": "A receipt shows one in-kind advance, not two.",
+    "source": "npc.tomas"
+   },
+   {
+    "condition": "Reconcile exact claim and payment history.",
+    "id": "ledger",
+    "revelation": "Two entries reference the same cargo but different labels.",
+    "source": "npc.lia"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Crew and payer examine terms",
+    "consequences": "No automatic payment or liability release.",
+    "event": "Valid debt and duplicate separated.",
+    "id": "review"
+   },
+   {
+    "condition": "Agreement or lawful order reached",
+    "consequences": "Preserve other claims.",
+    "event": "Record actual transfer and exact residual.",
+    "id": "settle"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Missing share paid and ledger corrected",
+    "consequences": "Specific crew receives owed amount.",
+    "id": "paid",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Acknowledged obligation converted to valid payment schedule",
+    "consequences": "Debt remains until settled.",
+    "id": "plan",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Dispute unresolved after hearing",
+    "consequences": "Preserve evidence and appeal options.",
+    "id": "refused",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A freight contract used both coin and an in-kind advance.",
+  "id": "quest.crew-shares",
+  "links": [
+   "quest.salt-and-signature"
+  ],
+  "locations": [
+   "place.port-maressa",
+   "place.marsh-quay",
+   "place.vela-sarda"
+  ],
+  "name": "The Missing Share",
+  "premise": "A crew returns to find one wage share missing from the public account.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Correct a duplicate advance without invalidating unrelated debt; allow the crew to decline a payment plan without loss of entitlement. Latest revision reconciles developments, alternatives, links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Negotiated fee or actual wages recovered for claimants."
+  ],
+  "secrets": [
+   "The cashier recorded a voluntary advance twice because two ledgers used different terms. One missing share can be corrected; other disputed wages need separate proof."
+  ],
+  "stakes": "Crew livelihood and trust in contracts.",
+  "themes": [
+   "fairness",
+   "risk"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The cashier recorded a voluntary advance twice because two ledgers used different terms. One missing share can be corrected; other disputed wages need separate proof.",
+  "version": 1
+ },
+ {
+  "activation": "Forge visit, assay or commission.",
+  "alternatives": [
+   "Audit repair, source suitable materials and negotiate delay.",
+   "Find a substitute supplier and finance safe downtime."
+  ],
+  "cast": [
+   {
+    "limits": "No knowingly unsafe pour",
+    "motive": "Modernize the furnaces without killing workers",
+    "npc": "npc.hessa"
+   },
+   {
+    "limits": "No unverified public accusation",
+    "motive": "Expose diluted ore without bankrupting honest suppliers",
+    "npc": "npc.lott"
+   },
+   {
+    "limits": "Will not bury a worker’s complaint",
+    "motive": "Maintain a stable crew and honest stone grades",
+    "npc": "npc.garr"
+   },
+   {
+    "limits": "Won’t cut a marked protection stand",
+    "motive": "Retain timber commons while meeting orders",
+    "npc": "npc.vela-north"
+   }
+  ],
+  "category": "craft, industrial safety",
+  "clues": [
+   {
+    "condition": "Review observations with safe cold inspection.",
+    "id": "heat",
+    "revelation": "Crack extends when heated under the old schedule.",
+    "source": "npc.hessa"
+   },
+   {
+    "condition": "Compare assays and avoid premature accusation.",
+    "id": "ore",
+    "revelation": "The trace element appears in good and bad batches alike.",
+    "source": "npc.lott"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A qualified inspection authorized",
+    "consequences": "No operation until safe or explicit risk decision by responsible owner.",
+    "event": "Repair options and downtime estimated.",
+    "id": "test"
+   },
+   {
+    "condition": "Supplier and customer choose repair, substitute or default",
+    "consequences": "Actual damage only from adjudicated events.",
+    "event": "Contracts and stock follow actual terms.",
+    "id": "contract"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Crucible replaced and verified",
+    "consequences": "Safe production resumes, wages and orders reconciled.",
+    "id": "repaired",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Work outsourced lawfully",
+    "consequences": "No unsafe pour; real trade cost.",
+    "id": "substitute",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Owner proceeds despite risk and an actual failure occurs",
+    "consequences": "Record specific injury, equipment loss and liability.",
+    "id": "accident",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A rushed repair used an incompatible refractory mix.",
+  "id": "quest.crucible",
+  "links": [
+   "quest.northbound-ledger"
+  ],
+  "locations": [
+   "place.ironvale",
+   "place.slatewick",
+   "place.silver-rill"
+  ],
+  "name": "The Cracked Crucible",
+  "premise": "An ironworks faces a major contract while its crucible shows damage.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Show test evidence before certification and distinguish owner pressure from a deliberate accident. No guaranteed contract or fatality. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Wages, fee for verified repair, apprenticeship if offered."
+  ],
+  "secrets": [
+   "The crucible is unsafe at production temperature; a harmless trace element in ore is not causal. Investor pressure creates a real commercial problem, not a guaranteed fatal accident."
+  ],
+  "stakes": "Worker safety and supply contracts.",
+  "themes": [
+   "craft",
+   "cost"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The crucible is unsafe at production temperature; a harmless trace element in ore is not causal. Investor pressure creates a real commercial problem, not a guaranteed fatal accident.",
+  "version": 1
+ },
+ {
+  "activation": "Well notice, paid repair or mediation.",
+  "alternatives": [
+   "Inspect and repair with a competent well crew.",
+   "Arrange water sharing and transport, then commission longer-term work."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t excavate unsupported shafts",
+    "motive": "Repair wells with ordinary and Stone techniques",
+    "npc": "npc.ira"
+   },
+   {
+    "limits": "Won’t hide faults in a commissioned pump",
+    "motive": "Keep repairs affordable for small communities",
+    "npc": "npc.trenn"
+   },
+   {
+    "limits": "Never certify an uninspected well",
+    "motive": "Prove water sharing can work without private armies",
+    "npc": "npc.selka"
+   },
+   {
+    "limits": "Will not sign for someone else",
+    "motive": "Protect itinerant households from losing shares by absence",
+    "npc": "npc.pevi"
+   }
+  ],
+  "category": "engineering, community",
+  "clues": [
+   {
+    "condition": "Measure water and inspect intake.",
+    "id": "flow",
+    "revelation": "The static water level and pumping output disagree.",
+    "source": "npc.ira"
+   },
+   {
+    "condition": "Review with the household; protect their entitlement until verified.",
+    "id": "shares",
+    "revelation": "Two names represent one household's share, not two wells.",
+    "source": "npc.pevi"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Water shortage established",
+    "consequences": "Record actual water access; no abstract universal hunger penalty.",
+    "event": "Temporary allocation and transport requested.",
+    "id": "triage"
+   },
+   {
+    "condition": "Safe screen and intake work approved",
+    "consequences": "Verify supply before lifting restrictions.",
+    "event": "Repair and clean-out proceed.",
+    "id": "restore"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Intake repaired and tested",
+    "consequences": "Normal rotation resumes.",
+    "id": "flowing",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Reliable alternate water source agreed",
+    "consequences": "Temporary costs remain; original well closed safely.",
+    "id": "alternate",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "No safe water plan and actual shortage worsens",
+    "consequences": "Specific households relocate or seek help through explicit events.",
+    "id": "dry",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A spring pump was installed over a silted intake.",
+  "id": "quest.dry-well",
+  "links": [
+   "quest.the-unfenced-well"
+  ],
+  "locations": [
+   "place.ochre-wells",
+   "place.windmeet",
+   "place.nettle-post"
+  ],
+  "name": "A Dry Well at Ochre",
+  "premise": "A well yields less water even though rainfall was ordinary.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "The physical intake is causal; a mineral find is incidental and finite. Water allocation remains a negotiated social decision. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Repair fee and community goodwill if earned."
+  ],
+  "secrets": [
+   "The pump is intact; a collapsed intake and clogged screen cause the problem. An unusual mineral seam is incidental, not the source of a curse."
+  ],
+  "stakes": "Household water and herd health.",
+  "themes": [
+   "scarcity",
+   "cooperation"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The pump is intact; a collapsed intake and clogged screen cause the problem. An unusual mineral seam is incidental, not the source of a curse.",
+  "version": 1
+ },
+ {
+  "activation": "Public congress notices or requests for archive research; no quest assignment by destiny. Anyone may participate, obstruct, remain neutral, profit or decline.",
+  "alternatives": [
+   "Research the chain of custody, authenticate sources, negotiate safeguards and present the evidence publicly.",
+   "Represent a claimant or serve as neutral investigator, challenge credentials, or negotiate constitutional reform without recovering the crown.",
+   "Attempt coercion, secrecy or theft with actual access, risk and consequences; no path guarantees recognition."
+  ],
+  "cast": [
+   {
+    "limits": "Will not crown anyone without the Concord requirements",
+    "motive": "Keep neutrality credible and the capital solvent",
+    "npc": "npc.severin"
+   },
+   {
+    "limits": "No unsupervised removal of fragile originals",
+    "motive": "Preserve documents while making ordinary research feasible",
+    "npc": "npc.holt"
+   },
+   {
+    "limits": "No access to sealed evidence without safeguards",
+    "motive": "Protect the forest and tell the truth about the Sealing without igniting conquest",
+    "npc": "npc.ilvarre"
+   },
+   {
+    "limits": "Will not promise an office in return for affection",
+    "motive": "Build a coalition without making marriage or war a prerequisite",
+    "npc": "npc.maelis"
+   },
+   {
+    "limits": "Cannot pledge a clan without its consent",
+    "motive": "Keep the clans free and hold a credible assembly mandate",
+    "npc": "npc.rasha"
+   },
+   {
+    "limits": "Won’t conceal a proven safety failure from responsible officials",
+    "motive": "Keep the Gate safe without consuming her people",
+    "npc": "npc.ysolde"
+   },
+   {
+    "limits": "Will not accept an unrecorded public liability",
+    "motive": "Secure a legitimate imperial bid and reliable sea trade",
+    "npc": "npc.isavel"
+   },
+   {
+    "limits": "Will not endorse a candidate on flattery",
+    "motive": "Leave a functional Conclave rather than a succession fight",
+    "npc": "npc.corvane"
+   },
+   {
+    "limits": "Will not claim a council appointment he has not received",
+    "motive": "Become respected on his own merits rather than through his aunt",
+    "npc": "npc.cas"
+   }
+  ],
+  "category": "political, historical investigation",
+  "clues": [
+   {
+    "condition": "Compare the dated original impression with the archived copy through legitimate access or an independently recovered copy.",
+    "id": "wax",
+    "revelation": "One accession copy bears a treasury seal manufactured after the evacuation.",
+    "source": "npc.holt"
+   },
+   {
+    "condition": "Gain the Court's trust through evidence and lawful passage; Ilvarre may direct a researcher to an older record instead of testifying herself.",
+    "id": "witness",
+    "revelation": "A safekeeping treaty survives, with obligations to multiple witnesses rather than a hereditary custodian.",
+    "source": "npc.ilvarre"
+   },
+   {
+    "condition": "Examine the inscription without desecration; copy and cross-check it against the archive.",
+    "id": "treaty",
+    "revelation": "A memorial inscription identifies the neutral officer who countersigned the temporary transfer; not a hidden modern-language clue.",
+    "source": "place.aurel-s-tomb"
+   },
+   {
+    "condition": "Obtain credentials or attend public credential hearings; separate delegation preference from sovereign consent.",
+    "id": "delegates",
+    "revelation": "Not all five delegations have mandates broad enough to acknowledge an emperor.",
+    "source": "npc.cas"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Independent congress proposal reaches the neutral council",
+    "consequences": "A budget and credential dispute opens; genuine claims become public. No character participation assumed.",
+    "event": "The Regency invites delegates to agree a procedure, not an emperor.",
+    "id": "congress"
+   },
+   {
+    "condition": "Any party obtains credible custody evidence",
+    "consequences": "Advance only witnesses who actually receive evidence; evidence can be challenged or authenticated.",
+    "event": "Claims about provenance circulate; rival researchers seek copies.",
+    "id": "archives"
+   },
+   {
+    "condition": "Court receives a credible release proposal or a coercive intrusion",
+    "consequences": "Release, continued custody, or conflict follow actual consent and actions. No automatic theft success.",
+    "event": "Households debate the old agreement; forest passage can be tightened or reopened.",
+    "id": "custody"
+   },
+   {
+    "condition": "Crown and valid acknowledgements are presented, or incompatible claims harden",
+    "consequences": "Succession proceeds only if both requirements actually met; competing blocs may refuse lawful concessions without invalidating established law.",
+    "event": "A public proceeding determines whether the legal threshold is met.",
+    "id": "recognition"
+   },
+   {
+    "condition": "A candidate accedes, congress dissolves, or treaty reform is ratified",
+    "consequences": "Track only authored commitments and consequential local changes. No universal immediate knowledge; no guaranteed ending.",
+    "event": "Local authorities implement the actual decision over weeks.",
+    "id": "aftermath"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Crown lawfully delivered and at least three sovereign acknowledgements recorded",
+    "consequences": "An emperor may be recognized; publish the scope and limitations of new sovereignty, not automatic loyalty or end of local politics.",
+    "id": "recognized",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Realms unanimously adopt a durable revised procedure or defer accession under an explicit compact",
+    "consequences": "Throne remains hollow; neutral institutions and custody terms are clarified.",
+    "id": "compact",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "A premature accession or coercive seizure produces incompatible legal claims and failed arbitration",
+    "consequences": "Competing governments retain actual holdings; embargoes or clashes arise only through further declared events, not automatic apocalypse.",
+    "id": "fracture",
+    "outcome": "failed"
+   },
+   {
+    "condition": "Evidence recovered without lawful release or enough acknowledgements",
+    "consequences": "Historical truth is preserved; political question remains open without forced quest continuation.",
+    "id": "unsettled",
+    "outcome": "partial"
+   }
+  ],
+  "history": "The Crown vanished in 255 AS; conflicting evacuation lists have been copied as settled history.",
+  "id": "quest.five-witnesses",
+  "links": [
+   "quest.grain-and-gavel",
+   "quest.barrow",
+   "quest.witness-tree",
+   "quest.neutral-contract"
+  ],
+  "locations": [
+   "place.aurelion",
+   "place.aurel-s-tomb",
+   "place.thornhall",
+   "place.varrow",
+   "place.tolmun",
+   "place.kraygard",
+   "place.ithmar",
+   "place.port-maressa"
+  ],
+  "name": "Five Witnesses to a Crown",
+  "premise": "An imperial congress is proposed without a Crown. Rival claimants commission research; ordinary institutions have reason to fear a hasty accession.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Custody, provenance and political consent are distinct; authenticating evidence never elects an emperor. Rival parties can recover it first; a claimant can lose without war. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Historian recognition, negotiated lawful payment, political favors contingent on actual alliances; no automatic crown or godly powers."
+  ],
+  "secrets": [
+   "The treasury’s custodians split the physical crown from its supporting seal record during the evacuation. Ilvarre's authorized custodians accepted the crown under a temporary safekeeping treaty; the living vault retains it. A surviving seal record is in a neutral archive, not a magical key. No divine mandate establishes a rightful emperor. The treaty requires joint consent for release; proving custody is not the same as obtaining it."
+  ],
+  "stakes": "Imperial legitimacy, stability, rights of neutral cities and independent communities. A false accession could divide the realms even if no claimant goes to war.",
+  "themes": [
+   "legitimacy",
+   "memory",
+   "consent"
+  ],
+  "tier": 5,
+  "tranche": "world",
+  "truth": "The treasury’s custodians split the physical crown from its supporting seal record during the evacuation. Ilvarre's authorized custodians accepted the crown under a temporary safekeeping treaty; the living vault retains it. A surviving seal record is in a neutral archive, not a magical key. No divine mandate establishes a rightful emperor. The treaty requires joint consent for release; proving custody is not the same as obtaining it.",
+  "version": 1
+ },
+ {
+  "activation": "Civic meetings, teaching, legal or print work.",
+  "alternatives": [
+   "Charter research, public argument and coalition building.",
+   "Independent school support, apprenticeship matching and local municipal reform."
+  ],
+  "cast": [
+   {
+    "limits": "No membership without consent",
+    "motive": "Gain meaningful civil votes for nonmagical citizens",
+    "npc": "npc.tamsin"
+   },
+   {
+    "limits": "Will not endorse a candidate on flattery",
+    "motive": "Leave a functional Conclave rather than a succession fight",
+    "npc": "npc.corvane"
+   },
+   {
+    "limits": "No special pass for donors",
+    "motive": "Make examinations transparent and affordable",
+    "npc": "npc.merrin"
+   },
+   {
+    "limits": "Refuses compulsory affinity testing",
+    "motive": "Teach mathematics and safe craft to children of all aptitudes",
+    "npc": "npc.ira-ith"
+   },
+   {
+    "limits": "Won’t alter minutes",
+    "motive": "Ensure civil hearings are accessible",
+    "npc": "npc.ven"
+   },
+   {
+    "limits": "Will not enlist minors in risky action",
+    "motive": "Secure apprenticeships for the Unkindled",
+    "npc": "npc.sila"
+   },
+   {
+    "limits": "Will not publicly admit an unproven claim",
+    "motive": "Secure cheaper trade access and prestige for the Spire",
+    "npc": "npc.vantaal"
+   }
+  ],
+  "category": "civil politics, education",
+  "clues": [
+   {
+    "condition": "Authenticate duplicates against the charter.",
+    "id": "minutes",
+    "revelation": "Original minutes show amendment route and a narrower qualification rule.",
+    "source": "npc.ven"
+   },
+   {
+    "condition": "Review lease and payments with consent.",
+    "id": "school",
+    "revelation": "Eviction notice concerns real unpaid rent; franchise reform alone does not pay it.",
+    "source": "npc.ira-ith"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Public petition reaches Conclave",
+    "consequences": "Student participation voluntary.",
+    "event": "A hearing is scheduled and competing proposals circulate.",
+    "id": "petition"
+   },
+   {
+    "condition": "Evidence or protest changes actual delegate mandates",
+    "consequences": "A strike requires actual votes and terms; no automatic violence.",
+    "event": "Vote may broaden civil seats, defer or reject.",
+    "id": "deliberate"
+   },
+   {
+    "condition": "A legal amendment or refusal is issued",
+    "consequences": "School funding remains separate unless agreed.",
+    "event": "Registry changes only according to lawful scope.",
+    "id": "implement"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Civil franchise expanded under ratified amendment",
+    "consequences": "New elections and qualification boundaries recorded.",
+    "id": "reform",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Training and school funding improved without franchise reform",
+    "consequences": "Concrete local gains, political question persists.",
+    "id": "schools",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Mandate rejected and actual suppression occurs",
+    "consequences": "Affected people pursue lawful remedies or other voluntary actions; consequences traceable.",
+    "id": "reject",
+    "outcome": "failed"
+   }
+  ],
+  "history": "The 371 revolution removed hereditary rule but retained magical accreditation as a gate to certain offices.",
+  "id": "quest.franchise-of-embers",
+  "links": [
+   "quest.lens"
+  ],
+  "locations": [
+   "place.ithmar",
+   "place.copperhill",
+   "place.quillbank",
+   "place.hearthmeasure"
+  ],
+  "name": "Franchise of Embers",
+  "premise": "A charter hearing could expand civic voting beyond accredited mages.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Distinguish civic representation from technical licensure; school arrears require finance, not just winning an argument. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Civic esteem, paid teaching, access to public study."
+  ],
+  "secrets": [
+   "Municipal minutes show a lawful route to broaden civil representation without removing technical qualifications for dangerous research. A threatened school faces genuine rent arrears, not a universal conspiracy."
+  ],
+  "stakes": "Civil rights, public schooling and institutional legitimacy.",
+  "themes": [
+   "dignity",
+   "power",
+   "education"
+  ],
+  "tier": 4,
+  "tranche": "world",
+  "truth": "Municipal minutes show a lawful route to broaden civil representation without removing technical qualifications for dangerous research. A threatened school faces genuine rent arrears, not a universal conspiracy.",
+  "version": 1
+ },
+ {
+  "activation": "Public petition, grain contracting, court or town advocacy.",
+  "alternatives": [
+   "Expose defective endorsements through lawful hearing and propose a narrower contract.",
+   "Negotiate private supply or mobilize opposition; test any illegal action through actual rules."
+  ],
+  "cast": [
+   {
+    "limits": "Will not hand sovereign power to a physician or visitor",
+    "motive": "Secure the succession without being remembered as the king who bankrupted the realm",
+    "npc": "npc.odric"
+   },
+   {
+    "limits": "Will not promise an office in return for affection",
+    "motive": "Build a coalition without making marriage or war a prerequisite",
+    "npc": "npc.maelis"
+   },
+   {
+    "limits": "Will not sign an openly unlawful order",
+    "motive": "Preserve estate power and sponsor a credible imperial contender",
+    "npc": "npc.mallory"
+   },
+   {
+    "limits": "Will not confiscate a family’s last seed grain",
+    "motive": "Keep rents payable and the mill working",
+    "npc": "npc.fenn"
+   },
+   {
+    "limits": "Will not pledge a town vote without mandate",
+    "motive": "Protect rural representation from being swallowed by nobles",
+    "npc": "npc.aldra"
+   },
+   {
+    "limits": "Will not forge testimony",
+    "motive": "Win constitutional concessions without civil conflict",
+    "npc": "npc.ellinor"
+   }
+  ],
+  "category": "court politics, law",
+  "clues": [
+   {
+    "condition": "Review signatures and original mandates.",
+    "id": "mandate",
+    "revelation": "Two endorsements exceed delegated authority.",
+    "source": "npc.ellinor"
+   },
+   {
+    "condition": "Inspect actual stocks and contracts.",
+    "id": "stores",
+    "revelation": "Mills can meet a smaller purchase with deferred delivery.",
+    "source": "npc.fenn"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Levy proposal formally tabled",
+    "consequences": "Bargaining opens; no instant tax or confiscation.",
+    "event": "Towns and estates publish their terms.",
+    "id": "notice"
+   },
+   {
+    "condition": "Authority and cost evidence submitted",
+    "consequences": "Actual vote and lawful scope determine outcome.",
+    "event": "Council considers amended levy, ordinary purchase or withdrawal.",
+    "id": "hearing"
+   },
+   {
+    "condition": "An order is lawfully enacted or withdrawn",
+    "consequences": "Post only authorized contracts; price changes require local market events.",
+    "event": "Purchases or refunds proceed.",
+    "id": "execution"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Valid mandate and affordable terms accepted",
+    "consequences": "Limited procurement with transparent oversight.",
+    "id": "amend",
+    "outcome": "completed"
+   },
+   {
+    "condition": "No lawful or affordable agreement reached",
+    "consequences": "Delegation funds sought elsewhere; no fictitious arrears.",
+    "id": "withdraw",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unlawful requisition succeeds without effective challenge",
+    "consequences": "Affected households lose actual stocks and seek redress; preserve evidence.",
+    "id": "coerce",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Old emergency powers permit temporary purchases, not unlimited requisitions.",
+  "id": "quest.grain-and-gavel",
+  "links": [
+   "quest.five-witnesses",
+   "quest.mill-wheel"
+  ],
+  "locations": [
+   "place.varrow",
+   "place.fenwick-mill",
+   "place.ashby-hall",
+   "place.whitestone"
+  ],
+  "name": "Grain and Gavel",
+  "premise": "An extraordinary grain levy is proposed to fund an imperial delegation.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Distinguish legitimate levy authority from private creditor benefit and genuine illness. Food relief and political success can diverge."
+   }
+  },
+  "rewards": [
+   "Contract payment, local esteem, lawful advisory appointment if offered."
+  ],
+  "secrets": [
+   "Mallory's private creditors would benefit from the purchase contract; two town endorsements lack mandates. Odric's illness is genuine and variable, not a predetermined poisoning or death clock."
+  ],
+  "stakes": "Food prices, legitimate succession, town autonomy.",
+  "themes": [
+   "public duty",
+   "debt"
+  ],
+  "tier": 4,
+  "tranche": "world",
+  "truth": "Mallory's private creditors would benefit from the purchase contract; two town endorsements lack mandates. Odric's illness is genuine and variable, not a predetermined poisoning or death clock.",
+  "version": 1
+ },
+ {
+  "activation": "Watch contract or signal report.",
+  "alternatives": [
+   "Repair relay, strengthen pen and use appropriate animal deterrence.",
+   "Arrange two specialist crews instead of treating the report as one monster hunt."
+  ],
+  "cast": [
+   {
+    "limits": "No unqualified solo Gate jobs",
+    "motive": "Keep novice hunters from taking unsuitable work",
+    "npc": "npc.jun"
+   },
+   {
+    "limits": "Won’t invent a received signal",
+    "motive": "Ensure messages remain reliable in storms",
+    "npc": "npc.etha"
+   },
+   {
+    "limits": "Will not let untrained visitors touch a seal",
+    "motive": "Keep the watch staffed and technically competent",
+    "npc": "npc.sigrun"
+   },
+   {
+    "limits": "Won’t hide a missing crate",
+    "motive": "Get provisions to isolated posts before snow",
+    "npc": "npc.lin"
+   }
+  ],
+  "category": "frontier investigation, rescue",
+  "clues": [
+   {
+    "condition": "Compare original signal log and equipment.",
+    "id": "time",
+    "revelation": "Repeated signal matches an older transmission time exactly.",
+    "source": "npc.etha"
+   },
+   {
+    "condition": "Inspect independently; avoid conflating causes.",
+    "id": "tracks",
+    "revelation": "Rime tracks lead to the pen but not the relay.",
+    "source": "place.hollin-s-end"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Signal and tracks examined",
+    "consequences": "Repair or replace equipment; animal encounter only on actual contact.",
+    "event": "Two distinct tasks emerge.",
+    "id": "split"
+   },
+   {
+    "condition": "Verified repair and pen protection undertaken",
+    "consequences": "Do not declare all northern roads safe.",
+    "event": "Warnings updated.",
+    "id": "resolve"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Signal reliable and pen threat resolved",
+    "consequences": "Contract checked and settled.",
+    "id": "safe",
+    "outcome": "completed"
+   },
+   {
+    "condition": "One problem corrected but another unresolved",
+    "consequences": "Report separate remaining risk.",
+    "id": "signal",
+    "outcome": "partial"
+   },
+   {
+    "condition": "A mistaken intervention causes actual damage or neglect",
+    "consequences": "Correct record when new evidence arrives; losses remain.",
+    "id": "wrong",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A backup relay was installed before last winter.",
+  "id": "quest.hollins-watch",
+  "links": [
+   "quest.winter-under-stone"
+  ],
+  "locations": [
+   "place.hollin-s-end",
+   "place.hollin-s-watch",
+   "place.pale-reach"
+  ],
+  "name": "A Light at Hollin's Watch",
+  "premise": "A night signal repeats after the watch has acknowledged it. A village fears the northern road is haunted.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "A damaged crystal and an actual animal threat coexist. Solving one does not solve the other; do not narrate a haunting without evidence. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Inspection fee, actual bounty if posted."
+  ],
+  "secrets": [
+   "The repeated signal is a damaged transmission crystal echo, not a spirit. A separate rime wolf has approached an unlit sheep pen. Both dangers deserve their own response."
+  ],
+  "stakes": "Reliable signals and safe winter approach.",
+  "themes": [
+   "fear",
+   "duty"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The repeated signal is a damaged transmission crystal echo, not a spirit. A separate rime wolf has approached an unlit sheep pen. Both dangers deserve their own response.",
+  "version": 1
+ },
+ {
+  "activation": "Hold permit or survey tender.",
+  "alternatives": [
+   "Conduct an authorized structural survey with the hold's crew.",
+   "Recover records and negotiate a different haul route without reopening the gallery."
+  ],
+  "cast": [
+   {
+    "limits": "No live work before support",
+    "motive": "Recover safe transport routes",
+    "npc": "npc.borra"
+   },
+   {
+    "limits": "No unsigned historical revision",
+    "motive": "Preserve treaty wording without political edits",
+    "npc": "npc.iven"
+   },
+   {
+    "limits": "Refuses unsafe loads",
+    "motive": "Improve underground transport without excess quotas",
+    "npc": "npc.ruuk"
+   },
+   {
+    "limits": "Won’t open a sealed gallery without joint review",
+    "motive": "Fulfill the Gate oath while protecting the holds",
+    "npc": "npc.thrain"
+   }
+  ],
+  "category": "exploration, engineering",
+  "clues": [
+   {
+    "condition": "Compare plan and accessible measurements.",
+    "id": "plans",
+    "revelation": "Old plan identifies an outer bypass before the collapsed gallery.",
+    "source": "npc.borra"
+   },
+   {
+    "condition": "Read witnessed record.",
+    "id": "closure",
+    "revelation": "The original closure order names a different passage than popular accounts.",
+    "source": "npc.iven"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Qualified crew surveys the outer passage",
+    "consequences": "No implicit access to deeper rooms.",
+    "event": "Debris and structural risk assessed separately.",
+    "id": "outer"
+   },
+   {
+    "condition": "Hold reviews verified survey",
+    "consequences": "Golem behavior determined by actual encounter, not an automatic boss fight.",
+    "event": "Permit may reopen outer bypass or maintain closure.",
+    "id": "permit"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Outer bypass verified and safely reopened",
+    "consequences": "Limited access only; deeper seal preserved.",
+    "id": "open",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Evidence preserved but safe restoration unaffordable",
+    "consequences": "Gallery remains closed; record useful for later work.",
+    "id": "record",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unauthorized work causes real failure",
+    "consequences": "Rescue and accountability as actual events.",
+    "id": "collapse",
+    "outcome": "failed"
+   }
+  ],
+  "history": "The deep site contains more than one sealed level; reopening an outer bypass is not reopening the entire delve.",
+  "id": "quest.ironroot-gallery",
+  "links": [
+   "quest.winter-under-stone"
+  ],
+  "locations": [
+   "place.khazmor-east",
+   "place.khazmor-west",
+   "place.ironroot-deep"
+  ],
+  "name": "The Closed Gallery",
+  "premise": "A hold wants to reopen a short gallery isolated since the 302 collapse.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "A useful limited survey is a success; deeper passage remains out of scope and hazard is not scaled to the protagonist. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Survey wages, negotiated salvage of outer passage materials."
+  ],
+  "secrets": [
+   "A stable outer passage remains behind loose debris; inner workings contain one damaged stone golem and an unstable arch. The deep beyond is deliberately out of scope for the initial contract."
+  ],
+  "stakes": "Transport access, evidence and worker safety.",
+  "themes": [
+   "memory",
+   "safety"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A stable outer passage remains behind loose debris; inner workings contain one damaged stone golem and an unstable arch. The deep beyond is deliberately out of scope for the initial contract.",
+  "version": 1
+ },
+ {
+  "activation": "Research contract, demonstration or equipment commission.",
+  "alternatives": [
+   "Repeat test, negotiate authorship and narrow use conditions.",
+   "Fund independent production research or purchase only existing validated instruments."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t certify work she hasn’t examined",
+    "motive": "Develop durable cheap lenses",
+    "npc": "npc.irell"
+   },
+   {
+    "limits": "No special pass for donors",
+    "motive": "Make examinations transparent and affordable",
+    "npc": "npc.merrin"
+   },
+   {
+    "limits": "Will not interpret coincidence as a divine command",
+    "motive": "Build a reliable observation network",
+    "npc": "npc.alun"
+   },
+   {
+    "limits": "No signature without measurements",
+    "motive": "Ensure the feasibility report describes true costs",
+    "npc": "npc.mina"
+   }
+  ],
+  "category": "craft, scholarship",
+  "clues": [
+   {
+    "condition": "Review with consent and verify chronology.",
+    "id": "log",
+    "revelation": "Assistant's dated notes predate the submitted design.",
+    "source": "npc.irell"
+   },
+   {
+    "condition": "Examine conditions, not just outcome.",
+    "id": "thermal",
+    "revelation": "One instrument warped during a cold night followed by rapid warming.",
+    "source": "npc.alun"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Independent test authorized",
+    "consequences": "No automatic crafting mastery or item bonus.",
+    "event": "Safe-use envelope and authorship clarified.",
+    "id": "retest"
+   },
+   {
+    "condition": "Credits and test standard agreed",
+    "consequences": "Use approved recipe and equipment mappings only.",
+    "event": "Limited market release or further study.",
+    "id": "publish"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Reliable specification and fair attribution recorded",
+    "consequences": "Legitimate trade and training become possible.",
+    "id": "publish",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Design withheld for further research",
+    "consequences": "No unsafe sale, unresolved costs.",
+    "id": "delay",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unsafe product released and actual defect causes loss",
+    "consequences": "Specific claims and warnings follow evidence.",
+    "id": "rush",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A technician proposed changing how the glass is annealed.",
+  "id": "quest.lens",
+  "links": [
+   "quest.franchise-of-embers"
+  ],
+  "locations": [
+   "place.pale-lens",
+   "place.ithmar",
+   "place.glasswater"
+  ],
+  "name": "The Price of Clear Glass",
+  "premise": "A cheaper lens design may make arcane instruments accessible to independent students.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Editorial revision names Nis, with independent credit and employment choices; safe-use limits and shared authorship are separate outcomes. Latest revision reconciles cast, developments, alternatives, links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Paid research, appropriate instruction, validated product access."
+  ],
+  "secrets": [
+   "The design works under modest temperatures but fails one harsh-use test. The assistant contributed the key idea; the professor is willing to share credit if shown the records."
+  ],
+  "stakes": "Attribution, affordability and safe production.",
+  "themes": [
+   "credit",
+   "invention"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The design works under modest temperatures but fails one harsh-use test. The assistant contributed the key idea; the professor is willing to share credit if shown the records.",
+  "version": 1
+ },
+ {
+  "activation": "Mill visit, offer of work, or delayed flour delivery.",
+  "alternatives": [
+   "Diagnose and repair with suitable skill, tools and consent.",
+   "Arrange interim milling elsewhere while the crew obtains materials."
+  ],
+  "cast": [
+   {
+    "limits": "Refuses unsafe machinery",
+    "motive": "Buy a second millstone without raising tolls",
+    "npc": "npc.cel"
+   },
+   {
+    "limits": "Will not confiscate a family’s last seed grain",
+    "motive": "Keep rents payable and the mill working",
+    "npc": "npc.fenn"
+   },
+   {
+    "limits": "Refuses a private ledger for public grain",
+    "motive": "Make shared granary transparent",
+    "npc": "npc.bev"
+   },
+   {
+    "limits": "Will not alter a weight for a friend",
+    "motive": "End deliberate mismeasurement of seed grain",
+    "npc": "npc.jory"
+   }
+  ],
+  "category": "craft, investigation",
+  "clues": [
+   {
+    "condition": "Inspect with the wheel safely stopped.",
+    "id": "wedge",
+    "revelation": "The crack opens under load and closes when the wheel stops.",
+    "source": "npc.cel"
+   },
+   {
+    "condition": "Compare the delivery description to actual wood.",
+    "id": "timber",
+    "revelation": "Replacement timber was misgraded, not necessarily intentionally.",
+    "source": "npc.jory"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Foreman accepts a safe inspection",
+    "consequences": "Orders delayed; grain remains actual stock.",
+    "event": "Mill halts for assessment.",
+    "id": "stop"
+   },
+   {
+    "condition": "Safe repair or alternate mill contract approved",
+    "consequences": "No milling before verified repair.",
+    "event": "Work and transport proceed under real terms.",
+    "id": "repair"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Support replaced and wheel safely tested",
+    "consequences": "Mill returns to service; valid work paid.",
+    "id": "working",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Production transferred under an affordable agreement",
+    "consequences": "Local work lost temporarily; grain preserved.",
+    "id": "transfer",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unsafe operation causes a verified break",
+    "consequences": "Set actual damage, injury and repair needs.",
+    "id": "collapse",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A previous repair used timber from an old water gate.",
+  "id": "quest.mill-wheel",
+  "links": [
+   "quest.grain-and-gavel"
+  ],
+  "locations": [
+   "place.fenwick-mill",
+   "place.brindlewick"
+  ],
+  "name": "A Wheel That Will Not Turn",
+  "premise": "A mill runs unevenly just as spring grain deliveries resume.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Damage and wages are distinct. Repair first, responsibility only with evidence; permit temporary closure and a safe partial recovery. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Negotiated repair fee, practice and future work if earned."
+  ],
+  "secrets": [
+   "Waterlogged wedges and a cracked support, not sabotage, explain the vibration. A careful repair can preserve most production."
+  ],
+  "stakes": "Food milling and wages.",
+  "themes": [
+   "work",
+   "responsibility"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "Waterlogged wedges and a cracked support, not sabotage, explain the vibration. A careful repair can preserve most production.",
+  "version": 1
+ },
+ {
+  "activation": "Guild board or roadside encounter.",
+  "alternatives": [
+   "Search based on actual route evidence and arrange safe assistance.",
+   "Organize transport or secure a replacement report without pursuing the missing guide personally."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t ride an exhausted horse",
+    "motive": "Earn a respected route commission",
+    "npc": "npc.iri"
+   },
+   {
+    "limits": "Won’t advertise unverified safe passage",
+    "motive": "Connect local work to trustworthy travelers",
+    "npc": "npc.lys"
+   },
+   {
+    "limits": "Will not detain without lawful grounds",
+    "motive": "Keep roads safe and avoid reprisals",
+    "npc": "npc.arn"
+   },
+   {
+    "limits": "Won’t change a statement to please an employer",
+    "motive": "Become an independent court interpreter",
+    "npc": "npc.vela"
+   }
+  ],
+  "category": "rescue, travel",
+  "clues": [
+   {
+    "condition": "Search the junction; assess date and authorship.",
+    "id": "note",
+    "revelation": "A weathered note directs readers to a nearby shelter.",
+    "source": "place.fox-hollow"
+   },
+   {
+    "condition": "Compare dispatch times.",
+    "id": "delay",
+    "revelation": "The last mail exchange places the guide on the eastern branch, not the reported west road.",
+    "source": "npc.iri"
+   }
+  ],
+  "deadline": {
+   "at": 691200,
+   "ending": "arrived-late",
+   "kind": "fixed",
+   "trigger": "absolute"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A search reaches the shelter or guide returns",
+    "consequences": "Route report survives if found, no automatic rescue bonus.",
+    "event": "Guide and mule may need actual assessment.",
+    "id": "locate"
+   },
+   {
+    "condition": "Report reaches the agent or replacement commissioned",
+    "consequences": "No false declaration of death.",
+    "event": "Guide contract resolved under terms.",
+    "id": "deliver"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Guide safely assisted and report delivered before replacement deadline",
+    "consequences": "Pay agreed rescue and guide terms.",
+    "id": "rescued",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Replacement deadline passes without delivery",
+    "consequences": "Guild hires alternate guide; original person's fate remains separately adjudicated.",
+    "id": "arrived-late",
+    "outcome": "expired"
+   },
+   {
+    "condition": "Guide returns unassisted and original issue resolved",
+    "consequences": "No reward for work not performed; local reports update.",
+    "id": "return",
+    "outcome": "alternative"
+   }
+  ],
+  "history": "A washout made one planned crossing impassable.",
+  "id": "quest.missing-courier",
+  "links": [],
+  "locations": [
+   "place.tern-s-rest",
+   "place.fox-hollow",
+   "place.redwater"
+  ],
+  "name": "The Unfinished Route",
+  "premise": "A guide does not return with a route report.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Do not invent abduction to raise tension. Independent late arrival and injured animal recovery can diverge; the courier retains career choices. Latest revision reconciles developments, alternatives; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Negotiated recovery fee, route knowledge."
+  ],
+  "secrets": [
+   "The guide sheltered at a farm with an injured mule and left a note at the wrong turn; no kidnapping unless later events actually establish one. A report may still arrive independently."
+  ],
+  "stakes": "Timely mail, safe recovery and employment.",
+  "themes": [
+   "duty",
+   "uncertainty"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The guide sheltered at a farm with an injured mule and left a note at the wrong turn; no kidnapping unless later events actually establish one. A report may still arrive independently.",
+  "version": 1
+ },
+ {
+  "activation": "Contract board, embassy request, neutral legal work.",
+  "alternatives": [
+   "Negotiate neutral terms and escort if accepted.",
+   "Decline or advocate charter enforcement; arrange lawful alternative civilian transport."
+  ],
+  "cast": [
+   {
+    "limits": "No war contract under guild charter",
+    "motive": "Keep guild neutrality and fair contracts",
+    "npc": "npc.varga"
+   },
+   {
+    "limits": "No waiver without recorded authority",
+    "motive": "Keep accurate records and earn enough to support her household",
+    "npc": "npc.caro"
+   },
+   {
+    "limits": "No arrest based on nationality",
+    "motive": "Keep neutral law enforceable across embassy disputes",
+    "npc": "npc.merel"
+   },
+   {
+    "limits": "Will not claim a council appointment he has not received",
+    "motive": "Become respected on his own merits rather than through his aunt",
+    "npc": "npc.cas"
+   }
+  ],
+  "category": "guild, travel, law",
+  "clues": [
+   {
+    "condition": "Read full contract before accepting.",
+    "id": "clause",
+    "revelation": "One attached clause requires reporting military movements to a claimant.",
+    "source": "npc.varga"
+   },
+   {
+    "condition": "Check manifests and actual authorizations.",
+    "id": "permits",
+    "revelation": "Duplicate permit numbers concern two carts, not necessarily the same cargo.",
+    "source": "npc.caro"
+   }
+  ],
+  "deadline": {
+   "at": 864000,
+   "ending": "offer-expired",
+   "kind": "fixed",
+   "trigger": "absolute"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Contract terms presented",
+    "consequences": "No player enrollment or intelligence disclosure by default.",
+    "event": "Guild reviews neutrality and feasible route.",
+    "id": "quote"
+   },
+   {
+    "condition": "A lawful contract is accepted and travel takes place",
+    "consequences": "Stop only at actual relevant decisions or hazards.",
+    "event": "Actual cargo and participants move with the journey.",
+    "id": "escort"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Permitted escort completed under agreed neutral terms",
+    "consequences": "Pay actual work; maintain charter distinction.",
+    "id": "neutral",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Improper clause removed or all offers lawfully declined before expiry",
+    "consequences": "No work assumed; future offers possible.",
+    "id": "reject",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Original offer lapses unaccepted or without extension",
+    "consequences": "Other contractor may seek work; no automatic penalty for declining.",
+    "id": "offer-expired",
+    "outcome": "expired"
+   }
+  ],
+  "history": "The guild charter prohibits war contracts but permits neutral civilian travel and cargo protection.",
+  "id": "quest.neutral-contract",
+  "links": [
+   "quest.five-witnesses"
+  ],
+  "locations": [
+   "place.aurelion",
+   "place.fallow-cross",
+   "place.sealbridge"
+  ],
+  "name": "A Contract Without a Flag",
+  "premise": "Two embassies request escort services under conflicting interpretations of guild neutrality.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Separate intelligence obligations from civilian escort; consent cannot be inferred from guild membership. Expiry can occur independently."
+   }
+  },
+  "rewards": [
+   "Actual escort payment if contract valid and completed."
+  ],
+  "secrets": [
+   "One offer includes a covert clause transferring intelligence gathered on route. The other is an ordinary civilian escort. Both may be negotiated separately; the intelligence clause cannot be passed off as neutral work."
+  ],
+  "stakes": "Guild independence and travelers' safety.",
+  "themes": [
+   "neutrality",
+   "professional ethics"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "One offer includes a covert clause transferring intelligence gathered on route. The other is an ordinary civilian escort. Both may be negotiated separately; the intelligence clause cannot be passed off as neutral work.",
+  "version": 1
+ },
+ {
+  "activation": "Supply tenders, veteran petition, diplomacy.",
+  "alternatives": [
+   "Audit delivery and obligations; mediate with actual consent.",
+   "Organize lawful supplies or relief without endorsing a political claim."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t conceal a proven safety failure from responsible officials",
+    "motive": "Keep the Gate safe without consuming her people",
+    "npc": "npc.ysolde"
+   },
+   {
+    "limits": "Cannot promise support he has not won",
+    "motive": "Make other realms pay their fair share without losing his mandate",
+    "npc": "npc.rusk"
+   },
+   {
+    "limits": "Will not falsify reserves",
+    "motive": "Prevent soldiers and contractors taking the last seed",
+    "npc": "npc.else"
+   },
+   {
+    "limits": "Refuses unsupported accusations",
+    "motive": "Find legal relief for northern towns",
+    "npc": "npc.karin"
+   },
+   {
+    "limits": "No knowingly unsafe pour",
+    "motive": "Modernize the furnaces without killing workers",
+    "npc": "npc.hessa"
+   },
+   {
+    "limits": "Will not crown anyone without the Concord requirements",
+    "motive": "Keep neutrality credible and the capital solvent",
+    "npc": "npc.severin"
+   },
+   {
+    "limits": "Won’t hide a missing crate",
+    "motive": "Get provisions to isolated posts before snow",
+    "npc": "npc.lin"
+   }
+  ],
+  "category": "military logistics, political economy",
+  "clues": [
+   {
+    "condition": "Witness a physical inventory and reconcile categories.",
+    "id": "reserve",
+    "revelation": "Actual seed reserve is smaller than published total.",
+    "source": "npc.else"
+   },
+   {
+    "condition": "Compare receipt, route and contractor evidence.",
+    "id": "manifest",
+    "revelation": "A manifest claims a delivery that has not occurred.",
+    "source": "npc.lin"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Assembly submits arrears claim",
+    "consequences": "No automatic posting against all southern accounts.",
+    "event": "Regency offers neutral accounting.",
+    "id": "petition"
+   },
+   {
+    "condition": "Verified ledgers reconcile terms and deliveries",
+    "consequences": "Negotiate payment or lawful renegotiation.",
+    "event": "Separate real obligations, disputes and voluntary relief.",
+    "id": "audit"
+   },
+   {
+    "condition": "A compact ratified or an unlawful expedition actually funded",
+    "consequences": "Gate staffing and road safety depend on actual personnel movement.",
+    "event": "Supplies or patrols move as authorized.",
+    "id": "mobilize"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Sustainable funding and relief contracts agreed",
+    "consequences": "Gate obligations and northern reserve protected within verified resources.",
+    "id": "compact",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Voluntary relief and temporary staffing while debt unresolved",
+    "consequences": "Buys time without erasing claims.",
+    "id": "relief",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Coercive expedition occurs and mediation fails",
+    "consequences": "Track specific harm, liability and defense consequences.",
+    "id": "raid",
+    "outcome": "failed"
+   }
+  ],
+  "history": "The Concord never fixed a uniform permanent tithe schedule for all supplies.",
+  "id": "quest.northbound-ledger",
+  "links": [
+   "quest.winter-under-stone",
+   "quest.pension",
+   "quest.crucible"
+  ],
+  "locations": [
+   "place.kraygard",
+   "place.ironvale",
+   "place.frostmark",
+   "place.ninth-gate",
+   "place.aurelion"
+  ],
+  "name": "Northbound Ledger",
+  "premise": "Warden accounts show unpaid contributions and conflicting stock estimates.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Separate genuine debt from mistaken measures. Relief and defense can coexist; a faction hearing cannot itself authorize an invasion."
+   }
+  },
+  "rewards": [
+   "Freight contracts, esteem, access to technical training if earned."
+  ],
+  "secrets": [
+   "Some arrears are real, others arise from mismatched delivery measures. Rusk's proposed expedition lacks lawful authorization; a northern relief compact is possible without abandoning the Gate."
+  ],
+  "stakes": "Civilian winter reserves and frontier defense.",
+  "themes": [
+   "duty",
+   "austerity"
+  ],
+  "tier": 4,
+  "tranche": "world",
+  "truth": "Some arrears are real, others arise from mismatched delivery measures. Rusk's proposed expedition lacks lawful authorization; a northern relief compact is possible without abandoning the Gate.",
+  "version": 1
+ },
+ {
+  "activation": "Petition, clerk work or local assistance.",
+  "alternatives": [
+   "Collect service records and use lawful appeal.",
+   "Arrange voluntary household relief without pretending to resolve entitlement."
+  ],
+  "cast": [
+   {
+    "limits": "Will not threaten families of officials",
+    "motive": "Secure pension arrears for injured wardens",
+    "npc": "npc.stev"
+   },
+   {
+    "limits": "Refuses unsupported accusations",
+    "motive": "Find legal relief for northern towns",
+    "npc": "npc.karin"
+   },
+   {
+    "limits": "Won’t lend the last emergency supplies",
+    "motive": "Keep the storehouse usable and stocked",
+    "npc": "npc.orn"
+   },
+   {
+    "limits": "Cannot promise support he has not won",
+    "motive": "Make other realms pay their fair share without losing his mandate",
+    "npc": "npc.rusk"
+   }
+  ],
+  "category": "personal, law",
+  "clues": [
+   {
+    "condition": "Compare with original witnesses.",
+    "id": "copy",
+    "revelation": "A discharge slip uses a different service number than the copied roll.",
+    "source": "npc.stev"
+   },
+   {
+    "condition": "Review actual terms.",
+    "id": "fund",
+    "revelation": "The valid charter provides arrears remedy but needs verified payment authority.",
+    "source": "npc.karin"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Witnesses and documents presented",
+    "consequences": "Never merge people on name alone.",
+    "event": "Correct identity established or uncertainty remains.",
+    "id": "verify"
+   },
+   {
+    "condition": "Authority accepts evidence and funds exist",
+    "consequences": "No payment created merely by apology.",
+    "event": "Record actual pension payment or new agreement.",
+    "id": "pay"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Identity corrected and actual arrears settled",
+    "consequences": "Household receives verified funds.",
+    "id": "paid",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Entitlement confirmed but funding remains disputed",
+    "consequences": "Preserve payable and hearing schedule.",
+    "id": "recognized",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Appeal fails with unresolved evidence",
+    "consequences": "No silent cancellation; future new evidence may create a new case.",
+    "id": "denied",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A clerical transfer followed a garrison reorganization.",
+  "id": "quest.pension",
+  "links": [
+   "quest.northbound-ledger"
+  ],
+  "locations": [
+   "place.northmill",
+   "place.frostmark",
+   "place.rimeford"
+  ],
+  "name": "A Name on the Muster Roll",
+  "premise": "A veteran's pension is delayed because the muster roll lists two incompatible service dates.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Preserve the claimant’s dignity and actual solvency; correct records need not secure payment. A private family need is not permission to forge a ledger. Latest revision reconciles developments, alternatives, links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Negotiated advocate fee or earned trust."
+  ],
+  "secrets": [
+   "One copy confused two people with similar names. The responsible clerk is not necessarily corrupt; payment requires verification and valid funding."
+  ],
+  "stakes": "Household income and institutional accountability.",
+  "themes": [
+   "dignity",
+   "evidence"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "One copy confused two people with similar names. The responsible clerk is not necessarily corrupt; payment requires verification and valid funding.",
+  "version": 1
+ },
+ {
+  "activation": "Survey invitation or exploration under local permit.",
+  "alternatives": [
+   "Observe, negotiate site access and avoid provoking inhabitants.",
+   "Use a qualified recovery crew or defer opening protected cabinet."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t certify work she hasn’t examined",
+    "motive": "Develop durable cheap lenses",
+    "npc": "npc.irell"
+   },
+   {
+    "limits": "Won’t treat beyond training",
+    "motive": "Qualify for independent clinical work",
+    "npc": "npc.sael"
+   },
+   {
+    "limits": "Won’t use an unapproved formula on common crops",
+    "motive": "Learn safer crop techniques",
+    "npc": "npc.ren"
+   }
+  ],
+  "category": "delve, exploration",
+  "clues": [
+   {
+    "condition": "Observe from different points and compare orientation.",
+    "id": "angles",
+    "revelation": "Flashes align with sunlight and damaged optics.",
+    "source": "npc.irell"
+   },
+   {
+    "condition": "Identify without assuming aggressive creature.",
+    "id": "tracks",
+    "revelation": "Small crystalline tracks enter an outer gallery.",
+    "source": "place.prism-halls"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Qualified visit to outer gallery",
+    "consequences": "Disturbance and actual proximity determine encounter.",
+    "event": "Observe animal and physical reflections.",
+    "id": "entry"
+   },
+   {
+    "condition": "Researcher chooses to open or preserve cabinet",
+    "consequences": "Do not grant access by mere arcane affinity unless mapped.",
+    "event": "Sentinel activation requires established trigger; record actual reaction.",
+    "id": "cabinet"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Site surveyed and useful record lawfully copied or recovered",
+    "consequences": "Permit and site status update; habitat preserved where possible.",
+    "id": "recorded",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Site closed after sufficient remote observation",
+    "consequences": "Research proceeds with limited findings.",
+    "id": "preserved",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Careless action damages record or actual encounter causes retreat",
+    "consequences": "Record loss and unresolved site condition.",
+    "id": "damaged",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A fractured mirror assembly once directed sunlight into the chamber.",
+  "id": "quest.prism-gecko",
+  "links": [],
+  "locations": [
+   "place.glasswater",
+   "place.pale-lens",
+   "place.prism-halls"
+  ],
+  "name": "A Room of Borrowed Light",
+  "premise": "An abandoned crystal survey chamber gives puzzling flashes near an inhabited terrace.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Reflections are mostly harmless, the animal and sentinel have distinct triggers; leave the cabinet intact as a legitimate outcome."
+   }
+  },
+  "rewards": [
+   "Negotiated survey fee and finite samples."
+  ],
+  "secrets": [
+   "A prism gecko nests in the outer gallery and a disconnected crystal sentinel remains motionless unless its protected cabinet is disturbed. Reflected light appears threatening but is mostly benign. A useful observation record lies in the cabinet, not infinite loot."
+  ],
+  "stakes": "Safe access, research and preservation.",
+  "themes": [
+   "wonder",
+   "restraint"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A prism gecko nests in the outer gallery and a disconnected crystal sentinel remains motionless unless its protected cabinet is disturbed. Reflected light appears threatening but is mostly benign. A useful observation record lies in the cabinet, not infinite loot.",
+  "version": 1
+ },
+ {
+  "activation": "Escort, farrier visit or purchase negotiation.",
+  "alternatives": [
+   "Provide competent hoof care and a slower lawful route.",
+   "Negotiate replacement or delayed sale and preserve animal welfare."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t sell an unfit mount",
+    "motive": "Keep breed stock from military overpurchase",
+    "npc": "npc.saran"
+   },
+   {
+    "limits": "Refuses painful shortcuts",
+    "motive": "Open an independent smithy",
+    "npc": "npc.heki"
+   },
+   {
+    "limits": "Won’t abandon an injured animal",
+    "motive": "Bring a healthy herd to Tolmun",
+    "npc": "npc.omar"
+   },
+   {
+    "limits": "Won’t dose without known formula",
+    "motive": "Learn magical and mundane animal care",
+    "npc": "npc.vara"
+   }
+  ],
+  "category": "animal care, travel",
+  "clues": [
+   {
+    "condition": "Inspect with handler consent.",
+    "id": "hoof",
+    "revelation": "Wear marks and tenderness are consistent with poor fit and recent conditions.",
+    "source": "npc.heki"
+   },
+   {
+    "condition": "Verify route and water rights before travel.",
+    "id": "route",
+    "revelation": "A shorter dry route exists but requires a well compact passage.",
+    "source": "npc.omar"
+   }
+  ],
+  "deadline": {
+   "at": 1036800,
+   "ending": "missed",
+   "kind": "fixed",
+   "trigger": "absolute"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Herd examined",
+    "consequences": "Animal capability governs journey; no fixed healing result.",
+    "event": "Rest, repair and transport alternatives become available.",
+    "id": "assess"
+   },
+   {
+    "condition": "Safe travel undertaken or delivery renegotiated",
+    "consequences": "Payment depends on real contract and time.",
+    "event": "Herd arrives in its actual condition.",
+    "id": "deliver"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Healthy animals reach buyer under valid terms",
+    "consequences": "Contract settled; breeder reputation improved appropriately.",
+    "id": "arrived",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Buyer agrees to later fair or smaller delivery",
+    "consequences": "Old deadline superseded by actual agreement; preserve care.",
+    "id": "rebook",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Original fair closes without accepted replacement or completion",
+    "consequences": "Offer expires, herd remains in actual location and care.",
+    "id": "missed",
+    "outcome": "expired"
+   }
+  ],
+  "history": "A wet spring softened road and hoof conditions.",
+  "id": "quest.redgrass-remount",
+  "links": [
+   "quest.the-unfenced-well"
+  ],
+  "locations": [
+   "place.cinderfall",
+   "place.white-rein",
+   "place.three-winds",
+   "place.tolmun"
+  ],
+  "name": "The Long Ride Home",
+  "premise": "Breeding mares are due at a fair, but two have developed painful feet.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Health outranks a fair deadline; missing the fair is a material outcome rather than mandatory harm to an animal. Keep bribe separate from cause. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Transport fee, training opportunity, legal contract."
+  ],
+  "secrets": [
+   "Poorly cured tack and a hurried farriery job account for part of the trouble. A rival's bribe offer is real, but the injuries predate it."
+  ],
+  "stakes": "Healthy animals, livelihoods and reputation.",
+  "themes": [
+   "patience",
+   "trade"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "Poorly cured tack and a hurried farriery job account for part of the trouble. A rival's bribe offer is real, but the injuries predate it.",
+  "version": 1
+ },
+ {
+  "activation": "Fisher request, pilot notice or exploration.",
+  "alternatives": [
+   "Survey, remove obstruction if safe, adapt nets and route.",
+   "Contract qualified hunters or rescue crew only for specific verified threats."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t conceal damage from a captain",
+    "motive": "Qualify as a navigator and buy a share in a boat",
+    "npc": "npc.rena"
+   },
+   {
+    "limits": "Won’t navigate a channel she considers unsafe",
+    "motive": "Maintain an independent coastal pilot service",
+    "npc": "npc.nela"
+   },
+   {
+    "limits": "No unsafe passage for money",
+    "motive": "Keep island passage independent of pirates and monopolies",
+    "npc": "npc.ros"
+   },
+   {
+    "limits": "Won’t transport people against their will",
+    "motive": "Maintain safe routes and avoid coercive lenders",
+    "npc": "npc.marlo"
+   }
+  ],
+  "category": "monster hunt, rescue",
+  "clues": [
+   {
+    "condition": "Verify sounding and current with safe equipment.",
+    "id": "reef",
+    "revelation": "The channel shifted after a storm.",
+    "source": "npc.nela"
+   },
+   {
+    "condition": "Examine physical evidence.",
+    "id": "nets",
+    "revelation": "Torn net shows pinch damage and fish remains.",
+    "source": "place.kettle-cove"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A safe survey or hunt undertaken",
+    "consequences": "Creatures do not scale to level or attack automatically.",
+    "event": "Hazards distinguished by location and behavior.",
+    "id": "survey"
+   },
+   {
+    "condition": "Obstruction removed or bypass marked; relevant animal threat addressed",
+    "consequences": "Only actual condition permits safe return.",
+    "event": "Fishers can choose route and gear changes.",
+    "id": "secure"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Verified safe channel and manageable gear losses",
+    "consequences": "Local navigation updated; wildlife remains where not affected.",
+    "id": "safe",
+    "outcome": "completed"
+   },
+   {
+    "condition": "New fishing route agreed without removing hazards",
+    "consequences": "Old channel remains dangerous.",
+    "id": "bypass",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Actual unsafe encounter or abandoned work causes loss",
+    "consequences": "Repair or rescue obligations arise only from real events.",
+    "id": "loss",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A winter storm moved reef debris and changed the channel.",
+  "id": "quest.reef",
+  "links": [
+   "quest.beacon"
+  ],
+  "locations": [
+   "place.kettle-cove",
+   "place.cala-bruna",
+   "place.lantern-rock"
+  ],
+  "name": "The Reef at Kettle Cove",
+  "premise": "Fishers report a huge shape beneath the reef and missing gear.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Avoid automatic extermination and treat the obstruction separately. Actual ecological behavior and fishing access matter. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Actual bounty if accepted, salvage rights limited to agreed cargo."
+  ],
+  "secrets": [
+   "A giant shore crab scavenges the damaged nets near shore; a coastal shark follows fish beyond the channel. Neither requires automatic extermination. An old submerged beam obstructs passage."
+  ],
+  "stakes": "Safe fishing, livelihoods and real ecological consequence.",
+  "themes": [
+   "courage",
+   "restraint"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A giant shore crab scavenges the damaged nets near shore; a coastal shark follows fish beyond the channel. Neither requires automatic extermination. An old submerged beam obstructs passage.",
+  "version": 1
+ },
+ {
+  "activation": "Survey employment, customs negotiations, grower association.",
+  "alternatives": [
+   "Technical study plus public disclosure and negotiation.",
+   "Negotiate tariff reform or reject the project while protecting growers."
+  ],
+  "cast": [
+   {
+    "limits": "Will not knowingly cross a prohibited boundary",
+    "motive": "Find a legal alternative to monopoly tolls",
+    "npc": "npc.kask"
+   },
+   {
+    "limits": "Will not publicly admit an unproven claim",
+    "motive": "Secure cheaper trade access and prestige for the Spire",
+    "npc": "npc.vantaal"
+   },
+   {
+    "limits": "Won’t open floodgates without downstream warning",
+    "motive": "Keep small plots irrigated",
+    "npc": "npc.nima"
+   },
+   {
+    "limits": "No signature without measurements",
+    "motive": "Ensure the feasibility report describes true costs",
+    "npc": "npc.mina"
+   },
+   {
+    "limits": "Will not accept an unrecorded public liability",
+    "motive": "Secure a legitimate imperial bid and reliable sea trade",
+    "npc": "npc.isavel"
+   },
+   {
+    "limits": "No entry beyond authorized scope",
+    "motive": "Prevent a diplomatic accident and keep paid work",
+    "npc": "npc.varis"
+   },
+   {
+    "limits": "No access to sealed evidence without safeguards",
+    "motive": "Protect the forest and tell the truth about the Sealing without igniting conquest",
+    "npc": "npc.ilvarre"
+   }
+  ],
+  "category": "infrastructure, political economy",
+  "clues": [
+   {
+    "condition": "Inspect seasonal water records.",
+    "id": "flows",
+    "revelation": "Recorded dry-season discharge cannot meet advertised capacity.",
+    "source": "npc.nima"
+   },
+   {
+    "condition": "Read the original permit.",
+    "id": "permit",
+    "revelation": "Survey permit excludes construction and a sensitive section of forest.",
+    "source": "npc.varis"
+   },
+   {
+    "condition": "Review actual samples and assumptions.",
+    "id": "cost",
+    "revelation": "A load estimate was extrapolated from another substrate.",
+    "source": "npc.mina"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Investors circulate a preliminary report",
+    "consequences": "No ownership transfer without actual agreement.",
+    "event": "Households receive speculative purchase offers.",
+    "id": "proposal"
+   },
+   {
+    "condition": "Survey and alternatives independently assessed",
+    "consequences": "Prohibit invented engineering success; authorize actual studies.",
+    "event": "Technical and legal options become clear.",
+    "id": "test"
+   },
+   {
+    "condition": "Authorities choose revised works, tariff compact or attempted coercion",
+    "consequences": "Forest response based on actual infringement and notice.",
+    "event": "Funding, permits and routes update only after lawful commitments.",
+    "id": "decision"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Feasible small works and local consent",
+    "consequences": "Improved capacity without forced land seizure.",
+    "id": "modest",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Trade compact makes disputed construction unnecessary",
+    "consequences": "Investment losses adjudicated under terms.",
+    "id": "tariff",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unauthorized works cause verified environmental or political harm",
+    "consequences": "Repair, restitution and enforcement become local consequences.",
+    "id": "damage",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A blockade in 411 AS hurt households on both sides.",
+  "id": "quest.right-to-the-river",
+  "links": [
+   "quest.terrace-seeds",
+   "quest.causeway"
+  ],
+  "locations": [
+   "place.ithmar",
+   "place.vellmoor",
+   "place.glasswater",
+   "place.port-maressa",
+   "place.veilwood-edge"
+  ],
+  "name": "Right to the River",
+  "premise": "A provisional canal survey is offered as leverage against Seren tariffs.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "A feasible smaller project is a real alternative, not a failed maximal project. Land and water rights are independent of design quality. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Survey commissions, teaching access or lawful trade rights."
+  ],
+  "secrets": [
+   "The advertised capacity assumes land access not granted and neglects seasonal marsh flow. A smaller upgrade within existing rights could work; no need to open the Veilwood."
+  ],
+  "stakes": "Water, wages, trade independence and forest treaty.",
+  "themes": [
+   "ambition",
+   "common resources"
+  ],
+  "tier": 4,
+  "tranche": "world",
+  "truth": "The advertised capacity assumes land access not granted and neglects seasonal marsh flow. A smaller upgrade within existing rights could work; no need to open the Veilwood.",
+  "version": 1
+ },
+ {
+  "activation": "A public sheep-loss report or direct exploration of the site.",
+  "alternatives": [
+   "Track, rescue livestock, clear the site if necessary and secure entry.",
+   "Arrange professional pest containment, move the flock and close access without entering the deepest chamber."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t put children near a predator",
+    "motive": "Recover stock and keep his flock safe",
+    "npc": "npc.wat"
+   },
+   {
+    "limits": "No dangerous search on rumor alone",
+    "motive": "Keep household finances and stock stable",
+    "npc": "npc.marta"
+   },
+   {
+    "limits": "No miracle promise or magical diagnosis without evidence",
+    "motive": "Teach observation and preserve village stories",
+    "npc": "npc.sedge"
+   },
+   {
+    "limits": "Will not claim an unverified contract completed",
+    "motive": "Keep the board accurate and get contractors paid",
+    "npc": "npc.pim"
+   },
+   {
+    "limits": "Won’t sell unidentified ingredients",
+    "motive": "Build reliable ingredient supply without damaging wild stands",
+    "npc": "npc.ari"
+   },
+   {
+    "limits": "No false surety or unrecorded fine",
+    "motive": "Keep village affairs within the charter and protect households from arbitrary fees",
+    "npc": "npc.hamon"
+   }
+  ],
+  "category": "monster recovery",
+  "clues": [
+   {
+    "condition": "Inspect tracks without assuming predator identity.",
+    "id": "web",
+    "revelation": "Strong strands and dragged wool lead into the old store.",
+    "source": "place.brakewood"
+   },
+   {
+    "condition": "Ask the herbalist about the old layout.",
+    "id": "drain",
+    "revelation": "A spring-fed drain formerly crossed the store's east wall.",
+    "source": "npc.sedge"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "The entrances are examined",
+    "consequences": "Fixed occupants remain unless actual disturbance, hunger or time changes their behavior.",
+    "event": "Webs and fresh gnawing can be distinguished; livestock risk becomes clear.",
+    "id": "inspect"
+   },
+   {
+    "condition": "Predators are removed, diverted or contained and the drain assessed",
+    "consequences": "Repair and clearance are distinct tasks, and nest occupants do not respawn automatically.",
+    "event": "The cooperative verifies whether the risk is resolved.",
+    "id": "secure"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Predator threat addressed and dangerous opening secured",
+    "consequences": "Stock losses cease from this source; actual contract paid.",
+    "id": "safe",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Predator risk reduced but structure unsafe",
+    "consequences": "Mark closed entrance and arrange separate repair.",
+    "id": "retreat",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Contract abandoned after material harm or further loss",
+    "consequences": "Claimant may commission another team; no player involvement required.",
+    "id": "lost",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A lightning strike opened a collapsed imperial root store during winter.",
+  "id": "quest.rootcellar",
+  "links": [],
+  "locations": [
+   "place.brindlewick",
+   "place.brakewood",
+   "place.rootcellar"
+  ],
+  "name": "Beneath the Split Oak",
+  "premise": "Sheep disappear near a disused forest cellar. A cooperative offers a small recovery contract.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Separate chambers and actual occupants; rescue, avoidance and removal can all matter. No repeatable infinite loot or assumption of an old campaign death."
+   }
+  },
+  "rewards": [
+   "Actual posted bounty and lawful salvage; no guaranteed sale of hazardous materials."
+  ],
+  "secrets": [
+   "A giant web spider pair and a giant rat brood have occupied different chambers; web trails, not demonic activity, explain the losses. A stranded sheep is alive initially. The structure contains an old drainage outlet that can be secured."
+  ],
+  "stakes": "Livestock, safe woodland passage, a modest livelihood.",
+  "themes": [
+   "livelihood",
+   "fear"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A giant web spider pair and a giant rat brood have occupied different chambers; web trails, not demonic activity, explain the losses. A stranded sheep is alive initially. The structure contains an old drainage outlet that can be secured.",
+  "version": 1
+ },
+ {
+  "activation": "Worker requests, contract audit, shipping arbitration.",
+  "alternatives": [
+   "Audit documents, represent workers or negotiate solvent conversion.",
+   "Support rescue, alternative employment or independent lawful litigation without taking sides in every estate dispute."
+  ],
+  "cast": [
+   {
+    "limits": "No forced strike participation",
+    "motive": "Secure wages and safe rescue rights",
+    "npc": "npc.marin"
+   },
+   {
+    "limits": "Will not explicitly sanction kidnapping or forged debt",
+    "motive": "Preserve estate production while avoiding ruinous debt litigation",
+    "npc": "npc.orsa"
+   },
+   {
+    "limits": "Will not invent a missing signature",
+    "motive": "Reconcile conflicting contracts and stay employed",
+    "npc": "npc.luna"
+   },
+   {
+    "limits": "Will not sign a debt she cannot read",
+    "motive": "Leave an unfair bond through lawful evidence and collective bargaining",
+    "npc": "npc.ina"
+   },
+   {
+    "limits": "No guarantee that a god will reverse loss",
+    "motive": "Build a relief fund that survives storms",
+    "npc": "npc.celia"
+   },
+   {
+    "limits": "Will not accept an unrecorded public liability",
+    "motive": "Secure a legitimate imperial bid and reliable sea trade",
+    "npc": "npc.isavel"
+   },
+   {
+    "limits": "Will not trade a public vote for private favor",
+    "motive": "Keep small merchants represented against the great houses",
+    "npc": "npc.sena"
+   }
+  ],
+  "category": "commercial law, labor",
+  "clues": [
+   {
+    "condition": "Compare original receipt and signed ledger.",
+    "id": "duplicate",
+    "revelation": "One advance was entered twice under different headings.",
+    "source": "npc.luna"
+   },
+   {
+    "condition": "Voluntary interviews; distinguish testimony from verified contract defects.",
+    "id": "terms",
+    "revelation": "Several workers were never given readable copies.",
+    "source": "npc.ina"
+   },
+   {
+    "condition": "Examine real quote and collateral, not an assumed rescue.",
+    "id": "funding",
+    "revelation": "Refinancing offer could permit wages, but terms remain unsigned.",
+    "source": "npc.orsa"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Workers submit documented objections",
+    "consequences": "Freeze only claims actually stayed by authority.",
+    "event": "Neutral hearings and an interim relief proposal begin.",
+    "id": "claims"
+   },
+   {
+    "condition": "Verified obligations and available funds identified",
+    "consequences": "Use exact debt and consent mechanics.",
+    "event": "Parties may settle, discharge, contest or refinance.",
+    "id": "reconcile"
+   },
+   {
+    "condition": "New contracts or lawful rulings take effect",
+    "consequences": "No automatic elimination of every debt or institution.",
+    "event": "Employment and freedom change only for specific participants.",
+    "id": "transition"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Invalid claims discharged and voluntary wage transition funded",
+    "consequences": "Named workers free of invalid debts; new terms explicit.",
+    "id": "release",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Some claims settled, contested accounts preserved",
+    "consequences": "Appeals remain possible; no silent writeoff.",
+    "id": "adjudicate",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Actual intimidation or unlawful enforcement defeats interim protection",
+    "consequences": "Specific victims may seek refuge, evidence and relief; no automatic mass enslavement.",
+    "id": "coercion",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Seasonal estates used advances during lean years; transfers became opaque as debts were resold.",
+  "id": "quest.salt-and-signature",
+  "links": [
+   "quest.crew-shares",
+   "quest.salt-ditch"
+  ],
+  "locations": [
+   "place.port-maressa",
+   "place.canto-verde",
+   "place.vigna-rossa",
+   "place.vela-sarda",
+   "place.tavola"
+  ],
+  "name": "Salt and Signature",
+  "premise": "Workers and estate owners dispute a bundle of bond transfers financed by harbor houses.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Verify each contract, individual choice and funding; do not make freeing everyone an automatic consequence of exposing a forgery. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Negotiated fees, restitution paid to actual claimants, lawful work opportunities."
+  ],
+  "secrets": [
+   "Some contracts are valid, some duplicated or forged, and at least one lender knowingly retains claims already repaid. The estate association can transition to wages only if actual finance is arranged. No uniform guilt."
+  ],
+  "stakes": "Freedom, livelihoods and creditor solvency.",
+  "themes": [
+   "consent",
+   "obligation"
+  ],
+  "tier": 4,
+  "tranche": "world",
+  "truth": "Some contracts are valid, some duplicated or forged, and at least one lender knowingly retains claims already repaid. The estate association can transition to wages only if actual finance is arranged. No uniform guilt.",
+  "version": 1
+ },
+ {
+  "activation": "Household request, inspection or supply work.",
+  "alternatives": [
+   "Inspect and repair drainage while organizing temporary water.",
+   "Provide appropriate medical care, document evidence and pursue lawful enforcement."
+  ],
+  "cast": [
+   {
+    "limits": "Refuses to knowingly poison a common well",
+    "motive": "Maintain output despite failed drying beds",
+    "npc": "npc.pietro"
+   },
+   {
+    "limits": "No invented cure for permanent injury",
+    "motive": "Improve care for harbor workers",
+    "npc": "npc.raf"
+   },
+   {
+    "limits": "Will not invent a missing signature",
+    "motive": "Reconcile conflicting contracts and stay employed",
+    "npc": "npc.luna"
+   },
+   {
+    "limits": "No treatment without consent except adjudicated emergencies",
+    "motive": "Provide respectful household care",
+    "npc": "npc.menna"
+   }
+  ],
+  "category": "medical, environment",
+  "clues": [
+   {
+    "condition": "Inspect with appropriate access and trace the flow.",
+    "id": "pipe",
+    "revelation": "A connection bypasses the recorded drainage plan.",
+    "source": "npc.pietro"
+   },
+   {
+    "condition": "Review consented observations; no automatic attribution.",
+    "id": "cases",
+    "revelation": "Reports cluster among ditch users, but diagnosis differs by patient.",
+    "source": "npc.raf"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Brine flow verified",
+    "consequences": "Change actual access, not universal illness.",
+    "event": "Alternative water and containment considered.",
+    "id": "isolate"
+   },
+   {
+    "condition": "Responsible parties agree or authority orders remedy",
+    "consequences": "Claims remain exact and separately adjudicated.",
+    "event": "Pipe closed and drainage tested.",
+    "id": "repair"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Contamination source isolated and replacement supply available",
+    "consequences": "Health outcomes follow individual care; public ditch monitored.",
+    "id": "clean",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Safe interim water but full repair pending",
+    "consequences": "Maintain warning and explicit repair task.",
+    "id": "interim",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Actual continuing exposure causes harm",
+    "consequences": "Specific medical and legal response, not automatic collective punishment.",
+    "id": "neglect",
+    "outcome": "failed"
+   }
+  ],
+  "history": "An evaporation pond was replaced before spring work.",
+  "id": "quest.salt-ditch",
+  "links": [
+   "quest.salt-and-signature"
+  ],
+  "locations": [
+   "place.pietra-sale",
+   "place.canto-verde"
+  ],
+  "name": "The Ditch Behind the Saltworks",
+  "premise": "A shared ditch tastes unusually salty; some households report skin irritation.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Exposure differs between individuals; the overflow is not intentional poison. Remedy, responsibility and clinical treatment are separate. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Repair fee, legitimate restitution if established."
+  ],
+  "secrets": [
+   "A concealed overflow pipe directs brine into the public ditch. The pipe is an improvised shortcut, not a secret poison. Clinical effects vary with actual exposure and need assessment."
+  ],
+  "stakes": "Water access, health and estate accountability.",
+  "themes": [
+   "health",
+   "livelihood"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A concealed overflow pipe directs brine into the public ditch. The pipe is an improvised shortcut, not a secret poison. Clinical effects vary with actual exposure and need assessment.",
+  "version": 1
+ },
+ {
+  "activation": "Guide contract, trader account, independent survey.",
+  "alternatives": [
+   "Survey and repair external markers without entering the deep.",
+   "Organize a qualified delve expedition under negotiated salvage rights."
+  ],
+  "cast": [
+   {
+    "limits": "Avoids direct confrontation",
+    "motive": "Retain control over a lucrative isolated route",
+    "npc": "npc.gorrum"
+   },
+   {
+    "limits": "Won’t advertise unverified safe passage",
+    "motive": "Connect local work to trustworthy travelers",
+    "npc": "npc.lys"
+   },
+   {
+    "limits": "Refuses unsafe crossings",
+    "motive": "Map safe seasonal crossings",
+    "npc": "npc.nalo"
+   },
+   {
+    "limits": "Will not sign for someone else",
+    "motive": "Protect itinerant households from losing shares by absence",
+    "npc": "npc.pevi"
+   }
+  ],
+  "category": "delve, exploration",
+  "clues": [
+   {
+    "condition": "Compare previous survey to actual ground.",
+    "id": "marks",
+    "revelation": "Two markers have fallen during seasonal runoff.",
+    "source": "npc.nalo"
+   },
+   {
+    "condition": "Observe from safe distance; investigate cave only by choice.",
+    "id": "reflection",
+    "revelation": "False lights repeat only at certain angles.",
+    "source": "place.salt-maw"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A route is surveyed or cave approached",
+    "consequences": "No unavoidable combat; encounter based on presence and disturbance.",
+    "event": "Safe perimeter and deeper hazard are distinguished.",
+    "id": "approach"
+   },
+   {
+    "condition": "Cargo found or alternate road marked",
+    "consequences": "Finite material and actual capacity govern recovery.",
+    "event": "Caravans resume or bypass the damaged route.",
+    "id": "recover"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Safe route documented and contract fulfilled",
+    "consequences": "Known passage improves; serpent remains unless actually removed.",
+    "id": "route",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Licensed expedition recovers material while road bypassed",
+    "consequences": "Research proceeds without reopening cave access.",
+    "id": "sample",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unsafe passage leads to material loss or abandonment",
+    "consequences": "Record exact consequences and warning notices.",
+    "id": "loss",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A natural salt cave intersects an old crystallized Ash scar.",
+  "id": "quest.salt-maw",
+  "links": [],
+  "locations": [
+   "place.saltpan",
+   "place.salt-maw",
+   "place.copper-cairn"
+  ],
+  "name": "The Salt Maw's Echo",
+  "premise": "A salt caravan finds that familiar markers seem to lead toward a dangerous opening.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "The reflected lights are not a monster ability. A guide may preserve a useful safe route while declining the deeper pocket."
+   }
+  },
+  "rewards": [
+   "Recovery fee for actual goods, licensed samples or maps."
+  ],
+  "secrets": [
+   "A glass serpent shelters in an inner chamber, while mineral reflections and wind account for false lights. A broken survey marker, not deliberate magical lure, misdirects some travelers. There is a finite deposit of useful ordinary salt and a dangerous deeper pocket."
+  ],
+  "stakes": "Trade access, missing cargo and lives.",
+  "themes": [
+   "risk",
+   "evidence"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "A glass serpent shelters in an inner chamber, while mineral reflections and wind account for false lights. A broken survey marker, not deliberate magical lure, misdirects some travelers. There is a finite deposit of useful ordinary salt and a dangerous deeper pocket.",
+  "version": 1
+ },
+ {
+  "activation": "Grower request, spell study or water inspection.",
+  "alternatives": [
+   "Conduct controlled observations and repair irrigation.",
+   "Negotiate compensation and suspend the trial rather than attempt research yourself."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t use an unapproved formula on common crops",
+    "motive": "Learn safer crop techniques",
+    "npc": "npc.ren"
+   },
+   {
+    "limits": "Won’t open floodgates without downstream warning",
+    "motive": "Keep small plots irrigated",
+    "npc": "npc.nima"
+   },
+   {
+    "limits": "No drainage without consent",
+    "motive": "Protect marsh habitat and livelihood",
+    "npc": "npc.yara"
+   },
+   {
+    "limits": "Won’t decide a dispute with a missing party",
+    "motive": "Prevent forced sales during canal speculation",
+    "npc": "npc.ola"
+   }
+  ],
+  "category": "farming, magical research",
+  "clues": [
+   {
+    "condition": "Inspect and compare control plots.",
+    "id": "plot",
+    "revelation": "Trial records omit soil condition at the boundary.",
+    "source": "npc.ren"
+   },
+   {
+    "condition": "Measure flows and repair if authorized.",
+    "id": "water",
+    "revelation": "Gate leakage sends water in an unusual direction.",
+    "source": "npc.nima"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A fair control comparison arranged",
+    "consequences": "No universal Verdance side effect invented.",
+    "event": "Separates nutrient and water effects.",
+    "id": "isolate"
+   },
+   {
+    "condition": "Responsibility and damage established",
+    "consequences": "Consent required for experiments and agreement.",
+    "event": "Growers negotiate repair, restitution or further trial.",
+    "id": "compensate"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Trial modified and water leak addressed",
+    "consequences": "Specific affected plots recover as actual work/time allows.",
+    "id": "adjust",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Trial stopped while evidence remains incomplete",
+    "consequences": "No further experimental impact; unresolved claims preserved.",
+    "id": "suspend",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Unsafe trial continues and verified damage spreads",
+    "consequences": "Record local losses and legal consequences.",
+    "id": "persist",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Growers use shared irrigation and similar seeds.",
+  "id": "quest.terrace-seeds",
+  "links": [
+   "quest.right-to-the-river"
+  ],
+  "locations": [
+   "place.eastmere",
+   "place.glasswater",
+   "place.thornbury"
+  ],
+  "name": "The Neighboring Plot",
+  "premise": "A productive Verdance trial appears to coincide with damage to neighboring plants.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Shared nutrient use and separate water leakage must not collapse into one cause; negotiate consent for new experiments. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Research fee, voluntary teaching, revised work terms."
+  ],
+  "secrets": [
+   "The experimental treatment accelerated growth but also exhausted a shared nutrient supply in the trial plot; leakage of irrigation into the neighboring plot is separate. Effects need measurement, not a moral judgment about magic."
+  ],
+  "stakes": "Crops, shared resources and responsible experimentation.",
+  "themes": [
+   "experimentation",
+   "accountability"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "The experimental treatment accelerated growth but also exhausted a shared nutrient supply in the trial plot; leakage of irrigation into the neighboring plot is separate. Effects need measurement, not a moral judgment about magic.",
+  "version": 1
+ },
+ {
+  "activation": "Joint witness notice, guide work, mine access or household petition.",
+  "alternatives": [
+   "Survey and mediate between both communities.",
+   "Arrange temporary water supply or alternate route without resolving sovereignty."
+  ],
+  "cast": [
+   {
+    "limits": "Cannot pledge a clan without its consent",
+    "motive": "Keep the clans free and hold a credible assembly mandate",
+    "npc": "npc.rasha"
+   },
+   {
+    "limits": "Will not hear a case with only one side present",
+    "motive": "Prevent a border dispute from becoming a war",
+    "npc": "npc.mireya"
+   },
+   {
+    "limits": "Never certify an uninspected well",
+    "motive": "Prove water sharing can work without private armies",
+    "npc": "npc.selka"
+   },
+   {
+    "limits": "Rejects protection requiring a faction oath",
+    "motive": "Preserve village access to water and markets",
+    "npc": "npc.bessa"
+   },
+   {
+    "limits": "Will not detain without lawful grounds",
+    "motive": "Keep roads safe and avoid reprisals",
+    "npc": "npc.arn"
+   },
+   {
+    "limits": "Won’t send miners into unstable ground",
+    "motive": "Keep the mine charter recognized by both sides",
+    "npc": "npc.roan"
+   },
+   {
+    "limits": "Will not sign an openly unlawful order",
+    "motive": "Preserve estate power and sponsor a credible imperial contender",
+    "npc": "npc.mallory"
+   }
+  ],
+  "category": "border diplomacy",
+  "clues": [
+   {
+    "condition": "Interview and inspect marks; no leap from accent to guilt.",
+    "id": "peg",
+    "revelation": "A survey peg moved recently, but the witness cannot name the perpetrator.",
+    "source": "npc.arn"
+   },
+   {
+    "condition": "Obtain plan and corroborate safely.",
+    "id": "shaft",
+    "revelation": "The mine's old shaft crosses the surveyed line.",
+    "source": "npc.roan"
+   },
+   {
+    "condition": "Read rotation and original signatures.",
+    "id": "compact",
+    "revelation": "The well share includes absent mobile households.",
+    "source": "npc.selka"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Seasonal herd approach is confirmed",
+    "consequences": "No declaration of war from a single refusal.",
+    "event": "Council requests temporary passage.",
+    "id": "approach"
+   },
+   {
+    "condition": "Joint inspection occurs or one party refuses access",
+    "consequences": "Keep separate legal title and immediate safe use.",
+    "event": "Water and charter evidence can be weighed, or uncertainty persists.",
+    "id": "assessment"
+   },
+   {
+    "condition": "Both councils ratify a compact or patrols contest access",
+    "consequences": "Update routes and local relationships only on settled action.",
+    "event": "Fence, drainage or policing changes through actual work.",
+    "id": "settlement"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Signed shared-access and drainage plan",
+    "consequences": "Reduced tensions, verified use rights.",
+    "id": "shared",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Temporary watering route without title settlement",
+    "consequences": "Seasonal relief, unresolved ownership.",
+    "id": "standstill",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Actual coercion leads to injuries and closed crossing",
+    "consequences": "Local justice and relief; wider escalation requires independent decisions.",
+    "id": "clash",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Overlapping seasonal compacts predate the surveyed state border.",
+  "id": "quest.the-unfenced-well",
+  "links": [
+   "quest.dry-well",
+   "quest.redgrass-remount"
+  ],
+  "locations": [
+   "place.windmeet",
+   "place.redwater",
+   "place.ashwell",
+   "place.ochre-wells",
+   "place.tolmun"
+  ],
+  "name": "The Unfenced Well",
+  "premise": "A survey fence cuts across a common spring route as herds approach.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Retain a documented local compact and independently test drainage. Neither mobile families nor settled workers are uniform enemies."
+   }
+  },
+  "rewards": [
+   "Survey fees, passage agreement, witness recognition."
+  ],
+  "secrets": [
+   "A mining charter was extended by a local agent, not a sovereign; the old well compact still binds participating households. A mine drainage channel also changes the seasonal water level."
+  ],
+  "stakes": "Water security and possibility of violent retaliation.",
+  "themes": [
+   "land",
+   "kinship",
+   "trust"
+  ],
+  "tier": 4,
+  "tranche": "world",
+  "truth": "A mining charter was extended by a local agent, not a sovereign; the old well compact still binds participating households. A mine drainage channel also changes the seasonal water level.",
+  "version": 1
+ },
+ {
+  "activation": "Voluntary clinical work, supply audit, teaching.",
+  "alternatives": [
+   "Work clinically within competence and under supervision.",
+   "Investigate supply or teach safer handling without personally treating patients."
+  ],
+  "cast": [
+   {
+    "limits": "Never permits a learner to practice beyond supervision",
+    "motive": "Train practitioners who can work safely outside the capital",
+    "npc": "npc.ferrand"
+   },
+   {
+    "limits": "No experimental treatment without consent",
+    "motive": "Improve clinical practice through observation rather than prestige",
+    "npc": "npc.brightwater"
+   },
+   {
+    "limits": "Will challenge unsafe orders",
+    "motive": "Improve ward supply and patient dignity",
+    "npc": "npc.hanne"
+   },
+   {
+    "limits": "Will refer rather than conceal inability",
+    "motive": "Keep competent care accessible to workers",
+    "npc": "npc.calder"
+   },
+   {
+    "limits": "No treatment without consent except adjudicated emergencies",
+    "motive": "Provide respectful household care",
+    "npc": "npc.menna"
+   }
+  ],
+  "category": "medical, professional",
+  "clues": [
+   {
+    "condition": "Review deidentified notes and packaging with authorization.",
+    "id": "cases",
+    "revelation": "Several cases share one supply lot, but not all are infected.",
+    "source": "npc.hanne"
+   },
+   {
+    "condition": "Compare originals; establish whether the omission affected treatment.",
+    "id": "text",
+    "revelation": "A copied instruction differs from the earlier clinical manual.",
+    "source": "npc.hesketh"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "A clinician accepts a case or supply review",
+    "consequences": "No universal cure, automatic diagnosis or consent.",
+    "event": "Cases receive separate assessment and treatment options.",
+    "id": "review"
+   },
+   {
+    "condition": "Evidence supports a corrected instruction",
+    "consequences": "Actual stock and affected patients follow relevant actions.",
+    "event": "Ward publishes correction and supplier inquiry.",
+    "id": "teaching"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Affected supply removed and a sound protocol taught",
+    "consequences": "Specific cases improve only through adjudicated care; future practice safer.",
+    "id": "better",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Patient care proceeds but supplier issue unresolved",
+    "consequences": "Referral and records preserved.",
+    "id": "refer",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Unsafe intervention or neglected urgent care causes actual harm",
+    "consequences": "Record injury, adverse event, and accountability without invented outcome.",
+    "id": "harm",
+    "outcome": "failed"
+   }
+  ],
+  "history": "A copied dressing instruction omitted the requirement to inspect the wound first.",
+  "id": "quest.ward-of-mercy",
+  "links": [
+   "quest.copyists-choice"
+  ],
+  "locations": [
+   "place.varrow",
+   "place.ashcombe"
+  ],
+  "name": "The Ward of Mercy",
+  "premise": "Patients arrive with poorly healing wounds after seasonal work.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "No diagnosis from genre or a single symptom; individual consent, examination and limitations govern each treatment. Preserve private patient information. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Supervised study or paid shifts if terms agreed; patient outcomes based on actual care."
+  ],
+  "secrets": [
+   "There is no single curse or universal infection. Some cases need hygiene, some specialist debridement, some referral; a supplier lot was mislabeled. Healing spells have their approved limitations."
+  ],
+  "stakes": "Patient safety and trust in practice.",
+  "themes": [
+   "care",
+   "evidence"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "There is no single curse or universal infection. Some cases need hygiene, some specialist debridement, some referral; a supplier lot was mislabeled. Healing spells have their approved limitations.",
+  "version": 1
+ },
+ {
+  "activation": "Warden recruitment, laboratory work, coastal beacon maintenance, ruins or supply contracting can expose individual leads. Core threat remains independent once a documented hazard is committed.",
+  "alternatives": [
+   "Work as investigator, healer, engineer, courier, supplier, diplomat or combatant in independent local operations.",
+   "Prioritize isolation and civilian defense over complete restoration; negotiate with rivals or expose illicit work."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t conceal a proven safety failure from responsible officials",
+    "motive": "Keep the Gate safe without consuming her people",
+    "npc": "npc.ysolde"
+   },
+   {
+    "limits": "Refuses to test on a live seal without safeguards",
+    "motive": "Maintain the old machinery without reckless experiments",
+    "npc": "npc.borin"
+   },
+   {
+    "limits": "Will not let untrained visitors touch a seal",
+    "motive": "Keep the watch staffed and technically competent",
+    "npc": "npc.sigrun"
+   },
+   {
+    "limits": "Won’t open a sealed gallery without joint review",
+    "motive": "Fulfill the Gate oath while protecting the holds",
+    "npc": "npc.thrain"
+   },
+   {
+    "limits": "No access to sealed evidence without safeguards",
+    "motive": "Protect the forest and tell the truth about the Sealing without igniting conquest",
+    "npc": "npc.ilvarre"
+   },
+   {
+    "limits": "Will not knowingly hurt a child",
+    "motive": "Expose the officials who dismissed her and find useful work",
+    "npc": "npc.verna"
+   },
+   {
+    "limits": "Will not openly admit unauthorized research",
+    "motive": "Prove a theory rejected by the Conclave",
+    "npc": "npc.mirel"
+   },
+   {
+    "limits": "Will not disclose associates without compelling reason",
+    "motive": "Prove his interpretation of the Below and gain leverage over institutions",
+    "npc": "npc.lucien"
+   },
+   {
+    "limits": "No unsupervised removal of fragile originals",
+    "motive": "Preserve documents while making ordinary research feasible",
+    "npc": "npc.holt"
+   }
+  ],
+  "category": "exploration, defense, scholarship",
+  "clues": [
+   {
+    "condition": "Compare marked replacement pieces to old drawings and controlled tests, with permission and safeguards.",
+    "id": "alloy",
+    "revelation": "Replacement alloy expands differently under frost, causing readings to drift.",
+    "source": "npc.borin"
+   },
+   {
+    "condition": "Obtain original measurements and check dates against weather, maintenance and unrelated faults.",
+    "id": "logs",
+    "revelation": "The anomaly predates a recent illicit experiment, but subsequent sample tests correlate with additional disturbances.",
+    "source": "npc.verna"
+   },
+   {
+    "condition": "Recover readable copies with preservation precautions; confirm locations by independent sources.",
+    "id": "anchors",
+    "revelation": "An engineering index records categories and locations of anchor maintenance without a complete repair ritual.",
+    "source": "place.sunken-abbey"
+   },
+   {
+    "condition": "Trace a specific sample and authentic log; the researcher may refuse, mislead or cooperate according to evidence and motive.",
+    "id": "samples",
+    "revelation": "Some experimental material was intentionally exposed after official rejection.",
+    "source": "npc.mirel"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Warden supply survey and readings are delivered to technical review",
+    "consequences": "A real work order can be authorized; unresolved diagnosis is not an invented failed roll.",
+    "event": "Officials disagree over whether a new survey warrants closure or reinforcement.",
+    "id": "diagnosis"
+   },
+   {
+    "condition": "A particular anchor is inspected by qualified actors",
+    "consequences": "Each site develops independently; do not advance unexplored sites for proximity to the player.",
+    "event": "Local faults, benign phenomena and actual hazards are distinguished.",
+    "id": "fieldwork"
+   },
+   {
+    "condition": "A validated plan, resources and authority exist for a site",
+    "consequences": "Use applicable engine actions; any uncertain ritual or hazardous Ash behavior remains gated until a reviewed mapping exists.",
+    "event": "Crews perform a safe repair or controlled isolation.",
+    "id": "repair"
+   },
+   {
+    "condition": "Tithe or equipment funding decisions affect the actual work",
+    "consequences": "Resource changes follow settlements; failure to fund one project does not magically collapse all wards.",
+    "event": "Coalitions bargain, suppliers compete, civilians petition against requisitions.",
+    "id": "politics"
+   },
+   {
+    "condition": "A verified major breach or completed stabilization changes the threat",
+    "consequences": "Affected routes and relief demand change. Any breach must be based on the fixed causal conditions, not the player's level or narrative convenience.",
+    "event": "Wardens convene an emergency or publish verified repair results.",
+    "id": "containment"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "All diagnosed critical faults isolated or repaired and demonstrated stable under reviewed testing",
+    "consequences": "Gate remains sealed; maintenance duties persist and published account corrects false theories.",
+    "id": "stable",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Some critical sites stabilized while others remain uncertain",
+    "consequences": "Regional risks remain explicit, no premature victory or automatically escalating doom.",
+    "id": "partial",
+    "outcome": "partial"
+   },
+   {
+    "condition": "Containment cannot be restored but an orderly withdrawal and isolation protects civilians",
+    "consequences": "Closed routes, displaced households and costly new defenses; actual losses depend on adjudicated events.",
+    "id": "evacuate",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Critical faults combine beyond the stated containment capacity and verified repair or isolation fails",
+    "consequences": "Commit specific local hazards and defense tasks; further spread only on established conditions. No unavoidable world-ending sequence.",
+    "id": "breach",
+    "outcome": "failed"
+   }
+  ],
+  "history": "Five remote wards held the Sealing for centuries. Original engineers used different alloys and measurement scales; later crews copied incomplete diagrams.",
+  "id": "quest.winter-under-stone",
+  "links": [
+   "quest.northbound-ledger",
+   "quest.ironroot-gallery",
+   "quest.abbey-index",
+   "quest.hollins-watch"
+  ],
+  "locations": [
+   "place.ninth-gate",
+   "place.kraygard",
+   "place.ironroot-deep",
+   "place.cinderfall",
+   "place.greyhallow",
+   "place.lantern-rock",
+   "place.thornhall",
+   "place.sunken-abbey",
+   "place.thessalys-tower",
+   "place.hollin-s-watch"
+  ],
+  "name": "The Weight Beneath Winter",
+  "premise": "Gate maintenance records show readings that no longer agree. An increasingly expensive frontier defense competes with southern prosperity.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Separate technical diagnosis from institutional funding and illicit experiments. No singular savior or automatic ninth current; a repaired anchor does not prove a whole seal safe. Latest revision reconciles links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Payment for real work, research recognition, access to instructional records if earned; no guaranteed legendary items."
+  ],
+  "secrets": [
+   "The actual danger is cumulative physical deterioration and a resonance error from a post-302 replacement, aggravated by unauthorized Ash experiments. Vashkaar remains confined at start. The wards are not interchangeable keys and the Choir is not responsible for every fault. The five anchor records are distributed across Gate, Cinderfall, Greyhallow, Hollin's Watch and Lantern Rock; the central seal is separate. Repair requires corroborated measurements, competent crews, lawful access and material supply, not a unique hero. Ash is a dangerous phenomenon, not a usable ninth current."
+  ],
+  "stakes": "Failure of one support compromises local safety; full failure risks regional disaster. Repair competes with the tithe and civilian needs.",
+  "themes": [
+   "responsibility",
+   "knowledge",
+   "sacrifice"
+  ],
+  "tier": 5,
+  "tranche": "world",
+  "truth": "The actual danger is cumulative physical deterioration and a resonance error from a post-302 replacement, aggravated by unauthorized Ash experiments. Vashkaar remains confined at start. The wards are not interchangeable keys and the Choir is not responsible for every fault. The five anchor records are distributed across Gate, Cinderfall, Greyhallow, Hollin's Watch and Lantern Rock; the central seal is separate. Repair requires corroborated measurements, competent crews, lawful access and material supply, not a unique hero. Ash is a dangerous phenomenon, not a usable ninth current.",
+  "version": 1
+ },
+ {
+  "activation": "Requested interpretation, scholarship or treaty visit.",
+  "alternatives": [
+   "Interview and compare sources, then mediate a witnessed agreement.",
+   "Focus on safe passage and preserve differing memories without forcing consensus."
+  ],
+  "cast": [
+   {
+    "limits": "Won’t edit a witness to appear consistent",
+    "motive": "Reconcile conflicting oral accounts",
+    "npc": "npc.ori"
+   },
+   {
+    "limits": "Will not permit careless burning",
+    "motive": "Improve relations with terrace villages",
+    "npc": "npc.lyr"
+   },
+   {
+    "limits": "No trespass without permit",
+    "motive": "Protect travelers and prevent illegal extraction",
+    "npc": "npc.shael"
+   },
+   {
+    "limits": "Won’t decide a dispute with a missing party",
+    "motive": "Prevent forced sales during canal speculation",
+    "npc": "npc.ola"
+   }
+  ],
+  "category": "oral history, diplomacy",
+  "clues": [
+   {
+    "condition": "Compare interview chain and provenance.",
+    "id": "witness",
+    "revelation": "Two accounts share a source despite appearing independent.",
+    "source": "npc.ori"
+   },
+   {
+    "condition": "Request permitted inspection.",
+    "id": "marker",
+    "revelation": "The formal marker lies away from the remembrance tree.",
+    "source": "npc.shael"
+   }
+  ],
+  "deadline": {
+   "kind": "none"
+  },
+  "dependencies": [],
+  "developments": [
+   {
+    "condition": "Both families consent to witness review",
+    "consequences": "No automatic relationship changes from evidence alone.",
+    "event": "Clarify memory without declaring either malicious.",
+    "id": "hear"
+   },
+   {
+    "condition": "Formal marker and agreement considered",
+    "consequences": "Ecology and access separate from historical interpretation.",
+    "event": "Passage may be reaffirmed or revised lawfully.",
+    "id": "boundary"
+   }
+  ],
+  "driver": "world",
+  "endings": [
+   {
+    "condition": "Families and responsible authorities accept a documented boundary",
+    "consequences": "Passage rights recorded and testimony preserved.",
+    "id": "accord",
+    "outcome": "completed"
+   },
+   {
+    "condition": "Families agree to preserve both accounts without changing law",
+    "consequences": "Dispute deescalates, historical uncertainty remains.",
+    "id": "coexist",
+    "outcome": "alternative"
+   },
+   {
+    "condition": "Actual trespass or coercion causes unresolved dispute",
+    "consequences": "Preserve witnesses; restriction applies only to affected route/actor.",
+    "id": "conflict",
+    "outcome": "failed"
+   }
+  ],
+  "history": "One account describes an old grove before a flood changed the path.",
+  "id": "quest.witness-tree",
+  "links": [
+   "quest.five-witnesses"
+  ],
+  "locations": [
+   "place.thornhall",
+   "place.veilwood-edge",
+   "place.thornbury"
+  ],
+  "name": "A Tree of Two Accounts",
+  "premise": "Two families disagree about the boundary marked by a remembrance tree.",
+  "review": {
+   "authorship": {
+    "by": "ChatGPT — source draft",
+    "notes": "Fixed premise, underlying truth, sources, conditional developments, alternative approaches and multiple outcomes authored before launch."
+   },
+   "critical": {
+    "by": "ChatGPT — separate editorial pass",
+    "notes": "Sincere memories can conflict; corroborate legal boundary without forcing a confession or immediate reconciliation. Latest revision reconciles cast, developments, alternatives, links; retain fixed truth, independent action and nonmandatory links."
+   }
+  },
+  "rewards": [
+   "Interpreter fee, lawful passage if actually granted."
+  ],
+  "secrets": [
+   "Both memories can be sincere; one copied a witness who stood on the other side of the old path. A legal boundary uses a separate inscription, not the tree alone."
+  ],
+  "stakes": "Passage, family relations and protection of grove.",
+  "themes": [
+   "memory",
+   "reconciliation"
+  ],
+  "tier": 3,
+  "tranche": "world",
+  "truth": "Both memories can be sincere; one copied a witness who stood on the other side of the old path. A legal boundary uses a separate inscription, not the tree alone.",
+  "version": 1
+ }
+]

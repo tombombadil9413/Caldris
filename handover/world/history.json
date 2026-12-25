@@ -1,0 +1,321 @@
+[
+ {
+  "causes": "Aurel, a mortal statesman of disputed birthplace, negotiated lake settlement charters and standardized measures.",
+  "consequences": "Capital grew; imperial post and legal reforms followed.",
+  "era": "era.empire",
+  "event": "Founding of Aurelion",
+  "id": "history.aurel",
+  "known_accounts": [
+   "Early tax stones and several contradictory biographies."
+  ],
+  "name": "Founding of Aurelion",
+  "participants": [],
+  "version": 1,
+  "year": -418
+ },
+ {
+  "causes": "Thawing opens with five states at peace and competing proposals for a new succession congress.",
+  "consequences": "No character has taken any action in this timeline.",
+  "era": "era.concord",
+  "event": "The present spring",
+  "id": "history.baseline",
+  "known_accounts": [
+   "Public notices will describe actual subsequent events, not old campaign history."
+  ],
+  "name": "The present spring",
+  "participants": [],
+  "version": 1,
+  "year": 412
+ },
+ {
+  "causes": "A sustained rupture opened through the Greywall; witnesses distinguish Ash from the eight currents.",
+  "consequences": "Several early towns abandoned; Greywall and Veilwood shelters formed.",
+  "era": "era.ash",
+  "event": "The northern breach",
+  "id": "history.breach",
+  "known_accounts": [
+   "Accounts differ over date and divine involvement."
+  ],
+  "name": "The northern breach",
+  "participants": [],
+  "version": 1,
+  "year": -788
+ },
+ {
+  "causes": "Regional synods contested Wren’s unauthorized teachings.",
+  "consequences": "Some libraries withdrew her texts; private study continued.",
+  "era": "era.concord",
+  "event": "Synodal censure",
+  "id": "history.censure",
+  "known_accounts": [
+   "Decree is public, enforcement varies by town."
+  ],
+  "name": "Synodal censure",
+  "participants": [
+   "religion.seven",
+   "religion.watcher"
+  ],
+  "version": 1,
+  "year": 330
+ },
+ {
+  "causes": "Merchants sought uniform appeals against imperial administrators.",
+  "consequences": "Charter protections became an important source of later legitimacy.",
+  "era": "era.sealed",
+  "event": "Town charter disputes",
+  "id": "history.charters",
+  "known_accounts": [
+   "Petition rolls; regional versions survive."
+  ],
+  "name": "Town charter disputes",
+  "participants": [],
+  "version": 1,
+  "year": 174
+ },
+ {
+  "causes": "Wardens uncovered illicit Ash studies; some defendants convicted and others acquitted.",
+  "consequences": "Gate security tightened and rumors grew.",
+  "era": "era.concord",
+  "event": "Ash-related arrests",
+  "id": "history.choir",
+  "known_accounts": [
+   "Trial records incomplete; do not equate belief with guilt."
+  ],
+  "name": "Ash-related arrests",
+  "participants": [],
+  "version": 1,
+  "year": 398
+ },
+ {
+  "causes": "Ithrane’s mage-lords and civic allies removed the last king.",
+  "consequences": "The ruling order became elective but franchise limited.",
+  "era": "era.concord",
+  "event": "The Conclave replaces the throne",
+  "id": "history.conclave",
+  "known_accounts": [
+   "Published founding charter; opposition records survive."
+  ],
+  "name": "The Conclave replaces the throne",
+  "participants": [
+   "state.ith"
+  ],
+  "version": 1,
+  "year": 371
+ },
+ {
+  "causes": "Exhaustion and common trade needs forced a treaty among five successor authorities.",
+  "consequences": "Aurelion neutral, succession requires the Crown and three acknowledgements.",
+  "era": "era.concord",
+  "event": "Concord of Kings",
+  "id": "history.concord",
+  "known_accounts": [
+   "Concord text and local ratifications are public."
+  ],
+  "name": "Concord of Kings",
+  "participants": [
+   "state.elm",
+   "state.kesh",
+   "state.north",
+   "state.ith",
+   "state.sel",
+   "state.reg"
+  ],
+  "version": 1,
+  "year": 260
+ },
+ {
+  "causes": "The ceremonial Crown disappeared during evacuation of the palace treasury.",
+  "consequences": "No claimant could securely establish accession.",
+  "era": "era.sundering",
+  "event": "Loss of the Crown",
+  "id": "history.crown",
+  "known_accounts": [
+   "Witnesses place evacuation at different gates; the actual chain of custody belongs to the new narrative dossier."
+  ],
+  "name": "Loss of the Crown",
+  "participants": [],
+  "version": 1,
+  "year": 255
+ },
+ {
+  "causes": "Neutral monster-control and recovery contracts required cross-border recognition.",
+  "consequences": "Guild chapters share standards and arbitration without a war mandate.",
+  "era": "era.concord",
+  "event": "Adventurers’ Guild charter",
+  "id": "history.guild",
+  "known_accounts": [
+   "Public charter; chapter practice varies."
+  ],
+  "name": "Adventurers’ Guild charter",
+  "participants": [
+   "faction.guild"
+  ],
+  "version": 1,
+  "year": 388
+ },
+ {
+  "causes": "The king’s health declined; physicians advised reducing travel.",
+  "consequences": "Succession lobbying intensified.",
+  "era": "era.concord",
+  "event": "Odric’s illness",
+  "id": "history.health",
+  "known_accounts": [
+   "Court announcements disclose illness but not its cause."
+  ],
+  "name": "Odric’s illness",
+  "participants": [
+   "npc.odric"
+  ],
+  "version": 1,
+  "year": 410
+ },
+ {
+  "causes": "Experimental mining and poorly communicated structural changes preceded a gallery disaster.",
+  "consequences": "The holds tightened foreign research permissions.",
+  "era": "era.concord",
+  "event": "The Khazmor collapse",
+  "id": "history.holdfall",
+  "known_accounts": [
+   "Survivors and technical diagrams; no collective guilt assigned."
+  ],
+  "name": "The Khazmor collapse",
+  "participants": [
+   "faction.holds"
+  ],
+  "version": 1,
+  "year": 302
+ },
+ {
+  "causes": "Lucan VII died childless after three heirs died; evidence of mixed illness and political sabotage remains contested.",
+  "consequences": "Provincial claims hardened.",
+  "era": "era.sundering",
+  "event": "Pale Succession",
+  "id": "history.pale",
+  "known_accounts": [
+   "Public records describe fever; private archive fragments require provenance before drawing conclusions."
+  ],
+  "name": "Pale Succession",
+  "participants": [],
+  "version": 1,
+  "year": 252
+ },
+ {
+  "causes": "Displaced households received farm and craft leases; taxes underwrote causeways.",
+  "consequences": "Commercial Radiance and waterworks became common in charter towns.",
+  "era": "era.sealed",
+  "event": "Rebuilding grants",
+  "id": "history.rebuild",
+  "known_accounts": [
+   "Land rolls and parish accounts."
+  ],
+  "name": "Rebuilding grants",
+  "participants": [],
+  "version": 1,
+  "year": 31
+ },
+ {
+  "causes": "Independent towns sought safe commerce and accepted imperial jurisdiction in exchange for patrols and common weights.",
+  "consequences": "Imperial roads established, some local freedoms lost.",
+  "era": "era.empire",
+  "event": "Road accords",
+  "id": "history.roads",
+  "known_accounts": [
+   "Surviving charters; official chronicles exaggerate unity."
+  ],
+  "name": "Road accords",
+  "participants": [],
+  "version": 1,
+  "year": -387
+ },
+ {
+  "causes": "Urban craft and medical demand outgrew apprenticeship alone.",
+  "consequences": "The Spire and temple colleges became rivals in training.",
+  "era": "era.empire",
+  "event": "Founding of formal current schools",
+  "id": "history.schools",
+  "known_accounts": [
+   "Public archives and preserved teaching contracts."
+  ],
+  "name": "Founding of formal current schools",
+  "participants": [],
+  "version": 1,
+  "year": -285
+ },
+ {
+  "causes": "Caius IV, Thessaly Vane, Brannoc and Ilvarre led the last coordinated defense and anchored the Gate with five remote wards.",
+  "consequences": "The AS calendar begins; the Gate oath obliges the realms to provide resources.",
+  "era": "era.sealed",
+  "event": "The Sealing",
+  "id": "history.sealing",
+  "known_accounts": [
+   "The public knows the victory and oath, not all anchor locations or construction details."
+  ],
+  "name": "The Sealing",
+  "participants": [
+   "npc.ilvarre",
+   "faction.holds",
+   "faction.wardens"
+  ],
+  "version": 1,
+  "year": 0
+ },
+ {
+  "causes": "Dueling tariffs on crystal and shipping caused a three-month blockade.",
+  "consequences": "A provisional shipping compact restored trade but left claims unresolved.",
+  "era": "era.concord",
+  "event": "Seren tariff dispute",
+  "id": "history.tariff",
+  "known_accounts": [
+   "Customs accounts and shipping losses public."
+  ],
+  "name": "Seren tariff dispute",
+  "participants": [
+   "state.ith",
+   "state.sel"
+  ],
+  "version": 1,
+  "year": 411
+ },
+ {
+  "causes": "Vashkaar emerged through the Ashen Gap; defenses fell and refugees moved south.",
+  "consequences": "Coalition formed under Caius IV; the war continued in scattered campaigns after the initial nine-year offensive.",
+  "era": "era.empire",
+  "event": "The Demon War",
+  "id": "history.vashkaar",
+  "known_accounts": [
+   "Witness accounts disagree about opening year; dated siege lists establish the final campaign."
+  ],
+  "name": "The Demon War",
+  "participants": [],
+  "version": 1,
+  "year": -13
+ },
+ {
+  "causes": "Competing settlements agreed seasonal water passage after severe drought.",
+  "consequences": "Precursor to Kesh assemblies and guest law.",
+  "era": "era.recovery",
+  "event": "Well compacts",
+  "id": "history.wells",
+  "known_accounts": [
+   "Clan songs and cairn inscriptions."
+  ],
+  "name": "Well compacts",
+  "participants": [],
+  "version": 1,
+  "year": -608
+ },
+ {
+  "causes": "Sister Wren collected conflicting accounts of extraordinary divine encounters.",
+  "consequences": "Independent discussion circles spread across cities.",
+  "era": "era.concord",
+  "event": "The unanswered question",
+  "id": "history.wren",
+  "known_accounts": [
+   "Her original notebooks and later hostile summaries differ."
+  ],
+  "name": "The unanswered question",
+  "participants": [],
+  "version": 1,
+  "year": 322
+ }
+]

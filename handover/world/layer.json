@@ -1,0 +1,64 @@
+[
+ {
+  "axes": "east-north",
+  "id": "layer.continent",
+  "name": "Caldris continental grid",
+  "origin": "Southwestern reference corner of the 1400 × 1000 km survey envelope",
+  "unit": "km",
+  "version": 1
+ },
+ {
+  "anchor": "place.aurelion",
+  "axes": "east-north",
+  "id": "layer.local.aurelion",
+  "name": "Aurelion local survey",
+  "origin": "Public central approach of Aurelion",
+  "unit": "m",
+  "version": 1
+ },
+ {
+  "anchor": "place.ithmar",
+  "axes": "east-north",
+  "id": "layer.local.ithmar",
+  "name": "Ithmar local survey",
+  "origin": "Public central approach of Ithmar",
+  "unit": "m",
+  "version": 1
+ },
+ {
+  "anchor": "place.kraygard",
+  "axes": "east-north",
+  "id": "layer.local.kraygard",
+  "name": "Kraygard local survey",
+  "origin": "Public central approach of Kraygard",
+  "unit": "m",
+  "version": 1
+ },
+ {
+  "anchor": "place.port-maressa",
+  "axes": "east-north",
+  "id": "layer.local.port-maressa",
+  "name": "Port Maressa local survey",
+  "origin": "Public central approach of Port Maressa",
+  "unit": "m",
+  "version": 1
+ },
+ {
+  "anchor": "place.tolmun",
+  "axes": "east-north",
+  "id": "layer.local.tolmun",
+  "name": "Tolmun local survey",
+  "origin": "Public central approach of Tolmun",
+  "unit": "m",
+  "version": 1
+ },
+ {
+  "anchor": "place.varrow",
+  "axes": "east-north",
+  "id": "layer.local.varrow",
+  "name": "Varrow local survey",
+  "origin": "Public central approach of Varrow",
+  "unit": "m",
+  "version": 1
+ }
+]

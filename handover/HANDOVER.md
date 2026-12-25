@@ -33,7 +33,7 @@ A single author fixes the second point only. The first one mattered most, and on
 - Python standard library only. ChatGPT's sandbox can vanish at any time, so the save must be a file the player downloads.
 - No fudged or invented dice. No enemy scaling. No forced main quest. Death is final. The narrator never speaks or acts for the player.
 - Six attributes, no classes, eight magical currents. Core rules are in `rules/CORE-RULES.md`.
-- World secrets stay private and are never shown to the player.
+- The narrator never shows world secrets to the player. The world files may live in the repository.
 
 ## What to reuse
 
@@ -46,7 +46,7 @@ A single author fixes the second point only. The first one mattered most, and on
 | ChatGPT start and resume | `code/old_host_session.py` | For ideas only: how the old kit unpacked, saved and resumed in ChatGPT's sandbox |
 | Correct answers | `data/golden.json` | 129 cases the new dice, level and pool code must match |
 | Fights, XP, pay | `rules/ENCOUNTERS.md` | Numbers from simulated fights. The commands in it are the old ones |
-| World | private file, `world/*.json` | 170 people, 168 places, 33 quests, by kind |
+| World | `world/*.json` | 170 people, 168 places, 33 quests, by kind. The author's source is in `world-files/` |
 
 Notes on the data:
 - `source` is the written entry and `mechanics` the machine version. If they differ, `source` wins.
@@ -86,13 +86,13 @@ Each stage ends with Nathaniel playing in ChatGPT. **Do not start the next one u
 
 ## Decisions for Nathaniel
 
-1. **New private repository.** Recommended. The old one is public, so the world had to live outside it, and much of the packaging
-   exists only for that reason. In a private one, everything can sit together.
+1. **New or existing repository.** A new one is cleaner to build in. This folder holds everything needed and can be copied as it is.
 2. **Rules to leave out until missed.** Recommended: arcane load and overload, exact fractions of goods and coin, debts and
    accounts, spell mastery ranks, and equipment wear. They are written down and can return.
 3. **Which quest opens stage 1.** Four quests mention the start town. The author should suggest one without spoiling it.
 
 ## If you want to play now
 
-The last kit from the old version (candidate 10) works in our own trial. It has not been tried in ChatGPT. An evening with it would
+The last kit from the old version (candidate 10) is in `playable-kit/`: upload both files to ChatGPT and ask it to follow
+START.txt. It works in our own trial. It has not been tried in ChatGPT. An evening with it would
 show which rules matter before the new version is built. Its saves will not carry over.

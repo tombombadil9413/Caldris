@@ -1,0 +1,50 @@
+[
+ {
+  "end": -609,
+  "history": "Ancient forest and mountain societies record breaches of the Below. Population loss and migration fragmented early human communities; ruins are unevenly dated.",
+  "id": "era.ash",
+  "name": "Age of Ash",
+  "start": -1000,
+  "version": 1
+ },
+ {
+  "end": 412,
+  "history": "The Concord ended the civil war without settling sovereignty. Five realms remain independent competitors.",
+  "id": "era.concord",
+  "name": "Age of the Hollow Throne",
+  "start": 260,
+  "version": 1
+ },
+ {
+  "end": -1,
+  "history": "Aurel founded the capital and standardized law and measures; gradual expansion depended on treaties and coercion. The later Demon War devastated the north.",
+  "id": "era.empire",
+  "name": "First Empire",
+  "start": -418,
+  "version": 1
+ },
+ {
+  "end": -419,
+  "history": "Rebuilding and regional alliances preceded Aurel; neither literacy nor magic began with him.",
+  "id": "era.recovery",
+  "name": "Age of Roadless Towns",
+  "start": -608,
+  "version": 1
+ },
+ {
+  "end": 251,
+  "history": "The coalition victory created Warden obligations, trade security and unequal prosperity. The empire expanded learned magical services.",
+  "id": "era.sealed",
+  "name": "Age of the Sealed Gate",
+  "start": 0,
+  "version": 1
+ },
+ {
+  "end": 259,
+  "history": "A disputed succession led to provincial conflict and disappearance of the Crown of Aurel.",
+  "id": "era.sundering",
+  "name": "Pale Succession and Sundering",
+  "start": 252,
+  "version": 1
+ }
+]
