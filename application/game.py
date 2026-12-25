@@ -13,6 +13,11 @@ from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
 
+REQUEST_SCHEMA = """CREATE TABLE IF NOT EXISTS request (
+                campaign TEXT, id TEXT, intent TEXT, revision INTEGER,
+                turn TEXT, error TEXT, PRIMARY KEY(campaign,id))"""
+
+
 class Provider(Protocol):
     def propose(self, intent: str, state: dict) -> dict: ...
     def narrate(self, receipt: dict) -> dict: ...
@@ -132,9 +137,7 @@ class Game:
         if not isinstance(intent, str) or len(intent) > 500 or type(revision) is not int:
             raise ValueError("Invalid request")
         with closing(kernel.connect(self.save)) as db, closing(sqlite3.connect(self.journal)) as log:
-            log.execute("""CREATE TABLE IF NOT EXISTS request (
-                campaign TEXT, id TEXT, intent TEXT, revision INTEGER,
-                turn TEXT, error TEXT, PRIMARY KEY(campaign,id))""")
+            log.execute(REQUEST_SCHEMA)
             identity, turn, error = self._reserve(db, log, key, intent, revision)
             if error:
                 return {"status": "clarify" if error == language.CLARIFY else "rejected", "error": error}

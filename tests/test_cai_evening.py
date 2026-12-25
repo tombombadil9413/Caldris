@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from uuid import uuid4
 
-from application import evening as case, language, opening
+from application import evening as case, language, luna, opening, recovery
 from application.game import Game
 from application.screen import render
 from engine import kernel, stories, world
@@ -92,3 +92,11 @@ class VarrowEveningTests(TestCase):
                 with closing(kernel.connect(path)) as db:
                     self.assertEqual(stories.arc(db, case.QUEST)["ending"], "correct" if public else "private")
                 self.assertEqual(game.screen_state()[0]["opening"]["case"]["choices"], [])
+                ledger = Path(tmp) / "budget.sqlite"
+                archive = Path(tmp) / "case.zip"
+                recovered = Path(tmp) / "recovered"
+                luna.initialize(ledger)
+                recovery.snapshot(path, ledger, archive)
+                recovery.restore(archive, recovered, recovery.checksum(archive))
+                with closing(kernel.connect(recovered / recovery.CAMPAIGN)) as db:
+                    self.assertEqual(stories.arc(db, case.QUEST)["ending"], "correct" if public else "private")

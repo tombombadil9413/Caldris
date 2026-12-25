@@ -43,6 +43,8 @@ class Luna:
     def __init__(self, ledger):
         self.ledger = Path(ledger).resolve()
         with closing(self.connect()) as db:
+            if db.execute("SELECT 1 FROM sqlite_schema WHERE name='backup_accounting_snapshot'").fetchone():
+                raise ValueError("Use the current live budget ledger. This copy is for recovery auditing.")
             db.execute("SELECT amount FROM calls LIMIT 1")
 
     def connect(self):
