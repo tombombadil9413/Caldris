@@ -51,7 +51,7 @@ def opening_panel(scene, revision):
         controls = "<p>This is the end of the opening playtest. Your location is saved.</p>"
     heading = scene["place"]
     prompt = f'{scene["name"]} · {scene["occupation"]}. {scene["description"]}'
-    if scene.get("language") and choices:
+    if scene.get("language") and not scene["blocked"] and (choices or "case" in scene):
         quick = controls
         controls = ('<label for="instruction">What do you do?</label>'
                     '<input id="instruction" name="instruction" placeholder="Describe your next action" '
@@ -61,7 +61,7 @@ def opening_panel(scene, revision):
         secondary = (f'<form method="post" action="/"><p class="alternatives">Or choose an action</p>'
                      f'<input type=hidden name=id value="{uuid4()}">'
                      f'<input type=hidden name=revision value="{revision}">{quick}</form>')
-        return heading, prompt, controls, secondary
+        return heading, prompt, controls, secondary if choices else ""
     return heading, prompt, controls, ""
 
 

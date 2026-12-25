@@ -4,7 +4,7 @@ from decimal import Decimal
 import sqlite3
 
 from engine import characters, equipment, kernel, quantities, world
-from application import language
+from application import language, scene_actions
 from application.decision import narration
 
 
@@ -24,7 +24,9 @@ def character(db, scene):
         entry = kernel.lookup(db, **spell["entry"])
         spells.append((entry["name"], spell["mastery"]))
     destinations = []
-    if sheet["place"]:
+    if sheet["place"] and "case" in scene and not scene["blocked"]:
+        destinations = list(scene_actions.walking_routes(db, scene))
+    elif sheet["place"]:
         for route in scene["roads"].values():
             edge = db.execute("SELECT destination FROM edge WHERE origin=? AND route=?",
                               (sheet["place"]["id"], route)).fetchone()
@@ -44,12 +46,16 @@ def character(db, scene):
 def transcript(journal, campaign, history, observations):
     """Pair only committed receipts with their exact player request."""
     intents = {}
+    prose = {}
     if history and journal.exists():
         keys = [entry["id"].removeprefix("cai-") for _, entry in history]
         marks = ",".join("?" for _ in keys)
         with closing(sqlite3.connect(journal.as_uri() + "?mode=ro", uri=True)) as log:
             intents = dict(log.execute(f"SELECT id,intent FROM request WHERE campaign=? AND id IN ({marks})",
                                        (campaign, *keys)))
+            if log.execute("SELECT 1 FROM sqlite_schema WHERE name='prose'").fetchone():
+                prose = dict(log.execute(f"SELECT id,line FROM prose WHERE campaign=? AND id IN ({marks})",
+                                         (campaign, *keys)))
     turns = []
     for title, entry in reversed(history):
         ident = entry["id"]
@@ -60,5 +66,5 @@ def transcript(journal, campaign, history, observations):
         if ident in observations:
             message = observations[ident] + (" " + message if len(entry["outcomes"]) == 2 and
                                               "met_dc" in entry["outcomes"][1] else "")
-        turns.append((intent.removeprefix(language.TEXT_PREFIX), message, entry))
+        turns.append((intent.removeprefix(language.TEXT_PREFIX), prose.get(ident.removeprefix("cai-"), message), entry))
     return turns
