@@ -2,6 +2,7 @@
 from contextlib import closing
 
 from engine import kernel
+from application import opening
 
 CHECKPOINT = "playtest-wait-checkpoint"
 PROMPT = "Fifteen seconds into your wait, a bell rings. End the wait here or wait the remaining 45 seconds?"
@@ -18,6 +19,8 @@ def initialize(save):
 
 
 def player_actions(intent, state):
+    if "opening" in state:
+        return opening.actions(intent, state["opening"])
     if state["waiting"] == CHECKPOINT and intent in (END, CONTINUE):
         actions = [dict(op="answer", id=CHECKPOINT, choice=intent)]
         if intent == CONTINUE:
@@ -30,6 +33,14 @@ def player_actions(intent, state):
 
 def narration(receipt):
     outcomes = receipt["outcomes"]
+    outcome = outcomes[0]
+    for field, message in [("activated", "Your campaign is open."), ("draft_revision", "Character draft saved."),
+                           ("created", "Character confirmed.")]:
+        if field in outcome:
+            return {"phrase": field, "value": outcome[field]}, message
+    if "arrived" in outcome:
+        return {"phrase": "travel", "arrived": outcome["arrived"]}, (
+            "You reached your destination." if outcome["arrived"] else "Your journey was interrupted.")
     if outcomes[0].get("answered") is True:
         if len(outcomes) == 1:
             return {"phrase": "answered"}, "Your answer was recorded. The wait ended."

@@ -4,6 +4,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
+from application import opening
 from application.screen import render
 from application.decision import initialize
 
@@ -43,6 +44,8 @@ def serve(game, port, bind="127.0.0.1"):
                 if not 0 < size <= 4096:
                     raise ValueError()
                 form = parse_qs(self.rfile.read(size).decode(), strict_parsing=True)
+                if game.hollow and set(form) == {"id", "revision", "name"}:
+                    form["intent"] = ["name/" + value for value in form.pop("name")]
                 if set(form) != {"id", "revision", "intent"} or any(len(v) != 1 for v in form.values()):
                     raise ValueError()
                 result = game.submit(form["id"][0], form["intent"][0], int(form["revision"][0]))
@@ -60,7 +63,7 @@ def serve(game, port, bind="127.0.0.1"):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init-demo", "init-choice-demo", "state", "serve"])
+    parser.add_argument("command", choices=["init-demo", "init-choice-demo", "init-hollow", "state", "serve", "serve-hollow"])
     parser.add_argument("save")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--bind", default="127.0.0.1", choices=["127.0.0.1", "0.0.0.0"])
@@ -69,9 +72,11 @@ def main():
         kernel.init(args.save, synthetic=True)
     if args.command == "init-choice-demo":
         initialize(args.save)
-    game = Game(args.save)
+    if args.command == "init-hollow":
+        opening.initialize(args.save)
+    game = Game(args.save, hollow=args.command == "serve-hollow")
     print(json.dumps(game.state()), flush=True)
-    if args.command == "serve":
+    if args.command in ("serve", "serve-hollow"):
         serve(game, args.port, args.bind)
 
 
