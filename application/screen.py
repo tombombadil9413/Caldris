@@ -5,7 +5,7 @@ from pathlib import Path
 from string import Template
 from uuid import uuid4
 
-from application import opening
+from application import opening, play_screen
 from application.decision import CHECKPOINT, END, CONTINUE
 
 LAYOUT = Template(Path(__file__).with_name("screen.html").read_text())
@@ -66,6 +66,9 @@ def opening_panel(scene, revision):
 
 
 def render(state, history, result, *, recovery_panel="", backup_link=""):
+    if "opening" in state:
+        heading, prompt, controls, secondary = opening_panel(state["opening"], state["revision"])
+        return play_screen.render(state, result, heading, prompt, controls, secondary, recovery_panel, backup_link)
     feedback = ""
     if result:
         if result["status"] == "committed":
@@ -98,18 +101,7 @@ def render(state, history, result, *, recovery_panel="", backup_link=""):
             controls = "".join(f'<button name="intent" value="{choice}">{choice}</button>'
                                for choice in (END, CONTINUE))
     journal_title, secondary = "Campaign journal", ""
-    if "opening" in state:
-        journal_title = "The Hollow Throne"
-        heading, prompt, controls, secondary = opening_panel(state["opening"], state["revision"])
     chapter, notes = "", ""
-    case = state.get("opening", {}).get("case")
-    if case:
-        recent = case["notes"][-1:]
-        last = "".join(f'<blockquote>{escape(note)}</blockquote>' for note in recent)
-        chapter = f'<section class="case"><h3>{escape(case["name"])}</h3>{last}<p>{escape(case["lead"])}</p></section>'
-        if case["notes"]:
-            items = "".join(f"<li>{escape(note)}</li>" for note in case["notes"])
-            notes = f'<details class="case-notes"><summary>Case notes ({len(case["notes"])})</summary><ol>{items}</ol></details>'
     return LAYOUT.substitute(recovery_panel=recovery_panel, backup_link=backup_link, chapter=chapter, notes=notes, journal_title=journal_title, secondary=secondary, heading=escape(heading), prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
                              revision=state["revision"], key=uuid4(), feedback=feedback,
                              history="".join(rows) or '<p class="empty">Your first turn will appear here.</p>',

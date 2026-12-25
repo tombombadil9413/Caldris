@@ -8,7 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel, world
-from application import evening, language, opening
+from application import evening, language, opening, play_view
 from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
@@ -58,12 +58,20 @@ class Game:
             rows = db.execute("""SELECT id, request, result FROM transaction_log
                                  WHERE id LIKE 'cai-%' ORDER BY revision DESC LIMIT 10""")
             history = []
+            observations = {}
             for row in rows:
                 first = json.loads(row["request"])["actions"][0]
+                if first["op"] == "journal_entry" and first.get("viewer") == "pc":
+                    observations[row["id"]] = first["observed"]
                 title = opening.action_title(first)
                 if self.interpreter is not None and first["op"] == "travel":
                     title = world.item(db, first["route"], "route")["name"]
                 history.append((title, dict(id=row["id"], **json.loads(row["result"]))))
+            if self.hollow:
+                scene = state["opening"]
+                if scene["stage"] == "play":
+                    state["character_view"] = play_view.character(db, scene)
+                state["chat"] = play_view.transcript(self.journal, state["save_uid"], history, observations)
             return state, history
 
     def _propose(self, db, intent, state, key):

@@ -34,7 +34,7 @@ def serve(game, port, bind="127.0.0.1", beta_ledger=None):
                 if backup_warning:
                     tools += '<aside>Automatic backup failed. Use Download backup to try again.</aside>'
                 if not isinstance(game.interpreter, luna.Luna):
-                    tools += '<p>Offline play · Luna is unavailable in this session. Listed actions still work.</p>'
+                    tools += '<p>Offline play · Listed actions available.</p>'
                 footer = '<p><a href="/backup" download>Download campaign backup</a></p><script src="/retry.js" defer></script>'
             body = render(state, history, result, recovery_panel=tools, backup_link=footer).encode()
             self.send_response(200)
