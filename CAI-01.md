@@ -11,7 +11,7 @@ python -m application init-demo demo.sqlite
 python -m application serve demo.sqlite
 ```
 
-Open http://127.0.0.1:8765/ on the same device. Submit **Wait one minute**. The form shows the clock, campaign revision, engine receipt and verified narration. Try another phrase to see a refusal. Stop with Ctrl-C. Run the same serve command to resume. Initialization is only for a new demo and refuses to overwrite an existing file. To inspect the engine state directly through the wrapper, run `python -m application state demo.sqlite`.
+Open http://127.0.0.1:8765/ on the same device. Submit **Wait one minute**. The campaign journal shows the clock, revision and verified narration. Open an entry in Turn history to inspect its engine receipt. The ten most recent application turns are available after a refresh or restart. Try another phrase to see a refusal. Stop with Ctrl-C. Run the same serve command to resume. Initialization is only for a new demo and refuses to overwrite an existing file. To inspect the engine state directly through the wrapper, run `python -m application state demo.sqlite`.
 
 ```sh
 python -m unittest discover -s tests -p 'test_cai_application.py' -v
@@ -32,7 +32,7 @@ The restart test needs permission to open a loopback socket. It starts two indep
 ## Boundaries and risks
 
 - Keep the campaign file and its sibling `.requests.sqlite` file together. Shut down the application before copying them. The engine file owns state and committed receipts. The companion records request identity and refusals. The frozen engine's portable export workflow has no application companion-file backup contract.
-- The HTML form fits a narrow screen. The demo listens only on loopback and has no account or remote hosting layer. The tests cover HTTP submission and restart. Physical phone usability and a full play session still need evaluation.
+- The HTML form fits a narrow screen. The default server listens on loopback. An owner-only workspace preview can bind to its configured port using `--bind 0.0.0.0` and `CODEX_PREVIEW_HOST` set to the exact preview hostname. The preview gateway controls access. The tests cover HTTP submission and restart. Physical phone usability and a full play session still need evaluation.
 - Only the wait command and its narration format are integrated. A live campaign may need a decision or settlement that the form cannot yet express. The engine retains its normal staging and activation checks. No world setup is required for the demonstration.
 - A future provider adapter is trusted application code. Remote model responses should enter only as data through its structured response boundary. Free-form mechanical narration would lose the verification provided by this template.
 
