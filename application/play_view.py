@@ -60,6 +60,8 @@ def transcript(journal, campaign, history, observations):
     for title, entry in reversed(history):
         ident = entry["id"]
         intent = intents.get(ident.removeprefix("cai-"), title)
+        if "/leg-" in ident and ident.removeprefix("cai-") not in intents:
+            intent = "Continue the walk"
         if intent.startswith("name/"):
             intent = "Choose the name " + intent[5:]
         message = narration(entry)[1]

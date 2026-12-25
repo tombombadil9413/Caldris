@@ -1,8 +1,9 @@
 """Build player-led turns from public scene facts and the existing guarded engine operations."""
+from collections import deque
 from dataclasses import dataclass, field
 import re
 
-from application import evening, language
+from application import evening, language, opening
 from application.luna import BudgetFull, CreditExhausted
 from engine import atlas, characters, equipment, kernel, world
 
@@ -11,35 +12,68 @@ from engine import atlas, characters, equipment, kernel, world
 class Scene:
     place: str
     routes: dict = field(default_factory=dict)
+    paths: dict = field(default_factory=dict)
     objects: dict = field(default_factory=dict)
     speakers: dict = field(default_factory=dict)
     choices: tuple = ()
 
     def vocabulary(self):
-        return dict(place=self.place, destinations=list(self.routes), objects=list(self.objects),
+        return dict(place=self.place, destinations=list(self.paths), objects=list(self.objects),
                     speakers={name: facts for name, (_, facts) in self.speakers.items()},
                     case_actions=self.choices)
 
 
+def walking_edges(db, origin, public_routes):
+    """Combine disclosed connections and the opening's publicly signposted streets."""
+    edges = {}
+    if atlas.known(db, "pc", origin):
+        cursor = None
+        while True:
+            page = atlas.route_page(db, origin, "pc", after=cursor, limit=100)
+            for edge in page["routes"]:
+                if atlas.fact(db, "pc", edge["destination"], "name"):
+                    edges[edge["id"]] = edge["destination"]
+            cursor = page["next"]
+            if cursor is None:
+                break
+    for route in public_routes:
+        row = db.execute("SELECT destination FROM edge WHERE origin=? AND route=?", (origin, route)).fetchone()
+        if row:
+            edges[route] = row[0]
+    for route, dest in edges.items():
+        if (atlas.accessible(db, route) and atlas.accessible(db, dest)
+                and "walk" in world.item(db, route, "route")["modes"]):
+            yield route, dest
+
+
 def walking_routes(db, scene):
-    place = scene["place_id"]
-    routes = {}
-    exits = atlas.routes(db, place, "pc", limit=100) if atlas.known(db, "pc", place) else ()
-    for edge in exits:
-        dest = edge["destination"]
-        if atlas.fact(db, "pc", dest, "name") and atlas.accessible(db, edge["id"]) and atlas.accessible(db, dest):
-            routes[world.item(db, dest, "place")["name"]] = edge["id"]
-    # The existing opening also authorizes its public exits before atlas discovery.
-    for route in scene["roads"].values():
-        destination = db.execute("SELECT destination FROM edge WHERE origin=? AND route=?", (place,route)).fetchone()
-        if destination and atlas.accessible(db, route) and atlas.accessible(db, destination[0]):
-            routes[world.item(db,destination[0],"place")["name"]] = route
-    return routes
+    return {world.item(db, dest, "place")["name"]: route
+            for route, dest in walking_edges(db, scene["place_id"], scene["roads"].values())}
+
+
+def known_paths(db, scene):
+    """Find the fewest verified legs to each reachable destination."""
+    origin = scene["place_id"]
+    queue = deque([(origin, ())])
+    seen = {origin}
+    paths = {}
+    while queue:
+        here, prefix = queue.popleft()
+        public = scene["roads"] if here == origin else opening.ROADS.get(here, {})
+        for route, dest in walking_edges(db, here, public.values()):
+            if dest in seen:
+                continue
+            seen.add(dest)
+            path = (*prefix, route)
+            paths[world.item(db, dest, "place")["name"]] = path
+            queue.append((dest, path))
+    return paths
 
 
 def project(db, scene):
     place = scene["place_id"]
     view = Scene(scene["place"], routes=walking_routes(db, scene), choices=tuple(scene["case"]["choices"]))
+    view.paths = known_paths(db, scene)
     view.objects["surroundings"] = (place, scene["description"])
     view.objects["exits"] = (place, "From here you can reach " + ", ".join(view.routes) + "."
                               if view.routes else "There are no open walking routes from here.")
@@ -96,6 +130,12 @@ def project(db, scene):
         view.speakers[name] = (ident, facts)
     if place == evening.HALL:
         view.speakers["licensing clerk"] = (place, {"public services": scene["description"]})
+    names = ", ".join(view.speakers)
+    view.objects["people"] = (place, f"Here at {view.place}, you can speak with {names}."
+                              if names else f"No one here at {view.place} is available for a conversation right now.")
+    if not names and view.routes:
+        view.objects["people"] = (place, view.objects["people"][1] + " Nearby places you can try: "
+                                  + ", ".join(view.routes) + ".")
     return view
 
 
@@ -114,7 +154,8 @@ ORIEL_LINES = {
 
 PROMPT = (
     "Parse one player intention, not its outcome. Return verb, target and topic as strings. "
-    "Use move and a named connected destination; examine and a local object; talk and a present speaker "
+    "For a search for company, examine people in the current scene. Moving requires an explicit request to travel. "
+    "Use move and a named reachable destination; examine and a local object; talk and a present speaker "
     "plus the key of a fact that answers the actual question. If no fact answers it, preserve the unknown topic. Use case and an exact current case action only when the request asks for "
     "that particular consequence. For an unknown destination, object, person or topic keep the requested "
     "name rather than substituting a nearby match. Never guess a witness, consent, or a remedy. "
@@ -134,6 +175,27 @@ def normalized(value):
 
 def plan(verb, target="", topic=""):
     return dict(verb=verb, target=target, topic=topic)
+
+
+COMPANY = re.compile(
+    r"(?:(?:i )?(?:look(?: around)? for|find|seek out) (?:someone|somebody|anyone|people) "
+    r"(?:i (?:can|could) |to )(?:chat|talk|speak)(?: (?:with|to))?|"
+    r"(?:who(?:'s| is) (?:here|around)|who (?:can|could) i (?:talk|speak|chat) (?:to|with))(?: here)?)"
+)
+DESTINATION_ALIASES = {
+    "The Square": ("square", "market", "market square"),
+    "Varrow Guild Hall": ("guild", "guild hall", "guildhall"),
+    "Oriel’s Scroll Shop": ("oriel's shop", "oriels shop", "oriel's", "scroll shop", "oriel"),
+}
+
+
+def destination_name(text, names):
+    target = normalized(text).removeprefix("the ")
+    for name in names:
+        aliases = (normalized(name).removeprefix("the "), *DESTINATION_ALIASES.get(name, ()))
+        if target in aliases:
+            return name
+    return None
 
 
 def offline(text, view):
@@ -172,11 +234,20 @@ def resolve(db, provider, text, scene):
     if scene["blocked"]:
         return [], "Resolve the pending engine decision before acting here."
     view = project(db, scene)
+    phrase, destination = language.normalized_travel(text)
+    # Interpret a local search before dispatch. A classifier cannot turn this into movement.
+    local_company = COMPANY.fullmatch(normalized(text))
+    named = destination_name(destination, [*view.paths, view.place])
     try:
-        if isinstance(provider, language.OfflineInterpreter):
+        if local_company:
+            p = plan("examine", "people")
+        elif named:
+            p = plan("move", named)
+        elif isinstance(provider, language.OfflineInterpreter):
             p = offline(text, view)
         else:
             p = provider.scene_intent(text, view.vocabulary())
+
     except CreditExhausted:
         return [], "OpenAI reports no available API credit. Listed actions still work."
     except BudgetFull:
@@ -192,10 +263,20 @@ def resolve(db, provider, text, scene):
     if topic and verb != "talk":
         return [], "The interpreter returned an invalid proposal."
     if verb == "move":
-        for name, route in view.routes.items():
-            if target == normalized(name):
-                return [dict(op="travel", actor="pc", route=route, mode="walk")], None
-        return [], f'No direct walking route there from {view.place}. ' + view.objects["exits"][1]
+        name = destination_name(target, [*view.paths, view.place])
+        if not name:
+            return [], f"No known walking route there from {view.place}. " + view.objects["exits"][1]
+        # For less formulaic language allow a proposed move only when the player
+        # actually requested motion and mentioned the proposed destination.
+        if not named:
+            motion = re.match(r"^(?:please |let's |i(?:'ll| will| want to| would like to)? )?"
+                              r"(?:walk|go|head|return|travel|visit|enter|leave|make my way)\b", phrase)
+            references = (normalized(name), *DESTINATION_ALIASES.get(name, ()))
+            if not motion or not any(re.search(r"\b" + re.escape(ref) + r"\b", phrase) for ref in references):
+                return [], "Where would you like to walk? Name a destination."
+        if name == view.place:
+            return [], f"You are already at {view.place}."
+        return [dict(op="travel", actor="pc", route=route, mode="walk") for route in view.paths[name]], None
     if verb == "case" and p["target"] in view.choices:
         return evening.actions(db,p["target"]), None
     if verb == "examine":

@@ -79,7 +79,8 @@ def render(state, result, heading, prompt, controls, secondary, recovery, backup
     tabs, drawers = panels(state, backup)
     chat = []
     for action, message, receipt in state.get("chat", []):
-        if result and result.get("receipt") == receipt and result.get("narration") and not receipt["outcomes"][0].get("concealed"):
+        if (result and not result.get("receipts") and result.get("receipt") == receipt
+                and result.get("narration") and not receipt["outcomes"][0].get("concealed")):
             message = result["narration"]
         chat.append(f'<article class="exchange"><div class="player"><b>You</b><p>{escape(action)}</p></div>'
                     f'<div class="reply"><b>Caldris</b><p>{escape(message)}</p><details><summary>Turn receipt · '

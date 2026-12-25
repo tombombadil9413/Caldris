@@ -8,7 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel, world
-from application import evening, language, opening, play_view, scene_actions
+from application import evening, journey, language, opening, play_view, scene_actions
 from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
@@ -136,6 +136,8 @@ class Game:
                         if self.hollow and actions[0]["op"] in ("travel", "journal_entry"):
                             # Only the server's listed route from the current place can reach here.
                             envelope["adjudicate"] = True
+                        if len(actions) > 1 and all(action["op"] == "travel" for action in actions):
+                            envelope["stops"] = journey.stops(db, state["opening"]["place_id"], actions)
                         turn = kernel.encode(envelope)
                 log.execute("INSERT INTO request VALUES(?,?,?,?,?,?)",
                             (*identity, intent, revision, turn, error))
@@ -152,6 +154,8 @@ class Game:
             if error:
                 return {"status": "clarify" if error in (language.CLARIFY, scene_actions.CLARIFY_TARGET) else "rejected", "error": error}
             envelope = json.loads(turn)
+            if "stops" in envelope:
+                return journey.execute(db, log, identity, envelope)
             result = host.turn(db, envelope)
             if not result["committed"]:
                 error = result["error"]
