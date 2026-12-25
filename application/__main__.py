@@ -9,6 +9,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 from application import language, luna, opening, recovery
+from application.play_screen import SCENE_ART
 from application.screen import render
 from application.decision import initialize
 
@@ -34,7 +35,7 @@ def serve(game, port, bind="127.0.0.1", beta_ledger=None):
                 if backup_warning:
                     tools += '<aside>Automatic backup failed. Use Download backup to try again.</aside>'
                 if not isinstance(game.interpreter, luna.Luna):
-                    tools += '<p>Offline play · Luna is unavailable in this session. Listed actions still work.</p>'
+                    tools += '<p>Offline play · Listed actions available.</p>'
                 footer = '<p><a href="/backup" download>Download campaign backup</a></p><script src="/retry.js" defer></script>'
             body = render(state, history, result, recovery_panel=tools, backup_link=footer).encode()
             self.send_response(200)
@@ -47,6 +48,14 @@ def serve(game, port, bind="127.0.0.1", beta_ledger=None):
         def do_GET(self):
             if self.path == "/":
                 self.page()
+            elif self.path in SCENE_ART.values():
+                body = (Path(__file__).parent / self.path.lstrip("/")).read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/webp")
+                self.send_header("Cache-Control", "private, max-age=3600")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             elif self.path == "/retry.js" and beta_ledger:
                 body = Path(__file__).with_name("retry.js").read_bytes()
                 self.send_response(200)
