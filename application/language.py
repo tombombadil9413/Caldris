@@ -3,6 +3,7 @@ from http.client import HTTPConnection
 import json
 import re
 from typing import Protocol
+from application.luna import BudgetFull, CreditExhausted
 
 TEXT_PREFIX = "say/"
 CLARIFY = "Which destination do you mean? Name a place or choose one below."
@@ -84,6 +85,10 @@ def resolve(provider, text, roads):
         return None, UNSUPPORTED
     try:
         proposal = provider.interpret(text, tuple(roads))
+    except CreditExhausted:
+        return None, "OpenAI reports no available API credit. You can still choose a destination below."
+    except BudgetFull:
+        return None, "The $20 playtest budget has no room for another call. Choose a destination below."
     except Exception:
         return None, UNAVAILABLE
     if proposal == {"kind": "clarify"}:

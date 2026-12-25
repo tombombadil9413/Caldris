@@ -4,7 +4,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
-from application import language, opening
+from application import language, luna, opening
 from application.screen import render
 from application.decision import initialize
 
@@ -69,11 +69,13 @@ def main():
     parser.add_argument("save")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--bind", default="127.0.0.1", choices=["127.0.0.1", "0.0.0.0"])
-    parser.add_argument("--local-model", help="model ID served by a local Chat Completions runtime")
+    providers = parser.add_mutually_exclusive_group()
+    providers.add_argument("--luna-ledger", help="enable GPT-6 Luna High with the existing $20 budget ledger")
+    providers.add_argument("--local-model", help="model ID served by a local Chat Completions runtime")
     parser.add_argument("--model-port", type=int, default=11434)
     args = parser.parse_args()
-    if args.local_model and args.command != "serve-language":
-        parser.error("--local-model requires serve-language")
+    if (args.local_model or args.luna_ledger) and args.command != "serve-language":
+        parser.error("model selection requires serve-language")
     if args.command == "init-demo":
         kernel.init(args.save, synthetic=True)
     if args.command == "init-choice-demo":
@@ -83,6 +85,10 @@ def main():
     interpreter = language.OfflineInterpreter() if args.command == "serve-language" else None
     if args.local_model:
         interpreter = language.LocalModelInterpreter(args.local_model, args.model_port)
+    if args.luna_ledger:
+        if not os.environ.get("OPEN_AI_KEY"):
+            parser.error("the Luna backend needs the OPEN_AI_KEY environment binding")
+        interpreter = luna.Luna(args.luna_ledger)
     game = Game(args.save, hollow=args.command in ("serve-hollow", "serve-language"), interpreter=interpreter)
     print(json.dumps(game.state()), flush=True)
     if args.command in ("serve", "serve-hollow", "serve-language"):
