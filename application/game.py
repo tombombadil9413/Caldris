@@ -8,6 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel
+from application.decision import narration, player_actions
 
 
 class Provider(Protocol):
@@ -17,12 +18,11 @@ class Provider(Protocol):
 
 class MockProvider:
     def propose(self, intent, state):
-        if intent.strip().casefold() == "wait one minute":
-            return {"op": "advance", "seconds": 60}
-        return {"op": "unsupported"}
+        actions = player_actions(intent, state)
+        return actions[0] if actions else {"op": "unsupported"}
 
     def narrate(self, receipt):
-        return {"phrase": "time_passed", "seconds": receipt["outcomes"][0]["seconds"]}
+        return narration(receipt)[0]
 
 
 class Game:
@@ -40,9 +40,14 @@ class Game:
         with closing(kernel.connect(self.save)) as db:
             db.execute("BEGIN")
             state = kernel.state(db)
-            rows = db.execute("""SELECT id, result FROM transaction_log
+            state["next"] = host.next_step(db)
+            rows = db.execute("""SELECT id, request, result FROM transaction_log
                                  WHERE id LIKE 'cai-%' ORDER BY revision DESC LIMIT 10""")
-            history = [dict(id=row["id"], **json.loads(row["result"])) for row in rows]
+            history = []
+            for row in rows:
+                first = json.loads(row["request"])["actions"][0]
+                title = first["choice"] if first["op"] == "answer" else "Wait one minute"
+                history.append((title, dict(id=row["id"], **json.loads(row["result"]))))
             return state, history
 
     def _reserve(self, db, log, key, intent, revision):
@@ -67,10 +72,9 @@ class Game:
                     error = "Campaign changed. Read the current state first."
                 else:
                     proposal = self.provider.propose(intent, deepcopy(state))
-                    if (type(proposal) is dict and set(proposal) == {"op", "seconds"}
-                            and proposal["op"] == "advance" and type(proposal["seconds"]) is int
-                            and proposal["seconds"] == 60):
-                        turn = kernel.encode(dict(id="cai-" + key, actions=[proposal],
+                    actions = player_actions(intent, state)
+                    if actions and kernel.encode(proposal) == kernel.encode(actions[0]):
+                        turn = kernel.encode(dict(id="cai-" + key, actions=actions,
                                                   guard=snapshot["context"]["guard"]))
                     else:
                         error = "Unsupported proposal"
@@ -105,14 +109,14 @@ class Game:
             if receipt != result.get("receipt"):
                 raise RuntimeError("Inconsistent engine receipt")
             response = {"status": "committed", "receipt": receipt}
-            seconds = receipt["outcomes"][0]["seconds"]
+            expected, message = narration(receipt)
             try:
                 story = self.provider.narrate(deepcopy(receipt))
-                verified = kernel.encode(story) == kernel.encode({"phrase": "time_passed", "seconds": seconds})
+                verified = kernel.encode(story) == kernel.encode(expected)
             except Exception:
                 verified = False
             if verified:
-                response["narration"] = f"{seconds} seconds passed."
+                response["narration"] = message
             else:
                 response["narration_error"] = "Narration unavailable or inconsistent with the receipt"
             return response
