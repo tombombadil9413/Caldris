@@ -8,7 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel, world
-from application import evening, language, opening, play_view
+from application import evening, language, opening, play_view, scene_actions
 from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
@@ -86,6 +86,8 @@ class Game:
             interpreter = self.interpreter
             if isinstance(interpreter, Luna):
                 interpreter = LunaTurn(interpreter, state["save_uid"], key)
+            if self.session_play and scene.get("stage") == "play":
+                return scene_actions.resolve(db, interpreter, text, scene)
             choice, error = language.resolve(interpreter, text, [*scene.get("roads", {}), *choices])
             if choice in choices:
                 return evening.actions(db, choice), None
@@ -148,7 +150,7 @@ class Game:
             log.execute(REQUEST_SCHEMA)
             identity, turn, error = self._reserve(db, log, key, intent, revision)
             if error:
-                return {"status": "clarify" if error == language.CLARIFY else "rejected", "error": error}
+                return {"status": "clarify" if error in (language.CLARIFY, scene_actions.CLARIFY_TARGET) else "rejected", "error": error}
             envelope = json.loads(turn)
             result = host.turn(db, envelope)
             if not result["committed"]:
@@ -171,20 +173,48 @@ class Game:
             except Exception:
                 verified = False
             if verified:
+                first = envelope["actions"][0]
+                if (first["op"] == "journal_entry" and first.get("viewer") == "pc"
+                        and first["id"] != evening.QUEST):
+                    message = first["observed"]
                 response["narration"] = message
             else:
                 response["narration_error"] = "Narration unavailable or inconsistent with the receipt"
-            if (isinstance(self.interpreter, Luna) and intent.startswith(language.TEXT_PREFIX)
-                    and receipt["outcomes"][0].get("arrived") is True):
+            if verified and intent.startswith(language.TEXT_PREFIX):
+                self._narrate_confirmed(db, log, identity, envelope, response)
+            return response
+
+    def _narrate_confirmed(self, db, log, identity, envelope, response):
+        receipt = response["receipt"]
+        first = envelope["actions"][0]
+        alternative = scene_actions.ORIEL_LINES.get(first.get("observed")) if first.get("id") == "npc.oriel" else None
+        if not alternative and receipt["outcomes"][0].get("arrived") is not True:
+            return
+        if not isinstance(self.interpreter, Luna) and not log.execute(
+                "SELECT 1 FROM sqlite_schema WHERE name='prose'").fetchone():
+            return
+        log.execute("""CREATE TABLE IF NOT EXISTS prose (
+                    campaign TEXT, id TEXT, line TEXT NOT NULL, PRIMARY KEY(campaign,id))""")
+        saved = log.execute("SELECT line FROM prose WHERE campaign=? AND id=?", identity).fetchone()
+        if saved:
+            response["narration"] = saved[0]
+            return
+        if not isinstance(self.interpreter, Luna):
+            return
+        narrator = LunaTurn(self.interpreter, *identity)
+        try:
+            if alternative:
+                response["narration"] = narrator.select_prose((first["observed"], alternative), receipt)
+            else:
                 db.execute("BEGIN")
                 current = kernel.state(db)
                 scene = opening.project(db) if current["revision"] == receipt["revision"] else None
                 db.commit()
                 if scene:
-                    try:
-                        narrator = LunaTurn(self.interpreter, current["save_uid"], key)
-                        response["narration"] = narrator.arrival(scene["place"], scene["description"], receipt)
-                    except Exception:
-                        # Travel is already verified. Preserve the engine-based arrival line.
-                        pass
-            return response
+                    response["narration"] = narrator.arrival(scene["place"], scene["description"], receipt)
+        except Exception:
+            # A failed style selection leaves the receipt-backed narration intact.
+            pass
+        with log:
+            log.execute("INSERT OR IGNORE INTO prose VALUES(?,?,?)", (*identity, response["narration"]))
+            response["narration"] = log.execute("SELECT line FROM prose WHERE campaign=? AND id=?", identity).fetchone()[0]

@@ -40,9 +40,16 @@ class LocalModelInterpreter:
                   'for one listed action, return {"kind":"travel","choice":"<exact option>"}. '
                   'For an unclear choice return {"kind":"clarify"}. For negation, questions about '
                   'a place, other activities, or multiple steps return {"kind":"unsupported"}.')
+        return self.complete(prompt, dict(text=instruction, options=options))
+
+    def scene_intent(self, instruction, vocabulary):
+        from application.scene_actions import PROMPT
+        return self.complete(PROMPT, dict(instruction=instruction, scene=vocabulary))
+
+    def complete(self, prompt, data):
         payload = dict(model=self.model, temperature=0, max_tokens=120,
                        messages=[dict(role="system", content=prompt),
-                                 dict(role="user", content=json.dumps(dict(text=instruction, options=options)))])
+                                 dict(role="user", content=json.dumps(data))])
         connection = HTTPConnection("127.0.0.1", self.port, timeout=8)
         try:
             connection.request("POST", "/v1/chat/completions", json.dumps(payload),

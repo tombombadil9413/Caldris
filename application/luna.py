@@ -1,9 +1,11 @@
 """GPT-6 Luna High, with a durable, shared USD 20 playtest allowance."""
 from contextlib import closing
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
 import sqlite3
+from zipfile import ZipFile
 from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
@@ -125,6 +127,16 @@ def select_schema(options):
             "required":["choice"],"additionalProperties":False}
 
 
+@lru_cache(maxsize=1)
+def literary_guidance():
+    archive = Path(__file__).resolve().parents[1] / "handover/world-files/Caldris_6.0_DM_Creative_Baseline_v1.0.zip"
+    with ZipFile(archive) as baseline:
+        guide = baseline.read("LITERARY-GUIDE.md").decode()
+    # Only the voice and player-agency guidance. Synthetic examples aren't campaign evidence.
+    table = guide.split("## Narration at the table", 1)[1].split("Example, synthetic", 1)[0]
+    return table.strip()
+
+
 class LunaTurn:
     def __init__(self, provider, campaign, key):
         self.provider = provider
@@ -144,11 +156,20 @@ class LunaTurn:
             return {"kind":"travel", "choice":choice}
         return {"kind":"clarify" if choice == "clarify" else "unsupported"}
 
+    def scene_intent(self, instruction, vocabulary):
+        from application.scene_actions import PROMPT, SCHEMA
+        return self.provider.request(self.key + "/scene-intent", PROMPT,
+                                     dict(instruction=instruction, scene=vocabulary), SCHEMA)
+
     def arrival(self, place, description, receipt):
         lines = (f"You arrive at {place}. {description}", f"{place}. {description}")
-        answer = self.provider.request(
-            self.key + "/narration", "Select the better short arrival line for this confirmed RPG turn.",
-            dict(receipt=receipt, lines=lines), select_schema(lines))
+        return self.select_prose(lines, receipt)
+
+    def select_prose(self, lines, receipt):
+        instructions = (literary_guidance() + "\n\nSelect one supplied line for this confirmed turn. "
+                        "Prefer a concise, direct answer in the speaker's voice. Preserve the supplied facts.")
+        answer = self.provider.request(self.key + "/narration", instructions,
+                                       dict(receipt=receipt, lines=lines), select_schema(lines))
         if set(answer) != {"choice"} or answer["choice"] not in lines:
             raise ValueError("Unverified narration")
         return answer["choice"]
