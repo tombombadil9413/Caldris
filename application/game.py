@@ -9,6 +9,7 @@ from uuid import UUID
 
 from engine import host, kernel, world
 from application import language, opening
+from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
 
@@ -27,7 +28,7 @@ class MockProvider:
 
 
 class Game:
-    def __init__(self, save, provider=None, *, hollow=False, interpreter: language.Interpreter | None = None):
+    def __init__(self, save, provider=None, *, hollow=False, interpreter: language.Interpreter | Luna | None = None):
         self.interpreter = interpreter
         self.hollow = hollow
         self.save = Path(save).resolve()
@@ -45,6 +46,8 @@ class Game:
             state = kernel.state(db)
             if self.hollow:
                 state["opening"] = opening.project(db, language=self.interpreter is not None)
+                if isinstance(self.interpreter, Luna):
+                    state["opening"]["hosted_model"] = "GPT-6 Luna · High"
             state["next"] = host.next_step(db)
             rows = db.execute("""SELECT id, request, result FROM transaction_log
                                  WHERE id LIKE 'cai-%' ORDER BY revision DESC LIMIT 10""")
@@ -57,13 +60,16 @@ class Game:
                 history.append((title, dict(id=row["id"], **json.loads(row["result"]))))
             return state, history
 
-    def _propose(self, intent, state):
+    def _propose(self, intent, state, key):
         scene = state.get("opening", {})
         if self.interpreter is not None and intent.startswith(language.TEXT_PREFIX):
             text = intent.removeprefix(language.TEXT_PREFIX)
             if scene.get("place") == "The Square" and language.normalized_travel(text)[1] in language.ALIASES[language.SQUARE]:
                 return [], "You are already in the market square."
-            choice, error = language.resolve(self.interpreter, text, scene.get("roads", {}))
+            interpreter = self.interpreter
+            if isinstance(interpreter, Luna):
+                interpreter = LunaTurn(interpreter, state["save_uid"], key)
+            choice, error = language.resolve(interpreter, text, scene.get("roads", {}))
             return ([], error) if error else (opening.actions(choice, scene), None)
         actions = player_actions(intent, state)
         try:
@@ -103,7 +109,7 @@ class Game:
                     else:
                         error = "Confirm the activation statement to start this save."
                 else:
-                    actions, error = self._propose(intent, state)
+                    actions, error = self._propose(intent, state, key)
                     if actions:
                         envelope = dict(id="cai-" + key, actions=actions, guard=snapshot["context"]["guard"])
                         if self.hollow and actions[0]["op"] == "travel":
@@ -151,4 +157,17 @@ class Game:
                 response["narration"] = message
             else:
                 response["narration_error"] = "Narration unavailable or inconsistent with the receipt"
+            if (isinstance(self.interpreter, Luna) and intent.startswith(language.TEXT_PREFIX)
+                    and receipt["outcomes"][0].get("arrived") is True):
+                db.execute("BEGIN")
+                current = kernel.state(db)
+                scene = opening.project(db) if current["revision"] == receipt["revision"] else None
+                db.commit()
+                if scene:
+                    try:
+                        narrator = LunaTurn(self.interpreter, current["save_uid"], key)
+                        response["narration"] = narrator.arrival(scene["place"], scene["description"], receipt)
+                    except Exception:
+                        # Travel is already verified. Preserve the engine-based arrival line.
+                        pass
             return response

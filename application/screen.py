@@ -55,6 +55,8 @@ def opening_panel(scene, revision):
         controls = ('<label for="instruction">What do you do?</label>'
                     '<input id="instruction" name="instruction" placeholder="Describe where you want to go" '
                     'maxlength="480" required><button>Send action</button>')
+        if scene.get("hosted_model"):
+            controls += f'<small>{escape(scene["hosted_model"])}</small>'
         secondary = (f'<form method="post" action="/"><p class="alternatives">Or choose a destination</p>'
                      f'<input type=hidden name=id value="{uuid4()}">'
                      f'<input type=hidden name=revision value="{revision}">{quick}</form>')
