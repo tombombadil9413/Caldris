@@ -5,9 +5,52 @@ from pathlib import Path
 from string import Template
 from uuid import uuid4
 
+from application import opening
 from application.decision import CHECKPOINT, END, CONTINUE
 
 LAYOUT = Template(Path(__file__).with_name("screen.html").read_text())
+
+
+def button(intent, label=None):
+    return f'<button class="choice" name="intent" value="{escape(intent)}">{escape(label or intent)}</button>'
+
+
+def name_control(value=""):
+    return (f'<label for="pc-name">Character name</label><input id="pc-name" name="name" '
+            f'maxlength="40" required value="{escape(value)}"><button>Review character</button>')
+
+
+def opening_panel(scene, revision):
+    stage = scene["stage"]
+    if stage == "activate":
+        controls = (f'<p class="statement">{escape(scene["statement"])}</p>'
+                    + button(scene["consent"], "Activate this playtest save"))
+        return "Begin in Varrow", "Start a separate campaign as a dock porter in the royal capital on the Elm.", controls, ""
+    if stage == "name":
+        return ("Name your character", "Play the Varrow dock porter. You’ll review the starting character before entering town.",
+                name_control(), "")
+    if stage == "review":
+        doc = scene["character"]
+        summary = [doc["profile"]["appearance"], "Human · " + doc["aptitude"] + " · " + " and ".join(doc["affinities"]),
+                   doc["profile"]["upbringing"] + ". " + doc["profile"]["circumstances"] + ".",
+                   "Skills: " + ", ".join(f"{skill} {rank}" for skill, rank in doc["skill_ranks"].items()),
+                   "Attributes: " + ", ".join(f"{attr} {val:+d}" for attr, val in doc["stats"].items()),
+                   "Starting kit: no gear",
+                   "Starting spells: " + ", ".join(spell["id"] for spell in doc["spells"])]
+        controls = '<ul class="draft">' + "".join(f"<li>{escape(line)}</li>" for line in summary) + "</ul>"
+        controls += button(opening.CONFIRM) if scene["confirmable"] else "<p>The engine refused this build.</p>"
+        rename = (f'<details><summary>Change name</summary><form method="post" action="/">'
+                  f'<input type=hidden name=id value="{uuid4()}"><input type=hidden name=revision value="{revision}">'
+                  + name_control(scene["name"]) + '</form></details>')
+        return scene["name"], "Level 1 dock porter from Varrow", controls, rename
+    controls = "".join(button(road) for road in scene["roads"])
+    if scene["blocked"]:
+        controls = "<p>Your journey is paused at an engine decision outside this opening.</p>"
+    elif not controls:
+        controls = "<p>This is the end of the opening playtest. Your location is saved.</p>"
+    heading = scene["place"]
+    prompt = f'{scene["name"]} · {scene["occupation"]}. {scene["description"]}'
+    return heading, prompt, controls, ""
 
 
 def render(state, history, result):
@@ -40,7 +83,11 @@ def render(state, history, result):
         if state["next"]["required"] == "answer" and state["waiting"] == CHECKPOINT:
             controls = "".join(f'<button name="intent" value="{choice}">{choice}</button>'
                                for choice in (END, CONTINUE))
-    return LAYOUT.substitute(heading=heading, prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
+    journal_title, secondary = "Campaign journal", ""
+    if "opening" in state:
+        journal_title = "The Hollow Throne"
+        heading, prompt, controls, secondary = opening_panel(state["opening"], state["revision"])
+    return LAYOUT.substitute(journal_title=journal_title, secondary=secondary, heading=escape(heading), prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
                              revision=state["revision"], key=uuid4(), feedback=feedback,
                              history="".join(rows) or '<p class="empty">Your first turn will appear here.</p>',
                              mode=escape(state["mode"].capitalize()))

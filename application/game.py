@@ -8,6 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel
+from application import opening
 from application.decision import narration, player_actions
 
 
@@ -26,7 +27,8 @@ class MockProvider:
 
 
 class Game:
-    def __init__(self, save, provider=None):
+    def __init__(self, save, provider=None, *, hollow=False):
+        self.hollow = hollow
         self.save = Path(save).resolve()
         self.journal = self.save.with_name(self.save.name + ".requests.sqlite")
         self.provider = provider if provider is not None else MockProvider()
@@ -40,13 +42,15 @@ class Game:
         with closing(kernel.connect(self.save)) as db:
             db.execute("BEGIN")
             state = kernel.state(db)
+            if self.hollow:
+                state["opening"] = opening.project(db)
             state["next"] = host.next_step(db)
             rows = db.execute("""SELECT id, request, result FROM transaction_log
                                  WHERE id LIKE 'cai-%' ORDER BY revision DESC LIMIT 10""")
             history = []
             for row in rows:
                 first = json.loads(row["request"])["actions"][0]
-                title = first["choice"] if first["op"] == "answer" else "Wait one minute"
+                title = opening.action_title(first)
                 history.append((title, dict(id=row["id"], **json.loads(row["result"]))))
             return state, history
 
@@ -56,8 +60,10 @@ class Game:
             log.execute("BEGIN IMMEDIATE")
             db.execute("BEGIN")
             snapshot = host.look(db, {})
-            db.commit()
             state = snapshot["session"]
+            if self.hollow:
+                state["opening"] = opening.project(db)
+            db.commit()
             identity = (state["save_uid"], key)
             previous = log.execute(
                 "SELECT intent,revision,turn,error FROM request WHERE campaign=? AND id=?",
@@ -70,12 +76,21 @@ class Game:
                 turn, error = None, None
                 if revision != state["revision"]:
                     error = "Campaign changed. Read the current state first."
+                elif self.hollow and state["opening"]["stage"] == "activate":
+                    envelope = opening.activation_envelope(intent, state, snapshot["context"]["guard"])
+                    if envelope:
+                        turn = kernel.encode(envelope)
+                    else:
+                        error = "Confirm the activation statement to start this save."
                 else:
                     proposal = self.provider.propose(intent, deepcopy(state))
                     actions = player_actions(intent, state)
                     if actions and kernel.encode(proposal) == kernel.encode(actions[0]):
-                        turn = kernel.encode(dict(id="cai-" + key, actions=actions,
-                                                  guard=snapshot["context"]["guard"]))
+                        envelope = dict(id="cai-" + key, actions=actions, guard=snapshot["context"]["guard"])
+                        if self.hollow and actions[0]["op"] == "travel":
+                            # Only the server's listed route from the current place can reach here.
+                            envelope["adjudicate"] = True
+                        turn = kernel.encode(envelope)
                     else:
                         error = "Unsupported proposal"
                 log.execute("INSERT INTO request VALUES(?,?,?,?,?,?)",
