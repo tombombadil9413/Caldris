@@ -7,8 +7,8 @@ import sqlite3
 from typing import Protocol
 from uuid import UUID
 
-from engine import host, kernel
-from application import opening
+from engine import host, kernel, world
+from application import language, opening
 from application.decision import narration, player_actions
 
 
@@ -27,7 +27,8 @@ class MockProvider:
 
 
 class Game:
-    def __init__(self, save, provider=None, *, hollow=False):
+    def __init__(self, save, provider=None, *, hollow=False, interpreter: language.Interpreter | None = None):
+        self.interpreter = interpreter
         self.hollow = hollow
         self.save = Path(save).resolve()
         self.journal = self.save.with_name(self.save.name + ".requests.sqlite")
@@ -43,7 +44,7 @@ class Game:
             db.execute("BEGIN")
             state = kernel.state(db)
             if self.hollow:
-                state["opening"] = opening.project(db)
+                state["opening"] = opening.project(db, language=self.interpreter is not None)
             state["next"] = host.next_step(db)
             rows = db.execute("""SELECT id, request, result FROM transaction_log
                                  WHERE id LIKE 'cai-%' ORDER BY revision DESC LIMIT 10""")
@@ -51,8 +52,25 @@ class Game:
             for row in rows:
                 first = json.loads(row["request"])["actions"][0]
                 title = opening.action_title(first)
+                if self.interpreter is not None and first["op"] == "travel":
+                    title = world.item(db, first["route"], "route")["name"]
                 history.append((title, dict(id=row["id"], **json.loads(row["result"]))))
             return state, history
+
+    def _propose(self, intent, state):
+        scene = state.get("opening", {})
+        if self.interpreter is not None and intent.startswith(language.TEXT_PREFIX):
+            text = intent.removeprefix(language.TEXT_PREFIX)
+            choice, error = language.resolve(self.interpreter, text, scene.get("roads", {}))
+            return ([], error) if error else (opening.actions(choice, scene), None)
+        actions = player_actions(intent, state)
+        try:
+            proposal = self.provider.propose(intent, deepcopy(state))
+            if actions and kernel.encode(proposal) == kernel.encode(actions[0]):
+                return actions, None
+        except Exception:
+            return [], language.UNAVAILABLE
+        return [], "Unsupported proposal"
 
     def _reserve(self, db, log, key, intent, revision):
         # Reserve the exact envelope durably before calling the engine.
@@ -62,7 +80,7 @@ class Game:
             snapshot = host.look(db, {})
             state = snapshot["session"]
             if self.hollow:
-                state["opening"] = opening.project(db)
+                state["opening"] = opening.project(db, language=self.interpreter is not None)
             db.commit()
             identity = (state["save_uid"], key)
             previous = log.execute(
@@ -83,16 +101,13 @@ class Game:
                     else:
                         error = "Confirm the activation statement to start this save."
                 else:
-                    proposal = self.provider.propose(intent, deepcopy(state))
-                    actions = player_actions(intent, state)
-                    if actions and kernel.encode(proposal) == kernel.encode(actions[0]):
+                    actions, error = self._propose(intent, state)
+                    if actions:
                         envelope = dict(id="cai-" + key, actions=actions, guard=snapshot["context"]["guard"])
                         if self.hollow and actions[0]["op"] == "travel":
                             # Only the server's listed route from the current place can reach here.
                             envelope["adjudicate"] = True
                         turn = kernel.encode(envelope)
-                    else:
-                        error = "Unsupported proposal"
                 log.execute("INSERT INTO request VALUES(?,?,?,?,?,?)",
                             (*identity, intent, revision, turn, error))
         return identity, turn, error
@@ -108,7 +123,7 @@ class Game:
                 turn TEXT, error TEXT, PRIMARY KEY(campaign,id))""")
             identity, turn, error = self._reserve(db, log, key, intent, revision)
             if error:
-                return {"status": "rejected", "error": error}
+                return {"status": "clarify" if error == language.CLARIFY else "rejected", "error": error}
             envelope = json.loads(turn)
             result = host.turn(db, envelope)
             if not result["committed"]:

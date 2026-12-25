@@ -50,6 +50,15 @@ def opening_panel(scene, revision):
         controls = "<p>This is the end of the opening playtest. Your location is saved.</p>"
     heading = scene["place"]
     prompt = f'{scene["name"]} · {scene["occupation"]}. {scene["description"]}'
+    if scene.get("language") and scene["roads"]:
+        quick = controls
+        controls = ('<label for="instruction">What do you do?</label>'
+                    '<input id="instruction" name="instruction" placeholder="Describe where you want to go" '
+                    'maxlength="480" required><button>Send action</button>')
+        secondary = (f'<form method="post" action="/"><p class="alternatives">Or choose a destination</p>'
+                     f'<input type=hidden name=id value="{uuid4()}">'
+                     f'<input type=hidden name=revision value="{revision}">{quick}</form>')
+        return heading, prompt, controls, secondary
     return heading, prompt, controls, ""
 
 
@@ -59,6 +68,8 @@ def render(state, history, result):
         if result["status"] == "committed":
             message = result.get("narration") or result["narration_error"]
             title = "Turn recorded"
+        elif result["status"] == "clarify":
+            title, message = "Choose a destination", result["error"]
         else:
             title, message = "Action declined", result["error"]
         feedback = f'<aside role="status"><b>{title}</b> · {escape(message)}</aside>'
