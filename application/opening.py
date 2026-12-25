@@ -63,7 +63,7 @@ def porter(name):
                 perks=[], gear=[])
 
 
-def project(db, language=False):
+def project(db, language=False, evening=False):
     if not kernel.active(db):
         statement = scope.activation_statement(db, launch())["statement"]
         return dict(stage="activate", statement=statement,
@@ -77,9 +77,13 @@ def project(db, language=False):
             from application.language import SQUARE
             road = "route.varrow.square--" + place["id"].rsplit(".", 1)[1]
             roads = {SQUARE: road}
-        return dict(stage="play", language=language, name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"],
+        scene = dict(stage="play", language=language, name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"],
                     description=place["description"], blocked=blocked,
                     roads={} if blocked else roads)
+        if evening:
+            from application.evening import project as case
+            scene["case"] = case(db, place["id"], blocked)
+        return scene
     if db.execute("SELECT 1 FROM creator_draft WHERE id='pc'").fetchone():
         draft = characters.draft_view(db, "pc")
         return dict(stage="review", name=draft["document"]["profile"]["name"],
@@ -110,6 +114,8 @@ def activation_envelope(intent, state, guard):
 
 
 def action_title(action):
+    if action["op"] == "journal_entry":
+        return action["basis"]
     if action["op"] == "edit_draft":
         return "Drafted " + action["changes"]["profile"]["name"]
     if action["op"] == "confirm_draft":

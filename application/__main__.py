@@ -72,8 +72,11 @@ def main():
     providers = parser.add_mutually_exclusive_group()
     providers.add_argument("--luna-ledger", help="enable GPT-6 Luna High with the existing $20 budget ledger")
     providers.add_argument("--local-model", help="model ID served by a local Chat Completions runtime")
+    parser.add_argument("--evening", action="store_true", help="enable the Varrow evening session")
     parser.add_argument("--model-port", type=int, default=11434)
     args = parser.parse_args()
+    if args.evening and args.command != "serve-language":
+        parser.error("--evening requires serve-language")
     if (args.local_model or args.luna_ledger) and args.command != "serve-language":
         parser.error("model selection requires serve-language")
     if args.command == "init-demo":
@@ -89,7 +92,7 @@ def main():
         if not os.environ.get("OPEN_AI_KEY"):
             parser.error("the Luna backend needs the OPEN_AI_KEY environment binding")
         interpreter = luna.Luna(args.luna_ledger)
-    game = Game(args.save, hollow=args.command in ("serve-hollow", "serve-language"), interpreter=interpreter)
+    game = Game(args.save, hollow=args.command in ("serve-hollow", "serve-language"), interpreter=interpreter, session_play=args.evening)
     print(json.dumps(game.state()), flush=True)
     if args.command in ("serve", "serve-hollow", "serve-language"):
         serve(game, args.port, args.bind)

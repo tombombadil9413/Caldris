@@ -43,21 +43,22 @@ def opening_panel(scene, revision):
                   f'<input type=hidden name=id value="{uuid4()}"><input type=hidden name=revision value="{revision}">'
                   + name_control(scene["name"]) + '</form></details>')
         return scene["name"], "Level 1 dock porter from Varrow", controls, rename
-    controls = "".join(button(road) for road in scene["roads"])
+    choices = [*scene.get("case", {}).get("choices", []), *scene["roads"]]
+    controls = "".join(button(choice) for choice in choices)
     if scene["blocked"]:
         controls = "<p>Your journey is paused at an engine decision outside this opening.</p>"
     elif not controls:
         controls = "<p>This is the end of the opening playtest. Your location is saved.</p>"
     heading = scene["place"]
     prompt = f'{scene["name"]} · {scene["occupation"]}. {scene["description"]}'
-    if scene.get("language") and scene["roads"]:
+    if scene.get("language") and choices:
         quick = controls
         controls = ('<label for="instruction">What do you do?</label>'
-                    '<input id="instruction" name="instruction" placeholder="Describe where you want to go" '
+                    '<input id="instruction" name="instruction" placeholder="Describe your next action" '
                     'maxlength="480" required><button>Send action</button>')
         if scene.get("hosted_model"):
             controls += f'<small>{escape(scene["hosted_model"])}</small>'
-        secondary = (f'<form method="post" action="/"><p class="alternatives">Or choose a destination</p>'
+        secondary = (f'<form method="post" action="/"><p class="alternatives">Or choose an action</p>'
                      f'<input type=hidden name=id value="{uuid4()}">'
                      f'<input type=hidden name=revision value="{revision}">{quick}</form>')
         return heading, prompt, controls, secondary
@@ -71,7 +72,7 @@ def render(state, history, result):
             message = result.get("narration") or result["narration_error"]
             title = "Turn recorded"
         elif result["status"] == "clarify":
-            title, message = "Choose a destination", result["error"]
+            title, message = "Choose an action", result["error"]
         else:
             title, message = "Action declined", result["error"]
         feedback = f'<aside role="status"><b>{title}</b> · {escape(message)}</aside>'
@@ -100,7 +101,16 @@ def render(state, history, result):
     if "opening" in state:
         journal_title = "The Hollow Throne"
         heading, prompt, controls, secondary = opening_panel(state["opening"], state["revision"])
-    return LAYOUT.substitute(journal_title=journal_title, secondary=secondary, heading=escape(heading), prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
+    chapter, notes = "", ""
+    case = state.get("opening", {}).get("case")
+    if case:
+        recent = case["notes"][-1:]
+        last = "".join(f'<blockquote>{escape(note)}</blockquote>' for note in recent)
+        chapter = f'<section class="case"><h3>{escape(case["name"])}</h3>{last}<p>{escape(case["lead"])}</p></section>'
+        if case["notes"]:
+            items = "".join(f"<li>{escape(note)}</li>" for note in case["notes"])
+            notes = f'<details class="case-notes"><summary>Case notes ({len(case["notes"])})</summary><ol>{items}</ol></details>'
+    return LAYOUT.substitute(chapter=chapter, notes=notes, journal_title=journal_title, secondary=secondary, heading=escape(heading), prompt=escape(prompt), controls=controls, clock=f"{hours:02}:{minutes:02}:{seconds:02}",
                              revision=state["revision"], key=uuid4(), feedback=feedback,
                              history="".join(rows) or '<p class="empty">Your first turn will appear here.</p>',
                              mode=escape(state["mode"].capitalize()))

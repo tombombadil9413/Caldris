@@ -8,7 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel, world
-from application import language, opening
+from application import evening, language, opening
 from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
@@ -28,9 +28,10 @@ class MockProvider:
 
 
 class Game:
-    def __init__(self, save, provider=None, *, hollow=False, interpreter: language.Interpreter | Luna | None = None):
+    def __init__(self, save, provider=None, *, hollow=False, session_play=False, interpreter: language.Interpreter | Luna | None = None):
         self.interpreter = interpreter
         self.hollow = hollow
+        self.session_play = session_play
         self.save = Path(save).resolve()
         self.journal = self.save.with_name(self.save.name + ".requests.sqlite")
         self.provider = provider if provider is not None else MockProvider()
@@ -45,7 +46,7 @@ class Game:
             db.execute("BEGIN")
             state = kernel.state(db)
             if self.hollow:
-                state["opening"] = opening.project(db, language=self.interpreter is not None)
+                state["opening"] = opening.project(db, language=self.interpreter is not None, evening=self.session_play)
                 if isinstance(self.interpreter, Luna):
                     state["opening"]["hosted_model"] = "GPT-6 Luna · High"
             state["next"] = host.next_step(db)
@@ -60,8 +61,11 @@ class Game:
                 history.append((title, dict(id=row["id"], **json.loads(row["result"]))))
             return state, history
 
-    def _propose(self, intent, state, key):
+    def _propose(self, db, intent, state, key):
         scene = state.get("opening", {})
+        choices = scene.get("case", {}).get("choices", [])
+        if intent in choices:
+            return evening.actions(db, intent), None
         if self.interpreter is not None and intent.startswith(language.TEXT_PREFIX):
             text = intent.removeprefix(language.TEXT_PREFIX)
             if scene.get("place") == "The Square" and language.normalized_travel(text)[1] in language.ALIASES[language.SQUARE]:
@@ -69,7 +73,9 @@ class Game:
             interpreter = self.interpreter
             if isinstance(interpreter, Luna):
                 interpreter = LunaTurn(interpreter, state["save_uid"], key)
-            choice, error = language.resolve(interpreter, text, scene.get("roads", {}))
+            choice, error = language.resolve(interpreter, text, [*scene.get("roads", {}), *choices])
+            if choice in choices:
+                return evening.actions(db, choice), None
             return ([], error) if error else (opening.actions(choice, scene), None)
         actions = player_actions(intent, state)
         try:
@@ -88,7 +94,7 @@ class Game:
             snapshot = host.look(db, {})
             state = snapshot["session"]
             if self.hollow:
-                state["opening"] = opening.project(db, language=self.interpreter is not None)
+                state["opening"] = opening.project(db, language=self.interpreter is not None, evening=self.session_play)
             db.commit()
             identity = (state["save_uid"], key)
             previous = log.execute(
@@ -109,10 +115,10 @@ class Game:
                     else:
                         error = "Confirm the activation statement to start this save."
                 else:
-                    actions, error = self._propose(intent, state, key)
+                    actions, error = self._propose(db, intent, state, key)
                     if actions:
                         envelope = dict(id="cai-" + key, actions=actions, guard=snapshot["context"]["guard"])
-                        if self.hollow and actions[0]["op"] == "travel":
+                        if self.hollow and actions[0]["op"] in ("travel", "journal_entry"):
                             # Only the server's listed route from the current place can reach here.
                             envelope["adjudicate"] = True
                         turn = kernel.encode(envelope)
