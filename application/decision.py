@@ -38,6 +38,12 @@ def narration(receipt):
                            ("created", "Character confirmed.")]:
         if field in outcome:
             return {"phrase": field, "value": outcome[field]}, message
+    if outcome.get("concealed") is True:
+        if len(outcomes) == 2 and "met_dc" in outcomes[1]:
+            roll = outcomes[1]
+            message = "The clerk brings the edition over." if roll["met_dc"] else "The clerk directs you to the index."
+            return {"phrase":"check", "total":roll["total"], "dc":roll["dc"]}, f'Persuasion {roll["total"]} against {roll["dc"]}. {message}'
+        return {"phrase":"journal"}, "Your case notes have been updated."
     if "arrived" in outcome:
         return {"phrase": "travel", "arrived": outcome["arrived"]}, (
             "You reached your destination." if outcome["arrived"] else "Your journey was interrupted.")

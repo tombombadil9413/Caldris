@@ -6,9 +6,9 @@ from typing import Protocol
 from application.luna import BudgetFull, CreditExhausted
 
 TEXT_PREFIX = "say/"
-CLARIFY = "Which destination do you mean? Name a place or choose one below."
-UNSUPPORTED = "I can help you walk to one of the listed destinations. Where would you like to go?"
-UNAVAILABLE = "The narrator is unavailable. Try again or choose a destination below."
+CLARIFY = "Which action do you mean? Name one of the choices below."
+UNSUPPORTED = "I couldn’t match that to an available action. Try another wording or pick a choice below."
+UNAVAILABLE = "The narrator is unavailable. Try again or choose an action below."
 
 SQUARE = "Return to the market square"
 ALIASES = {
@@ -36,9 +36,9 @@ class LocalModelInterpreter:
         self.port = port
 
     def interpret(self, instruction, options):
-        prompt = ('Classify a player travel request. Return only a JSON object. For a clear request '
-                  'to visit one listed destination, return {"kind":"travel","choice":"<exact option>"}. '
-                  'For an unclear destination return {"kind":"clarify"}. For negation, questions about '
+        prompt = ('Classify a player request against the available actions. Return only a JSON object. For a clear request '
+                  'for one listed action, return {"kind":"travel","choice":"<exact option>"}. '
+                  'For an unclear choice return {"kind":"clarify"}. For negation, questions about '
                   'a place, other activities, or multiple steps return {"kind":"unsupported"}.')
         payload = dict(model=self.model, temperature=0, max_tokens=120,
                        messages=[dict(role="system", content=prompt),
@@ -68,12 +68,14 @@ class OfflineInterpreter:
     def interpret(self, instruction, options):
         phrase, target = normalized_travel(instruction)
         for option in options:
+            if phrase == option.casefold().replace("’", "'"):
+                return {"kind": "travel", "choice": option}
             if target in ALIASES.get(option, ()):
                 return {"kind": "travel", "choice": option}
         if len(options) > 1 and (
             target in {"inside", "there", "in", "go inside", "enter", "either", "one of them"}
             or phrase in {"i'll go inside", "go inside", "which way?", "where can i go?"}
-            or (" or " in phrase and all(any(alias in phrase for alias in ALIASES[o]) for o in options))
+            or (" or " in phrase and all(any(alias in phrase for alias in ALIASES.get(o, ())) for o in options))
         ):
             return {"kind": "clarify"}
         return {"kind": "unsupported"}
@@ -86,7 +88,7 @@ def resolve(provider, text, roads):
     try:
         proposal = provider.interpret(text, tuple(roads))
     except CreditExhausted:
-        return None, "OpenAI reports no available API credit. You can still choose a destination below."
+        return None, "OpenAI reports no available API credit. You can still choose an action below."
     except BudgetFull:
         return None, "The $20 playtest budget has no room for another call. Choose a destination below."
     except Exception:

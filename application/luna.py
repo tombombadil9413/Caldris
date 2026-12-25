@@ -43,6 +43,8 @@ class Luna:
     def __init__(self, ledger):
         self.ledger = Path(ledger).resolve()
         with closing(self.connect()) as db:
+            if db.execute("SELECT 1 FROM sqlite_schema WHERE name='backup_accounting_snapshot'").fetchone():
+                raise ValueError("Use the current live budget ledger. This copy is for recovery auditing.")
             db.execute("SELECT amount FROM calls LIMIT 1")
 
     def connect(self):
@@ -131,9 +133,9 @@ class LunaTurn:
     def interpret(self, instruction, options):
         answer = self.provider.request(
             self.key + "/intent",
-            "Interpret a player's travel request. Select an offered action only for an explicit intention "
-            "to go to that one place. Return clarify for an ambiguous destination. Use unsupported for "
-            "negation, questions about places, multiple actions or actions outside the list.",
+            "Interpret the player’s intention. Match a single offered action, including travel, talking, "
+            "investigating or an explicit choice of remedy. Return clarify for ambiguous options. "
+            "Return unsupported for negation, multiple steps, or actions outside the list.",
             dict(instruction=instruction, available=options), select_schema((*options, "clarify", "unsupported")))
         if set(answer) != {"choice"}:
             return {"kind":"unsupported"}

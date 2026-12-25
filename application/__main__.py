@@ -1,10 +1,14 @@
 """Run a local single-player session. Only the demo command creates a save."""
 import argparse
 import json
+import sqlite3
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from hashlib import sha256
+from html import escape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
-from application import language, luna, opening
+from application import language, luna, opening, recovery
 from application.screen import render
 from application.decision import initialize
 
@@ -12,12 +16,27 @@ from application.game import Game
 from engine import kernel
 
 
-def serve(game, port, bind="127.0.0.1"):
+def serve(game, port, bind="127.0.0.1", beta_ledger=None):
+    archive = game.save.with_name(game.save.name + ".latest.zip")
+    def backup():
+        recovery.snapshot(game.save, beta_ledger, archive)
+
     preview_host = os.environ.get("CODEX_PREVIEW_HOST")
     class Handler(BaseHTTPRequestHandler):
-        def page(self, result=None):
+        def page(self, result=None, ack="", backup_warning=False):
             state, history = game.screen_state()
-            body = render(state, history, result).encode()
+            tools = ""
+            footer = ""
+            if beta_ledger:
+                tools = (f'<aside id="turn-recovery" data-campaign="{escape(state["save_uid"])}" '
+                         f'data-ack="{escape(ack)}" hidden><p>A turn has no confirmed reply on this device.</p>'
+                         '<button type="button">Recover last turn</button></aside>')
+                if backup_warning:
+                    tools += '<aside>Automatic backup failed. Use Download backup to try again.</aside>'
+                if not isinstance(game.interpreter, luna.Luna):
+                    tools += '<p>Offline play · Luna is unavailable in this session. Listed actions still work.</p>'
+                footer = '<p><a href="/backup" download>Download campaign backup</a></p><script src="/retry.js" defer></script>'
+            body = render(state, history, result, recovery_panel=tools, backup_link=footer).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
@@ -28,6 +47,28 @@ def serve(game, port, bind="127.0.0.1"):
         def do_GET(self):
             if self.path == "/":
                 self.page()
+            elif self.path == "/retry.js" and beta_ledger:
+                body = Path(__file__).with_name("retry.js").read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/javascript; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            elif self.path == "/backup" and beta_ledger:
+                try:
+                    backup()
+                    body = archive.read_bytes()
+                except (OSError, ValueError, sqlite3.Error):
+                    return self.send_error(503, "Backup unavailable. Try again.")
+                digest = sha256(body).hexdigest()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Disposition", f'attachment; filename="caldris-{digest}.zip"')
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             else:
                 self.send_error(404)
 
@@ -55,9 +96,17 @@ def serve(game, port, bind="127.0.0.1"):
                 return self.send_error(400)
             except Exception:
                 return self.send_error(503, "Outcome unavailable. Retry the original request.")
-            self.page(result)
+            warning = False
+            if beta_ledger and result["status"] == "committed":
+                try:
+                    backup()
+                except (OSError, ValueError, sqlite3.Error):
+                    warning = True
+            self.page(result, form["id"][0], warning)
 
-    with HTTPServer((bind, port), Handler) as server:
+    if beta_ledger:
+        backup()
+    with ThreadingHTTPServer((bind, port), Handler) as server:
         port = server.server_port
         print(f"Caldris running at http://127.0.0.1:{port}/", flush=True)
         server.serve_forever()
@@ -72,8 +121,15 @@ def main():
     providers = parser.add_mutually_exclusive_group()
     providers.add_argument("--luna-ledger", help="enable GPT-6 Luna High with the existing $20 budget ledger")
     providers.add_argument("--local-model", help="model ID served by a local Chat Completions runtime")
+    parser.add_argument("--private-beta", action="store_true",
+                        help="enable backups, lost-response recovery and offline play after wake")
+    parser.add_argument("--evening", action="store_true", help="enable the Varrow evening session")
     parser.add_argument("--model-port", type=int, default=11434)
     args = parser.parse_args()
+    if args.private_beta and not (args.evening and args.luna_ledger):
+        parser.error("--private-beta requires --evening and the shared --luna-ledger")
+    if args.evening and args.command != "serve-language":
+        parser.error("--evening requires serve-language")
     if (args.local_model or args.luna_ledger) and args.command != "serve-language":
         parser.error("model selection requires serve-language")
     if args.command == "init-demo":
@@ -86,13 +142,15 @@ def main():
     if args.local_model:
         interpreter = language.LocalModelInterpreter(args.local_model, args.model_port)
     if args.luna_ledger:
-        if not os.environ.get("OPEN_AI_KEY"):
+        backend = luna.Luna(args.luna_ledger)
+        if os.environ.get("OPEN_AI_KEY"):
+            interpreter = backend
+        elif not args.private_beta:
             parser.error("the Luna backend needs the OPEN_AI_KEY environment binding")
-        interpreter = luna.Luna(args.luna_ledger)
-    game = Game(args.save, hollow=args.command in ("serve-hollow", "serve-language"), interpreter=interpreter)
+    game = Game(args.save, hollow=args.command in ("serve-hollow", "serve-language"), interpreter=interpreter, session_play=args.evening)
     print(json.dumps(game.state()), flush=True)
     if args.command in ("serve", "serve-hollow", "serve-language"):
-        serve(game, args.port, args.bind)
+        serve(game, args.port, args.bind, args.luna_ledger if args.private_beta else None)
 
 
 if __name__ == "__main__":
