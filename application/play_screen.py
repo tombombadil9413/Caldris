@@ -9,6 +9,13 @@ ROOT = Path(__file__).parent
 LAYOUT = Template((ROOT / "play.html").read_text())
 STYLE = (ROOT / "play.css").read_text()
 SCRIPT = (ROOT / "play.js").read_text()
+SCENE_ART = {
+    "place.varrow": "/art/varrow.webp",
+    "place.varrow.square": "/art/square.webp",
+    "place.varrow.guildhall": "/art/guildhall.webp",
+    "place.varrow.oriel": "/art/oriel.webp",
+}
+
 TABS = (
     ("character", "Character Sheet", "Character", "M9 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M5 21v-2a7 7 0 0 1 14 0v2z"),
     ("gear", "Equipped Gear", "Gear", "M12 3l8 3v6q0 6-8 10-8-4-8-10V6z M12 7v10"),
@@ -92,6 +99,8 @@ def render(state, result, heading, prompt, controls, secondary, recovery, backup
     values = state.get("character_view", {}).get("stats", ["—"]*5)
     stats = "".join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label,value in
                     zip(("Health","Mana","Stamina","Gold","Exp"), values))
-    return LAYOUT.substitute(style=STYLE, script=SCRIPT, heading=escape(heading), tabs=tabs, panels=drawers,
+    art = SCENE_ART.get(scene.get("place_id"))
+    backdrop = f'style="--scene-art:url({art})"' if art else ""
+    return LAYOUT.substitute(backdrop=backdrop, style=STYLE, script=SCRIPT, heading=escape(heading), tabs=tabs, panels=drawers,
                              chat="".join(chat), form=form,
                              secondary=secondary, stats=stats, recovery=recovery)

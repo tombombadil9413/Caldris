@@ -77,7 +77,7 @@ def project(db, language=False, evening=False):
             from application.language import SQUARE
             road = "route.varrow.square--" + place["id"].rsplit(".", 1)[1]
             roads = {SQUARE: road}
-        scene = dict(stage="play", language=language, name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"],
+        scene = dict(stage="play", language=language, name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"], place_id=place["id"],
                     description=place["description"], blocked=blocked,
                     roads={} if blocked else roads)
         if evening:

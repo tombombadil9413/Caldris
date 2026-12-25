@@ -9,6 +9,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 from application import language, luna, opening, recovery
+from application.play_screen import SCENE_ART
 from application.screen import render
 from application.decision import initialize
 
@@ -47,6 +48,14 @@ def serve(game, port, bind="127.0.0.1", beta_ledger=None):
         def do_GET(self):
             if self.path == "/":
                 self.page()
+            elif self.path in SCENE_ART.values():
+                body = (Path(__file__).parent / self.path.lstrip("/")).read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/webp")
+                self.send_header("Cache-Control", "private, max-age=3600")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             elif self.path == "/retry.js" and beta_ledger:
                 body = Path(__file__).with_name("retry.js").read_bytes()
                 self.send_response(200)
