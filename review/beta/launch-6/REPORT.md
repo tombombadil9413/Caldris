@@ -17,7 +17,8 @@ The M9 checks were repeated on this engine:
 - **Sweep:** 1,720 of 1,920 spell cases, 62 of 84 creature abilities and 120 of 160 consumable cases reached, the same as before. No finding.
 - **Campaigns:** 28 simulated campaigns, half on a copy of the real world. No invalid save. One item was flagged, twice in one campaign: the
   route list was asked for while the character was between places. The refusal is correct.
-- **Not reached:** the shade elemental's new state and Shield Wall with allies were tested directly, not in the campaigns.
+- **Limits:** the campaigns do not record whether they met a shade elemental, and never use Shield Wall with allies. Both rules have
+  direct tests in `tests/test_rulings.py`.
 
 The world was staged again on this runtime, inactive at revision 0, with the same counts as before. A disposable trial through the packaged
 host commands went through activation, character, two starting spells (a third is refused), three perks, a skill check, learning a spell, a
