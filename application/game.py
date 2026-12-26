@@ -8,7 +8,7 @@ from typing import Protocol
 from uuid import UUID
 
 from engine import host, kernel, world
-from application import evening, journey, language, opening, play_view, scene_actions
+from application import evening, exploration, journey, language, opening, play_view, scene_actions
 from application.luna import Luna, LunaTurn
 from application.decision import narration, player_actions
 
@@ -71,6 +71,9 @@ class Game:
                 scene = state["opening"]
                 if scene["stage"] == "play":
                     state["character_view"] = play_view.character(db, scene)
+                    record = exploration.site_record(db, scene["place_id"])
+                    if record and not scene["blocked"]:
+                        state["resident"] = exploration.resident_card(db, record)
                 state["chat"] = play_view.transcript(self.journal, state["save_uid"], history, observations)
             return state, history
 
@@ -133,8 +136,8 @@ class Game:
                     actions, error = self._propose(db, intent, state, key)
                     if actions:
                         envelope = dict(id="cai-" + key, actions=actions, guard=snapshot["context"]["guard"])
-                        if self.hollow and actions[0]["op"] in ("travel", "journal_entry"):
-                            # Only the server's listed route from the current place can reach here.
+                        if self.hollow and actions[0]["op"] in ("travel", "journal_entry", "extend_site"):
+                            # Actions are assembled by the server against the current campaign.
                             envelope["adjudicate"] = True
                         if len(actions) > 1 and all(action["op"] == "travel" for action in actions):
                             envelope["stops"] = journey.stops(db, state["opening"]["place_id"], actions)

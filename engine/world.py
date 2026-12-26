@@ -279,12 +279,15 @@ def item(db, key, kind=None):
     return json.loads(row[1])
 
 
-def install(db, pack, *, catalogue=(), expected=None, reconstruct=False):
+def install(db, pack, *, catalogue=(), expected=None, reconstruct=False, nested=False):
     from . import author, timeline, scope
     report = validate(pack)
     require(pack["stage"] == "reviewed", "draft may be checked but cannot be installed")
     require(pack["synthetic"] == (kernel.state(db)["mode"] == "synthetic"), "wrong staging environment")
-    db.execute("BEGIN IMMEDIATE")
+    if nested:
+        require(db.in_transaction, "world addition requires an engine transaction")
+    else:
+        db.execute("BEGIN IMMEDIATE")
     try:
         key, rev = pack["world"],pack["revision"]
         old = db.execute("SELECT * FROM edition ORDER BY revision DESC LIMIT 1").fetchone()
@@ -294,7 +297,8 @@ def install(db, pack, *, catalogue=(), expected=None, reconstruct=False):
             require(not kernel.state(db)["waiting"] and not db.execute("SELECT 1 FROM pending LIMIT 1").fetchone(),"pending settlement")
         if old and old["body"] == kernel.encode(pack):
             require(all(kernel.lookup(db,r["id"],r["version"])==r for r in catalogue),"conflicting catalogue replay")
-            db.rollback()
+            if not nested:
+                db.rollback()
             return report
         if old:
             if not reconstruct:
@@ -326,9 +330,11 @@ def install(db, pack, *, catalogue=(), expected=None, reconstruct=False):
         if pack["synthetic"] or kernel.active(db):   # an edition appended to a live campaign arms like synthetic play
             timeline.initialize(db,additions)
         scope.rotate(db)
-        db.commit()
+        if not nested:
+            db.commit()
     except BaseException:
-        db.rollback()
+        if not nested:
+            db.rollback()
         raise
     return report
 

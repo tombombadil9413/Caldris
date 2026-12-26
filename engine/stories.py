@@ -1,11 +1,13 @@
 """Indexed authored developments. Only explicit observations enter a journal."""
+from base64 import b64decode
 import hashlib
+import re
 import json
 from . import atlas, kernel, world, characters
 from .resolution import fields, label, integer, require
 
 PREFIX = "world/"
-ACTIONS = {"verify_travel","attend","pause_travel","resume_travel","introduce","locate_fixture","travel","discover","journal_entry","story","deadline","milestone","local_change"}
+ACTIONS = {"extend_site","verify_travel","attend","pause_travel","resume_travel","introduce","locate_fixture","travel","discover","journal_entry","story","deadline","milestone","local_change"}
 STATES = ("dormant","discovered","active","developing","resolved")
 
 
@@ -102,6 +104,32 @@ def dispatch(db,a,aid,slot):
     event = event_id(aid,slot)
     now = kernel.state(db)["seconds"]
     from . import timeline
+    if op == "extend_site":
+        fields(a, ("op", "place", "route", "resident", "bearing", "portrait", "portrait_png"))
+        place, route, resident = a["place"], a["route"], a["resident"]
+        require(all(isinstance(entry, dict) for entry in (place, route, resident)), "invalid site records")
+        match = re.fullmatch(r"place\.explore\.([a-f0-9]{20})", place.get("id", ""))
+        require(match and route.get("id") == "route.explore." + match[1]
+                and resident.get("id") == "npc.explore." + match[1], "invalid exploration identities")
+        require(route["origin"] == atlas.presence(db, "pc").get("place")
+                and route["destination"] == resident["home"] == place["id"], "site links do not match")
+        require(all(not db.execute("SELECT 1 FROM canon WHERE id=?", (entry["id"],)).fetchone()
+                    for entry in (route, resident, place)), "site identity already exists")
+        integer(a["portrait"], 0, 11)
+        encoded = label(a["portrait_png"], 160000)
+        require(len(encoded) <= 160000 and b64decode(encoded, validate=True).startswith(b"\x89PNG\r\n\x1a\n"),
+                "invalid portrait image")
+        label(a["bearing"], 100)
+        pack = json.loads(db.execute("SELECT body FROM edition ORDER BY revision DESC LIMIT 1").fetchone()[0])
+        pack["revision"] += 1
+        pack["place"].append(place)
+        pack["route"].append(route)
+        pack["npc"].append(resident)
+        pack["review"] = dict(authorship=dict(by="Caldris application", notes="Campaign-local exploration addition."),
+                              critical=dict(by="Engine validator", notes="Validate append-only records, links and edition guard."))
+        from . import scope
+        world.install(db, pack, expected=scope.guard(db), nested=True)
+        return dict(site=place["id"], name=place["name"], description=place["description"], resident=resident["name"], occupation=resident["occupation"])
     if op=="verify_travel":
         return atlas.verify_travel(db,a)
     if op in ("travel","resume_travel"):

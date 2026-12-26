@@ -77,6 +77,13 @@ def project(db, language=False, evening=False):
             from application.language import SQUARE
             road = "route.varrow.square--" + place["id"].rsplit(".", 1)[1]
             roads = {SQUARE: road}
+        if language and evening and not blocked:
+            roads = dict(roads)
+            for route, dest in db.execute("""SELECT route, destination FROM exits WHERE viewer='pc'
+                                             AND origin=? AND route GLOB 'route.explore.*'""", (place["id"],)):
+                if atlas.accessible(db, route) and atlas.accessible(db, dest) and atlas.fact(db, "pc", dest, "name"):
+                    title = world.item(db, dest, "place")["name"]
+                    roads["Walk to " + title] = route
         scene = dict(stage="play", language=language, name=pc["profile"]["name"], occupation=pc["profile"]["occupation"], place=place["name"], place_id=place["id"],
                     description=place["description"], blocked=blocked,
                     roads={} if blocked else roads)
@@ -114,6 +121,8 @@ def activation_envelope(intent, state, guard):
 
 
 def action_title(action):
+    if action["op"] == "extend_site":
+        return "Explore toward " + action["place"]["name"]
     if action["op"] == "journal_entry":
         return action["basis"]
     if action["op"] == "edit_draft":

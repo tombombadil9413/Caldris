@@ -61,6 +61,14 @@ def panels(state, backup):
         ("Campaign time", f"{hours:02}:{minutes:02}:{seconds:02}"),
         ("Revision", state["revision"]), ("Save mode", state["mode"].capitalize()),
     ], "")
+    resident = state.get("resident")
+    if resident:
+        journal = (f'<img class="resident-portrait" alt="Portrait of {escape(resident["name"])}" '
+                   f'src="/portrait/{resident["portrait"]}.png"><h3>{escape(resident["name"])}</h3>'
+                   + pairs([("Trade", resident["occupation"]), ("Age", resident["age"]), ("Health", resident["health"]),
+                            ("Purse", f'{resident["purse"]} copper')], "")
+                   + f'<p>{escape(resident["work"])}</p>' + "".join(f'<p>{escape(m)}</p>' for m in resident["memories"])
+                   + journal)
     contents["journal"] = journal + backup
     buttons, drawers = [], []
     for key,title,short,path in TABS:
@@ -102,6 +110,9 @@ def render(state, result, heading, prompt, controls, secondary, recovery, backup
                     zip(("Health","Mana","Stamina","Gold","Exp"), values))
     art = SCENE_ART.get(scene.get("place_id"))
     backdrop = f'style="--scene-art:url({art})"' if art else ""
-    return LAYOUT.substitute(backdrop=backdrop, style=STYLE, script=SCRIPT, heading=escape(heading), tabs=tabs, panels=drawers,
+    resident = state.get("resident")
+    portrait = (f'<button type="button" class="resident-link" aria-label="View {escape(resident["name"])} in journal">'
+                f'<img alt="" src="/portrait/{resident["portrait"]}.png"></button>') if resident else ""
+    return LAYOUT.substitute(portrait=portrait, backdrop=backdrop, style=STYLE, script=SCRIPT, heading=escape(heading), tabs=tabs, panels=drawers,
                              chat="".join(chat), form=form,
                              secondary=secondary, stats=stats, recovery=recovery)

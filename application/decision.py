@@ -34,6 +34,11 @@ def player_actions(intent, state):
 def narration(receipt):
     outcomes = receipt["outcomes"]
     outcome = outcomes[0]
+    if "site" in outcome:
+        arrived = outcomes[-1].get("arrived") is True
+        message = (f'You reach {outcome["name"]}. {outcome["description"]} {outcome["resident"]}, a {outcome["occupation"]}, works here.' if arrived
+                   else f'The walk toward {outcome["name"]} was interrupted.')
+        return {"phrase":"exploration", "site":outcome["site"], "arrived":arrived}, message
     for field, message in [("activated", "Your campaign is open."), ("draft_revision", "Character draft saved."),
                            ("created", "Character confirmed.")]:
         if field in outcome:

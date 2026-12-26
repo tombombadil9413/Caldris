@@ -19,7 +19,7 @@ ALIASES = {
 }
 TRAVEL_PREFIX = re.compile(
     r"(?:(?:i(?:'ll| will| want to| would like to|'d like to)? |let's )?"
-    r"(?:go|walk|head|return|travel|visit|enter|take me)(?: back)?(?: out| over)?(?: to| into| inside)? |"
+    r"(?:leave and )?(?:go|walk|head|return|travel|visit|enter|take me)(?: back)?(?: out| over)?(?: towards?| to| into| inside)? |"
     r"(?:back )?to )?(?:the )?"
 )
 
@@ -46,8 +46,12 @@ class LocalModelInterpreter:
         from application.scene_actions import PROMPT
         return self.complete(PROMPT, dict(instruction=instruction, scene=vocabulary))
 
-    def complete(self, prompt, data):
-        payload = dict(model=self.model, temperature=0, max_tokens=120,
+    def design_site(self, context):
+        from application.exploration import PROMPT
+        return self.complete(PROMPT, context, max_tokens=800)
+
+    def complete(self, prompt, data, max_tokens=120):
+        payload = dict(model=self.model, temperature=0, max_tokens=max_tokens,
                        messages=[dict(role="system", content=prompt),
                                  dict(role="user", content=json.dumps(data))])
         connection = HTTPConnection("127.0.0.1", self.port, timeout=8)
