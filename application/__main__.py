@@ -1,5 +1,8 @@
 """Run a local single-player session. Only the demo command creates a save."""
 import argparse
+from base64 import b64decode
+from contextlib import closing
+import re
 import json
 import sqlite3
 import os
@@ -15,6 +18,9 @@ from application.decision import initialize
 
 from application.game import Game
 from engine import kernel
+
+
+PORTRAIT_PATH = re.compile(r"/portrait/(place\.explore\.[0-9a-f]{20})\.png")
 
 
 def serve(game, port, bind="127.0.0.1", beta_ledger=None):
@@ -48,6 +54,19 @@ def serve(game, port, bind="127.0.0.1", beta_ledger=None):
         def do_GET(self):
             if self.path == "/":
                 self.page()
+            elif match := PORTRAIT_PATH.fullmatch(self.path):
+                from application.exploration import site_record
+                with closing(kernel.connect(game.save)) as db:
+                    record = site_record(db, match[1])
+                if record is None:
+                    return self.send_error(404)
+                body = b64decode(record["portrait_png"])
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Cache-Control", "private, max-age=3600")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             elif self.path in SCENE_ART.values():
                 body = (Path(__file__).parent / self.path.lstrip("/")).read_bytes()
                 self.send_response(200)

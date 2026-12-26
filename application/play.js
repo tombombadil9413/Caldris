@@ -31,3 +31,7 @@ for (const close of document.querySelectorAll(".drawer header button")) {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closePanel();
 });
+
+document.querySelector(".resident-link")?.addEventListener("click", () => {
+  document.querySelector('[aria-controls="panel-journal"]').click();
+});

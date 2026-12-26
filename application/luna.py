@@ -156,6 +156,10 @@ class LunaTurn:
             return {"kind":"travel", "choice":choice}
         return {"kind":"clarify" if choice == "clarify" else "unsupported"}
 
+    def design_site(self, context):
+        from application.exploration import PROMPT, SCHEMA
+        return self.provider.request(self.key + "/discovery", PROMPT, context, SCHEMA)
+
     def scene_intent(self, instruction, vocabulary):
         from application.scene_actions import PROMPT, SCHEMA
         return self.provider.request(self.key + "/scene-intent", PROMPT,
