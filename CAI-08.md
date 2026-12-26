@@ -2,6 +2,8 @@
 
 In the evening session, choose a direction and a reason for exploring. From the Guild Hall, for example, type “I head southeast looking for someone who can repair a cracked violin.” On arrival, tap the resident’s portrait to see their name, trade, current task and sheet details. “Ask [name] about current task” draws on that resident’s own account. “Tell them I will come back on market day” gives them a memory of what your character said. Return to the Guild Hall, then walk to the discovered place by name and ask the resident about your last visit. Routes also appear in Maps and Available actions.
 
+Named destinations in Varrow use the existing street map. “I leave and walk towards Crownhill” from the Guild Hall takes two walks, first to The Square and then to Crownhill’s public approach. “Go to Crow Hill” also works. Each leg has its own receipt. Road closures and pending decisions can stop the journey, and access to private buildings requires separate permission.
+
 ## What the engine saves
 
 The app looks for a known destination or an established local interaction before proposing an expedition. For a new outbound path, the campaign identity, starting place and normalized direction or landmark determine a stable site ID. Repeating that direction from the same starting point revisits the first site even if the player’s purpose changes. Retracing a compass or river bearing at the new site uses the same footpath.

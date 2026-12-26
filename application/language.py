@@ -19,7 +19,7 @@ ALIASES = {
 }
 TRAVEL_PREFIX = re.compile(
     r"(?:(?:i(?:'ll| will| want to| would like to|'d like to)? |let's )?"
-    r"(?:go|walk|head|return|travel|visit|enter|take me)(?: back)?(?: out| over)?(?: to| into| inside)? |"
+    r"(?:leave and )?(?:go|walk|head|return|travel|visit|enter|take me)(?: back)?(?: out| over)?(?: towards?| to| into| inside)? |"
     r"(?:back )?to )?(?:the )?"
 )
 

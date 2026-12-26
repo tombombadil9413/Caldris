@@ -131,6 +131,24 @@ class PlayerLedTurns(TestCase):
         self.assertEqual(self.game.state()["revision"], revision + 2)
         self.assertIn("Oriel", self.send("say/I look for someone I can chat with")["narration"])
 
+    def test_walk_to_authored_public_district(self):
+        self.send("Visit the Guild Hall")
+        key, revision = str(uuid4()), self.game.state()["revision"]
+        command = "say/I leave and walk towards Crownhill"
+        result = self.game.submit(key, command, revision)
+        self.assertEqual(result["narration"], "You reach The Square. You reach Crownhill.")
+        self.assertEqual(self.scene()["place_id"], "place.varrow.crownhill")
+        self.assertEqual(result, self.game.submit(key, command, revision))
+        self.assertEqual(self.send("say/go back to the guild hall")["status"], "committed")
+        self.assertEqual(self.send("say/go to crow hill")["narration"], result["narration"])
+        self.send("say/return to the square")
+        with closing(kernel.connect(self.save)) as db:
+            kernel.transact(db, dict(id="close-crownhill", expected_revision=kernel.state(db)["revision"],
+                actions=[dict(op="local_change", id="route.varrow.square--crownhill",
+                feature="access", value="closed", basis="Street closure")]), dm=True)
+        self.assertEqual(self.send("say/go to Crownhill")["status"], "rejected")
+        self.assertEqual(self.scene()["place_id"], "place.varrow.square")
+
     def test_route_pauses_when_the_engine_interrupts_travel(self):
         self.send("Visit the Guild Hall")
         with closing(kernel.connect(self.save)) as db:

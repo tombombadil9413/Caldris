@@ -24,6 +24,15 @@ class Scene:
                     case_actions=self.choices)
 
 
+# These are the launch edition's public rights of way. Other routes still
+# require disclosure. Reaching a public entrance conveys no permission inside.
+VARROW_PUBLIC_APPROACHES = (
+    "Ordinary public streets; private entrances require separate permission.",
+    "Approach to public entrance, not automatic admission.",
+    "Public gate and street access; actual closures and legal permissions govern.",
+)
+
+
 def walking_edges(db, origin, public_routes):
     """Combine disclosed connections and the opening's publicly signposted streets."""
     edges = {}
@@ -37,6 +46,10 @@ def walking_edges(db, origin, public_routes):
             cursor = page["next"]
             if cursor is None:
                 break
+    edges.update(db.execute("""SELECT e.route, e.destination FROM edge e JOIN canon c ON c.id=e.route
+                               WHERE e.origin=? AND e.route GLOB 'route.varrow.*'
+                               AND json_extract(c.body, '$.conditions') IN (?, ?, ?)""",
+                            (origin, *VARROW_PUBLIC_APPROACHES)))
     for route in public_routes:
         row = db.execute("SELECT destination FROM edge WHERE origin=? AND route=?", (origin, route)).fetchone()
         if row:
@@ -196,6 +209,7 @@ COMPANY = re.compile(
     r"(?:who(?:'s| is) (?:here|around)|who (?:can|could) i (?:talk|speak|chat) (?:to|with))(?: here)?)"
 )
 DESTINATION_ALIASES = {
+    "Crownhill": ("crow hill", "crown hill"),
     "The Square": ("square", "market", "market square"),
     "Varrow Guild Hall": ("guild", "guild hall", "guildhall"),
     "Oriel’s Scroll Shop": ("oriel's shop", "oriels shop", "oriel's", "scroll shop", "oriel"),
